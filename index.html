@@ -2,62 +2,139 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>📚 我的书架</title>
+<meta name="theme-color" content="#faf7f2">
 <style>
   :root{
-    --bg:#f6f4ef; --card:#ffffff; --ink:#2d2a24; --sub:#6f6a5e;
-    --line:#e8e4da; --accent:#b0532c;
+    --bg:#faf7f2; --card:#ffffff; --ink:#2b2620; --sub:#75705f;
+    --line:#e9e4d8; --accent:#b0532c; --accent-soft:#b0532c14;
+    --shadow:0 2px 10px rgba(60,50,30,.06);
+    --shadow-hover:0 14px 34px rgba(60,50,30,.14);
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-  .hero{background:linear-gradient(135deg,#2c3a4b 0%,#3d5a5b 60%,#b0532c 130%);color:#fff;padding:64px 24px 48px;text-align:center}
-  .hero h1{font-size:2.2rem;letter-spacing:.05em}
-  .hero p{margin-top:8px;opacity:.85;font-size:.95rem}
-  .hero .count{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 16px;font-size:.85rem}
-  .toolbar{max-width:1080px;margin:-22px auto 0;padding:0 24px;position:relative;z-index:2}
-  .search{width:100%;padding:13px 20px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:var(--card);box-shadow:0 6px 24px rgba(40,35,25,.08);outline:none}
-  .search:focus{border-color:var(--accent)}
-  .pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 8px}
-  .pill{padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.88rem;color:var(--sub);transition:all .15s}
-  .pill:hover{border-color:var(--accent);color:var(--accent)}
-  .pill.active{background:var(--ink);border-color:var(--ink);color:#fff}
-  main{max-width:1080px;margin:0 auto;padding:12px 24px 80px}
-  section{margin-top:40px}
-  .cat-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:20px}
-  .cat-head h2{font-size:1.25rem}
+  html[data-theme="dark"]{
+    --bg:#17161a; --card:#232129; --ink:#ece7dd; --sub:#9b96a6;
+    --line:#3a3644; --accent:#e08a5c; --accent-soft:#e08a5c1f;
+    --shadow:0 2px 10px rgba(0,0,0,.3);
+    --shadow-hover:0 14px 34px rgba(0,0,0,.45);
+  }
+  @media (prefers-color-scheme: dark){
+    html:not([data-theme="light"]){
+      --bg:#17161a; --card:#232129; --ink:#ece7dd; --sub:#9b96a6;
+      --line:#3a3644; --accent:#e08a5c; --accent-soft:#e08a5c1f;
+      --shadow:0 2px 10px rgba(0,0,0,.3);
+      --shadow-hover:0 14px 34px rgba(0,0,0,.45);
+    }
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;transition:background .25s,color .25s}
+  ::selection{background:var(--accent);color:#fff}
+
+  /* ── 顶栏 ── */
+  .topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;flex-direction:column;gap:12px}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:Georgia,"Songti SC",serif;font-size:1.35rem;font-weight:700;letter-spacing:.02em}
+  .brand small{font-family:-apple-system,sans-serif;font-size:.72rem;font-weight:400;color:var(--sub);display:block;letter-spacing:.08em;margin-top:2px}
+  .actions{display:flex;gap:8px;align-items:center}
+  .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1rem;display:grid;place-items:center;color:var(--ink);transition:all .15s}
+  .icon-btn:hover{border-color:var(--accent);transform:rotate(15deg)}
+  .search-wrap{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;box-shadow:var(--shadow)}
+  .search-wrap:focus-within{border-color:var(--accent)}
+  .search-wrap svg{flex:none;opacity:.45}
+  .search-wrap input{flex:1;min-width:0;border:none;outline:none;background:transparent;padding:11px 0;font-size:1rem;color:var(--ink)}
+  .search-wrap input::placeholder{color:var(--sub)}
+  .search-wrap kbd{display:none;font-size:.7rem;color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  @media(min-width:720px){.search-wrap kbd{display:inline}}
+
+  /* ── 分类 chips(横向滚动)── */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 20px 14px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.9rem;color:var(--sub);transition:all .15s}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chip.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .chip .n{opacity:.55;font-size:.78em;margin-left:3px}
+
+  /* ── 主区 ── */
+  main{max-width:1100px;margin:0 auto;padding:8px 20px 90px}
+  section{margin-top:44px}
+  .cat-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .cat-head .bar{width:26px;height:26px;border-radius:8px;flex:none}
+  .cat-head h2{font-family:Georgia,"Songti SC",serif;font-size:1.3rem}
   .cat-head span{font-size:.85rem;color:var(--sub)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-  .book{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:inherit;display:block;border-top:4px solid var(--c,#b0532c);transition:transform .15s,box-shadow .15s}
-  .book:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(40,35,25,.1)}
-  .book h3{font-size:1.02rem;margin-bottom:6px}
-  .book p{font-size:.85rem;color:var(--sub);margin-bottom:10px}
-  .book .meta{font-size:.75rem;color:#a09a8c;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
-  .empty{text-align:center;color:var(--sub);padding:60px 0;display:none}
-  footer{text-align:center;color:var(--sub);font-size:.8rem;padding:30px 0;border-top:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .book{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden}
+  .book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);opacity:0;transition:opacity .18s}
+  .book:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+  .book:hover::before,.book:focus-visible::before{opacity:1}
+  .book:active{transform:scale(.985)}
+  .cover{flex:none;width:52px;height:74px;border-radius:7px;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 55%,#000 45%));display:grid;place-items:center;font-size:1.5rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),3px 3px 0 color-mix(in srgb,var(--c) 25%,transparent);transform:translateZ(0);position:relative}
+  .cover::after{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.18)}
+  .book h3{font-size:1.02rem;font-weight:600;margin-bottom:4px;line-height:1.4}
+  .book p{font-size:.85rem;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px}
+  .book .meta{font-size:.72rem;color:var(--sub);opacity:.65;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+  .empty{text-align:center;color:var(--sub);padding:70px 0;display:none}
+  .empty .big{font-size:2.6rem;margin-bottom:10px}
+  footer{text-align:center;color:var(--sub);font-size:.8rem;padding:34px 20px calc(34px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line)}
+  .top-btn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow-hover);font-size:1.1rem;display:none;place-items:center;z-index:9}
+  .top-btn.show{display:grid}
+
+  /* ── 滚动渐显 ── */
+  section{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+  section.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    section{opacity:1;transform:none;transition:none}
+    .book,.icon-btn,.chip{transition:none}
+  }
+
+  /* ── 移动端适配 ── */
+  @media (max-width:640px){
+    .topbar-in{padding-left:16px;padding-right:16px}
+    .chips{padding-left:16px;padding-right:16px}
+    main{padding-left:16px;padding-right:16px}
+    .brand{font-size:1.2rem}
+    .grid{grid-template-columns:1fr;gap:12px}
+    .book{padding:15px 16px;gap:13px;border-radius:14px}
+    .cover{width:46px;height:66px;font-size:1.3rem}
+    .cat-head h2{font-size:1.15rem}
+    section{margin-top:32px}
+    .chip{font-size:.86rem;padding:6px 14px}
+  }
+  @media (min-width:641px) and (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<div class="hero">
-  <h1>📚 我的书架</h1>
-  <p>个人学习教程与研究文档 · 部署于 GitHub 私有仓库 + Cloudflare Pages</p>
-  <div class="count" id="totalCount"></div>
-</div>
-<div class="toolbar">
-  <input class="search" id="search" type="text" placeholder="🔍 搜索标题或关键词…">
-  <div class="pills" id="pills"></div>
-</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand-row">
+      <div class="brand">📚 我的书架<small>PERSONAL · BOOKSHELF</small></div>
+      <div class="actions">
+        <button class="icon-btn" id="themeBtn" title="切换深浅色">🌗</button>
+        <a class="icon-btn" href="https://github.com/Ryanlam574/html-bookshelf" target="_blank" rel="noopener" title="GitHub 仓库" style="display:grid">🐙</a>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search" type="text" placeholder="搜索标题或关键词…">
+      <kbd>/</kbd>
+    </div>
+  </div>
+  <div class="chips" id="pills"></div>
+</header>
 <main id="main"></main>
-<div class="empty" id="empty">😮 没有找到匹配的书，换个关键词试试</div>
-<footer>最后更新：<span id="updated"></span> · 仅本人可见（Cloudflare Access 保护）</footer>
+<div class="empty" id="empty"><div class="big">😮</div>没有找到匹配的书，换个关键词试试</div>
+<footer>共 <span id="totalCount"></span> · 最后更新 <span id="updated"></span><br>仅本人可见 · Cloudflare Access 保护 · 部署于 Cloudflare</footer>
+<button class="top-btn" id="topBtn" title="回到顶部">↑</button>
 <script>
 const CATS = [
-  {id:"dtc",  name:"🛒 DTC 独立站",        color:"#b0532c"},
-  {id:"amz",  name:"📦 亚马逊运营",         color:"#e8862a"},
-  {id:"ads",  name:"🎯 广告投放",           color:"#3d5a5b"},
-  {id:"econ", name:"💰 经济与数据",         color:"#1a5fb4"},
-  {id:"stem", name:"🗂️ 理工 · 计算 · 中医", color:"#7c3aed"},
-  {id:"proj", name:"🧩 项目实战 · FeelCosy × 洗脸巾", color:"#2e7d5b"}
+  {id:"dtc",  name:"🛒 DTC 独立站",          color:"#b0532c"},
+  {id:"amz",  name:"📦 亚马逊运营",           color:"#e8862a"},
+  {id:"ads",  name:"🎯 广告投放",             color:"#3d5a5b"},
+  {id:"econ", name:"💰 经济与数据",           color:"#1a5fb4"},
+  {id:"stem", name:"🗂️ 理工 · 计算 · 中医",   color:"#7c3aed"},
+  {id:"proj", name:"🧵 项目实战 · FeelCosy × 洗脸巾", color:"#2e7d5b"}
 ];
 const BOOKS = [
   {cat:"dtc", file:"dtc-competitor-research.html", title:"DTC 独立站竞品研究合集", desc:"五大部分:24 个品类案例、研究方法论、深度拆解(含失败案例)、榜单与素材打法、运营基准与专属手册"},
@@ -108,30 +185,48 @@ const main = document.getElementById("main");
 const pills = document.getElementById("pills");
 const search = document.getElementById("search");
 const empty = document.getElementById("empty");
-let activeCat = "all";
+document.getElementById("totalCount").textContent = `${BOOKS.length} 本 · ${CATS.length} 个分类`;
 
-document.getElementById("totalCount").textContent =
-  `共 ${BOOKS.length} 本 · ${CATS.length} 个分类`;
+/* 主题切换:默认跟随系统,点击后记住选择 */
+const themeBtn = document.getElementById("themeBtn");
+const savedTheme = localStorage.getItem("bs-theme");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+themeBtn.addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme;
+  const next = (cur === "dark") ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("bs-theme", next);
+});
 
-// 渲染分类 pill
+/* 分类 chips */
 const allPill = document.createElement("button");
-allPill.className = "pill active";
-allPill.textContent = "🌱 全部";
+allPill.className = "chip active";
+allPill.textContent = "🗂️ 全部";
 allPill.dataset.cat = "all";
 pills.appendChild(allPill);
 CATS.forEach(c => {
   const b = document.createElement("button");
-  b.className = "pill";
+  b.className = "chip";
   b.textContent = c.name;
   b.dataset.cat = c.id;
   pills.appendChild(b);
 });
+let activeCat = "all";
 pills.addEventListener("click", e => {
-  const b = e.target.closest(".pill");
+  const b = e.target.closest(".chip");
   if (!b) return;
   activeCat = b.dataset.cat;
-  document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === b));
+  document.querySelectorAll(".chip").forEach(p => p.classList.toggle("active", p === b));
   render();
+});
+
+/* "/" 快捷键聚焦搜索 */
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== search) {
+    e.preventDefault();
+    search.focus();
+  }
+  if (e.key === "Escape" && document.activeElement === search) search.blur();
 });
 search.addEventListener("input", render);
 
@@ -142,6 +237,13 @@ function match(b) {
   return catOk && qOk;
 }
 
+/* 渐显观察器:新渲染的 section 进入视口时浮现 */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  });
+}, {threshold: .08});
+
 function render() {
   let shown = 0;
   main.innerHTML = "";
@@ -150,23 +252,29 @@ function render() {
     if (!books.length) return;
     shown += books.length;
     const sec = document.createElement("section");
-    sec.innerHTML = `<div class="cat-head"><h2>${c.name}</h2><span>${books.length} 本</span></div><div class="grid"></div>`;
+    sec.innerHTML = `<div class="cat-head"><div class="bar" style="background:${c.color}"></div><h2>${c.name}</h2><span>${books.length} 本</span></div><div class="grid"></div>`;
     const grid = sec.querySelector(".grid");
     books.forEach(b => {
       const a = document.createElement("a");
       a.className = "book";
       a.href = b.file;
       a.style.setProperty("--c", c.color);
-      a.innerHTML = `<h3>${b.title}</h3><p>${b.desc}</p><div class="meta">${b.file}</div>`;
+      a.innerHTML = `<div class="cover">📖</div><div><h3>${b.title}</h3><p>${b.desc}</p><div class="meta">${b.file}</div></div>`;
       grid.appendChild(a);
     });
     main.appendChild(sec);
+    io.observe(sec);
   });
   empty.style.display = shown ? "none" : "block";
   document.getElementById("updated").textContent = document.lastModified || "";
 }
-
 render();
+
+/* 回到顶部 */
+const topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll", () => topBtn.classList.toggle("show", window.scrollY > 400), {passive:true});
+topBtn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
 </script>
 </body>
 </html>
+
