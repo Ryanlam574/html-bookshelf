@@ -4,277 +4,791 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>📚 我的书架</title>
-<meta name="theme-color" content="#faf7f2">
+<meta name="theme-color" content="#f7f3ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf7f2; --card:#ffffff; --ink:#2b2620; --sub:#75705f;
-    --line:#e9e4d8; --accent:#b0532c; --accent-soft:#b0532c14;
+    /* 默认:暖白 Warm Paper */
+    --bg:#f7f3ea; --panel:#fffdf8; --card:#ffffff; --ink:#2b2620; --sub:#75705f;
+    --line:#e6e1d4; --accent:#b0532c; --accent-soft:#b0532c14;
+    --gold:#d9a441;
+    --sidebar-w:248px; --header-h:58px;
     --shadow:0 2px 10px rgba(60,50,30,.06);
-    --shadow-hover:0 14px 34px rgba(60,50,30,.14);
+    --shadow-hover:0 16px 38px rgba(60,50,30,.16);
+    --font-brand:"Playfair Display",Georgia,"Noto Serif SC",serif;
+    --font-ui:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-serif:"Noto Serif SC",Georgia,"Songti SC",serif;
   }
+  /* 纯白 */
+  html[data-theme="white"]{
+    --bg:#ffffff; --panel:#ffffff; --card:#ffffff; --ink:#22252b; --sub:#6b7078;
+    --line:#ececee; --accent:#b0532c; --accent-soft:#b0532c10;
+    --gold:#c9963c;
+    --shadow:0 2px 10px rgba(30,30,40,.05);
+    --shadow-hover:0 16px 38px rgba(30,30,40,.12);
+  }
+  /* 深色 */
   html[data-theme="dark"]{
-    --bg:#17161a; --card:#232129; --ink:#ece7dd; --sub:#9b96a6;
+    --bg:#141318; --panel:#1d1b22; --card:#232129; --ink:#ece7dd; --sub:#9b96a6;
     --line:#3a3644; --accent:#e08a5c; --accent-soft:#e08a5c1f;
+    --gold:#e2b563;
     --shadow:0 2px 10px rgba(0,0,0,.3);
-    --shadow-hover:0 14px 34px rgba(0,0,0,.45);
-  }
-  @media (prefers-color-scheme: dark){
-    html:not([data-theme="light"]){
-      --bg:#17161a; --card:#232129; --ink:#ece7dd; --sub:#9b96a6;
-      --line:#3a3644; --accent:#e08a5c; --accent-soft:#e08a5c1f;
-      --shadow:0 2px 10px rgba(0,0,0,.3);
-      --shadow-hover:0 14px 34px rgba(0,0,0,.45);
-    }
+    --shadow-hover:0 16px 38px rgba(0,0,0,.5);
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;transition:background .25s,color .25s}
+  body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);line-height:1.65;transition:background .25s,color .25s}
   ::selection{background:var(--accent);color:#fff}
+  mark{background:color-mix(in srgb,var(--gold) 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+  button{font-family:inherit}
 
-  /* ── 顶栏 ── */
-  .topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .topbar-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;flex-direction:column;gap:12px}
-  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .brand{font-family:Georgia,"Songti SC",serif;font-size:1.35rem;font-weight:700;letter-spacing:.02em}
-  .brand small{font-family:-apple-system,sans-serif;font-size:.72rem;font-weight:400;color:var(--sub);display:block;letter-spacing:.08em;margin-top:2px}
-  .actions{display:flex;gap:8px;align-items:center}
-  .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1rem;display:grid;place-items:center;color:var(--ink);transition:all .15s}
-  .icon-btn:hover{border-color:var(--accent);transform:rotate(15deg)}
-  .search-wrap{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;box-shadow:var(--shadow)}
-  .search-wrap:focus-within{border-color:var(--accent)}
-  .search-wrap svg{flex:none;opacity:.45}
-  .search-wrap input{flex:1;min-width:0;border:none;outline:none;background:transparent;padding:11px 0;font-size:1rem;color:var(--ink)}
-  .search-wrap input::placeholder{color:var(--sub)}
-  .search-wrap kbd{display:none;font-size:.7rem;color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
-  @media(min-width:720px){.search-wrap kbd{display:inline}}
+  /* ═══════════ 布局骨架 ═══════════ */
+  .app{display:flex;min-height:100vh}
+  .app.collapsed .sidebar{width:66px}
+  .app.collapsed .main-area{margin-left:66px}
+  .main-area{flex:1;min-width:0;margin-left:var(--sidebar-w);transition:margin-left .22s;display:flex;flex-direction:column}
 
-  /* ── 分类 chips(横向滚动)── */
-  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 20px 14px;max-width:1100px;margin:0 auto;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{flex:none;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.9rem;color:var(--sub);transition:all .15s}
-  .chip:hover{border-color:var(--accent);color:var(--accent)}
-  .chip.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-  .chip .n{opacity:.55;font-size:.78em;margin-left:3px}
+  /* ═══════════ Sidebar ═══════════ */
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:60;transition:width .22s;overflow:hidden}
+  .logo{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;flex:none}
+  .logo .ic{font-size:1.5rem;flex:none}
+  .logo b{font-family:var(--font-brand);font-size:clamp(1.5rem,2vw,1.75rem);letter-spacing:.01em;white-space:nowrap}
+  .logo small{display:block;font-size:.62rem;letter-spacing:.24em;color:var(--sub);font-weight:400}
+  .sb-scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 10px 10px;scrollbar-width:thin}
+  .sb-group{font-size:.66rem;letter-spacing:.18em;color:var(--sub);padding:12px 8px 6px;text-transform:uppercase;white-space:nowrap}
+  .sb-item{display:flex;align-items:center;gap:11px;width:100%;border:none;background:transparent;color:var(--sub);font-size:.92rem;padding:9px 10px;border-radius:10px;cursor:pointer;text-align:left;transition:all .13s;white-space:nowrap;text-decoration:none}
+  .sb-item .ic{font-size:1.05rem;flex:none;width:22px;text-align:center}
+  .sb-item:hover{background:var(--accent-soft);color:var(--ink)}
+  .sb-item.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .sb-item .cnt{margin-left:auto;font-size:.72rem;opacity:.6}
+  /* 树状分类 */
+  .tree-cat{margin:2px 0}
+  .tree-head{display:flex;align-items:center;gap:9px;width:100%;border:none;background:transparent;color:var(--sub);font-size:.86rem;padding:7px 8px;border-radius:9px;cursor:pointer;white-space:nowrap;text-align:left}
+  .tree-head:hover{background:var(--accent-soft)}
+  .tree-head .tw{flex:none;font-size:.6rem;transition:transform .18s;opacity:.6}
+  .tree-cat.open .tree-head .tw{transform:rotate(90deg)}
+  .tree-head .bar{width:9px;height:9px;border-radius:3px;flex:none}
+  .tree-head .nm{flex:1;overflow:hidden;text-overflow:ellipsis}
+  .tree-head .cnt{font-size:.7rem;opacity:.55}
+  .tree-books{display:none;margin:2px 0 4px 20px;border-left:1.5px solid var(--line);padding-left:6px}
+  .tree-cat.open .tree-books{display:block}
+  .tree-book{display:block;border:none;background:transparent;width:calc(100% - 4px);color:var(--sub);font-size:.8rem;padding:4px 8px;border-radius:7px;cursor:pointer;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+  .tree-book:hover{color:var(--accent);background:var(--accent-soft)}
+  .sb-foot{flex:none;border-top:1px solid var(--line);padding:10px}
+  .sb-progress{padding:2px 8px 10px}
+  .sb-progress .lb{display:flex;justify-content:space-between;font-size:.72rem;color:var(--sub);margin-bottom:5px;white-space:nowrap}
+  .pbar{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+  .pbar>div{height:100%;border-radius:3px;background:var(--accent);transition:width .4s ease}
 
-  /* ── 主区 ── */
-  main{max-width:1100px;margin:0 auto;padding:8px 20px 90px}
-  section{margin-top:44px}
-  .cat-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-  .cat-head .bar{width:26px;height:26px;border-radius:8px;flex:none}
-  .cat-head h2{font-family:Georgia,"Songti SC",serif;font-size:1.3rem}
-  .cat-head span{font-size:.85rem;color:var(--sub)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-  .book{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden}
-  .book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);opacity:0;transition:opacity .18s}
-  .book:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
-  .book:hover::before,.book:focus-visible::before{opacity:1}
-  .book:active{transform:scale(.985)}
-  .cover{flex:none;width:52px;height:74px;border-radius:7px;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 55%,#000 45%));display:grid;place-items:center;font-size:1.5rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),3px 3px 0 color-mix(in srgb,var(--c) 25%,transparent);transform:translateZ(0);position:relative}
-  .cover::after{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.18)}
-  .book h3{font-size:1.02rem;font-weight:600;margin-bottom:4px;line-height:1.4}
-  .book p{font-size:.85rem;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px}
-  .book .meta{font-size:.72rem;color:var(--sub);opacity:.65;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
-  .empty{text-align:center;color:var(--sub);padding:70px 0;display:none}
-  .empty .big{font-size:2.6rem;margin-bottom:10px}
-  footer{text-align:center;color:var(--sub);font-size:.8rem;padding:34px 20px calc(34px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line)}
-  .top-btn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow-hover);font-size:1.1rem;display:none;place-items:center;z-index:9}
-  .top-btn.show{display:grid}
+  /* ═══════════ Header ═══════════ */
+  .header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);height:var(--header-h);display:flex;align-items:center;gap:10px;padding:0 18px;transition:background .25s}
+  .h-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1rem;display:grid;place-items:center;color:var(--ink);transition:all .15s;flex:none;text-decoration:none}
+  .h-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .h-search{flex:1;min-width:0;max-width:520px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:40px;transition:border-color .15s}
+  .h-search:focus-within{border-color:var(--accent)}
+  .h-search svg{flex:none;opacity:.45}
+  .h-search input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:.95rem;color:var(--ink)}
+  .h-search kbd{font-size:.68rem;color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:1px 7px}
+  .h-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .h-title{font-family:Georgia,"Songti SC",serif;font-size:1.05rem;white-space:nowrap}
+  @media(max-width:900px){.h-title{display:none}}
+  /* ═══════════ 视图容器通用 ═══════════ */
+  .page{max-width:1160px;margin:0 auto;padding:26px 26px 80px}
+  .page-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .page-head h1{font-family:var(--font-ui);font-weight:600;font-size:1.55rem;letter-spacing:-.01em}
+  .page-head .en{font-size:.68rem;color:var(--sub);letter-spacing:.22em;text-transform:uppercase}
+  .sec-title{display:flex;align-items:center;gap:10px;margin:30px 0 14px}
+  .sec-title h2{font-family:Georgia,"Songti SC",serif;font-size:1.15rem}
+  .sec-title .rule{flex:1;height:1px;background:var(--line)}
+  .sec-title a.more{font-size:.78rem;color:var(--sub);text-decoration:none}
+  .sec-title a.more:hover{color:var(--accent)}
 
-  /* ── 滚动渐显 ── */
-  section{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
-  section.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    section{opacity:1;transform:none;transition:none}
-    .book,.icon-btn,.chip{transition:none}
+  /* ═══════════ Dashboard 统计卡 ═══════════ */
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+  .stat-card .v{font-family:Georgia,serif;font-size:1.7rem;line-height:1.2}
+  .stat-card .v small{font-size:.85rem;color:var(--sub)}
+  .stat-card .k{font-size:.78rem;color:var(--sub);margin-top:2px}
+  .stat-card.hl{background:var(--accent);color:#fff;border:none}
+  .stat-card.hl .k,.stat-card.hl .v small{color:rgba(255,255,255,.8)}
+
+  /* ═══════════ Continue Reading 横向卡片 ═══════════ */
+  .h-scroll{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .h-scroll::-webkit-scrollbar{display:none}
+  .resume-card{flex:none;width:250px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+  .resume-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+  .resume-top{display:flex;gap:12px;align-items:flex-start}
+  .resume-card h3{font-size:.92rem;line-height:1.45;margin-bottom:2px}
+  .resume-card .when{font-size:.72rem;color:var(--sub)}
+  .resume-p{margin-top:12px;display:flex;align-items:center;gap:8px}
+  .resume-p .pbar{flex:1}
+  .resume-p .pct{font-size:.7rem;color:var(--sub);font-family:ui-monospace,monospace;flex:none}
+
+  /* ═══════════ Bookshelf 统一封面网格 ═══════════ */
+  .shelf-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+  .fchip{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.86rem;color:var(--sub);transition:all .15s}
+  .fchip:hover{border-color:var(--accent);color:var(--accent)}
+  .fchip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .fchip.tags{border-style:dashed;font-size:.78rem;padding:5px 12px}
+  .fchip.tags.on{background:var(--accent);border-color:var(--accent);border-style:solid;color:#fff}
+  .shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+  .bcard{position:relative;text-decoration:none;color:inherit;display:block}
+  .bcover{position:relative;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 42%,#000 58%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 16px color-mix(in srgb,var(--c) 30%,transparent);display:flex;flex-direction:column;justify-content:space-between;padding:12px 11px;overflow:hidden;transition:transform .18s,box-shadow .18s}
+  .bcard:hover .bcover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 34px color-mix(in srgb,var(--c) 46%,transparent)}
+  .bcover::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.22)}
+  .bcover .btag{position:relative;align-self:flex-start;font-size:.62rem;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.22);border-radius:999px;padding:2px 9px;margin-bottom:8px}
+  .bcover .bt{color:#fff;font-family:var(--font-serif);font-size:.95rem;font-weight:600;line-height:1.5;text-shadow:0 1px 4px rgba(0,0,0,.35);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;position:relative}
+  .bcover .bmeta{position:relative;display:flex;justify-content:space-between;align-items:flex-end}
+  .bcover .be{font-size:1.3rem}
+  .bcover .foil{font-size:.56rem;letter-spacing:.12em;color:var(--gold);font-family:Georgia,serif}
+  .binfo{padding:9px 3px 0}
+  .binfo h3{font-size:.85rem;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .binfo .m{font-size:.7rem;color:var(--sub);margin-top:2px;display:flex;justify-content:space-between;gap:6px}
+  .bcard .mini-p{margin-top:5px}
+  .bcard .read-badge{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:2}
+  .bcard.is-read .read-badge{display:grid}
+  .bcard .act{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;font-size:.8rem;display:grid;place-items:center;opacity:0;transition:all .15s;z-index:2;backdrop-filter:blur(4px)}
+  .bcard:hover .act,.bcard .act.on{opacity:1}
+  .bcard .act:hover{transform:scale(1.12)}
+  .bcard .act.pop{animation:pop .28s ease}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+  .bcard .act.on{color:var(--gold)}
+  @media(hover:none){.bcard .act{opacity:.75}}
+
+  /* ═══════════ Collections ═══════════ */
+  .col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .col-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:all .18s;position:relative}
+  .col-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+  .col-card h3{font-family:Georgia,"Songti SC",serif;font-size:1.08rem;display:flex;align-items:center;gap:8px}
+  .col-card .n-books{font-size:.78rem;color:var(--sub);margin-top:4px}
+  .col-stack{display:flex;margin-top:12px}
+  .col-stack .s{width:34px;height:46px;border-radius:5px;margin-right:-14px;border:2px solid var(--card);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .col-card .del{position:absolute;top:12px;right:12px;border:none;background:transparent;color:var(--sub);cursor:pointer;font-size:.85rem;opacity:0;transition:all .15s}
+  .col-card:hover .del{opacity:.7}
+  .col-card .del:hover{color:#c0392b;opacity:1}
+  .col-new{display:flex;gap:8px;margin-bottom:18px}
+  .col-new input{flex:1;max-width:320px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);color:var(--ink);outline:none;font-size:.9rem}
+  .col-new input:focus{border-color:var(--accent)}
+  .col-new button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:12px;padding:10px 18px;cursor:pointer;font-size:.88rem}
+  .col-new button:hover{filter:brightness(1.08)}
+
+  /* ═══════════ Reader 沉浸式阅读器 ═══════════ */
+  .reader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column}
+  .reader-bar{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .reader-bar .rt{flex:1;min-width:0;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  .reader-bar .rbar{position:absolute;left:0;bottom:-1px;height:2.5px;background:var(--accent);transition:width .3s;width:0}
+  .reader-bar{position:relative}
+  .reader iframe{flex:1;width:100%;border:none;background:var(--bg)}
+  .reader .rhint{text-align:center;color:var(--sub);font-size:.78rem;padding:6px 0 2px;flex:none}
+
+  /* ═══════════ 排行榜 ═══════════ */
+  .rank-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .rank-list{display:flex;flex-direction:column;gap:6px}
+  .rank-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 14px;text-decoration:none;color:inherit;transition:all .15s}
+  .rank-row:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--c,var(--accent)) 40%,var(--line))}
+  .rank-row .medal{flex:none;width:26px;text-align:center;font-size:1rem}
+  .rank-row .medal.num{color:var(--sub);font-family:Georgia,serif;font-size:.95rem}
+  .rank-row .ri{flex:1;min-width:0}
+  .rank-row .rt{font-size:.88rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rank-row .rb{font-size:.7rem;color:var(--sub);margin-top:2px}
+  .rank-row .rv{flex:none;font-size:.78rem;color:var(--sub);font-family:ui-monospace,monospace}
+
+  /* ═══════════ 右键快捷菜单 ═══════════ */
+  .cmenu{position:fixed;z-index:200;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-hover);padding:6px;min-width:190px;display:none}
+  .cmenu button{display:flex;align-items:center;gap:9px;width:100%;border:none;background:transparent;color:var(--ink);font-size:.86rem;padding:8px 10px;border-radius:8px;cursor:pointer;text-align:left}
+  .cmenu button:hover{background:var(--accent-soft);color:var(--accent)}
+
+  /* ═══════════ 空态 / 骨架 / 动效 ═══════════ */
+  .empty{text-align:center;color:var(--sub);padding:60px 0;display:none}
+  .empty .big{font-size:2.4rem;margin-bottom:8px}
+  .sk{background:var(--card);border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden;aspect-ratio:3/4}
+  .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(120,110,90,.09),transparent);animation:shimmer 1.4s infinite}
+  @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  .fade-in{animation:fadein .18s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+  /* ═══════════ 移动端:抽屉侧边栏 ═══════════ */
+  .drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}
+  .drawer-open .drawer-mask{opacity:1;pointer-events:auto}
+  .mb-btn{display:none}
+  @media (max-width:900px){
+    .sidebar{transform:translateX(-102%);transition:transform .24s;width:280px!important;box-shadow:0 0 40px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom,0)}
+    .drawer-open .sidebar{transform:translateX(0)}
+    .main-area{margin-left:0!important}
+    .mb-btn{display:grid}
+    .h-search kbd{display:none}
+    .h-search{max-width:none;height:38px;min-width:0;padding:0 12px}
+    .h-right{gap:6px;flex:none}
+    .h-right .h-btn:not(#themeBtn):not(#menuBtn){display:none}
+    .header{padding:0 12px;gap:8px;overflow:hidden}
+    .page{padding:16px 12px 70px}
+    .page-head h1{font-size:1.3rem}
+    .shelf-grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:13px}
+    .resume-card{width:200px;padding:12px}
+    .stat-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .stat-card{padding:12px 14px}
+    .stat-card .v{font-size:1.4rem}
+    .h-scroll{gap:10px;margin:0 -12px;padding:4px 12px 10px}
+    .rank-row{padding:9px 11px;gap:9px}
+    .rank-row .rt{font-size:.82rem}
+    .rank-row .pbar{max-width:130px!important}
+    .reader-bar{padding:0 10px;gap:8px}
+    .reader-bar .h-btn{width:34px;height:34px}
+    .reader-bar .rt{font-size:.8rem}
+    .reader .rhint{display:none}
+    .col-grid{grid-template-columns:1fr}
+    .cmenu{min-width:172px}
   }
-
-  /* ── 移动端适配 ── */
-  @media (max-width:640px){
-    .topbar-in{padding-left:16px;padding-right:16px}
-    .chips{padding-left:16px;padding-right:16px}
-    main{padding-left:16px;padding-right:16px}
-    .brand{font-size:1.2rem}
-    .grid{grid-template-columns:1fr;gap:12px}
-    .book{padding:15px 16px;gap:13px;border-radius:14px}
-    .cover{width:46px;height:66px;font-size:1.3rem}
-    .cat-head h2{font-size:1.15rem}
-    section{margin-top:32px}
-    .chip{font-size:.86rem;padding:6px 14px}
-  }
-  @media (min-width:641px) and (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <div class="brand-row">
-      <div class="brand">📚 我的书架<small>PERSONAL · BOOKSHELF</small></div>
-      <div class="actions">
-        <button class="icon-btn" id="themeBtn" title="切换深浅色">🌗</button>
-        <a class="icon-btn" href="https://github.com/Ryanlam574/html-bookshelf" target="_blank" rel="noopener" title="GitHub 仓库" style="display:grid">🐙</a>
-      </div>
-    </div>
-    <div class="search-wrap">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="search" type="text" placeholder="搜索标题或关键词…">
-      <kbd>/</kbd>
-    </div>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="header" id="header"></header>
+    <main id="view" style="flex:1"></main>
   </div>
-  <div class="chips" id="pills"></div>
-</header>
-<main id="main"></main>
-<div class="empty" id="empty"><div class="big">😮</div>没有找到匹配的书，换个关键词试试</div>
-<footer>共 <span id="totalCount"></span> · 最后更新 <span id="updated"></span><br>仅本人可见 · Cloudflare Access 保护 · 部署于 Cloudflare</footer>
-<button class="top-btn" id="topBtn" title="回到顶部">↑</button>
+</div>
+<div class="drawer-mask" id="drawerMask"></div>
 <script>
+/* ═══════════ 数据 ═══════════ */
 const CATS = [
-  {id:"dtc",  name:"🛒 DTC 独立站",          color:"#b0532c"},
-  {id:"amz",  name:"📦 亚马逊运营",           color:"#e8862a"},
-  {id:"ads",  name:"🎯 广告投放",             color:"#3d5a5b"},
-  {id:"econ", name:"💰 经济与数据",           color:"#1a5fb4"},
-  {id:"stem", name:"🗂️ 理工 · 计算 · 中医",   color:"#7c3aed"},
-  {id:"proj", name:"🧵 项目实战 · FeelCosy × 洗脸巾", color:"#2e7d5b"}
+  {id:"dtc",  name:"🛒 DTC 独立站", en:"DTC COMMERCE", color:"#b0532c"},
+  {id:"amz",  name:"📦 亚马逊运营", en:"AMAZON OPS", color:"#e8862a"},
+  {id:"ads",  name:"🎯 广告投放", en:"ADVERTISING", color:"#3d5a5b"},
+  {id:"econ", name:"💰 经济与数据", en:"ECONOMICS & DATA", color:"#1a5fb4"},
+  {id:"stem", name:"🗂️ 理工 · 计算 · 中医", en:"STEM & MORE", color:"#7c3aed"},
+  {id:"proj", name:"🧵 项目实战", en:"PROJECT FeelCosy × 洗脸巾", color:"#2e7d5b"}
 ];
 const BOOKS = [
-  {cat:"dtc", file:"dtc-competitor-research.html", title:"DTC 独立站竞品研究合集", desc:"五大部分:24 个品类案例、研究方法论、深度拆解(含失败案例)、榜单与素材打法、运营基准与专属手册"},
-  {cat:"dtc", file:"dtc-social-media-tutorial.html", title:"DTC 社媒运营 0-1 教程", desc:"39 章:平台打法、钩子与 DM、直播与 BFCM、邮件 SMS、联盟、合规、寄样 SOP、年度日历"},
-  {cat:"dtc", file:"dtc-notes.html", title:"DTC 学习笔记", desc:"方法论:研究五步法、单品站公式、灵感库、AI 搜索与 GEO 获客"},
-  {cat:"dtc", file:"viral-site-0to1.html", title:"爆品站 0-1 教程", desc:"爆品站从选品、建站到投放的完整路径"},
-  {cat:"dtc", file:"brand-site-0to1.html", title:"品牌站 0-1 教程", desc:"品牌站的定位、视觉、内容与长期经营"},
-  {cat:"dtc", file:"ecommerce-product-research.html", title:"跨境电商选品学习指南", desc:"跨境选品的框架、数据来源与验证方法"},
-  {cat:"dtc", file:"dtc-shopify-structure.html", title:"DTC / Shopify 网站结构拆解", desc:"主流 DTC 站点的页面结构、模块与转化路径拆解"},
-  {cat:"amz", file:"amazon-product-selection.html", title:"亚马逊选品 0-1 教程", desc:"60 章 12 篇:认知、市场数据、方法测算、落地执行、16 个单类目、案例实战、自检工具表"},
-  {cat:"amz", file:"amazon-ads-playbook.html", title:"亚马逊广告打法教程", desc:"操作 / 进阶 / 学科 / 系统四篇,含 SP 民间九十七式、SBV、差异化捡漏"},
-  {cat:"amz", file:"amazon-ads-training.html", title:"亚马逊广告训练台", desc:"SP 模拟器 + 12 道闯关题 + localStorage 沙盘 + AI 教练(需本地代理)"},
-  {cat:"ads", file:"google-ads-tutorial.html", title:"Google 广告教程", desc:"Google Ads 广告体系与实操打法"},
-  {cat:"ads", file:"dtc-google-ads-issues.html", title:"DTC × Google Ads 问题集", desc:"DTC 投放中 Google Ads 的常见问题与解法"},
-  {cat:"ads", file:"meta-ads-creative-notes.html", title:"Meta 广告素材学习笔记", desc:"Meta 素材结构、测试与迭代方法"},
-  {cat:"ads", file:"chatgpt-ads-0to1-tutorial.html", title:"ChatGPT 广告 0-1 教程", desc:"AI 生成广告素材与文案的工作流"},
-  {cat:"ads", file:"amazon-ads-study.html", title:"亚马逊广告研究(长文合集)", desc:"广告研究长文合集(约 1.3MB 大文件)"},
-  {cat:"econ", file:"investment-basics.html", title:"投资学 0-1 教程", desc:"21 章四篇+附录:资产配置、估值、组合管理与避坑"},
-  {cat:"econ", file:"behavioral-economics.html", title:"行为经济学 0-1 教程", desc:"18 章四篇:入门、核心效应、应用实战、进阶防御"},
-  {cat:"econ", file:"applied-statistics.html", title:"应用统计学 0-1 教程", desc:"20 章六篇:概率分布、推断统计、关系建模与实战避坑"},
-  {cat:"econ", file:"econometrics-tutorial.html", title:"计量经济学 0-1 教程", desc:"回归、识别与因果推断的计量基础"},
-  {cat:"econ", file:"stock-investing-guide.html", title:"股票从 0 到 1 学习指南", desc:"股票投资的基础知识与决策框架"},
-  {cat:"econ", file:"decision-science-guide.html", title:"决策科学学习指南", desc:"决策模型、概率思维与常见认知偏差"},
-  {cat:"econ", file:"causal-inference-guide.html", title:"因果推断与实验科学学习指南", desc:"A/B 测试、因果识别与实验设计"},
-  {cat:"econ", file:"behavioral-science-notes.html", title:"行为科学学习笔记", desc:"行为科学的核心概念与应用"},
-  {cat:"stem", file:"university-physics.html", title:"大学物理 0-1 教程", desc:"27 节:力学、振动与波、热学、电磁学、光学、近代物理+公式总表"},
-  {cat:"stem", file:"theoretical-mechanics.html", title:"理论力学 0-1 教程", desc:"静力学、运动学与动力学的系统教程"},
-  {cat:"stem", file:"data-structures.html", title:"数据结构 0-1 教程", desc:"22 章:链表、树、图、排序、动态规划"},
-  {cat:"stem", file:"computational-social-science.html", title:"计算社会科学学习笔记", desc:"用计算方法研究社会现象的入门笔记"},
-  {cat:"stem", file:"systems-science-or.html", title:"系统科学与运筹学知识库", desc:"系统思维与运筹学模型知识库"},
-  {cat:"stem", file:"tcm-intro.html", title:"中医学入门 0-1 教程", desc:"18 章:阴阳五行、脏腑经络与养生实操"},
-  {cat:"proj", file:"feelcosy-cosmo-audit.html", title:"FeelCosy COSMO 审计报告", desc:"FeelCosy 独立站的 COSMO 审计"},
-  {cat:"proj", file:"feelcosy-homepage-prototype.html", title:"FeelCosy 首页原型", desc:"首页原型设计"},
-  {cat:"proj", file:"feelcosy-homepage-v2.html", title:"FeelCosy 首页原型 v2", desc:"首页原型第二版"},
-  {cat:"proj", file:"feelcosy-pdp.html", title:"FeelCosy PDP 页面", desc:"产品详情页设计"},
-  {cat:"proj", file:"feelcosy-site-optimization.html", title:"FeelCosy 独立站优化方案", desc:"站点诊断与优化方案"},
-  {cat:"proj", file:"feelcosy-theme-library.html", title:"FeelCosy 主题样式库", desc:"可复用的主题样式组件库"},
-  {cat:"proj", file:"feelcosy-renovation-blueprint.html", title:"FeelCosy 装修执行蓝图", desc:"独立站装修的执行蓝图"},
-  {cat:"proj", file:"feelcosy-meta-ads-script.html", title:"FeelCosy Meta 广告素材脚本", desc:"Meta 广告素材脚本"},
-  {cat:"proj", file:"face-towels-market-report.html", title:"洗脸巾深度市场报告", desc:"一次性洗脸巾市场调研(2026-10)"},
-  {cat:"proj", file:"face-towels-competitor-research.html", title:"洗脸巾竞品研究报告", desc:"一次性洗脸巾竞品研究"},
-  {cat:"proj", file:"face-towels-gtm-report.html", title:"洗脸巾 4Pack Go-to-Market 报告", desc:"4Pack SKU 的上市打法(2026-10)"},
-  {cat:"proj", file:"face-towels-dual-sku-ops-plan.html", title:"洗脸巾双 SKU 运营方案", desc:"2Pack $16.97 / 4Pack $27.97 双 SKU 运营计划(2026-10)"},
-  {cat:"proj", file:"face-towels-90day-ops-plan.html", title:"洗脸巾 90 天运营方案", desc:"新品 90 天三段式运营计划(2026-10)"}
+  {cat:"dtc", file:"dtc-competitor-research.html", title:"DTC 独立站竞品研究合集", desc:"五大部分:24 个品类案例、研究方法论、深度拆解(含失败案例)、榜单与素材打法、运营基准与专属手册", kb:236, tags:["案例","方法论","竞品"]},
+  {cat:"dtc", file:"dtc-social-media-tutorial.html", title:"DTC 社媒运营 0-1 教程", desc:"39 章:平台打法、钩子与 DM、直播与 BFCM、邮件 SMS、联盟、合规、寄样 SOP、年度日历", kb:117, tags:["0-1","社媒"]},
+  {cat:"dtc", file:"dtc-notes.html", title:"DTC 学习笔记", desc:"方法论:研究五步法、单品站公式、灵感库、AI 搜索与 GEO 获客", kb:72, tags:["方法论","AI"]},
+  {cat:"dtc", file:"viral-site-0to1.html", title:"爆品站 0-1 教程", desc:"爆品站从选品、建站到投放的完整路径", kb:84, tags:["0-1","建站"]},
+  {cat:"dtc", file:"brand-site-0to1.html", title:"品牌站 0-1 教程", desc:"品牌站的定位、视觉、内容与长期经营", kb:64, tags:["0-1","品牌"]},
+  {cat:"dtc", file:"ecommerce-product-research.html", title:"跨境电商选品学习指南", desc:"跨境选品的框架、数据来源与验证方法", kb:151, tags:["选品"]},
+  {cat:"dtc", file:"dtc-shopify-structure.html", title:"DTC / Shopify 网站结构拆解", desc:"主流 DTC 站点的页面结构、模块与转化路径拆解", kb:114, tags:["建站","竞品"]},
+  {cat:"amz", file:"amazon-product-selection.html", title:"亚马逊选品 0-1 教程", desc:"60 章 12 篇:认知、市场数据、方法测算、落地执行、16 个单类目、案例实战、自检工具表", kb:164, tags:["0-1","选品"]},
+  {cat:"amz", file:"amazon-ads-playbook.html", title:"亚马逊广告打法教程", desc:"操作 / 进阶 / 学科 / 系统四篇,含 SP 民间九十七式、SBV、差异化捡漏", kb:194, tags:["广告","避坑"]},
+  {cat:"amz", file:"amazon-ads-training.html", title:"亚马逊广告训练台", desc:"SP 模拟器 + 12 道闯关题 + localStorage 沙盘 + AI 教练(需本地代理)", kb:77, tags:["广告","工具"]},
+  {cat:"ads", file:"google-ads-tutorial.html", title:"Google 广告教程", desc:"Google Ads 广告体系与实操打法", kb:449, tags:["广告","0-1"]},
+  {cat:"ads", file:"dtc-google-ads-issues.html", title:"DTC × Google Ads 问题集", desc:"DTC 投放中 Google Ads 的常见问题与解法", kb:203, tags:["广告","避坑"]},
+  {cat:"ads", file:"meta-ads-creative-notes.html", title:"Meta 广告素材学习笔记", desc:"Meta 素材结构、测试与迭代方法", kb:120, tags:["广告","素材"]},
+  {cat:"ads", file:"chatgpt-ads-0to1-tutorial.html", title:"ChatGPT 广告 0-1 教程", desc:"AI 生成广告素材与文案的工作流", kb:188, tags:["AI","0-1"]},
+  {cat:"ads", file:"amazon-ads-study.html", title:"亚马逊广告研究(长文合集)", desc:"广告研究长文合集(约 1.3MB 大文件)", kb:1338, tags:["广告","案例"]},
+  {cat:"econ", file:"investment-basics.html", title:"投资学 0-1 教程", desc:"21 章四篇+附录:资产配置、估值、组合管理与避坑", kb:59, tags:["0-1","投资"]},
+  {cat:"econ", file:"behavioral-economics.html", title:"行为经济学 0-1 教程", desc:"18 章四篇:入门、核心效应、应用实战、进阶防御", kb:108, tags:["0-1","心理"]},
+  {cat:"econ", file:"applied-statistics.html", title:"应用统计学 0-1 教程", desc:"20 章六篇:概率分布、推断统计、关系建模与实战避坑", kb:69, tags:["0-1","统计"]},
+  {cat:"econ", file:"econometrics-tutorial.html", title:"计量经济学 0-1 教程", desc:"回归、识别与因果推断的计量基础", kb:70, tags:["统计"]},
+  {cat:"econ", file:"stock-investing-guide.html", title:"股票从 0 到 1 学习指南", desc:"股票投资的基础知识与决策框架", kb:94, tags:["投资"]},
+  {cat:"econ", file:"decision-science-guide.html", title:"决策科学学习指南", desc:"决策模型、概率思维与常见认知偏差", kb:70, tags:["心理"]},
+  {cat:"econ", file:"causal-inference-guide.html", title:"因果推断与实验科学学习指南", desc:"A/B 测试、因果识别与实验设计", kb:147, tags:["实验","统计"]},
+  {cat:"econ", file:"behavioral-science-notes.html", title:"行为科学学习笔记", desc:"行为科学的核心概念与应用", kb:82, tags:["心理"]},
+  {cat:"stem", file:"university-physics.html", title:"大学物理 0-1 教程", desc:"27 节:力学、振动与波、热学、电磁学、光学、近代物理+公式总表", kb:71, tags:["0-1","物理"]},
+  {cat:"stem", file:"theoretical-mechanics.html", title:"理论力学 0-1 教程", desc:"静力学、运动学与动力学的系统教程", kb:73, tags:["物理"]},
+  {cat:"stem", file:"data-structures.html", title:"数据结构 0-1 教程", desc:"22 章:链表、树、图、排序、动态规划", kb:66, tags:["0-1","编程"]},
+  {cat:"stem", file:"computational-social-science.html", title:"计算社会科学学习笔记", desc:"用计算方法研究社会现象的入门笔记", kb:76, tags:["编程"]},
+  {cat:"stem", file:"systems-science-or.html", title:"系统科学与运筹学知识库", desc:"系统思维与运筹学模型知识库", kb:138, tags:["运筹"]},
+  {cat:"stem", file:"tcm-intro.html", title:"中医学入门 0-1 教程", desc:"18 章:阴阳五行、脏腑经络与养生实操", kb:80, tags:["0-1","中医"]},
+  {cat:"proj", file:"feelcosy-cosmo-audit.html", title:"FeelCosy COSMO 审计报告", desc:"FeelCosy 独立站的 COSMO 审计", kb:175, tags:["审计","案例"]},
+  {cat:"proj", file:"feelcosy-homepage-prototype.html", title:"FeelCosy 首页原型", desc:"首页原型设计", kb:15, tags:["原型"]},
+  {cat:"proj", file:"feelcosy-homepage-v2.html", title:"FeelCosy 首页原型 v2", desc:"首页原型第二版", kb:13, tags:["原型"]},
+  {cat:"proj", file:"feelcosy-pdp.html", title:"FeelCosy PDP 页面", desc:"产品详情页设计", kb:14, tags:["原型"]},
+  {cat:"proj", file:"feelcosy-site-optimization.html", title:"FeelCosy 独立站优化方案", desc:"站点诊断与优化方案", kb:19, tags:["审计"]},
+  {cat:"proj", file:"feelcosy-theme-library.html", title:"FeelCosy 主题样式库", desc:"可复用的主题样式组件库", kb:17, tags:["工具"]},
+  {cat:"proj", file:"feelcosy-renovation-blueprint.html", title:"FeelCosy 装修执行蓝图", desc:"独立站装修的执行蓝图", kb:12, tags:["报告"]},
+  {cat:"proj", file:"feelcosy-meta-ads-script.html", title:"FeelCosy Meta 广告素材脚本", desc:"Meta 广告素材脚本", kb:19, tags:["素材"]},
+  {cat:"proj", file:"face-towels-market-report.html", title:"洗脸巾深度市场报告", desc:"一次性洗脸巾市场调研(2026-10)", kb:48, tags:["报告"]},
+  {cat:"proj", file:"face-towels-competitor-research.html", title:"洗脸巾竞品研究报告", desc:"一次性洗脸巾竞品研究", kb:47, tags:["竞品","报告"]},
+  {cat:"proj", file:"face-towels-gtm-report.html", title:"洗脸巾 4Pack Go-to-Market 报告", desc:"4Pack SKU 的上市打法(2026-10)", kb:50, tags:["报告","案例"]},
+  {cat:"proj", file:"face-towels-dual-sku-ops-plan.html", title:"洗脸巾双 SKU 运营方案", desc:"2Pack $16.97 / 4Pack $27.97 双 SKU 运营计划(2026-10)", kb:87, tags:["报告"]},
+  {cat:"proj", file:"face-towels-90day-ops-plan.html", title:"洗脸巾 90 天运营方案", desc:"新品 90 天三段式运营计划(2026-10)", kb:37, tags:["报告"]}
 ];
+const catOf = id => CATS.find(c => c.id === id);
+const bookOf = f => BOOKS.find(b => b.file === f);
+/* ═══════════ 状态 & 存储 ═══════════ */
+const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } };
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+let readMap  = store("bs-read", {});       // 已读 {file:1}
+let histMap  = store("bs-hist", {});       // 打开时间 {file:ts}
+let progMap  = store("bs-progress", {});   // 阅读进度 {file:0-100}
+let countsMap = store("bs-counts", {});    // 打开次数 {file:n}
+let cols     = store("bs-collections", [{id:"fav", name:"⭐ 收藏夹", files:[]}]);
+let collapsed = store("bs-collapsed", false);
+const persist = () => { save("bs-read", readMap); save("bs-hist", histMap); save("bs-progress", progMap); save("bs-collections", cols); save("bs-counts", countsMap); };
+const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const hl = (t, q) => { const e = esc(t); return q ? e.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), m=>`<mark>${m}</mark>`) : e; };
+const prog = f => progMap[f] || 0;
+const isRead = f => !!readMap[f] || prog(f) >= 98;
+const allImported = () => BOOKS.filter(b => b.imported);
 
-const main = document.getElementById("main");
-const pills = document.getElementById("pills");
-const search = document.getElementById("search");
-const empty = document.getElementById("empty");
-document.getElementById("totalCount").textContent = `${BOOKS.length} 本 · ${CATS.length} 个分类`;
-
-/* 主题切换:默认跟随系统,点击后记住选择 */
-const themeBtn = document.getElementById("themeBtn");
-const savedTheme = localStorage.getItem("bs-theme");
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-themeBtn.addEventListener("click", () => {
-  const cur = document.documentElement.dataset.theme;
-  const next = (cur === "dark") ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem("bs-theme", next);
+/* ═══════════ 导入文档(IndexedDB) ═══════════ */
+const idb = () => new Promise((res, rej) => {
+  const rq = indexedDB.open("bookshelf-db", 1);
+  rq.onupgradeneeded = () => rq.result.createObjectStore("docs");
+  rq.onsuccess = () => res(rq.result);
+  rq.onerror = () => rej(rq.error);
 });
-
-/* 分类 chips */
-const allPill = document.createElement("button");
-allPill.className = "chip active";
-allPill.textContent = "🗂️ 全部";
-allPill.dataset.cat = "all";
-pills.appendChild(allPill);
-CATS.forEach(c => {
-  const b = document.createElement("button");
-  b.className = "chip";
-  b.textContent = c.name;
-  b.dataset.cat = c.id;
-  pills.appendChild(b);
-});
-let activeCat = "all";
-pills.addEventListener("click", e => {
-  const b = e.target.closest(".chip");
-  if (!b) return;
-  activeCat = b.dataset.cat;
-  document.querySelectorAll(".chip").forEach(p => p.classList.toggle("active", p === b));
+async function importDoc(file) {
+  if (file.type && !file.type.includes("html") && !file.name.endsWith(".html")) { alert("请选择 HTML 文件"); return; }
+  const text = await file.text();
+  const db = await idb();
+  await new Promise((res, rej) => {
+    const tx = db.transaction("docs", "readwrite");
+    tx.objectStore("docs").put(text, file.name);
+    tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+  });
+  BOOKS.push({cat:"proj", file:"idb:"+file.name, title:file.name.replace(/\.html$/i,""), desc:"导入的本地文档", kb:Math.round(file.size/1024), tags:["导入"], imported:true});
   render();
-});
+}
+/* ═══════════ 视图渲染 ═══════════ */
+const filter = {cat:"all", tag:null, sort:"default"};
 
-/* "/" 快捷键聚焦搜索 */
-document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement !== search) {
-    e.preventDefault();
-    search.focus();
+function coverHTML(b, c) {
+  const y = (b.desc.match(/20\d{2}(?:-\d{2})?/) || ["个" + "人知识库"])[0];
+  return `<div class="bcover" style="--c:${c.color}">
+    <div class="btag">${esc(c.name.replace(/^\S+\s/, ""))}</div>
+    <div class="bt">${esc(b.title)}</div>
+    <div class="bmeta"><span class="foil">${esc(y)}</span><span class="be">📖</span></div>
+  </div>`;
+}
+
+function bookCard(b, withInfo) {
+  const c = catOf(b.cat) || CATS[0];
+  const p = prog(b.file);
+  const inCol = (cols[0]?.files || []).includes(b.file);
+  return `<a class="bcard${isRead(b.file) ? " is-read" : ""}" href="#/reader/${b.file}">
+    <div class="read-badge">✔</div>
+    <button class="act${inCol ? " on" : ""}" data-act="col" data-file="${b.file}" title="收藏/取消收藏">${inCol ? "⭐" : "☆"}</button>
+    ${coverHTML(b, c)}
+    ${withInfo ? `<div class="binfo"><h3>${esc(b.title)}</h3><div class="m"><span>${c.name.replace(/^\S+\s/, "")}</span><span>${b.kb} KB</span></div>
+      ${p > 0 && p < 98 ? `<div class="mini-p"><div class="pbar"><div style="width:${p}%"></div></div></div>` : ""}</div>` : ""}
+  </a>`;
+}
+
+function bindCardActs(root) {
+  root.querySelectorAll(".act[data-act=col]").forEach(btn => btn.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    const f = btn.dataset.file;
+    const fav = cols[0]; const i = fav.files.indexOf(f);
+    if (i >= 0) fav.files.splice(i, 1); else fav.files.push(f);
+    persist(); renderSidebar(); renderView();
+  }));
+  root.querySelectorAll(".fchip").forEach(ch => ch.addEventListener("click", () => {
+    if (ch.dataset.col === "clear") { curColFilter = null; filter.cat = "all"; }
+    else if (ch.dataset.rank) { rankTab = ch.dataset.rank; }
+    else if (ch.dataset.cat) filter.cat = filter.cat === ch.dataset.cat ? "all" : ch.dataset.cat;
+    if (ch.dataset.tag) filter.tag = filter.tag === ch.dataset.tag ? null : ch.dataset.tag;
+    renderView();
+  }));
+  const sortSel = root.querySelector("#sortSel");
+  if (sortSel) sortSel.addEventListener("change", () => { filter.sort = sortSel.value; renderView(); });
+}
+
+/* ── 首页仪表盘 ── */
+function viewHome() {
+  const total = BOOKS.length, totalKb = BOOKS.reduce((s, b) => s + b.kb, 0);
+  const readN = BOOKS.filter(b => isRead(b.file)).length;
+  const recent = Object.entries(histMap).sort((a, b) => b[1] - a[1]).slice(0, 8)
+    .map(x => bookOf(x[0])).filter(Boolean).filter(b => prog(b.file) < 98 || isRead(b.file) === false);
+  const resume = Object.entries(histMap).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => bookOf(x[0])).filter(Boolean);
+  const when = f => { const ts = histMap[f]; return ts ? new Date(ts).toLocaleDateString("zh-CN", {month:"short", day:"numeric"}) : ""; };
+  const catBars = CATS.map(c => {
+    const books = BOOKS.filter(b => b.cat === c.id);
+    const rn = books.filter(b => isRead(b.file)).length;
+    return `<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--sub);margin-bottom:4px"><span>${c.name}</span><span>${rn}/${books.length}</span></div>
+      <div class="pbar"><div style="width:${books.length ? Math.round(rn / books.length * 100) : 0}%;background:${c.color}"></div></div>
+    </div>`;
+  }).join("");
+  return `<div class="page">
+    <div class="page-head"><h1>下午好 👋</h1><span class="en">Dashboard · ${new Date().toLocaleDateString("zh-CN")}</span></div>
+    <div class="stat-grid">
+      <div class="stat-card hl"><div class="v">${total}<small> 本</small></div><div class="k">📚 藏书总量</div></div>
+      <div class="stat-card"><div class="v">${CATS.length}<small> 类</small></div><div class="k">🗂️ 分类专题</div></div>
+      <div class="stat-card"><div class="v">${(totalKb / 1024).toFixed(1)}<small> MB</small></div><div class="k">📐 知识体量</div></div>
+      <div class="stat-card"><div class="v">${Math.round(readN / total * 100)}<small> %</small></div><div class="k">📈 已读 ${readN}/${total}</div></div>
+    </div>
+    <div class="sec-title"><h2>🕐 继续阅读</h2><div class="rule"></div><a class="more" href="#/shelf">全部 →</a></div>
+    <div class="h-scroll">${resume.map(b => `
+      <a class="resume-card" href="#/reader/${b.file}">
+        <div class="resume-top"><div style="flex:none;width:44px">${coverHTML(b, catOf(b.cat) || CATS[0]).replace('class="bcover"', 'class="bcover" style="--c:' + (catOf(b.cat) || CATS[0]).color + '"')}</div>
+        <div><h3>${esc(b.title)}</h3><div class="when">${when(b.file)} · ${b.kb} KB</div></div></div>
+        <div class="resume-p"><div class="pbar"><div style="width:${prog(b.file)}%"></div></div><span class="pct">${prog(b.file)}%</span></div>
+      </a>`).join("") || '<div style="color:var(--sub);font-size:.88rem">还没有阅读记录，去书架挑一本书吧 →</div>'}</div>
+    <div class="sec-title"><h2>🗂️ 分类学习进度</h2><div class="rule"></div></div>
+    <div class="stat-card">${catBars}</div>
+    <div class="sec-title"><h2>🏆 阅读排行榜</h2><div class="rule"></div></div>
+    <div class="rank-tabs">
+      <button class="fchip tags${rankTab === "opens" ? " on" : ""}" data-rank="opens">📖 最常打开</button>
+      <button class="fchip tags${rankTab === "recent" ? " on" : ""}" data-rank="recent">🕘 最近阅读</button>
+      <button class="fchip tags${rankTab === "size" ? " on" : ""}" data-rank="size">📐 体量排行</button>
+    </div>
+    ${rankList()}
+  </div>`;
+}
+
+/* ── 排行榜数据 ── */
+let rankTab = "opens";
+const MEDALS = ["🥇", "🥈", "🥉"];
+function rankList() {
+  let rows;
+  if (rankTab === "size") {
+    rows = [...BOOKS].sort((a, b) => b.kb - a.kb).slice(0, 5)
+      .map(b => ({b, v: b.kb >= 1024 ? (b.kb / 1024).toFixed(1) + " MB" : b.kb + " KB"}));
+  } else if (rankTab === "recent") {
+    rows = Object.entries(histMap).sort((a, b) => b[1] - a[1]).slice(0, 5)
+      .map(x => ({b: bookOf(x[0]), v: new Date(x[1]).toLocaleDateString("zh-CN", {month: "short", day: "numeric"})}))
+      .filter(r => r.b);
+  } else {
+    rows = Object.entries(countsMap).sort((a, b) => b[1] - a[1]).slice(0, 5)
+      .map(x => ({b: bookOf(x[0]), v: x[1] + " 次"})).filter(r => r.b);
+    if (!rows.length) rows = Object.entries(histMap).sort((a, b) => b[1] - a[1]).slice(0, 5)
+      .map(x => ({b: bookOf(x[0]), v: "最近打开"})).filter(r => r.b);
   }
-  if (e.key === "Escape" && document.activeElement === search) search.blur();
+  if (!rows.length) return '<div style="color:var(--sub);font-size:.88rem">暂无数据，先去读几页吧 →</div>';
+  const max = rankTab === "size" ? rows[0].b.kb : (rankTab === "opens" ? Math.max(...rows.map(r => countsMap[r.b.file] || 1)) : 0);
+  return `<div class="rank-list">${rows.map((r, i) => {
+    const c = catOf(r.b.cat) || CATS[0];
+    const w = rankTab === "size" ? Math.round(r.b.kb / max * 100) : rankTab === "opens" ? Math.round((countsMap[r.b.file] || 1) / max * 100) : prog(r.b.file);
+    return `<a class="rank-row" href="#/reader/${r.b.file}" style="--c:${c.color}">
+      <span class="medal ${i < 3 ? "" : "num"}">${i < 3 ? MEDALS[i] : i + 1}</span>
+      <div class="ri"><div class="rt">${esc(r.b.title)}</div>
+        <div class="pbar" style="max-width:220px"><div style="width:${w}%"></div></div></div>
+      <span class="rv">${r.v}</span></a>`;
+  }).join("")}</div>`;
+}
+
+/* ── 书架 ── */
+function viewShelf() {
+  const colF = curColFilter;
+  let books = BOOKS.filter(b =>
+    (filter.cat === "all" || b.cat === filter.cat) &&
+    (!filter.tag || b.tags.includes(filter.tag)) &&
+    (!q || (b.title + b.desc + b.file + b.tags.join()).toLowerCase().includes(q.toLowerCase())));
+  if (colF) books = books.filter(b => colF.files.includes(b.file));
+  if (filter.sort === "title") books = [...books].sort((a, b) => a.title.localeCompare(b.title, "zh"));
+  if (filter.sort === "size") books = [...books].sort((a, b) => b.kb - a.kb);
+  const tagCount = {};
+  BOOKS.forEach(b => b.tags.forEach(t => tagCount[t] = (tagCount[t] || 0) + 1));
+  const tagChips = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a]).map(t =>
+    `<button class="fchip tags${filter.tag === t ? " on" : ""}" data-tag="${t}">🏷️ ${t} ${tagCount[t]}</button>`).join("");
+  const catChips = (colF ? `<button class="fchip on" data-col="clear">🗃️ ${esc(colF.name)} · ⬅ 返回全部</button>` : `<button class="fchip${filter.cat === "all" ? " on" : ""}" data-cat="all">🗂️ 全部 ${BOOKS.length}</button>`) +
+    CATS.map(c => `<button class="fchip${filter.cat === c.id ? " on" : ""}" data-cat="${c.id}">${c.name} ${BOOKS.filter(b => b.cat === c.id).length}</button>`).join("");
+  return `<div class="page">
+    <div class="page-head"><h1>📚 书架</h1><span class="en">Bookshelf · ${books.length} 本</span></div>
+    <div class="shelf-bar">${catChips}</div>
+    <div class="shelf-bar">${tagChips}
+      <select id="sortSel" class="fchip" style="margin-left:auto;padding:7px 10px;appearance:none">
+        <option value="default">🔀 默认排序</option>
+        <option value="title" ${filter.sort === "title" ? "selected" : ""}>🔤 按标题</option>
+        <option value="size" ${filter.sort === "size" ? "selected" : ""}>📐 按体量</option>
+      </select>
+    </div>
+    ${books.length ? `<div class="shelf-grid">${books.map(b => bookCard(b, true)).join("")}</div>`
+      : `<div class="empty" style="display:block"><div class="big">😶</div>没有匹配的书，换个关键词试试</div>`}
+  </div>`;
+}
+
+/* ── 收藏夹 ── */
+function viewCollections() {
+  const colCards = cols.map((col, idx) => `
+    <div class="col-card" data-idx="${idx}">
+      ${idx === 0 ? "" : `<button class="del" data-del="${idx}" title="删除收藏夹">🗑️</button>`}
+      <h3>${esc(col.name)}</h3>
+      <div class="n-books">${col.files.length} 本 · 点击打开</div>
+      <div class="col-stack">${col.files.slice(0, 5).map(f => {
+        const b = bookOf(f); const c = b ? catOf(b.cat) : null;
+        return `<div class="s" style="background:${c ? c.color : "#888"}"></div>`;
+      }).join("") || '<span style="font-size:.8rem;color:var(--sub)">空空如也，去书架点 ☆ 收藏吧</span>'}</div>
+    </div>`).join("");
+  return `<div class="page">
+    <div class="page-head"><h1>🗃️ 专题收藏夹</h1><span class="en">Collections · ${cols.length} 个</span></div>
+    <div class="col-new"><input id="colName" placeholder="新收藏夹名称，如：Q1 备货研究…"><button id="colAdd">＋ 新建</button></div>
+    <div class="col-grid">${colCards}</div>
+  </div>`;
+}
+
+function renderView() {
+  renderSidebar();
+  renderHeader();
+  if (curView === "shelf") { viewEl.innerHTML = viewShelf(); bindCardActs(viewEl); }
+  else if (curView === "collections") { viewEl.innerHTML = viewCollections(); bindColActs(); }
+  else { viewEl.innerHTML = viewHome(); bindCardActs(viewEl); }
+  viewEl.classList.remove("fade-in"); void viewEl.offsetWidth; viewEl.classList.add("fade-in");
+}
+
+function bindColActs() {
+  document.getElementById("colAdd").addEventListener("click", addCol);
+  document.getElementById("colName").addEventListener("keydown", e => { if (e.key === "Enter") addCol(); });
+  viewEl.querySelectorAll(".col-card").forEach(card => card.addEventListener("click", e => {
+    if (e.target.closest(".del")) return;
+    const col = cols[+card.dataset.idx];
+    curColFilter = col;          // 进入该收藏夹的书架视图
+    q = "";
+    curView = "shelf";
+    renderView();
+  }));
+  viewEl.querySelectorAll(".del").forEach(d => d.addEventListener("click", e => {
+    e.stopPropagation();
+    const idx = +d.dataset.del;
+    if (confirm(`删除收藏夹「${cols[idx].name}」？`)) { cols.splice(idx, 1); persist(); renderView(); renderSidebar(); }
+  }));
+}
+let curColFilter = null;
+function addCol() {
+  const inp = document.getElementById("colName");
+  const name = inp.value.trim();
+  if (!name) return;
+  cols.push({id: "c" + Date.now(), name, files: []});
+  persist(); renderView(); renderSidebar();
+}
+
+
+/* ═══════════ 路由 ═══════════ */
+const app = document.getElementById("app");
+const viewEl = document.getElementById("view");
+const headerEl = document.getElementById("header");
+const sidebarEl = document.getElementById("sidebar");
+let q = "";           // 全局搜索词
+let curView = "home";
+const openReader = f => { location.hash = "#/reader/" + f; };
+const go = h => { location.hash = h; };
+
+function route() {
+  const parts = location.hash.replace(/^#\//, "").split("/");
+  const [v, a] = parts;
+  if (v === "reader" && a) return renderReader(decodeURIComponent(a));
+  document.body.classList.remove("reader-open");
+  document.querySelectorAll(".reader").forEach(r => r.remove());
+  curView = ["shelf", "collections"].includes(v) ? v : "home";
+  if (v === "shelf" && a) filter.cat = a;
+  renderView();
+  document.querySelector(".main-area").scrollTo({top:0});
+  window.scrollTo({top:0});
+}
+
+/* ═══════════ Sidebar ═══════════ */
+function renderSidebar() {
+  const openTree = store("bs-tree", {});
+  const total = BOOKS.length;
+  const readN = BOOKS.filter(b => isRead(b.file)).length;
+  const item = (href, ic, label, on, cnt) =>
+    `<a class="sb-item${on ? " on" : ""}" href="${href}"><span class="ic">${ic}</span><span class="lb-t">${label}</span>${cnt != null ? `<span class="cnt">${cnt}</span>` : ""}</a>`;
+  const tree = CATS.map(c => {
+    const books = BOOKS.filter(b => b.cat === c.id);
+    return `<div class="tree-cat${openTree[c.id] ? " open" : ""}" data-cat="${c.id}">
+      <button class="tree-head" data-cat="${c.id}"><span class="tw">▶</span><span class="bar" style="background:${c.color}"></span><span class="nm">${c.name}</span><span class="cnt">${books.length}</span></button>
+      <div class="tree-books">${books.map(b => `<a class="tree-book" href="#/reader/${b.file}" title="${esc(b.title)}">${esc(b.title)}</a>`).join("")}</div>
+    </div>`;
+  }).join("");
+  sidebarEl.innerHTML = `
+    <div class="logo"><span class="ic">📚</span><b>我的书架<small>KNOWLEDGE · SHELF</small></b></div>
+    <div class="sb-scroll">
+      <div class="sb-group">导航</div>
+      ${item("#/home", "🏠", "首页仪表盘", curView === "home")}
+      ${item("#/shelf", "📚", "书架", curView === "shelf", total)}
+      ${item("#/collections", "🗃️", "专题收藏夹", curView === "collections", cols.length)}
+      <div class="sb-group">分类</div>
+      ${tree}
+    </div>
+    <div class="sb-foot">
+      <div class="sb-progress">
+        <div class="lb"><span>📈 学习进度</span><span>${readN}/${total}</span></div>
+        <div class="pbar"><div style="width:${total ? Math.round(readN/total*100) : 0}%"></div></div>
+      </div>
+      <button class="sb-item" id="collapseBtn"><span class="ic">${collapsed ? "»" : "«"}</span><span class="lb-t">收起侧边栏</span></button>
+    </div>`;
+  sidebarEl.querySelectorAll(".tree-head").forEach(h => h.addEventListener("click", () => {
+    const cat = h.closest(".tree-cat");
+    cat.classList.toggle("open");
+    const t = store("bs-tree", {}); t[cat.dataset.cat] = cat.classList.contains("open"); save("bs-tree", t);
+  }));
+  document.getElementById("collapseBtn").addEventListener("click", () => {
+    collapsed = !collapsed;
+    app.classList.toggle("collapsed", collapsed);
+    save("bs-collapsed", collapsed);
+    if (window.innerWidth <= 900) document.body.classList.remove("drawer-open");
+  });
+  app.classList.toggle("collapsed", collapsed && window.innerWidth > 900);
+}
+
+/* ═══════════ Header ═══════════ */
+function renderHeader() {
+  const titles = {home:"🏠 首页", shelf:"📚 书架", collections:"🗃️ 收藏夹"};
+  headerEl.innerHTML = `
+    <button class="h-btn mb-btn" id="menuBtn" title="菜单">☰</button>
+    <div class="h-title">${titles[curView] || "📚 我的书架"}</div>
+    <div class="h-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="globalSearch" type="text" placeholder="搜索 ${BOOKS.length} 本教程…" value="${esc(q)}">
+      <kbd>/</kbd>
+    </div>
+    <div class="h-right">
+      <button class="h-btn" id="importBtn" title="导入本地 HTML 文档">⤵︎</button>
+      <input type="file" id="importFile" accept=".html,text/html" style="display:none">
+      <a class="h-btn" href="https://github.com/Ryanlam574/html-bookshelf" target="_blank" rel="noopener" title="GitHub 仓库">🐙</a>
+      <button class="h-btn" id="themeBtn" title="切换深浅色">🌗</button>
+    </div>`;
+  const inp = document.getElementById("globalSearch");
+  inp.addEventListener("input", () => {
+    q = inp.value.trim();
+    if (curView !== "shelf") { location.hash = "#/shelf"; }
+    else renderView();
+  });
+  inp.addEventListener("keydown", e => { if (e.key === "Escape") { inp.value = ""; q = ""; renderView(); } });
+  document.getElementById("menuBtn").addEventListener("click", () => document.body.classList.toggle("drawer-open"));
+  document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+  document.getElementById("importFile").addEventListener("change", e => { if (e.target.files[0]) importDoc(e.target.files[0]); });
+  const themeBtn = document.getElementById("themeBtn");
+  const names = {warm:"📔", white:"📃", dark:"🌙"};
+  themeBtn.textContent = names[document.documentElement.dataset.theme || "warm"] || "📔";
+  themeBtn.addEventListener("click", () => {
+    const order = ["warm", "white", "dark"];
+    const names = {warm:"📔 暖白", white:"📃 纯白", dark:"🌙 深色"};
+    const cur = document.documentElement.dataset.theme || "warm";
+    const next = order[(order.indexOf(cur) + 1) % 3];
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("bs-theme", next);
+    themeBtn.textContent = names[next];
+  });
+}
+
+/* ═══════════ Reader 沉浸式阅读器 ═══════════ */
+let readerTimer = null;
+function renderReader(file) {
+  const b = bookOf(file);
+  const title = b ? b.title : file;
+  const inCol = (cols[0]?.files || []).includes(file);
+  const bar = document.createElement("div");
+  bar.className = "reader";
+  bar.innerHTML = `
+    <div class="reader-bar">
+      <button class="h-btn" id="rBack" title="返回 (Esc)">←</button>
+      <div class="rt">${esc(title)}</div>
+      <button class="h-btn" id="rCol" title="收藏">${inCol ? "⭐" : "☆"}</button>
+      <button class="h-btn" id="rRead" title="标记已读">${isRead(file) ? "🔖" : "📕"}</button>
+    </div>
+    <div class="rhint">📄 同窗口沉浸阅读 · 滚动自动记录进度 · Esc 返回书架</div>
+    <iframe id="rFrame" title="${esc(title)}"></iframe>
+    <div class="reader-bar" style="height:auto;padding:8px 16px 10px">
+      <div class="pbar" style="flex:1"><div id="rProg" style="width:${prog(file)}%"></div></div>
+      <span id="rPct" style="font-size:.72rem;color:var(--sub);font-family:ui-monospace,monospace;min-width:42px;text-align:right">${prog(file)}%</span>
+    </div>`;
+  document.body.appendChild(bar);
+  document.body.classList.add("reader-open");
+  const frame = bar.querySelector("#rFrame");
+  if (file.startsWith("idb:")) openImported(file.slice(4), frame);
+  else frame.src = file;
+
+  /* 阅读历史 + 次数排行 */
+  histMap[file] = Date.now();
+  countsMap[file] = (countsMap[file] || 0) + 1;
+  const entries = Object.entries(histMap).sort((x, y) => y[1] - x[1]).slice(0, 20);
+  histMap = Object.fromEntries(entries);
+  save("bs-hist", histMap);
+
+  /* 同源滚动 → 进度追踪 */
+  const track = () => {
+    try {
+      const d = frame.contentDocument;
+      if (!d || !d.documentElement) return;
+      const max = d.documentElement.scrollHeight - d.documentElement.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.round(d.documentElement.scrollTop / max * 100)) : 100;
+      if (pct > prog(file)) { progMap[file] = pct; }
+      bar.querySelector("#rProg").style.width = prog(file) + "%";
+      bar.querySelector("#rPct").textContent = prog(file) + "%";
+    } catch { /* 跨域(file://)时静默 */ }
+  };
+  frame.addEventListener("load", () => {
+    clearInterval(readerTimer);
+    readerTimer = setInterval(track, 800);
+    try { frame.contentDocument.addEventListener("scroll", track, {passive:true}); } catch {}
+  });
+
+  const close = () => {
+    clearInterval(readerTimer);
+    persist();
+    const back = curView === "collections" ? "#/collections" : "#/shelf";
+    if (location.hash.startsWith("#/reader/")) location.hash = back; else route();
+  };
+  bar.querySelector("#rBack").addEventListener("click", close);
+  bar.querySelector("#rRead").addEventListener("click", () => {
+    if (readMap[file]) delete readMap[file]; else readMap[file] = 1;
+    persist(); renderReaderBtns(bar, file);
+  });
+  bar.querySelector("#rCol").addEventListener("click", () => {
+    const fav = cols[0]; const i = fav.files.indexOf(file);
+    if (i >= 0) fav.files.splice(i, 1); else fav.files.push(file);
+    persist(); renderSidebar();
+    bar.querySelector("#rCol").textContent = fav.files.includes(file) ? "⭐" : "☆";
+  });
+  readerEscHandler = close;
+}
+function renderReaderBtns(bar, file) {
+  bar.querySelector("#rRead").textContent = isRead(file) ? "🔖" : "📕";
+}
+let readerEscHandler = null;
+
+/* ═══════════ 右键快捷菜单 ═══════════ */
+const cmenu = document.createElement("div");
+cmenu.className = "cmenu";
+document.body.appendChild(cmenu);
+document.addEventListener("contextmenu", e => {
+  const card = e.target.closest(".bcard");
+  cmenu.style.display = "none";
+  if (!card || !card.getAttribute("href")?.startsWith("#/reader/")) return;
+  e.preventDefault();
+  const f = card.getAttribute("href").slice("#/reader/".length);
+  const b = bookOf(f); if (!b) return;
+  const fav = cols[0];
+  const items = [
+    ["📖 打开阅读", () => openReader(f)],
+    [fav.files.includes(f) ? "⭐ 取消收藏" : "⭐ 加入收藏", () => {
+      const i = fav.files.indexOf(f);
+      if (i >= 0) fav.files.splice(i, 1); else fav.files.push(f);
+      persist(); renderSidebar(); renderView();
+    }],
+    [isRead(f) ? "🔖 标记为未读" : "🔖 标记为已读", () => {
+      if (readMap[f]) delete readMap[f]; else readMap[f] = 1;
+      persist(); renderSidebar(); renderView();
+    }],
+    ["📋 复制文件名", () => { navigator.clipboard?.writeText(f); }]
+  ];
+  cmenu.innerHTML = items.map(([label], i) => `<button data-i="${i}">${label}</button>`).join("");
+  cmenu.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+    cmenu.style.display = "none";
+    items[+btn.dataset.i][1]();
+  }));
+  cmenu.style.display = "block";
+  const r = cmenu.getBoundingClientRect();
+  cmenu.style.left = Math.min(e.clientX, innerWidth - r.width - 8) + "px";
+  cmenu.style.top = Math.min(e.clientY, innerHeight - r.height - 8) + "px";
 });
-search.addEventListener("input", render);
+document.addEventListener("click", e => { if (!e.target.closest(".cmenu")) cmenu.style.display = "none"; });
+window.addEventListener("scroll", () => cmenu.style.display = "none", {passive:true});
 
-function match(b) {
-  const catOk = activeCat === "all" || b.cat === activeCat;
-  const q = search.value.trim().toLowerCase();
-  const qOk = !q || (b.title + b.desc + b.file).toLowerCase().includes(q);
-  return catOk && qOk;
-}
+/* ═══════════ 全局事件 & 启动 ═══════════ */
+document.getElementById("drawerMask").addEventListener("click", () => document.body.classList.remove("drawer-open"));
+window.addEventListener("hashchange", route);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && readerEscHandler && location.hash.startsWith("#/reader/")) readerEscHandler();
+  if (e.key === "/" && !location.hash.startsWith("#/reader/")) {
+    const inp = document.getElementById("globalSearch");
+    if (inp && document.activeElement !== inp) { e.preventDefault(); inp.focus(); }
+  }
+});
+(function boot() {
+  let t = localStorage.getItem("bs-theme");
+  if (!t || t === "light") t = "warm";   // 默认暖白 Warm Paper
+  document.documentElement.dataset.theme = t;
+  route();
+})();
 
-/* 渐显观察器:新渲染的 section 进入视口时浮现 */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-  });
-}, {threshold: .08});
 
-function render() {
-  let shown = 0;
-  main.innerHTML = "";
-  CATS.forEach(c => {
-    const books = BOOKS.filter(b => b.cat === c.id && match(b));
-    if (!books.length) return;
-    shown += books.length;
-    const sec = document.createElement("section");
-    sec.innerHTML = `<div class="cat-head"><div class="bar" style="background:${c.color}"></div><h2>${c.name}</h2><span>${books.length} 本</span></div><div class="grid"></div>`;
-    const grid = sec.querySelector(".grid");
-    books.forEach(b => {
-      const a = document.createElement("a");
-      a.className = "book";
-      a.href = b.file;
-      a.style.setProperty("--c", c.color);
-      a.innerHTML = `<div class="cover">📖</div><div><h3>${b.title}</h3><p>${b.desc}</p><div class="meta">${b.file}</div></div>`;
-      grid.appendChild(a);
-    });
-    main.appendChild(sec);
-    io.observe(sec);
-  });
-  empty.style.display = shown ? "none" : "block";
-  document.getElementById("updated").textContent = document.lastModified || "";
-}
-render();
-
-/* 回到顶部 */
-const topBtn = document.getElementById("topBtn");
-window.addEventListener("scroll", () => topBtn.classList.toggle("show", window.scrollY > 400), {passive:true});
-topBtn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
 </script>
 </body>
 </html>
-
