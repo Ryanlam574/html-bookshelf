@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FeelCosy 装修执行蓝图 — 逐屏模块 × 竞品来源</title>
+<style>
+  :root{
+    --ink:#111418; --sub:#4a5060; --line:#dce1ea; --bg:#f5f6f9;
+    --accent:#0d6e5e; --dark:#0b4a3f; --warn:#b23c2e; --ok:#178050; --card:#fff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:var(--bg);
+    line-height:1.85; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:40px 24px 90px;}
+  header.hero{
+    background:linear-gradient(135deg,#0b2f28,#0d6e5e 60%,#12806e);
+    color:#fff; border-radius:18px; padding:48px 42px; margin-bottom:44px;
+  }
+  header.hero h1{font-size:30px; line-height:1.4; margin-bottom:12px;}
+  header.hero p{opacity:.95; max-width:760px; font-size:17px;}
+  .meta{margin-top:14px; font-size:14px; opacity:.85;}
+  h2{font-size:24px; margin:56px 0 20px; padding-bottom:10px; border-bottom:3px solid var(--accent); color:var(--dark);}
+  h3{font-size:19px; margin:28px 0 12px; color:var(--dark);}
+  p{margin-bottom:12px;}
+  ul,ol{margin:0 0 14px 24px;}
+  li{margin-bottom:8px;}
+  table{width:100%; border-collapse:separate; border-spacing:0; background:var(--card); margin:16px 0 24px; font-size:15px; border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(20,30,50,.10);}
+  th{background:var(--dark); color:#fff; text-align:left; padding:12px 14px; font-weight:600; font-size:14.5px;}
+  td{padding:12px 14px; border-top:1px solid var(--line); vertical-align:top; line-height:1.7;}
+  tr:nth-child(even) td{background:#f8fafc;}
+  .card{background:var(--card); border-radius:14px; padding:28px 32px; margin:22px 0; box-shadow:0 2px 8px rgba(20,30,50,.09); border-left:5px solid var(--accent);}
+  .card h3{margin-top:0;}
+  .src{display:inline-block; background:#0d6e5e; color:#fff; font-size:12.5px; border-radius:6px; padding:2px 10px; margin-left:8px; vertical-align:middle;}
+  .copy{background:#f0f7f5; border:1px solid #bcd9d0; border-radius:12px; padding:18px 22px; margin:12px 0 6px; font-size:15.5px; line-height:1.9;}
+  .copy .en{font-style:italic; color:#0b4a3f; display:block; margin-bottom:6px; font-size:15.5px;}
+  .warn{color:var(--warn); font-weight:600;}
+  .muted{color:var(--sub); font-size:14.5px;}
+  footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--sub); font-size:13.5px;}
+  @media (max-width:640px){
+    body{font-size:16px;}
+    .wrap{padding:24px 16px 60px;}
+    header.hero{padding:32px 24px;}
+    .card{padding:20px 18px;}
+    table{font-size:14px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>FeelCosy 装修执行蓝图</h1>
+  <p>逐屏模块规格 × 竞品来源标注。基于 26 个竞品独立站实测拆解整理，每一个装修决策都可追溯到「哪家竞品、为什么」。配套文档：《品类竞品深度研究报告》《FeelCosy 独立站优化方案》。</p>
+  <div class="meta">2026-12-01 · 用途：交给设计师/开发直接执行</div>
+</header>
+
+<h2>一、建站基础（装修前先定）</h2>
+<table>
+  <tr><th>项</th><th>选择</th><th>依据</th></tr>
+  <tr><td>主题</td><td>Shopify 官方免费主题 <b>Dawn</b> 或付费 <b>Impulse / Focal</b></td><td>26 个竞品全部为 Shopify；品类站均为「长落地页 + 单一转化目标」结构，Dawn 系即可承载，无需花哨主题</td></tr>
+  <tr><td>域名</td><td>购入 feelcosy.com/.co 为主域，.vip 301 跳转</td><td>.vip 后缀是欧美认知里的低价站点信号（优化方案·补充项①）</td></tr>
+  <tr><td>必装 App</td><td>订阅：Shopify Subscriptions（免费）或 Recharge<br>评价：Judge.me 或 Loox<br>邮件：Klaviyo<br>追销：Rebuy 或 Shopify 原生<br>运费险：Shopify App「Shipping Protection」类</td><td>竞品标配五件套：订阅/评价/邮件/追销/运费险（Cliganic 积分、CSC 运费险 $1.98 均为此类实现）</td></tr>
+  <tr><td>像素埋点</td><td>GA4 + Meta Pixel + TikTok Pixel，Day 1 安装</td><td>无历史数据会让 Phase 4 投放冷启动期翻倍</td></tr>
+  <tr><td>支付</td><td>Shop Pay + PayPal + Apple Pay；单币种 USD</td><td>美国移动端数字钱包过半；删货币切换器残留</td></tr>
+  <tr><td>导航</td><td>仅 3 项：Shop · About · Guarantee（+ Policy 页脚）</td><td>Seoul Cleanse 双项极简 + 品类惯例；当前站点模板残留（Wishlist/热搜词）全删</td></tr>
+</table>
+
+<h2>二、首页逐屏规格（8 屏）</h2>
+
+<div class="card">
+<h3>屏 1 · Hero 首屏</h3>
+<table>
+  <tr><th>模块</th><th>规格</th><th>竞品来源</th></tr>
+  <tr><td>促销条</td><td>订阅省 20% + 满额免邮 + 30天退款，滚动或静态</td><td class="src">Clenfyl</td></tr>
+  <tr><td>H1+副标</td><td>"Your face is clean. Make sure your towel is too." + 一句产品定义</td><td class="src">CSC（改写，非照抄）</td></tr>
+  <tr><td>产品卡</td><td>主力 SKU 图 + $16.99 + 星级/早期用户数据直接暴露</td><td class="src">CSC / Kalmer</td></tr>
+  <tr><td>社证条</td><td>"9/10 of early users never went back" 滚动带</td><td class="src">Kalmer / JOUR &amp; NUIT</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>屏 2 · 信任徽章行</h3>
+<p>5 个图标横排：OEKO-TEX® · 100% Biodegradable · Fragrance &amp; Dye Free · Plastic-Free · 30-Day Guarantee。<b>有证书实拍图最佳</b>——直接对冲品类第一大差评「湿水异味/化学味」的疑虑。</p>
+<p class="muted">合规提醒：无认证不标 biodegradable（FTC Green Guides）；无临床研究不写 "clinically shown"。</p>
+</div>
+
+<div class="card">
+<h3>屏 3 · 问题教育（克制版）</h3>
+<p>"One towel. One use. Zero laundry." + 3 宫格对比（湿毛巾滋生细菌 / 洗涤剂残留 / 无尽洗衣 → 密封新鲜 / 无添加 / 可降解）。基调：陈述事实，不做恐吓（区别于 yesyou/CSC 的重恐吓路线，对准 25-40 岁人群口味）。</p>
+</div>
+
+<div class="card">
+<h3>屏 4 · 社证滚动墙</h3>
+<p>16 条起，滚动 autoplay。当前用早期用户调研短句 + 标注来源；后续以 TikTok Shop 真实好评（已 148 件销量）持续替换。每条证言覆盖一个购买动机：祛痘 / 敏感肌 / 旅行 / 环保 / 颜值 / 送礼。</p>
+</div>
+
+<div class="card">
+<h3>屏 5 · 产品阶梯</h3>
+<p>三卡横排：<b>Travel 10抽 $5（引流）→ 1盒50抽 $16.99（主力）→ 3盒 $44.99 赠旅行装（利润）</b>。附价格重述："Less than 34¢ a day"。</p>
+<p class="muted">来源：CSC Travel 引流 + GLD SKIN「赠品放最高档」+ VISAGE NU 单价重述。</p>
+</div>
+
+<div class="card">
+<h3>屏 6 · 订阅区</h3>
+<p>订阅省 20%、50抽/30天用量对齐、Pause/Skip/Cancel 一键三连、"No calls, no forms"。订阅期 30 天与用量绑定是品类留存之根。</p>
+<p class="muted">来源：Kalmer（用量对齐）+ JOUR &amp; NUIT（25% 折扣上限）。</p>
+</div>
+
+<div class="card">
+<h3>屏 7 · 退款承诺</h3>
+<p>大字区："Try FeelCosy risk-free for 30 days. Full refund — even if opened. No return shipment needed." 冷启动期把退款拉满是买信任最快的方式。</p>
+<p class="muted">来源：Kalmer（开封可退+免寄回）。合规备注：政策页需写清限制（每户首单一次，Clenfyl 防薅羊毛条款）。</p>
+</div>
+
+<div class="card">
+<h3>屏 8 · Blog 精选</h3>
+<p>复用现有 4 篇（What/Why/How to choose/Seasonal），每篇补 FAQ schema 结构化数据；长期补「品类对比页」（InfiCare 打法：自建 8 品牌对比表吃 "disposable face towel" 搜索流量）。</p>
+</div>
+
+<h2>三、产品页（PDP）模块规格</h2>
+<table>
+  <tr><th>顺序</th><th>模块</th><th>规格</th><th>竞品来源</th></tr>
+  <tr><td>1</td><td>TL;DR 摘要条</td><td>50 towels · 10"×12" XL · double-sided · fragrance-free · biodegradable · $16.99——移动端 3 秒讲完</td><td class="src">Clenfyl</td></tr>
+  <tr><td>2</td><td>主图组</td><td>白底+场景+盒内展开+手持比例+湿水实拍；尺寸英寸必须标注在图内（对冲"偏小"差评）</td><td class="src">品类通用</td></tr>
+  <tr><td>3</td><td>双面用法图</td><td>smooth side 按压拍干 / textured side 卸妆去角质</td><td class="src">FAYCE</td></tr>
+  <tr><td>4</td><td>规格+订阅选择器</td><td>10/50/150 三档 + one-time / subscribe(-20%) 开关，默认展示订阅价</td><td class="src">CSC</td></tr>
+  <tr><td>5</td><td>检查清单卡</td><td>6 个✓：clean every time · two sides · lint-free · no residue · damp-bathroom proof · OEKO-TEX®</td><td class="src">FAYCE</td></tr>
+  <tr><td>6</td><td>使用三步动图</td><td>Pull → Cleanse &amp; pat → Toss（顺手擦台面）</td><td class="src">CSC</td></tr>
+  <tr><td>7</td><td>FAQ（差评免疫）</td><td>湿水异味 / 湿水强度 / 尺寸 / 可剪半——用第三方检测报告图回答异味问题</td><td class="src">InfiCare / 差评分析</td></tr>
+  <tr><td>8</td><td>评论 + UGC</td><td>Judge.me 星级组件；随包裹卡导流（晒评送 15%）</td><td class="src">Kalmer</td></tr>
+</table>
+
+<h2>四、购物车与追销</h2>
+<ul>
+  <li><b>免邮进度条</b>：满 $39 免邮，实时显示"还差 $X"（CSC）</li>
+  <li><b>运费险</b>：$1.98 Shipping Protection 追加项（CSC 同款，纯利，Shopify 应用市场现成）</li>
+  <li><b>交叉销售</b>：收纳盒（$24.99–38，竞品验证的纯利周边）+ 旅行装（$5）</li>
+  <li><b>弃购挽回</b>：1h 提醒 → 12h FAQ（异味检测报告）→ 24h 10% 码</li>
+  <li><b>追评导流</b>：妥邮 3 天发使用教程，7 天发晒评邀请，25 天发订阅补货提醒</li>
+</ul>
+
+<h2>五、About 与 Guarantee 页（信任双页）</h2>
+<ul>
+  <li><b>About</b>：创始人真人照 + 品牌由来 + 品牌承诺（Renbe/Prefix 打法）；放企业邮箱 + 客服时区</li>
+  <li><b>Guarantee</b>：30 天、开封可退、免寄回；同时写清限制条款（每户首单一次，Clenfyl 防薅条款）</li>
+  <li><b>合规检查</b>：环保宣称有认证支撑；不写医疗功效（"designed for acne-prone skin" 而非 "clears acne"）</li>
+</ul>
+
+<h2>六、视觉规范</h2>
+<table>
+  <tr><th>项</th><th>建议</th><th>来源</th></tr>
+  <tr><td>主色</td><td>低饱和绿/奶白系（清洁+舒适），避开品类泛滥的医用蓝白</td><td>JOUR &amp; NUIT / Seoul Cleanse</td></tr>
+  <tr><td>字体</td><td>标题衬线或几何无衬线（44-56px），正文 16-18px 系统字</td><td>Seoul Cleanse 极简排版</td></tr>
+  <tr><td>摄影</td><td>「台面美学」：浴室柜台面场景、金/木色盒、生活光；每张图同一色温</td><td>JOUR &amp; NUIT（用户自发传播点）</td></tr>
+  <tr><td>禁用元素</td><td>恐吓细菌电镜图、刺眼红黄促销贴片、空倒计时</td><td>与 CSC/yesyou 恐吓路线区隔</td></tr>
+</table>
+
+<h2>七、上线检查清单（Checklist）</h2>
+<ol>
+  <li>☐ 年龄弹窗、空倒计时、Wishlist、热搜词、货币切换器——全部删除</li>
+  <li>☐ 6 条面霜证言替换为真实/调研证言</li>
+  <li>☐ 企业邮箱（hello@feelcosy.com）+ 客服时区；outlook 邮箱下线</li>
+  <li>☐ OEKO-TEX/检测证书实拍图就位；环保宣称与认证一致</li>
+  <li>☐ 订阅、免邮进度条、运费险、收纳盒追销全部联通</li>
+  <li>☐ Refund/Shipping/Privacy 政策页内容与首页承诺一致</li>
+  <li>☐ GA4 + Meta Pixel + TikTok Pixel 事件测试通过</li>
+  <li>☐ 移动端全流程走查（品类流量 80%+ 是移动端）</li>
+  <li>☐ PDP 尺寸/材质/张数三要素图文一致（对冲"与描述不符"差评）</li>
+  <li>☐ TikTok Shop 好评精选同步至官网首页</li>
+</ol>
+
+<footer>FeelCosy 装修执行蓝图 · 配套《品类竞品深度研究报告》《FeelCosy 独立站优化方案》使用 · 2026-12-01</footer>

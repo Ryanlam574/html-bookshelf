@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FeelCosy 主题样式库 — 4 种经竞品验证的风格方向</title>
+<style>
+  :root{ --ink:#1a1d24; --sub:#5a6070; --line:#dce1ea; --bg:#f5f6f9; --accent:#0d6e5e; --dark:#0b4a3f; --card:#fff; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"SF Pro SC","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; font-size:16px;}
+  .wrap{max-width:1000px; margin:0 auto; padding:40px 24px 90px;}
+  header.hero{background:linear-gradient(135deg,#3a2a10,#7a5c16 55%,#9c750f); color:#fff; border-radius:18px; padding:44px 40px; margin-bottom:40px;}
+  header.hero h1{font-size:29px; margin-bottom:10px;}
+  header.hero p{opacity:.95; max-width:760px; font-size:16.5px;}
+  .meta{margin-top:12px; font-size:13.5px; opacity:.8;}
+  h2{font-size:23px; margin:52px 0 18px; padding-bottom:10px; border-bottom:3px solid var(--accent); color:#0b4a3f;}
+  h3{font-size:18px; margin:22px 0 10px;}
+  p{margin-bottom:10px;}
+  ul{margin:0 0 12px 22px;}
+  li{margin-bottom:6px;}
+  table{width:100%; border-collapse:separate; border-spacing:0; background:#fff; margin:14px 0 20px; font-size:14.5px; border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(20,30,50,.10);}
+  th{background:#0b4a3f; color:#fff; text-align:left; padding:11px 14px; font-weight:600;}
+  td{padding:11px 14px; border-top:1px solid var(--line); vertical-align:top; line-height:1.7;}
+  tr:nth-child(even) td{background:#f8fafc;}
+  .muted{color:var(--sub); font-size:14px;}
+  .rec{background:#eef7f4; border:1px solid #bcd9d0; border-radius:12px; padding:16px 20px; margin:14px 0; font-size:15.5px;}
+  .rec b{color:#0d6e5e;}
+  /* ===== 风格卡片 ===== */
+  .stylecard{background:#fff; border-radius:16px; overflow:hidden; margin:26px 0; box-shadow:0 3px 10px rgba(20,30,50,.10);}
+  .stylecard .head{padding:22px 30px; color:#fff;}
+  .stylecard .head .no{font-size:12px; font-weight:800; letter-spacing:2px; opacity:.85;}
+  .stylecard .head h3{font-size:21px; margin:4px 0 0; color:#fff;}
+  .stylecard .body{padding:26px 30px;}
+  .spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:14px 0;}
+  .swatch-row{display:flex; gap:8px; margin:8px 0 4px;}
+  .sw{flex:1; height:44px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 8px; font-size:10.5px; font-weight:700; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+  .brands{margin:10px 0; font-size:14.5px;}
+  .brands b{color:#0d6e5e;}
+  .verdict{border-radius:10px; padding:12px 16px; margin-top:14px; font-size:14.5px;}
+  /* ===== 迷你 mock 通用 ===== */
+  .mock{border-radius:12px; overflow:hidden; margin:16px 0 4px; box-shadow:0 1px 6px rgba(20,30,50,.12);}
+  .m-announce{font-size:11.5px; text-align:center; padding:7px; font-weight:600;}
+  .m-nav{display:flex; justify-content:space-between; align-items:center; padding:12px 20px; font-size:13px;}
+  .m-nav .m-logo{font-weight:800; font-size:15px;}
+  .m-nav .m-links{display:flex; gap:14px; font-size:12px; opacity:.8;}
+  .m-nav .m-cart{border-radius:16px; padding:5px 14px; font-weight:700; font-size:12px;}
+  .m-hero{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center; padding:30px 26px;}
+  .m-hero h4{font-size:22px; line-height:1.25; margin-bottom:8px;}
+  .m-hero .m-sub{font-size:12.5px; opacity:.75; margin-bottom:12px;}
+  .m-hero .m-visual{aspect-ratio:4/3.6; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:44px;}
+  .m-btn{display:inline-block; font-size:12.5px; font-weight:700; padding:9px 20px; border-radius:8px;}
+  .m-badges{display:flex; gap:10px; font-size:10.5px; font-weight:600; padding:9px 20px; flex-wrap:wrap;}
+  footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--sub); font-size:13px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>FeelCosy 主题样式库 — 4 种经竞品验证的风格方向</h1>
+  <p>参考两类对象：① Disposable Face Towels 品类内的优秀竞品（Clean Skin Club、Kalmer、JOUR &amp; NUIT、Seoul Cleanse…）；② 全网标杆 DTC 品牌（Aesop、Hims、Glossier、Huel、The Ordinary…）。每个方向附实时迷你效果图，选中后即可按对应规范重构原型。</p>
+  <div class="meta">2026-12-01 · 配套《装修执行蓝图》使用（蓝图管结构，本文档管皮肤）</div>
+</header>
+
+<h2>选型总览</h2>
+<table>
+  <tr><th>方向</th><th>一句话风格</th><th>参考品牌</th><th>适配 FeelCosy？</th></tr>
+  <tr><td>① 疗愈奶油系</td><td>大量留白 + 衬线大标题 + 莫兰迪色</td><td>Seoul Cleanse · Aesop · James Read</td><td>⭐⭐⭐⭐⭐ 最贴合品牌名与人群</td></tr>
+  <tr><td>② 临床科学系</td><td>白底 + 数据卡 + 医生背书 + 对比图</td><td>Clean Skin Club · Hims · Prospela</td><td>⭐⭐⭐⭐ 现有原型已接近；差异化弱</td></tr>
+  <tr><td>③ 大胆年轻系</td><td>高饱和撞色 + 大字报 + 圆角表情</td><td>Glow Recipe · Harry's · yesyou</td><td>⭐⭐⭐ 适合 TikTok 人群但显廉价风险</td></tr>
+  <tr><td>④ 高级编辑系</td><td>深色系 + 金点缀 + 杂志排版</td><td>REOME · JOUR &amp; NUIT · Le Visage</td><td>⭐⭐⭐ 溢价最高，需顶级摄影支撑</td></tr>
+</table>
+<p class="muted">四个方向的迷你效果图在下方卡片内直接可看。推荐组合见文末。</p>
+
+<!-- ① 疗愈奶油系 -->
+<div class="stylecard">
+  <div class="head" style="background:linear-gradient(135deg,#6b5b3e,#a08b5f)">
+    <div class="no">STYLE 01</div>
+    <h3>疗愈奶油系 — Healing Minimal</h3>
+  </div>
+  <div class="body">
+    <div class="mock" style="background:#faf7f0">
+      <div class="m-announce" style="background:#0b4a3f;color:#fff">Subscribe &amp; Save 20% · Free shipping over $30</div>
+      <div class="m-nav" style="background:#faf7f0">
+        <div class="m-logo" style="color:#0b4a3f; font-family:Georgia,serif">FeelCosy</div>
+        <div class="m-links" style="color:#4a5060"><span>Shop</span><span>About</span><span>Journal</span></div>
+        <div class="m-cart" style="background:#0b4a3f;color:#fff">Cart</div>
+      </div>
+      <div class="m-hero">
+        <div>
+          <h4 style="color:#0b4a3f; font-family:Georgia,serif">The softest pause in your day.</h4>
+          <div class="m-sub" style="color:#5a6070">Single-use face towels, woven from organic cotton. One fresh towel, every wash.</div>
+          <span class="m-btn" style="background:#0b4a3f;color:#fff">Shop the ritual — $16.99</span>
+        </div>
+        <div class="m-visual" style="background:#f0ead9">🌾🤍</div>
+      </div>
+      <div class="m-badges" style="background:#f5f1e8;color:#4a5060">🌿 GOTS Organic · 🤍 OEKO-TEX® · 💚 Compostable</div>
+    </div>
+    <h3>规范要点</h3>
+    <div class="swatch-row">
+      <div class="sw" style="background:#faf7f0;color:#5a6070">#FAF7F0 奶油底</div>
+      <div class="sw" style="background:#0b4a3f;color:#fff">#0B4A3F 墨绿</div>
+      <div class="sw" style="background:#f0ead9;color:#5a6070">#F0EAD9 沙色</div>
+      <div class="sw" style="background:#b8860b;color:#fff">#B8860B 点缀</div>
+    </div>
+    <div class="brands"><b>参考：</b>Seoul Cleanse（品类内）、Aesop、James Read、Korganization——"慢品牌"排版：衬线标题、超大留白、照片为呼吸感生活光、几乎不用促销贴片。</div>
+    <ul>
+      <li>字体：标题 Georgia/Cormorant 衬线 48-60px；正文 17px 系统字</li>
+      <li>布局：单栏窄版（720px），产品居中，每屏只有一个动作</li>
+      <li>动效：几乎没有；滚动淡入是唯一动效</li>
+    </ul>
+    <div class="rec verdict"><b>适配度 ⭐⭐⭐⭐⭐：</b>FeelCosy 品牌名自带"舒适"语义，与疗愈系天然契合；敏感肌人群与"仪式感"定位完全匹配。风险：对摄影质量要求最高——生活光摄影不行就全盘垮。</div>
+  </div>
+</div>
+
+<!-- ② 临床科学系 -->
+<div class="stylecard">
+  <div class="head" style="background:linear-gradient(135deg,#12233d,#2c4a8a)">
+    <div class="no">STYLE 02</div>
+    <h3>临床科学系 — Clinical Science</h3>
+  </div>
+  <div class="body">
+    <div class="mock" style="background:#fff">
+      <div class="m-announce" style="background:#1a5c9e;color:#fff"> clinically shown to support your skin barrier · 60-Day Guarantee</div>
+      <div class="m-nav" style="background:#fff">
+        <div class="m-logo" style="color:#12233d">FeelCosy</div>
+        <div class="m-links" style="color:#4a5060"><span>Shop</span><span>Science</span><span>Reviews</span></div>
+        <div class="m-cart" style="background:#1a5c9e;color:#fff">Cart</div>
+      </div>
+      <div class="m-hero">
+        <div>
+          <h4 style="color:#12233d">Clean towels. Clinically shown to calm your skin.</h4>
+          <div class="m-sub" style="color:#5a6070">93% saw less oiliness · 83% saw less redness in a 6-week study</div>
+          <span class="m-btn" style="background:#1a5c9e;color:#fff">Get Started — $16.99</span>
+        </div>
+        <div class="m-visual" style="background:#eef4fb">� 과📋📊</div>
+      </div>
+      <div class="m-badges" style="background:#f0f5fb;color:#3a4a6b"> 과📊 Clinical Study · 🧪 Third-Party Tested · 🇺🇸 Derm-Approved · ✔️ 60-Day Guarantee</div>
+    </div>
+    <h3>规范要点</h3>
+    <div class="swatch-row">
+      <div class="sw" style="background:#12233d;color:#fff">#12233D 藏蓝</div>
+      <div class="sw" style="background:#1a5c9e;color:#fff">#1A5C9E 科学蓝</div>
+      <div class="sw" style="background:#eef4fb;color:#3a4a6b">#EEF4FB 浅蓝底</div>
+      <div class="sw" style="background:#fff;color:#3a4a6b">#FFFFFF 白</div>
+    </div>
+    <div class="brands"><b>参考：</b>Clean Skin Club（品类内）、Hims &amp; Hers、Prospela、Curology——数据卡、进度条、人物白大褂背书、Before/After 滑块。</div>
+    <ul>
+      <li>字体：全无衬线（Inter/SF），标题加粗 40-48px；数据用超大号数字强调</li>
+      <li>布局：全宽多屏长页，每屏一个数据点；徽章行重复出现 3 次</li>
+      <li>前提：<b>必须有真实临床/检测数据</b>，否则这套皮肤是空中楼阁</li>
+    </ul>
+    <div class="rec verdict"><b>适配度 ⭐⭐⭐⭐：</b>转化导向最强（CSC 验证），但同质化也最重——品类里一半的站在用这个皮。前提是先花钱做第三方功效测试。</div>
+  </div>
+</div>
+
+<!-- ③ 大胆年轻系 -->
+<div class="stylecard">
+  <div class="head" style="background:linear-gradient(135deg,#5b1a6e,#a03cae)">
+    <div class="no">STYLE 03</div>
+    <h3>大胆年轻系 — Bold &amp; Playful</h3>
+  </div>
+  <div class="body">
+    <div class="mock" style="background:#2a0a3d">
+      <div class="m-announce" style="background:#ffd98a;color:#2a0a3d">BLACK FRIDAY: Buy 2 Get 1 Free �🎁</div>
+      <div class="m-nav" style="background:#2a0a3d">
+        <div class="m-logo" style="color:#ffd98a">feelcosy</div>
+        <div class="m-links" style="color:#e0d0f0"><span>shop</span><span>viral</span><span>tiktok</span></div>
+        <div class="m-cart" style="background:#ffd98a;color:#2a0a3d">Cart</div>
+      </div>
+      <div class="m-hero">
+        <div>
+          <h4 style="color:#fff">your face towel is <span style="color:#ffd98a">gross.</span> let's fix that 💅</h4>
+          <div class="m-sub" style="color:#c9b8e8">50K+ 5-star reviews · as seen on your fyp</div>
+          <span class="m-btn" style="background:#ffd98a;color:#2a0a3d">shop the viral towel →</span>
+        </div>
+        <div class="m-visual" style="background:#4a1a6e">� Jensen🧼💜</div>
+      </div>
+      <div class="m-badges" style="background:#3d1058;color:#e0d0f0">😌 50M+ TikTok views · 🌱 plant-based · 😉 30-day guarantee</div>
+    </div>
+    <h3>规范要点</h3>
+    <div class="swatch-row">
+      <div class="sw" style="background:#2a0a3d;color:#fff">#2A0A3D 深紫</div>
+      <div class="sw" style="background:#ffd98a;color:#2a0a3d">#FFD98A 亮黄</div>
+      <div class="sw" style="background:#4a1a6e;color:#fff">#4A1A6E 中紫</div>
+      <div class="sw" style="background:#fff;color:#2a0a3d">#FFFFFF 白</div>
+    </div>
+    <div class="brands"><b>参考：</b>yesyou（品类内）、Glow Recipe、Harry's、Starface——大字报、emoji 表情、TikTok 梗、倒计时、UGC 视频墙。</div>
+    <ul>
+      <li>字体：超粗几何无衬线（Archivo Black/Poppins），标题可带 emoji</li>
+      <li>布局：紧凑多屏，滚动节奏快，到处是 CTA</li>
+      <li>风险：显廉价；与"疗愈/有机"定位冲突，二选一</li>
+    </ul>
+    <div class="rec verdict"><b>适配度 ⭐⭐⭐：</b>适合把 TikTok Shop 流量导官网的场景（人群重叠最高）；但与 FeelCosy 名字的"舒适"语义有张力。若走此路线建议开副线产品名。</div>
+  </div>
+</div>
+
+<!-- ④ 高级编辑系 -->
+<div class="stylecard">
+  <div class="head" style="background:linear-gradient(135deg,#1a1a1a,#3d3d3d)">
+    <div class="no">STYLE 04</div>
+    <h3>高级编辑系 — Editorial Premium</h3>
+  </div>
+  <div class="body">
+    <div class="mock" style="background:#141414">
+      <div class="m-announce" style="background:#c9a86a;color:#141414;font-weight:700">The Ritual Collection — now shipping worldwide</div>
+      <div class="m-nav" style="background:#141414">
+        <div class="m-logo" style="color:#c9a86a; font-family:Georgia,serif; letter-spacing:2px">FEELCOSY</div>
+        <div class="m-links" style="color:#8a8a8a"><span>Collection</span><span>Ritual</span><span>Journal</span></div>
+        <div class="m-cart" style="background:#c9a86a;color:#141414">Cart</div>
+      </div>
+      <div class="m-hero">
+        <div>
+          <h4 style="color:#f5f0e8; font-family:Georgia,serif">The Ritual, refined.</h4>
+          <div class="m-sub" style="color:#9a9a9a">Single-use cotton towels, engineered for the last step of your routine. Presented in gold-foil box.</div>
+          <span class="m-btn" style="background:#c9a86a;color:#141414">Discover the Collection</span>
+        </div>
+        <div class="m-visual" style="background:#1e1e1e; border:1px solid #3d3d3d">🖤🧼</div>
+      </div>
+      <div class="m-badges" style="background:#0d0d0d;color:#8a8a8a"> 🧼 OEKO-TEX® · 💛 GOTS Organic · 🌍 Carbon-Neutral Shipping</div>
+    </div>
+    <h3>规范要点</h3>
+    <div class="swatch-row">
+      <div class="sw" style="background:#141414;color:#c9a86a">#141414 炭黑</div>
+      <div class="sw" style="background:#c9a86a;color:#141414">#C9A86A 香槟金</div>
+      <div class="sw" style="background:#f5f0e8;color:#5a6070">#F5F0E8 象牙</div>
+      <div class="sw" style="background:#8a8a8a;color:#fff">#8A8A8A 灰</div>
+    </div>
+    <div class="brands"><b>参考：</b>REOME（Sephora $35 毛巾，品类价格天花板）、JOUR &amp; NUIT 金箔盒、Le Visage、Aesop——杂志级排版、超大衬线、非对称构图、克制的金色点缀。</div>
+    <ul>
+      <li>字体：标题 Didot/Playfair 衬线 60px+，字距拉开；正文极简</li>
+      <li>布局：非对称、大图沉浸式、每屏一句诗式文案</li>
+      <li>前提：<b>摄影必须是杂志级</b>——这条路线 80% 的效果在图上</li>
+    </ul>
+    <div class="rec verdict"><b>适配度 ⭐⭐⭐：</b>溢价能力最强（REOME $35/张就是这条路），但摄影与包装投入大；适合品牌第二阶段升级，不建议冷启动期用。</div>
+  </div>
+</div>
+
+<h2>选型建议与推荐组合</h2>
+<div class="rec">
+  <b>分阶段路线（推荐）：</b>冷启动期用 <b>Style 01 疗愈奶油系</b>上线（摄影门槛最低、与品牌名最契合、与 CSC 的临床蓝形成视觉差异）；起量后若数据支持（退货率低、复购高），第二阶段升级 <b>Style 04 高级编辑系</b>拉溢价；<b>Style 02 临床科学系</b>的信任模块（数据卡、检测报告图）可以跨风格穿插在任何一个皮肤里。
+</div>
+<ul>
+  <li><b>跨风格通吃的通用件</b>（无论选哪个方向都保留）：信任徽章行、社证滚动墙、30-60 天退款大字区、TL;DR 摘要条、免邮进度条——这些是结构层（见《装修执行蓝图》），皮肤层只管颜色字体摄影。</li>
+  <li><b>决策最快路径</b>：如果 2 周内拿不到高质量生活光摄影，选 Style 02（白底棚拍容错率高）；拿得到，选 Style 01。</li>
+  <li><b>选中后</b>：把《装修执行蓝图》的所有模块直接套用所选风格变量（色板/字体/圆角/摄影规范）即可，模块顺序无需改动。</li>
+</ul>
+
+<footer>FeelCosy 主题样式库 · 配套《装修执行蓝图》（结构层）使用 · 2026-12-01</footer>
+
+</div>
+</body>
+</html>

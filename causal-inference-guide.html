@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>因果推断与实验科学 · 学习指南</title>
+<style>
+  :root{
+    --ink:#1f2430; --muted:#5b6472; --bg:#f7f8fa; --card:#ffffff;
+    --accent:#2b6cb0; --accent2:#805ad5; --warn:#c05621; --ok:#2f855a;
+    --line:#e2e8f0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
+  header.hero{background:linear-gradient(135deg,#1a365d 0%,#2b6cb0 60%,#805ad5 100%);
+       color:#fff;padding:56px 24px 40px;text-align:center}
+  header.hero h1{margin:0 0 10px;font-size:32px;letter-spacing:1px}
+  header.hero p{margin:0;opacity:.85;max-width:720px;margin-inline:auto}
+  .layout{display:flex;max-width:1600px;margin:0 auto;gap:36px;padding:28px 40px}
+  nav.toc{flex:0 0 260px;position:sticky;top:24px;align-self:flex-start;
+       background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px;
+       max-height:85vh;overflow:auto;box-shadow:0 2px 10px rgba(31,36,48,.06)}
+  nav.toc .toc-part{font-weight:800;font-size:12.5px;color:#fff;margin:12px 0 5px;
+       padding:5px 10px;border-radius:6px;letter-spacing:1.5px;
+       background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  nav.toc .toc-part:first-child{margin-top:0}
+  nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:6px;
+       font-size:13.5px;border-left:2px solid transparent;transition:all .15s}
+  nav.toc a:hover{background:#edf2f7;color:var(--accent);border-left-color:var(--accent);padding-left:14px}
+  main{flex:1;min-width:0}
+  .part{margin:36px 0 20px;padding:14px 24px;border-radius:10px;
+       background:linear-gradient(135deg,#ebf4ff,#f3e8ff);border:1px solid #d6e4ff}
+  .part .part-no{font-size:13px;font-weight:700;color:var(--accent2);letter-spacing:2px}
+  .part .part-title{font-size:20px;font-weight:800;color:#1a365d;margin-top:2px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+       padding:32px 40px;margin-bottom:24px;box-shadow:0 2px 10px rgba(31,36,48,.05)}
+  h2{font-size:24px;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:8px;margin-top:0}
+  h3{font-size:17px;color:var(--accent2);margin-bottom:6px}
+  blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--accent2);
+       background:#faf5ff;border-radius:0 8px 8px 0;color:#44337a}
+  .example{background:#f0fff4;border-left:4px solid var(--ok);padding:12px 18px;border-radius:0 8px 8px 0;margin:14px 0}
+  .example::before{content:"🌰 案例";font-weight:700;color:var(--ok);display:block;margin-bottom:4px;font-size:14px}
+  .pitfall{background:#fffaf0;border-left:4px solid var(--warn);padding:12px 18px;border-radius:0 8px 8px 0;margin:14px 0}
+  .pitfall::before{content:"⚠️ 常见误区 / 陷阱";font-weight:700;color:var(--warn);display:block;margin-bottom:4px;font-size:14px}
+  code,.formula{font-family:"SF Mono",Consolas,Menlo,monospace;background:#edf2f7;padding:2px 6px;border-radius:4px;font-size:14px}
+  pre{background:#1a2233;color:#e6edf3;padding:16px 20px;border-radius:10px;
+       overflow:auto;font-size:13.5px;line-height:1.6;margin:14px 0}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .formula{display:block;text-align:center;padding:12px;font-size:15px;margin:12px 0;background:#f6f8fb;border-radius:8px}
+  .formula code,.formula sub{background:none;padding:0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;color:var(--ink)}
+  ul{padding-left:22px}
+  .tag{display:inline-block;background:#ebf8ff;color:#2b6cb0;border-radius:12px;padding:2px 10px;font-size:12px;margin-right:6px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+  @media(max-width:860px){.layout{flex-direction:column}nav.toc{position:static;flex:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>因果推断与实验科学</h1>
+  <p>从"知道发生了什么"到"判断是什么造成了结果"——一份系统的学习指南</p>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <div class="toc-part">第一部分 · 理论基础</div>
+  <a href="#s1">1. 相关 ≠ 因果</a>
+  <a href="#s2">2. 因果推断的基本框架</a>
+  <a href="#s3">3. A/B 测试</a>
+  <a href="#s4">4. 随机对照实验（RCT）</a>
+  <a href="#s5">5. 混杂变量与选择偏差</a>
+  <div class="toc-part">第二部分 · 观测性方法</div>
+  <a href="#s6">6. 双重差分（DiD）</a>
+  <a href="#s7">7. 倾向得分匹配（PSM）</a>
+  <a href="#s8">8. 工具变量（IV）</a>
+  <div class="toc-part">第三部分 · 决策与实验闭环</div>
+  <a href="#s9">9. 贝叶斯决策与实验设计</a>
+  <a href="#s10">10. 方法速查与学习路线</a>
+  <div class="toc-part">第四部分 · 进阶与资源</div>
+  <a href="#s11">11. 进阶主题扩展</a>
+  <a href="#s21">21. 进阶专题：合成控制新方法</a>
+  <a href="#s22">22. 进阶专题：因果图实战</a>
+  <a href="#s23">23. 进阶专题：断点回归实战</a>
+  <a href="#s24">24. 进阶专题：双重机器学习 DML</a>
+  <a href="#s25">25. 进阶专题：敏感性与负控制</a>
+  <a href="#s26">26. 进阶专题：CUPED 方差缩减</a>
+  <a href="#s27">27. 进阶专题：异质效应与因果森林</a>
+  <a href="#s28">28. 进阶专题：事件研究与新 DiD</a>
+  <a href="#s29">29. 商业 A/B 测试经典案例集</a>
+  <a href="#s30">30. 行业案例：平台与市场实验</a>
+  <a href="#s31">31. 代码实战：DML 与因果森林</a>
+  <a href="#s12">12. 教程与课程资源</a>
+  <a href="#s13">13. 推荐书单</a>
+  <div class="toc-part">第五部分 · 案例与工具</div>
+  <a href="#s14">14. 经典案例精讲</a>
+  <a href="#s15">15. 可动手的案例教程</a>
+  <a href="#s16">16. 更多经典案例</a>
+  <a href="#s17">17. 工具与软件库速查</a>
+  <a href="#s18">18. 电商 A/B 测试落地手册</a>
+  <div class="toc-part">第六部分 · 速查手册</div>
+  <a href="#s19">19. 术语速查表</a>
+  <a href="#s20">20. 研究结论核查清单</a>
+</nav>
+
+<main>
+
+<div class="part"><div class="part-no">PART 1</div><div class="part-title">理论基础 —— 建立因果的思维方式</div></div>
+
+<!-- ============================================================= -->
+<section class="card" id="s1">
+<h2>1. 相关性 ≠ 因果性（Correlation ≠ Causation）</h2>
+
+<p>两个变量一起变化，并不意味着其中一个"导致"另一个。观测到的相关性 X 与 Y 之间，通常有三种可能的因果结构：</p>
+
+<table>
+  <tr><th>结构</th><th>含义</th><th>例子</th></tr>
+  <tr><td><b>X → Y</b></td><td>X 真的导致 Y</td><td>吸烟 → 肺癌</td></tr>
+  <tr><td><b>X ← Z → Y</b></td><td>存在共同原因（混杂）Z</td><td>冰淇淋销量与溺水人数同涨（共同原因：夏天）</td></tr>
+  <tr><td><b>X → Y 且 Y → X</b></td><td>互为因果 / 反向因果</td><td>焦虑与失眠互相加剧</td></tr>
+</table>
+
+<blockquote>
+<b>核心直觉：</b>"相关"只是数据中的一个统计事实；"因果"是一个关于<b>干预</b>（intervention）的断言——如果我主动改变 X，Y 会怎么变？统计学习只能回答前者，回答后者需要额外的假设、领域知识，或者真正的实验。
+</blockquote>
+
+<div class="pitfall">
+"辛普森悖论"是相关≠因果最著名的形态之一：分组内方向一致的相关，合并后可能完全反转。经典案例：伯克利大学录取率——整体看女性录取率更低，但分系别看大多数系里女性录取率反而更高，原因是女性更多申请了竞争激烈的系。<b>聚合数据会"说谎"，务必检查分层结构。</b>
+</div>
+
+<div class="example">
+<b>巧克力消费量 vs 诺贝尔奖</b>：跨国数据显示人均巧克力消费量与人均诺奖获得数高度相关（r ≈ 0.8）。但主动多吃巧克力并不会让国家多拿诺奖——真正的驱动因素是经济发展水平 / 科研投入，它同时推高了两者。
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>辛普森悖论的代数本质</b>：合并估计是分组估计的加权平均，权重取自每组的样本占比。当处理组的权重结构与分组变量相关（可随机化时不会发生），聚合关联可以取到分组方向之间的任何值甚至反号——这解释了为什么它总在"权重失衡"的观测数据中出现，而随机实验天然免疫；</li>
+  <li><b>因果之梯（Ladder of Causation）</b>：Pearl 把因果推理分三级——①关联（P(Y|X)，看数据即可）②干预（P(Y|do(X))，需要实验或因果图）③反事实（"如果当时没……会怎样"，需要结构因果模型）。相关性分析永远停留在第一级，而几乎所有业务问题（"如果我们降价会怎样"）都在第二级以上；</li>
+  <li><b>伪相关的经典机制</b>：除了共同原因，还有"随时间共同趋势"（两个都在增长的时间序列——冰销量与溺水）、"纯巧合"（高维数据里几乎总能找到相关，样本小、变量多时 p-hacking 必然"发现"关系）与"选择效应"（上一章的幸存者偏差）——判断相关性的来源，先问"数据是怎么被选进来的、时间上发生了什么"。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s2">
+<h2>2. 因果推断的基本框架</h2>
+
+<h3>2.1 潜在结果（Potential Outcomes, Neyman–Rubin 框架）</h3>
+<p>对每个个体 i，想象两个"潜在结果"：</p>
+<ul>
+  <li><code>Y_i(1)</code>：如果接受处理（treatment）会怎样；</li>
+  <li><code>Y_i(0)</code>：如果不接受处理会怎样。</li>
+</ul>
+<p>个体层面的因果效应是 <code>Y_i(1) − Y_i(0)</code>。问题是：任何时刻你只能观测到其中一个（<b>因果推断的根本难题</b>——"反事实不可观测"）。我们退而求其次，估计总体层面的：</p>
+<p class="formula">ATE（平均处理效应）= E[Y(1) − Y(0)]</p>
+
+<h3>2.2 因果图（DAG, Pearl 框架）</h3>
+<p>用有向无环图表达变量间的因果结构，三个基本结构：</p>
+<table>
+  <tr><th>结构</th><th>形态</th><th>含义</th></tr>
+  <tr><td>链 Chain</td><td>A → B → C</td><td>中介路径，A 通过 B 影响 C</td></tr>
+  <tr><td>叉 Fork</td><td>A ← B → C</td><td>B 是混杂变量，A 与 C 相关但无因果</td></tr>
+  <tr><td>对撞 Collider</td><td>A → B ← C</td><td>A 与 C 原本独立；<b>以 B 为条件时会产生虚假相关</b>（"选择偏差"的根源）</td></tr>
+</table>
+
+<blockquote>
+<b>后门准则（Back-door criterion）</b>：要想识别 X → Y 的因果效应，需要控制（condition on）一组变量，把所有从 X 到 Y 的"后门路径"（含指向 X 的箭头的路径）阻断。这就是"该控制什么变量"的形式化答案。
+</blockquote>
+
+<div class="pitfall">
+<b>控制对撞变量反而制造偏差。</b>对撞变量 B 的下游不要控制。例如：控制"入职后绩效"来研究"学历 → 薪资"，会把本来无关的学历与能力强行关联起来。判断"控制谁"靠因果图与领域知识，而不是无脑把所有变量丢进回归。
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>三者在"该不该控制"上的答案不同</b>：链（A→B→C）——控制 B 得 A 对 C 的<b>直接效应</b>，不控制得<b>总效应</b>（中介分析就在利用这一点）；叉——控制 B 是消除混杂的必要条件；对撞——<b>绝不</b>控制 B，也绝不控制 B 的任何后代（下游）变量，否则打开对撞路径制造伪相关；</li>
+  <li><b>do-算子与观测的区别</b>：P(Y|X=x) 是"看到 X=x 的条件下 Y 的分布"（X 由世界决定）；P(Y|do(X=x)) 是"强行把 X 设为 x 后 Y 的分布"（X 由你决定）。后门准则的本质，是把观测分布"重加权"成干预分布的一种计算方案；</li>
+  <li><b>结构因果模型（SCM）</b>：每条边背后是一个方程 X := f(父节点, 噪声)。SCM 比 DAG 更强——它还能回答反事实（第三层级），通过" abduction（由观测反推噪声）→ modification（替换方程）→ prediction（重新预测）"三步；这是《The Book of Why》的核心机制；</li>
+  <li><b>实践建议</b>：画 DAG 时把"数据可得性"与"因果结构"分开讨论——先画"如果都测得到，真实机制长什么样"，再标注哪些变量缺失。缺失的混杂决定你必须降级到 IV/DiD/敏感性分析，而不是假装它不存在。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s3">
+<h2>3. A/B 测试（A/B Testing）</h2>
+
+<p>A/B 测试是把用户随机分成两组，分别体验 A（对照）和 B（实验）版本，比较关键指标。它是互联网行业验证因果效应的标准工具。</p>
+
+<h3>3.1 为什么随机分组如此关键</h3>
+<p>随机化保证了"唯一系统性差异就是处理本身"，即两组在一切可观测与不可观测特征上同分布——这就同时消解了已知与<b>未知</b>混杂变量。这是 A/B 测试相对一切观测性方法的核心优势。</p>
+
+<h3>3.2 假设检验与两类错误</h3>
+<table>
+  <tr><th></th><th>真实无差异 (H₀ 真)</th><th>真实有差异 (H₀ 假)</th></tr>
+  <tr><td><b>判定有差异</b></td><td>第一类错误 α（假阳性）</td><td>正确（功效）</td></tr>
+  <tr><td><b>判定无差异</b></td><td>正确</td><td>第二类错误 β（假阴性）</td></tr>
+</table>
+<ul>
+  <li><b>显著性水平 α</b>：通常 0.05——犯假阳性错误的容忍度；</li>
+  <li><b>功效 (1−β)</b>：通常 ≥ 0.8——真实存在效应时能检测出来的概率；</li>
+  <li><b>最小可检测效应（MDE）</b>：实验设计时必须先想清楚"多小的提升值得发现"。</li>
+</ul>
+
+<h3>3.3 样本量计算（比例指标近似）</h3>
+<p class="formula">n/组 ≈ 2 · (z<sub>α/2</sub> + z<sub>β</sub>)² · p(1−p) / δ²</p>
+<p>其中 p 为基线转化率，δ 为期望的提升幅度。基线转化率 2%，希望检测到 10% 相对提升（δ=0.2%），α=0.05、功效 0.8 时，每组约需 4 万+样本。提升越小、基线越不确定，所需样本越多。</p>
+
+<h3>3.4 实践要点</h3>
+<ul>
+  <li><b>一次只动一个变量</b>（或使用多因子设计），否则无法归因；</li>
+  <li><b>不要提前偷看就停（peeking）</b>：反复检验会膨胀假阳性率；如需中途查看，用序贯检验或固定"检查节点"；</li>
+  <li><b>多重比较校正</b>：同时测 N 个指标/变体，假阳性必然上升（Bonferroni / Benjamini–Hochberg）；</li>
+  <li><b>SSR（样本比失衡）检测</b>：检查分组比例是否符合预期，排除埋点/缓存问题；</li>
+  <li><b>新奇效应与首因效应</b>：新功能短期内的波动不等于长期效果，可观察多周或做"只看新用户"的敏感性分析；</li>
+  <li><b>网络效应</b>：社交类产品中用户互相影响，个体随机化会低估效应，需簇随机化（按城市/群组分组）。</li>
+</ul>
+
+<div class="example">
+某电商把"满 99 减 10"设为 B 组，一周后转化率 +1.2%（p=0.03）就兴冲冲全量。但此时只收集了 40% 的目标样本量，且周中恰逢大促——大促对所有组都有影响，但未对齐时间窗。正确做法：预先计算运行时长，覆盖完整业务周期（含周末），到期再做决策。
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>偷看问题的量化</b>：若每个"检查点"都按 p&lt;0.05 停止，检查 5 次的实际假阳性率约 14%，10 次约 23%，随检查次数趋于 100%——这就是"必显著定律"。规范解法：alpha-spending（把 0.05 的假阳性预算分期花在预设检查点上）、Pocock 或 O'Brien-Fleming 边界、或贝叶斯序贯设计；</li>
+  <li><b>指标口径的陷阱</b>：转化率（比率指标）的方差比计数指标复杂——每组 "用户数 = 分母" 的独立性会被同一用户多次会话破坏。按用户聚合指标（每用户转化 0/1 或人均订单数）再检验，比按会话更稳；比率之比的推断可用 Delta 法；</li>
+  <li><b>随机化重访</b>：分层随机（按市场/新老用户先分层再随机）不改变无偏性，但能让推断更稳；连续实验（如 switchback）要用对应设计的方差估计；出现 SRM（样本比失衡）时先排查埋点与缓存，再考虑直接放弃该实验数据——失衡的分组无法事后修复；</li>
+  <li><b>文献与工具</b>：Kohavi 书的第 4、18 章（偷看与守护指标）；Evan Miller 的博客（样本量与序贯方法的经典科普）；常用平台内置的序贯检验（如 Statsig、GrowthBook）可以直接启用而无需自研。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s4">
+<h2>4. 随机对照实验（RCT，随机对照试验）</h2>
+
+<p>RCT 是因果推断的"金标准"，A/B 测试就是它在产品场景的形态。医学、发展经济学（Duflo、Banerjee、Kremer 的 2019 年诺奖工作）中广泛使用。</p>
+
+<h3>4.1 为什么随机化能识别因果</h3>
+<p>随机分配使得 <code>E[Y(0)|T=1] = E[Y(0)|T=0]</code>——两组的"如果都不处理"的结果期望相同。于是简单的组间差分就是无偏估计：</p>
+<p class="formula">E[Y|T=1] − E[Y|T=0] = E[Y(1)−Y(0)] = ATE</p>
+
+<h3>4.2 RCT 的威胁与应对</h3>
+<table>
+  <tr><th>威胁</th><th>说明</th><th>应对</th></tr>
+  <tr><td>不依从（non-compliance）</td><td>分到处理组却没接受处理</td><td>意向治疗分析（ITT，保守）或 CACE/LATE（见第 8 节 IV）</td></tr>
+  <tr><td>流失（attrition）</td><td>某组样本系统性退出</td><td>跟踪流失原因；流失机制非随机时按缺失数据处理</td></tr>
+  <tr><td>霍桑效应</td><td>被观察者因知道被观察而改变行为</td><td>盲法 / 假处理对照</td></tr>
+  <tr><td>溢出 / 干扰（spillover）</td><td>处理影响对照组</td><td>簇随机化、加大组间隔离</td></tr>
+  <tr><td>样本选择</td><td>志愿者实验，外部效度差</td><td>多场景复制；谨慎外推</td></tr>
+</table>
+
+<div class="pitfall">
+RCT 也不是万能的：贵、慢、可能有伦理限制（不能随机让人吸烟或失学）、外部效度有限（一个市场的结论未必迁移到另一个市场）。<b>当实验不可行时，就要靠观测性因果推断方法（第 6–8 节）。</b>
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>随机化的"形式化保证"到底强在哪</b>：它同时给出<b>内部效度</b>（组间可比）与推断的合法性（如 Fisher 精确检验只依赖分配随机性，不需要分布假设）。但随机化不自动给出"外部效度"——实验人群、场景、时点不同，结论可以完全不同；多个实验的"组合证据"比单个大实验更可迁移；</li>
+  <li><b>簇随机化的代价</b>：按城市/家庭/群组随机时，有效样本量不是总人数而是"设计效应 1+(m−1)ρ"折算后的量（m 为平均簇大小，ρ 为簇内相关）。忽略这一点会让标准误严重低估——这也是很多"显著"的簇随机结论不可信的原因；</li>
+  <li><b>ITT vs CACE 的选择逻辑</b>：政策问题是"提供处理"的效果 → ITT；机制问题是"接受处理"的效果 → CACE（需 IV 假设）。两者都报，比只报其一更诚实；</li>
+  <li><b>实验伦理与预注册</b>：任何涉及真实用户分配的实验都应有最小伤害评估（尤其涉及价格歧视类改动）；在clinicaltrials.gov式的注册库或内部系统预注册分析计划，是防止 p-hacking 的制度化手段（第 11.5 节）。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s5">
+<h2>5. 混杂变量与选择偏差</h2>
+
+<h3>5.1 混杂变量（Confounder）</h3>
+<p>同时影响"是否接受处理"和"结果"的变量，造成虚假相关：</p>
+<p class="formula">锻炼 D → 健康 Y，且 年龄 Z → 是否常锻炼、年龄 Z → 健康 Y</p>
+<p>不控制年龄，会高估（或低估）锻炼的因果效应。识别并控制混杂是观测性研究的核心功课。</p>
+
+<div class="example">
+"常喝红酒的人心脏更健康"？——常喝红酒的人往往收入更高、就医更规律、生活方式更健康。这些因素同时影响"是否喝红酒"与"心脏健康"，是典型混杂。不控制它们，酒类行业赞助的研究总能"发现"红酒有益。
+</div>
+
+<h3>5.2 选择偏差（Selection Bias）</h3>
+<p>样本进入分析的方式本身与结果相关，导致样本无法代表总体。最常见机制是<b>以对撞变量为条件</b>：</p>
+<ul>
+  <li><b>幸存者偏差</b>：二战轰炸机加装甲——只统计"飞回来"的飞机，弹孔都在非致命部位；真正致命的部位在坠毁的飞机上。<code>被击落</code>是对撞变量，只看幸存者就以它为条件了。</li>
+  <li><b> Berkson 偏差</b>：住院样本中两种疾病表现出相关，在总体中却无关——因为"同时患两种病的人更可能同时入院"。</li>
+  <li><b>互联网产品版</b>：只分析"活跃用户"的留存数据，而"是否活跃"同时受产品质量与用户粘性影响。</li>
+</ul>
+
+<h3>5.3 其他必须知道的偏差</h3>
+<table>
+  <tr><th>偏差</th><th>机制</th></tr>
+  <tr><td>辛普森悖论</td><td>聚合与分层的权重差异导致相关方向反转</td></tr>
+  <tr><td>回归向均值</td><td>极端值下次测量自然回归，误归因于"干预"</td></tr>
+  <tr><td>幸存者偏差</td><td>只观测到"活下来"的样本</td></tr>
+  <tr><td>反向因果</td><td>结果反过来影响"原因"（如：销量下滑→降价）</td></tr>
+  <tr><td>测量误差</td><td>代理变量有噪声，稀释或扭曲效应</td></tr>
+</table>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>混杂的三种"处理面"</b>：观测混杂 → 回归调整/PSM；不可观测但有时序结构 → DiD/前定变量；完全不可观测 → IV 或敏感性分析（第 25 章）。选型前的第一问永远是："混杂处于哪一层？"；</li>
+  <li><b>选择偏差 ≠ 混杂</b>：混杂是"影响分配的变量"，可以在图上画出来并（有时）调整；选择偏差是"样本进入分析的方式"造成的，常常<b>无法通过控制变量修复</b>（对撞路径打开后，控制更多变量只会更糟）。两者的修复策略截然不同——这也是为什么要先画 DAG；</li>
+  <li><b>回归向均值的免疫条件</b>：只有"基于前测极端性选择样本 + 前后比较"的设计才中招。有对照组的 RCT 双差分天然免疫；单组前后测（before-after）几乎必中招——这也是"干预后提升"类案例汇报的第一嫌疑；</li>
+  <li><b>偏差的"方向感"</b>：受过训练的分析师会先问"这个偏差把我们往哪个方向推？"——幸存者偏差通常高估收益、低估风险；选择进处理组的动机偏差通常高估处理效应。先验地判断方向，比事后补救更实用（Rosenbaum《Observation and Experiment》的核心方法论）。</li>
+</ul>
+</section>
+
+<div class="part"><div class="part-no">PART 2</div><div class="part-title">观测性方法 —— 当实验不可行时</div></div>
+
+<!-- ============================================================= -->
+<section class="card" id="s6">
+<h2>6. 双重差分（Difference-in-Differences, DiD）</h2>
+
+<h3>6.1 思想</h3>
+<p>当政策/干预只在某时间点作用于部分对象时，比较：<b>处理组前后的变化</b> 与 <b>对照组前后的变化</b>之差：</p>
+<p class="formula">DiD = (E[Y<sub>处理后</sub>|处理组] − E[Y<sub>处理前</sub>|处理组]) − (E[Y<sub>处理后</sub>|对照] − E[Y<sub>处理前</sub>|对照])</p>
+<p>时间差分消除了两组共同的时间趋势；组间差分消除了两组固定的水平差异；两者结合，消除的是"不随时间变化的组间差异"与"共同时间趋势"。</p>
+
+<h3>6.2 关键假设：平行趋势（Parallel Trends）</h3>
+<blockquote>
+若没有干预，处理组与对照组的指标会沿着<b>平行的趋势</b>演化。这是 DiD 的命门，只能靠"处理前多期数据"来检验和论证，无法直接证真。
+</blockquote>
+
+<h3>6.3 实践要点</h3>
+<ul>
+  <li><b>事件研究图（event study）</b>：以处理时点为 0，画出各期系数——处理前系数应接近 0（检验平行趋势），处理后系数即动态效应；</li>
+  <li><b>多期 staggered 采用的陷阱</b>：不同单位不同时点接受处理时，经典双向固定效应（TWFE）估计可能被"已处理当对照"污染。使用 Goodman-Bacon 分解诊断，并考虑 Callaway–Sant'Anna、Sun–Abraham 等新估计量；</li>
+  <li><b>序列相关</b>：标准误需在组/实体层面聚类，否则严重低估不确定性（Bertrand, Duflo & Mullainathan 2004）。</li>
+</ul>
+
+<div class="example">
+某市 2024 年提高最低工资。比较该市失业率变化（+1%）与其他城市（+0.5%），估计政策效应 = 1% − 0.5% = +0.5%。前提：该市若未提最低工资，失业率会与对照城市同步变化——用政策前多年的失业率走势来论证。
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>不止一种"平行"</b>：水平平行（两组差距恒定）时 DiD 直接可用；仅趋势平行（斜率同、水平异）时需加单位固定效应，且要小心"Ashenfelter 均值回落"——处理前指标恰好处于低谷（如培训者的收入先降后升）会让 DiD 系统性高估政策效果，务必检查处理前的动态；</li>
+  <li><b>协变量调整的时点</b>：协变量应是<b>前定的</b>（处理前测得）。控制处理后的协变量会把总效应拆成直接+间接，甚至引入对撞偏差（第 22 章）；若想分解机制，用中介分析而非直接控制；</li>
+  <li><b>推断层</b>：处理单位少（如只有几个城市被处理）时，常规聚类标准误不可靠，应换用随机化推断（permutation）或 wild cluster bootstrap；</li>
+  <li><b>合成 DiD 的取舍</b>：处理单位多、共同冲击强 → 经典 DiD/TWFE 够用；处理单位少、需要拟合轨迹 → SDID/合成控制；两法都跑、动态路径互证，是当前实践的标准配置。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s7">
+<h2>7. 倾向得分（Propensity Score）</h2>
+
+<h3>7.1 定义与核心定理</h3>
+<p class="formula">e(x) = P(T = 1 | X = x)　（在协变量 X 条件下接受处理的概率）</p>
+<blockquote>
+<b>Rosenbaum–Rubin 定理：</b>在"条件可忽略"（无未观测混杂）与重叠（overlap，每人都有概率接受处理）假设下，以 e(x) 为条件/加权，处理与潜在结果独立。换言之，<b>在一个标量上调整就能像做了"伪随机化"</b>。
+</blockquote>
+
+<h3>7.2 使用方式</h3>
+<table>
+  <tr><th>方法</th><th>做法</th><th>特点</th></tr>
+  <tr><td>匹配（PSM）</td><td>给处理组找得分相近的对照组（近邻/卡尺）</td><td>直观；丢弃样本，质量取决于重叠度</td></tr>
+  <tr><td>加权（IPW）</td><td>按 1/e(x)、1/(1−e(x)) 加权构造伪总体</td><td>保留全部样本；极端权重敏感</td></tr>
+  <tr><td>分层</td><td>按得分分桶，桶内比较</td><td>简单；桶数与粒度权衡</td></tr>
+  <tr><td>回归调整</td><td>把 e(x) 或 X 作为协变量放进回归</td><td>常与上面方法结合（双重稳健见下）</td></tr>
+</table>
+
+<h3>7.3 假设与诊断</h3>
+<ul>
+  <li><b>条件可忽略（unconfoundedness）</b>：控制 X 后，处理分配与潜在结果独立——<b>不可直接检验</b>，只能靠领域知识论证"重要的混杂都被观测到了"；</li>
+  <li><b>重叠</b>：画出两组得分的共同支撑区，得分极端重合的区域直接删掉；</li>
+  <li><b>平衡性检验</b>：加权/匹配后各协变量在两组间应标准化差异 |SMD| &lt; 0.1；</li>
+  <li><b>双重稳健（Doubly Robust）</b>：结果模型 + 倾向得分模型，两个只要一个正确，估计就一致。现代方法在此基础上叠加机器学习（双重机器学习 DML）。近年还可用回归树/梯度提升直接估 CATE（个体异质效应）。</li>
+</ul>
+
+<div class="pitfall">
+倾向得分只能处理<b>可观测</b>混杂。如果"是否吃保健品"由未观测的健康意识决定，而健康意识又影响结果，PSM 再花哨也救不回来。这是它与 RCT 的本质差距：<b>随机化连未观测混杂都消除，PSM 只能消除已观测的。</b>
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>匹配的"几何"细节</b>：近邻匹配要配卡尺（caliper，常取 0.25×得分标准误）；是否放回、是否共用对照组个体都会改变估计对象（ATT vs ATE）；马氏距离匹配/粗化精确匹配（CEM）则在多维协变量上直接操作，不经过得分这一"降维瓶颈"；</li>
+  <li><b>倾向得分的双重角色</b>：它既是"平衡工具"（用于匹配/加权），也是"诊断工具"——把 e(x) 按处理组分箱画图，重叠薄弱区域一目了然；极端倾向得分的个体（如 e>0.95）几乎无对照可比，剪掉它们常常让两组估计更接近；</li>
+  <li><b>为什么匹配后还要跑回归</b>：匹配只保证协变量分布近似平衡，残存的失衡与机会不平衡由匹配后回归（加权/带协变量）进一步修正——"匹配做平衡，回归做推断"是更稳的两步走；</li>
+  <li><b> observational 版的"实验再设计"思维</b>：与其在坏数据上精调匹配算法，不如先问"哪个人群的重叠最好、混杂最弱"，主动收缩分析人群（类似 ATC/ATO 目标人群加权）——好的观测研究是"设计"出来的，不是"算"出来的（Rosenbaum 的核心主张）。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s8">
+<h2>8. 工具变量（Instrumental Variables, IV）</h2>
+
+<h3>8.1 思想</h3>
+<p>当存在<b>未观测混杂</b>（处理与结果被不可观测因素共同影响）时，DiD、PSM 都失效。IV 的思路：找一个只通过"处理"影响结果的<b>外部变量 Z</b>，借用它的"准随机变异"来识别因果效应。</p>
+<p class="formula">Z（工具）→ T（处理）→ Y（结果）　　（Z 与混杂 U 无关）</p>
+
+<h3>8.2 两个核心假设</h3>
+<table>
+  <tr><th>假设</th><th>含义</th></tr>
+  <tr><td><b>相关性</b></td><td>Z 与 T 显著相关（可检验，弱工具会导致估计极不可靠）</td></tr>
+  <tr><td><b>排他性约束（exclusion restriction）</b></td><td>Z 只能通过 T 影响 Y，无直接路径（<b>不可检验</b>，靠论证）</td></tr>
+</table>
+<p>最经典估计量是两阶段最小二乘（2SLS）：</p>
+<p class="formula">第一阶段：T ~ Z；第二阶段：Y ~ T̂　　IV 估计量 = Cov(Z,Y)/Cov(Z,T)</p>
+
+<h3>8.3 经典例子：LATE</h3>
+<div class="example">
+<b>Draft 抽签与越战服役对收入的影响（Angrist 1990）</b>：抽签号近乎随机，且只能通过"是否被征召服役"影响之后的收入。IV 估计出的是 <b>LATE</b>——"依从者（compliers）"的平均效应：仅对那些"因抽签而改变行为"的人有效，不能直接推广到全员（这就是 IV 估计的异质性局限）。
+</div>
+<p>互联网中的"意外实验"也是 IV：推荐算法灰度带来的曝光量波动（Z）→ 内容消费（T）→ 留存（Y），只要灰度不影响留存的其它路径，就构成合法工具。</p>
+
+<div class="pitfall">
+弱工具变量（Z 与 T 只有一点点相关）会让 2SLS 偏向于 OLS、标准误爆炸；而排他性约束一旦被挑战（Z 还通过其它渠道影响 Y），整个估计作废。<b>IV 论文的一半篇幅都在为这两条假设辩护。</b>
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>弱工具的诊断与药方</b>：第一阶段 F 统计量（旧规则 &gt;10）只是起点；现代做法报告有效的 F（effective F，<code>linearmodels</code>/<code>ivreg2</code> 自动输出），并用 Anderson-Rubin 检验做"弱工具下仍有效"的推断——AR 检验在弱工具下保持正确规模，是审稿人认可的最后防线；</li>
+  <li><b>LATE 的"单调性"假设</b>：IV 除排他性外还要求"没有人的处理状态因工具而反向改变"（单调性）。违反它（如抽签让一些本会志愿入伍的人反而免役）会让 2SLS 混入正负效应的混合物，解释失效；</li>
+  <li><b>异质性效应下的解释边界</b>：不同子人群的依从率与效应不同 → 各自的 LATE 不同 → "IV 估计对谁有效"取决于工具把谁推向了处理。报告时明确依从人群画像，比只报系数更有价值；</li>
+  <li><b>工具的三种来源谱系</b>：①真随机（抽签、法官轮换）②制度规则（入学年龄截止日、疾病诊断阈值→衔接 RDD）③价格/供给冲击（距离、政策变化）。来源越靠前，排他性越好辩护（回忆第 16 章的"谁分配的"检验表）。</li>
+</ul>
+</section>
+
+<div class="part"><div class="part-no">PART 3</div><div class="part-title">决策与实验闭环 —— 从统计结果到业务行动</div></div>
+
+<!-- ============================================================= -->
+<section class="card" id="s9">
+<h2>9. 贝叶斯决策与实验设计</h2>
+
+<h3>9.1 贝叶斯世界观</h3>
+<p>频率学派把参数视为固定未知量，用 p 值做拒绝；贝叶斯学派把<b>不确定性本身建模为概率分布</b>：</p>
+<p class="formula">P(参数 | 数据) ∝ P(数据 | 参数) · P(参数)　（似然 × 先验）</p>
+<p>后验分布直接回答"给定数据，效应有多大概率是多少"，可用于决策而非仅检验。</p>
+
+<h3>9.2 贝叶斯决策：优化期望损失</h3>
+<blockquote>
+<b>决策规则</b>：选择使<b>期望损失（或期望效用）</b>最大的行动，期望按后验分布计算。业务问题从来不是"p&lt;0.05 与否"，而是"全量上线的期望收益 vs 继续实验的机会成本"。
+</blockquote>
+<div class="example">
+估算 B 版转化率提升的后验分布：P(提升&gt;0)=96%，P(提升&gt;0.5%)=70%。若全量上行的收益大、下行风险小，即使未达 0.05 的"显著性"，期望损失计算也可能支持立即全量。<b>贝叶斯把"统计显著性"换成"业务上的期望价值"。</b>
+</div>
+
+<h3>9.3 贝叶斯在实验设计中的武器</h3>
+<ul>
+  <li><b>先验是杠杆</b>：把历史实验、领域知识编码为先验，小样本也能有合理推断（同时警惕先验主导数据）；</li>
+  <li><b>序贯分析 / 持续监控</b>：贝叶斯框架下可以边看边算后验，自然处理 peeking 问题（对比频率派需专门方法如 alpha-spending）；</li>
+  <li><b>多臂老虎机（MAB）与 Thompson 采样</b>：流量分配从"均分两组"变成"按后验最优概率动态加权"，探索与利用（exploration / exploitation）平衡，在推荐、竞价等场景大幅减少机会成本；</li>
+  <li><b>先验成功率与后验可解释性</b>：直接向业务方传达"P(B 更好 = 96%，预期提升区间 [0.2%, 1.4%])"。</li>
+</ul>
+
+<h3>9.4 实验设计的完整闭环</h3>
+<table>
+  <tr><th>阶段</th><th>关键动作</th></tr>
+  <tr><td>① 假设</td><td>明确因果机制：为什么这个改动会带来这个结果（先有 DAG/逻辑，再上实验）</td></tr>
+  <tr><td>② 度量</td><td>选择北极星指标与护栏指标（guardrail），警惕代理指标被"作弊"</td></tr>
+  <tr><td>③ 设计</td><td>样本量 / MDE / 随机化单位 / 运行时长（覆盖完整周期）</td></tr>
+  <tr><td>④ 运行</td><td>SSR 检查、护栏监控、不中途乱停</td></tr>
+  <tr><td>⑤ 分析</td><td>按预设计划分析；异质性分析用新样本验证，避免 p-hacking</td></tr>
+  <tr><td>⑥ 决策</td><td>结合效应大小、成本、风险做期望价值判断（贝叶斯思维）</td></tr>
+</table>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>先验的"作用力"公式</b>：后验 = 数据与先验的精度加权。样本越大，先验越被稀释（这是贝叶斯方法的自我保护）；但样本小 + 先验强 = 先验主导结论。工程上常用的弱信息先验（如 Normal(0, 10)）把主导权交给数据，是安全默认；</li>
+  <li><b>两个贝叶斯特有的概念</b>：①<b>后验预测检查</b>——用拟合出的模型生成新数据对比观测，若生成数据"长得不像"真数据，模型本身可疑（先验/似然都可能错）；②<b>shrinkage</b>——多实验/多层次下，部分池化自动把极端估计往均值拉，天然对抗"挑最显著的报"；</li>
+  <li><b>多臂老虎机的成本账</b>：MAB 的机会成本 = 用次优臂的时间 × 效应差。效应差大、流量贵（如竞价）→ 激进探索衰减；效应差小、还要学习异质性 → 保留 A/B 骨架更稳。Thompson 采样按"当前最优后验概率"分配流量，是两者间的通用折中；</li>
+  <li><b>实践入口</b>：PyMC / Bambi（贝叶斯建模）、CausalPy（准实验的贝叶斯实现，第 17 章）、Google 的 <code>CausalImpact</code>（时间序列干预）——三者覆盖了业务里 90% 的贝叶斯场景。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s10">
+<h2>10. 方法速查表与学习路线</h2>
+
+<h3>10.1 一张表选对方法</h3>
+<table>
+  <tr><th>方法</th><th>适用场景</th><th>核心假设</th><th>识别的效应</th></tr>
+  <tr><td>A/B 测试 / RCT</td><td>能随机分配</td><td>随机化成立、无干扰</td><td>ATE</td></tr>
+  <tr><td>DiD</td><td>有干预前后 × 两组数据</td><td>平行趋势</td><td>ATT（处理组效应）</td></tr>
+  <tr><td>倾向得分</td><td>混杂可观测、数据充分</td><td>条件可忽略 + 重叠</td><td>ATE / ATT</td></tr>
+  <tr><td>工具变量</td><td>存在未观测混杂 + 合法工具</td><td>相关性 + 排他性</td><td>LATE（依从者）</td></tr>
+  <tr><td>贝叶斯决策/MAB</td><td>需要边实验边决策、流量昂贵</td><td>先验设定合理</td><td>后验分布 → 期望价值</td></tr>
+</table>
+
+<h3>10.2 学习路线建议</h3>
+<ol>
+  <li><b>入门</b>：《为什么》（The Book of Why, Pearl）——建立因果图直觉；</li>
+  <li><b>系统教材</b>：Scott Cunningham《Causal Inference: The Mixtape》（有 R 代码，免费在线）；Joshua Angrist《Mostly Harmless Econometrics》；</li>
+  <li><b>实验方向</b>：Kohavi 等《Trustworthy Online Controlled Experiments》——A/B 测试工程实践圣经；</li>
+  <li><b>上手实践</b>：Python <code>DoWhy</code> / <code>EconML</code> / <code>causalml</code>（Uber）库；R 的 <code>MatchIt</code> / <code>fixest</code> / <code>AER</code>；</li>
+  <li><b>进阶</b>：双重机器学习（DML, Chernozhukov）、异质处理效应（CATE/元学习器）、合成控制法（Synthetic Control）。</li>
+</ol>
+
+<blockquote>
+<b>一句话总结</b>：能做实验就做实验（金标准）；不能做实验，就用领域知识画出因果图，再选 DiD / PSM / IV 中假设最站得住的那个；最终用贝叶斯决策把统计结果转化为业务行动。<b>因果推断的价值不在公式，而在"我们对假设有多诚实"。</b>
+</blockquote>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>表的纵向读法</b>：按"数据结构"再过一遍——单期两组（RCT/PSM）→ 前后两组（DiD）→ 断点结构（RDD）→ 单位×时期面板（SC/SDID）→ 有外部随机源（IV）→ 流量动态分配（MAB）。<b>先认数据结构，再认方法</b>，可以避免"拿锤子找钉子"；</li>
+  <li><b>效应类型的对齐</b>：ATE（全员）/ ATT（处理组）/ LATE（依从者）/ 断点局部（RDD）——不同方法给的对象不同，跨研究比较前先对齐"效应的身份"，否则是在比较不同东西；</li>
+  <li><b>假设强度的相对排序</b>（大致从强到弱）：RCT 随机化 &lt; RDD 局部随机化 &lt; DiD 平行趋势 &lt; PSM 条件可忽略 &lt; IV 排他性（假设强弱与数据结构有关，非绝对）——排序帮助你在"能跑的方法"里挑假设最可辩护的；</li>
+  <li><b>学习路线的实践注脚</b>：Mixtape 配 R/Stata，Brave and True 配 Python——按你主力语言二选一通读即可；Kohavi 一书独立于语言，做 A/B 的必读。进阶顺序建议：先 DML/因果森林（就业与业务价值最高），再 SC/新 DiD（学术前沿）。</li>
+</ul>
+
+<h3>13.4 补充：更多免费开放教材</h3>
+<table>
+  <tr><th>书</th><th>作者</th><th>特点</th></tr>
+  <tr><td>《Applied Causal Inference Powered by ML and AI》(2024)</td><td>Chernozhukov, Hansen, Kallus, Spindler & Syrgkanis</td><td>DML 原班人马的开放教材，ML 因果推断最权威的一本，免费 PDF</td></tr>
+  <tr><td>《The Effect: An Introduction to Research Design and Causality》</td><td>Nick Huntington-Klein</td><td>研究设计视角，语言最平易近人，配套全套 YouTube 讲课，有条件的初学者首选</td></tr>
+  <tr><td>《A First Course in Causal Inference》(2023)</td><td>Peng Ding（UC Berkeley）</td><td>潜在结果框架的紧凑严格教材，统计系研究生友好，免费 PDF</td></tr>
+  <tr><td>《Causal Inference in Statistics: A Primer》(2016)</td><td>Pearl, Glymour & Jewell</td><td>仅 120 余页的图模型入门小册子，读《Causality》前的垫脚石</td></tr>
+  <tr><td>《Elements of Causal Inference》(2017)</td><td>Peters, Janzing & Schölkopf</td><td>因果发现与 ML 视角，免费下载，配套 Jonas Peters 的四部曲讲座</td></tr>
+  <tr><td>《Causal Inference for Statistics, Social, and Biomedical Sciences》(2015)</td><td>Imbens & Rubin</td><td>潜在结果框架的百科全书式参考书，查证用而非通读</td></tr>
+</table>
+
+<h3>13.5 补充：Python/商业实践与中文书单</h3>
+<table>
+  <tr><th>书</th><th>作者</th><th>特点</th></tr>
+  <tr><td>《Causal Inference in Python》</td><td>Matheus Facure（2023，O'Reilly）</td><td>"Brave and True"作者的正式出版版，Python 实战向首选</td></tr>
+  <tr><td>《Causal Inference and Discovery in Python》</td><td>Aleksander Molak（2023, Packt）</td><td>因果发现 + DoWhy/Py-Causal 工具链实战，ML 背景友好</td></tr>
+  <tr><td>《Causal Factor Investing》(2023)</td><td>Marcos López de Prado</td><td>金融量化视角：因子投资中的伪相关与因果检验</td></tr>
+  <tr><td>《原因与结果的经济学》</td><td>中室牧子 & 津川友介</td><td>零公式讲"反事实思维"，日文畅销书有中文版，纯新手第一本</td></tr>
+  <tr><td>《数据分析的力：因果推论》／《岩波数据科学 Vol.3》</td><td>（日文）安井孝亙等</td><td>日文圈系统入门书，"岩波 Vol.3"是国内读者易得的繁体/影印版</td></tr>
+  <tr><td>《统计的因果推断：模型·推论·推测》中文版</td><td>Judea Pearl（黑木郁男译）</td><td>Pearl《Causality》的日译本体系，中文读者可作图模型理论进阶</td></tr>
+</table>
+
+<h3>13.6 补充：精选论文与综述（书单的"论文层"）</h3>
+<ul>
+  <li><b>Cinelli, Forney & Pearl (2022)</b>《A Crash Course in Good and Bad Controls》——用图例把"该控制谁"讲成 24 页的看图课，第 22 章的最佳配套；</li>
+  <li><b>Roth et al. (2023)</b>《What's Trending in Difference-in-Differences》——新 DiD 的活地图（jошнот分享页持续更新）；</li>
+  <li><b>Bojinov & Gupta (2022)</b>《The Case for a Guardianship Model》/ Kohavi 等的 KDD 综述——实验文化与平台治理；</li>
+  <li><b>awesome-causal-learning / awesome-causal-inference（GitHub）</b>——按主题（异质效应、敏感性、面板数据）分类的论文清单，保持前沿跟踪；</li>
+  <li><b>Imbens (2021)</b>《Statistical Significance, p-Values, and the Reporting of Uncertainty》——与第 20 章核查清单互补的"如何报告不确定性"。</li>
+</ul>
+</section>
+
+<div class="part"><div class="part-no">PART 4</div><div class="part-title">进阶与资源 —— 深入方法前沿与学习材料</div></div>
+
+<!-- ============================================================= -->
+<section class="card" id="s11">
+<h2>11. 进阶主题扩展</h2>
+
+<h3>11.1 合成控制法（Synthetic Control）</h3>
+<p>当"处理组"只有一个单位（某个国家/城市/公司）时，找不到天然对照组。合成控制的思路：用一组未受处理的单位<b>加权组合</b>出一个"反事实的自己"——权重按处理前数据拟合，使合成体的前期走势尽量贴合真实个体，处理后的偏离即政策效应。经典案例：加州烟草控制法案（Abadie & Gardeazabal 2003）、德国统一对东德经济的影响。</p>
+
+<h3>11.2 断点回归（Regression Discontinuity, RDD）</h3>
+<p>当处理由某个连续变量的阈值决定（考分过线才能上学、信用分高于某值才批贷款），阈值附近的个体"几乎相同"，可视为准随机实验：</p>
+<p class="formula">比较 <code>score = cutoff ± ε</code> 两侧的结果差异，即为局部因果效应（仅适用于阈值附近人群）。</p>
+<p>诊断方法：McCrary 密度检验（检查是否有人为操纵阈值）、协变量在断点处的平衡性。有效性高，被认为是"仅次于 RCT 的可信设计"。</p>
+
+<h3>11.3 异质处理效应与元学习器（CATE）</h3>
+<p>平均效应之外，"对谁更有效"往往更有商业价值。用机器学习估计<b>条件平均处理效应</b>：</p>
+<table>
+  <tr><th>元学习器</th><th>思路</th></tr>
+  <tr><td>T-Learner</td><td>处理组和对照组各训练一个模型，预测相减</td></tr>
+  <tr><td>S-Learner</td><td>把处理作为特征放入单一模型</td></tr>
+  <tr><td>X-Learner</td><td>利用对照组模型为处理组个体"插补"反事实，适合两组样本量悬殊</td></tr>
+  <tr><td>DR-Learner / R-Learner</td><td>结合倾向得分的双重稳健构造，理论性质更好</td></tr>
+</table>
+
+<h3>11.4 双重机器学习（DML）</h3>
+<p>Chernozhukov 等提出：用任意机器学习模型"吃掉"高维混杂（第一步正交化），再用样本分裂避免过拟合偏差，得到既有 ML 灵活性又有统计推断（置信区间）的因果估计。EconML、DoubleML 库即为此而生。</p>
+
+<h3>11.5 中介分析（Mediation Analysis）</h3>
+<p>不仅问"X 是否导致 Y"，还问"<b>通过什么渠道</b>"：直接效应 vs 通过中介 M 的间接效应。注意控制中介会引入对撞偏差，需要专门的估计框架（如 Imai、VanderWeele 的工作）。</p>
+
+<div class="pitfall">
+<b>p-hacking 与可重复性危机</b>：反复尝试子样本、指标、剔除规则直到"显著"，是因果研究的头号敌人。解药：预注册（preregistration）、固定分析计划、多重假设校正、把"发现效应"与"验证效应"分成两个实验。
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>合成控制的发展主线</b>：经典 SC（Abadie）→ SDID 双加权（Arkhangelsky 2021）→ 增强型 ASC（Ben-Michael，先回归掉处理前差异再加权）→ 矩阵补全视角（Athey 等，把反事实看作缺失面板的填充问题）→ 共形推断（Chernozhukov，弱假设下有效置信区间）。选型逻辑见 21.3 的速查表；</li>
+  <li><b>RDD 的推断细节</b>：局部线性 + 带宽选择（mserd）+ CCT 稳健偏差修正置信区间是当前标配；协变量"安慰剂检验"（前定变量在断点处应无跳跃）与 McCrary 密度检验（检查驱动变量被操纵）是两道必过的关卡；驱动变量为整数/离散时（如年龄、信用分），精确断点处的密度检验会失效，需改用局部随机化框架（Cattaneo 的 <code>rdlocrand</code>）；</li>
+  <li><b>元学习器的选择经验</b>：两组样本量悬殊 → X-learner；需要的是"效应排序"而非精确值 → R-learner/因果森林；要可解释规则交给业务 → 在预测 CATE 上再拟合浅层决策树（"policy tree"），而不是让森林直接做决策；</li>
+  <li><b>中介分析的现代要点</b>：识别直接/间接效应需要"无处理-中介交互遗漏"等强假设；敏感性分析（对违反假设的评估）如今是标配；业务上更稳妥的替代是"平行实验"——同时跑"机制被切断"的版本做对照。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s21">
+<h2>21. 进阶专题：合成控制方法的新进展</h2>
+<p>第 6/11/14 章介绍了合成控制（SC）的原始形态。它是近十年因果推断最活跃的方向之一，本节梳理主要演进路线，帮你在不同数据条件下选对版本。</p>
+
+<h3>21.1 从经典 SC 到 SDID：权重体系的三次升级</h3>
+<table>
+  <tr><th>方法</th><th>核心思想</th><th>代表文献</th></tr>
+  <tr><td>经典 SC（2010）</td><td>只用<b>单位权重</b>，要求合成体在处理前水平与趋势上都贴合真实单位</td><td>Abadie, Diamond & Hainmueller</td></tr>
+  <tr><td>SDID（2021）</td><td>单位权重 + <b>时间权重</b> + 双固定效应：既像 SC 一样挑选可比的单位，又像 DiD 一样给时期加权，对"贴合度"要求更宽松</td><td>Arkhangelsky, Athey, Hirshberg, Imbens & Wager, AER</td></tr>
+  <tr><td>增强 SC（ASC）</td><td>先回归掉处理前差异（intercept/outcome 增量），再加 SC 权重——解决 SC "拟合不上"就估不了的问题</td><td>Ben-Michael, Feller & Rothstein</td></tr>
+</table>
+<p><b>SDID 的直觉</b>（接 14.1 的 Proposition 99）：经典 SC 要求找到一组州能拼出"前 18 年和加州几乎重合"的合成加州，太难；SDID 放宽为"走势平行即可"（水平可以差一个常数），于是既保住合成控制的可信度，又继承了 DiD 的稳健性。数值上 Proposition 99 案例的估计（−27 DiD / −19 SC）落在两者之间。</p>
+
+<h3>21.2 其他重要方向</h3>
+<ul>
+  <li><b>矩阵补全法（Matrix Completion）</b>：把"单位 × 时期"的缺失面板当作协同过滤式的矩阵补全问题求解反事实（Athey, Bayati, Doudchenko, Imbens & Khosravi）。适合缺失模式不规则的面板——比如各市场上线新功能时间不同；</li>
+  <li><b>SC + 共形推断（Conformal Inference）</b>：不依赖"拟合得好"的常规标准误，用置换/共形方法给出在弱假设下有效的置信区间（Chernozhukov, Wüthrich & Zhu）。单受处理单位时尤其重要——14.1 提到的安慰剂检验正是其雏形；</li>
+  <li><b>交错采用（Staggered Adoption）扩展</b>：多个单位在不同时点陆续接受处理时，广义 SC / SDID 均有对应版本，与 Callaway–Sant'Anna 一类 DiD 新估计量互补；</li>
+  <li><b>多受处理单位与面板综合法</b>：把"单位加权"推广为因子模型框架（潜因子模型），统一了 DiD、SC 与交互固定效应的理论视角（回忆 14.1 中 Duke 讲义的因子模型表述）。</li>
+</ul>
+
+<h3>21.3 方法选择速查</h3>
+<table>
+  <tr><th>数据条件</th><th>推荐</th></tr>
+  <tr><td>1 个受处理单位 + 拟合得上</td><td>经典 SC（R: <code>Synth</code>/<code>tidysynth</code>；Python: <code>pysyncon</code>）</td></tr>
+  <tr><td>1 个受处理单位 + 拟合不好/水平差异大</td><td>SDID 或增强 SC（ASC）</td></tr>
+  <tr><td>多个单位、交错采用</td><td>SDID 交错版 / Callaway–Sant'Anna DiD</td></tr>
+  <tr><td>面板缺失不规则</td><td>矩阵补全法</td></tr>
+  <tr><td>任何单单位场景</td><td>务必做安慰剂/置换推断（21.2 第 2 条）</td></tr>
+</table>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>SDID 的两个自由度</b>：正则化参数（决定"合成"多贴近）与时间加权（决定"平行"多严格）都可调——带宽敏感性与第 23 章 RDD 同理，报告时应给出多组参数下的估计带；</li>
+  <li><b>共形推断的直觉</b>：把"每个对照州在 1988 年被假想处理"的假效应分布当作零分布，真实加州的效应在这个分布中的位置就是 p 值——单受处理单位时，这比解析标准误更经得起推敲（Chernozhukov, Wüthrich & Zhu 2021）；</li>
+  <li><b>矩阵补全的适用判据</b>：缺失是"块状"（整段时间缺）用经典 SC/SDID；缺失是"散点"（各期零星缺）→ 矩阵补全更自然；两者在完整面板上常给出接近结果，可作为互相校验；</li>
+  <li><b>实现矩阵</b>：经典 SC → <code>Synth</code>/<code>tidysynth</code>/<code>pysyncon</code>；SDID → <code>sdid</code>（R/Stata）；矩阵补全 → <code>gSynth</code>/<code>pysyncon</code> 的 MC 模式；共形 → <code>ConformalSC</code>。建议同一数据至少跑两个实现互检。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s22">
+<h2>22. 进阶专题：因果图（DAG）实战</h2>
+<p>第 2 章给了 DAG 的三个基本结构；本节讲"画图→读图→定调整集"的完整工作流程，以及把它落进实际分析的工具。</p>
+
+<h3>22.1 实战五步法</h3>
+<ol>
+  <li><b>只画"处理之前的变量"</b>：只画"处理之前的变量"：DAG 里的边表达机制而非数据相关。凡是在处理之后才产生的变量（中介、处理的结果）先不画——把中介放进来控制会切断真实路径（部分中介效应）；</li>
+  <li><b>枚举后门路径</b>：从结果 Y 沿箭头"逆行"到 X 的所有路径，逐条检查是否被已有条件变量阻断；</li>
+  <li><b>求最小调整集</b>：用后门准则（或 do-演算）找出最小的充分调整集——<b>控制得越少越好</b>，多余的控制不仅无益还可能引入对撞偏差；</li>
+  <li><b>标记不可识别点</b>：若存在无法阻断的后门路径（未观测混杂），在图上标出，并切换识别策略（IV？DiD？敏感性分析？）；</li>
+  <li><b>写进分析计划</b>：调整集在看到结果数据<b>之前</b>定案，防止"换控制变量直到显著"的 p-hacking。</li>
+</ol>
+
+<h3>22.2 工作化示例：免运费门槛实验</h3>
+<div class="example">
+研究「降低免运费门槛（D）→ 转化率（Y）」。画图时发现的因果结构：
+<ul>
+  <li>客单价水平 →（是否够到门槛）→ D 与 Y 之间的<b>叉</b>：门槛对不同客单价人群作用不同——按客单价分层或直接调整；</li>
+  <li>用户忠诚度（未观测）→（是否下单）且 →（是否恰好在活动期访问）——若用观测数据比较，存在<b>无法阻断的后门</b>，这正是要用随机实验的原因；</li>
+  <li>「是否加购」是 D 的<b>后代</b>（对撞/中介类变量），控制它等于把总效应拆碎——分析转化率时不要控制加购。</li>
+</ul>
+这张图先于数据画好，调整集（客单价、市场）也先于数据定案——之后无论结果好坏，结论的辩护词都已经写好了。
+</div>
+
+<h3>22.3 工具：让软件替你做图上推理</h3>
+<table>
+  <tr><th>工具</th><th>用途</th></tr>
+  <tr><td><a href="https://www.dagitty.net">DAGitty</a>（在线 + R 包）</td><td>拖拽画 DAG，自动枚举后门路径、给出全部合法调整集，还提示哪个组合最省变量——实战首选</td></tr>
+  <tr><td><code>ggdag</code>（R）</td><td>用 ggplot2 语法画出版级 DAG，配合 <code>dagger</code> 做图上运算</td></tr>
+  <tr><td>DoWhy（Python）</td><td>把 DAG 直接喂给估计流程，自动执行识别（第 17 章的四步工作流）</td></tr>
+  <tr><td>Tetrad / pcalg（因果发现）</td><td>数据驱动的图学习——注意它输出的是"与数据相容的等价类"，<b>不能替代</b>领域知识定边</td></tr>
+</table>
+
+<div class="pitfall">
+<b>两个最常见的 DAG 实战错误</b>：① "控制一切"——把处理后的变量（尤其中介和结果的对撞后代）也塞进回归，亲手毁掉识别；② "用因果发现算法画图然后全信"——等价类里的图彼此不可区分，DAG 的边永远要靠领域知识拍板，算法只配当体检工具。
+</div>
+
+<blockquote>
+<b>把 DAG 用起来的一句话</b>：画图半小时，能避免之后三个月在错误模型上打转。先问"这条边真的存在吗"，再问"控制它之后这条路径断了吗"——这两个问题就是全部因果图实战。
+</blockquote>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>do-演算的三条规则</b>：当后门准则用不上（如有未观测混杂）时，识别 P(Y|do(X)) 要靠 do-演算的三条图上变换规则反复化简——能化简到不含 do 即可识别。DAGitty 内置了这套推理，这也是"画好图交给软件"的底气；</li>
+  <li><b>前门准则</b>：当 X→M→Y 且 X←U→Y（U 不可观测）时，若 X→M 无后门、M→Y 的所有后门被 X 阻断，可用前门路径识别效应——"不可观测混杂"并非死刑，但前门式设计在业务数据里罕见，知道即可；</li>
+  <li><b>负控制与 DAG 的统一</b>：第 25 章的负控制结果/暴露，在 DAG 上就是"预先挑好的、与处理无通路的变量"——用图语言陈述负控制的合法性（NCO 不受 D 影响、NCE 不影响 Y），比文字定义更不易出错；</li>
+  <li><b>图的"最小充分调整集"常不止一个</b>：DAGitty 会列出所有合法调整集——挑观测成本最低、缺失最少的那个组合即可；多个调整集给出一致估计时，结论稳健性大增（robustness of value of adjustment）。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s23">
+<h2>23. 进阶专题：断点回归实战</h2>
+<p>第 11.2 节给了 RDD 的思想；本节补全从判断设计到落地检验的完整操作。</p>
+
+<h3>23.1 Sharp vs Fuzzy：先分清设计类型</h3>
+<table>
+  <tr><th>类型</th><th>处理规则</th><th>识别</th></tr>
+  <tr><td><b>Sharp RDD</b></td><td>过线=100% 受处理（如及格线、法定年龄）</td><td>断点两侧条件期望之差直接就是效应（局部）</td></tr>
+  <tr><td><b>Fuzzy RDD</b></td><td>过线只是"获得资格"，实际处理有依从问题</td><td>把断点当作工具变量——等于断点处的 IV/Wald 估计</td></tr>
+</table>
+<p>第一步永远是画<b>处理率对驱动变量的图</b>：断点处跳到 1 就是 Sharp，跳升但不足 100% 就是 Fuzzy（如俄勒冈彩票 14.2 的"中签→参保 24 个百分点"，本质是 Fuzzy 设计）。</p>
+
+<h3>23.2 实操六步（以 rdrobust 工作流为骨架）</h3>
+<ol>
+  <li><b>画散点分箱图（rdplot）</b>：看断点处是否有肉眼可见的跳跃——这是最基础的可视化证据；</li>
+  <li><b>局部多项式估计</b>：断点两侧各做局部线性回归（三角形核），带宽 h 用 MSE 最优法数据驱动选定（<code>rdrobust</code> 默认 mserd）；<b>不要用全样本全局多项式</b>——断点外一千公里处的点会扭曲局部效应；</li>
+  <li><b>稳健推断</b>：报告 Calonico-Cattaneo-Titiunik 偏差修正稳健置信区间，而非仅常规估计；</li>
+  <li><b>操纵检验（McCrary 密度检验）</b>：驱动变量密度在断点处应平滑。若学生恰好考 70 分的人异常多（父母想办法改分？），说明可操纵，设计作废。例：Mendez 的辅导课教程中密度检验 p=0.58，通过；</li>
+  <li><b>协变量安慰剂</b>：年龄、性别等前定协变量在断点处也应无跳跃——有跳跃说明断点附近人群本来就不同；</li>
+  <li><b>带宽与断点稳健性</b>：换带宽、换多项式阶数、设"安慰剂断点"（在无处理的位置估计假效应），结论应稳定。</li>
+</ol>
+
+<div class="example">
+<b>辅导课案例（Mendez 2026）</b>：1000 名学生，入学考 ≤70 分自动进辅导班（Sharp，100% 依从）。OLS 全样本估计 +10.8 分，rdrobust 局部估计 +8.58 分（稳健 CI 约 [4, 13]），密度检验无操纵，安慰剂断点无效应。结论：辅导课在<b>断点附近</b>提升考试分数 9–11 分（约为均值的 13–16%）。注意两个估计的差异不是矛盾，而是"全局 vs 断点局部"的范围之别。
+</div>
+
+<div class="pitfall">
+<b>RDD 的最大陷阱：外推过度。</b>RDD 估计的是<b>断点附近的 LATE</b>——"考 69 分 vs 71 分的人"的效应。它不告诉你考 30 分或 90 分的人会怎样。写结论时必须把适用范围钉死在断点邻域；想外推需要效应沿分数分布不变的额外假设。
+</div>
+
+<h3>23.3 学习资源</h3>
+<ul>
+  <li>Cattaneo, Idrobo & Keele《A Practical Introduction to RD Designs》（Cambridge Elements，免费 PDF 版可得）——官方实操手册；</li>
+  <li><code>rdrobust</code>（R/Python/Stata 三平台通用）——参考实现，含数据驱动带宽与稳健推断；</li>
+  <li>BMJ 2024《RDD studies: a guide for health researchers》——面向非计量背景的流程化指南；</li>
+  <li>Mendez 的 Stata 辅导课实战教程——完整 do-file + 数据可下载复现。</li>
+</ul>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>带宽的"偏差-方差"天平</b>：带宽过窄 → 样本少、方差大；过宽 → 远离断点的点引入函数形式偏差。实践报告两种：MSE 最优带宽（主估计）+ 1.5×/0.5× 带宽的敏感性区间——效应在不同带宽下稳定才可信；</li>
+  <li><b>驱动变量为离散/整数时</b>：每个取值就是一团数据，"恰好过线人数异常"的密度检验失效，推断应改用 Cattaneo 等（2019）的<b>局部随机化框架</b>（<code>rdlocrand</code>），把断点邻域当作"小型随机实验"做 Fisher 精确检验；</li>
+  <li><b>协变量调整的双刃剑</b>：加前定协变量可提效（DoubleML 的 RD-Flex 扩展），但断点估计的核心效力来自"只依赖驱动变量"的局部性——协变量只能锦上添花，绝不能成为识别的必要条件；</li>
+  <li><b>地理 RDD 提示</b>：以行政边界（城市/州界）为断点的设计（geographic RDD）近年流行，但边界两侧人群可"选择居住地"，排他性更难辩护，需额外的流动性检验。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s24">
+<h2>24. 进阶专题：双重机器学习（DML）详解</h2>
+<p>DML（Chernozhukov et al. 2018）是"机器学习时代"因果推断的主力引擎，EconML、DoubleML 库的底层。理解它需要抓住三个关键词：<b>正交化、交叉拟合、残差乘残差</b>。</p>
+
+<h3>24.1 要解决什么问题</h3>
+<p>部分线性模型：<code>Y = θ·D + g(X) + ζ</code>，想估计 θ（处理效应），但 g(X)（混杂对结果的函数）未知且可能高维——直接用随机森林/GBM 等学 g，<b>正则化偏差与过拟合会让 θ 的估计以慢于 √n 的速度收敛，置信区间失效</b>。朴素 ML 回归的估计量甚至不满足 √n 收敛（DoubleML 文档用模拟展示了这一点）。</p>
+
+<h3>24.2 两个核心机制</h3>
+<table>
+  <tr><th>机制</th><th>做法</th><th>解决什么</th></tr>
+  <tr><td><b>Neyman 正交化</b></td><td>把 nuisance 函数的估计误差构造成对 θ 的一阶不敏感：先分别用 ML 预测 Y 和 D 关于 X 的残差（Y − ĝ(X) 与 D − m̂(X)）</td><td>混杂函数 g 没学准，也只以二阶方式影响 θ——一阶偏差被"正交"掉了</td></tr>
+  <tr><td><b>交叉拟合（K-fold）</b></td><td>数据分 K 折，每折用其余 K−1 折训练 ML 模型，再在留出折上算残差</td><td>避免同一批数据既学 g 又算残差导致的过拟合偏差</td></tr>
+</table>
+<p class="formula">θ̂ 由「Y 的残差 ~ D 的残差」的单变量回归得到：<br>θ̂ = Σ D<sub>i</sub>(Y<sub>i</sub> − ĝ(X<sub>i</sub>)) / Σ D<sub>i</sub>²　（在留出折上计算再取平均）</p>
+
+<h3>24.3 与传统方法的对照</h3>
+<ul>
+  <li><b>vs 回归调整（第 7 章回归法）</b>：线性假设换成"任意 ML 可学的 g"，但推断（置信区间）依然有效——这是 ML 回归做不到的；</li>
+  <li><b>vs PSM/IPW</b>：DML 同时建模"结果方程"与"倾向得分"，天然带双重稳健色彩（IRM 模型 = partially linear 的推广）；</li>
+  <li><b>局限不变</b>：DML 依然要求<b>可观测混杂</b>（conditional ignorability）——它只是更聪明地控制 X，未观测混杂照样救不了（回忆 17.1 的铁律）；</li>
+  <li><b>家族成员</b>：PLR（部分线性）、IRM（交互矩，二值处理）、PLIV（带工具变量）、CATE 版本（因果森林、DR-Learner 都内置正交化思想）。</li>
+</ul>
+
+<h3>24.4 实操要点</h3>
+<ul>
+  <li><b>库选择</b>：<code>DoubleML</code>（API 干净，文档含与 Stata/R 对拍的例子）、<code>EconML</code>（CATE 与连续处理更强）；</li>
+  <li><b>ML 学习器随便换</b>：梯度提升、随机森林、神经网络都行——正交化保证"只要学得够准，θ 就够准"，但 nuisance 收敛速度有要求（通常推荐有正则的树模型而非无约束深网络）；</li>
+  <li><b>报告敏感性分析</b>：DoubleML/EconML 均内置对未观测混杂的敏感性分析（如 sensibility/RLearner 附带功能），务必跑；</li>
+  <li><b>入门资料</b>：DoubleML 官网 <a href="https://docs.doubleml.org/stable/guide/basics.html">Guide: The basics of DML</a> 是目前最清晰的入门（含完整代码），Chernozhukov et al. (2018) 原文留给需要推导的读者。</li>
+</ul>
+
+<blockquote>
+<b>DML 一句话</b>：用 ML 学掉混杂，用正交化保证"学不准也偏不了"，用交叉拟合堵住过拟合——三者合起来，让机器学习第一次在因果效应估计上拥有了可信的置信区间。
+</blockquote>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>正交化的"存款"视角</b>：Neyman 正交化意味着 nuisance 函数的一阶误差对 θ 的估计<b>无贡献</b>，只有二阶项（g 误差 × m 误差的乘积）才产生偏差——两个模型各自只对了一半，乘积误差就足够小，这就是"双重"稳健的数学来源；</li>
+  <li><b>√n 收敛的意义</b>：DML 的估计量以 √n 速度收敛并渐近正态 → 可以构造置信区间、做 t 检验——这是朴素 ML 回归给不了的，也是它区别于"点预测"的根本；</li>
+  <li><b>结 PSI 的兄弟技巧</b>：FRISCH-Waugh-Lovell（FWL）定理是 DML 的线性特例——"先分别回归掉 X，再残差对残差回归"从线性时代就有；DML 只是把两步回归都换成了任意 ML，并加上交叉拟合；理解 FWL 就理解了 DML 的骨架；</li>
+  <li><b>常见误用</b>：①把学习器调成巨型神经网络却不过交叉拟合（过拟合回到原点）；②在处理极不平衡（依从率 &lt;5%）时硬跑 PLR（倾向得分饱和，重叠失效）；③报告 θ̂ 却不报告敏感性分析——DML 只防"估计的病"，不防"假设的病"。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s25">
+<h2>25. 进阶专题：敏感性分析与负控制</h2>
+<p>前面所有观测性方法都绕不开同一句话："<b>假设没有未观测混杂</b>"。本专题回答的是更成熟的问题——<b>如果这个假设不成立呢？结论能扛多大的冲击？</b>两条技术路线：量化"能扛多少"（敏感性分析）、用"哨兵变量"侦察偏差（负控制）。</p>
+
+<h3>25.1 敏感性分析：E 值与稳健值</h3>
+<p><b>E-value（VanderWeele & Ding 2017，近十年引用最高的统计学论文之一）</b>回答：一个未观测混杂，需要与处理和结果各有多强的关联（风险比尺度），才能把观测到的效应"完全解释掉"？</p>
+<p class="formula">E-value = RR + √( RR × (RR − 1) )</p>
+<ul>
+  <li><b>读法</b>：E-value = 2.5 意味着——存在一个与处理、结果各关联 ≥2.5 倍的未观测混杂，才能解释掉结论；比这弱的混杂解释不掉。E 值越<b>高</b>，结论越扛得住冲击（最低值 1 = 无需任何混杂即可推翻）；</li>
+  <li><b>报告模板</b>（Duke STA 640 讲义）：「观测到的风险比 X，可以被一个与处理和结果各关联 Y 倍的未观测混杂解释掉，但更弱的混杂不能」——Y 就是 E-value；</li>
+  <li><b>要点</b>：E-value 不需要你指定混杂是什么，它只是把"结论的脆弱度"变成一个数字，留给读者判断这个强度的混杂是否现实；同时报告置信区间下限对应的 E-value（置信区间包含零则 E=1）；</li>
+  <li><b>线性模型版本</b>：计量经济学中的稳健值（Robustness Value, Cinelli & Hazlett 2020）用<b>偏 R²</b> 参数化混杂强度（"混杂需解释处理和结果各多少方差"），与 OVB 公式直接对接，还有 <code>sensemakr</code> 包画敏感性轮廓图。两者关系：E-value 用风险比尺度，稳健值用方差解释尺度，线性场景用后者更精确。</li>
+</ul>
+
+<h3>25.2 负控制：给偏差装上"哨兵"</h3>
+<blockquote>
+<b>核心逻辑</b>：找一个<b>确定不受处理影响</b>、但与真实结果"共享同一套偏差机制"的变量。若分析在负控制上也"测出效应"，说明偏差存在——因为真实效应应该是零。
+</blockquote>
+<table>
+  <tr><th>类型</th><th>定义</th><th>例子</th></tr>
+  <tr><td>负控制结果（NCO）</td><td>已知处理<b>不会</b>影响的结果</td><td>研究流感疫苗 → 流感住院时，用「<b>外伤住院</b>」做哨兵：疫苗不该影响外伤；若疫苗组外伤住院也显著更低，说明有未观测混杂（健康意识）在作祟（Shi et al.）</td></tr>
+  <tr><td>负控制暴露（NCE）</td><td>已知不影响结果的处理时点/对象</td><td>用"处理前时期"的暴露检验：若"未来的处理"能"预测"过去的结果，必有前定偏差（回归中常见的前期趋势检验就是它的特例）</td></tr>
+</table>
+<p><b>用法两档</b>：① <b>检测</b>——负控制上出效应 = 亮红灯，回去重新审视识别假设；② <b>校正</b>——用负控制估计出的偏差分布去校准真实估计的 p 值与置信区间（经验校准，R 包 <code>EmpiricalCalibration</code>）。2025 年 IJE《Negative controls and how to use them》给出了完整的实施与报告清单。</p>
+
+<div class="pitfall">
+负控制的哨兵本身要"够格"：NCO 必须真的与处理无因果路径（靠领域知识论证），且与目标结果共享偏差机制（否则它测出的偏差与目标无关）。第 20 章核查清单的第 9 问"能否被反驳"，标准的答案就是这两个工具。
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>E-value 的"下限约定"</b>：E-value 最低为 1——观测效应为零或置信区间跨零时无需任何混杂即可解释。报告惯例是同时给点估计与置信区间下限（最不利情形）的 E-value，两者差距越大说明"显著但脆弱"的风险越高；</li>
+  <li><b>从"检测"到"校正"的负控制进阶</b>：检测层面只需直觉；校正层面（用负控制估计偏差分布去校准 p 值）需要多个负控制变量来估计"经验零分布"，单变量只能做粗校准——药物流行病学的 large-scale proof（大批互不相干"适应症-结果对"应无效应）是其代表性实现；</li>
+  <li><b>与回归的诊断互补</b>：线性回归下可直接报告"稳健值 RV"——使结论翻转所需的混杂对处理和结果各需解释的方差比例；RV=0.6 意味着混杂强度超过"处理与结果各自残余方差的 60%"才能推翻，对照业务常识即可判断可信度（Cinelli & Hazlett 的 <code>sensemakr</code> 一行代码输出）；</li>
+  <li><b>时机</b>：敏感性分析应在看到主结果<b>之后、对外报告之前</b>做——它是"辩护工具"而非"翻案工具"；只在自己结论不利时才想起跑，是双向的 p-hacking。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s26">
+<h2>26. 进阶专题：CUPED 方差缩减</h2>
+<p>CUPED（Controlled-experiment Using Pre-Experiment Data, Deng et al. 2013, 微软）是线上实验最重要的"流量放大器"：不改变实验本身，仅改进估计方法，就等效于<b>白拿更多流量</b>。</p>
+
+<h3>26.1 原理：用实验前数据"吸收"方差</h3>
+<p>做法出奇简单——用<b>实验前</b>的同指标（或任意与实验分配无关的前定协变量）X 对实验指标 Y 做线性修正：</p>
+<p class="formula">Y<sub>CUPED</sub> = Y − θ·(X − X̄)，其中 θ = Cov(Y, X) / Var(X)</p>
+<p>然后照常比较两组修正后指标的均值差。因为 X 与实验分配无关（都是实验前/外生变量），修正<b>不引入偏差、估计依然无偏一致</b>；而 X 吸掉了 Y 中与处理无关的自然波动，<b>方差直接下降</b>：</p>
+<p class="formula">Var 缩减比例 = Corr(Y, X)²　→　有效流量乘数 = 1 / √(1 − ρ²)</p>
+
+<h3>26.2 效果有多大</h3>
+<table>
+  <tr><th>Corr(Y, X)</th><th>有效流量乘数</th><th>含义</th></tr>
+  <tr><td>0.5</td><td>1.15×</td><td>相当于白拿 15% 流量</td></tr>
+  <tr><td>0.7</td><td>1.40×</td><td>常见于用「同指标上期值」预测本期</td></tr>
+  <tr><td>0.9</td><td>2.29×</td><td>强自相关指标（如连续型活跃度）近乎翻倍</td></tr>
+</table>
+<p>微软实验平台的实测（Deep Dive into Variance Reduction）：不同产品面差异很大——有的产品面多数指标乘数 ≤1.05×（几乎无收益），有的则 >55% 的指标获得 >1.2× 增益。<b>规律：指标越"以用户为单位、越有历史惯性"，CUPED 越有效；稀疏指标（低频购买）收益有限。</b></p>
+
+<h3>26.3 实操要点</h3>
+<ul>
+  <li><b>协变量必须"前定"</b>：只能用实验开始前或与分配无关的数据——若误用实验后的变量，会吃掉处理效应甚至引入偏差。铁律：X 与处理分配独立（可用随机化检验验证）；</li>
+  <li><b>最常用 X</b> = 同指标在实验前 1–2 周的值；用户注册时长、设备、市场等也常叠加进多元 CUPED；</li>
+  <li><b>统计上等价于 ANCOVA</b>：微软文档证明 CUPED 与带协变量交互的 ANCOVA2 等价——所以"回归里加前定协变量"和"CUPED"是同一件事的两种写法；</li>
+  <li><b>与第 18 章的连接</b>：低流量 DTC 站点最缺的就是样本量——若你的订单指标与用户历史购买强相关，CUPED 是比"攒两个月流量"便宜得多的手段；</li>
+  <li><b>极端值</b>：电商订单金额长尾重，修正前先做 winsorize，否则 θ 会被单笔大单拉飞；</li>
+  <li><b>实现</b>：主流实验平台（微软 ExP、Statsig 等分析层）已内置；自建时就是一行回归修正，<code>DoubleML</code>/任何回归工具皆可算。</li>
+</ul>
+
+<blockquote>
+<b>CUPED 一句话</b>：随机实验的因果识别不靠估计量复杂，但<b>精度</b>可以靠估计量复杂——用实验前的数据把"用户本来就不一样"的那部分方差先扣掉，剩下的波动才轮到处理来解释。它不改变无偏性，只把流量偷偷放大了 √(1−ρ²) 倍。
+</blockquote>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>θ 的稳健估计</b>：理论上 θ = Cov(Y,X)/Var(X)，实践中常直接用对照组成对 (Y,X) 拟合（避免处理效应污染 θ 的估计），或干脆取 θ=1 的保守版本（若 X 是 Y 的同指标前期值，θ=1 常已足够好且更抗噪）；</li>
+  <li><b>CUPED 的"前置条件"检查</b>：X 必须与分配独立——上线前用实验早期的分配标签对 X 做平衡性检验（相当于一次 SSR 检查）；若平台埋点在实验中途升级导致 X 的分布漂移，需按变更时点切分；</li>
+  <li><b>推广形态</b>：多元 CUPED（多协变量回归）、分层 CUPED（先分层再组内修正，适合市场间差异大的多语言站）、以及与 switchback 结合的时间序列版（对"天"做修正而非对用户）——低流量站点优先试分层版；</li>
+  <li><b>与 18 章联动的算术</b>：原需 15 万访客/组的实验，若 Corr=0.7（乘数 1.4×），样本需求降为约 15/1.96≈7.7 万——把 CUPED 纳入 18.3 的功效规划，可以直接改变"什么实验可测"的结论；MDE 相同时，CUPED 等效于把 MDE 缩小为原来的 √(1−ρ²)。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s27">
+<h2>27. 进阶专题：异质处理效应与因果森林</h2>
+<p>第 11.3 节介绍了元学习器；本专题深入因果森林——CATE 估计的"参考实现"级方法（Wager & Athey 2018；Athey, Tibshirani & Wager 2019 的 GRF 框架），以及如何判断"异质性是真的还是幻觉"。</p>
+
+<h3>27.1 为什么 CATE 是更难的问题</h3>
+<blockquote>
+ATE 是一个标量；CATE τ(x) = E[Y(1)−Y(0)|X=x] 是一个<b>无穷维对象</b>。不做任何池化假设就无法估计——随机森林的树结构恰好自动提供了这种池化："特征相近的用户，效应也相近"。
+</blockquote>
+<p>一个极端例子说明为什么关心"对谁有效"：某药对 30% 的患者让生存率翻倍、对 25% 的患者致命——ATE 接近零且可能不显著，但它对政策毫无信息量。<b>平均效应小 ≠ 不值得做；平均效应大 ≠ 对所有人都该做。</b></p>
+
+<h3>27.2 因果森林的三大可信赖组件</h3>
+<table>
+  <tr><th>组件</th><th>做法</th><th>解决的问题</th></tr>
+  <tr><td><b>诚实切分（Honesty）</b></td><td>一半样本只用来决定树的分裂结构，另一半只用来估计叶内效应</td><td>消除"用同一批数据选分组又估计效应"的自偏倚——这是 Wager–Athey 一致性定理的前提</td></tr>
+  <tr><td><b>平均（Averaging）</b></td><td>数百棵树、各在子样本上生长，取平均</td><td>单棵树的任意性被抹平，估计稳定</td></tr>
+  <tr><td><b>残差化（Residualizing）</b></td><td>先从 Y 和 D 中分别减去特征能预测的部分，再在剩余变异中找效应差异（R-learner 框架）</td><td>混杂的"预测性成分"被剥离，避免把预后差异误认为效应差异</td></tr>
+</table>
+<p>在 R 的 <code>grf::causal_forest</code> 与 Python 的 <code>EconML::CausalForestDML</code> 中，默认就是 R-learner 框架 + 诚实切分 + 交叉拟合（与第 24 章 DML 的机制一脉相承），并可用 infinitesimal jackknife 给出每个用户的置信区间（Wager–Athey 渐近正态定理）。</p>
+
+<h3>27.3 实操四步与诊断</h3>
+<ol>
+  <li><b>先确认平均效应可信</b>：随机实验是干净情形；观测数据则等于押注"混杂都测到了"（回顾 25 章敏感性分析）；</li>
+  <li><b>特征表按"分配日"构造</b>：只有分配时点之前的信息才可入模（购买历史、 tenure、市场……），实验后的变量是第 26 章强调的前定性铁律；</li>
+  <li><b>从透明模型起步</b>：处理 × 特征交互的回归、分群比较——有时够用；grf 教程的对照实验里，OLS 交互模型的估计效应与真值相关只有 0.64，因果森林达到 0.98，但前者仍应作为基线；</li>
+  <li><b>检验异质性是否为真（关键！）</b>：在留出集上按预测 CATE 分组，看实际效应是否单调分层（train/test 校准）；或看 <b>TOC 曲线</b>（高预测效应组的效应 − ATE）与 Qini 曲线——零假设"效应恒定"下 TOC 曲线下面积应为零，grf 给出带标准误的检验。</li>
+</ol>
+
+<div class="pitfall">
+两个高频错误：① 把"变量重要性"当"效应修饰因子"——它只说明该变量进了树，不代表异质性由它驱动；正确做法是看 CATE 分位数组的特征均值或最优线性投影（BLP）。② 在观测数据上"发现了异质性"就直接定向投放——识别假设必须<b>在每个叶节点内都成立</b>，这比 ATE 层面的假设更苛刻。
+</div>
+
+<h3>27.4 学习资源</h3>
+<ul>
+  <li><a href="https://grf-labs.github.io/grf/articles/grf_guide.html">grf 官方指南</a>——含 TOC/Qini/BLP 的完整代码与两个应用案例；</li>
+  <li>AJE 2023《Practical Guide to Honest Causal Forests》与 IJE 2026《Estimating and discovering HTE using ML》——流行病学视角的零基础实操指南，含模拟数据与 Web Appendix；</li>
+  <li>Athey & Wager (2019)《Estimating Treatment Effects with Causal Forests: An Application》——政策应用范式；</li>
+  <li>《Everyday Causal Inference》第 12 章——把因果森林讲成"人人能用"的业务工具，适合入门。</li>
+</ul>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>因果分裂准则</b>：普通回归树按"方差缩减"选分裂点，因果树按"叶间效应差异"选——分裂的目的是让 CATE 在叶间差异最大化。分裂变量不需要是结果的最强预测因子，只需与效应交互——这解释了为什么"重要预测变量"和"效应修饰因子"是两回事；</li>
+  <li><b>置信区间的来源</b>：Wager–Athey 定理给出 √n·(τ̂(x)−τ(x)) → N(0, σ²(x))，方差用 infinitesimal jackknife 估计——这使"每个用户的效应 + 置信区间"成为可能，是它区别于一般元学习器的核心卖点；</li>
+  <li><b>业务上的两级落地</b>：①<b>分层认知</b>——用 CATE 分位数组的特征画像讲故事（"老客与低频客对满减几乎无感"）；②<b>策略学习</b>——在 Qini/TOC 曲线上选阈值构造投放规则，并用 held-out 数据估"策略价值"（按策略执行的期望增益减去执行成本）；</li>
+  <li><b>样本量警告</b>：异质性估计的功耗天然低于 ATE——同一实验里能可靠检测的交互数远少于主效应数；实验前先算"检测目标异质性"所需的子群样本量，别让业务在实验后现提子群假设（那是第 11.5 节的 p-hacking 变体）。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s28">
+<h2>28. 进阶专题：事件研究与新 DiD 估计量</h2>
+<p>第 6 章的 DiD 与第 21 章的 SDID 之间，藏着近十年应用计量最重要的一场方法论革命：<b>双向固定效应（TWFE）在"交错采用"数据下会出错，以及随之诞生的新估计量家族</b>。</p>
+
+<h3>28.1 事件研究（Event Study）：DiD 的动态形态</h3>
+<p>处理发生在不同时期时，把"处理时点"设为 0，对每个相对时期 k 估计系数：</p>
+<p class="formula">Y<sub>it</sub> = α<sub>i</sub> + λ<sub>t</sub> + Σ<sub>k≠−1</sub> β<sub>k</sub> · 𝟙[t − T<sub>i</sub> = k] + ε<sub>it</sub></p>
+<ul>
+  <li><b>处理前期（k&lt;0）的系数</b>：应接近零——这就是平行趋势假设的图形化检验（第 6 章的"事件研究图"）；</li>
+  <li><b>处理后期（k≥0）的系数序列</b>：给出效应的动态路径（立即见效还是逐步累积）；</li>
+  <li>基准期习惯设 k=−1（处理前一期），其系数固定为 0。</li>
+</ul>
+
+<h3>28.2 TWFE 的病根：已处理当对照</h3>
+<p>当各单位<b>在不同时点</b>陆续接受处理（staggered adoption，如各城市陆续上线某政策、各用户陆续达到会员条件），经典 TWFE 隐含地把<b>晚处理单位当作早处理单位的对照</b>：</p>
+<ul>
+  <li><b>Goodman-Bacon (2021) 分解</b>：TWFE 系数是所有"2×2 DiD"的加权平均，其中包含"晚处理者未处理时"的有效比较，也包含<b>"早处理者已处理后"的病态比较</b>——若效应随时间变化，后者把偏差混进估计，甚至可能<b>变号</b>；</li>
+  <li><b>负权重问题</b>：某些 2×2 比较的权重可能为负，TWFE 连"平均"都算不上。</li>
+</ul>
+
+<h3>28.3 新 DiD 估计量家族</h3>
+<table>
+  <tr><th>估计量</th><th>核心思路</th><th>软件</th></tr>
+  <tr><td><b>Callaway & Sant'Anna (2021)</b></td><td>按"组 × 时期"分别估计组平均效应（以未处理或尚未处理者为对照），再加权汇总；支持协变量调整与不同数据模式</td><td>R: <code>did</code>；Stata: <code>csdid</code></td></tr>
+  <tr><td><b>Sun & Abraham (2021)</b></td><td>对事件研究系数做按 cohort 的交互估计，修复 TWFE 的事件研究版本</td><td>R: <code>fixest::sunab</code></td></tr>
+  <tr><td><b>SDID（第 21 章）</b></td><td>单位 + 时间双加权的 TWFE，允许交错采用</td><td>R/Stata: <code>sdid</code></td></tr>
+  <tr><td>Borusyak–Jaravel–Spiritus / de Chaisemartin–D'Haultfœuille 等</td><td>基于"未处理比较"的 imputation/移位估计量</td><td><code>did_imputation</code>、<code>did_multiplegt</code></td></tr>
+</table>
+<p><b>它们的共同哲学</b>：只用"干净的对照"（从未处理或当时尚未处理的单位）识别每期的效应，再把干净的组-期效应聚合成目标量。Roth et al. (2023) 的综述 <a href="https://psantanna.com">What's Trending in DiD?</a> 是该领域的活地图。</p>
+
+<h3>28.4 实操清单</h3>
+<ul>
+  <li><b>先做 Bacon 分解诊断</b>（Stata <code>bacondecomp</code> / R <code>bacondecomp</code>）：看 TWFE 的权重结构是否已被病态比较主导；</li>
+  <li><b>主估计换用 CS 或 SA</b>：报告组-期效应聚合图（CS 的 <code>agg</code> 选项）而非单一系数；</li>
+  <li><b>事件研究图必画</b>：处理前系数近零 + 处理后动态路径，是审稿人第一眼要看的东西；</li>
+  <li><b>标准误按单位聚类</b>，且警惕序列相关下的推断问题（Bertrand et al. 2004，第 6 章已提）；</li>
+  <li><b>异质性稳健估计器与 SDID 结果互为稳健性检查</b>——两者如果给出接近的动态路径，结论就相当结实（Proposition 99 案例即如此，见 21.1）。</li>
+</ul>
+
+<blockquote>
+<b>本专题一句话</b>：交错采用的世界里，"把所有数据丢进 TWFE"已经是上个时代的做法；先问"谁的对照是谁"，再选 Callaway–Sant'Anna / Sun–Abraham / SDID 中匹配你数据结构的那个——新 DiD 估计量的革命，本质是把"干净的对照"重新放回估计的中心。
+</blockquote>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>Goodman-Bacon 分解的读法</b>：分解把 TWFE 系数拆成四类 2×2 比较的加权平均（早 vs 晚处理、处理 vs 从未处理、处理 vs 已处理等）——诊断的重点不是系数大小，而是"已处理当对照"的权重占比：占比越高，TWFE 越不可信；</li>
+  <li><b>预趋势检验的局限性</b>：事件研究图中"前期系数接近零"常被当作平行趋势的证据，但检验的功效天然有限（前期置信区间宽，非零趋势穿得过）；Roth (2022) 指出预趋势检验"通过"并不能证明平行趋势——更稳的做法是同时报告对预趋势的敏感性分析（如 HonestDiD 包）</li>
+  <li><b>三估计量并报的实践格式</b>：TWFE（历史基准）+ Callaway–Sant'Anna 或 Sun–Abraham（主估计）+ SDID（稳健性）——三者动态路径同向时结论才动笔写；注意 CS 的聚合对象是组-期效应的加权平均，与 TWFE 的"格"不同，数值本就不该完全一致；</li>
+  <li><b>与业务数据的连接</b>：产品上线、价格调整在不同市场分批 rollout 的数据就是天然的 staggered adoption——按市场为"单位"、上线日为处理时点套用 CS/SA 估计量，比简单的上线前后比较干净得多；前提仍是 rollout 时点与市场趋势不相关（rollout 顺序若按"最需要的市场先上"，就中了选择偏差）。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s12">
+<h2>12. 教程与课程资源</h2>
+
+<h3>12.1 官方文档与在线教材（免费）</h3>
+<table>
+  <tr><th>资源</th><th>说明</th></tr>
+  <tr><td><a href="https://mixtape.scunning.com">Causal Inference: The Mixtape</a></td><td>Scott Cunningham 的免费在线教材，带完整 R/Stata 代码，DiD/IV/RDD/PSM 全覆盖，公认最佳入门</td></tr>
+  <tr><td><a href="https://matheusfacure.github.io/#causal-inference-for-the-brave-and-true">Causal Inference for the Brave and True</a></td><td>Matheus Facure 的免费 Python 因果推断书，代码驱动、极度友好（入口在作者主页）</td></tr>
+  <tr><td><a href="https://www.dowhy.io">DoWhy 官方文档</a></td><td>微软因果推断库：建模→识别→估计→反驳四步流程，教程齐全</td></tr>
+  <tr><td><a href="https://econml.azurewebsites.net">EconML 文档</a></td><td>微软 DML/CATE 估计库，含大量 notebook 教程</td></tr>
+  <tr><td><a href="https://causalml.readthedocs.io">CausalML (Uber)</a></td><td>元学习器（T/S/X-Learner）与 uplift 建模的 Python 库</td></tr>
+  <tr><td><a href="https://docs.doubleml.org">DoubleML</a></td><td>双重机器学习的官方文档与教程</td></tr>
+  <tr><td><a href="https://bradyneal.com/2020/causal-inference-course">Brady Neal《Introduction to Causal Inference》</a></td><td>免费课程，配 YouTube 视频与习题，Pearl 框架讲得最清楚</td></tr>
+</table>
+
+<h3>12.2 大学课程</h3>
+<table>
+  <tr><th>课程</th><th>说明</th></tr>
+  <tr><td>MIT 14.310x / 14.32（edX）</td><td>计量经济学与实验设计，讲义公开</td></tr>
+  <tr><td>MIT 6.S897 / Harvard CS 208</td><td>应用因果推断课程，作业与阅读清单公开</td></tr>
+  <tr><td>Coursera《A Beginners Guide to Data & Analytics》系 / Columbia《Causal Inference》</td><td>系统化学分课程选项</td></tr>
+  <tr><td>J-PAL (MIT) 官网</td><td>发展经济学 RCT 的方法论手册与实践指南，Banerjee/Duflo 团队出品</td></tr>
+</table>
+
+<h3>12.3 YouTube 频道与视频</h3>
+<ul>
+  <li><b>StatQuest (Josh Starmer)</b> —— 统计与机器学习概念动画讲解，p 值、置信区间、假设检验的经典入门；</li>
+  <li><b>Brady Neal – Introduction to Causal Inference</b> —— 与其免费课程配套的全套视频讲座；</li>
+  <li><b>MIT OpenCourseWare (14.310 等)</b> —— 完整课程录像；</li>
+  <li><b>Forward Difference (Matheus Facure)</b> —— Brave and True 作者的视频频道，DiD/合成控制案例实操；</li>
+  <li><b> econometrics 系列：Angrist 授课视频与 Marginal Revolution University</b> —— 计量经济学直觉讲解；</li>
+  <li><b>Paul Hunermund / NickHK 等因果推断讲座合集</b> —— 搜索 "causal inference lecture"，各校公开讲座很多。</li>
+</ul>
+
+<h3>12.4 论坛与社区</h3>
+<table>
+  <tr><th>社区</th><th>说明</th></tr>
+  <tr><td>Cross Validated (Stack Exchange)</td><td>统计问答主阵地，<code>causal-inference</code> 标签下高质量问答极多</td></tr>
+  <tr><td>r/causal_inference (Reddit)</td><td>讨论方法与论文的活跃社区</td></tr>
+  <tr><td>Twitter/X 因果圈</td><td>关注 Scott Cunningham、Nick Huntington-Klein（他的 <b>causal inference slides</b> 图解系列极有名）等</td></tr>
+  <tr><td>ACIC 数据挑战赛 / Kaggle</td><td>因果效应估计竞赛数据，练手 CATE</td></tr>
+  <tr><td>《Causal Inference: The Mixtape》配套 Discord/讨论区</td><td>与教材读者交流</td></tr>
+</table>
+
+<div class="pitfall">
+教程资源泛滥但质量参差，建议的过滤标准：<b>是否显式讨论了识别假设（而不仅是跑代码）</b>。只教"调包出效应值"的教程会培养出自信的错误结论；优先选那些花大量篇幅论证假设、做敏感性分析的资料。
+</div>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>按"问题类型"选第一份资料</b>：想懂机制 → 《为什么》+ Brady Neal 课程；想做实验 → Kohavi 书；做经济政策评估 → Mixtape + Mostly Harmless；做 ML 化因果 → EconML/DoubleML 文档 + IJE/AJE 两篇实操指南（第 27 章所引）；</li>
+  <li><b>视频资源的检索技巧</b>：YouTube 上搜 "lecture + 方法名 + 年份"（如 "event study lecture 2025"）比泛搜 "causal inference" 更易命中近年讲座；各校课程主页（MIT、Duke STA 640、Harvard CS208）的讲义 PDF 常比视频更新更全；</li>
+  <li><b>社区的打开方式</b>：Cross Validated 上先搜已有问答再提问；读论文时遇到看不懂的识别假设，把假设名 + 论文方法名一起搜索，命中质量最高；Roth 的 DiD 列表、Mendez 的教程站这类"策展型资源"比搜索引擎更能保持时效；</li>
+  <li><b>练习数据集</b>：Proposition 99（合成控制标准数据）、STAR（RCT）、Oregon lottery（IV）、MLDA-21（RDD，rdrobust 自带）——本文档第 14–16 章的案例数据大多公开，是练手的首选。</li>
+</ul>
+
+<h3>12.5 补充：更多免费开放教材（2023–2026 新出）</h3>
+<table>
+  <tr><th>资源</th><th>说明</th></tr>
+  <tr><td><a href="https://causalml-book.org">Applied Causal Inference Powered by ML and AI</a></td><td>Chernozhukov、Hansen、Kallus 等（2024）——DML 原班人马写的开放教材，机器学习视角最权威，免费 PDF</td></tr>
+  <tr><td><a href="https://nickchk.com/causality.html">The Effect（Nick Huntington-Klein）</a></td><td>免费在线，语言极通俗，配套 YouTube 全套讲课视频（作者本人录的），前述"图解因果推断"系列作者出品</td></tr>
+  <tr><td>A First Course in Causal Inference（Peng Ding, 2023）</td><td>伯克利 Ding 教授的教材，潜在结果框架的严格但紧凑的入门，免费 PDF 可得</td></tr>
+  <tr><td><a href="https://www.bradyneal.com/which-causal-inference-book">Which causal inference book should you read?</a></td><td>Brady Neal 的"选书流程图"——按背景（ML/统计/经济）推荐第一本书，值得先读它再买书</td></tr>
+  <tr><td>awesome-causal-inference / awesome-causal-learning（GitHub）</td><td>两个持续维护的资源聚合仓库：论文、书、课程、工具全收录——保持时效的入口</td></tr>
+</table>
+
+<h3>12.6 补充：播客、讲座与论坛</h3>
+<ul>
+  <li><b>Lex Fridman Podcast #56</b>：Judea Pearl 谈因果推理、反事实与 AI——入门期最好的"下饭"材料；</li>
+  <li><b>Jonas Peters《Lectures on Causality》四部曲</b>（Elements of Causal Inference 作者）——因果发现与机器学习视角的系统讲座，免费；</li>
+  <li><b>Causal Infers / Diary of a Data Scientist 等数据科学播客</b>不定期有实验设计专题；KDD、WSDM 等会的 tutorial video 在 YouTube 可搜到（如 LinkedIn XLNT 团队的大规模实验教程）；</li>
+  <li><b>论坛补充</b>：除 Cross Validated 与 Reddit 外——Kaggle 的 CATE/uplift 竞赛论坛、LinkedIn 上 Kohavi/Thomke 等作者的动态、以及 Doors 的 Discord（Mixtape 配套）都值得潜水；</li>
+  <li><b>中文资源</b>：智源社区（BAAI hub）有系统的中文因果推断书单与解读；微信读书可搜到《为什么》《原因与结果的经济学》中文版；B 站有 Mixtape 与 Pearl 书的中文导读系列。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s13">
+<h2>13. 推荐书单</h2>
+
+<h3>13.1 入门级</h3>
+<table>
+  <tr><th>书</th><th>作者</th><th>特点</th></tr>
+  <tr><td>《为什么：关于因果关系的新科学》(The Book of Why)</td><td>Judea Pearl</td><td>零公式讲透因果之梯、DAG 与反事实，建立世界观首选</td></tr>
+  <tr><td>《Causal Inference: The Mixtape》</td><td>Scott Cunningham</td><td>经济学视角入门，配代码实操，免费在线</td></tr>
+  <tr><td>《Causal Inference for the Brave and True》</td><td>Matheus Facure</td><td>Python 实战向，免费在线</td></tr>
+  <tr><td>《Statistical Rethinking》</td><td>Richard McElreath</td><td>贝叶斯建模思维的经典，配套 YouTube 全套讲课视频</td></tr>
+</table>
+
+<h3>13.2 进阶级</h3>
+<table>
+  <tr><th>书</th><th>作者</th><th>特点</th></tr>
+  <tr><td>《Mostly Harmless Econometrics》</td><td>Angrist & Pischke</td><td>DiD/IV/RDD 计量经典，幽默易读</td></tr>
+  <tr><td>《Causal Inference: What If》</td><td>Hernán & Robins</td><td>流行病学视角的严格教材，免费 PDF，潜在结果框架最系统</td></tr>
+  <tr><td>《Trustworthy Online Controlled Experiments》</td><td>Kohavi, Tang & Xu</td><td>工业界 A/B 测试圣经，微软/LinkedIn 实战经验</td></tr>
+  <tr><td>《Causation, Prediction, and Search》</td><td>Spirtes, Glymour & Scheines</td><td>因果发现（causal discovery）奠基之作</td></tr>
+</table>
+
+<h3>13.3 专业级 / 理论</h3>
+<table>
+  <tr><th>书</th><th>作者</th><th>特点</th></tr>
+  <tr><td>《Causality: Models, Reasoning, and Inference》</td><td>Judea Pearl</td><td>因果推断理论体系源头，do-演算的正式出处</td></tr>
+  <tr><td>《Econometric Analysis of Cross Section and Panel Data》</td><td>Jeffrey Wooldridge</td><td>面板数据与处理效应的计量权威参考</td></tr>
+  <tr><td>《Observation and Experiment》</td><td>Paul Rosenbaum</td><td>观测性研究中因果论证的大师随笔式阐述</td></tr>
+  <tr><td>《Bayesian Data Analysis》</td><td>Gelman 等</td><td>贝叶斯数据分析的权威教材</td></tr>
+</table>
+
+<blockquote>
+<b>阅读顺序建议</b>：①《为什么》建直觉 → ② Mixtape 或 Brave and True 配代码走一遍 → ③ 做实验的同学加读 Kohavi《Trustworthy Online Controlled Experiments》→ ④ 需要严谨理论时上《Causal Inference: What If》与 Pearl 的《Causality》。
+</blockquote>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>教材的"配套组合"读法</b>：Pearl《为什么》（直觉）+ Hernán & Robins《What If》（潜在结果严格化）+ Kohavi（工程实践）——三者分别对应"世界观、方法论、落地"，互不重叠；Angrist《Mostly Harmless》与 Cunningham《Mixtape》二选一即可（同为计量视角入门）；</li>
+  <li><b>更新更快的在线资源</b>：Mixtape 已出第二版（The Remix）；《What If》有官方勘误与更新章节；Brady Neal 的课程逐年迭代——纸质书内容可能落后于作者的在线版，优先以作者主页版本为准；</li>
+  <li><b>按角色定制书单</b>：数据科学家 → Kohavi + Brave and True + EconML 文档；分析师 → Mixtape + What If；产品/运营 → 《为什么》+ Kohavi 前半 + 本文档第 18 章；研究者 → What If + Causality + Roth 等新 DiD 综述；</li>
+  <li><b>期刊短文的价值</b>：AJE/IJE/BMJ 的"教程型论文"（本文档引用的多篇）往往比整本教材更快上手单个方法，把它们当作"方法说明书"收集。</li>
+</ul>
+</section>
+
+<div class="part"><div class="part-no">PART 5</div><div class="part-title">案例与工具 —— 从经典研究到落地实操</div></div>
+
+<!-- ============================================================= -->
+<section class="card" id="s14">
+<h2>14. 经典案例精讲（含数据与解释）</h2>
+
+<h3>14.1 加州 Proposition 99 —— DiD vs 合成控制 vs SDID</h3>
+<p><b>背景</b>：1988 年加州通过 99 号提案，将每包香烟消费税提高 25 美分并资助反吸烟运动。这是典型的"单个受处理单位"政策评估：受处理的只有加州一个州，对照组是其余 38 个州，数据为 1970–2000 年的年人均香烟销量。</p>
+<p><b>同一个数据，三种方法的结果对比</b>（来自 SynapseML 官方教程与 Mendez 的 Stata 复现）：</p>
+<table>
+  <tr><th>方法</th><th>估计效应（每人年销量减少）</th><th>解释</th></tr>
+  <tr><td>经典 DiD</td><td><code>−27.35</code></td><td>直接比较加州前后变化与其他州前后变化；要求平行趋势，但加州基线销量本就低于多数州，趋势假设可疑</td></tr>
+  <tr><td>合成控制（SC）</td><td><code>≈ −19.35</code></td><td>用其他州加权构造"合成加州"，拟合期走势贴合后再比较——效应估计更小，说明 DiD 高估了</td></tr>
+  <tr><td>合成 DiD（SDID）</td><td>介于两者之间</td><td>同时使用单位权重（学 SC）与时间权重（学 DiD），Arkhangelsky et al. (2021) 提出的现代方法</td></tr>
+</table>
+<p><b>案例给我们的启示</b>：① 方法选择本身就是研究设计的一部分——效应从 −27 变到 −19，幅度差了 40%；② DiD 的平行趋势不是技术细节，而是结论可信度的命门；③ 单个受处理单位时，合成控制几乎是必选项。稳健性检查的标准做法：<b>安慰剂检验</b>——把合成控制方法轮流用在每个对照州上，若它们的"假效应"比加州还大，说明结果不显著。</p>
+
+<h3>14.2 俄勒冈医保彩票实验 —— 不完美 RCT + IV 的教科书示范</h3>
+<p><b>背景</b>：2008 年俄勒冈州预算只够覆盖部分低收入者，于是用<b>彩票</b>从 3 万名待保名单中抽取谁能申请 Medicaid。这是自然实验的绝佳机会（Finkelstein et al. 2012；Baicker et al. NEJM 2013）。</p>
+<p><b>难点：部分依从。</b>中签者中只有约 25% 最终真正参保（要填材料、符合资格）。"中签"是随机的，但"参保"不是——不参保的中签者可能与参保者系统性不同。若直接比较参保与未参保者，混杂依然存在。</p>
+<p><b>IV 解法</b>：把"中签"当作"参保"的工具变量：</p>
+<ul>
+  <li>第一阶段（可检验）：中签使参保概率提高约 <code>24 个百分点</code>；</li>
+  <li>第二阶段：参保对健康的影响 = ITT 效应 ÷ 0.24，约放大 4 倍（LATE 解释——只适用于"因中签而参保"的依从者）。</li>
+</ul>
+<p><b>主要发现</b>（约两年随访）：参保显著提高糖尿病诊断率与预防服务使用、显著降低抑郁筛查阳性率（−9.15 个百分点）、几乎消除了灾难性自付医疗支出；但血压、胆固醇、糖化血红蛋白等客观临床指标未见显著改善。</p>
+<p><b>案例给我们的启示</b>：① "随机分配机会 ≠ 随机分配处理"，只要存在不依从，就必须 ITT 或 IV；② LATE 的适用范围要诚实——结论只对依从者成立；③ "不显著" ≠ "无效应"，两年随访对慢性病可能太短，这也是原研究明确交代的局限。</p>
+
+<h3>14.3 越战征兵抽签（Angrist 1990）—— 工具变量的奠基案例</h3>
+<p><b>问题</b>：服役会影响后来的收入吗？直接比较退伍军人与平民必然有偏——是否服役与个人健康、能力、风险偏好高度相关（自选择）。</p>
+<p><b>工具</b>：1969–1971 年美国按<b>出生日期抽签</b>决定征兵顺序。抽签号是纯随机的，且只能通过"是否被征召服役"影响收入（排他性约束）。</p>
+<p><b>解释</b>：这是"依从者 LATE"概念的起源案例——抽签既让一些本会服役的人免除（不依从），也让一些原本会志愿入伍的人入伍；IV 估计的只是"因抽签而改变行为"这群人的效应。后续研究（Angrist & Krueger 2001）总结：<b>最好的工具背后总有清晰的自然实验故事，而不是统计上的小聪明</b>。</p>
+
+<h3>14.4 Card (1993) 大学距离与教育回报 —— 弱工具的争议警示</h3>
+<p><b>思路</b>：教育回报有遗漏变量问题（能力同时影响学历与收入）。Card 用"住地到大学的距离"作工具：离家近的人更可能上大学（相关性成立），而选址大概率与个人能力无关（排他性可论证）。</p>
+<p><b>解释</b>：IV 估计的回报率高于 OLS，引发巨大争论——是能力偏差真的被修正了，还是距离也是个坏工具（城市家庭能力本就不同）？<b>这个案例的价值恰恰在于它的争议</b>：它教会我们 IV 的两条铁律——第一阶段要强（弱工具让估计极不可靠），排他性约束必须讲得出制度性的故事，否则审稿人会穷追不舍。</p>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>Proposition 99 的"安慰剂地图"</b>：把合成控制轮流用在 38 个对照州上，若加州的"效应"在假效应分布的尾部，结论才算硬——这是 SC 推断的标准做法（对应 21.2 的共形/置换推断）；</li>
+  <li><b>俄勒冈案例的二级发现</b>：参保显著提高门诊与预防服务使用、降低灾难性自付支出——"财务保护效应 > 健康改善效应"这一模式改写了后来对医保扩张的成本收益讨论，说明"选对结果指标"比"跑对回归"更能改变结论；</li>
+  <li><b>征兵抽签的复现链</b>：Angrist (1990) 原文 → Angrist & Krueger (2001) 方法论反思 → 可下载的抽样与 2SLS 复现代码。建议按此顺序读，能同时看到"经典结果 + 方法论自省 + 可复现实践"三层；</li>
+  <li><b>Card (1993) 的现代回响</b>：此后 30 年教育回报研究基本放弃了距离类工具，转向"招生规则变化 + 断点/差分"设计——一个工具变量的兴衰史说明：假设的可辩护性会随制度与数据环境变化，旧设计要定期重审。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s15">
+<h2>15. 可动手的案例教程（按方法整理）</h2>
+
+<table>
+  <tr><th>教程</th><th>方法 / 案例</th><th>说明</th></tr>
+  <tr><td><a href="https://microsoft.github.io/SynapseML/docs/Explore%20Algorithms/Causal%20Inference/Quickstart%20-%20Synthetic%20difference%20in%20differences">SynapseML 因果推断 Quickstart（微软）</a></td><td>DiD / 合成控制 / SDID 三连做，Proposition 99 数据</td><td>Python/Spark，一份代码对比三种方法，结果可直接复现本文 14.1 的数字</td></tr>
+  <tr><td><a href="https://carlos-mendez.org/tutorials/stata_sdid">SDID in Stata（Carlos Mendez）</a></td><td>sdid 命令复现 Proposition 99</td><td>同一命令只换选项即可跑出 DiD / SC / SDID 三种结果，含安慰剂检验，25 分钟完整教程</td></tr>
+  <tr><td><a href="https://causalpolicy.nl/practicals/03_synthetic_control/synthetic_control.html">Synthetic Control with tidysynth</a></td><td>R 语言合成控制全流程</td><td>构造 → 排列检验 → 稳健性检查三步走，练习题带参考答案</td></tr>
+  <tr><td><a href="https://comet.arts.ubc.ca/docs/4_Advanced/advanced_instrumental_variables/advanced_instrumental_variables1.html">COMET: Instrumental Variables（UBC）</a></td><td>IV/2SLS，俄勒冈医保 + Card 教育回报</td><td>R/Jupyter notebook，从"部分随机"讲到 2SLS，四个递进案例</td></tr>
+  <tr><td><a href="https://lecy.github.io/econometrics/handouts/instrumental_variable_examples.pdf">11 个工具变量经典研究速查表</a></td><td>IV + 自然实验案例库</td><td>一张表汇总征兵抽签、法官宽松度、抽签入学等 11 个研究，附"这个工具谁分配的"检验框架</td></tr>
+  <tr><td><a href="https://academic.oup.com/aje/article/190/12/2700/6336907">合成控制流行病学教程（AJE）</a></td><td>佛罗里达"站稳你的立场"法案</td><td>非技术向的完整实操教程，医学期刊出品，适合零基础</td></tr>
+  <tr><td><a href="https://www2.stat.duke.edu/~fl35/teaching/640/Chap8_DID.pdf">Duke STA 640 第 8 章讲义（DiD/SC）</a></td><td>DiD → 合成控制的理论阶梯</td><td>从比较案例研究讲起，含 Proposition 99 图解与因子模型推导</td></tr>
+</table>
+
+<blockquote>
+<b>建议的动手路径</b>：先用 SynapseML Quickstart 复现 14.1 的三个数字（理解方法差异）→ 再用 tidysynth 完整走一遍排列检验（理解不确定性）→ 最后用 COMET 的 IV notebook 理解"部分依从"（理解 LATE）。三个 notebook 做完，前文第 6–8 节的所有概念都会落地。
+</blockquote>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>复现规范的三个习惯</b>：①记录随机种子与环境版本；②先跑"作者报告的数字"再改自己的假设——分清"复现失败"与"方法分歧"；③把每一步输出存档（notebook + HTML 快照），三个月后还能对上；</li>
+  <li><b>用同一份数据横跨方法</b>：Proposition 99 数据可同时练习 DiD → SC → SDID → 共形推断四套代码，是检验你"理解了方法差异"还是"只会调包"的试金石；</li>
+  <li><b>进阶练习题</b>：①在 Oregon 数据上分别估 ITT 与 IV-LATE，解释两者的差异来源（依从率）；②在 STAR 数据上做 CATE 分层（小班效应对贫困生是否更大）；③对 Mendez 辅导课案例换带宽与多项式阶数，验证结论稳健性；</li>
+  <li><b>资料的时间敏感度</b>：软件包 API 更新快（grf、EconML 均有 breaking change），跑教程代码报错时先查包的 changelog，再怀疑自己的写法。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s16">
+<h2>16. 更多经典案例（RCT 与准实验）</h2>
+
+<h3>16.1 田纳西 Project STAR（1985–1989）—— 大规模 RCT 的标杆</h3>
+<p><b>背景</b>：小班教学是否提升成绩？此前数十年的观测研究结论混乱（好学区本来就倾向小班——混杂）。田纳西州立法机构干脆拨款做实验：在 79 所学校内，把幼儿园新生<b>随机</b>分入小班（13–17 人）、常规班（22–25 人）或常规班+助教，共 11,000+ 学生，跟踪四年，后续追踪至成年（Krueger 1999；Chetty et al. 2011）。</p>
+<p><b>发现</b>：小班学生标准化测试成绩立即提升、留级率下降；贫穷与少数族裔学生受益更大；读小班的学生高中毕业率、SAT/ACT 参考率更高，Black-White 参考率差距缩小 54%；成年后收入也可见差异（Chetty）。</p>
+<p><b>案例给我们的启示</b>：① 观测性研究纠缠不清几十年的问题，一个设计良好的 RCT 一次定音（"Project STAR eclipsed all of the research on class size that preceded it"——Alan Krueger）；② 但诚实的科学仍需复检——Hanushek (1999) 独立复核指出实施层面的不依从等问题可能使估计偏向上行，且效应只在大幅（也更昂贵）减班时存在；③ 随机实验同样要审计实施质量，"做了 RCT" ≠ "万事大吉"。</p>
+
+<h3>16.2 RAND 医保自付比例实验（1976–1982）—— "美国史上最大社会科学实验"</h3>
+<p><b>背景</b>：免费医疗 vs 患者自付（cost sharing），到底如何影响就医与 健康？观测数据无法回答——选择哪种保险与健康需求高度相关。RAND 随机把 5,800+ 人分配到不同自付比例（免费 / 25% / 50% / 95% 共付）的计划中，跟踪 3–5 年，产出了 300+ 篇论文。</p>
+<p><b>发现</b>：自付比例提高 → 就医次数与住院显著减少、医疗支出下降——但支出的下降<b>完全来自使用量减少，而非单价或质量变化</b>；有效与低效医疗被同比例削减；对大多数人健康无负面影响，<b>唯独对最穷、病最重的人群</b>（高血压、口腔、视力等）产生了实际伤害。</p>
+<p><b>案例给我们的启示</b>：① 这是"平均效应掩盖异质性"的顶级案例——总体"无害"的结论下藏着弱势群体的真实受损，异质性分析不是锦上添花而是伦理责任；② 政策含义被直接写进了后来的医保设计（对穷人少收或不收共付）；③ 原始数据公开让 30 年后（Aron-Dine et al.）的研究者几乎完美复现结果——<b>数据开放是因果研究可信度的另一半</b>。</p>
+
+<h3>16.3 案例版图小结</h3>
+<table>
+  <tr><th>案例</th><th>设计</th><th>核心一课</th></tr>
+  <tr><td>Project STAR（16.1）</td><td>大规模 RCT</td><td>RCT 一锤定音，但实施质量仍需审计</td></tr>
+  <tr><td>RAND 医保实验（16.2）</td><td>多臂 RCT</td><td>平均效应之下的异质性关乎伦理与政策</td></tr>
+  <tr><td>俄勒冈医保彩票（14.2）</td><td>自然实验 + IV</td><td>随机给机会 ≠ 随机给处理</td></tr>
+  <tr><td>越战征兵抽签（14.3）</td><td>自然实验 + IV</td><td>好工具有清晰的自然实验故事</td></tr>
+  <tr><td>加州 Proposition 99（14.1）</td><td>DiD / 合成控制</td><td>方法选择本身就改变结论</td></tr>
+  <tr><td>Card 教育回报（14.4）</td><td>IV（有争议）</td><td>假设的可信度决定研究命运</td></tr>
+</table>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>STAR 的"实施审计"细节</b>：Hanushek 指出的具体问题包括班级间转学导致的交叉污染、幼儿园年后才进入实验的学生、以及小班教师分配非随机——这提醒我们 RCT 的"随机"只存在于分配那一刻，<b>之后的一切都要重新挣得</b>；</li>
+  <li><b>RAND 的设计遗产</b>：多臂自付比例（0/25/50/95%）的设计让"剂量-反应"曲线可直接估计，而非只有"有/无"两点的比较——这种"多剂量思维"对今天的定价、补贴类实验依然是最优范式；</li>
+  <li><b>跨案例的方法论对照</b>：俄勒冈（IV 修不依从）与 STAR（ITT 直接可用）形成对照——当处理成本低、依从自然高时，ITT 与 CACE 接近；当"获得资格 ≠ 接受处理"时（俄勒冈 25% 依从），两者的差距就是研究的主要议题；</li>
+  <li><b>如何复现这些案例</b>：STAR 数据公开（密歇根州数据库），RAND HIE 数据与文档在 rand.org 开放下载，俄勒冈实验有完整的预注册分析计划可查——三个案例构成"RCT 审计学"的完整练习集。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s17">
+<h2>17. 工具与软件库速查</h2>
+
+<h3>17.1 Python 三大主流库怎么选</h3>
+<table>
+  <tr><th>维度</th><th>DoWhy</th><th>EconML</th><th>CausalML</th></tr>
+  <tr><td>定位</td><td>端到端工作流（建模→识别→估计→反驳）</td><td>CATE / 连续处理 / DML</td><td>Uplift 建模与营销场景</td></tr>
+  <tr><td>识别步骤</td><td>符号化（do-演算、后门、IV）</td><td>无（自行声明控制变量）</td><td>无（默认 A/B 场景）</td></tr>
+  <tr><td>反驳/敏感性</td><td>✅ 安慰剂、子集、随机共同原因</td><td>仅 Bootstrap 推断</td><td>有限</td></tr>
+  <tr><td>适合谁</td><td>能画出 DAG、要审计假设的团队</td><td>要估计"每个人身上效应"的场景</td><td>营销/产品做 treatment targeting</td></tr>
+</table>
+<blockquote>
+口诀：<b>有 DAG 问平均效应 → DoWhy；问"对每个用户效应多大" → EconML；问"该对谁投放" → CausalML</b>。三者可以互相调用（DoWhy 可把 EconML/CausalML 当作后端）。共同的铁律：任何库都救不了未观测混杂——代码的结论以你编码进图的假设为限。
+</blockquote>
+
+<h3>17.2 按方法找参考实现</h3>
+<table>
+  <tr><th>方法</th><th>Python</th><th>R</th></tr>
+  <tr><td>固定效应 / 面板</td><td><code>pyfixest</code>、<code>linearmodels</code></td><td><code>fixest</code></td></tr>
+  <tr><td>双重机器学习 DML</td><td><code>DoubleML</code>、<code>EconML</code></td><td><code>DoubleML</code></td></tr>
+  <tr><td>DiD（新方法）</td><td><code>differences</code>、<code>pydid</code></td><td><code>did</code>（Callaway–Sant'Anna）</td></tr>
+  <tr><td>合成控制</td><td><code>pysyncon</code></td><td><code>tidysynth</code>、<code>Synth</code></td></tr>
+  <tr><td>断点回归</td><td><code>rdrobust</code></td><td><code>rdrobust</code>、<code>rdd</code></td></tr>
+  <tr><td>时间序列干预（如发布上线效果）</td><td><code>CausalImpact</code>（Google 的 BSTS 移植）</td><td><code>CausalImpact</code></td></tr>
+  <tr><td>贝叶斯准实验</td><td><code>CausalPy</code>（PyMC Labs）</td><td>—</td></tr>
+  <tr><td>因果发现（自动学图）</td><td><code>Tetrad/py-tetrad</code>、<code>bnlearn</code></td><td><code>pcalg</code></td></tr>
+</table>
+
+<h3>17.3 生态速记</h3>
+<ul>
+  <li><b>PyWhy 生态</b>：DoWhy、EconML、dowhy-gcm（图模型反事实/异常归因）同属微软系 PyWhy，可组合使用；</li>
+  <li><b>CausalImpact</b>：只有时间序列、单个干预点时（如"改版对日活的影响"），它是上手最快的工具——但注意它回答的是"干预点前后的偏离"，前提仍是控制序列能预测目标序列（类似合成控制的逻辑）；</li>
+  <li><b>grf（R）</b>：因果森林的参考实现，异质效应与政策学习的经典工具；</li>
+  <li><b>分析前的检查习惯</b>：先在白板上画 DAG，再写第一行估计代码；估计完跑至少一个反驳测试（安慰剂/随机共同原因/子集剔除）——没有反驳检验的因果估计更接近猜测。</li>
+</ul>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>库组合的实战模式</b>：DoWhy 做识别与反驳的"流程层" + EconML/CausalML 做"估计层"是官方推荐的分层用法；图形化工具（DAGitty）画好图 → 导出邻接表 → 喂给 DoWhy，是 DAG 实战（第 22 章）的完整链路；</li>
+  <li><b>Python 之外的平行生态</b>：R 仍是因果推断的"母语"生态——<code>fixest</code>（固定效应/事件研究）、<code>did</code>（Callaway–Sant'Anna）、<code>grf</code>（因果森林）、<code>rdrobust</code> 都是各方法的参考实现；Python 缺失的能力优先找 R 包而非硬凑；</li>
+  <li><b>选择框架的元问题</b>：先问三个问题——处理是否随机/可否实验？混杂可观测吗？要平均效应还是个体化效应？三问的答案基本锁定唯一合适的库（见 17.1 口诀），避免在工具对比里迷航；</li>
+  <li><b>工程化提醒</b>：因果管道的产物是"决策"而非"预测分数"，上线前建议加一层"人工审查 + 反驳测试结果随决策归档"，让每个基于模型的决策都可追溯其假设。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s18">
+<h2>18. 电商 A/B 测试落地手册（以 DTC 独立站为例）</h2>
+<p>本章把前面所有理论落到一个具体场景：垂直 DTC 独立站（如 Shopify 建站的 Apple Watch 表带店，多语言市场 EN/DE/JA，客单价 $26–159）。低流量、多市场、强季节性，是这类站点做实验的三大现实约束。</p>
+
+<h3>18.1 第一步：把业务问题变成因果假设</h3>
+<p>每个实验都应写成一句话：「<b>因为</b>（机制），<b>我们认为</b>（改动）<b>会使</b>（指标）<b>提升，因为用户会</b>（行为变化）」。</p>
+<div class="example">
+<b>弱假设</b>：试试免运费门槛 $45 → $39。<br>
+<b>强假设</b>：购物车客单价中位数约 $52，门槛降到 $39 后，更多单件用户（典型单品 $26–35）能"够到"免运费，放弃率下降；同时因门槛仍高于双件均价，对订单利润侵蚀有限 → 预期转化率 +8%，毛利率 −1.5pct 以内。
+</div>
+<p>先有机制再动数据——这就是第 2 章因果图思想在业务里的样子。</p>
+
+<h3>18.2 指标体系：主指标 + 护栏 + 反指标</h3>
+<table>
+  <tr><th>类型</th><th>指标</th><th>说明</th></tr>
+  <tr><td><b>主指标（Decision metric）</b></td><td>单访客收入（RPV）= 转化率 × 客单价</td><td>比单看转化率诚实：降价、捆绑都会在 CR 与 AOV 之间做交换，RPV 统一衡量</td></tr>
+  <tr><td><b>护栏（Guardrails）</b></td><td>毛利率、退货率、加购/结账漏斗各级转化、页面加载时长</td><td>主指标赢、护栏崩 = 实验失败</td></tr>
+  <tr><td><b>反指标（防作弊）</b></td><td>客服投诉率、退款申请、差评率</td><td>防止"主指标提升"是靠损伤体验换来的</td></tr>
+</table>
+<div class="pitfall">
+<b>只看转化率是 DTC 最常见的自坑方式</b>：满减门槛降低 → 转化率涨了，但客单价跌了 15%，RPV 反而下降。永远用 RPV 做主指标（除非改动不影响价格结构）。
+</div>
+
+<h3>18.3 低流量的残酷算术：什么能测、什么不能</h3>
+<p>用第 3 章的样本量公式倒推：基线转化率 2.5%、希望检测到 10% 相对提升（绝对 +0.25pct）、α=0.05、功效 0.8 时，<b>每组约需 15 万访客</b>。月流量 5 万的站，单组要跑 6 个月——这意味着：</p>
+<table>
+  <tr><th>流量规模</th><th>可行的测试类型</th><th>不适合</th></tr>
+  <tr><td>月 UV &lt; 5 万</td><td>大改动：免运费门槛、价格锚点、首页核心卖点、整站模板</td><td>按钮颜色、文案微调（MDE 达不到）</td></tr>
+  <tr><td>月 UV 5–20 万</td><td>加购/结账流程改动、捆绑方案、PDP 图片组</td><td>更细的子人群分析</td></tr>
+  <tr><td>月 UV &gt; 50 万</td><td>以上全部 + CATE 元学习器做个性化</td><td>—</td></tr>
+</table>
+<p>低流量站的替代策略：<b>先后手随机切换（switchback）</b>按天/周轮换策略而非用户分组；或用第 17 章的 <code>CausalImpact</code> 在大促等大改动时做时间序列干预分析（不分组，但要求有稳定的对照序列，如另一市场）。</p>
+
+<h3>18.4 多语言站点的实验设计</h3>
+<ul>
+  <li><b>按市场分层随机</b>：EN/DE/JA 用户行为差异巨大，实验应在<b>每个市场内</b>独立分组，主分析按市场分层，否则市场配比波动会污染结果（分组不均衡 → 第 5 章的选择偏差）；</li>
+  <li><b>不要假设一个假设全市场成立</b>：免运费门槛在 DE 市场（习惯 PayPal、退货敏感）的效应可能与 EN 不同——样本量够时看市场 × 处理的交互项（异质效应，第 11.3 节）；</li>
+  <li><b>文案实验在单一市场测，设计实验可跨市场测</b>：翻译/卖点文案的改动结论不能跨市场外推；布局、价格展示等结构改动可以。</li>
+</ul>
+
+<h3>18.5 大促期间怎么办（黑五/Prime Day）</h3>
+<ul>
+  <li><b>黑五期间冻结常规实验</b>：促销 15% off 与任何测试改动会互相纠缠（第 4 章的"干扰"），且大促流量虽大但<b>用户构成剧变</b>——抢折扣的人和平时的人不是一批人，结论无法外推；</li>
+  <li><b>大促本身的策略可以用"跨市场 staggered"测</b>：若各市场大促开始时间有先后（如时区、本地化节奏），这本身就是 DiD/事件研究的结构（第 6 章）；</li>
+  <li><b>大促后第一周也别急着重启</b>：新奇效应与回头客行为未稳，等流量构成回到基线（用第 18.2 的漏斗监控判断）。</li>
+</ul>
+
+<h3>18.6 从实验到个性化：CATE 落地</h3>
+<p>流量够大的站，最终问题是「<b>对谁展示什么</b>」而非「全量开不开」。流程：跑完一个全量实验后，用 X-Learner/因果森林（第 11.3、17 章）在实验数据上估计每个用户段的 CATE → 找到效应为负的段（比如老客户对捆绑无感甚至反感）→ 下一轮实验只对正效应段开启改动 → 形成「实验 → 分层 → 定向实验」的循环。这就是第 9 章贝叶斯决策思想在运营里的形态：<b>决策依据是"该段的期望增益"，而非全量平均值</b>。</p>
+
+<h3>18.7 实验检查清单（可直接抄走）</h3>
+<table>
+  <tr><th>阶段</th><th>检查项</th></tr>
+  <tr><td>立项</td><td>✅ 一句话因果假设（含机制）｜✅ 主指标 RPV + 护栏 + 反指标｜✅ MDE 与样本量算过（用 18.3 的表自查可行性）</td></tr>
+  <tr><td>设计</td><td>✅ 随机化单位（访客/会话/市场）｜✅ 覆盖完整业务周期（至少 2 个周末）｜✅ 多市场分层｜✅ 大促/休假避开</td></tr>
+  <tr><td>运行</td><td>✅ SSR 分组比例每日检查｜✅ 护栏不爆表｜✅ 不偷看提前停（或用序贯方法）</td></tr>
+  <tr><td>分析</td><td>✅ 主指标显著前先看护栏｜✅ CR×AOV 拆解看 RPV 结构｜✅ 子人群结论只当"下一轮假设"，不当结论（p-hacking 警惕，第 11 章）</td></tr>
+  <tr><td>决策</td><td>✅ 期望价值 = P(提升|数据) × 增益 − P(变差|数据) × 损失（第 9 章贝叶斯思维）｜✅ 记录结果入库，作为下一轮先验</td></tr>
+</table>
+
+<blockquote>
+<b>一句话收束全手册</b>：小流量站点的因果推断，一半靠把实验设计得"大而粗"（测大改动），一半靠把假设写得"小而准"（先讲机制再跑数据）。实验的产出不是"赢了一次"，而是每轮都让你的先验更接近真相。
+</blockquote>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>RPV 的统计处理</b>：RPV 是比率（CR×AOV），其分布重尾且非正态——小样本用 bootstrap 或按用户聚合后 Wilcoxon；直接对原始订单做 t 检验会被大额订单主导，winsorize（第 26 章）是标配；</li>
+  <li><b>实验的"搜索成本"观</b>：低流量站每年能跑的实验数 = 流量 ÷ 单实验需求 ÷ 2 组——用这个数倒推该测什么：只测"先验增益最大"的改动（免运费门槛、价格锚点、核心 PDP 模块），而不是把 5% 的边际文案改动也排队；</li>
+  <li><b>个性化之前的两个前提</b>：①全量效应已经稳健（否则分层是在噪声上找模式）；②流量大到分层的子群也有功效（第 18.3 的表 × 子群占比）。不满足时，把"个性化"写在 roadmap 上而不是实验里；</li>
+  <li><b>多语言站的实验矩阵</b>：主实验按市场分层（18.4）之外，建议维护"市场 × 实验"的结果登记表——同一改动跨市场的效应差异本身就是发现（如 DE 市对退货政策的敏感度），积累两三轮后即可上异质效应建模（第 27 章）。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s29">
+<h2>29. 商业 A/B 测试经典案例集（真实公司）</h2>
+<p>本章收录业界有据可查的标志性实验，附来源与"可迁移的教训"。数字均引自公司博客、KDD/HBR 论文或 Kohavi 等人的著作。</p>
+
+<h3>29.1 Google「41 种蓝色」—— 大流量的多变量思路（2009）</h3>
+<div class="example">
+Gmail 与搜索的广告链接用了不同色调的蓝色。Google 没有让设计师拍板，而是对 1% 的用户测试约 41 种蓝色变体，按点击率选优——胜出的偏紫色调带来约 <b>2 亿美元/年</b>广告收入（Hern, The Guardian 2014）。
+</div>
+<p><b>教训的双面性</b>：流量大到极致时，"小改动 × 大样本"可以挖掘出巨额收入；但发起者 Doug Bowman（设计总监）因此离职，警告这是"用数据取代设计判断"。对你的站点：<b>小视觉改动只在流量极大时值得测</b>——低流量站照抄这个案例只会把稀缺实验预算浪费在检测不出的效应上（回忆 18.3 的算术）。</p>
+
+<h3>29.2 Bing 广告标题实验 —— 公司史上最好的点子差点被毙（2012）</h3>
+<div class="example">
+一位工程师提议把广告标题长文改短、在下方展示相关 URL（site links）。直觉上"给用户更多信息"理应更好，实验却显示：改动让<b>收入提升 12%</b>（美国年化超 1 亿美元，HBR 2017），且用户体验指标无恶化。团队第一反应是"数据肯定错了"，回查三周后才确认。
+</div>
+<p><b>教训</b>：①直觉的正确率奇低——微软的"1/3 规则"：约 1/3 的想法显著为正、1/3 无差异、1/3 显著为负；Bing 等优化充分的域成功率更低。②最大的胜利往往来自"差点没做"的实验——所以要把实验平台建成"想法的马达"（Mike Moran：要吻更多青蛙才能找到王子）。③大额收益的实验值得多周验证 + 护栏指标复核，防错报。</p>
+
+<h3>29.3 Amazon 信用卡位次 —— "反直觉"的挪动（Kohavi & Thomke 2017）</h3>
+<div class="example">
+信用卡推广原来放在首页（显眼、常规思路），实验把它移到<b>结账页</b>后年利润增加数千万美元。首页的信用卡Offer会分散购买主路径注意力，而结账页的用户正处于"要付钱"的场景，接受度最高。
+</div>
+<p><b>教训</b>：①"更显眼"不等于"更有效"——位置实验的关键是<b>用户意图匹配度</b>而非曝光量；②电商站可迁移的启示：金融/配件类交叉销售放结账流程，首页留给核心品类（对 ultimal 类站点即表带本体的视觉锤）。</p>
+
+<h3>29.4 Netflix / LinkedIn / Airbnb / Booking —— 实验文化的规模证据</h3>
+<table>
+  <tr><th>公司</th><th>数据</th><th>可迁移机制</th></tr>
+  <tr><td>Netflix</td><td>"每个产品改动都经 A/B 测试后才成为默认体验"；每年构建数百个变体</td><td>决策权交给数据而非"声音最大的员工"；把封面图、算法、UI 全部实验化，被视为 2 国→190 国增长的方法论支柱</td></tr>
+  <tr><td>LinkedIn</td><td>XLNT/T-REX 平台：2013 年 50 测试/天 → 2020 年 <b>41,000 个同时运行</b>（7 亿用户池）</td><td>各团队自持指标定义、实验团队只审定义；每日自动生成报告</td></tr>
+  <tr><td>Airbnb</td><td>2014 年几十个 → 2017 年约 500 个并行实验，日均计算 2,500 个指标</td><td>标准化报告框架（ERF）；公开的成功率仅约 8%（搜索域）——失败是常态，框架让失败便宜</td></tr>
+  <tr><td>Booking.com</td><td>宣称"常失败"文化，无数实验被放弃</td><td>异常自动报警（通常=bug）；Bar Raiser 角色横向评审实验质量</td></tr>
+</table>
+
+<h3>29.5 Alibaba / Uber —— 复杂场景的实验设计变体</h3>
+<ul>
+  <li><b>网络效应与市场实验</b>：双边市场（买家/卖家互相影响）中个体随机化会低估效应，Uber/阿里广泛使用<b>市场级簇随机化</b>与 switchback（按时段切换）设计——对应第 3.4 节"网络效应"与第 18 章 switchback 方案；</li>
+  <li><b>OLAP 式大规模并行的代价</b>：LinkedIn 41,000 并行实验背后是假阳性预算的系统性管理（多重比较校正的工程化），小团队无需照搬规模，但"指标定义中央审核 + 结果登记库"两个机制零成本可搬；</li>
+  <li><b>Duolingo</b>：2022 年股东信把增长归因于"A/B test everything"文化，并公开了其测试流程——是中小团队学习实验流程的最佳公开材料。</li>
+</ul>
+
+<h3>29.6 案例集的共同教训</h3>
+<blockquote>
+①<b>成功率天然低</b>（8%–33%），所以实验的产出是"学习"而非"赢"（Kohavi：this is learning, not failure）；②<b>直觉最不可靠</b>——史上最大赢家全是"反直觉"改动；③<b>护栏与主指标并重</b>——Bing 的 site links 先被否决（伤害体验）再以降侵入版本通过；④<b>平台化思维</b>——自动报告、结果登记库、指标定义审核，三件事让实验文化可扩展。结合第 18 章的落地手册与 26 章的 CUPED，小团队也能搭建"迷你版"的这套体系。
+</blockquote>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s30">
+<h2>30. 行业案例：平台与双边市场的实验设计（Switchback）</h2>
+<p>第 29 章的案例是"页面与产品"的 A/B 测试；本章聚焦更难的行业场景——<b>出行、外卖等双边市场</b>，那里网络效应会让朴素 A/B 测试彻底失效，也是 switchback（时间切换）设计的发源地。这些案例对"供需连动的业务"（如电商的库存、客服与运力）有直接借鉴意义。</p>
+
+<h3>30.1 Lyft —— 为什么随机化用户会得出错误答案</h3>
+<div class="example">
+Lyft 工程博客（Bojinov 等）的经典思想实验：两个用户、一辆车，给其中一人发 Prime Time 补贴。<b>真实</b>的全局效应是"补贴让总行程 +1/3"；但如果随机化用户再比较两组的订单率，处理组用户的下单会占用车辆，压低对照组的供给——测出来的差距既包含真实效应又包含"干扰泄漏"，<b>估计有系统性偏误</b>。博客引用 Fisher 的话点题：实验结束才找数据科学家，等于请她验尸。
+</div>
+<p><b>教训</b>：SUTVA（无干扰假设）在共享供给的市场里天然不成立；实验单位越"粗"（会话 → 街区 → 城市 → 时间段），对干扰的防护越强——这是簇随机化与 switchback 的共同逻辑。</p>
+
+<h3>30.2 DoorDash —— Switchback 的工程化与统计修正</h3>
+<div class="example">
+DoorDash 的派单算法实验中，一次派单的分配深度依赖上一次派单的结果，用户级 A/B 根本测不准。方案：<b>按"区域 × 30 分钟时段"切换新旧算法</b>（switchback，源自农业奶牛产奶实验！）。后续博客进一步指出分析陷阱：以"单笔配送"为观测做 t 检验会因嵌套结构失真，正确做法是在<b>随机化单位（区域-时段）</b>上聚合，或用多层模型（MLM，把区域当随机效应）——采纳后迭代速度提升 30%。
+</div>
+<p><b>可借鉴的三层经验</b>：①随机化单位 = 分析单位，违反就是假阳性；②簇数（而非样本量）决定功效，需聚类稳健标准误（CRSE）；③网络效应、学习效应与统计功效三者冲突时，用"地理分离的两个并行实验"三角验证，而非硬塞进一个设计。</p>
+
+<h3>30.3 模拟市场 —— 量化"朴素 A/B 错得有多离谱"</h3>
+<div class="example">
+Tolone (2025) 构建了一个真实效应已知的模拟网约车市场：朴素按用户随机化的 A/B 测得效应<b>偏高 208%</b>（处理组占用车供给，压低对照组）；switchback 设计（按时间块翻转全市场价格）把估计误差收回至 11% 以内。功效分析还显示：即便设计正确，市场实验也需要 <b>6–8 周</b>——用朴素公式算"几天就够"的结论全都是错的。
+</div>
+<p><b>教训</b>：①网络效应的偏差方向是可预期的——"抢供给"型改动会让效应<b>高估</b>；②switchback 窗口长度是偏差-方差权衡：窗口太短捕捉不到效应（carryover），太长损失样本——DoorDash 用 30 分钟，具体业务需自行模拟校准；</li>
+</p>
+<h3>30.4 营销增量实验 —— 广告渠道的 geo 实验</h3>
+<div class="example">
+DoorDash 在 App 商店投广告时面对四重障碍：平台无 A/B 框架、无精准地理定向、用户可屏蔽 IDFA、合成控制因渠道混投而失效。解法：按<b>地理区域分层随机</b>做增量测试（geo experiment），比较投放区与未投放区的下载量差异。类似的 geo 实验是 Meta/Google 广告时代"增量归因"的行业标准做法。
+</div>
+<p><b>教训</b>：广告"带来的增量" ≠ 平台报表的"归因转化"——只有随机化（geo 或 ghost bids）才能区分"本来就会买的人"和"因广告而买的人"。对你的电商投放：把不同城市/州分组做投放与暂停，就是最低成本的 geo 增量实验（可与第 21 章合成控制、第 28 章新 DiD 结合分析）。</p>
+
+<h3>30.5 跨行业案例对照表</h3>
+<table>
+  <tr><th>行业</th><th>实验难点</th><th>代表方案</th><th>来源</th></tr>
+  <tr><td>出行/外卖</td><td>供需连动的网络效应</td><td>Switchback（区域×时段）+ MLM/CRSE</td><td>Lyft、DoorDash 工程博客</td></tr>
+  <tr><td>在线广告</td><td>归因 ≠ 增量；IDFA 限制</td><td>Geo 分层随机、ghost bids、增量转化</td><td>DoorDash ads、Meta</td></tr>
+  <tr><td>电商（29 章）</td><td>低流量、大促干扰</td><td>RPV 主指标 + CUPED + 序贯检验</td><td>Kohavi、微软 ExP</td></tr>
+  <tr><td>金融保险</td><td>合规限制随机化、长周期结果</td><td>自然实验（政策阈值）+ RDD/IV</td><td>学术 + 监管科技</td></tr>
+  <tr><td>游戏</td><td>学习效应（玩家随时间适应）</td><td>长窗口实验 + 新老用户分层</td><td>各家 UEX 博客</td></tr>
+</table>
+
+<blockquote>
+<b>本章一句话</b>：实验设计的核心问题从来不是"用什么软件跑 A/B"，而是"<b>谁和谁比才是干净的对照</b>"——网络效应选 switchback、广告选 geo、低流量选 CUPED + 大改动。行业案例看多了会发现：方法论就那几件，难的永远是识别自己业务的干扰结构。
+</blockquote>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s31">
+<h2>31. 代码实战：DML 与因果森林</h2>
+<p>本章把第 24 章（DML）与第 27 章（因果森林）落成可运行的 Python 代码。两条主线：①用 <code>DoubleML</code> 估计平均处理效应；②用 <code>EconML</code> 的 <code>CausalForestDML</code> 估计异质效应并做诊断。注释中标注了对应章节。</p>
+
+<h3>31.1 准备：模拟一份"已知真相"的数据</h3>
+<p>实战第一课：<b>用模拟数据验证自己的分析代码</b>——真实数据里你永远不知道答案，模拟数据里真值由你设定。</p>
+<pre><code>import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(42)
+n = 5000
+
+# 协变量：用户特征（对应第 24 章的 X）
+X = rng.normal(size=(n, 6))
+age, income, tenure, active, mobile, city = X.T
+
+# 处理分配：与协变量相关（模拟观测混杂，第 5 章）
+propensity = 1 / (1 + np.exp(-(0.8*active - 0.5*age + 0.3*income - 1.0)))
+D = rng.binomial(1, propensity)
+
+# 真实效应 tau = 0.8 * (1 - mobile)：非移动端用户提升更大（异质效应）
+tau = 0.8 * (1 - mobile)
+Y = 1.5 + tau * D + 0.4*age + 0.6*income + 0.2*tenure + rng.normal(scale=1.0)
+
+df = pd.DataFrame(X, columns=["age","income","tenure","active","mobile","city"])
+df["D"], df["Y"] = D, Y</code></pre>
+<p>真相已设：ATE = 0.8×(1−0.5) ≈ <b>0.4</b>（mobile 均值约 0.5），异质性 = 非移动端 0.8 vs 移动端 0。</p>
+
+<h3>31.2 DoubleML：平均处理效应的 DML 估计</h3>
+<pre><code>from doubleml import DoubleMLData, DoubleMLPLR
+from sklearn.ensemble import GradientBoostingRegressor, GradientBoostingClassifier
+
+# 组装数据：Y 结果、D 处理、X 混杂（全部"前定变量"，第 26 章铁律）
+dml_data = DoubleMLData(df, y_col="Y", d_cols="D",
+                        x_cols=["age","income","tenure","active","mobile","city"])
+
+# ML 学习器：两个 nuisance 函数（第 24.2 节）
+ml_y = GradientBoostingRegressor()   # 结果方程 E[Y|X]
+ml_d = GradientBoostingClassifier()  # 倾向得分 P(D=1|X)
+
+plr = DoubleMLPLR(dml_data, ml_l=ml_y, ml_m=ml_d,
+                  n_folds=5)         # 交叉拟合 = 5 折（第 24.2 节）
+print(plr)
+# 预期输出：系数 ≈ 0.40（模拟真值），置信区间覆盖真值
+# → θ̂ 以 √n 速度收敛（第 24 章的核心性质）
+
+# 敏感性分析：能扛多大的未观测混杂？（第 25 章）
+plr.sensitivity_analysis()
+print(plr.sensitivity_summary)</code></pre>
+<p><b>要点</b>：①换学习器（LGBM/XGBoost）只改两行——正交化保证"学得够准就行"；②<code>n_folds</code> 就是交叉拟合的 K；③敏感性分析是 DML 时代的标配输出，不是可选项。</p>
+
+<h3>31.3 EconML：因果森林估计 CATE</h3>
+<pre><code>from econml.dml import CausalForestDML
+from sklearn.ensemble import GradientBoostingRegressor
+
+X_cols = ["age","income","tenure","active","mobile","city"]
+cf = CausalForestDML(
+    model_y=GradientBoostingRegressor(),  # 结果的 nuisance 模型
+    model_t=GradientBoostingRegressor(),  # 处理的 nuisance 模型
+    discrete_treatment=False,
+    n_estimators=800,                     # 树的数量
+    min_samples_leaf=50,                  # 最小叶量（过拟合阀门）
+    honest=True,                          # 诚实切分（第 27.2 节）
+    cv=5, random_state=42                 # 交叉拟合
+)
+cf.fit(df[X_cols], df["D"], df["Y"])
+
+# 每个用户的效应估计 + 置信区间（infinitesimal jackknife）
+tau_hat = cf.effect(df[X_cols])
+lower, upper = cf.effect_interval(df[X_cols], alpha=0.05)
+
+# 验证异质性：按真实修饰因子 mobile 分组对比
+print(df.groupby("mobile").apply(lambda g: tau_hat[g.index].mean()))
+# 预期：mobile=0 组 ≈ 0.8，mobile=1 组 ≈ 0 —— 与生成机制一致</code></pre>
+
+<h3>31.4 诊断：异质性是真的吗？</h3>
+<p>第 27.3 节"校准检验"的落地版——在<b>留出集</b>上检查预测 CATE 是否被真实效应支持：</p>
+<pre><code>from sklearn.model_selection import train_test_split
+
+# 拆分：训练（拟合森林）+ 校准（验证异质性），校准集只用一次
+tr, te = train_test_split(df, test_size=0.4, random_state=0)
+cf.fit(tr[X_cols], tr["D"], tr["Y"])
+
+# 在校准集上按预测效应四分位分组；
+# 每组内用 AIPW/DoubleML 估计真实效应，画"预测组 vs 实际效应"图
+te = te.assign(pred=cf.effect(te[X_cols]),
+               q=pd.qcut(cf.effect(te[X_cols]), 4, labels=False))
+# 若四组的实际效应无差异 → 异质性可能是噪声，勿用于定向投放（第 27.3 节）</code></pre>
+
+<h3>31.5 常见坑与检查清单</h3>
+<table>
+  <tr><th>坑</th><th>症状</th><th>对策</th></tr>
+  <tr><td>不用交叉拟合</td><td>θ̂ 系统性偏离真值（过拟合进残差）</td><td>永远用库内置的 <code>n_folds/cv</code>，不要手写"同批数据拟合又取残差"</td></tr>
+  <tr><td>用了后定协变量</td><td>效应被"吃掉"或反号</td><td>特征表按分配日构造（第 27.3 节）；随机化检验协变量平衡</td></tr>
+  <tr><td>倾向得分饱和</td><td>依从率极端（&lt;5% 或 &gt;95%）</td><td>画 e(X) 分布，剪掉重叠薄弱区（第 7.3 节）</td></tr>
+  <tr><td>校准集重复使用</td><td>校准集变"训练集"，异质性幻觉</td><td>校准集一次性使用；正式验证需新一轮实验（第 18.6 节循环）</td></tr>
+  <tr><td>跳过敏感性分析</td><td>结论扛不住"遗漏变量"质疑</td><td><code>plr.sensitivity_analysis()</code> / <code>sensemakr</code>（第 25 章）</td></tr>
+</table>
+
+<h3>31.6 运行环境</h3>
+<pre><code>pip install doubleml econml scikit-learn pandas numpy
+# grf 是 R 版因果森林参考实现：install.packages("grf")
+# 版本提醒：econml/doubleml 迭代快，API 以所用版本文档为准（第 15 章提醒）</code></pre>
+
+<blockquote>
+<b>本章一句话</b>：DML 与因果森林的代码本身只有十几行——真正的工程量全在"数据合法性与诊断"上：协变量前定、交叉拟合、重叠检查、异质性校准、敏感性分析。代码越短，越要靠流程长（第 18 章）来兜底。
+</blockquote>
+</section>
+
+<div class="part"><div class="part-no">PART 6</div><div class="part-title">速查手册 —— 随用随翻</div></div>
+
+<!-- ============================================================= -->
+<section class="card" id="s19">
+<h2>19. 术语速查表（Glossary）</h2>
+<table>
+  <tr><th>术语</th><th>英文</th><th>一句话解释</th></tr>
+  <tr><td>潜在结果</td><td>Potential Outcome</td><td>个体在"接受/不接受处理"两种情形下分别会有的结果，其中一个永远观测不到</td></tr>
+  <tr><td>平均处理效应</td><td>ATE</td><td>全体个体因果效应的平均值</td></tr>
+  <tr><td>处理组效应</td><td>ATT</td><td>仅对实际被处理人群的平均效应（DiD 通常识别的是它）</td></tr>
+  <tr><td>局部平均处理效应</td><td>LATE</td><td>仅对"依从者"的效应，IV 估计的产物</td></tr>
+  <tr><td>条件平均处理效应</td><td>CATE</td><td>给定用户特征后的个体化效应，个性化运营的原料</td></tr>
+  <tr><td>反事实</td><td>Counterfactual</td><td>"如果当时没那样做会怎样"——因果推断的核心缺失数据</td></tr>
+  <tr><td>混杂变量</td><td>Confounder</td><td>同时影响处理与结果的变量，虚假相关的来源</td></tr>
+  <tr><td>对撞变量</td><td>Collider</td><td>被两个原因共同"命中"的变量，控制它会制造假相关</td></tr>
+  <tr><td>后门准则</td><td>Back-door</td><td>判断该控制哪些变量才能识别因果效应的图规则</td></tr>
+  <tr><td>条件可忽略</td><td>Unconfoundedness</td><td>控制观测协变量后，处理分配与潜在结果独立——PSM 的命门假设</td></tr>
+  <tr><td>重叠/正值</td><td>Overlap / Positivity</td><td>每个个体都有机会进入任一组，否则无法估计</td></tr>
+  <tr><td>平行趋势</td><td>Parallel Trends</td><td>DiD 假设：没有干预时两组走势平行</td></tr>
+  <tr><td>排他性约束</td><td>Exclusion Restriction</td><td>IV 假设：工具只能通过处理影响结果</td></tr>
+  <tr><td>意向治疗</td><td>ITT</td><td>按"分到了哪组"分析，不管是否真的接受处理——保守但无偏</td></tr>
+  <tr><td>最小可检测效应</td><td>MDE</td><td>实验设计时定下的"最小的、值得发现的提升"</td></tr>
+  <tr><td>偷看问题</td><td>Peeking</td><td>反复检验并提前停止，假阳性率膨胀</td></tr>
+  <tr><td>p-hacking</td><td>—</td><td>反复换切法直到出"显著"，科学的大敌</td></tr>
+  <tr><td>安慰剂检验</td><td>Placebo Test</td><td>把方法用在"理应无效应"的对象上，看会不会凭空出效应</td></tr>
+  <tr><td>自然实验</td><td>Natural Experiment</td><td>外界的随机过程（抽签、轮换）替研究者完成了分配</td></tr>
+  <tr><td>双重稳健</td><td>Doubly Robust</td><td>结果模型与倾向得分模型对一个是真的即可一致估计</td></tr>
+</table>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>按"识别 vs 估计"分组的记法</b>：识别层的术语（后门、对撞、排他性、平行趋势、条件可忽略）回答"能不能估"；估计层的术语（匹配、加权、局部多项式、交叉拟合）回答"怎么估"——两层术语混着记是初学最大的混乱源；</li>
+  <li><b>效应对象的"四胞胎"</b>：ATE/ATT/LATE/CATE 的区别记忆钩子——问的是"对谁"：全员（ATE）、被处理的（ATT）、因工具而依从的（LATE）、特征为 x 的（CATE）；同一个方法只给其中一两个，跨研究比较前先对齐；</li>
+  <li><b>易混词对</b>：选择性偏差 vs 混杂（样本怎么进来的 vs 谁被处理）；负控制 vs 安慰剂（同一思想的两种叫法，流行病学 vs 计量）；交叉拟合 vs 分样本（DML 的专用流程 vs 一般防过拟合手段）；</li>
+  <li><b>缩写速记</b>：ITT（意向治疗）、MDE（最小可检测效应）、SMD（标准化均值差）、SRM（样本比失衡）、TOC/Qini（异质性诊断曲线）、BLP（最优线性投影）——阅读文献时遇到缩写先回本表。</li>
+</ul>
+</section>
+
+<!-- ============================================================= -->
+<section class="card" id="s20">
+<h2>20. 研究结论核查清单（批判性阅读用）</h2>
+<p>无论读论文、看行业报告还是听别人讲"数据证明了什么"，按下面 10 问逐条过，大部分因果性谎言会当场现形：</p>
+<ol>
+  <li><b>因果语言还是相关语言？</b>说"导致/提升"就必须有识别策略；只有"相关/关联"的数据不支持因果断言；</li>
+  <li><b>效应识别靠什么？</b>RCT、DiD、IV、PSM……找到它；找不到，默认只是相关性；</li>
+  <li><b>对照是什么？</b>没有对照组的比较（"今年比去年涨了"）会被增长、季节、向均值回归轮流污染；</li>
+  <li><b>关键假设是什么、怎么论证的？</b>平行趋势？排他性？条件可忽略？——靠谱的研究会花大量篇幅为假设辩护，而不是藏起来；</li>
+  <li><b>样本是否幸存者偏差？</b>只看到"留下来的"（活跃用户、仍营业的公司、飞回来的飞机）？</li>
+  <li><b>谁被平均掉了？</b>平均效应之下是否有群体在受损（回忆 RAND 实验 16.2）；异质性分析做了吗；</li>
+  <li><b>多重比较控制了吗？</b>测了 20 个指标挑最显著的报，几乎必出假阳性；</li>
+  <li><b>显著 = 重要吗？</b>统计显著 ≠ 效应大小有业务价值；看置信区间的实际量级；</li>
+  <li><b>能否被反驳？</b>做过安慰剂检验、敏感性分析吗？结论在剔除某子样本后还稳吗；</li>
+  <li><b>利益相关者是谁？</b>赞助方、汇报方的激励决定了选择性汇报——先看谁会因此受益。</li>
+</ol>
+<blockquote>
+这份清单是全文档的浓缩镜像：1–3 问对应第一、二部分，4–5 问对应假设与偏差，6–7 问对应实验设计，8–9 问对应统计推断，10 问对应科学伦理。<b>十问全过，才允许自己在心里说一次"因果"。</b>
+</blockquote>
+
+<h3>🔍 深挖</h3>
+<ul>
+  <li><b>清单的"顺序敏感性"</b>：十问按"从死刑到减分"排列——第 1–3 问（因果语言、识别策略、对照）不过关可直接否决；第 4–7 问是质量扣分项；第 8–10 问影响的是结论的适用范围与措辞。先判生死，再谈分数；</li>
+  <li><b>对 observational 研究的加试三问</b>：①混杂方向能否先验判断（高估还是低估）？②有没有负控制/前定变量检验？③作者是否自己讨论了敏感性（没讨论的观测研究默认降一档可信度）；</li>
+  <li><b>对自己实验的"对抗性重读"</b>：把清单用在自家 A/B 结论上（尤其"若改为负结论，汇报会被怎么挑刺"）——最有效的用法是让不参与实验的同事拿清单盲评；</li>
+  <li><b>清单的哲学</b>：它不教你做对，只帮你少信错。与第 9 章的贝叶斯决策结合：核查后的结论以"后验概率 + 效应区间"进入决策，而非二元"显著/不显著"。</li>
+</ul>
+</section>
+
+</div>
+
+<footer>因果推断与实验科学 · 学习指南 · 生成于 2026-12</footer>
+</body>
+</html>

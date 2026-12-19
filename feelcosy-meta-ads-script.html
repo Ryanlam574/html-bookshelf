@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FeelCosy Meta 广告首批素材脚本</title>
+<style>
+  :root{
+    --ink:#111418; --sub:#4a5060; --line:#dce1ea; --bg:#f5f6f9;
+    --accent:#0d6e5e; --dark:#0b4a3f; --warn:#b23c2e; --ok:#178050; --card:#fff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:var(--bg);
+    line-height:1.85; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:40px 24px 90px;}
+  header.hero{
+    background:linear-gradient(135deg,#1a2340,#2c4a8a 60%,#3a5cb0);
+    color:#fff; border-radius:18px; padding:48px 42px; margin-bottom:44px;
+  }
+  header.hero h1{font-size:30px; line-height:1.4; margin-bottom:12px;}
+  header.hero p{opacity:.95; max-width:760px; font-size:17px;}
+  .meta{margin-top:14px; font-size:14px; opacity:.85;}
+  h2{font-size:24px; margin:56px 0 20px; padding-bottom:10px; border-bottom:3px solid var(--accent); color:var(--dark);}
+  h3{font-size:19px; margin:28px 0 12px; color:var(--dark);}
+  h4{font-size:16px; margin:16px 0 8px; color:var(--accent);}
+  p{margin-bottom:12px;}
+  ul,ol{margin:0 0 14px 24px;}
+  li{margin-bottom:8px;}
+  table{width:100%; border-collapse:separate; border-spacing:0; background:var(--card); margin:16px 0 24px; font-size:15px; border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(20,30,50,.10);}
+  th{background:var(--dark); color:#fff; text-align:left; padding:12px 14px; font-weight:600; font-size:14.5px;}
+  td{padding:12px 14px; border-top:1px solid var(--line); vertical-align:top; line-height:1.7;}
+  tr:nth-child(even) td{background:#f8fafc;}
+  .card{background:var(--card); border-radius:14px; padding:28px 32px; margin:22px 0; box-shadow:0 2px 8px rgba(20,30,50,.09); border-left:5px solid var(--accent);}
+  .card h3{margin-top:0;}
+  .script{background:#f0f7f5; border:1px solid #bcd9d0; border-radius:12px; padding:18px 22px; margin:12px 0 6px; font-size:15px; line-height:1.85;}
+  .script .en{font-style:italic; color:#0b4a3f; display:block; margin-bottom:6px;}
+  .beat{color:#0d6e5e; font-weight:700;}
+  .warn{color:var(--warn); font-weight:600;}
+  .muted{color:var(--sub); font-size:14.5px;}
+  footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--sub); font-size:13.5px;}
+  @media (max-width:640px){
+    body{font-size:16px;}
+    .wrap{padding:24px 16px 60px;}
+    header.hero{padding:32px 24px;}
+    .card{padding:20px 18px;}
+    table{font-size:14px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>FeelCosy — Meta 广告首批素材脚本</h1>
+  <p>首批 10 条素材的完整分镜脚本（UGC 结构 + 口播文案）+ 图片素材规格 + Meta 后台搭建步骤。策略基于竞品实测数据：Clean Skin Club 2,085 条在投广告的结构分析（视频 81%、UGC 生活场景 48%、权威钩子 36%、周更 71 条创意）。</p>
+  <div class="meta">2026-12-01 · 配套：《FeelCosy 装修执行蓝图》《品类竞品深度研究报告》</div>
+</header>
+
+<h2>一、投放策略总览</h2>
+<table>
+  <tr><th>要素</th><th>设定</th><th>依据</th></tr>
+  <tr><td>目标</td><td>Sales / Purchase（非 Traffic）</td><td>DTC 投流首单必亏（报告附录 E），必须直接优化购买事件</td></tr>
+  <tr><td>首月预算</td><td>$30–50/天（$900–1500/月）</td><td>学习期要求每周 ≥50 次转化；客单价$17下按 2% CVR 反推</td></tr>
+  <tr><td>广告系列结构</td><td>1 个 CBO Campaign → 2 个 Ad Set（宽泛 vs 兴趣）→ 每个 4-5 条素材</td><td>让 Meta 自己分配；素材数够多但不过载</td></tr>
+  <tr><td>受众</td><td>AdSet A：宽泛 25-45 岁女性全美；AdSet B：兴趣（ skincare / Clean Skin Club / sensitive skin / The Ordinary 人群）</td><td>CSC 主触达人群为美国 35-44 岁女性——首单定价我们偏低，可下探 25+</td></tr>
+  <tr><td>首单 offer</td><td>Starter Kit：50抽 + 旅行装10抽 = $19.99（划线 $26.99），订阅自动 -20%</td><td>对标 CSC Intro Kit $29/51%off 打法，但客单更低更易转化</td></tr>
+  <tr><td>落地页</td><td>专用长落地页（学习 try.cleanskinclub.com 结构），非首页</td><td>CSC 全部广告导流至 try. 专用域</td></tr>
+  <tr><td>素材配比</td><td>UGC 口播 3 + UGC 生活演示 2 + 产品演示 2 + 权威口播 1 + 静态图 2</td><td>CSC 素材结构：UGC 48% / Talking Head 24% / 棚拍 16%；钩子：权威36% / 问题32% / 报价24%</td></tr>
+</table>
+
+<h2>二、首批 10 条视频素材分镜脚本</h2>
+<p class="muted">通用规格：4:5 竖版（1080×1350），前 3 秒必须有钩子，配大字幕（85% 用户静音刷），总长 15–30 秒，右上角不放 logo（放结尾）。</p>
+
+<div class="card">
+<h3>素材 1 · UGC 口播「怀疑转变者」🎯 主推</h3>
+<div class="script">
+<span class="en"><span class="beat">[Hook 0-3s]</span> "I thought disposable face towels were the dumbest trend... until my dermatologist said 4 words."</span>
+<span class="en"><span class="beat">[3-10s]</span> (坐在浴室台面前，手里拿着旧毛巾) "She told me — your towel is undoing everything your cleanser does. Every. Single. Day."</span>
+<span class="en"><span class="beat">[10-20s]</span> (开 FeelCosy 盒子，抽出一张，展示湿水拉扯) "So I switched. It's thick, it's soft, and no — it doesn't smell weird when wet. I checked. I'm paranoid."</span>
+<span class="en"><span class="beat">[20-28s]</span> (拍干脸特写) "My skin stopped breaking out. That's it. That's the whole story."</span>
+<span class="en"><span class="beat">[CTA]</span> "First kit's 25% off — link below."</span>
+</div>
+<p class="muted">来源结构：CSC 最长跑素材 "Results in 3 weeks?!" 的怀疑转变者框架 + 差评免疫（异味）主动点破。</p>
+</div>
+
+<div class="card">
+<h3>素材 2 · 产品演示「湿水拉扯测试」</h3>
+<div class="script">
+<span class="en"><span class="beat">[Hook 0-3s]</span> (特写：纸巾湿水秒烂 vs FeelCosy 湿水拧成麻花) "Watch what happens when this gets WET."</span>
+<span class="en"><span class="beat">[3-12s]</span> 三连对比：普通纸巾撕裂 / 低价洗脸巾烂掉 / FeelCosy 湿水后拧干展开完好</span>
+<span class="en"><span class="beat">[12-22s]</span> 湿水卸妆半张脸特写 → 拍干 → "One towel. Full face. Zero lint. Zero smell."</span>
+<span class="en"><span class="beat">[CTA]</span> "50-count box, from $16.99."</span>
+</div>
+<p class="muted">来源：品类第一大好评点（湿水强度）+ 第一大差评点（异味）正面回击——这是全品类没人用投流素材打过的点。</p>
+</div>
+
+<div class="card">
+<h3>素材 3 · 问题恐吓「毛巾细菌」</h3>
+<div class="script">
+<span class="en"><span class="beat">[Hook 0-3s]</span> "You just spent $80 on serums. Then you dry your face with THIS." (手举发黄旧毛巾)</span>
+<span class="en"><span class="beat">[3-12s]</span> "It's been damp for 30 hours. It holds dead skin, leftover cleanser, and more bacteria than your toilet seat."</span>
+<span class="en"><span class="beat">[12-22s]</span> "FeelCosy is a fresh, sealed towel every single wash. Use it once, toss it. Done."</span>
+<span class="en"><span class="beat">[CTA]</span> "Try it risk-free for 30 days."</span>
+</div>
+<p class="muted">来源：CSC/yesyou 验证过的问题恐吓钩子（占比 32%）——用来打宽泛流量，不作为主力但必须测试。</p>
+</div>
+
+<div class="card">
+<h3>素材 4 · UGC 生活场景「晨间仪式」</h3>
+<div class="script">
+<span class="en"><span class="beat">[Hook 0-3s]</span> (清晨床头/浴室，无口播，只有环境音+字幕) "POV: your new morning ritual"</span>
+<span class="en"><span class="beat">[3-15s]</span> 洗脸 → 抽出一张 FeelCosy → 拍干 → 抹精华 → 擦一下台面 → 丢进垃圾桶。干净利落无废话。</span>
+<span class="en"><span class="beat">[字幕 CTA]</span> "The last step your routine was missing."</span>
+</div>
+<p class="muted">来源：CSC UGC Lifestyle 占 48%——生活方式素材是量最大的一类；Seoul Cleanse 式场景诗调性。</p>
+</div>
+
+<div class="card">
+<h3>素材 5 · 权威口播「皮肤科医生视角」</h3>
+<div class="script">
+<span class="en"><span class="beat">[Hook 0-3s]</span> (白大褂或专业场景，素人演员) "As someone who works in skincare — stop reusing your face towel."</span>
+<span class="en"><span class="beat">[3-15s]</span> "A reused towel holds bacteria, oil, and dead skin. You're pressing all of it back onto skin you JUST cleaned. Single-use towels exist for a reason."</span>
+<span class="en"><span class="beat">[15-25s]</span> (展示产品) "Plant fiber, sealed fresh, compostable. This is the one I recommend to my acne-prone patients."</span>
+<span class="en"><span class="beat">[CTA]</span> "Starter kit under $20."</span>
+</div>
+<p class="muted">⚠️ 合规：只说 "recommend"，不说 "treats acne"（FTC/医疗宣称红线）。来源：CSC 权威钩子占 36%。</p>
+</div>
+
+<div class="card">
+<h3>素材 6 · UGC 生活场景「健身包必备」</h3>
+<div class="script">
+<span class="en"><span class="beat">[Hook 0-3s]</span> (翻健身包) "Things in my gym bag that just make sense —"</span>
+<span class="en"><span class="beat">[3-12s]</span> 翻出水壶/耳机/…最后拿出 FeelCosy 旅行装："— and this. Gym towels are the dirtiest thing in any gym. I just don't do shared towels anymore."</span>
+<span class="en"><span class="beat">[12-20s]</span> (运动后用毛巾擦脸特写) "Use once, toss it. 10-pack fits in any pocket."</span>
+<span class="en"><span class="beat">[CTA 字幕]</span> "Travel pack $5 — link below."</span>
+</div>
+</div>
+
+<div class="card">
+<h3>素材 7 · 对比测试「CSC vs FeelCosy」</h3>
+<div class="script">
+<span class="en"><span class="beat">[Hook 0-3s]</span> "I tested the $20 towel vs the under-$20 one. Here's the truth."</span>
+<span class="en"><span class="beat">[3-15s]</span> 桌面分屏实测：吸水性、厚度、湿水强度、异味（闻给你看）、单价（$0.36 vs $0.34）</span>
+<span class="en"><span class="beat">[15-25s]</span> "Same fiber tech. Same certifications. One is on sale. Do the math."</span>
+<span class="en"><span class="beat">[CTA]</span> "Starter kit under $20 — 30-day guarantee."</span>
+</div>
+<p class="muted">DUPE 内容是 TikTok 高互动类型（"Clean Skin Club alternative"），实测对比镜头感真实。合规：不说竞品坏话，只展示测试。</p>
+</div>
+
+<div class="card">
+<h3>素材 8 · UGC 口播「敏感肌妈妈」</h3>
+<div class="script">
+<span class="en"><span class="beat">[Hook 0-3s]</span> "My daughter's skin reacts to EVERYTHING. Even 'clean' towels."</span>
+<span class="en"><span class="beat">[3-15s]</span> "Fragrance, dyes, detergent residue — I can't risk any of it. These are sealed, fragrance-free, and OEKO-TEX certified. That's why I keep them in both bathrooms."</span>
+<span class="en"><span class="beat">[15-23s]</span> (母女一起洗脸画面) "Gentle enough for her. Clean enough for me."</span>
+<span class="en"><span class="beat">[CTA]</span> "Test them for 30 days — full refund."</span>
+</div>
+<p class="muted">母女人群 = 敏感肌 + 家庭采购双重身份；触达 35-44 岁女性（CSC 核心人群）。</p>
+</div>
+
+<div class="card">
+<h3>素材 9 · 静态图 A「价格对比贴片」</h3>
+<div class="script">
+<span class="en">🧼 产品盒 3/4 视角大图 + 左上角 "Starter Kit $19.99"（划线 $26.99）+ 底部三徽章（OEKO-TEX · Biodegradable · 30-Day Guarantee）+ 大字标题 "A fresh towel, every wash."</span>
+</div>
+<p class="muted">规格：1080×1350，文字占画面 &lt;20%，品牌色低饱和绿+奶白。CSC Offer-First Banner 占其素材 18%。</p>
+</div>
+
+<div class="card">
+<h3>素材 10 · 静态图 B「单张成本」</h3>
+<div class="script">
+<span class="en">🧮 大字排版："34¢"（超大号）→ "per wash. For visibly calmer skin." → 小字：50 towels · XL 10"×12" · single-use · 30-day guarantee。配毛巾排开俯拍图。</span>
+</div>
+<p class="muted">单次成本重述是品类验证的转化利器（VISAGE NU / CSC 均用此框架）。</p>
+</div>
+
+<h2>三、图片素材规格汇总</h2>
+<table>
+  <tr><th>规格</th><th>要求</th></tr>
+  <tr><td>比例/尺寸</td><td>视频与图统一 4:5（1080×1350）为主，另备 1:1（1080×1080）与 9:16（1080×1920 Reels/Stories 用）</td></tr>
+  <tr><td>文字量</td><td>画面文字 &lt;20% 面积；hook 大字幕必须静音可读</td></tr>
+  <tr><td>风格</td><td>低饱和绿+奶白，生活光摄影；禁用恐吓电镜图、红黄促销贴片、空倒计时</td></tr>
+  <tr><td>命名规范</td><td>FC_[日期]_[格式]_[钩子]_[版本]，如 FC_1201_UGC_Skeptical_v1——方便后台读数</td></tr>
+  <tr><td>声音</td><td>口播必须配英文字幕；背景音用 Meta 音效库（避免版权问题）</td></tr>
+  <tr><td>演员/拍摄</td><td>UGC 用 iPhone 实拍即可（伪素人感）；棚拍 2 条可先不下，首批省预算</td></tr>
+</table>
+
+<h2>四、Meta 后台搭建步骤（Business Manager）</h2>
+<ol>
+  <li><b>像素与事件</b>：Events Manager → 创建 Pixel → 关联 Shopify（CAPI 官方集成）→ 确认 Purchase / InitiateCheckout / Subscribe 事件正常回传（用 Test Events 验证）</li>
+  <li><b>域名验证</b>：BM → Brand Safety → 验证 feelcosy.vip（后续换主域需重新验证——这也是尽快上 .com 的原因之一）</li>
+  <li><b>Campaign</b>：Objective = <b>Sales</b> → Conversion event = Purchase → <b>CBO</b> 开启，日预算 $30–50</li>
+  <li><b>Ad Set A（主跑 70% 预算）</b>：美国，女性 25–45，宽泛定向（不放任何兴趣词），Advantage+ 受众默认开</li>
+  <li><b>Ad Set B（30% 预算）</b>：美国，女性 25–45，兴趣词：Clean Skin Club、skincare、sensitive skin、The Ordinary、Glow Recipe</li>
+  <li><b>Ads</b>：每个 Ad Set 放 5 条素材（同素材可复用进两个 Ad Set）；主文本 3 版轮换 + 标题 2 版轮换，让 Meta 自动组合</li>
+  <li><b>版位</b>：Advantage+ 版位（自动）；首月不手动筛</li>
+  <li><b>命名规范</b>：C1_FeelCosy_Sales_[日期] / AS-A_Broad / AS-B_Interest / AD 编号对应素材命名</li>
+</ol>
+
+<h2>五、KPI 基准与迭代规则</h2>
+<table>
+  <tr><th>指标</th><th>健康线</th><th>动作</th></tr>
+  <tr><td>CPM（美国，美妆）</td><td>$20–35</td><td>持续 &gt;$50 → 素材相关性差，换钩子</td></tr>
+  <tr><td>CTR（链接点击）</td><td>≥1.0%</td><td>&lt;0.8% → 前 3 秒钩子不行，改 hook 不改产品</td></tr>
+  <tr><td>落地页 CVR</td><td>≥1.5%</td><td>&lt;1% → 先查落地页速度与首屏，再查价格锚</td></tr>
+  <tr><td>CPA 目标</td><td>≤$15–25</td><td>首单 CPA 上限 = 客单价 − 产品成本（$17 ≈ 盈亏线）</td></tr>
+  <tr><td>学习期</td><td>7 天内 ≥50 次转化</td><td>未出学习期前<b>不要动预算/素材</b>（一改就重置）</td></tr>
+</table>
+<h4>迭代节奏（学 CSC：周更 71 条的降配版）</h4>
+<ul>
+  <li><b>每 3 天</b>看一次数据：暂停 CPA &gt; 2× 目标的广告组；不碰还在学习期的</li>
+  <li><b>每周上新 3–5 条</b>：保留跑赢钩子，只换前 3 秒（hook 变体）+ 换演员/场景</li>
+  <li><b>跑赢素材复制</b>：跑出 CPA&lt;$15 的素材 → 复制进新 Ad Set 放量，原素材不动</li>
+  <li><b>月度复盘</b>：按钩子类型统计（权威/恐吓/报价/证言）——保留占比最高的两类继续裂变</li>
+</ul>
+<div class="takeaway"><b>核心提醒：</b>单位经济模型（报告附录 E）显示 DTC 首单必亏——Meta 广告的目标不是首单赚钱，而是<b>买订阅用户</b>。所有素材最终都要把人引向 Subscribe &amp; Save 20%，而不是单盒成交。</div>
+
+<h2>六、UGC 还是静态图？—— 竞品投放结构的实测答案</h2>
+<div class="card">
+<h3>结论：UGC 视频为主（约 8 成），静态图为辅（约 2 成）</h3>
+<p>以品类标杆 Clean Skin Club 在投的 2,035 条 Meta 广告为样本（Meta Ad Library 实测 + 三家广告情报工具交叉验证）：</p>
+<table>
+  <tr><th>维度</th><th>数据</th><th>解读</th></tr>
+  <tr><td><b>视频 vs 静态</b></td><td><b>视频 81%</b>（1,677条） vs 静态图 19%（395条）</td><td>视频是绝对主力</td></tr>
+  <tr><td>视频内细分</td><td>UGC 生活场景 48% · UGC 口播 24% · 棚拍产品 16% · 文字贴片 12%</td><td>UGC 类（生活+口播）合计 <b>72%</b>，纯棚拍仅 16%</td></tr>
+  <tr><td>另一口径的格式分布</td><td>Demo 演示 22% · Offer-First 静态横幅 18% · Testimonial 证言 14%</td><td>静态图主要承担「报价展示」角色</td></tr>
+  <tr><td>创作者合作广告</td><td>764 条（约占在投量 1/3）</td><td>UGC 内容很大比例来自达人/创作者授权投放</td></tr>
+</table>
+<h4>为什么这个品类 UGC 视频占绝对优势？三个原因：</h4>
+<ol>
+  <li><b>产品卖点需要「看见」</b>：湿水不烂、吸水、柔韧度——这些核心卖点静态图拍不出来，演示视频天然占优（Demo 类是 CSC 跑得最久的格式之一）</li>
+  <li><b>决策凭「触感想象」</b>：洗脸巾是低客单高频消耗品，用户买的是「上脸的舒服」，需要真人上脸的质感证据；静态图无法传递</li>
+  <li><b>转化对信任敏感</b>：该品类差评集中在异味/厚度（货不对板），UGC 素人实测视频是对冲「像纸巾一样差」疑虑的最强形式；静态图天然带"广告感"</li>
+</ol>
+<h4>静态图的正确角色（不是不用，是分工不同）：</h4>
+<ul>
+  <li><b>再营销/-retargeting</b>：对已访问未购买人群，直接甩报价静态图（"51% Off Your First Kit" 型）最高效</li>
+  <li><b>Offer-First 大促</b>：黑五等节点用大字报价贴片快速传达（CSC 静态图几乎全是 offer 型）</li>
+  <li><b>低成本补量</b>：制作成本近乎为零，用于给视频素材做对照测试</li>
+</ul>
+<div class="takeaway"><b>🔹 对 FeelCosy 的落地建议：</b>首批 10 条素材按「UGC 口播 3 + UGC 演示 2 + 产品演示 2 + 权威口播 1 + 静态图 2 + 对比实测 1 + 生活场景 1」配比（即本文件第二部分），本质就是复刻 8:2 结构。运行 2 周后按实际数据调整——若某类静态图 CPA 低于视频，说明再营销池已成型，可加静态预算。<b>不要在冷启动期就追求精致棚拍</b>——品类数据证明 UGC 手机实拍才是跑量主力，这也顺便把拍摄成本压到最低。</div>
+</div>
+
+<footer>FeelCosy Meta 广告首批素材脚本 · 配套《FeelCosy 装修执行蓝图》《品类竞品深度研究报告》使用 · 2026-12-01</footer>

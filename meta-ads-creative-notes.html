@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta 广告素材学习笔记（图片 + 视频 + 案例 + 出图清单）</title>
+<style>
+  :root {
+    --primary: #1877f2;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1c2b33;
+    --muted: #5b6b73;
+    --border: #e3e8ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+  }
+  .container {
+    max-width: 1360px; margin: 0 auto; padding: 24px 24px 80px;
+    display: grid; grid-template-columns: 280px minmax(0, 1fr);
+    gap: 28px; align-items: start;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #1877f2, #0b5ed7 60%, #45b3e0);
+    color: #fff; padding: 48px 20px; text-align: center; border-radius: 0 0 16px 16px;
+  }
+  header.hero h1 { font-size: 2rem; margin-bottom: 8px; }
+  header.hero p { opacity: .9; font-size: 1rem; }
+  nav.toc {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 18px;
+    position: sticky; top: 16px;
+    max-height: calc(100vh - 40px); overflow-y: auto;
+    grid-column: 1;
+  }
+  nav.toc h2 { font-size: 1.05rem; margin-bottom: 8px; color: var(--primary); }
+  nav.toc ol { margin-left: 20px; }
+  nav.toc li { margin: 6px 0; }
+  nav.toc a { color: var(--text); text-decoration: none; display: block; font-size: .92rem; }
+  nav.toc a:hover { color: var(--primary); }
+  section.card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 28px;
+    grid-column: 2; min-width: 0;
+  }
+  section.card h2 {
+    font-size: 1.4rem; color: var(--primary);
+    border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 16px;
+  }
+  section.card h3 { font-size: 1.1rem; margin: 18px 0 8px; color: #0b5ed7; }
+  section.card p, section.card li { font-size: .98rem; color: var(--text); }
+  section.card ul, section.card ol { margin: 8px 0 8px 24px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .92rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e7f0fe; color: #0b5ed7; }
+  tr:nth-child(even) td { background: #fafcfe; }
+  .tip {
+    background: #e6f4ea; border-left: 4px solid #34a853;
+    padding: 10px 16px; border-radius: 6px; margin: 12px 0; font-size: .95rem;
+  }
+  .warn {
+    background: #fef7e0; border-left: 4px solid #fbbc04;
+    padding: 10px 16px; border-radius: 6px; margin: 12px 0; font-size: .95rem;
+  }
+  .tag { display: inline-block; background: #e7f0fe; color: #0b5ed7; border-radius: 12px; padding: 1px 10px; font-size: 12px; margin-right: 6px; }
+  code { background: #eef2f5; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  footer {
+    text-align: center; color: var(--muted); font-size: .85rem; padding: 20px 0 40px;
+    grid-column: 2;
+  }
+  @media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; }
+    nav.toc { position: static; max-height: none; grid-column: 1; }
+    section.card, footer { grid-column: 1; }
+    section.card { padding: 18px 16px; }
+    header.hero h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Meta 广告素材学习笔记</h1>
+  <p>图片规格 · 视频规格 · 创意最佳实践 · 竞品案例 · 设计师出图需求清单 ｜ 整理日期：2026-12-11</p>
+</header>
+<div class="container">
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#sec1">图片素材规格</a></li>
+    <li><a href="#sec2">视频素材规格</a></li>
+    <li><a href="#sec3">创意最佳实践</a></li>
+    <li><a href="#sec4">各类目竞品案例</a></li>
+    <li><a href="#sec5">设计师出图需求清单</a></li>
+    <li><a href="#sec6">灵感/竞品工具</a></li>
+    <li><a href="#sec7">素材测试方法</a></li>
+    <li><a href="#sec8">Advantage+ AI 素材</a></li>
+    <li><a href="#sec9">钩子文案框架库</a></li>
+    <li><a href="#sec10">目录广告与素材疲劳</a></li>
+    <li><a href="#sec11">竞品拆解与 Swipe File</a></li>
+    <li><a href="#sec12">Q4/BFCM 创意日历</a></li>
+    <li><a href="#sec13">静态图 12 版式</a></li>
+    <li><a href="#sec14">视频脚本与分镜</a></li>
+    <li><a href="#sec15">合规红线</a></li>
+    <li><a href="#sec16">生产流程与命名</a></li>
+    <li><a href="#sec17">指标基准数据</a></li>
+    <li><a href="#sec18">小预算测试法</a></li>
+    <li><a href="#sec19">🧰 创意速查库</a></li>
+    <li><a href="#sec20">🏁 学习路径与检查清单</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="sec1">
+  <h2>一、图片素材规格</h2>
+  <table>
+    <tr><th>版位</th><th>推荐宽高比</th><th>推荐分辨率</th><th>备注</th></tr>
+    <tr><td>Facebook / Instagram 动态（单图）</td><td>4:5（IG 单图也常用 1:1）</td><td>1440×1800</td><td>最小宽 600px（IG 500px）；比例容差 FB 3%、IG 1%</td></tr>
+    <tr><td>快拍（Stories）/ Reels</td><td>9:16</td><td>1440×2560</td><td>全屏；顶部约 14%、底部约 35%、左右各约 6% 为安全区留白</td></tr>
+    <tr><td>轮播（普通）</td><td>1:1，2–10 张卡片</td><td>≥1080×1080</td><td>同组卡片比例须一致；4:5 仅适用于目录类（进阶赋能型）轮播</td></tr>
+    <tr><td>右边栏 / Marketplace / Messenger 收件箱</td><td>1:1</td><td>≥1200×1200</td><td>右边栏展示很小，建议图上不放文字</td></tr>
+    <tr><td>Facebook 搜索结果</td><td>1.91:1 至 1:1</td><td>≥1080×1080</td><td>带链接图片广告用 1:1</td></tr>
+    <tr><td>Audience Network（原生/横幅/插页）</td><td>9:16</td><td>最低 398×208</td><td>—</td></tr>
+  </table>
+  <ul>
+    <li><b>文件格式</b>：推荐 JPG（照片类）或 PNG（文字/图表类）；也支持 WEBP、HEIC、TIFF 等，单张上限 30MB。</li>
+    <li><b>分辨率</b>：上传满足比例要求的最高分辨率，无上限；不要从小图放大。</li>
+    <li><b>图内文字</b>：20% 文字限制和检测工具<b>已取消/下线</b>，但仍建议字少、字号大、不遮挡画面主体。</li>
+    <li><b>文案长度</b>：正文 50–150 字符（超出可能被截断），标题约 27 字符（IG 约 40）。</li>
+  </ul>
+  <div class="warn">注意：Instagram 动态比例在不同官方页面写法不一（4:5 与 1:1 均受支持），按当前广告指南准备 4:5 更稳妥。</div>
+</section>
+
+<section class="card" id="sec2">
+  <h2>二、视频素材详细规格</h2>
+  <h3>2.1 总规格表（各版位）</h3>
+  <table>
+    <tr><th>版位</th><th>宽高比</th><th>分辨率 (px)</th><th>时长</th><th>要点</th></tr>
+    <tr><td>Facebook Feed</td><td>1:1 或 4:5</td><td>1080×1080 / 1080×1350</td><td>最长 241 分钟（建议 ≤60s）</td><td>4:5 在移动端完播率比 16:9 高约 12–15%</td></tr>
+    <tr><td>Facebook / Instagram Stories</td><td>9:16</td><td>1080×1920</td><td>1–120 秒</td><td>多数观众开声音；长视频会被自动分割</td></tr>
+    <tr><td>Facebook / Instagram Reels</td><td>9:16</td><td>1080×1920</td><td>3–90 秒（建议 15–30s）</td><td>原生快节奏风格优于精致品牌片；默认循环播放</td></tr>
+    <tr><td>Instagram Feed / 探索</td><td>1:1 或 4:5</td><td>1080×1080 / 1080×1350</td><td>1–120 秒</td><td>—</td></tr>
+    <tr><td>Facebook 视频插播 (In-stream)</td><td>16:9（或 1:1）</td><td>1920×1080</td><td>移动端 5s–10 分钟；桌面 5–15s</td><td>≤15s 自动完整播放；>15s 只播前 15 秒，5 秒后可跳过；声音必须</td></tr>
+    <tr><td>Facebook 右侧栏</td><td>1:1</td><td>1080×1080</td><td>同 Feed</td><td>—</td></tr>
+    <tr><td>Messenger 收件箱 / Stories</td><td>1:1 / 9:16</td><td>1080×1080 / 1080×1920</td><td>同 Feed / 1–120s</td><td>—</td></tr>
+    <tr><td>Audience Network</td><td>9:16 或 16:9</td><td>1080×1920 / 1920×1080</td><td>5–120 秒</td><td>—</td></tr>
+  </table>
+
+  <h3>2.2 视频文件通用要求</h3>
+  <table>
+    <tr><th>项目</th><th>要求</th></tr>
+    <tr><td>文件格式</td><td>MP4、MOV 或 GIF（推荐 MP4）</td></tr>
+    <tr><td>视频编码</td><td>H.264 压缩、正方形像素、固定帧率、逐行扫描</td></tr>
+    <tr><td>音频编码</td><td>AAC 立体声，128 kbps 以上</td></tr>
+    <tr><td>帧率</td><td>30 fps 或更低</td></tr>
+    <tr><td>文件大小</td><td>上限 4 GB</td></tr>
+    <tr><td>最小尺寸</td><td>宽/高至少 120 px</td></tr>
+    <tr><td>宽高比范围</td><td>9:16 至 16:9</td></tr>
+    <tr><td>字幕/声音</td><td>非必需但强烈建议（约 85% 的 Facebook 视频静音观看）</td></tr>
+  </table>
+
+  <div class="tip"><b>实操建议</b>：至少准备两版素材——4:5（1080×1350，Feed 用）和 9:16（1080×1920，Stories/Reels 用），即可覆盖 90%+ 的 Meta 广告库存。9:16 素材的关键文字和 Logo 保持在中部 <code>1080×1420</code> 安全区内（上下约各 250px 会被头像/CTA 遮挡；官方建议顶部 14%、底部 35%、左右 6% 留空）。</div>
+
+  <h3>2.3 15 秒视频常用故事结构</h3>
+  <ul>
+    <li><b>0–1s</b>：钩子（冲击画面、提问或纠正误区）</li>
+    <li><b>1–5s</b>：建立背景（谁、什么问题）</li>
+    <li><b>5–12s</b>：展示方案与证据（演示、前后对比）</li>
+    <li><b>12–15s</b>：CTA + 品牌名；结尾要能自然衔接开头（Reels 循环播放）</li>
+  </ul>
+</section>
+
+<section class="card" id="sec3">
+  <h2>三、创意图最佳实践</h2>
+  <ol>
+    <li><b>每个比例出一版</b>：动态 4:5 / 1:1，快拍与 Reels 9:16，减少系统自动裁切；可用素材定制（Asset Customization）按版位分配。</li>
+    <li><b>高分辨率、避免过度修图</b>：模糊多因图太小或比例与版位不匹配。</li>
+    <li><b>露出品牌/Logo</b>：放在安全区内固定位置，用户更信任可识别的品牌。</li>
+    <li><b>展示使用场景</b>：放“人在用产品”的真实画面；受众与模特越像效果越好。精密零件、定制件等以细节为卖点的产品则相反——白底多角度清晰图 + 轮播更有效。</li>
+    <li><b>一图一信息</b>：裁切聚焦重点；多卖点/多型号用轮播分卡讲。</li>
+    <li><b>色彩与字体</b>：用贴合内容、吸引眼球的色调；文字用现代简洁字体、大字号、高对比，不遮挡视觉主体。</li>
+    <li><b>上传前逐版位预览</b>：检查自动裁切是否切掉主体/文字；9:16 素材打开安全区参考线（Safe zone guardrail）核对；多语言版本逐版核对文字长度。</li>
+  </ol>
+
+  <h3>3.1 2026 创意趋势速览（2,443 条赢单 + 637 条 2026 新投广告实测）</h3>
+  <ul>
+    <li><b>故事旁白接管新品</b>：新投视频中 35% 是"叙述一个故事"（第一人称、一个场景、一个转折、产品入场），一年前的赢单里只占 5%；纯演示和口播大头在退潮。</li>
+    <li><b>AI 视频上量但还没赢单</b>：新投视频 21% 是 AI 生成（一年前为 0），但同期进 Top 档的比例只有 3.4%，远低于实拍+配音的 21.1%—— brands 在大量测试，很少在放量。</li>
+    <li><b>动态创意（DCO）Q4 翻倍</b>：2026 新投广告中使用动态创意的比例从 Q1 的 16% 升到 Q4 的 36%；一条广告带多图多文案多视频让系统自选。</li>
+    <li><b>趋势钩子输</b>：蹭热点式开场在 21,038 条广告的头对头测试中胜率仅 38%，8 个品牌里 0 个跑赢——热点做灵感可以，做开场不行。广告前 3 秒露产品胜率 63%、创作者出镜胜率 75%。</li>
+    <li><b>投放系统奖励"不同的想法"</b>：Meta Andromeda 检索系统从几千万条广告里为每人筛几千条，官方明确"更多样的广告能同时改善体验与结果"——同一条钩子做 20 个近似变体，不如做 3 个真正不同的概念。</li>
+    <li><b>静态图的新价值</b>：Meta 已把"静态图转视频动画"在 Advantage+ creative 全面开放、目录图转商品视频进入 beta——一张"主体清晰、标题短、留白足"的静态图，现在同时是视频广告的原料。</li>
+    <li><b>证明与 offer 的基本面</b>：69 条抽样广告中 59% 展示了某种证明（演示/数据/评价/包退）；42% 不带任何 offer——证明是标配，offer 不是。</li>
+  </ul>
+</section>
+
+<section class="card" id="sec4">
+  <h2>四、不同类目竞品素材案例</h2>
+  <p>以下案例来自 2026 年公开榜单（Skaler 按行业收藏榜、Adspo 长投榜——广告存活越久越可能是赢家，榜单中位投放时长达 764 天）。</p>
+
+  <h3>4.1 美妆 / 护肤 / 个护</h3>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>Wonderskin</td><td>把 "girl math" 做成一道算式图</td><td>用幽默等式解释价格/价值</td></tr>
+    <tr><td>Jones Road Beauty</td><td>"妈妈 starter pack" 清单图 + 手机备忘录样式</td><td>备忘录体成本极低，天然像内容</td></tr>
+    <tr><td>OSEA</td><td>"如果你想要 X / 试试 Y" 左右分栏大图</td><td>大产品图 + 一句主张 + 大量留白</td></tr>
+    <tr><td>MUTHA</td><td>创作者开箱即时反应视频</td><td>用"润体乳+古铜"这类已知概念解释新品</td></tr>
+    <tr><td>IL MAKIAGE</td><td>马克笔手写体、便签纸报价</td><td>手写感 = 有人情味、非广告感</td></tr>
+    <tr><td>Nailboo</td><td>首帧即成品特写 + 快语速清单卖点（6 周持久、无需 UV 灯、$2/次）</td><td><b>一条强演示视频轮换标题/offer，投进 82 条广告</b></td></tr>
+    <tr><td>Cult Beauty</td><td>礼盒用迪斯科球做道具的场景化摆拍</td><td>节日礼盒不拍白底图，用道具讲"派对感"</td></tr>
+    <tr><td>Rythm Health</td><td>客厅里一群朋友做居家血检的未脚本实拍，字幕 "Ready?" 承担叙事</td><td>"真人感"的标杆：手机实拍 + 字幕叙事，胜过棚拍</td></tr>
+    <tr><td>Byredo</td><td>巨型模板字压在堆成山的礼品上</td><td>用"丰盛感"当节日视觉信号，品牌 logo 大到无法忽略</td></tr>
+  </table>
+
+  <h3>4.2 服饰 / 配饰</h3>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>The Oodie</td><td>用 Word 和画图做的"丑"广告图</td><td>故意粗糙反而抓眼，敢测试反常规素材</td></tr>
+    <tr><td>True Classic</td><td>"来自妈妈的通知"推送样式</td><td>伪装成系统通知的原生感</td></tr>
+    <tr><td>Aallyn</td><td>一张大片式照片 + 一行字 "Autumn in New York"，无标题无价格</td><td>时尚类可测编辑感图 + 极简文案，融入创作者信息流</td></tr>
+    <tr><td>Swedish Stockings</td><td>亮紫丝袜配灰色西装，让颜色成为主角</td><td>基础款用最艳配色出片，测试 vs 经典黑</td></tr>
+    <tr><td>Savage X Fenty / SKIMS</td><td>多元模特 + 触感演示（"看这面料多软"）</td><td>服饰美妆视频开场以感官演示为主（占 55% 图片 / 45% 视频）</td></tr>
+    <tr><td>Very UK</td><td>创作者轮播卡：一卡一 look、竖屏全屏、文案像推荐不像促销</td><td>增量搜索 +54%、新客 +78%、单次购买成本 -56%（Meta 官方成功案例）</td></tr>
+    <tr><td>Desigual</td><td>最大胆的花色裙紧挨红色 "-60%" 折扣块</td><td>清仓广告也保住品牌感，不做通用白底甩卖图</td></tr>
+    <tr><td>Camperlab</td><td>灰暗场景里唯一亮色（粉发模特）主导编辑感大片</td><td>单点亮色当"美术指导"，让实验感品牌保持调性</td></tr>
+    <tr><td>Nike（促销）</td><td>重度模糊的品牌大片上压大字 offer</td><td>模糊制造速度感，测"模糊图+文字" vs "清晰产品图"</td></tr>
+    <tr><td>Allbirds</td><td>首帧即产品上脚的纯演示视频，卖点交给字幕</td><td>产品够上镜就让它自己说话，广告库长投型素材</td></tr>
+  </table>
+
+  <h3>4.3 家居 / 厨房</h3>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>Caraway</td><td>把锅藏在 emoji 键盘里</td><td>视觉小玩笑承载产品认知</td></tr>
+    <tr><td>Our Place</td><td>黑五广告做成"来电"界面</td><td>伪装成手机界面的模板可复用到各类目</td></tr>
+    <tr><td>Boll &amp; Branch</td><td>逐条划掉痛点，直到只剩一条卖点</td><td>对比删减式图文，聚焦单一信息</td></tr>
+    <tr><td>REP Fitness</td><td>"Before REP…" 乱车库 → 完美家庭健身房</td><td>大件商品先展示改造前的空间/状态</td></tr>
+    <tr><td>Tony's Chocolonely</td><td>食谱视频：巧克力做 s'mores 锅</td><td>把产品放进人们已有的渴望场景，而不是白底图；投了 1585 天仍在跑</td></tr>
+  </table>
+
+  <h3>4.4 宠物 / 保健 / 食品</h3>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>The Farmer's Dog</td><td>搜索框样式：用户真实搜索词 → 产品即答案</td><td>搜索词来自站点真实数据，不要自己编</td></tr>
+    <tr><td>PetLab Co.</td><td>"我们很抱歉"假道歉 + 超值 offer</td><td>道歉梗背后必须有真实优惠支撑</td></tr>
+    <tr><td>MUD\WTR / Chemical Guys</td><td>视频开头念用户评论并回答</td><td>选带异议的评论当钩子，正面处理疑虑</td></tr>
+    <tr><td>Thorne / 保健品类</td><td>权威型开场（成分、专家背书）</td><td>健康品类 60%+ 视频率，CTA 用 Learn More 先教育</td></tr>
+    <tr><td>Wuffes</td><td>手写便签报优惠</td><td>宠物 + 手写体人情味组合</td></tr>
+    <tr><td>Huel / Magic Spoon / Dr. Squatch</td><td>第一帧就是真人对镜头开口（创始人、播客嘉宾、车里录的测评）</td><td>需要"有人可相信"的信息时用口播开场；广告库高频长投类型</td></tr>
+    <tr><td>Duolingo / Dr. Squatch</td><td>把 bundle、赠品、限时摆在第一帧的 offer 型视频</td><td>有真实价格/截止日时，让 offer 先开口</td></tr>
+  </table>
+
+  <h3>4.5 珠宝 / 腕表</h3>
+  <p>2026-11 广告库实测：十大珠宝品牌在投广告 7,962 条（Swarovski 占 41%）；新投广告中视频 45%、单图 37%、目录/DPA 16%、轮播仅 2%。头部素材中位投放时长达 146 天。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>Mejuri</td><td>"Where stacks are born"+ 标注 $58 起步价</td><td>给首购者一个低门槛入口价，把高级珠宝做"可入门"感，长投 182 天</td></tr>
+    <tr><td>Brilliant Earth</td><td>轮播首卡即"最受喜爱款"具体钻戒型号</td><td>给犹豫的订婚戒买家一个具体起点，长投 432 天；100 条新广告里 52 条送首饰而非打折</td></tr>
+    <tr><td>Tiffany &amp; Co.</td><td>无附加文案，只写具体单品名 + Shop Now</td><td>产品本身就是全部卖点时，名字要具体到能引导搜索</td></tr>
+    <tr><td>JAXXON</td><td>黑五 "Up to 55% OFF" + 爆款断货提示</td><td>促销 +稀缺感组合，同素材 5 版位轮换，长投 388 天</td></tr>
+    <tr><td>Krestella</td><td>节日情感文案："她永远是我的小女孩"🎁</td><td>礼品珠宝卖情感时刻，不卖材质参数</td></tr>
+    <tr><td>Tulas / Harlembling</td><td>14K 哥摩西电码刻字项链；925 银链目录轮播</td><td>个性化刻字与基础款靠目录/轮播长投 300–960 天，是珠宝类最"省心"的素材形态</td></tr>
+  </table>
+
+  <h3>4.6 母婴 / 家庭</h3>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>Willow Pump</td><td>妈妈第一人称长文案："儿子出生时有唇腭裂，我不得不重新规划喂养方式……"</td><td>真实困境故事开场 + 产品作为"日常救星"，UGC 文案可直接当 primary text，长投 20 天仍在跑</td></tr>
+    <tr><td>Huggies / UPPAbaby</td><td>视频演示真实育儿场景里的产品使用</td><td>母婴类视频优先，演示"带娃日常中如何被用到"而非产品本身</td></tr>
+    <tr><td>Getnamenecklace（个性化同源）</td><td>拖拉机造型夜灯"刻上孩子的名字"视频</td><td>个性化品类视频展示"点亮名字"的瞬间，长投 318 天</td></tr>
+    <tr><td>Strolee Baby</td><td>"上千个父母正在扔掉笨重推车"目录广告；"他们会说'这些都自带？'——双胎推车不用再单独买配件"</td><td>把品类公认的痛点（笨重、配件分开卖）当第一句，目录形态长投 519 天</td></tr>
+    <tr><td>Silver Cross / UPPAbaby</td><td>"单手、自动站立折叠"直接当标题；Kona 用 "Fold. Carry. Go." 三个动词收口</td><td>推车类最大决策顾虑是收纳与便携——把折叠利益写进标题让人知道该评估什么</td></tr>
+    <tr><td>Orbit Baby</td><td>"全尺寸的显笨重，旅行款的显将就——M+ 恰好在这两者之间"</td><td>说出买家正在权衡的两个选项，再给出自己的位置；适合所有"中间地带"产品</td></tr>
+    <tr><td>Lovevery</td><td>"POV：宝宝玩得投入，你突然想起自己也是个人"</td><td>卖的不是玩具，是父母的喘息——教家长一个有用的活动再顺势卖套装，长投 149 天</td></tr>
+    <tr><td>Happiest Baby × 创作者</td><td>"我试遍了 feed 上所有'保证有效'的哄睡偏方——只有 SNOO 真的管用"</td><td>睡眠剥夺的父母谁的话都不信，同病相怜的创作者说"唯一有用的"比品牌自夸有力</td></tr>
+    <tr><td>Frida Baby</td><td>"好看当然好，凌晨 3 点能用的才是 MVP"</td><td>一句话把品类分成"好看"和"凌晨三点真管用"两半，站到后者一边</td></tr>
+    <tr><td>Babylist</td><td>"推车太多不知道怎么选？做个小测验"——给选择焦虑一个工具；"二宝来了，这位妈妈的购物清单"以经验者身份带货</td><td>品类选项过多时，决策工具（quiz）比产品广告更先赢；最长投钩子 75 天</td></tr>
+    <tr><td>Babybee（澳洲）</td><td>"澳洲首款可折叠睡篮🥹"+ 9 个月无理由退货 + 终身保修 + 10,000 位客户反馈迭代</td><td>高客单推车用风险逆转（长退货期/保修）+ 客户共创数字打消顾虑，多条素材长投 150 天+</td></tr>
+  </table>
+
+  <h3>4.7 运动 / 健身</h3>
+  <p>2026-10 广告库实测：73 个健身品牌 535 条在投轮播广告，0% 视频、中位投放 49 天——健身类目轮播被严重低估。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>EōS Fitness</td><td>本地化开场："Murphy，你的 EōS 开业了🎉" + 免费 7 天通行证</td><td>门店型/本地业务用"城市名+开业"公告体制造紧迫感，Sign up 收口，长投 40 天</td></tr>
+    <tr><td>Academy of Traditional Karate</td><td>"别听我们自夸，看看大家怎么说"社区口碑轮播</td><td>口碑型轮播是健身类长投冠军——同一素材跑了 1,112 天</td></tr>
+    <tr><td>Rogue / Centr</td><td>轮播聚焦会员权益或一套训练计划，每卡一个有用信息</td><td>健身轮播不卖器材卖"结果与归属感"，指向一个清晰的下一步</td></tr>
+    <tr><td>REP Fitness（呼应 4.3）</td><td>"Before REP…" 乱车库 → 完美家庭健身房</td><td>大件器械先展示改造前状态，前后对比自带说服力</td></tr>
+    <tr><td>Alpensattel（骑行）</td><td>第一人称车把 POV 冲下山道 + 痛点字幕"骑行后疼痛麻木？"</td><td>沉浸式 POV 让观众"坐上车"，止痛承诺瞬间切身——触达 1,600 万、长投 129 天（户外类触达冠军）</td></tr>
+    <tr><td>Merrell</td><td>"专心跑步，别管天气"—— GORE-TEX 直接给答案；Moab 3 轮播"trail-trusted 必备"长投 194 天</td><td>户外文案公式：先说天气/环境制造的顾虑，再点名解决它的技术</td></tr>
+    <tr><td>Danner</td><td>"1932 年至今，每一刀每一针都在波特兰手工完成"；"复古造型 × 现代防水材料"换季叙事</td><td>工艺 heritage + 季节痛点双轨，静态图轮换长投 176 天</td></tr>
+    <tr><td>KILOS GEAR（露营灯）</td><td>顾客原话对比："试过笨重马灯、软趴趴手电、串灯……都不如这个" + 三脚架 360° + 能给手机充电</td><td>让顾客替你说"它替代了哪几样糟心事"，一个产品替代清单比卖点罗列有力，长投 142 天</td></tr>
+    <tr><td>IcelandCover（户外租赁）</td><td>"别像 Dave 一样毫无准备地在冰岛挨冻！"租赁解决方案</td><td>把"没准备好"的具体风险绑定目的地，租赁模式长投 474 天</td></tr>
+    <tr><td>Woolx / Outdoor Research</td><td>创作者实测"徒步三天不臭😤🥾🌲"；"没有坏天气，只有不够好的中间层"</td><td>体感类卖点（不臭/保暖）用真人多日实测证；金句把天气问题转化为产品机会</td></tr>
+    <tr><td>REI</td><td>"户外时间是必需品——要让每个美国人 5 分钟内到达户外"使命型视频</td><td>零售商卖理念：把宏大使命落到"5 分钟"这种可想象的改变，长投 89 天</td></tr>
+    <tr><td>Hyperlite Mountain Gear</td><td>"以纵走徒步为根"——Dyneema 面料革新 + Unbound 系列迭代全部围绕长途重装叙事</td><td>专业装备不讨好大众，只服务最硬核的用户画像，让品牌成为品类代名词</td></tr>
+  </table>
+
+  <h3>4.8 3C / 数码配件</h3>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>The Ridge</td><td>两个人从包里掏出标着 2025 和 2027 的两款充电宝做"旧对新"对比，creator 拍法 + "Bundle and Save" 组合 offer</td><td>数码类先拍"对比与组合"， specifics（5-in-1、10000mAh、接口清单）全部写在正文里，长投 43 天</td></tr>
+    <tr><td>Our Place（厨具同源思路）</td><td>厨师在后厨举锅对镜头，字幕逐条列出"不含 PFAS / 耐高温 / 钛金属"清单</td><td>配件/器物类用"排除法清单"当钩子（say goodbye to…），投 63 天仍在跑</td></tr>
+    <tr><td>Uber</td><td>一句话 + 一张场景照 + 一个 CTA："Schedule your next ride to the airport"</td><td>服务型产品极简三件套：信息在图上先落地，logo 融进场景而非开场</td></tr>
+  </table>
+
+  <h3>4.9 订阅 / App / 品牌声音</h3>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>Grammarly / Calm / Semrush</td><td>直接演示屏幕：问题怎么被产品界面解决</td><td>产品"住在屏幕里"就拍屏幕，别拍空镜</td></tr>
+    <tr><td>Ramp（B2B）</td><td>把金融节省 offer 用大字摆在首帧</td><td>B2B 也服从 offer 型逻辑：有真实数字就让数字先开口</td></tr>
+    <tr><td>Gusto（B2B）</td><td>真人（创始人/客户）对镜头开口讲述</td><td>B2B 冷流量需要"有人可相信"，口播第一帧同样适用</td></tr>
+    <tr><td>Southwest Airlines</td><td>轮播卡讲故事，每一次滑动是一个情节节拍 + 简单 Book Now</td><td>把产品格式改成叙事格式，积累可兑现的品牌好感</td></tr>
+    <tr><td>BMW UK</td><td>Reels 9:16 开 sound on、关键信息放安全区内、创作者 × 品牌资产混合</td><td>广告召回 +4.4、购买意向 +4.9——创作者给信任，品牌资产扛信息</td></tr>
+    <tr><td>Liquid Death / KiwiCo / charity: water / Chipotle</td><td>靠品牌声音（幽默、理念、公益叙事）而非产品本身</td><td>只有当品牌声音强到被人认出时才可用；产品是道具的名人广告高点击低转化，慎用</td></tr>
+    <tr><td>monday.com（SaaS）</td><td>"225K+ 客户"信任数字 + 免费账户 CTA，配抽象工作流示意图（不放产品截图）</td><td>抽象视觉让每个用户代入自己的流程；可核验的信任数字跳过信任问题，长投 160 天</td></tr>
+    <tr><td>Loom / Notion（SaaS）</td><td>录屏即广告：真实产品会话 20–45 秒展示一个具体工作流；Notion 前 8 秒讲问题、后 10 秒给解法</td><td>录屏演示绕过"说说你的产品"式怀疑；证明放前几秒，结尾落在免费/团队版 offer</td></tr>
+    <tr><td>SaaS offer 型静态图</td><td>免费域名一年、免费额度、延长试用——offer 承载比创意精致更重的权重</td><td>广告库规律：漂亮的功能宣传片常输给"一张带具体 offer 的静态图"，且 offer 版活得最久</td></tr>
+    <tr><td>Pandora / LinkedIn（App 安装）</td><td>标题就是应用名 + Install 按钮，无任何修饰，跑了近 5 年</td><td>品牌认知足够时，安装广告做减法做到极致；LADDER"免费试用无需信用卡"一句跑 7 个月</td></tr>
+    <tr><td>Survivor.io（手游）</td><td>主播反应 + 游戏画面上下分屏，"欢迎奖励"当 offer，Play game 降低承诺门槛</td><td>反应+玩法结构让产品第 1 秒出场；"Play game"比"Install now"承诺感更低</td></tr>
+    <tr><td>Endel / Yoga-Go（订阅 App）</td><td>Endel 最强素材无正文：星空图 + "听 10 秒看反应"；Yoga-Go 同一 28 天计划 10 种语言 × 2 概念铺 8,607 条广告</td><td>订阅 App 三板斧：产品即钩子（无文案演示）、"可打印/可保存"的资源感静态图、一个概念多语言批量铺；放量发生在上线第一周（44 条被放大的素材里 25 条 ≤7 天）</td></tr>
+    <tr><td>RYZE Superfoods / 订阅盒</td><td>倒咖啡慢镜头 + "Better Cup of Coffee" + 首单折扣；订阅盒类通用三件套：开箱画面、首单折扣、随时可取消</td><td>订阅盒卖的是"第一盒"：60 个品牌 13.5 万条广告的共性是降低首订门槛 + 展示拆盒瞬间</td></tr>
+  </table>
+
+  <h3>4.10 鞋包 / 旅行</h3>
+  <p>2026-10/12 广告库实测：86 个箱包品牌 697 条视频广告在投；轮播广告 0% 视频、中位投放 140 天；旅行类 CTA 极度集中——Shop Now 占 82%。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>Tortuga</td><td>"旅行在落地那一刻就开始，而不是等行李出现"</td><td>卖省下来的时间不卖背包——免托运是每个旅行者都要的结果</td></tr>
+    <tr><td>Solgaard</td><td>"内置衣柜的登机箱，再也不用整理行李"</td><td>一个惊人功能直白说，画面感（酒店房间里）自带说服力</td></tr>
+    <tr><td>Arlo Skye</td><td>"蛤壳式行李箱的时代结束了"→ 单侧开箱理由</td><td>宣判行业旧标准过时，再用一句话给理由——认知颠覆型开场</td></tr>
+    <tr><td>Away</td><td>850 小时测试/滚轮测试 120 分钟的数字背书；"小酒店房间开箱是普遍难题"→ 顶部开箱 Topside；StopLock 轮刹</td><td>用测试数据当信任状，用一个共同痛点带出解决方案；一条痛点拆成多轮广告</td></tr>
+    <tr><td>JenniBag</td><td>"见过这条爆款旅行袋？等你看看升级版🙅‍♀️👗"</td><td>病毒式视频 + 升级款叙事，同一素材长投 560 天</td></tr>
+    <tr><td>Bellroy</td><td>"你们因为收纳爱上我们（这是我们听说的）→ 旅行时收纳更重要"</td><td>把顾客已认知的利益延伸到旅行场景，轮播长投 402 天</td></tr>
+    <tr><td>Briggs &amp; Riley / BAGSMART</td><td>标题说利益、正文说功能（外置快取口袋/鞋物分离仓）；offer + 精确约束（38L 塞得进座位下 + 拉杆套）</td><td>箱包文案公式：利益进标题，功能进正文，约束（航司规则）当卖点，分别长投 211/43 天</td></tr>
+  </table>
+
+  <h3>4.11 本地服务</h3>
+  <p>2026-11 Sprites 基准报告：5,395 家本地服务商 64,346 条广告，中位投放 25 天；视频是第一大格式（51%）；轮播占全部广告 20%、却占 90 天+ 长投广告的 37%——本地服务里轮播同样被低估。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>Coastal Dental（家庭牙科）</td><td>"新患者特价仅 $79" 当标题 + 五条信任 bullet（消毒/家族经营/16 年老店）</td><td>本地服务公式：一个价格当标题、信任理由做列表；同一素材从 2022 年跑至今 1,600+ 天</td></tr>
+    <tr><td>A1 Garage Door</td><td>"别忽视小毛病"恐惧开场 + 免费检修 offer + ✅24/7✅技师✅配件清单</td><td>先放大问题的代价，再用免费第一步 + 保障清单接住</td></tr>
+    <tr><td>Howards Van Line（搬家）</td><td>"长途起价 $1595" 划定范围 + "60 年经验" + Get Quote 按钮</td><td>价格透明筛选客户，年限当信任，CTA 直接要报价单</td></tr>
+    <tr><td>Homer Tree Care（伐树）</td><td>真实施工照：吊车作业 + 公司卡车入镜，Call Now</td><td>"成品即素材"——第一秒展示干完活的样子，Call Now 配电话成交型业务</td></tr>
+    <tr><td>Metro Garage Door</td><td>视频 + 高亮 emoji + 服务区域说明 + "1978 年成立"背书</td><td>一条广告同时讲清：提供什么、服务哪里、凭什么信</td></tr>
+  </table>
+  <ul>
+    <li><b>行业节奏差异</b>：Tour 类 74% 视频 + Book Now（中位 34 天）、酒店 36 天、餐厅 19 天 + Order Now、家庭装修 64% 视频——本地服务素材跟"决策周期与成交方式"走。</li>
+    <li><b>实拍 &gt; 剧照</b>：本地服务卖的是"让这人进你家门"，老板出镜 20–30 秒说 offer + 覆盖城镇、同机位前后对比、经授权的顾客评价截图，都强过图库照片。</li>
+    <li><b>offer 要落到"一件事"</b>：不是"专业清洁服务"，而是"3 居首深度清洁 $X，仅本月"；"风暴后 48 小时免费屋顶拍照报告"比"值得信赖的屋顶工"有效。</li>
+    <li><b>别一次做 20 条</b>：本地服务商做 3–4 条素材即可——广告越多，系统对每条学得越少；每几周测一个新想法即可。</li>
+  </ul>
+
+  <h3>4.12 眼镜 / 智能眼镜</h3>
+  <p>2026-12 广告库实测：194 个眼镜品牌，头部 10 条素材中位投放 175 天；轮播 0% 视频、中位 165 天；Shop Now 占 CTA 的 89%——价格锚 + 目录是这类的两大支柱。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>Overnight Glasses</td><td>"24 小时能交付一副处方镜片吗？"</td><td>把交付速度做成问题式标题，同一条视频长投 1,814 天（近 5 年）</td></tr>
+    <tr><td>Warby Parker</td><td>"$95 起"价格锚放在第一行，再展开镜框/太阳镜/隐形</td><td>先给价格锚再给选择，带着预算逛才安心</td></tr>
+    <tr><td>Pair Eyewear</td><td>"一副镜框，无限造型"磁吸换框 + "200k+ 五星评价"标题背书</td><td>证明支撑产品机制，再解释能换什么——信任与多样性一次讲完，长投 185 天</td></tr>
+    <tr><td>Eyebuydirect / Cliclime / Payne</td><td>$6 / $0.98 / $5.95 起步价当主打</td><td>低价锚是眼镜类最常见长投钩子，进阶款分层报价（$5.95–$19.95–$20+）</td></tr>
+    <tr><td>RIA Eyewear（网球镜）</td><td>"偏光镜片会降低纵深感知，更难判断球速"反直觉知识开场</td><td>垂直运动场景用"反常识专业知识"筛选精准人群，长投 1,002 天</td></tr>
+    <tr><td>Ray-Ban Meta / Oakley Meta</td><td>创作者第一人称："我和老公用 AI 眼镜的方式完全不一样"；"刷 PR 时不想反复看表"</td><td>智能硬件卖"自己的使用理由"而非参数清单，场景越私人越可信</td></tr>
+    <tr><td>Lensmart / Optical Factor</td><td>"处方镜片立减 $5"、运动镜框适配目录</td><td>处方镜片这类标品用目录广告长投 1,200+ 天，几乎不用换素材</td></tr>
+  </table>
+
+  <h3>4.13 厨具 / 小家电</h3>
+  <p>2026-12 广告库实测：厨房类 886 条广告中 Shop Now 占 96%；小家电 76 个品牌 525 条视频广告在投；头部厨具素材中位投放 175 天，视频是主力格式。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>HexClad</td><td>把买家疑问当开场："Is HexClad really worth it? ...YES!" + 5 万五星评价 + Gordon Ramsay 背书</td><td>把高频疑虑直接做成第一句；另有反向钩子 "Why I'll NEVER buy Gordon Ramsay's pan" 达 580 万曝光、跑 144 天——抬杠式标题反而 disarm 广告戒备</td></tr>
+    <tr><td>Caraway</td><td>"受够了把滤篮架在随便一个碗上？"→ 精确贴合的设计</td><td>先说出那个尴尬的临时凑合动作，再给一个记得住的设计改进</td></tr>
+    <tr><td>Made In</td><td>"Built for Chefs. Loved by Home Cooks" 双重身份定位</td><td>专业背书 + 家用可达两者兼得，单品（甜酱锅）长投 268 天</td></tr>
+    <tr><td>Zulay Kitchen</td><td>"被评为 #1 铸铁榨汁机"排名背书静态图</td><td>小工具用第三方排名当信任状，长投 226 天</td></tr>
+    <tr><td>Frigidaire / Maytag</td><td>"唯一能到 750°F 的家用烤箱"；"免预热的酥脆"</td><td>功能要写成"结果 + 省掉的一步"，参数才有画面</td></tr>
+    <tr><td>Bosch（德语市场）</td><td>SYNC 双区同做功能绑定"下班一起开饭"的时刻</td><td>技术功能用"它解决的那个时刻"来讲，本地化文案同步落地</td></tr>
+    <tr><td>Ninja / GE Appliances</td><td>"同款最爱，小 30%"给小机型独立利益；原厂配件"保住保修"</td><td>小型号别只说小，要说清为谁省了什么；老用户是配件的精准受众（长投 108 天）</td></tr>
+  </table>
+
+  <h3>4.14 汽配 / 摩配 / 出行装备</h3>
+  <p>2026-12 广告库实测：汽车品牌头部素材 60% 为视频、中位投放 65 天；摩托车品牌视频占 80%、中位 55 天；EV 配件 47% 的在投广告跑 60 天以上——装备类素材生命周期明显长于快消。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>AutoLinkr / Carpuride</td><td>"35,000 位客户的信赖"信任状；"等了很久的 Deal 🚨"稀缺促销</td><td>汽配长投双雄：信任数字型（579 天）与限时稀缺型（374 天）</td></tr>
+    <tr><td>Honda Pilot</td><td>"赛后放松时，通风座椅刚刚好"——把功能放进一个熟悉的时刻</td><td>大件功能别念参数，绑定买家会经历的那个具体瞬间</td></tr>
+    <tr><td>Ford Explorer Tremor</td><td>"从城市街道到越野"一句话覆盖多种路线，长投 178 天</td><td>一车多用型产品，把买家预期的所有场景塞进一行</td></tr>
+    <tr><td>Harley-Davidson</td><td>"Find your next ride"拥有邀请 + 轻松分期扫清门槛</td><td>高客单的解法：先给"拥有感"，再用金融方案给"现在就行动"的理由</td></tr>
+    <tr><td>Ducati / Royal Enfield</td><td>试驾送同色边箱；"Personalise Your Bullet"把配件卖成定制梦想，长投 149 天</td><td>配件不是零件，是车主表达自我的方式；赠品要能变成到店/试驾的理由</td></tr>
+    <tr><td>ChargePoint（EV 配件）</td><td>"比标准插座快 9 倍 + 获奖充电桩"静态图</td><td>配件类一条静态图长投 520 天——耐用型商品不必追新素材</td></tr>
+    <tr><td>MotorcycleCloseouts</td><td>本地清仓大图 + "Get directions"到店导航</td><td>线下清仓场景用轮播+到店 CTA，同素材长投 700 天</td></tr>
+  </table>
+
+  <h3>4.15 游戏外设 / 桌搭 / 文具</h3>
+  <p>2026-12 广告库实测：游戏类视频 59% / 图片 41%，几乎对半——容器不重要，概念才重要；赢家素材高度依赖证明：真实 setup、硬参数、奖项徽章、电竞信用。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>Razer</td><td>键盘放在绿色切割垫上 + 精确尺寸箭头（298×114.8mm）+ 374g，工程草图作背景，触达 150 万</td><td>"紧凑"这类主张用尺寸箭头可视化证明，而不是形容词</td></tr>
+    <tr><td>GravaStar</td><td>"黑暗中的信号，Edge 正在觉醒🎧"发布前悬念预告</td><td>硬件新品用 45 天悬念期蓄势，See details 收集兴趣</td></tr>
+    <tr><td>Mechanism（手柄配件）</td><td>"跟 setup 较劲最毁游戏体验"痛点清单长文案：支架治颈椎、手机架看攻略…</td><td>生态系统型产品用"逐条痛点→逐条解法"的 65 词长文案</td></tr>
+    <tr><td>Heavys</td><td>创作者一句话讲清配件如何装进现有装备："寄来的喇叭麦，直接装在耳机上"</td><td>配件广告一句话讲完"怎么接入你已有的 setup"</td></tr>
+    <tr><td>Mellow Keyboards</td><td>kawaii 桌搭 UGC："你 NEED 这些迷你积木套装 év🧸"+ #desksetup #gaming 标签流</td><td>桌搭审美品类靠"晒 setups"的原生帖而非产品图，无脚本只寄样</td></tr>
+    <tr><td>UPLIFT Desk</td><td>15 年保修 + 清仓 $499 起；同素材 6 条变体逐条换卖点（承重/人体工学/高度切换）</td><td>一图多卖点拆成多条"单点变体"，每条只讲一个理由</td></tr>
+  </table>
+  <ul>
+    <li><b>文具类 ASMR 实测</b>（HODigital 4x ROAS 案例）：高端文具把产品图广告全换成 ASMR 开箱与桌搭 reveal 后，CTR 达产品图 3 倍、ROAS 2.6 倍；钩子如"ASMR：拆一本新笔记本的感觉就是这样"（3.2% CTR、2.4 万收藏）与"这家文具让我真心期待周一的计划时间"（身份转变钩子，2.9% CTR）。</li>
+    <li><b>bundle 提客单</b>：把单品（笔记本 ₹620）打包成"完整桌搭套装"（5–6 件 ₹1,840），AOV 近 3 倍——审美驱动品类天然适合成套卖。</li>
+    <li><b>身份人群 &gt; 品类人群</b>：定向"美学 workspace/效率人设"而非"办公用品买家"，Instagram 占 attributed 购买的 74%。</li>
+  </ul>
+
+  <h3>4.16 食品 / 饮料</h3>
+  <p>2026-11 广告库实测：食品饮料是最依赖视频的类目之一（52.5% 在投广告为视频）；65% 的品牌有跑过 90 天以上的广告——上新少、单条活得久；930 条抽样中 54% 的主张型广告同时展示"食物被享用"的画面。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>MUD\WTR</td><td>葬礼卡 "In loving memory: Your Coffee Addiction"，哀悼者围着一杯咖啡，慢镜头打 MUD\WTR</td><td>"点名你替代的东西"——把旧习惯戏剧化地送走，替代品自动成答案</td></tr>
+    <tr><td>prepmymeal</td><td>用 Instagram 评论区回复贴纸开场，回答真实粉丝的问题再展示餐食</td><td>把广告伪装成"回复粉丝"，借社会证明变得原生——长投 527 天、触达 1,200 万（类目并列最高）</td></tr>
+    <tr><td>waterdrop</td><td>镊子夹起一块方糖，背后是一整面粉糖墙："含糖饮料"才是问题</td><td>把隐藏的糖"物理化、放大化"成一帧冲击画面，无糖产品自动落地，长投 608 天</td></tr>
+    <tr><td>LiveFresh</td><td>Instagram Story 风格的冰箱实拍 + 一排绿色对勾贴纸（"7 天结束""-7kg""感觉很好"）</td><td>结果日记体：像真人打卡而非品牌声明——类目最长投（805 天）</td></tr>
+    <tr><td>HOLY</td><td>整屏黑字粉底 "NEUJAHRS-DEAL!!!" + 34% off 徽章 + 产品全家族排列</td><td>让 offer 本身当钩子：一个不容错过的折扣 + 季节性购买理由，长投 475 天</td></tr>
+    <tr><td>Legendary Foods / Poppi</td><td>字幕讲 20g 蛋白、5g 糖，画面同时是枫糖浆浇甜甜圈、磨砂罐特写</td><td>"字给身体，画面给嘴"——主张和食欲不冲突，视频里各占一半</td></tr>
+    <tr><td>Tony's Chocolonely / Bachan's</td><td>冰淇淋融进巧克力棉花糖锅；酱汁淋上烤鸡——无任何声明纯口感</td><td>纵欲无道歉型：Bachan's 40 条广告里 35 条只讲 taste；21/930 条说明这是差异化打法</td></tr>
+    <tr><td>Grazly / Carnivore Snax（肉干）</td><td>标题就是完整配料表："野牛板腱、盐，没了。"</td><td>零食类 60% 广告打 free-from 主张——"配料表当钩子"是极端版的成分自信</td></tr>
+    <tr><td>Liquid Death</td><td>成人扮婴儿，标题 "UH OH"：全球最极限运动的官方能量饮料——育儿</td><td>品牌幽默 + 反差视觉，171 天；受众画像越锋利，玩笑越好笑</td></tr>
+    <tr><td>Jell-O</td><td>完整食谱视频（配料清单 + 步骤 + 过夜冷藏）</td><td>食谱即广告：教用户做出来，产品变成"用途"而不是"商品"</td></tr>
+  </table>
+
+  <h3>4.17 家居清洁 / 洗护</h3>
+  <p>2026-12 广告库实测：清洁类 83% 的 CTA 是 Shop Now；长投冠军大多是"一句简单的 offer"和"一个大胆的对比"——这个类目不追花活，追的是把 chore（家务）说清楚的耐心。</p>
+  <table>
+    <tr><th>品牌 / 案例</th><th>创意手法</th><th>可借鉴点</th></tr>
+    <tr><td>ecomaids（保洁服务）</td><td>"我们不糊弄角落，我们打扫角落"（We Don't Cut Corners 双关）</td><td>一个双关承诺跑 1,662 天——清洁类最长的广告往往只有一句好文案</td></tr>
+    <tr><td>Dirty Labs</td><td>"大多数洗涤剂其实是水——大瓶子让你以为更多。我们是 11 倍浓缩。"；怀疑者 UGC"我本来不信环保款能去汗味"；"不爱就免费"</td><td>挑战品类假设 + 承认怀疑 + 零风险首购三连，分别长投 392/167/97 天</td></tr>
+    <tr><td>Molly's Suds</td><td>"限时立省 15%" 一句极简 offer</td><td>最 boring 的 offer 反而是类目最长投（524 天）——清洁类用户要的是确定性</td></tr>
+    <tr><td>Tide / Dropps</td><td>三词重复 "Tested. Trusted. Cleaner."；强效去渍 + 温和成分配对 + 60,000 条评价</td><td>清洁力与成分安全是两大战场，一次广告把两个顾虑同时接住</td></tr>
+    <tr><td>Purex</td><td>"同价多 18 次洗涤!"——把浓缩配方翻译成家庭账</td><td>配方升级必须翻译成"每次做饭/洗衣更便宜"这种可数利益</td></tr>
+    <tr><td>Tide Arabia</td><td>UGC："我老婆发来这个，我是该笑还是该搬走？"——污渍衬衫笑话 + 洗净收尾</td><td>先有玩笑后有产品：喜剧结构（问题→洗衣→结局）让演示不难看，长投 155 天</td></tr>
+    <tr><td>Clean People</td><td>"不用大壶、不用量杯、不滴不粘，一片扔进滚筒就好" + BOGO + 评论拼接长文案（4 星半均分、400 万顾客）</td><td>把使用流程的每个摩擦点列出来逐个消灭，长文案靠评论堆信任</td></tr>
+    <tr><td>Lifeproof Home</td><td>"别再用化学清洁剂和一次性产品了，用这个"环保清洁布</td><td>"Ditch X, use THIS" 替代型结构，长投 662 天</td></tr>
+  </table>
+  <ul>
+    <li><b>两大叙事母题</b>：清洁类广告几乎都落在"名字里的敌人"（化学残留、异味、大瓶装的水）或"家务时刻"（凌晨的溢出、球赛后的球衣）——先说出那个 chore 或 worry，产品才有位置。</li>
+    <li><b>前后对比仍是主力</b>：Tide Arabia 的"弄脏→洗→叠好"三拍结构、Persil 的"NEW? NO, WASHED WITH…"翻旧如新话术——但最好的对比都带一个笑点或反转。</li>
+  </ul>
+
+  <h3>4.18 来自 veryfb 论坛的实战观察（2026 周刊）</h3>
+  <ul>
+    <li><b>素材堆量反噬</b>：宠物垂直新站 50–60 名剪辑师、单品日产 30 条混剪，换 5 个广告户后 CPM 仍高达 164 美元、ROAS 0.27——社区共识是批量混剪拉低素材质量，根源在"素材不贴合独立站用户"，而非新户养不起；改进路径是先发 Reels 筛出高互动内容再拿去投流。</li>
+    <li><b>小预算"小强流"</b>：5 美元 1-1-N 起手、第一天不关，跑完美国晚 7–9 点高峰再择优加预算；同时养 10 个这类过学习期的新品组，每天只把差组预算挪给好组——10 天后该站 CPM 从 164 降至 115 美元、ROAS 回升到 0.69。</li>
+    <li><b>单爆款也能扛放量</b>：一条 1-1-1 单视频广告 7 天内日预算从 100 美元直线加到 2,000 美元，累计出 319 单、ROAS 4.17——说明只要素材本身强，不做转点降预算、不复制新组也能持续放量。</li>
+    <li><b>加预算的时机</b>：把店铺转化按小时拆分，卡在出单高峰前 1 小时完成加预算；会话量冲高但转化率跌到 0.55% 的"晚间低效陷阱"时段坚决少加。</li>
+    <li><b>改结构 = 重置学习期</b>：把 1-1-3 改成 1-1-5 直接让攒了 40 多单的组打回学习期、次日挂零——攒了转化数据的组别乱动结构。</li>
+    <li><b>高 CTR ≠ 好素材</b>（第 20 期）：饰品品牌站换户后 CTR 高达 11.59%、111 个点击却零加购零结账——像素缺购买数据沉淀时，系统会把广告推给"手欠爱点但毫无购买力"的垃圾流量；别为高点击沾沾自喜，先看加购/结账漏斗。</li>
+    <li><b>素材断炊的破局</b>（第 20 期）：同帖社区的答案——砍掉社媒和红人岗位、只靠 AI 图填补素材是恶性循环；品牌站 0-1 应先猛砸 KOL（免费寄样也行）拿真实素材，把站内详情页、真实评论的信任基建搭好，再投精美图片做再营销。</li>
+    <li><b>达人素材占比基准</b>（跑法周刊）：做得好的类目品牌，达人共创视频基本占投放素材 60% 以上，且数量要够多——"没素材可投"时问题已不在广告后台。</li>
+    <li><b>大促素材回收</b>（黑五帖）：预热期活动页收集邮箱 + 汇总过去转化好的素材改黑五文案再投，开售后汇总 ROAS 7.66、单条最高 25.63——旧赢家素材换 offer 文案是最省钱的大促打法。</li>
+    <li><b>目录广告的"养蛊"玩法</b>（第 35 期）：目录里喂几百个产品、纯白底图即可（"catalog 不就是白底图么，别花花绿绿"），养出来半年不用管；只放 5 个品被社区一致认为太少。</li>
+    <li><b>目录广告的放量规则</b>（第 35 期）：日预算 50 美元起步最稳，拉大预算容易飞；社区做法是设日预算上限，用自动化规则——当日 ROAS 高于阈值就加一档预算、每几小时跑一次、低于阈值关组——有人用这套从 50 美元一年拉到 500 美元日耗，累计花费 4.7 万美元、ROAS 3.14。</li>
+    <li><b>十刀流筛潜力组</b>（第 48 期）：品牌站用 1-1-1 空投、单系列 5–10 美元，前提是已验证的强素材；大量单条 1–2 单的系列背后综合跑出 152 单、单次购物 17.30 美元；跟进者 60 美元拆 6 条首日 5 条出单，加预算后各系列 ROAS 分化在 1.47–8.83——十刀流是低成本筛入口，不是每条都能拉成主力；反面：一次开 60 个 6 美元系列连续两天瞬烧。</li>
+    <li><b>小预算测品 → 万刀 CPA 放量</b>（第 49 期）：用小预算 1-1-N 测品约半个月，不迷信单日高 ROI、看的是出单稳定度；单条原创素材当天能出 8 单以上，再单独拉原帖切 CPA，从千刀预算逐步往万刀拉——万刀日耗实测花费 7,779 美元、ROAS 1.84；跟跑者 5,000–10,000 美元日预算 5 条系列共出 255 单。反面：300 美元预算欧美多国分组直接超 CPA 亏损——这套路对客单与品类有门槛。</li>
+    <li><b>"炼金流"素材池打法</b>（跑法周刊）：单次成效花费目标 + 1-1-N，预算参考客单价 ×10（给系统探索空间，不是要花完）；每组至少 5 条素材不追求平均消耗，每天关差补新——核心是持续更新素材池而非频繁调预算；扩量不加减预算，直接复制整个系列把关掉的素材重测一次（同素材在不同系列可能跑出完全不同结果，别一次判死刑）。门槛：账户需 20 条以上过学习期广告，30 天内有 4–5 个 50 单+广告才建议上。</li>
+    <li><b>老品不行的另一面：素材池太窄</b>（老品复盘帖）：投手执着找"理想素材"时反而测不出，改成从抖音批量搜同品类素材直接丢上去、有用就留（"养蛊"式 AB 对比）——老品翻车别急着归因给品，先看看测试面够不够宽。</li>
+    <li><b>小预算 vs 大预算的分工</b>（碰撞帖）：客单 300+ 美元时小预算多系列胜过大预算单系列（系统学习更谨慎、ROAS 更高），但难放量、随机性强；社区总结——"小预算 ROI 好看，大预算利润好看"，先想清楚要哪个。</li>
+    <li><b>AI 多 Bot 群聊进投放</b>（第 49 期）：3 个机器人（数据分析→文案生成→素材变体与上广告）半小时走完全流程、当晚出单，跨系列汇总 50 个兴趣词筛 Top 10 + 5 条高 ROI 素材做交叉放量，当月 AI 辅助决策做到 150 万业绩；但工程派警告：把聊天记录当数据库、把 Bot 汇报当校验、日期更新后仍引用旧数据，是三大硬伤。</li>
+  </ul>
+
+  <h3>4.19 跨类目规律</h3>
+  <ul>
+    <li><b>格式占比</b>：DTC 电商整体图片 51% / 视频 37%；时尚偏图片（60–70%），健康保健偏视频（60%+），个护/理容视频率最高（67%）。</li>
+    <li><b>CTA 跟购买周期走</b>：电商 81% 用 Shop Now；健康/保健用 Learn More 先引导了解或测验。</li>
+    <li><b>5 种高复用模板</b>：备忘录体、假道歉、搜索框、手写便签、评论区回复——都是"长得不像广告"的原生感素材。</li>
+    <li><b>赢家长期投放</b>：50 条长投广告里 29 条超过 2 年；28 条被复用进 10+ 条广告——好素材轮换 offer，不重拍。</li>
+    <li><b>视频 = 演示</b>：22 条长投视频中 16 条是产品演示，纯品牌片极少。</li>
+    <li><b>先展示"旧方式的代价"</b>：2026 年最强开场角度——先让用户看到现有选择的成本（一整月的塑料餐盒、藏起来的"煎蛋专用旧锅"、账单里的隐性费用），再让产品作为消除者出场；10 词内说不出代价，说明角度还不够锋利。</li>
+    <li><b>静态证明图被低估</b>：Biddyco 34 个账户 $10.2M 消耗数据中，静态图占头部广告消耗 38%、单次成果成本低于账户均值 10%（视频高 4%）。</li>
+    <li><b>钩子是文字不是画面</b>：483 条头部创意中 16/17 账户用文字覆盖开场；"问题→解决"主题 17/17 全中、占头部消耗中位 31%；但情绪压倒性地正面（满足/安心/信任），负面情绪仅约 1/10。</li>
+    <li><b>同一素材在不同广告组表现可差 3 倍</b>：判死刑前先逐组看数据，在某个组还是赢家就留在那个组跑；赢家衰退时先查受众是否变了，再决定要不要重剪。</li>
+    <li><b>素材比想象中精致</b>：头部创意 63% 为 polished 制作、lo-fi 不足 1%、创作者出镜约 1/3——"丑广告"能爆是个例不是规律。</li>
+  </ul>
+
+  <h4 style="margin:18px 0 8px;">全类目对照总表（17 个类目速查）</h4>
+  <table>
+    <tr><th>类目</th><th>格式倾向</th><th>最优钩子类型</th><th>CTA 习惯</th><th>素材寿命</th><th>本章位置</th></tr>
+    <tr><td>美妆/个护</td><td>图片 55% / 视频 45%</td><td>选择式钩子、备忘录体、提疑虑</td><td>Shop Now</td><td>中（608 天纪录）</td><td>4.1 / 9.5</td></tr>
+    <tr><td>服饰/配饰</td><td>偏图片（60–70%）</td><td>编辑感大片、伪装系统通知、轮播一卡一look</td><td>Shop Now</td><td>中</td><td>4.2</td></tr>
+    <tr><td>家居/厨房</td><td>图片为主</td><td>改造前后、逐条划掉痛点、食谱场景</td><td>Shop Now</td><td>极长（1585 天）</td><td>4.3</td></tr>
+    <tr><td>宠物/保健/食品</td><td>健康偏视频（60%+）</td><td>症状连问、搜索框、假道歉</td><td>电商 Shop Now / 保健 Learn More</td><td>长（419–455 天）</td><td>4.4 / 9.5</td></tr>
+    <tr><td>珠宝/腕表</td><td>视频 45% / 目录 16%</td><td>入门价锚、单品名即广告、情感时刻</td><td>Shop Now 89%</td><td>极长（300–960 天）</td><td>4.5</td></tr>
+    <tr><td>母婴/家庭</td><td>视频优先</td><td>真实困境故事、折叠利益、决策 quiz</td><td>Shop Now</td><td>长（150–519 天）</td><td>4.6</td></tr>
+    <tr><td>运动/健身</td><td>轮播 0% 视频却最强</td><td>社区口碑、本地开业、前后对比</td><td>Sign up / Shop now</td><td>极长（1112 天）</td><td>4.7</td></tr>
+    <tr><td>3C/数码</td><td>creator 拍法视频</td><td>新旧对比、排除法清单、极简三件套</td><td>Shop Now</td><td>中（43–63 天）</td><td>4.8</td></tr>
+    <tr><td>订阅/App</td><td>屏幕演示</td><td>问题→界面解决、offer 首帧、口播</td><td>Try/Download</td><td>—</td><td>4.9</td></tr>
+    <tr><td>鞋包/旅行</td><td>视频 45%</td><td>卖省下的时间、旧标准宣判、共同痛点</td><td>Shop Now 82%</td><td>极长（560 天）</td><td>4.10</td></tr>
+    <tr><td>本地服务</td><td>视频 51%</td><td>价格当标题+信任 bullet、成品即素材</td><td>Call/Book/Quote</td><td>中（25 天中位）</td><td>4.11</td></tr>
+    <tr><td>眼镜/智能眼镜</td><td>静态 37% + 目录</td><td>低价锚、反常识知识、创作者"自己的理由"</td><td>Shop Now 89%</td><td>极长（1821 天）</td><td>4.12</td></tr>
+    <tr><td>厨具/小家电</td><td>视频主力</td><td>买家疑问当开场、功能=结果+省掉的一步</td><td>Shop Now 96%</td><td>极长（268 天+）</td><td>4.13</td></tr>
+    <tr><td>汽配/摩配/出行</td><td>视频 60–80%</td><td>信任数字、拥有邀请+金融、功能绑定时刻</td><td>Shop/Learn/Quote</td><td>极长（579 天+）</td><td>4.14</td></tr>
+    <tr><td>游戏外设/桌搭/文具</td><td>视频 59% ≈ 图片 41%</td><td>硬参数可视化、悬念预告、晒 setup 原生帖</td><td>Shop/See details</td><td>中（25–45 天）</td><td>4.15</td></tr>
+    <tr><td>食品/饮料</td><td>视频 52.5%</td><td>替代仪式、隐藏成分可视化、结果日记</td><td>Shop/Order</td><td>极长（805 天）</td><td>4.16</td></tr>
+    <tr><td>家居清洁/洗护</td><td>不限，文案定胜负</td><td>双关承诺、挑战品类假设、家务时刻</td><td>Shop Now 83%</td><td>极长（1662 天）</td><td>4.17</td></tr>
+  </table>
+
+  <h3>4.20 杂项类目速览（教育 / 旅游住宿 / 订阅盒 / 金融保险）</h3>
+  <table>
+    <tr><th>类目</th><th>代表案例与打法</th><th>可借鉴点</th></tr>
+    <tr><td>教育/课程</td><td><b>MasterClass</b>（3 万条广告，341 条在投）：钩子全部落在"职场具体处境 + 名师背书"——"被忽视了？斯坦福权力专家教你晋升策略"、"CIA 谈判技巧化解会议室冲突"（长投 167 天）；<b>Flowkey</b> 用"每天 10 分钟"回应没时间的异议；<b>The Great Courses</b> 送目的地指南先建立信任</td><td>课程广告卖"处境 + 名师"，不卖课程大纲；先用免费资源（指南/样本课/测评）接住犹豫期</td></tr>
+    <tr><td>旅游/住宿</td><td><b>酒店类实测</b>（261 条在投）：142 条以景观/外观/泳池开场，仅 8 条写价格；66 条长投 6 个月+ 的广告里只有 11 条提季节——Grand Hotel Villa Serbelloni 靠"贝拉焦唯一的五星酒店"一句跑了 3 年；<b>Expedia</b> 用目录动态广告一模板换千家酒店；<b>Hopper</b> 把广告做成推文截图 + "四星酒店约 $25/晚"硬数字</td><td>住宿类卖"只有这里有的东西"（唯一性陈述可以全年不过期）；OTA 用目录 + App 专属价；比价型用"一个具体价格扛全部说服力"</td></tr>
+    <tr><td>订阅盒</td><td><b>BarkBox</b> "FREE DOG BED" 邮箱体开场（90 天）；SnackCrate 80% 视频率、59% 广告跑过 90 天；<b>Blinkist</b> 81% 的广告不落产品页而落自家杂志文章——广告像标题、落地页像故事（软文式结构）</td><td>订阅盒卖"开箱的期待感"+ 首单折扣 + 随时可取消；内容型订阅可走 advertorial 路线，先给价值再谈订阅</td></tr>
+    <tr><td>金融/保险</td><td>Ramp 大字 offer 首帧；Dr. Squatch 式限时+赠品结构同样适用；清洁类 Clean People 的评论堆信任法通用</td><td>金融素材注意合规（FinServ 分类、15 英里半径规则），信任状用监管/评级而非营销话术</td></tr>
+  </table>
+  <p style="font-size:.85rem;color:var(--muted);margin-top:8px;">来源：Meta Ad Library 实测（AdRiseLab / Sprites / GoMarble / Adpackery / Karola Karlson 素材画廊 / TopGrowth 旅行箱包/母婴 Swipe File / Brevo 母婴长投广告库 / Atria / adtribute，2026-10~12）、Meta Business 成功案例库（Very UK / BMW UK）、Biddyco 2026 年 10–11 月投放报告（$10.2M/$15M 消耗样本）、Ad Radar 2,443 条赢单钩子统计、AdPipe 21,038 条广告头对头测试、ShortsIntel 2026 创意趋势（637 条新投广告）、Adspo/SELzee/Aurelia 钩子实测库、veryfb 操盘手实战周刊第 20/35/48/49 期等及社区实战帖、Sprites 本地服务/汽配/摩配/桌搭基准报告与 Moda / LocaliQ 本地服务案例（2026-11）、HODigital 文具类 4x ROAS 案例（2026-12）、nine.am 食品饮料 930 广告分析、Biddyco/adtribute 食品案例库、Reloop/Atria 洗涤剂案例库（2026-12）、Skaler 订阅 App 基准（19,925 条广告）、admanage MasterClass 库（8,232 条）、Lumina 酒店广告实测（261 条）、adsuploader/GETAPPNICHE App 安装案例（2026-12）。</p>
+</section>
+
+<section class="card" id="sec5">
+  <h2>五、设计师出图需求清单（可直接发出去）</h2>
+  <div class="tip">把下面内容复制进设计需求单，比收到图再返工省时间。</div>
+  <h3>5.1 尺寸与导出</h3>
+  <ul>
+    <li>☐ 动态版位：4:5，1440×1800 px（方图版本 1:1，1440×1440）</li>
+    <li>☐ 快拍/Reels 版位：9:16，1440×2560 px</li>
+    <li>☐ 轮播（如需）：统一 1:1，≥1080×1080，2–10 张，同组比例一致</li>
+    <li>☐ 导出 JPG（照片类）或 PNG（文字/图表类），单张 ≤30MB</li>
+    <li>☐ 用精确尺寸导出，不靠肉眼裁切；不要从小图放大</li>
+  </ul>
+  <h3>5.2 安全区（9:16 素材）</h3>
+  <ul>
+    <li>☐ 顶部约 14%、底部约 35%、左右各约 6% 不放文字、Logo、关键元素</li>
+    <li>☐ Reels 内免责声明：底部 40% 留空</li>
+    <li>☐ IG 动态 1:1/4:5 素材：底部和两侧边缘不放关键元素</li>
+  </ul>
+  <h3>5.3 文字与画面</h3>
+  <ul>
+    <li>☐ 一张图一句核心卖点；参数/证书清单放落地页</li>
+    <li>☐ 字号以"缩小到手机屏幕实际大小仍可读"为准</li>
+    <li>☐ 字体简洁现代、颜色对比足够、不遮挡产品主体</li>
+    <li>☐ 展示人在使用产品的真实场景（或按品类选择白底细节图）</li>
+    <li>☐ Logo 放安全区内固定位置；避免过度修图</li>
+    <li>☐ 多语言版本逐版核对文字长度，防止撑出安全区</li>
+  </ul>
+  <h3>5.4 交付要求</h3>
+  <ul>
+    <li>☐ 每个主题至少交付 4:5 和 9:16 两版，分别命名（如 <code>主题_feed.jpg</code> / <code>主题_reels.jpg</code>）</li>
+    <li>☐ 列明素材版本、图片使用授权（人物/场地/案例）</li>
+    <li>☐ 预期按钮文案与落地页 URL，落页内容与广告承诺一致</li>
+    <li>☐ 上传后逐版位预览：确认自动裁切没切掉产品主体和文字，不达标退回修改</li>
+  </ul>
+</section>
+
+<section class="card" id="sec6">
+  <h2>六、灵感 / 竞品工具</h2>
+  <table>
+    <tr><th>工具</th><th>特点</th></tr>
+    <tr><td><a href="https://www.facebook.com/ads/library">Meta 广告资料库</a></td><td>官方免费，搜任何主页/关键词的在投广告；无互动数据、不能批量下载</td></tr>
+    <tr><td>Pipiads</td><td>5000 万+ 广告数据，效果估算、图片搜同款、素材批量下载（付费）</td></tr>
+    <tr><td>AdLibrarySpy</td><td>免费独立站广告库，AI 钩子/角度标签，可看投放时长与落地页</td></tr>
+    <tr><td>Denote</td><td>跨平台（FB/TikTok/YouTube/IG）创意收藏管理，免费额度大</td></tr>
+    <tr><td>Ad8.ai / AdSoar</td><td>按"创意问题"搜索、AI Winning Ads 评分、素材下载</td></tr>
+    <tr><td>Adspo / GoMarble / Skaler / Fold</td><td>免费案例画廊：按行业看被 marketer 收藏最多、投放最久的广告并附拆解</td></tr>
+  </table>
+</section>
+
+<section class="card" id="sec7">
+  <h2>七、素材测试方法（Creative Testing）</h2>
+
+  <h3>7.1 测试变量按杠杆排序（先测影响大的）</h3>
+  <table>
+    <tr><th>测试层级</th><th>改什么</th><th>影响幅度</th><th>顺序</th></tr>
+    <tr><td>概念 / 角度（Angle）</td><td>核心卖点、承诺、情绪切入（省钱 vs 省时 vs 对比竞品）</td><td>3–10 倍波动</td><td><b>最先</b></td></tr>
+    <tr><td>格式（Format）</td><td>静态图 / UGC 视频 / 创始人口播 / 演示 / 轮播</td><td>2–3 倍</td><td>第二</td></tr>
+    <tr><td>钩子（Hook）</td><td>前 1.5–3 秒的首帧和第一句话</td><td>1.5–3 倍</td><td>第三（便宜且可无限迭代）</td></tr>
+    <tr><td>结构 / Offer</td><td>节奏、证据排布、CTA 位置、优惠形式</td><td>20–50%</td><td>第四</td></tr>
+    <tr><td>表面微调</td><td>按钮颜色、边框、emoji、字体</td><td>&lt;10%</td><td>不值得单独一轮</td></tr>
+  </table>
+  <div class="tip"><b>核心原则</b>：不要在上层概念未验证时去打磨下层细节——"给失败的概念做精修，只是做出一张更精致的失败图"。5 个不同概念 > 同一概念换 5 种背景色。</div>
+
+  <h3>7.2 测试结构（三种常见做法）</h3>
+  <table>
+    <tr><th>结构</th><th>做法</th><th>适用</th><th>注意</th></tr>
+    <tr><td>独立测试广告系列（ABO）</td><td>每个概念一个广告组，固定日预算，宽定向</td><td>预算够、想干净读数</td><td>结果不一定 1:1 迁移到放量系列</td></tr>
+    <tr><td>主系列内独立测试广告组</td><td>新素材进放量系列下的单独广告组</td><td>小账户</td><td>老广告组强势时新组可能分不到花费</td></tr>
+    <tr><td>Meta 官方 A/B 测试</td><td>受众切分不重叠，对比版本</td><td>高成本决策（换主控素材、新格式立项）</td><td>至少跑 7 天；置信门槛仅 65%，胶着结果慎读</td></tr>
+  </table>
+  <ul>
+    <li>测试内<b>保持恒定</b>：优化事件、定向、版位、落地页、offer——只改被测变量。</li>
+    <li><b>学习阶段</b>：广告组约 50 个转化/周才退出学习；改动素材、加新广告、暂停 7 天以上都会重置。新测试广告<b>一次性批量上</b>，别一条条塞进放量组；改测试素材 = 新建广告，别在跑的广告上"修"。</li>
+    <li><b>预算规则</b>：每条新素材花到目标 CPA 的 1–2 倍再下结论（目标 CPA $40 → 每条 $40–80）。预算不够就减条数，别摊薄。</li>
+    <li>每个广告组 3–6 条不同素材即可（上限 50 条，但 Meta 明示"广告太多反而降效"）。</li>
+  </ul>
+
+  <h3>7.3 指标阶梯与 kill/scale 规则</h3>
+  <table>
+    <tr><th>阶段</th><th>看什么</th><th>判断</th></tr>
+    <tr><td>前 1000–3000 次展示</td><td>钩子率（3 秒播放÷展示）、CPM</td><td>开头有没有拦住手指</td></tr>
+    <tr><td>花 $20–50</td><td>留存率（ThruPlay÷3秒播放）、外链 CTR</td><td>中段能否留住人、是否值得点击</td></tr>
+    <tr><td>花 1–2× 目标 CPA</td><td>加购成本、发起结账成本</td><td>点击是否变成意向</td></tr>
+    <tr><td>花 2–3× 目标 CPA</td><td>CPA、ROAS</td><td>最终裁决</td></tr>
+  </table>
+  <table>
+    <tr><th>情况</th><th>动作</th></tr>
+    <tr><td>约 2000 次展示后钩子率远低于账户中位数</td><td>杀掉，或保留身体只换钩子重测</td></tr>
+    <tr><td>花 1× CPA，无加购且 CTR 弱</td><td>杀掉</td></tr>
+    <tr><td>花 2× CPA，CPA 在目标 ±20% 内</td><td>继续跑，攒数据</td></tr>
+    <tr><td>花 2–3× CPA，CPA 达标且 CTR ≥ 主控素材</td><td><b>赢家</b>：进放量系列，再brief变体</td></tr>
+    <tr><td>CTR/钩子率好但 CPA 差</td><td>先查落地页和 offer，别急着怪素材</td></tr>
+  </table>
+  <ul>
+    <li>对比基准是<b>当前主控素材</b>，不是绝对数值；kill/scale 规则<b>上线前写死</b>。</li>
+    <li>赢家进放量系列时尽量<b>复用原帖 Post ID</b>，把攒到的社交证据（点赞评论）带走。</li>
+  </ul>
+
+  <h3>7.4 UGC 素材专测的变量</h3>
+  <ul>
+    <li><b>创作者</b>：年龄/性别/质感（精致 vs 素人）/能量感/场景——同一份 brief 给 5–8 个创作者，先测"人对不对"。</li>
+    <li><b>钩子类型</b>：痛点自白、好奇心（"不敢信居然有用"）、社会证明、直接喊话（"如果你有 X 问题"）、直接演示、结果前置。</li>
+    <li><b>结构</b>：问题-方案-结果 / 一天生活流 / 前后对比 / 教程 / 开箱 / 证言；短版 15–30s vs 长版 60–90s。</li>
+    <li><b>制作精度</b>：手机直出 vs 轻修 vs 精修 UGC——<b>精修不必然更好</b>，原生感往往赢，要当变量测。</li>
+    <li>四阶段推进：测创作者（1–2 周）→ 测钩子（同创作者换 4–6 个开头，收益常达 50–100%）→ 测结构 → 迭代放量。别过度写死脚本，给要点让创作者用自己的话讲。</li>
+  </ul>
+</section>
+
+<section class="card" id="sec8">
+  <h2>八、Advantage+ 创意与 AI 素材工具</h2>
+  <p>Advantage+ Creative（高效速成+ 广告创意）在广告管理工具里用 AI 自动生成/优化素材变体。<b>注意：部分功能默认开启</b>，第一步是盘点账户里开了什么。</p>
+
+  <h3>8.1 按"改动程度"分三档上线（红绿灯法）</h3>
+  <table>
+    <tr><th>灯号</th><th>功能</th><th>上线策略</th></tr>
+    <tr><td>绿灯：只调呈现</td><td>修图（裁切/扩展适配版位）、亮度对比、添加动画（静态图转视频）、AI 音乐、弹性影音素材</td><td>先开，检查预览里商品轮廓、色彩、图中文字有无失真</td></tr>
+    <tr><td>黄灯：生成/改写文字</td><td>文案生成（最多 5 组主文案+标题）、素材文字改写、文字改善、叠加文字翻译</td><td>先设品牌调性和<b>屏蔽词</b>（如疗效、保证、最低价）再开，逐版核对没有原文没有的承诺</td></tr>
+    <tr><td>红灯：碰商品外观/价格</td><td>背景生成、图像生成、增强 CTA 的促销信息、动态叠加（目录价格/折扣）、标准标签、AI 摘要</td><td>先停；确认目录价格与官网同步、商品外观核对机制就绪后再测</td></tr>
+  </table>
+  <div class="warn"><b>红灯风险示例</b>：档案期结束目录没同步，动态叠加会继续对过期折扣投广告；增强 CTA 显示"免运费"但结账页条件不同 → 违反广告真实性要求，多出的点击变成弃单和争议。背景生成是发布后仍持续运行的——生成完 24 小时后<b>自动上线</b>，没人看通知就等于未经审核直接投放。</div>
+
+  <h3>8.2 各工具的适用范围速查</h3>
+  <table>
+    <tr><th>工具</th><th>适用格式/版位</th><th>限制</th></tr>
+    <tr><td>图像生成</td><td>单图/视频广告</td><td>需关闭动态创意；不适用于 Advantage+ 销售/目录/应用系列；建议原图 ≥1000×1000</td></tr>
+    <tr><td>背景生成</td><td>仅 Advantage+ 目录广告（销量目标）</td><td>Meta 自报转化 +2–3%；约 2 天生成完成</td></tr>
+    <tr><td>图片/视频扩展</td><td>图片扩展适配版位；视频扩展为 9:16/4:5（FB 动态与 Reels，前 15 秒）</td><td>AI 生成新像素填充</td></tr>
+    <tr><td>文字生成</td><td>单图/视频/轮播</td><td>主要文案仅英/葡/西语可用，非所有地区开放</td></tr>
+    <tr><td>添加动画</td><td>仅单图广告</td><td>2026-10 起静态转视频已全面开放</td></tr>
+    <tr><td>翻译/配音</td><td>FB/IG 动态、Reels、快拍单视频</td><td>译文无法逐字编辑；上线前让母语者完整看一遍</td></tr>
+  </table>
+  <p>金融、医药健康、住房就业信贷等受监管行业及政治类广告可能无法使用全部生成式功能；含写实人像的 AI 生成/大改素材会被打上 <b>AI info 标签</b>（2026-06 起统一收进"About this ad"入口，第三方 AI 工具制作的也会被检测加标）。</p>
+
+  <h3>8.3 测试 AI 功能的实操要点</h3>
+  <ol>
+    <li><b>一次只测一项</b>：对照组同一支广告关掉该功能，实验组只开这一项，其他设置全同。</li>
+    <li><b>报表看不出单个变体效果</b>：文案生成都按整条广告归因——想验证就做"开 vs 不开"对照，并给两组广告挂不同追踪参数回自家后台对退/取消订单。</li>
+    <li><b>观察窗覆盖退货期</b>：算"每笔有效订单成本"（扣退/取消），别只看下单。</li>
+    <li><b>预览只是样例</b>：Meta 明示预览不代表所有可能版本，也不保证生成内容准确性——需要逐版人工审批的素材，无法满足的功能就保持关闭。</li>
+    <li>上线记录每条广告的优化开关设置，胜出配置作为下一轮起点；换商品/受众/目标后重新验证。</li>
+  </ol>
+</section>
+
+<section class="card" id="sec9">
+  <h2>九、钩子与文案框架库</h2>
+
+  <h3>9.1 五大文案框架</h3>
+  <table>
+    <tr><th>框架</th><th>结构</th><th>适用</th></tr>
+    <tr><td>PAS</td><td>问题 → 放大 → 解方</td><td>痛点驱动、冷流量（问题已感知的受众）；放大控制在两句，五句就惹人烦</td></tr>
+    <tr><td>AIDA</td><td>注意 → 兴趣 → 渴望 → 行动</td><td>通用直效广告、完全无认知的冷受众</td></tr>
+    <tr><td>BAB</td><td>现状 → 理想结果 → 产品是桥</td><td>生活方式/健康/改善型产品，靠前后反差</td></tr>
+    <tr><td>Hook-Body-Stinger</td><td>钩子(&lt;125字符) → 2-3句快节奏卖点 → 低摩擦收尾CTA</td><td>信息流截断场景（移动端只显示前约125字符）</td></tr>
+    <tr><td>社会证明 + CTA 叠加</td><td>硬数字/评分/媒体引言 → 一句为何被喜爱 → 直接促购</td><td>评论量大的品牌、BOF 收单</td></tr>
+  </table>
+  <p>其他可备选：<b>FAB</b>（特性→优势→利益："陶瓷涂层，鸡蛋不粘，60 秒洗锅"）、<b>4U</b>（有用→紧迫→独特→超具体，用于标题和 offer）、<b>4P</b>（承诺→画面→证据→推动，用于长文案）。</p>
+
+  <h3>9.2 框架要跟漏斗阶段匹配</h3>
+  <table>
+    <tr><th>漏斗阶段</th><th>受众状态</th><th>推荐框架</th><th>目标</th></tr>
+    <tr><td>TOF 冷流量</td><td>不知道问题有解、不认识你</td><td>PAS / AIDA</td><td>叫出痛点、建立认知——此时讲参数和折扣是浪费</td></tr>
+    <tr><td>MOF 中段</td><td>在比较方案、可能逛过店</td><td>BAB / 社会证明</td><td>建立信任、化解异议、差异化</td></tr>
+    <tr><td>BOF 收单</td><td>了解品牌与 offer，差临门一脚</td><td>社会证明+CTA 叠加 / 直接 offer</td><td>移除风险：评分、包退、包邮门槛、明确折扣</td></tr>
+  </table>
+
+  <h3>9.3 八条文案原则</h3>
+  <ol>
+    <li><b>钩子先行，品牌让位</b>：第一行是痛点/大胆主张/提问/数字，永远别用"我们很高兴宣布"开头。</li>
+    <li><b>把"查看更多"当成不存在</b>：前 125 字符必须独立成立——谁适用、为什么要在乎。每条广告写 5 个钩子，测其中最强的 2 个。</li>
+    <li><b>一图一广告一个主意</b>：困惑的读者直接划走。</li>
+    <li><b>利益翻译特性</b>：说完成分立刻说"你能得到什么"。</li>
+    <li><b>对一个人说话</b>：用"你"，写给一个具体的理想顾客。</li>
+    <li><b>具体压倒笼统</b>："40,000 条五星好评" 胜过 "深受顾客喜爱"。</li>
+    <li><b>一个明确 CTA</b>：结尾摇摆会抵消全篇，两个 CTA 必然比一个差。</li>
+    <li><b>按静音+移动端写</b>：短句、断行、偶尔 emoji、视频全配字幕。</li>
+    <li><b>PAS 的"放大"用顾客原话</b>：去评论、论坛、客服工单里找痛点词汇，别用营销腔。</li>
+  </ol>
+
+  <h3>9.4 可直接套用的 PAS 模板</h3>
+  <pre style="background:#eef2f5;padding:14px;border-radius:8px;font-size:13px;white-space:pre-wrap">[具体问题，以提问或大胆主张开场]
+大多数人的做法：[常见但无效的解法]。
+结果？[随时间恶化的负面后果]。
+[产品名] 通过 [机制/核心利益] 解决它。
+[证据：顾客数 / 评分 / 具体成果]
+[CTA + 风险逆转] → [链接]</pre>
+  <div class="tip"><b>流程口诀</b>：先写 5 个钩子（80% 的表现在这里分出）→ 选框架填身体 → 收益型标题 + 匹配的按钮 → 狠删形容词、手机上读一遍 → 确认图片/视频支撑钩子的确切承诺。</div>
+
+  <h3>9.5 钩子机制库（2026 广告库实测）</h3>
+  <p>钩子是三层的同时：第一帧 + 第一行屏幕字 + 第一句口播。测钩子要测"类型之间的大差异"，不是同一句话的微小改写。Ad Radar 2,443 条 $50k+ 在投广告统计：</p>
+  <table>
+    <tr><th>钩子机制</th><th>开场示例</th><th>适用 / 注意</th></tr>
+    <tr><td>问题/利益开场（最常见，占 29%）</td><td>"我不想每天涂粉底，所以我改成这样"（Jones Road，长投 608 天）</td><td>问题说成"我做的选择"而非品类断言，效果最耐久</td></tr>
+    <tr><td>具体数字（13%，进 Top 档比例最高）</td><td>"我装这个用了 4 分钟，掐了表的"；"第 23 天用这个，看我额头"</td><td>用真实数字，整数反而像编的</td></tr>
+    <tr><td>疑问式（占 7%，反而差）</td><td>"你知道吗 BEARPAW 能防水？"（长投 455 天）</td><td>问题钩子普遍跑输，除非像 BEARPAW 那样当场验证给答案看</td></tr>
+    <tr><td>叫人开场</td><td>"夜班护士，这条是给你的"；"给说'啥都不缺'的妈买礼物的看过来"</td><td>用钩率换精准——错的划走越快，对的停得越狠</td></tr>
+    <tr><td>异议先行 / 反向钩子</td><td>"我以为是骗子，直到姐姐逼我试了一个"；"我们可能是你见过最贵的肉干，原因如下"</td><td>先替观众说出疑虑，剩下的广告就是答案</td></tr>
+    <tr><td>结果先行</td><td>"这是我拖一遍之后的地板"；"同一面墙、同一桶漆、一遍"</td><td>前后对比素材的主场；只说产品证得出的结果</td></tr>
+    <tr><td>旧路换新（switch）</td><td>"我 3 月起就不买厨房纸了"；"收到这个之后我把其他三个水杯都送了"</td><td>借观众对旧产品的认知一句话讲清新产品</td></tr>
+    <tr><td>静默演示</td><td>不说一句话：污渍一擦即净，屏幕字"一擦，不用刷"</td><td>产品几秒内可见见效时最强；剪辑别掩盖真实效果</td></tr>
+    <tr><td>隐藏原因 / 好奇缺口</td><td>"蜡烛两小时烧完的真正原因不是蜡，是芯"</td><td>留悬念迫看完——回报必须兑现，否则最招人烦</td></tr>
+    <tr><td>症状连问</td><td>"你家老狗腿会抖吗？上车费劲吗？上楼梯呢？"（Wuffes，一条素材复用进 92 条广告）</td><td>前 5 秒连问 2–3 个症状，每种买家都听到自己那条；导流去测验而非产品页</td></tr>
+  </table>
+  <ul>
+    <li><b>钩子测试法</b>：身体（正文+画面）完全不动，只换开场，让钩子成为唯一变量；某类型赢了之后，再写同类型的新变体去对一个新类型——持续学新类型，而不是死磕一句话。屏幕字按 5–10 字/秒配，保证静音可懂。</li>
+    <li><b>UGC 口播钩子的语感</b>：像跟朋友说话，从创作者自己的时刻起头，不从产品特性起头——"这是我下的单和收到的货"、"过去我每个月花 45 美元买面包虫"、"这是我的第三个，所以说说为什么一直回购"。</li>
+  </ul>
+</section>
+
+<section class="card" id="sec10">
+  <h2>十、目录广告素材与素材疲劳管理</h2>
+
+  <h3>10.1 素材疲劳（Creative Fatigue）机制</h3>
+  <ul>
+    <li><b>定义</b>：同一受众看过太多次后互动下降、单次成果成本上升。目录广告里先疲的是"处理方式"（同一版式反复出现）而不是产品本身。</li>
+    <li><b>官方状态</b>：投放栏显示 <code>Creative limited</code>（成本高于历史但 &lt;2 倍）和 <code>Creative fatigue</code>（≥2 倍）；<b>Advantage+ 目录广告不显示这两个状态</b>，要自己按产品集监控。</li>
+    <li><b>先排除非疲劳原因</b>：全账户 CPM 同时上涨=旺季竞价（2026 Q3 Meta 广告均价同比 +14%）；CTR 稳但转化掉=offer/价格/落地页问题，别怪素材。</li>
+    <li><b>关键信号</b>：频次上升 + CTR 连续数周下降 = 素材在磨损；没有官方频次阈值（"2.5""3" 均无出处），唯一基准是与自己历史广告的成本对比。</li>
+  </ul>
+
+  <h3>10.2 Meta 官方产出节奏基准</h3>
+  <table>
+    <tr><th>Meta 基准</th><th>落地动作</th></tr>
+    <tr><td>头部广告主<b>每周</b>上新</td><td>每周对磨损最快的段位上 1–2 个新模板进测试</td></tr>
+    <tr><td>Advantage+ 购物系列至少 <b>20 条</b>多样化广告</td><td>多套模板族（价格款/生活方式款/评分款/视频款）轮换，每套出 3 种比例</td></tr>
+    <tr><td><b>20–30%</b> 预算用于测试</td><td>专门测试产品集/广告组，与现役模板历史对比</td></tr>
+    <tr><td>原广告保持投放</td><td>替换方案验证通过后再关旧模板，别裸切</td></tr>
+  </table>
+  <div class="tip"><b>批量+隔离</b>：每次改动都是"重大编辑"会重置学习阶段（约需 50 个转化/周退出）——新模板固定日期一次上 2–3 个、进独立测试组；<b>往赢家里加广告，别编辑赢家</b>（都重置，但加广告能保住原帖历史和社交证据）。预算能喂饱的广告组数 = 周预算 ÷（单次成本 × 50）。</div>
+
+  <h3>10.3 目录广告（DPA）素材规范与模板化</h3>
+  <table>
+    <tr><th>项目</th><th>要求</th></tr>
+    <tr><td>产品图</td><td>JPG/PNG，最低 500×500，推荐 1024×1024（竞争投放实践下限 1200×1200），≤8MB，白/浅净色底</td></tr>
+    <tr><td>轮播一致性</td><td>同组统一 1:1 或 4:5，混用会被系统整体自动调整</td></tr>
+    <tr><td>附加素材</td><td>每商品最多 20 张附加图 + 20 条视频（各 ≤200MB，推荐 4:5）；标题 ≤65 字符</td></tr>
+    <tr><td>换图规则</td><td><b>换产品图必须换 URL</b>，否则 Meta 不会重新抓取（改价后的角标图同样适用）</td></tr>
+    <tr><td>干净图原则</td><td>目录主图不加文字/CTA/促销码；价格、折扣用投放时叠加</td></tr>
+  </table>
+  <ul>
+    <li><b>模板化思路</b>：不逐商品做图——目录分段（新品/促销/畅销/高端）各配一套模板，用 feed 规则驱动条件图层（有折扣才显示 sale 角标、有评分才显示星级），一次设计全目录生效。Commerce Manager 图像模板按 1:1 设计后复制出 4:5、9:16。</li>
+    <li><b>叠加方式对比</b>：边框 Frames（1:1、1080×1080 起、不支持 IG，2027 年初退役）／动态叠加（价格/划线价/折扣，仅 FB 动态，形状限 6–13 字符）／图像模板（全布局，条件图层，推荐）。</li>
+    <li><b>补图进 feed</b>：角标图放补充 feed（main feed 同 ID），按比例打 <code>ASPECT_RATIO_4_5_PREFERRED</code> / <code>ASPECT_RATIO_9_16_PREFERRED</code> 标签，feed 每小时刷新一次最及时。</li>
+  </ul>
+</section>
+
+<section class="card" id="sec11">
+  <h2>十一、竞品广告拆解与 Swipe File（素材库）</h2>
+
+  <h3>11.1 能观察什么，不能推断什么</h3>
+  <ul>
+    <li><b>可记录的事实</b>：素材本体、主文案/标题/CTA 按钮、广告主主页、投放起始日期与状态、落地页承诺。</li>
+    <li><b>不能乱推断</b>：看到广告 ≠ 赚钱——<b>不要</b>从"在投"推断 ROAS/转化率，从"广告数量多"推断花费大，从"出现频繁"推断是赢家（可能只是创意团队的舒适区）。广告库不显示对方的测试设计。</li>
+    <li>你的产出应是"可测试的研究素材"，不是"对竞品的神话想象"。</li>
+  </ul>
+
+  <h3>11.2 抽样工作流（研究者式，别当游客）</h3>
+  <ol>
+    <li><b>定义窄类目</b>：不是"护肤"，而是"祛痘贴 DTC"——类目越窄，模式越可信。</li>
+    <li><b>建广告主清单</b>：10–20 个，混合 3–5 个头部 + 3–5 个快速追赶者（fast challengers） + 3–5 个相邻替代品（同 job-to-be-done 不同产品）。</li>
+    <li><b>抽样规模</b>：10 家 × 每家 10 条 = 100 条起步，才够避免以偏概全。</li>
+    <li><b>限时快照</b>：每周两次 45 分钟专注采样，好过一季一次 6 小时刷库；<b>必记观察日期</b>（广告随时会停）。</li>
+    <li><b>广告库搜索技巧</b>：搜类目和痛点词（"acne""dog anxiety"），不搜"UGC"；搜创作者口头禅（"I tried""honest review""okay so"）；看首帧缩略图筛 UGC（人脸贴镜头、居家/车内、自然光）；优先挑"已投放数周/数月"的在投广告=大概率是赢家。</li>
+  </ol>
+
+  <h3>11.3 记录字段：事实与假设分列</h3>
+  <table>
+    <tr><th>字段</th><th>示例</th></tr>
+    <tr><td>钩子（逐字记录）+ 首帧画面</td><td>"我停买精华后…"，产品举到镜头前</td></tr>
+    <tr><td>钩子类型（固定标签）</td><td>自白 / 大胆主张 / 提问 / 痛点点名 / 结果前置 / 演示先行 / 反应</td></tr>
+    <tr><td>结构（节拍顺序）</td><td>问题→演示→证明→CTA / 证明先行 / 仅演示 / 证言堆叠 / 一天生活流</td></tr>
+    <tr><td>格式 / 创作者类型 / 场景 / 时长带</td><td>自拍 UGC；怀疑者/忙碌家长/专家；浴室/车内/厨房；&lt;15s / 15–30s / 30–60s</td></tr>
+    <tr><td>Offer / 证明类型 / CTA</td><td>捆绑、订阅省、包邮；截图评价 / 前后对比 / 现场演示</td></tr>
+    <tr><td>投放起始日期 + 你的观察日期</td><td>判断长投赢家与季节性</td></tr>
+    <tr><td><b>Why saved</b>（自己的一句话）</td><td>"0:15 处提前替观众说出异议"——写清要复用的"招式"，不写"很有感觉"</td></tr>
+  </table>
+  <p><b>模式验证三道闸</b>：频率（多条广告出现）+ 扩散（多个品牌在用）+ 持续（多个观察日都在）——只有一样就当猎奇。最终产出格式："此类目 = 演示先行钩子 + 评价证明 + 入门套装 offer"，而不是"某家的广告做得好"。再用<b>自家评论/客服工单/站内搜索词</b>验证该模式是否真用顾客语言。</p>
+
+  <h3>11.4 从模式到 Brief：给"机制"，不给"复制品"</h3>
+  <ol>
+    <li><b>引用广告时写一行"复刻什么"</b>："复刻前 3 秒的模式中断钩子" / "复刻结构：0:07 出产品、0:12 讲利益、0:25 CTA" / "复刻基调：手机拍的松弛感"。再存 2–3 条<b>反面参考</b>（"别这么拍"）。</li>
+    <li><b>Brief 五要素</b>：受众现有信念 / 角度 / 证明类型 / 格式 / CTA 及点击后去向。给创作者<b>节拍和时长指引</b>，附 2–3 个钩子选项让其用自己的话说——抄结构是学习，抄台词是指纹复制。</li>
+    <li><b>要变体不要单条</b>：同一身体换多个钩子交给创作者测——钩子是 UGC 的胜负手。</li>
+    <li><b>验收两问</b>：交片是否对得上具体参考广告（对不上=brief 太含糊，重写）；参考广告是否还在投（停了=该角度可能已失效）。</li>
+  </ol>
+</section>
+
+<section class="card" id="sec12">
+  <h2>十二、Q4/BFCM 季节性创意日历</h2>
+
+  <h3>12.1 六阶段日历</h3>
+  <table>
+    <tr><th>阶段</th><th>时间窗</th><th>任务</th><th>创意姿态</th></tr>
+    <tr><td>① 测试</td><td>8/3 – 9/27</td><td>低价 CPM 里找 4–6 个赢角度</td><td>高量、多样、低精致；每月 ≥4 新概念，全目录测 8–12 个角度（每角度 3–5 变体）</td></tr>
+    <tr><td>② 制作</td><td>9/28 – 10/25</td><td>把赢家改成节日资产、定 offer 矩阵</td><td>保住奏效的信息，只换语境（节日背景/礼赠场景/新 offer 叠层）</td></tr>
+    <tr><td>③ 预热</td><td>10/26 – 11/15</td><td>养暖受众、种礼赠心智、收 early-access 名单</td><td><b>只用已验证概念</b>的节日包装版；10 月中起冻结新概念，只剩排版/QA/上传</td></tr>
+    <tr><td>④ 收割（BFCM）</td><td>11/16 – 11/30</td><td>放量收割</td><td><b>零新概念</b>——只上已验证结构的新 offer/新钩子/新紧迫变体；每周 5–7 条变体抗疲劳</td></tr>
+    <tr><td>⑤ 第二波</td><td>12/1 – 12/18</td><td>接住迟到的买家</td><td>换议题：圣诞送达、发货截止日、express 邮费激励、礼品卡</td></tr>
+    <tr><td>⑥ 重置</td><td>12/19 – 1/4</td><td>转向节后需求</td><td>自购 angle、新年计划、礼品卡；新概念只轻测</td></tr>
+  </table>
+  <div class="tip"><b>最重要的一条禁令</b>：BFCM 窗口内不上未验证的新概念——高峰竞价里赌新创意是一枚 $2,000 的硬币，十个就是你的 Q4 利润。</div>
+
+  <h3>12.2 Offer 工程与素材准备</h3>
+  <ul>
+    <li><b>9 月就定 offer</b>：多件装、捆绑、阶梯折扣、买赠、高客单包；不常打折的品牌，"年度唯一一次大促（annual sale）"这类<b>理由</b>和折扣幅度同样重要。</li>
+    <li><b>offer 矩阵</b>：每个赢角度各备 5 版——VIP 早鸟 / 折扣版 / 高客单捆绑 / last-chance / 发货截止；再加"Sale Extended""Sold Out"应急图，别感恩节晚上现做广告。</li>
+    <li><b>两族素材并行</b>：纯 offer 族（产品已认知的人，价格/捆绑/截止日直给）+ 利益+offer 族（提醒为什么要买再给促销）；主题必须出现在<b>首帧/版面上</b>，别藏在文案里。</li>
+    <li><b>数量规划</b>：约每 $100/日投放备 5–10 条创意（$1,000/日 ≈ 30 条）；Q4 频次可两天冲到 8 倍，任务是别让同一人一天看五遍同一张 offer。</li>
+    <li><b>上线纪律</b>：BFCM 素材<b>提前至少一周</b>做完、过审、以暂停状态上传（高峰期 Meta 审核变慢）；常青广告不停投并行跑；按天备好换装版（BF/周末/Cyber Monday/last chance），切换=上传而非设计。</li>
+    <li><b>疲劳监控阈值（提前设好）</b>：7 日窗频次破 2–2.5、CTR 连 3 天降 20–25%、CPM 无竞价事件涨 15–20%——三信号同向才动，Cyber Week 期间日检、其余周检，对照各素材自身 14 天基线。</li>
+  </ul>
+</section>
+
+<section class="card" id="sec13">
+  <h2>十三、静态图创意：12 种版式系统</h2>
+  <p>来源：对 106 个 DTC 品牌、67,852 条在投广告的格式分析。健康账户应同时保有其中 6–8 种版式在投。</p>
+  <table>
+    <tr><th>#</th><th>版式</th><th>漏斗</th><th>原理与要点</th></tr>
+    <tr><td>01</td><td>产品主图（Product Hero）</td><td>BOF</td><td>净色/品牌色底上干净产品图，产品即全部信息；对已认知受众零认知负担。测：品牌色底 vs 生活场景 vs 纯白</td></tr>
+    <tr><td>02</td><td>社会证明（评价卡）</td><td>MOF/BOF</td><td>顾客原话 + 星级 + 人数/专家背书；适合有信任缺口的品类。测：顾客评价 vs 专家 vs 媒体引言</td></tr>
+    <tr><td>03</td><td>前后对比</td><td>MOF</td><td>分屏展示问题态与结果态；"前"触发问题识别，"后"触发向往。测：横切 vs 竖切 vs 滑块式</td></tr>
+    <tr><td>04</td><td>特征标注（Feature Callout）</td><td>MOF</td><td>产品居中 + 箭头标注利益点；标注读起来像内容而非广告。每条 4–5 词、最多 4–6 条，写利益不写规格（"一月不充电"而非"2000mAh"）</td></tr>
+    <tr><td>05</td><td>Us vs Them 对比表</td><td>TOF/MOF</td><td>与旧方式/品类默认对比，不必被单独评估。Ridge 靠这个版式起家。测：泛指"老办法" vs 暗示竞品 vs 点名</td></tr>
+    <tr><td>06</td><td>UGC 原生/截图体</td><td>TOF</td><td>备忘录、短信、评论截图、随手拍——绕过"广告过滤器"换取多看半秒。备忘录体要保留状态栏、Logo 放末行小字</td></tr>
+    <tr><td>07</td><td>网格/拼图/情绪板</td><td>TOF/MOF</td><td>多格排布触发"看全"冲动、增加停留；每格可对应不同异议</td></tr>
+    <tr><td>08</td><td>Offer/促销</td><td>BOF</td><td>大字排版 + 折扣 + 紧迫 + 明确 CTA；损失厌恶驱动。测：倒计时 vs 稀缺 vs 专属</td></tr>
+    <tr><td>09</td><td>Lo-Fi/丑图（MS Paint 体）</td><td>TOF</td><td>故意粗糙制造模式中断，大脑判定"不是广告"；适合品牌个性强的或早期重真实的品牌</td></tr>
+    <tr><td>10</td><td>数据大字报（Stat Callout）</td><td>MOF</td><td>一个数字当主视觉："11,000+ 五星好评"、"2 百万只售出"——具体即可信。测：评价数 vs 产品规格 vs 成果数</td></tr>
+    <tr><td>11</td><td>Meme/热点文化</td><td>TOF</td><td>梗版式自带解码，注意力落在你的配文；笑点用受众的痛点，产品当包袱。会随梗过气而衰减</td></tr>
+    <tr><td>12</td><td>清单体（Listicle）</td><td>MOF</td><td>"3 个理由…"是图中的迷你落地页；编号承诺有限阅读量。3 条干净、5 条是上限。首条参考："我给猫换 Birdie &amp; Louie 的 5 个理由（再没回头）"——在投 271 天</td></tr>
+  </table>
+
+  <h3>13.1 按受众认知水平选版式</h3>
+  <table>
+    <tr><th>受众认知</th><th>首选版式</th></tr>
+    <tr><td>无认知（不知道自己有问题）</td><td>原生截图体、Meme、POV/一句话故事、大冲击视觉</td></tr>
+    <tr><td>问题认知</td><td>问题式标题、警告式标题、帖子截图、报告/指南封面</td></tr>
+    <tr><td>方案认知（在比较）</td><td>Us vs Them 表格、一句话机制、专家引言、图表/数据卡</td></tr>
+    <tr><td>产品认知（认识你）</td><td>顾客引言卡、评价截图、双方价格对比、奖项/排名</td></tr>
+    <tr><td>最认知（就等价格）</td><td>大折扣、大价格、截止日期</td></tr>
+  </table>
+  <div class="warn">不要把不同认知层级的静态图混在一轮测试里比较——无认知层的图几乎总赢 CTR，混测等于没测；同层同层对比才有读数。</div>
+
+  <h3>13.2 创意多样性五轴（防止"换了格式没换创意"）</h3>
+  <ol>
+    <li><b>版式</b>：多数品牌只用 2–3 种，头部保持 6–8 种轮换</li>
+    <li><b>视觉风格</b>：精致品牌片 / lo-fi UGC / 编辑感摄影——所有版式同一视觉仍是同质化</li>
+    <li><b>信息角度</b>：痛点、向往、社会证明、好奇、幽默、教育——每个角度吸引不同人群</li>
+    <li><b>Offer 类型</b>：免费赠品、百分比折、立减、BOGO、无 offer——都要测</li>
+    <li><b>受众画像</b>：同一钱包对极简主义者/旅行者/科技宅/送礼者用完全不同创意——一个 SKU 拆出 20+ 条广告</li>
+  </ol>
+  <div class="tip"><b>快速起步模板</b>："大字一句主张" 静态图 = {4–6 词利益}，给{谁}。小字：{数字或证明}。主张必须可核验——写"更亮更快的微笑"而不是"最好的牙刷"。</div>
+</section>
+
+<section class="card" id="sec14">
+  <h2>十四、视频脚本与分镜实操</h2>
+
+  <h3>14.1 脚本双轨制：锁死的和放开的</h3>
+  <p>UGC 脚本最常见的两种死法：<b>太紧</b>（逐字念出来僵硬、像假装随意的广告）和<b>太松</b>（只给产品和"聊聊你为什么喜欢"，钩子被埋、offer 忘说）。解法是把台词分两类：</p>
+  <table>
+    <tr><th>节拍</th><th>时长（30s 版）</th><th>内容</th><th>锁定程度</th></tr>
+    <tr><td>钩子</td><td>前 3 秒</td><td>开场词 + 屏幕字 + 第一个镜头；写 2–3 版</td><td><b>近似逐字锁定</b></td></tr>
+    <tr><td>问题</td><td>3–8s</td><td>用买家的词汇说他已有的困扰</td><td>放开（要点即可）</td></tr>
+    <tr><td>产品</td><td>8–15s</td><td>产品名一字不差 + 一句大白话是什么；"为什么我一直用"让创作者自己说</td><td>产品名锁定，其余放开</td></tr>
+    <tr><td>演示</td><td>15–25s</td><td>镜头里"正在做"：使用、流程、结果——<b>剪辑补不了的镜头</b></td><td>放开，但 shot list 必须交</td></tr>
+    <tr><td>证明</td><td>钩子后任意位</td><td>评价/包装上的数字/前后对比/媒体报道</td><td><b>逐字锁定（按已过审版本）</b>——最常被改到不能用的就是它</td></tr>
+    <tr><td>CTA</td><td>末 3–5s</td><td>下一步做什么 + offer（有则与落地页逐字一致）</td><td>锁定</td></tr>
+  </table>
+  <p>脚本下附四条注记：<b>屏幕字</b>（逐字写出，静音观众靠它）、<b>shot list</b>、<b>必说/禁说清单</b>（名称、主张、合规句 / 禁区）、<b>交片要求</b>（一遍贴脚本的 + 一遍创作者自己话的，两个钩子都拍）。</p>
+
+  <h3>14.2 九拍公式（20–35 秒压缩结构）</h3>
+  <ol>
+    <li><b>冷开场钩子（0–2s）</b>：从动作或句子中间切入。"我从这以后再没买过 6 美元的咖啡。"</li>
+    <li><b>具体痛点（2–5s）</b>：一个节拍一个痛点。"耳机会在我出汗时滑落。"</li>
+    <li><b>失败尝试（5–8s）</b>：两个快切，堆"证据"——空罐子、退货堆、App 图标。</li>
+    <li><b>产品揭示（8–10s）</b>：念一次名字，快出，别说教。</li>
+    <li><b>场景内演示（10–16s）</b>：像真人一样用。边做边说关键点："拧上，咔哒。"</li>
+    <li><b>可信证明（16–20s）</b>：录屏/前后对比/秒表/分贝仪/成分表——用硬视觉抢回注意力。</li>
+    <li><b>大白话收益（20–24s）</b>："我真的戴着它跑完了全程。"</li>
+    <li><b>社交信号（24–27s）</b>："我姐把我的抢走了。""同事找我要链接。"——不用假数据的活证明。</li>
+    <li><b>带推力的 CTA（27–32s）</b>：+ 屏幕箭头指向商店按钮。</li>
+  </ol>
+
+  <h3>14.3 分镜（Storyboard）与 Shot List：锁什么、放开什么</h3>
+  <ul>
+    <li><b>锁定</b>：台词、产品入画时刻、主张、CTA、宽高比（9:16；Meta Reels 1440×2560，上 14%/下 35%/左右 6% 安全区）。</li>
+    <li><b>放开</b>：景别、运镜、镜头数——写死"中近景缓推"会把 UGC 拍成广告。<b>手持晃动、构图不完美、句子中途改构图都是特性不是缺陷。</b></li>
+    <li><b>绝不标注</b>：表演方式。给台词标注"语气"就会得到一条"听起来像被标注过"的片子。虚构人物只能演"演示者"不能演"顾客证言"（FTC 评论真实规则）。</li>
+    <li><b>Shot list 要点</b>：按<b>拍摄顺序</b>编号（同机位/灯光一次拍完省时），不按出现顺序；每条标所属节拍、景别（特写=产品质感，中景=对镜说话，远景=场景）、时长（每条前后多录几秒给剪辑余量）、Must-have 是/否；<b>开拍前先让创作者把 shot list 填好并确认</b>——这是最便宜的防重拍保险。</li>
+    <li><b>B-roll 清单</b>：正面机（自拍钩子）、背面机（俯拍产品台）、POV（手部使用/录屏）、真实环境（车、健身房、浴室，不搭景）、插入镜头（标签、质地、倒水、计时器）、微表情反应（挑眉、点头——节奏信号）。</li>
+  </ul>
+  <div class="tip"><b>一鱼两吃</b>：两个钩子喂同一段身体，一次拍摄出两条广告；演示镜头用同角度同光线，前后对比才显得公平。12 秒压缩版：钩子 0–2 / 问题 2–5 / 产品动作 5–8 / 证明 8–10 / CTA 10–12；30 秒版在 14–19s 插入"结果可见"、19–24s 插入"回应异议"。</div>
+</section>
+
+<section class="card" id="sec15">
+  <h2>十五、素材合规红线与拒登常见原因</h2>
+
+  <h3>15.1 个人属性政策（最高频拒登源）</h3>
+  <p>广告<b>不得断言或暗示</b>观看者的个人属性：种族、族裔、宗教、年龄、性取向、性别认同、残障、身体或精神健康状况（含医疗状况）、经济困难状况、投票状态、工会成员、犯罪记录或姓名。</p>
+  <table>
+    <tr><th>高风险写法（"你/你的 + 个人属性"）</th><th>合规改写（说产品或情境）</th></tr>
+    <tr><td>"抑郁症让你提不起劲？快来看"（Depression getting you down?）</td><td>"抑郁症咨询服务"（Depression counseling）——说服务不说"你有"</td></tr>
+    <tr><td>"你的皱纹暴露了年龄"</td><td>"烟酰胺精华，淡化细纹外观"</td></tr>
+    <tr><td>"厌倦了你的痘痘？""你的债务压得喘不过气？"</td><td>"2 分钟免费查信用分"、"一支烟酰胺精华如何对抗痘痘肌"</td></tr>
+  </table>
+  <ul>
+    <li>允许：泛指地域（"纽约人"）、对属性的顺带提及（年龄段）、"你/你的"不接属性、名人或虚构角色名字。</li>
+    <li>审核以自动化为主，<b>按字面反应</b>——一句文案就能让完全合法的产品被拒。</li>
+  </ul>
+
+  <h3>15.2 健康与瘦身品类专项规则（2026-07 更新版）</h3>
+  <ul>
+    <li><b>18+ 定向强制</b>：减肥增重产品/服务、饮食健康补剂、医美程序与手术，必须定向 18 岁以上。</li>
+    <li><b>禁止</b>：贬低外貌的措辞（攻击外貌、身体部位或卫生）、捏肥肉特写、宣称仅靠可穿戴设备达成效果、永久性美白、Clickbait 式夸张承诺（无免责声明的限期效果承诺）。</li>
+    <li><b>暗示负面身体形象的整类禁令</b>：不得暗示存在"完美身材/外貌"或利用不安全感带货。</li>
+    <li><b>前后对比图</b>：普通化妆品/护理（非永久性）、健身课程（如普拉提）可用；<b>减肥类</b>前后对比与医美抗衰类（肉毒、填充）的并排对比被禁——抗衰可展示特写但必须真实反映长期效果且不可并排。官网语境下"普通化妆品"包含面霜、彩妆、护发、美白牙膏等。</li>
+    <li><b>不可治愈疾病清单</b>：糖尿病、疱疹、甲状腺、银屑病、癌症、自闭症、阿尔茨海默、帕金森、渐冻症、HIV 等——宣称"治愈/根治"绝对禁止（说"管理症状"可以），医生机构背书也不行。</li>
+    <li>表现类主张（"两周瘦 10 斤"）需可提交证据：临床研究、用户数据、第三方验证或限定性小字。</li>
+  </ul>
+
+  <h3>15.3 其他常见拒登原因与处理</h3>
+  <ul>
+    <li><b>落地页不一致</b>：广告里的价格/折扣/产品与落地页不符、页面慢或跳转——文案与落页必须严格一致。</li>
+    <li><b>无依据的最高级主张</b>："最好的""科学证明"需可提供证明材料。</li>
+    <li><b>被拒后三选</b>：申请复审（约 24 小时，Business Support Home 提交）、修改违规元素（图/文/定向/落地页）、新建广告。</li>
+    <li><b>预防习惯</b>：写完自查"你/你的 + 属性"句式；性能主张配免责与限定语；健康金融教育类素材上架前先对政策清单过一遍，落页截图存档。</li>
+  </ul>
+</section>
+
+<section class="card" id="sec16">
+  <h2>十六、素材规模化生产流程与命名管理</h2>
+
+  <h3>16.1 生产流水线七阶段</h3>
+  <p>Brief → 排期 → 制作与版本化 → 审核批准 → 质检交付 → 学习 → 再 Brief/迭代。核心原则：<b>每阶段解决一个明确问题并为下一阶段提供输入</b>，不确定性传到后面就是返工成本。</p>
+  <table>
+    <tr><th>阶段</th><th>关键要求</th></tr>
+    <tr><td>标准化 Brief（决策文档，非情绪板）</td><td>目标与主 KPI（挂漏斗层）、受众分层与洞察、待验证假设、offer/CTA 选项、版位与规格、品牌与合规红线、测试设计与成功标准、命名/UTM 规划、时间线与责任人</td></tr>
+    <tr><td>概念（生产前闸门）</td><td>概念之间要在想法/钩子/角度上<b>真正不同</b>（不是换配色）；每概念一句假设；粗稿先过渠道经理——此时杀掉弱概念花 1 小时，制作后杀掉花 1 周</td></tr>
+    <tr><td>制作与版本化</td><td>从一个"创意系统"出发：定死哪些元素固定、哪些可变；按 brief 里的版位清单逐一产出；<b>第一个文件就用命名规范</b>，不要事后清理</td></tr>
+    <tr><td>双审批准</td><td>渠道经理审"在这版位上有没有用"，品牌合规审"是不是我们、能不能上"——<b>两个角色必须分开</b>，同一人必废一问；冲突意见由创意负责人统一合并后再回制作</td></tr>
+    <tr><td>质检交付</td><td>由<b>非创作者</b>按格式化清单终检：品牌元素、文案主张、法务用语、本地化、尺寸时长、安全区、字幕、URL、命名、平台规格；交付完成 = 接收方知道每条资产批到哪跑哪、还缺什么</td></tr>
+    <tr><td>绩效回灌</td><td>结果连到概念/角度/格式/受众可辨识版本；反馈须改变三者之一：下一个 brief、下一个变体、或生产系统本身（模板/规范/标签）</td></tr>
+  </table>
+
+  <h3>16.2 角色与节奏</h3>
+  <table>
+    <tr><th>角色</th><th>职责</th></tr>
+    <tr><td>创意负责人</td><td>管生产线：intake、优先级、概念方向、质量、概念储备库；裁决审核冲突</td></tr>
+    <tr><td>设计师</td><td>视觉产出：排版、动效、剪辑、按版位改尺寸、文件准备</td></tr>
+    <tr><td>文案</td><td>标题、脚本、文案变体及跨格式改编</td></tr>
+    <tr><td>渠道经理</td><td>写 brief、确认交付符合、上线、回报结果</td></tr>
+    <tr><td>品牌审核</td><td>品牌一致性与合规，有否决权</td></tr>
+  </table>
+  <table>
+    <tr><th>节奏</th><th>产出</th></tr>
+    <tr><td>每周固定日 intake + 站会</td><td>Brief 接收或退回、本周优先级与分工；迟到的 brief 等下一轮（例外要记录，便于修模式）</td></tr>
+    <tr><td>每资产随产随审</td><td>批准或具体修改意见</td></tr>
+    <tr><td>双周结果复盘</td><td>按资产/概念记录学习；发出刷新请求</td></tr>
+    <tr><td>每月储备库刷新</td><td>用学习更新概念池，让下轮 brief 从证据出发</td></tr>
+  </table>
+
+  <h3>16.3 命名规范：只放事实，判断进标签</h3>
+  <table>
+    <tr><th>放进名字（可核验事实）</th><th>放进标签/字段（主观判断）</th></tr>
+    <tr><td>概念 ID、产品、版本号、格式、宽高比、语言、市场、日期</td><td>钩子类型、角度、人设、语气</td></tr>
+  </table>
+  <p><b>四问过滤器</b>——全答"是"才进名字：①上线前就知道？②永远不会变？③只有一个值？④两个人会写出同一个值？（"9x16"都同意；"问题先行还是痛点切入"永远各写各的。）</p>
+  <ul>
+    <li><b>八条铁律</b>：全小写；字段间用下划线、字段内用连字符（<code>gift-set_9x16</code>）；只用字母数字下划线连字符；字段顺序固定（最常分组的最前）；无空字段写 <code>na</code>；日期 YYYYMMDD；版本补零（<code>v02</code> 排在 <code>v10</code> 前）；<b>文件名 = 广告名</b>，结果才能追回文件。</li>
+    <li><b>示例</b>：<code>1014_AppA_PainPoint_UGC_H2_916_v1</code>（日期_产品_角度_格式_钩子_比例_版本）或 <code>PLAT-Stage-Hook-Format-Offer-Date-Rev</code>。</li>
+    <li><b>落地七步</b>：列出报告必须回答的问题 → 事实/判断分流 → 规范写进共享文档（含示例与版本号）→ 用工具/公式<b>生成</b>而非手打名字 → 文件在导出时即命名 → 上线前加名字检查 → 每月复审、指定最终拍板人，改规范要换版本号不许悄悄改。</li>
+    <li>资产统一进<b>创意库</b>（单一家园，可按字段搜索），随附 brief、批准记录（审核人+日期）与结果链接——它就是团队的记忆。</li>
+  </ul>
+</section>
+
+<section class="card" id="sec17">
+  <h2>十七、创意效果指标基准（2026 数据）</h2>
+
+  <h3>17.1 钩子率（Hook Rate）行业基准</h3>
+  <p>数据源：Billo H1 2026 报告——88,329 条销售目标视频广告、$1.22 亿花费、14 个行业（每条 ≥1,000 次展示）。公式：<b>3 秒播放 ÷ 展示</b>。全行业平均 <b>25.44%</b>（上期 24.42%）。</p>
+  <table>
+    <tr><th>行业</th><th>钩子率</th><th>行业</th><th>钩子率</th></tr>
+    <tr><td>玩具游戏</td><td>28.79%</td><td>艺术娱乐</td><td>23.02%</td></tr>
+    <tr><td>工业商业</td><td>28.74%（3 月峰值 33.03%）</td><td>服饰配件</td><td>22.94%</td></tr>
+    <tr><td>健康美容</td><td>28.11%（CTR 2.36% 全场最佳）</td><td>软件</td><td>22.90%</td></tr>
+    <tr><td>体育用品</td><td>26.89%</td><td>母婴</td><td>22.56%</td></tr>
+    <tr><td>食品饮料</td><td>26.14%</td><td>电子产品</td><td>22.21%</td></tr>
+    <tr><td>家居园艺</td><td>25.06%</td><td>宠物用品</td><td>21.32%（最低）</td></tr>
+  </table>
+  <div class="tip"><b>判定标尺</b>：&lt;20% 低于所有行业（开头没拦住人）；≈25% 平均水平；≥30% 超过任何一个行业的平均。先比自己的行业，再看总平均——24% 对宠物品牌算好，对健康美容算差。不同版位基准不同：冷流量 Feed 约 18–28%（中位 22–23%），Reels 24–36%（中位约 30%），再营销 30–45%（被品牌认知抬高，别自满）。</div>
+
+  <h3>17.2 CTR 与留存率基准</h3>
+  <table>
+    <tr><th>指标</th><th>中位数</th><th>优秀线</th><th>备注</th></tr>
+    <tr><td>Link CTR（大账户）</td><td>1.00%（中间半 0.85–1.26%）</td><td>前 25% ≥1.4%；前 10% ≥2.2%</td><td>区分 CTR(all)（中位 1.90%，含点赞点头像）和 Link CTR（中位 1.18%，只算出站点击）——对比前先确认口径</td></tr>
+    <tr><td>Hold Rate（留存率）</td><td>约 4.6%（ThruPlay÷展示）</td><td>—</td><td>看完 3 秒的人中只有约 1/5 看到第 15 秒；注意分母口径有三种，对比前先问清</td></tr>
+    <tr><td>UGC vs 棚拍视频</td><td>UGC 钩子率 21.5% vs 棚拍 15.0%</td><td>UGC 高 44%</td><td>留存率两者相当（22.8% vs 23.4%），棚拍 CTR 略高 10%</td></tr>
+    <tr><td>频次（Frequency）</td><td>跨行业中位 3.01</td><td>—</td><td>拉新 &lt;2/周；再营销 3–8/周</td></tr>
+  </table>
+  <div class="warn"><b>单指标误导案例（H1 2026）</b>：玩具游戏钩子率全场最高（28.79%）但 ROAS 排第 12；母婴 CTR 最低（1.37%）却 ROAS 4.99 倍居首（点进来都是本来就要买的父母）；健康美容 CTR 最佳却 ROAS 垫底。三指标回答三个不同问题——钩子率=有没有拦住手指，CTR=有没有赚得点击，ROAS=有没有变成钱。<b>钩子率用来诊断弱开头，不能用来挑赢家</b>（Meta 花费最多的广告与钩子率相关性≈0）。</div>
+  <ul>
+    <li><b>低钩子（任意留存）</b>：修前 1–2 秒，后面再好没人看到。</li>
+    <li><b>高钩子低留存</b>：开头过度承诺或中段拖沓——来的人要的和看到的不一样。</li>
+    <li><b>高钩子高留存低点击</b>：内容成立、请求不成立——查 offer 和 CTA。</li>
+  </ul>
+</section>
+
+<section class="card" id="sec18">
+  <h2>十八、小预算创意测试法</h2>
+
+  <h3>18.1 最小可行测试</h3>
+  <table>
+    <tr><th>步骤</th><th>做法</th></tr>
+    <tr><td>① 写出问题</td><td>坏问题："哪条广告最好？" 好问题："评价主导的角度是否在冷流量下胜过问题-方案角度？"——说不出差异点的素材不值得测</td></tr>
+    <tr><td>② 算单条花费</td><td>每概念花费 = 目标 CPA × 2–3（转化快取低、考虑型取高）。例：CPA $35 × 3 = $105/概念；周测试预算 $350 → 每周测 3 个概念</td></tr>
+    <tr><td>③ 广告结构</td><td>一个系列一个广告组放 3–5 个完全不同的概念；宽定向让创意自己找人；优化事件与真实系列一致；<b>预算极小就用 ABO（每组固定预算）求公平读数，预算紧就用单广告组让 Meta 快速挑出赢家</b></td></tr>
+    <tr><td>④ 别碰它几天</td><td>头 24 小时结果波动极大，除非链接错误/被拒/错别字，否则不动；编辑会重置学习阶段</td></tr>
+  </table>
+
+  <h3>18.2 两只钟与决策树</h3>
+  <p>判断按<b>花费时钟</b>优先于时间时钟：花费够 2–3× 目标 CPA 才有资格被判断；同时跑满几天避开单日运气。</p>
+  <ol>
+    <li>花费 ≥ 2× 目标 CPA？否 → 下次再看。</li>
+    <li>有任何购买？否 → <b>杀</b>，把该角度记为输家。</li>
+    <li>CPA ≤ 目标？是 → <b>保留</b>；花到 3× CPA 仍守住 → 移入放量。</li>
+    <li>CPA 超标但在 1.5× 内 → 看弱在哪：CTR 强转化弱 = 创意成立、offer/落地页要改；CTR 弱转化好 = 点击的人买但太少人点，改钩子/图片；两者都弱 = 杀。</li>
+  </ol>
+  <div class="tip"><b>一句话记法</b>：花到 2–3× 目标 CPA 无购买就杀，达标就留，一个指标强一个弱就迭代那半边。</div>
+
+  <h3>18.3 早期信号（购买没来之前看什么）</h3>
+  <table>
+    <tr><th>信号</th><th>弱值的含义</th></tr>
+    <tr><td>出站 CTR</td><td>图/钩子没赚到注意力</td></tr>
+    <tr><td>落地页浏览率（LPV÷出站点击）</td><td>页面慢或链接错（技术问题，明显偏低时才据此杀）</td></tr>
+    <tr><td>加购率（加购÷LPV）</td><td>页面或价格没说服力</td></tr>
+    <tr><td>结账→购买率</td><td>运费、支付方式或信任问题</td></tr>
+  </table>
+  <p>规则：早期信号用来<b>修</b>，不用来<b>封王</b>；等 10+ 购买确认信号再晋级到主系列。每个信号都跟<b>自己账户的历史基线</b>比，不跟别人的数字比。</p>
+
+  <h3>18.4 赢家迭代顺序（角度而非微调）</h3>
+  <ul>
+    <li><b>角度（Angle）</b>是购买理由：时间（"10 分钟开饭"）、钱（"比外卖便宜"）、身份（"给真正下厨的人"）、礼物、痛点。改按钮色、换一个词是微调，小预算下根本测不出差异。</li>
+    <li><b>迭代顺序</b>：同角度换钩子 → 同角度换视觉 → 同格式换角度 → 换人设。每步都"差异足够可测、又贴着已验证的胜方"。</li>
+    <li><b>测试日志</b>：记概念、钩子、格式、花费、结果与自己的解读——几个月后你就知道顾客对哪类承诺有反应，之后每条广告都更便宜。</li>
+    <li>概念来源：读评价、客服邮件、销售通话记录，抄下顾客原话——每种独立答案就是一个概念。<b>好概念来自顾客，不来自头脑风暴。</b></li>
+  </ul>
+</section>
+
+<section class="card" id="sec19">
+  <h2>十九、🧰 创意速查库：拿来就能套的模板与句式</h2>
+  <p>以下句式来自 2026 年广告库长投素材的高频结构（Adspo / SELzee / Xyla / Sepia 钩子实测库），方括号内替换成你的产品词。规则只有一条：<b>只写你能当场演示或证得出的主张</b>。</p>
+
+  <h3>19.1 Primary Text 万能模板（6 个填空即用）</h3>
+  <table>
+    <tr><th>模板</th><th>套用示例</th><th>适用</th></tr>
+    <tr><td>选择式钩子<br>"我不想 [旧习惯]，所以我 [新做法]。"</td><td>"我不想每天涂粉底，所以我改成这样。"（Jones Road，同句长投 608 天）</td><td>替代型产品、日常用品</td></tr>
+    <tr><td>账单式钩子<br>"我算过，[时间/金额] 一年花在 [旧行为] 上。直到我换成 [产品]。"</td><td>"我今年花了 312 美元买狗粮拌料，只有这一碗它吃完了。"</td><td>省钱省时型、订阅型</td></tr>
+    <tr><td>异议打头<br>"我知道 [常见疑虑]，所以我 [证明动作]。"</td><td>"我不信 40 美元的锅能有 200 美元的效果——所以我当场试了。"</td><td>高客单、争议品类</td></tr>
+    <tr><td>成果先行<br>"这是 [结果画面]。[做法]，一次成型。"</td><td>"这是拖了一遍之后的地板。同一条走廊，就一遍。"</td><td>效果可见的产品</td></tr>
+    <tr><td>叫人 + 场景<br>"[具体人群]，[具体场景] 来了别划走。"</td><td>"宽脚跑友，这条是给你的。" "给说'啥都不缺'的妈买礼物前，先看这个。"</td><td>人群清晰、送礼季</td></tr>
+    <tr><td>连问筛选<br>"[问题1]？[问题2]？[问题3]？占两条就该看看这个。"</td><td>"老狗腿会抖吗？上车费劲吗？上楼梯呢？"（Wuffes，复用 92 条广告）</td><td>健康保健、导测验页</td></tr>
+  </table>
+
+  <h3>19.2 标题公式（图中大字，4–8 词）</h3>
+  <ul>
+    <li><b>结果 + 门槛</b>："店里 750°F 的味道，你家烤箱也能有" → 结果 + 达成方式</li>
+    <li><b>宣判旧标准</b>："蛤壳式行李箱的时代结束了" → 一句话推翻行业默认（Arlo Skye）</li>
+    <li><b>反常识断言</b>："偏光镜片反而更难判断球速" → 用专业知识筛精准人群</li>
+    <li><b>价格锚前置</b>："$95 起新眼镜" → 先安预算再给选择</li>
+    <li><b>隐藏代价</b>："蜡烛两小时烧完？问题不在蜡" → 把常见归因打掉</li>
+    <li><b>身份口号</b>："Built for Chefs. Loved by Home Cooks." → 双重身份一句话</li>
+  </ul>
+
+  <h3>19.3 证明句式（信任状怎么写才具体）</h3>
+  <table>
+    <tr><th>弱写法</th><th>强写法</th><th>原理</th></tr>
+    <tr><td>深受顾客喜爱</td><td>50,000+ ⭐ 五星评价</td><td>具体数字可信可核</td></tr>
+    <tr><td>专业运动员都在用</td><td>Gordon Ramsay 和 1,000,000 个家庭厨师的共同选择</td><td>名人 + 人数双背书</td></tr>
+    <tr><td>经久耐用</td><td>滚轮实测 120 分钟、整机测试 850 小时</td><td>把耐用翻译成测试过程</td></tr>
+    <tr><td>性价比高</td><td>三副镜框只付一副的钱：砍掉中间商直连工厂</td><td>解释"凭什么便宜"的机制</td></tr>
+  </table>
+
+  <h3>19.4 每条素材发布前的 8 秒自检</h3>
+  <ol>
+    <li>静音播一遍：只看画面和屏幕字，能懂 offer 吗？</li>
+    <li>前 3 秒里有产品或问题吗？（无产品开场胜率最低）</li>
+    <li>第一行独立成立吗？——不看"更多"也能知道给谁、为什么在乎</li>
+    <li>主张能当场演示吗？不能演示的有没有评价/数据顶上？</li>
+    <li>只有一个 CTA 吗？两个 CTA 必然比一个差</li>
+    <li>和上一条广告比，是"不同想法"还是只是换了配乐？（近似变体浪费系统学习）</li>
+    <li>9:16 安全区核对过吗？关键信息有没有贴边被裁？</li>
+    <li>评论区的异议准备好答案了吗？——评论区是广告的下半场</li>
+  </ol>
+  <div class="tip"><b>生产节奏建议</b>：每周 3 个"真正不同"的概念 × 每概念 3 版钩子（身体不动只换开场）× 9:16 与 4:5 双比例——一周 9–18 条，比日产 30 条混剪的命中率高一倍以上（见 4.18 素材堆量反噬）。</div>
+</section>
+
+<section class="card" id="sec20">
+  <h2>二十、🏁 学习路径与投放检查清单</h2>
+
+  <h3>20.1 新手 30 天学习路径</h3>
+  <table>
+    <tr><th>阶段</th><th>读什么</th><th>产出</th></tr>
+    <tr><td>第 1 周打地基</td><td>第 1–2 章规格 → 第 3 章创意原则与趋势 → 第 13 章版式系统</td><td>确定 6–8 种在投版式组合与双比例（9:16 + 4:5）输出标准</td></tr>
+    <tr><td>第 2 周学钩子</td><td>第 9 章框架与钩子机制库 → 第 14 章脚本节拍</td><td>为产品写出 10 个不同类型的钩子（不是同一句的 10 个变体）</td></tr>
+    <tr><td>第 3 周抄作业</td><td>第 4 章里自己类目 + 相邻类目的案例 → 4.19 对照总表</td><td>整理 5–10 条本类目长投竞品素材，逐条标注钩子类型与 offer</td></tr>
+    <tr><td>第 4 周开测</td><td>第 18 章小预算测试法 → 第 19 章速查库 → 4.18 veryfb 观察</td><td>3 个不同概念 × 各 3 版钩子上线；建立测试日志（见 18 章）</td></tr>
+  </table>
+
+  <h3>20.2 素材上线前检查清单（打印版）</h3>
+  <ol>
+    <li>☐ 前 3 秒出现产品或问题（63% 胜率项）</li>
+    <li>☐ 静音看一遍，offer 能被读懂（屏幕字 5–10 字/秒）</li>
+    <li>☐ 第一行文字独立成立（125 字符法则）</li>
+    <li>☐ 主张可演示或有数据/评价背书（59% 头部广告有证明）</li>
+    <li>☐ 只有一个 CTA，且与落地页一致</li>
+    <li>☐ 9:16 安全区核对，关键信息不贴边</li>
+    <li>☐ 与上一条广告是"不同概念"而非近似变体</li>
+    <li>☐ 测试变量唯一：换钩子就不换身体，换身体就不换钩子</li>
+    <li>☐ 评论区的常见异议已准备好回复</li>
+    <li>☐ 测试日志已记录：概念、钩子类型、格式、花费、结果、解读</li>
+  </ol>
+
+  <h3>20.3 素材衰退 SOP（合并自 4.18 / 4.19 / 10 章）</h3>
+  <ol>
+    <li>赢家衰退 → 先逐广告组查数据（同素材跨组可差 3 倍），在哪个组还赢就留在哪</li>
+    <li>再查受众是否变化（频次、季节、竞争），最后才重剪素材</li>
+    <li>重制优先级：换钩子开场 &gt; 换 offer 文案（旧赢家素材换黑五文案实测 ROAS 7.66）&gt; 换版式 &gt; 全新概念</li>
+    <li>改结构（如 1-1-3 改 1-1-5）= 重置学习期，攒了转化数据的组别乱动</li>
+  </ol>
+  <div class="tip"><b>一页总结</b>：钩子先行、证明跟上、静音可懂、概念之间要真不同、赢家换 offer 不重拍——这五条撑起了本笔记全部 1,000 行内容，剩下的都是它们的展开。</div>
+</section>
+
+</main>
+<footer>资料来源：Meta 官方广告指南与帮助中心、AdConvert 2026 视频规格指南、Skaler / Adspo / GoMarble 案例库（2026-12 整理）。平台规格以 Meta 当期官方页面为准。</footer>
+</body>
+</html>

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算社会科学学习笔记 | Computational Social Science</title>
+<style>
+  :root {
+    --primary: #1a5276;
+    --accent: #2e86c1;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --highlight: #fef9e7;
+    --border: #d5dbdb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    margin: 0;
+  }
+  header {
+    background: linear-gradient(135deg, #1a5276, #2e86c1);
+    color: #fff;
+    padding: 48px 20px 36px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 8px; font-size: 2rem; }
+  header p { margin: 0; opacity: .85; }
+  .container {
+    max-width: 1600px; margin: 0 auto;
+    padding: 32px 40px 80px 300px; /* 左侧留出目录栏宽度 */
+  }
+  nav.toc {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 264px;
+    background: #eef4f9; border-right: 1px solid var(--border);
+    padding: 24px 18px; overflow-y: auto; z-index: 10;
+  }
+  nav.toc h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--primary); }
+  nav.toc ol { margin: 0 0 14px; padding-left: 22px; font-size: .92rem; }
+  .toc-part {
+    color: #fff; background: var(--primary);
+    font-size: .78rem; font-weight: 600; letter-spacing: .5px;
+    padding: 3px 10px; border-radius: 10px;
+    margin: 12px 0 6px; display: inline-block;
+  }
+  nav.toc li { margin: 4px 0; line-height: 1.5; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; color: var(--primary); }
+  section {
+    background: var(--card); border-radius: 10px;
+    padding: 28px 32px; margin-bottom: 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    border-top: 4px solid var(--accent);
+  }
+  section:hover { box-shadow: 0 3px 10px rgba(26,82,118,.12); }
+  h2 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 8px; margin-top: 0; }
+  h3 { color: var(--accent); margin-top: 26px; }
+  .def {
+    background: var(--highlight); border-left: 4px solid #f1c40f;
+    padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0;
+  }
+  .tip {
+    background: #eaf2f8; border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0;
+  }
+  .biz {
+    background: #e8f8f5; border-left: 4px solid #1abc9c;
+    padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0;
+  }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #eaf2f8; color: var(--primary); }
+  ul, ol { padding-left: 24px; }
+  li { margin: 6px 0; }
+  code {
+    background: #f0f3f5; padding: 2px 6px; border-radius: 4px;
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .88em;
+  }
+  .tag {
+    display: inline-block; background: var(--accent); color: #fff;
+    font-size: .75rem; padding: 2px 10px; border-radius: 12px; margin-left: 8px; vertical-align: middle;
+  }
+  .refs { font-size: .9rem; color: var(--muted); }
+  .refs li { margin: 4px 0; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 20px; }
+  @media (max-width: 900px) {
+    .container { padding: 20px 16px 60px; }
+    nav.toc {
+      position: static; width: auto; max-height: none;
+      border-right: none; border-bottom: 1px solid var(--border);
+      border-radius: 0 0 10px 10px; margin-bottom: 24px;
+    }
+  }
+  @media (max-width: 600px) { section { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 计算社会科学学习笔记</h1>
+  <p>Computational Social Science —— 用计算方法研究人类行为、社会网络与群体决策</p>
+</header>
+<div class="container">
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <div class="toc-part">一、基础概念</div>
+  <ol>
+    <li><a href="#s1">什么是计算社会科学（CSS）</a></li>
+    <li><a href="#s2">核心研究对象：个体行为 · 社会网络 · 群体决策</a></li>
+    <li><a href="#s3">四大研究方法</a></li>
+    <li><a href="#s4">数据来源</a></li>
+    <li><a href="#s24">新手常见问题 FAQ</a></li>
+  </ol>
+  <div class="toc-part">二、方法与模型</div>
+  <ol start="9">
+    <li><a href="#s9">核心模型库：扩散与观点动力学</a></li>
+    <li><a href="#s13">因果推断：从相关到因果</a></li>
+    <li><a href="#s16">算法与平台研究</a></li>
+    <li><a href="#s10">前沿方向：LLM 智能体社会仿真</a></li>
+  </ol>
+  <div class="toc-part">三、商业应用</div>
+  <ol start="5">
+    <li><a href="#s5">应用价值：消费者研究 · 市场预测 · 社会趋势</a></li>
+    <li><a href="#s11">商业实战工作流</a></li>
+    <li><a href="#s17">数据可视化与结果呈现</a></li>
+  </ol>
+  <div class="toc-part">四、经典案例</div>
+  <ol start="19">
+    <li><a href="#s19">案例详解（一）：票房 · GFT · Target 等</a></li>
+    <li><a href="#s20">案例详解（二）：社媒传感与需求预测</a></li>
+    <li><a href="#s25">案例详解（三）：平台审计与经济即时预测</a></li>
+    <li><a href="#s26">案例详解（四）：三大主题的奠基案例</a></li>
+    <li><a href="#s6">经典研究一览表</a></li>
+  </ol>
+  <div class="toc-part">五、批判与伦理</div>
+  <ol start="7">
+    <li><a href="#s7">挑战与伦理</a></li>
+    <li><a href="#s14">数据获取实操与合规</a></li>
+    <li><a href="#s15">批判性阅读清单</a></li>
+  </ol>
+  <div class="toc-part">六、资源与工具</div>
+  <ol start="8">
+    <li><a href="#s8">学习路径与资源</a></li>
+    <li><a href="#s12">术语表</a></li>
+    <li><a href="#s18">公开数据集与资源速查</a></li>
+    <li><a href="#s21">教程与学习资源（官方 · YouTube · 论坛）</a></li>
+    <li><a href="#s22">推荐书单</a></li>
+    <li><a href="#s23">中文语境：国内研究资源与工具</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2>1️⃣ 什么是计算社会科学（CSS）</h2>
+  <div class="def">
+    <strong>定义：</strong>计算社会科学是数据科学、计算机科学与社会科学（社会学、经济学、政治学、心理学等）融合形成的交叉领域，借助强大的计算能力和算法，对与<strong>人类行为和社会运行</strong>相关的大数据进行分析与挖掘，从而获取关于人类行为规律和社会运行机制的知识（Lazer et al., 2009, <em>Science</em>）。
+  </div>
+
+  <h3>1.1 为什么它会出现</h3>
+  <ul>
+    <li><strong>数据革命：</strong>社交媒体发文、搜索记录、购买记录、移动轨迹、IoT 传感数据等"数字痕迹"以前所未有的分辨率记录了人类行为。</li>
+    <li><strong>算力与算法：</strong>CPU/GPU 的升级与机器学习的成熟，使处理海量非结构化数据（文本、图像、视频）成为可能。</li>
+    <li><strong>传统方法的瓶颈：</strong>问卷、访谈、实验室实验受样本量、时空约束和成本限制，难以研究大规模、动态的社会过程。</li>
+  </ul>
+
+  <h3>1.2 与传统社会科学的范式差异</h3>
+  <table>
+    <tr><th>维度</th><th>传统社会科学</th><th>计算社会科学</th></tr>
+    <tr><td>数据</td><td>小样本调查、实验数据</td><td>大规模、高密度、持续产生的数字痕迹数据</td></tr>
+    <tr><td>研究逻辑</td><td>以<strong>假设驱动</strong>为主，重视因果推断</td><td>早期强调<strong>数据驱动</strong>的相关性发现；当前趋势是<strong>数据驱动 + 理论/因果驱动融合</strong></td></tr>
+    <tr><td>尺度</td><td>个体、小群体</td><td>可到城市、国家乃至全球尺度</td></tr>
+    <tr><td>方法</td><td>统计推断、田野调查</td><td>机器学习、网络分析、复杂系统仿真、大规模在线实验</td></tr>
+  </table>
+
+  <div class="tip">
+    💡 <strong>一句话理解：</strong>传统社会科学"访谈一千人"靠问卷，CSS"观察一千万人"靠算法——但好的 CSS 研究仍然是<strong>理论驱动</strong>的：数据用来回答重要的社会科学问题，而不是为算而算。
+  </div>
+</section>
+
+<section id="s2">
+  <h2>2️⃣ 核心研究对象：个体行为 · 社会网络 · 群体决策</h2>
+  <p>按主流综述（如 <em>Data-Driven Computational Social Science: A Survey</em>）的框架，CSS 的研究可以按"个体 → 关系 → 集体"三个层次组织：</p>
+
+  <h3>2.1 个体行为（Individual Dynamics）<span class="tag">微观</span></h3>
+  <ul>
+    <li><strong>行为模式与规律：</strong>人类活动的时空规律（出行、消费、作息）呈现高度可预测性——个体行为的可预测性研究是 CSS 的奠基性发现之一。</li>
+    <li><strong>注意力与信息消费：</strong>人们在社交媒体上点击、点赞、转发的行为规律。</li>
+    <li><strong>心理与情绪测算：</strong>通过文本/表情/语言风格推断情绪状态、人格特质（如用 Twitter 数据预测大五人格）。</li>
+  </ul>
+
+  <h3>2.2 社会网络与关系（Relationships）<span class="tag">中观</span></h3>
+  <ul>
+    <li><strong>网络结构：</strong>小世界效应、无标度分布、社群（community）检测、强弱联结。</li>
+    <li><strong>网络演化：</strong>友谊如何形成、信息如何在网络中扩散（级联）、同质性 vs. 影响效应的区分。</li>
+    <li><strong>社会资本：</strong>网络位置如何影响职业成功、健康、观点形成。</li>
+    <li><strong>语义/话语网络：</strong>把共现词、话题关联视为网络分析，是近年 SNA 的新方向。</li>
+  </ul>
+
+  <h3>2.3 群体决策与集体行为（Collectives）<span class="tag">宏观</span></h3>
+  <ul>
+    <li><strong>集体智慧与群体极化：</strong>群体判断何时优于个体，何时走向极化和极端化。</li>
+    <li><strong>观点动力学：</strong>意见的传播、共识的形成、回音室与信息茧房。</li>
+    <li><strong>集体行动：</strong>社会运动、抢购、挤兑等自组织现象的涌现机制。</li>
+    <li><strong>合作与协调：</strong>公共品博弈、在线社区协作（如开源社区）中的合作演化。</li>
+  </ul>
+
+  <div class="biz">
+    🎯 <strong>与你的业务关联：</strong>这三个层次恰好对应商业上的三类问题——<strong>消费者个体</strong>（购买动因、情绪）、<strong>口碑网络</strong>（KOL 与扩散路径）、<strong>趋势与市场</strong>（流行款预测、需求波动）。详见第 5 节。
+  </div>
+</section>
+
+<section id="s3">
+  <h2>3️⃣ 四大研究方法</h2>
+  <table>
+    <tr><th>方法</th><th>核心思想</th><th>典型技术</th><th>典型问题</th></tr>
+    <tr><td>① 自动信息提取</td><td>用算法从非结构化数据（文本/图像/音频）中提取社会信息</td><td>主题模型（LDA）、情感分析、词嵌入、命名实体识别、LLM 文本分析</td><td>舆情走向、公众情绪、虚假信息识别</td></tr>
+    <tr><td>② 社会网络分析（SNA）</td><td>分析主体间互动关系及其形成的结构</td><td>中心性、社群检测、扩散模型、ERGM 统计推断</td><td>信息扩散、KOL 识别、合作网络演化</td></tr>
+    <tr><td>③ 社会复杂系统分析</td><td>把社会视为复杂适应系统，研究宏观涌现规律</td><td>复杂网络、自组织理论、系统动力学</td><td>城市规模法则、系统性风险</td></tr>
+    <tr><td>④ 社会仿真建模</td><td>模拟大量异质个体互动，观察宏观模式涌现</td><td>基于主体建模（ABM）、演化博弈、谢林隔离模型</td><td>政策推演、流行病/谣言传播模拟</td></tr>
+  </table>
+  <div class="tip">
+    💡 四种方法常<strong>组合使用</strong>：研究消费趋势可先用①提取话题与情绪，再用②分析扩散网络，最后用④模拟不同营销策略下的需求曲线。此外还有一条"实验"路线：<strong>大规模在线实验</strong>（A/B 测试、众包行为实验、Virtual Lab），把传统实验法搬到互联网尺度。
+  </div>
+</section>
+
+<section id="s4">
+  <h2>4️⃣ 数据来源</h2>
+  <table>
+    <tr><th>类别</th><th>举例</th><th>能回答什么</th></tr>
+    <tr><td>社交媒体数据</td><td>微博、X/Twitter、小红书、Reddit、TikTok</td><td>公众情绪、话题扩散、口碑</td></tr>
+    <tr><td>搜索与浏览数据</td><td>Google Trends、百度指数、搜索日志</td><td>需求萌芽、关注度周期</td></tr>
+    <tr><td>电商与交易数据</td><td>购买记录、评价文本、比价数据</td><td>消费行为、价格弹性、评论情感</td></tr>
+    <tr><td>行政与普查记录</td><td>政府开放数据、统计年鉴、专利/论文库</td><td>人口、经济、创新活动</td></tr>
+    <tr><td>传感器与位置数据</td><td>手机信令、交通卡、可穿戴设备</td><td>人流、通勤、线下聚集</td></tr>
+    <tr><td>众包与在线实验</td><td>Amazon MTurk、Prolific、自建 A/B 实验</td><td>受控因果检验</td></tr>
+  </table>
+  <div class="tip">
+    💡 <strong>数字痕迹（Digital Trace）数据的特点：</strong>量大、细粒度、实时——但也"天然偏差"：只代表某平台活跃人群，且混有大量机器人与水军。好的研究必须先回答"<strong>数据代表谁</strong>"。
+  </div>
+</section>
+
+<section id="s5">
+  <h2>5️⃣ 应用价值：消费者研究 · 市场预测 · 社会趋势</h2>
+
+  <h3>5.1 消费者研究</h3>
+  <ul>
+    <li><strong>评论与口碑挖掘：</strong>对海量商品评论做情感分析与主题提取，发现真实抱怨点与卖点；评论情绪与销量显著相关（Zhang et al., 2012）。</li>
+    <li><strong>用户画像：</strong>从社媒行为推断人口统计特征与兴趣（Culotta et al., 2015），比问卷画像成本低、更新快。</li>
+    <li><strong>注意力即需求：</strong>点赞、转发、收藏是消费者对产品注意力的代理变量——这是社媒数据预测消费的底层假设（Vatrapu et al., 2015）。</li>
+  </ul>
+
+  <h3>5.2 市场预测</h3>
+  <ul>
+    <li><strong>电影票房：</strong>上映前 Twitter 推文量可显著预测首周票房（Asur &amp; Huberman, 2010）——经典开山案例。</li>
+    <li><strong>产品销量：</strong>用 iPhone 相关推文的数量与情感构建回归模型预测季度销量，误差接近投行预测模型（Lassen et al., 2014）。</li>
+    <li><strong>消费模式转变：</strong>SENTIMENT-ECON 框架用多模态社媒情感分析预测消费结构变化，比传统经济指标<strong>提前约 3.8 周</strong>，可选消费品类准确率约 94%（<em>Journal of Big Data</em>, 2025）。</li>
+    <li><strong>金融市场：</strong>社媒情绪被广泛用于股价与波动率预测；剔除"持续看错"的用户还能提升预测准确率（ACM TOIT, 2022）。</li>
+  </ul>
+
+  <h3>5.3 社会趋势</h3>
+  <ul>
+    <li><strong>趋势早期发现：</strong>搜索指数与社媒话题可提前捕捉时尚、健康、旅游等流行趋势。</li>
+    <li><strong>公共健康：</strong>Google Flu Trends 虽后期失准，但开创了"用数字痕迹替代传统指标"的思路。</li>
+    <li><strong>舆论与极化：</strong>信息扩散结构分析用于理解虚假信息传播（Grinberg et al., 2018, <em>Science</em>）与社会情绪周期（Golder &amp; Macy, 2011）。</li>
+  </ul>
+
+  <div class="biz">
+    🎯 <strong>对独立站/品牌运营者的启示：</strong>
+    <ul>
+      <li>把社媒评论 + 站内搜索词 + 评价文本当作"免费的市场调研"，做情感与主题分析发现需求信号；</li>
+      <li>关注搜索指数（Google Trends）与品类话题热度，作为选品与备货的<strong>领先指标</strong>；</li>
+      <li>识别 KOL 与扩散路径（网络分析），优化投放与红人合作结构；</li>
+      <li>促销期（如黑五）情绪与讨论量往往<strong>领先于</strong>销量曲线，可用于短期需求预判。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="s6">
+  <h2>6️⃣ 经典研究与案例</h2>
+  <table>
+    <tr><th>研究</th><th>问题</th><th>方法</th><th>发现/意义</th></tr>
+    <tr><td>Lazer et al. (2009), <em>Science</em></td><td>CSS 的奠基宣言</td><td>综述</td><td>提出"计算社会科学"概念：数字痕迹让社会科学进入"可观测"时代</td></tr>
+    <tr><td>Song et al. (2010), <em>Science</em></td><td>人类行为可预测性</td><td>手机信令轨迹建模</td><td>人类活动时空模式高度可预测（约 93%），是"人类动力学"的里程碑</td></tr>
+    <tr><td>Asur &amp; Huberman (2010)</td><td>电影票房预测</td><td>推文量 + 情感分析回归</td><td>上映前社媒讨论量显著预测首周票房，开创社媒预测市场应用</td></tr>
+    <tr><td>Golder &amp; Macy (2011), <em>Science</em></td><td>全球情绪周期</td><td>数亿条推文的情感分析</td><td>发现跨文化、跨时区的昼夜与季节性情绪节律</td></tr>
+    <tr><td>Lassen et al. (2014)</td><td>iPhone 销量预测</td><td>推文图/文本特征 + 回归</td><td>社媒数据预测季度销量，精度接近投行模型</td></tr>
+    <tr><td>Grinberg et al. (2018), <em>Science</em></td><td>虚假信息传播</td><td>推特传播网络分析</td><td>假新闻消费集中于少数人群，且以渗透而非总量驱动</td></tr>
+    <tr><td>Edelmann et al. (2020), <em>Annu. Rev. Sociol.</em></td><td>CSS 与社会学的融合</td><td>系统性综述</td><td>梳理 CSS 在群体形成、集体行为、经济社会学等七个分支的进展</td></tr>
+  </table>
+</section>
+
+<section id="s7">
+  <h2>7️⃣ 挑战与伦理</h2>
+  <ul>
+    <li><strong>数据偏差：</strong>社媒用户不是随机样本；机器人与水军混入信号。经典教训是 Google Flu Trends 的高估——大数据 ≠ 好数据。</li>
+    <li><strong>相关 ≠ 因果：</strong>数据驱动的相关性发现需要与实验、因果推断（断点回归、双重差分、因果机器学习）结合才能解释机制。</li>
+    <li><strong>隐私与知情同意：</strong>公开可见的数据（推文、评论）用于研究是否需要同意？各国立法（GDPR、个人信息保护法）持续收紧，商业分析尤需注意合规。</li>
+    <li><strong>可复现性：</strong>平台数据受 API 限制（如 Twitter/X 关闭免费 API），第三方难以复现，是学科当前的公信力难题。</li>
+    <li><strong>算法伦理：</strong>用行为数据推断心理特质可能被滥用于操纵（精准广告、政治动员）；预测模型可能固化群体偏见。</li>
+  </ul>
+</section>
+
+<section id="s8">
+  <h2>8️⃣ 学习路径与资源</h2>
+  <h3>8.1 建议学习顺序</h3>
+  <ol>
+    <li><strong>基础：</strong>统计学（假设检验、回归）+ Python 数据分析（pandas、scikit-learn）。</li>
+    <li><strong>方法入门：</strong>文本挖掘（情感分析、主题模型）→ 社会网络分析（NetworkX / Gephi）。</li>
+    <li><strong>进阶：</strong>因果推断、ABM 仿真（NetLogo / Mesa）、大规模在线实验设计。</li>
+    <li><strong>实践：</strong>选一个自己业务中的真实问题（如品类评论情感分析、Google Trends 需求预测）做端到端小项目。</li>
+  </ol>
+  <h3>8.2 推荐阅读</h3>
+  <ul class="refs">
+    <li>Lazer, D. et al. (2009). <em>Computational Social Science.</em> Science — 领域奠基宣言，必读。</li>
+    <li>Cioffi-Revilla, C. <em>Introduction to Computational Social Science</em> (Springer) — 最系统的教材。</li>
+    <li>Salganik, M. <em>Bit by Bit: Social Research in the Digital Age</em> — 免费在线，方法论入门最佳，有中译本《数字时代的社会研究》。</li>
+    <li>Edelmann, A. et al. (2020). <em>Computational Social Science and Sociology.</em> Annual Review of Sociology — 各分支进展综述。</li>
+    <li>严宇、方鹿敏、孟天广 (2022). 《重访计算社会科学：从范式创新到交叉学科》— 中文视角的范式梳理。</li>
+    <li>Data-Driven Computational Social Science: A Survey (2020). <em>Online Social Networks and Media</em> — 个体/关系/集体三层研究框架的来源。</li>
+  </ul>
+  <h3>8.3 常用工具速查</h3>
+  <table>
+    <tr><th>用途</th><th>工具</th></tr>
+    <tr><td>文本/情感分析</td><td>Python: jieba（中文分词）、spaCy、transformers；中文情感词典 BosonNLP</td></tr>
+    <tr><td>网络分析</td><td>NetworkX、igraph、Gephi（可视化）</td></tr>
+    <tr><td>仿真建模</td><td>Mesa（Python）、NetLogo</td></tr>
+    <tr><td>趋势数据</td><td>Google Trends（pytrends）、百度指数</td></tr>
+    <tr><td>在线实验</td><td>平台 A/B 工具、Prolific、MTurk</td></tr>
+  </table>
+</section>
+
+<section id="s9">
+  <h2>9️⃣ 核心模型库：扩散与观点动力学</h2>
+  <p>以下是 CSS 中最常被引用的一批"标准模型"。理解它们的思想，就能读懂大部分群体行为研究。</p>
+
+  <h3>9.1 信息扩散模型（信息/产品如何传播）</h3>
+  <table>
+    <tr><th>模型</th><th>机制</th><th>典型用途</th></tr>
+    <tr><td><strong>独立级联模型</strong>（Independent Cascade, IC）</td><td>新激活节点有<strong>一次机会</strong>以概率 <code>w_uv</code> 激活每个未激活的邻居，失败不再重试</td><td>病毒营销、影响力最大化（选哪些种子用户投放）</td></tr>
+    <tr><td><strong>线性阈值模型</strong>（Linear Threshold, LT）</td><td>节点在邻居采纳数<strong>超过其阈值</strong>后采纳——体现"从众"与临界质量</td><td>集体行动、抢购潮、创新扩散</td></tr>
+    <tr><td><strong>传染病模型</strong>（SI / SIS / SIR）</td><td>把"感染"推广到信息与行为传播，R0 决定是否爆发</td><td>谣言/流行病传播、增长上限估计</td></tr>
+    <tr><td><strong>级联流行度预测</strong></td><td>特征工程、随机过程或图深度学习预测内容最终热度</td><td>爆款内容预测（ACM CSUR 级联分析综述）</td></tr>
+  </table>
+
+  <h3>9.2 观点动力学模型（态度如何演化）</h3>
+  <table>
+    <tr><th>模型</th><th>机制</th><th>能解释什么</th></tr>
+    <tr><td><strong>French–DeGroot</strong></td><td>个体把观点更新为邻居观点的<strong>加权平均</strong></td><td>共识何时达成（取决于网络是否强连通）</td></tr>
+    <tr><td><strong>有界信任模型</strong>（Hegselmann–Krause / Deffuant–Weisbuch）</td><td>只与观点差距不超过信任阈值的对象互动——<strong>同质性</strong>的机制化</td><td>极化与观点分裂：差异太大就不对话，最终形成观点簇</td></tr>
+    <tr><td><strong>Voter / Sznajd / 多数派模型</strong></td><td>离散状态：随机模仿邻居 / 二元约定 / 少数服从多数</td><td>舆论翻转、站队动力学</td></tr>
+    <tr><td><strong>Ising 模型</strong></td><td>借用统计物理，温度对应社会"噪音"</td><td>集体行为相变（社会物理学传统）</td></tr>
+  </table>
+  <div class="tip">
+    💡 <strong>当前趋势：</strong>学界正从纯"规则驱动"模型走向<strong>数据驱动与混合方法</strong>——先用真实社媒数据校准模型参数，再做仿真推演（Neurocomputing 2026 综述）。
+  </div>
+
+  <div class="biz">
+    🎯 <strong>商业直觉：</strong>IC 模型回答"找谁带货"，LT 模型回答"这款产品能不能跨过临界规模开始自传播"，有界信任模型解释"为什么小圈子营销比大水漫灌更能转化"。
+  </div>
+</section>
+
+<section id="s10">
+  <h2>🔟 前沿方向：LLM 智能体社会仿真（2023–）</h2>
+  <div class="def">
+    <strong>Generative Agents（生成式智能体）：</strong>用大语言模型替代传统规则，作为仿真中智能体的"内部决策引擎"——智能体能阅读、推理、记忆、用自然语言交互（Park et al., 2023 开创）。代表平台如 AgentSociety 已实现 1 万+ 智能体、500 万次交互的大规模社会仿真（arXiv 2502.08691）。
+  </div>
+  <ul>
+    <li><strong>五大范式谱系：</strong>最新综述把社会网络仿真归纳为：网络结构模型 → 信息扩散 → 观点动力学 → 规则 ABM → <strong>LLM 智能体仿真</strong>，跨越七十余年（ScienceDirect 2026 综述，97 篇文献）。</li>
+    <li><strong>应用分层：</strong>交互式环境/严肃游戏（最成熟）、探索性建模（"推理泵"，生成假设）、人口级预测（最受争议）——用途越偏"真实预测"，验证难度越高（Frontiers in AI 2026）。</li>
+    <li><strong>核心难题是验证：</strong>LLM 黑箱结构、文化偏差与随机输出可能<strong>加剧</strong>而非缓解 ABM 的验证问题；复现研究显示 LLM 仿真平台能复现活跃度、主题分布等规律，但毒性分布等系统性偏差明显（EPJ Data Science 2026）。</li>
+    <li><strong>与你的关联：</strong>未来做"虚拟消费者面板"成为可能——用 LLM 智能体模拟目标客群对新品的反应，先在仿真中试错再投真金白银。但目前只能当<strong>定性探索工具</strong>，不能替代真实调研。</li>
+  </ul>
+</section>
+
+<section id="s11">
+  <h2>1️⃣1️⃣ 商业实战工作流</h2>
+  <p>把 CSS 方法落到一个真实商业问题上（以"预测某品类下季度需求"为例），标准流程五步：</p>
+  <table>
+    <tr><th>步骤</th><th>做什么</th><th>用到的 CSS 方法</th></tr>
+    <tr><td>① 定义问题</td><td>明确要预测什么、决策是什么、时间粒度（周/月）</td><td>研究设计</td></tr>
+    <tr><td>② 获取数据</td><td>Google Trends、品类关键词搜索指数、评论、社媒话题</td><td>数字痕迹采集、API/爬虫</td></tr>
+    <tr><td>③ 清洗与提取</td><td>去机器人/水军、分词、情感打分、话题聚类、统一时间序列</td><td>自动信息提取</td></tr>
+    <tr><td>④ 建模与预测</td><td>情绪/讨论量 → 销量的回归或机器学习；对比传统指标（价格、季节）检验领先性</td><td>预测分析</td></tr>
+    <tr><td>⑤ 验证与推演</td><td>留出法/滚动验证、稳健性检查；用扩散/阈值模型做营销策略推演</td><td>SNA + 仿真</td></tr>
+  </table>
+  <div class="tip">
+    ⚠️ <strong>三个最常见的坑：</strong>
+    <ul>
+      <li>把社媒情绪当需求信号前，先确认发声者是不是真实买家（水军/看客比例）；</li>
+      <li>相关性可能在<strong>季节或促销事件</strong>上"假领先"，要用多年数据检验；</li>
+      <li>预测模型换平台、换品类后经常失效——<strong>域适应</strong>是普遍难题。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="s12">
+  <h2>1️⃣2️⃣ 术语表</h2>
+  <table>
+    <tr><th>术语</th><th>含义</th></tr>
+    <tr><td>数字痕迹 (Digital Trace)</td><td>人们使用数字设备时被动留下的行为记录（点击、购买、移动）</td></tr>
+    <tr><td>ABM (Agent-Based Model)</td><td>基于主体的建模：模拟大量异质个体按规则互动，观察宏观涌现</td></tr>
+    <tr><td>级联 (Cascade)</td><td>信息/采纳行为沿网络链式传播的过程</td></tr>
+    <tr><td>同质性 (Homophily)</td><td>相似的人更容易建立联结——"物以类聚"</td></tr>
+    <tr><td>回音室 / 信息茧房</td><td>只接触到与已有观点一致的信息环境</td></tr>
+    <tr><td>临界质量 (Critical Mass)</td><td>采纳人数超过阈值后自我维持扩散的规模点（LT 模型思想）</td></tr>
+    <tr><td>领先指标 (Leading Indicator)</td><td>先于目标变量变化、可用于预测的信号（如搜索量之于销量）</td></tr>
+    <tr><td>情感分析 (Sentiment Analysis)</td><td>用 NLP 判断文本的情绪极性与强度</td></tr>
+    <tr><td>生成式智能体 (Generative Agent)</td><td>以 LLM 为决策核心、能用自然语言推理交互的仿真个体</td></tr>
+    <tr><td>域适应 (Domain Adaptation)</td><td>模型在新平台/新品类上保持性能的技术挑战</td></tr>
+  </table>
+</section>
+
+<section id="s13">
+  <h2>1️⃣3️⃣ 因果推断：从相关到因果</h2>
+  <div class="def">
+    <strong>为什么难：</strong>数字行为数据（DBD）是"天然产生"的数据——不是为研究设计的，混杂变量多、维度高，相关分析比比皆是，因果结论却常常站不住脚（Leitgöb &amp; Keusch, 2026）。CSS 正在经历从"数据驱动找相关"到"数据 + 实验找因果"的范式回归。
+  </div>
+
+  <h3>13.1 六种研究设计（按因果证据强度）</h3>
+  <table>
+    <tr><th>设计</th><th>随机分配？</th><th>典型例子</th><th>因果效力</th></tr>
+    <tr><td>平台上的大规模实验</td><td>✔</td><td>Bond et al. (2012)：6800 万 Facebook 用户的"我投票"实验</td><td>最强（内部效度）</td></tr>
+    <tr><td>人工平台上的实验</td><td>✔</td><td>Salganik et al. (2006) 音乐市场实验：模拟"社会影响"导致流行度不可预测</td><td>强</td></tr>
+    <tr><td>调查实验 + 数字痕迹</td><td>✔</td><td>在问卷中嵌入行为追踪（点击、停留），减少社会期许偏差（Macke et al., 2026）</td><td>强</td></tr>
+    <tr><td>调查与数字痕迹<strong>联结</strong></td><td>部分</td><td>把受访者账号与实际社媒使用记录对接（Guess et al.），发现自报使用量与实际行为系统性不符</td><td>中</td></tr>
+    <tr><td>准实验 / 自然实验</td><td>部分</td><td>断点回归、双重差分（如平台政策调整前后）</td><td>中</td></tr>
+    <tr><td>纯观察性大数据分析</td><td>✘</td><td>情绪与销量的时序相关</td><td>最弱，只能提示假设</td></tr>
+  </table>
+
+  <h3>13.2 实操要点</h3>
+  <ul>
+    <li><strong>先定义因果估计量</strong>再选方法：想清楚"对谁、在什么条件下的什么效应"（估计量、目标人群）。</li>
+    <li><strong>高维数据的协变量重叠难题：</strong>观察性大数据维度极高，倾向得分匹配常常无解（positivity 假设难以满足），此时优先考虑实验或准实验设计。</li>
+    <li><strong>预处理变量丰富是优势：</strong>"永远在线"的数字数据提供大量干预前变量，可用于分层随机实验中的 blocking，提高估计精度。</li>
+    <li><strong>"计算 + 调查"混合设计</strong>是当前公认的均衡点：被动痕迹测真实行为，问卷测态度与机制，两者互补（Stier et al., 2020）。</li>
+  </ul>
+
+  <div class="biz">
+    🎯 <strong>商业对应：</strong>你日常做的 A/B 测试（比如两个落地页）就是"平台实验"；而"社媒情绪高时销量高"这类观察发现只能当假设，需要用促销窗口的随机化投放或准实验来验证因果。
+  </div>
+</section>
+
+<section id="s14">
+  <h2>1️⃣4️⃣ 数据获取实操与合规</h2>
+  <h3>14.1 四种采集方式对比</h3>
+  <table>
+    <tr><th>方式</th><th>优点</th><th>缺点 / 风险</th></tr>
+    <tr><td><strong>平台 API</strong></td><td>官方合规、数据规范、首选</td><td>"后 API 时代"：X/Twitter 学术免费访问已取消（此前约 50 万美元/年），API 随时可能收紧；成本需纳入预算</td></tr>
+    <tr><td><strong>网页爬取</strong> (Scraping)</td><td>覆盖无 API 的站点</td><td>法律与伦理复杂：多数平台 ToS 明确禁止爬取，可能被封号；需检查 robots.txt、服务条款与当地法律（Brown et al., 2025）</td></tr>
+    <tr><td><strong>数据捐赠</strong> (Data Donation)</td><td>伦理最干净：参与者主动导出并分享自己的数据</td><td>需要招募参与者；同意率低带来选择性偏差</td></tr>
+    <tr><td><strong>人工采集</strong></td><td>小规模、无需自动化</td><td>难规模化；需一致并记录选择标准</td></tr>
+  </table>
+
+  <h3>14.2 合规自查清单</h3>
+  <ul>
+    <li>☐ 数据是公开可见的，还是私密/半私密空间？（私密组内容使用需额外授权）</li>
+    <li>☐ 是否涉及敏感信息（健康、政治观点、宗教、未成年人）？——多数机构指南对此要求更严甚至禁止</li>
+    <li>☐ 是否遵守平台服务条款？爬取是否违反 ToS？</li>
+    <li>☐ 数据最小化：只采集需要的字段，尽早清理无关的敏感信息（图片定位、提及的第三方）</li>
+    <li>☐ 匿名化与知情告知：大规模分析可发布项目说明页代替逐个告知，但要记录理由</li>
+    <li>☐ 可复现性：记录所用 API 及版本、脚本、采集时间——平台接口随时会变</li>
+    <li>（若在中国大陆运营）个人信息保护法（PIPL）对个人信息出境与敏感信息处理另有专门要求</li>
+  </ul>
+  <div class="tip">
+    💡 <strong>实操建议：</strong>商业分析优先用官方 API 和平台自带的分析工具（如平台后台数据），再辅以 Google Trends 等公开聚合数据源——合规成本低得多，也避免了 ToS 风险。
+  </div>
+</section>
+
+<section id="s15">
+  <h2>1️⃣5️⃣ 批判性阅读清单</h2>
+  <p>读一篇 CSS 论文或一篇"大数据发现热点"的商业报告时，按以下 8 问快速评估可信度：</p>
+  <table>
+    <tr><th>#</th><th>问题</th><th>对应的风险</th></tr>
+    <tr><td>1</td><td>数据代表谁？（平台活跃人群 ≠ 总体）</td><td>覆盖偏差</td></tr>
+    <tr><td>2</td><td>机器人、水军、专业用户的占比是多少？</td><td>信号污染</td></tr>
+    <tr><td>3</td><td>核心概念如何测量？（"情绪"是词典打分还是模型推断？）</td><td>构念效度</td></tr>
+    <tr><td>4</td><td>是相关还是因果？有无随机化或准实验设计？</td><td>因果误读</td></tr>
+    <tr><td>5</td><td>结论是否只在单一平台/单一时期成立？</td><td>外部效度 / 域适应</td></tr>
+    <tr><td>6</td><td>统计功效如何？多次检验是否校正？</td><td>假阳性</td></tr>
+    <tr><td>7</td><td>数据与分析能否复现？（API 已关闭？代码是否公开？）</td><td>可复现性</td></tr>
+    <tr><td>8</td><td>谁出的钱？平台合作方是否影响结论？</td><td>利益相关</td></tr>
+  </table>
+  <div class="tip">
+    📖 <strong>一个实用的读书顺序：</strong>先读引言最后一段（贡献声明）和方法节，跳过开头——很多 CSS 论文的问题恰恰藏在测量与抽样环节，而非结果本身。
+  </div>
+</section>
+
+<section id="s16">
+  <h2>1️⃣6️⃣ 算法与平台研究：算法审计</h2>
+  <div class="def">
+    <strong>算法审计（Algorithm Auditing）：</strong>系统性地调查、检验算法系统的功能与影响——尤其是推荐系统是否造成偏见、扭曲或歧视（Mittelstadt 定义）。随着各国监管加强（如欧盟《数字服务法》DSA），它已成为 CSS 增长最快的研究方向之一。
+  </div>
+
+  <h3>16.1 主要审计方法</h3>
+  <table>
+    <tr><th>方法</th><th>做法</th><th>局限</th></tr>
+    <tr><td><strong>非个性化抓取</strong></td><td>不带个人特征的统一环境采集系统输出</td><td>难以捕捉个性化行为</td></tr>
+    <tr><td><strong>虚拟用户审计</strong>（Sock Puppet）</td><td>用自动化账号模拟特定行为（如"红方"用户），观察算法反馈</td><td>参数设置影响结论；一次性审计结果短期即失效（TikTok 复现研究，SIGIR 2025）</td></tr>
+    <tr><td><strong>功能复用</strong>（Repurposing）</td><td>利用平台自身功能做对照实验</td><td>受平台限制</td></tr>
+    <tr><td><strong>众包 / 用户调查</strong></td><td>收集用户对算法的主观认知与假设</td><td>只能获取主观经验，需与其他方法配合验证</td></tr>
+    <tr><td><strong>基于模型的审计</strong></td><td>构建平台仿真模型替代真实平台，降低成本、提升可复现性（PMLR v294, 2025）</td><td>模型保真度受限</td></tr>
+  </table>
+
+  <h3>16.2 审计研究关注的四类问题</h3>
+  <ul>
+    <li><strong>失真（Distortion）：</strong>算法放大或压制了某类内容（政治内容放大研究，Appl. Netw. Sci. 2024）。</li>
+    <li><strong>歧视（Discrimination）：</strong>广告投送、价格歧视中的群体差异。</li>
+    <li><strong>误判（Misjudgement）：</strong>错误分类、信息质量下降。</li>
+    <li><strong>剥削（Exploitation）：</strong>利用用户弱点的设计（暗黑模式）。</li>
+  </ul>
+  <div class="tip">
+    💡 <strong>方法论警示：</strong>系统综述（ACM FAccT 2025）发现审计研究高度集中于英语平台与 WEIRD 社会样本；复现研究发现审计结论常依赖方法选择与平台当时状态——<strong>单次审计的结论要谨慎推广</strong>。
+  </div>
+  <div class="biz">
+    🎯 <strong>商业视角：</strong>做平台投放（如广告、推荐流量）时，理解"算法审计"的思路能帮你设计对照实验：同一商品、不同账号画像，观察平台给谁的曝光——这也是"算法友好度"测试的雏形。
+  </div>
+</section>
+
+<section id="s17">
+  <h2>1️⃣7️⃣ 数据可视化与结果呈现</h2>
+  <p>CSS 的产出常是"趋势、网络、分布"，可视化质量直接决定洞察是否被接收。</p>
+  <h3>17.1 选择图表</h3>
+  <table>
+    <tr><th>要展示的</th><th>推荐图形</th></tr>
+    <tr><td>时间趋势 / 预测</td><td>折线图（含置信区间）；预测部分用虚线区分</td></tr>
+    <tr><td>类别比较</td><td>条形图（避免 3D 与截断坐标轴）</td></tr>
+    <tr><td>网络结构</td><td>力导向图（Gephi/Gephi-lite、Cytoscape）；注意标注节点筛选规则</td></tr>
+    <tr><td>扩散/传播过程</td><td>时间轴动画、桑基图（流转）</td></tr>
+    <tr><td>地理分布</td><td>分区统计图（choropleth）+ 绝对值标注，避免面积误导</td></tr>
+  </table>
+  <h3>17.2 呈现原则（据政府数据可视化指南整理）</h3>
+  <ul>
+    <li><strong>关键洞察写进标题</strong>（"情绪指数领先销量 3 周"而不是"情绪 vs 销量"）。</li>
+    <li><strong>倒金字塔结构：</strong>仪表盘把最重要的结论放最前，细节放次级页签。</li>
+    <li><strong>附元数据：</strong>数据来源、更新时间、口径说明——没有元数据的图表难以被信任。</li>
+    <li><strong>检查偏差：</strong>颜色、分类顺序、坐标起点都可能扭曲认知；避免图表组合出误导性叙事。</li>
+    <li><strong>可访问性：</strong>色盲友好配色、避免纯色彩编码。</li>
+  </ul>
+  <div class="tip">
+    🛠 <strong>工具速查：</strong>探索阶段用 Python（matplotlib + seaborn）、Plotly；交互仪表盘用 Streamlit / Dash / Observable；网络图用 Gephi。学术发表常用 R + ggplot2。
+  </div>
+</section>
+
+<section id="s18">
+  <h2>1️⃣8️⃣ 公开数据集与资源速查</h2>
+  <h3>18.1 常用公开数据集</h3>
+  <table>
+    <tr><th>数据集</th><th>内容</th><th>适合练习</th></tr>
+    <tr><td>Google Trends / 百度指数</td><td>搜索热度时序</td><td>需求领先指标分析</td></tr>
+    <tr><td>Stanford SNAP</td><td>网络与图数据合集（社交图谱、引文、电商共购）</td><td>网络分析与扩散模型练习</td></tr>
+    <tr><td>Amazon Reviews 数据集</td><td>大规模商品评论（文本+评分+时间）</td><td>情感分析、评论-销量关系</td></tr>
+    <tr><td>Yelp Open Dataset</td><td>商家+评论+网络</td><td>口碑网络、文本挖掘</td></tr>
+    <tr><td>GDELT Project</td><td>全球新闻事件库（人物/组织/地点/情绪）</td><td>事件趋势、国际舆情</td></tr>
+    <tr><td>World Bank / Our World in Data</td><td>宏观社会经经指标</td><td>横截面与面板数据分析</td></tr>
+  </table>
+  <h3>18.2 学术社群与课程</h3>
+  <ul class="refs">
+    <li><strong>课程：</strong>Stanford CSS（computationalsocialscience.org）、Cornell "Social Media and Society"、Salganik《Bit by Bit》配套课程（免费）。</li>
+    <li><strong>期刊：</strong><em>Science</em>、<em>PNAS</em>、<em>Social Networks</em>、<em>EPJ Data Science</em>、<em>Journal of Computational Social Science</em>（Springer，2021– ）。</li>
+    <li><strong>会议：</strong>ICWSM、WWW（Web Conference）、ACM FAccT（算法公平与审计）。</li>
+    <li><strong>实践社群：</strong>PYMC/NetworkX 社区、Gephi 用户组；中文社区可关注"计算社会科学"相关的学术公众号与暑期学校（北大、清华、复旦均有暑期方法班）。</li>
+  </ul>
+  <div class="tip">
+    🚀 <strong>下一步行动建议：</strong>挑一个你业务里真实的小问题（如"品类关键词的情绪指数能否提前 2 周预示销量"），用 Google Trends + 自有销售数据做一遍第 11 节的五步流程——CSS 是"做中学"的领域，一个小闭环胜过十篇综述。
+  </div>
+</section>
+
+<section id="s19">
+  <h2>2️⃣0️⃣ 案例详解：五个经典案例的来龙去脉</h2>
+  <p>本章把前面提到的经典案例展开成"背景 → 做法 → 结果 → 教训"的完整闭环，便于对照学习。</p>
+
+  <h3>案例 A：用 Twitter 推文预测电影票房（Asur &amp; Huberman, HP 实验室, 2010）</h3>
+  <ul>
+    <li><strong>背景：</strong>好莱坞上映前投放大量宣传，出品方需要在上映前估计首周票房；当时的基准是与"好莱坞股票交易所"（HSX，市场化的预测平台）比较。</li>
+    <li><strong>做法：</strong>统计每部电影上映前 Twitter 上的<strong>推文速率</strong>（每小时提及该片的推文数），再用回归模型映射到票房；加入<strong>情感极性</strong>（正面/负面推文比）作为第二变量。</li>
+    <li><strong>结果：</strong>仅凭推文速率的简单模型就<strong>跑赢了 HSX 市场预测</strong>；上映后加入情感变量进一步显著提升准确率（回归中推文速率 p 值达 10⁻¹¹ 量级）。</li>
+    <li><strong>教训：</strong>①"讨论量 = 注意力"是可建模的；②<strong>先有量、后有情绪</strong>——上映前靠声量、上映后靠口碑情感，两个阶段信号权重不同。这一"量→情绪"的两段式规律后来被广泛套用到商品预售场景。</li>
+  </ul>
+
+  <h3>案例 B：Google Flu Trends 的兴衰（2008–2015）——大数据的"反面教材"</h3>
+  <ul>
+    <li><strong>背景：</strong>2008 年 Google 推出 GFT，用流感相关搜索量实时估计全美流感样病例，号称比 CDC（滞后约两周）快得多，被奉为大数据宣言式产品。</li>
+    <li><strong>做法：</strong>用约 4500 万个搜索词与 CDC 历史数据拟合，之后又多次调整词表与算法。</li>
+    <li><strong>结果：</strong>2013 年流感季 GFT 的估计比 CDC 实际值<strong>高出约 140%</strong>，2015 年项目被关闭。Lazer 等人在 <em>Science</em>（2014）总结两大死因：<strong>大数据傲慢</strong>（抛弃传统数据与测量效度）与<strong>算法动态性</strong>（搜索推荐算法本身不断变化，输入分布随之漂移）。后续研究还发现：搜索动机混杂——很多搜索只是"别人都在搜"的从众搜索，而非真患病（Bass 扩散模型分析，arXiv 1408.0699）。</li>
+    <li><strong>教训：</strong>①大 ≠ 准，<strong>必须与传统"金标准"并行校验</strong>；②平台算法会变，纯数据驱动的模型会随平台漂移而失效；③区分"独立需求信号"与"从众噪音"——这一点对用搜索/社媒做销量预测同样致命。</li>
+  </ul>
+
+  <h3>案例 C：Target 的"怀孕预测"评分（2012，Duhigg 报道）</h3>
+  <ul>
+    <li><strong>背景：</strong>零售巨头 Target 发现顾客的消费习惯在**人生大事**（尤其生育）前后最容易被改变，希望抢在竞争对手之前锁定准妈妈。</li>
+    <li><strong>做法：</strong>统计师 Andrew Pole 以注册了宝宝登记册（自报预产期）的顾客为训练集，回溯其此前的购买记录，找出约 25 种**非婴儿类商品**的组合信号——例如<strong>孕早期购买钙/镁/锌补充剂、孕中期开始大量购买无香乳液、临产前购入大包棉球和洗手液</strong>——据此给每位顾客打"怀孕预测分"并估计预产期窗口，定向投放母婴优惠券。</li>
+    <li><strong>结果：</strong>明尼苏达一位父亲收到高中女儿的母婴优惠券愤怒投诉，事后发现女儿确实怀孕——预测能力强到"惊悚"。顾客反感被"监视"后，Target 改为把母婴券<strong>混入普通广告册</strong>（旁边故意夹放割草机广告），让定向显得"不经意"。</li>
+    <li><strong>教训：</strong>①生命周期事件是消费习惯松动的窗口，预测模型可以据此提前布局；②<strong>预测能力越强，越要管理"被察觉的惊悚感"</strong>——技术可行 ≠ 用户接受，这是消费数据伦理的标志性案例。</li>
+  </ul>
+
+  <h3>案例 D：Netflix《纸牌屋》——数据驱动的内容决策（2013）</h3>
+  <ul>
+    <li><strong>背景：</strong>Netflix 拥有海量用户观看行为数据（谁看什么、哪里暂停、是否弃剧），决定首次大手笔购买原创剧版权。</li>
+    <li><strong>做法：</strong>数据指出三要素的交集：导演 David Fincher 的作品、主演 Kevin Spacey 的作品、以及英剧《纸牌屋》原版粉丝之间<strong>高度重合</strong>。数据没有"决定"买剧，而是把谈判方向指向了它（Forbes 2018 报道）。</li>
+    <li><strong>结果：</strong>该剧成为流媒体原创内容战略的转折点；Netflix 此后把"数据指方向、创作做决策"固化为内容方法论。</li>
+    <li><strong>教训：</strong>数据适合<strong>缩小决策空间</strong>（哪些组合值得下注），而不是替代创作判断——消费行为数据 → 内容/选品策略的通用模式。</li>
+  </ul>
+
+  <h3>案例 E：Facebook 6800 万人的"我投票"实验（Bond et al., 2012, <em>Nature</em>）</h3>
+  <ul>
+    <li><strong>背景：</strong>"社会影响是否能转化为现实行为"是 CSS 的核心命题，2010 年美国国会中期选举日提供了天然的实验场。</li>
+    <li><strong>做法：</strong>将 6800 万用户随机分为三组：信息组（时间线顶部出现"我投票"按钮+统计信息）、社会影响组（额外显示<strong>好友中已投票者的头像</strong>）、对照组。结果变量是公开投票记录匹配的实际投票行为。</li>
+    <li><strong>结果：</strong>信息组与对照无差异；<strong>社会影响组的投票率显著提高约 0.39%，且"朋友圈链条效应"使总增投人数约 34 万</strong>——线上信号首次以随机实验证明能撬动线下行为。</li>
+    <li><strong>教训：</strong>①"看到朋友做了"比"知道该做"有效——<strong>社会证明是行为设计的杠杆</strong>；②这是第 13 节"平台大规模实验"的标杆：真随机、真行为结果、真大规模。</li>
+  </ul>
+
+  <div class="biz">
+    🎯 <strong>五个案例合起来看：</strong>A/D 讲"数据指方向"（选品与内容），B 讲"数据会失效"（校验与漂移），C 讲"预测的伦理边界"，E 讲"社会影响可被实验证明"——正好覆盖消费者研究、市场预测与群体决策三大主题的方法论骨架。
+  </div>
+</section>
+
+<section id="s20">
+  <h2>2️⃣1️⃣ 案例详解（二）：社媒传感与需求预测</h2>
+  <p>本章四个案例聚焦"把人群当传感器"与"把数据变成补货/预警决策"——与前一章的预测、伦理案例互为补充。</p>
+
+  <h3>案例 F：Twitter 地震探测器（Sakaki et al., 2010, WWW；USGS, 2011）</h3>
+  <ul>
+    <li><strong>背景：</strong>地震发生后， twitter 用户会在几十秒内发出"地震了！"的推文，比官方机构快——能否把每个用户当作一个"人肉传感器"？</li>
+    <li><strong>做法：</strong>日本研究者训练分类器识别含"地震/摇晃"关键词的推文，再用<strong>卡尔曼滤波 / 粒子滤波</strong>对推文发送者的位置做时空建模，估计震中位置；USGS 版本更简单：监控含"earthquake"等词的推文频率，用<strong>短期均值/长期均值算法</strong>检测突发峰值。</li>
+    <li><strong>结果：</strong>日本系统可探测 JMA 震度 3 级以上地震的 <strong>96%</strong>，通知速度快于日本气象厅的官方播报；USGS 五个月数据探测 48 次地震、仅 2 次误报，<strong>75% 的探测在震后 2 分钟内</strong>完成。</li>
+    <li><strong>教训：</strong>"人人都是传感器"成立的前提是<strong>低成本分类 + 时空滤波</strong>这套组合拳；探测器宁可少报也不误报，与 GFT 的教训（为召回率牺牲精度）恰好相反——<strong>应用场景决定误差取舍</strong>。</li>
+  </ul>
+
+  <h3>案例 G：3.11 大地震中的谣言与辟谣（PLOS One, 2015）</h3>
+  <ul>
+    <li><strong>背景：</strong>2011 年东日本大地震后一周内产生 1.79 亿条日文推文（369 万用户），伴随大量物资抢购类谣言（如某 snopes 类传言），官方辟谣滞后。</li>
+    <li><strong>做法：</strong>研究者拿到 Twitter Japan 提供的全量数据，人工标注谣言推文与辟谣推文，用扩散网络分析谣言如何传播、又在何时"收敛"。</li>
+    <li><strong>结果：</strong>发现一个关键结构事实：传播谣言的用户中，很多人<strong>没见过后续的辟谣信息</strong>——辟谣触达远小于谣言触达；同时数据中约半数高声量账号是机器人（发布失踪人员信息的最多的账号一周发 1.5 万条）。</li>
+    <li><strong>教训：</strong>①辟谣必须"追着谣言的网络结构走"，而不是简单广播；②高峰期数据里机器人占比极高，任何"全网情绪"类结论都必须先做 bot 过滤——与第 15 节批判清单第 2 问呼应。</li>
+  </ul>
+
+  <h3>案例 H：Walmart 的飓风 Pop-Tarts（2004, NYT 报道）</h3>
+  <ul>
+    <li><strong>背景：</strong>2004 年飓风 Frances 逼近佛罗里达，Walmart CIO Linda Dillman 让团队分析此前 Charley 飓风登陆前的销售数据，预测登陆前最需要的商品。</li>
+    <li><strong>做法：</strong>对数十年、数百 TB 的门店级交易数据做全量（非抽样）挖掘，不预设假设，直接找"风暴来临前什么卖得动"。</li>
+    <li><strong>结果：</strong>除手电筒、瓶装水等常规品外，发现<strong>草莓 Pop-Tarts 销量涨到平时的 7 倍</strong>，<strong>啤酒是最畅销品</strong>。Walmart 立刻把 Pop-Tarts 和啤酒装车，沿 I-95 公路提前铺货到受影响地区的门店。</li>
+    <li><strong>教训：</strong>①"数据揭示直觉之外的模式"且<strong>组织要能及时执行</strong>（有预测没供应链等于零）；②反面提醒：找到"是什么"（7 倍）不等于理解"为什么"（高热量、耐储存的安慰食品）——理解因果才能从"多进 Pop-Tarts"跃迁到"发明更适合风暴场景的产品"（TRIZ Journal 2018 的批评）；③离群模式先怀疑巧合，多个风暴重复出现才可信。</li>
+  </ul>
+
+  <h3>案例 I：音乐市场的社会影响实验（Salganik, Dodds &amp; Watts, 2006, <em>Science</em>)</h3>
+  <ul>
+    <li><strong>背景：</strong>文化品市场（歌曲、书、产品）的成功极度不均——是质量决定，还是运气与从众？这是"群体决策"方向最优雅的实验设计。</li>
+    <li><strong>做法：</strong>构建一个假的在线音乐社区，14334 名受试者下载 48 首未知乐队的歌曲。关键设计：<strong>同一批歌曲制造了 8 个平行世界</strong>——有的世界能看到每首歌的下载次数（社会影响），有的世界完全看不到。</li>
+    <li><strong>结果：</strong>歌曲质量确实影响排名，但<strong>好歌不必然流行</strong>：能看到下载量的世界里，越早被下载的歌被"锁进"更高排名（累积优势），同一首曲子在不同平行世界里既可能第一也可能垫底；社会影响越强（排名越显眼），结果的不可预测性越大。</li>
+    <li><strong>教训：</strong>①流行度 = 质量 × 早期运气 × 放大机制——这对"爆款预测"是根本性约束：<strong>事前只能预测分布，难以预测单个赢家</strong>；②这也是第 13 节"人工平台实验"的原型：真随机、可控平行世界、可重复。</li>
+  </ul>
+
+  <div class="biz">
+    🎯 <strong>四个案例合起来看：</strong>F/G 讲"人群即传感器"的两大应用（预警 vs 谣言治理）及其工程细节；H 讲"数据 → 补货决策"的完整闭环（含执行与因果追问）；I 讲流行度的可预测上限——对你做选品、备货与爆款判断，I 和 H 是最值得反复咀嚼的两个。
+  </div>
+</section>
+
+<section id="s21">
+  <h2>2️⃣1️⃣ 教程与学习资源（官方 · YouTube · 论坛）</h2>
+
+  <h3>21.1 官方系统性课程（首选）</h3>
+  <table>
+    <tr><th>资源</th><th>形态</th><th>特点</th></tr>
+    <tr><td><strong>SICSS</strong>（Summer Institutes in Computational Social Science）<br><code>sicss.io/curriculum</code></td><td>开源课程包：视频+幻灯+代码+练习</td><td>CSS 领域最权威的免费课程体系，覆盖伦理、数字痕迹采集、文本分析、调查、大规模协作六大模块；有 Bootcamp 补 R/Python 基础，全球多地分站（含台湾站）</td></tr>
+    <tr><td><strong>UC Computational Social Science MOOC</strong>（Coursera）</td><td>5 门专项课程</td><td>加州大学十校联合出品，入选 Class Central "史上最佳在线课程 Top 100"：方法、社会网络分析、计算机仿真、大数据与伦理、毕业项目；约 3.5 万人在读</td></tr>
+    <tr><td><strong>UK Data Service CSS 学习中心</strong></td><td>研讨会录像+幻灯+GitHub 笔记本</td><td>每年春秋举办入门工作坊"How to become a computational social scientist"（8 步项目流程），另有文本挖掘系列课程，全部免费</td></tr>
+    <tr><td><strong>爱丁堡大学 CSS 公开课</strong><br><code>opencourse.inf.ed.ac.uk/css</code></td><td>完整公开课材料</td><td>从提问→采数→实验→机器学习→伦理偏见的完整一学期大纲，含实验课，适合自学对照</td></tr>
+  </table>
+
+  <h3>21.2 YouTube 与视频教程</h3>
+  <ul>
+    <li><strong>SICSS YouTube 频道：</strong>全领域专家讲座免费观看——词嵌入对比、BERT 在社会科学中的应用、上下文主题模型、双机器学习因果推断、Twitter API v2 学术研究等专题（每集约 1 小时）。</li>
+    <li><strong>UK Data Service CSS 播放列表：</strong>入门级系列视频，配合 GitHub 交互式笔记本使用。</li>
+    <li><strong>3Blue1Brown（LLM 可视化讲解）：</strong>理解大语言模型原理的最佳入门视频，CSS@IP-Paris 官方推荐。</li>
+    <li><strong>Katherine Ognyanova 的网络科学教程：</strong>R 语言网络分析与可视化（igraph/ggplot2），学界公认的经典教程。</li>
+  </ul>
+
+  <h3>21.3 论坛与社区</h3>
+  <table>
+    <tr><th>社区</th><th>用途</th></tr>
+    <tr><td><strong>Stack Overflow / Cross Validated</strong>（stats.SE）</td><td>编程与统计问题；Cross Validated 专注因果推断、模型设定等方法论讨论</td></tr>
+    <tr><td><strong>GitHub Awesome List</strong><br><code>briatte/awesome-network-analysis</code></td><td>网络分析资源大全（持续更新）：书籍、课程、软件、数据集一站汇总</td></tr>
+    <tr><td><strong>SICSS 各地分站社群</strong></td><td>每年全球多地（Duke、Helsinki、台湾等）举办暑期班，教材开源且可申请线下参加</td></tr>
+    <tr><td><strong>学术社媒</strong></td><td>关注 Lazer、Watts、Salganik、Bail 等核心学者获取前沿动态</td></tr>
+    <tr><td><strong>中文社区</strong></td><td>北大、清华、复旦计算社会科学暑期学校；"阳志平的网志"等中文导读（社会网络分析书目）</td></tr>
+  </table>
+
+  <h3>21.4 动手类教程（NLP / 网络分析工具链）</h3>
+  <ul>
+    <li><strong>CSS @ IP-Paris 教程集</strong>（css.cnrs.fr）：网页抓取、BERTopic 主题建模、LLM 批量标注等即拷即用的 Python 教程，附无代码标注工具 Active Tigger。</li>
+    <li><strong>NetworkX + igraph 官方文档：</strong>网络分析动手首选；Gephi 用于可视化。</li>
+    <li><strong>Jurafsky &amp; Martin《Speech and Language Processing》</strong>（官方免费在线）：NLP 基础的标准教科书，学文本分析的根基。</li>
+  </ul>
+</section>
+
+<section id="s22">
+  <h2>2️⃣2️⃣ 推荐书单</h2>
+  <p>按"入门 → 方法 → 网络 → 深度"四个阶段排列；标注📖的有中文版。</p>
+
+  <h3>22.1 入门与思维方式（先读这三本）</h3>
+  <table>
+    <tr><th>书</th><th>作者</th><th>一句话推荐</th></tr>
+    <tr><td><strong>Bit by Bit: Social Research in the Digital Age</strong>（📖《数字时代的社会研究》）</td><td>Matthew Salganik</td><td>CSS 方法论入门第一书，官方免费在线；核心框架"观察型 / 提问型 / 实验型 / 大规模协作"四类数据来源，附完整伦理章节</td></tr>
+    <tr><td><strong>The Signal and the Noise</strong>（📖《信号与噪音》）</td><td>Nate Silver</td><td>理解预测的本质局限——对"市场预测"预期的读者是必读的清醒剂</td></tr>
+    <tr><td><strong>Everybody Lies</strong>（📖《人人都在说谎》）</td><td>Seth Stephens-Davidowitz</td><td>Google 搜索数据揭示真实人性的经典科普，轻松但方法论严谨</td></tr>
+  </table>
+
+  <h3>22.2 方法与教材</h3>
+  <table>
+    <tr><th>书</th><th>作者</th><th>一句话推荐</th></tr>
+    <tr><td><strong>Introduction to Computational Social Science</strong></td><td>Claudio Cioffi-Revilla</td><td>最系统的 CSS 教材，四大方法（信息提取/SNA/复杂系统/仿真）全覆盖</td></tr>
+    <tr><td><strong>Handbook of Computational Social Science</strong>（2025）</td><td>Taha Yasseri 主编</td><td>最新权威手册，956 页：方法 + 政治/经济/健康/传播八大应用领域</td></tr>
+    <tr><td><strong>Speech and Language Processing</strong></td><td>Jurafsky &amp; Martin</td><td>NLP 标准教材，官方免费在线；做文本分析的根基</td></tr>
+    <tr><td><strong>Data Analysis Using Regression and Multilevel/Hierarchical Models</strong></td><td>Gelman &amp; Hill</td><td>回归与多层模型的实践圣经</td></tr>
+  </table>
+
+  <h3>22.3 网络科学</h3>
+  <table>
+    <tr><th>书</th><th>作者</th><th>一句话推荐</th></tr>
+    <tr><td><strong>Networks, Crowds, and Markets</strong>（📖中译《网络、群体与市场》）</td><td>Easley &amp; Kleinberg</td><td>康奈尔经典课程教材，计算机+经济+社会学三视角，免费电子版；理解信息级联与网络市场的最佳起点</td></tr>
+    <tr><td><strong>The Atlas for the Aspiring Network Scientist</strong></td><td>Michele Coscia</td><td>免费电子书，务实幽默，覆盖从基础到高级的全部实操问题</td></tr>
+    <tr><td><strong>Network Science</strong></td><td>Barabási</td><td>网络科学奠基者教材，全文免费在线；配套真实数据集</td></tr>
+    <tr><td><strong>Six Degrees</strong>（📖《六度分隔》）</td><td>Duncan Watts</td><td>小世界网络与集体问题的大众化讲述</td></tr>
+    <tr><td><strong>Connected</strong>（📖《大连接》）</td><td>Fowler &amp; Christakis</td><td>社会网络如何影响情绪、行为与健康——三度影响力法则</td></tr>
+  </table>
+
+  <h3>22.4 深度与思想</h3>
+  <table>
+    <tr><th>书</th><th>作者</th><th>一句话推荐</th></tr>
+    <tr><td><strong>Complexity and the Art of Public Policy</strong></td><td>Colander &amp; Kupers</td><td>复杂系统视角下的政策思维</td></tr>
+    <tr><td><strong>The Ethical Algorithm</strong></td><td>Kearns &amp; Roth</td><td>算法社会的伦理设计——与第 16 节算法审计衔接</td></tr>
+    <tr><td><strong>Associated:《The Power of Habit》</strong>（📖《习惯的力量》）</td><td>Duhigg</td><td>Target 案例的原始出处，消费行为习惯回路</td></tr>
+    <tr><td><strong>《社会网络分析导读》等中文导读</strong></td><td>阳志平（网志）</td><td>按读者类型分类的中文网络分析书单导读，快速定位适合自己的书</td></tr>
+  </table>
+
+  <div class="tip">
+    💡 <strong>阅读建议：</strong>别按顺序通读全部——先用 Salganik 建立框架（1 周），再按当前问题选读：想做文本分析读 Jurafsky 前 5 章，做网络分析读 Easley-Kleinberg 第 1-6 章 + Coscia 的 Atlas，做预测回看 Silver。每本书配合一个动手小项目（参考第 11 节工作流）消化最快。
+  </div>
+</section>
+
+<section id="s23">
+  <h2>2️⃣3️⃣ 中文语境：国内研究资源与工具</h2>
+  <p>前文资源以英文世界为主，本节聚焦在国内做 CSS 研究的数据、工具与社群。</p>
+
+  <h3>23.1 数据来源（中文平台）</h3>
+  <table>
+    <tr><th>数据</th><th>说明</th></tr>
+    <tr><td><strong>微博开放数据</strong></td><td>国内社媒研究的首选：话题热搜、开放 API 与历史数据合作渠道；学术用途可通过官方合作获取</td></tr>
+    <tr><td><strong>百度指数 / 微信指数</strong></td><td>搜索与关注度时序，对标 Google Trends 的国内替代</td></tr>
+    <tr><td><strong>NLPCC 微博数据集</strong>（复旦邱锡鹏团队）</td><td>微博中文分词基准数据集（NLPCC 2016），需签署使用协议申请</td></tr>
+    <tr><td><strong>中文微博情绪数据集</strong>（哈工大深圳）</td><td>愤怒/厌恶/恐惧/高兴/喜好/悲伤/惊讶七类情绪标注，18MB，适合做中文情感分析练手</td></tr>
+    <tr><td><strong>政府开放数据平台</strong></td><td>各地数据开放平台（上海、北京等）提供人口、交通、经济等行政数据</td></tr>
+  </table>
+
+  <h3>23.2 中文 NLP 工具链</h3>
+  <ul>
+    <li><strong>jieba：</strong>最常用的中文分词库，开箱即用；</li>
+    <li><strong>HanLP / LTP（哈工大）：</strong>词性标注、命名实体识别、依存句法一应俱全；</li>
+    <li><strong>中文情感分析：</strong>BosonNLP 情感词典、大连理工情感词汇本体库；LLM 时代可直接用大模型做批量情感/主题标注（参考 CSS@IP-Paris 教程）；</li>
+    <li><strong>注意：</strong>社交媒体文本口语化严重（错字、缩写、表情），先用 NLPCC 微博分词语料这类贴近场景的数据测试工具效果，再上全量数据。</li>
+  </ul>
+
+  <h3>23.3 国内课程与社群</h3>
+  <table>
+    <tr><th>资源</th><th>说明</th></tr>
+    <tr><td><strong>SICSS-Shanghai</strong>（上海纽约大学 CASER）</td><td>2023 年起承办 SICSS 全球分站，2025 年吸引全球 26 所高校 32 位青年学者参加，含讲座、实操与创意马拉松；面向青年学者/研究生免费申请</td></tr>
+    <tr><td><strong>"社计未来"夏令营</strong>（中国社科院）</td><td>面向研究者/教师/学生的 CSS 入门营：Python、回归、机器学习、NLP、ABM，配套《计算社会科学导论》教材与实训数据（付费，学生有优惠价）</td></tr>
+    <tr><td><strong>CCF"CSCW 与社会计算"暑期学校</strong></td><td>CCF 协同计算专委品牌活动，已办多届（复旦、清华、西工大等轮流承办），偏技术视角：社媒挖掘、推荐系统、知识图谱</td></tr>
+    <tr><td><strong>集智俱乐部读书会</strong></td><td>"计算社会科学"系列读书会（线上），聚焦复杂系统视角、人类移动性、舆论传播等专题，论文共读社区</td></tr>
+    <tr><td><strong>北大/清华/复旦暑期学校</strong></td><td>多校常年开设计算社会科学方法班，关注各校社科学院与新闻传播学院通知</td></tr>
+  </table>
+
+  <div class="tip">
+    🇨🇳 <strong>中文语境特有的研究要点：</strong>①平台数据封闭度高于海外，优先考虑官方 API 与数据合作；②平台生态差异大（微博的公共舆论 vs 小红书的消费决策 vs 抖音的算法分发），跨平台结论不能直接迁移；③注意《个人信息保护法》《数据安全法》对数据采集与出境的合规要求（见第 14 节）。
+  </div>
+</section>
+
+<section id="s24">
+  <h2>2️⃣4️⃣ 新手常见问题 FAQ</h2>
+  <table>
+    <tr><th>问题</th><th>回答</th></tr>
+    <tr><td>Q1：学 CSS 需要什么基础？</td><td>两样就够：基础统计（回归、假设检验）+ Python 或 R。Social 科学背景出身的人先补编程，计算机背景出身的人先补研究设计与方法论——见第 8 节学习路径。</td></tr>
+    <tr><td>Q2：一定要"会爬虫"吗？</td><td>不必须。官方 API、公开数据集（第 18 节）、平台自带分析工具已覆盖大部分场景；爬虫在法律与 ToS 上有实质风险（第 14 节），仅作为最后手段。</td></tr>
+    <tr><td>Q3：样本量 10 万+ 算大数据吗？ significance 还重要吗？</td><td>数据"量"不是 CSS 的门槛，问题属性才是。超大规模下几乎一切差异都"显著"，要改看<strong>效应量</strong>与实际意义，并做多重检验校正（第 15 节第 6 问）。</td></tr>
+    <tr><td>Q4：相关发现能直接当结论用吗？</td><td>不能。观察性数据的相关性只能生成假设；要下因果结论需实验或准实验设计（第 13 节六种设计）。</td></tr>
+    <tr><td>Q5：LLM 能直接替代传统方法吗？</td><td>目前是"增强者而非替代者"：LLM 标注快、便宜，适合首轮粗标与假设生成，但存在偏见与不可复现风险，关键结论仍需专家编码或实验验证（第 10、13 节）。</td></tr>
+    <tr><td>Q6：想做爆款/销量预测，可行吗？</td><td>可行但要降低预期：可预测<strong>分布与趋势</strong>（声量、情绪领先指标），难预测单个赢家——平行世界实验（案例 I）证明流行度含巨大随机成分。先做小闭环验证领先性（第 11 节）。</td></tr>
+    <tr><td>Q7：从哪篇论文/书开始？</td><td>书：Salganik《Bit by Bit》（免费在线）；论文：Lazer et al. 2009《Science》宣言 + 《The Parable of Google Flu》2014（正反两课）。</td></tr>
+    <tr><td>Q8：怎样算一个"好的 CSS 研究问题"？</td><td>三要素：①是真实的社科问题（有理论关怀）；②有可获取的行为数据；③答案能改变某个决策或认识。商业场景下第③条就是"结论会改变我的选品/投放/备货动作"。</td></tr>
+  </table>
+</section>
+
+<section id="s25">
+  <h2>2️⃣5️⃣ 案例详解（三）：平台审计与经济即时预测</h2>
+  <p>本章三个案例展示 CSS 如何"既做好事、也管坏事"——用实验揭示平台设计的副作用，用免费搜索数据做宏观经济的即时预测。</p>
+
+  <h3>案例 J：Airbnb 种族歧视审计实验（Edelman, Luca &amp; Svirsky, 2017, <em>AEJ: Applied</em>）</h3>
+  <ul>
+    <li><strong>背景：</strong>Airbnb 为建立信任要求客人实名+头像，房主可自行决定是否接待。这种"去匿名化"设计是否在无意中方便了歧视？</li>
+    <li><strong>做法：</strong>经典审计研究法（沿用 Bertrand &amp; Mullainathan 2004 劳动力市场实验）：创建<strong>除姓名外完全相同</strong>的虚构客人账户——一组用明显的白人姓名、一组用明显的非裔姓名，向 5 个城市约 6400 个房源发送完全相同的租房询问。</li>
+    <li><strong>结果：</strong>非裔姓名客人的获准率约 42%，白人约 50%——<strong>接受率低约 16%</strong>。歧视遍布各种房主（包括非裔房主自己）、各种价位；集中出现在"从未接待过非裔客人"的房主中；被拒的非裔客人中房主只有 35% 能找到替代客人——<strong>歧视让房主每拒绝一人损失 65–100 美元收入</strong>。后续至少 8 项独立研究（含瑞典电台的"白人再询问"设计）复现了结论。</li>
+    <li><strong>教训：</strong>①平台的信息设计（曝光姓名/照片）本身是政策变量——"方便建立信任"与"方便歧视"是同一枚硬币；②审计实验是研究平台公平性的标准武器（与第 16 节算法审计呼应）；③披露歧视的经济成本，比道德呼吁更能推动平台改进（Airbnb 后推出 Instant Book 等缓解措施）。</li>
+  </ul>
+
+  <h3>案例 K：用 Google Trends 即时预测初请失业金（Choi &amp; Varian, 2012；美联储持续跟进）</h3>
+  <ul>
+    <li><strong>背景：</strong>初请失业金人数是宏观经济的核心领先指标，但官方数据有滞后、会被修正。被裁员的人往往在失业后第一个周一就搜索"失业办公室在哪"——搜索行为先于官方统计。</li>
+    <li><strong>做法：</strong>Choi &amp; Varian（Google 首席经济学家团队）用 Google Trends 失业类搜索量构建<strong>即时预测（nowcasting）</strong>模型：先用历史时序建模，再叠加搜索变量看预测改进幅度。</li>
+    <li><strong>结果：</strong>一周前瞻预测的平均绝对误差<strong>降低 15.74%</strong>；2020 疫情期间，失业申请相关搜索与实际初请人数的相关系数高达 <strong>0.96</strong>（JMIR 2021）；美联储芝加哥分行 2023 年确认疫情后该关系依然成立，并利用飓风作为"自然实验"做因果识别；OECD 据此建成了覆盖 46 国的周度 GDP 追踪器。</li>
+    <li><strong>教训：</strong>①免费、公开的搜索数据可以成为严肃的宏观领先指标——前提是找到"行为 → 统计"的机制联系（找工作必先搜流程）；②与 GFT（案例 B）对照：同样是搜索数据，<strong>有机制支撑的指标 survives，纯词频拟合的会漂移</strong>；③飓风等外生事件提供了难得的自然实验识别策略。</li>
+  </ul>
+
+  <h3>案例 L：疫情早期预警的双面镜（HealthMap / BlueDot vs GFT）</h3>
+  <ul>
+    <li><strong>背景：</strong>2019 年 12 月底，加拿大 BlueDot 与 HealthMap（波士顿儿童医院）通过聚合新闻、社媒与航班数据，先后捕捉到武汉不明肺炎聚集性信号，早于官方通报多日；2016 年 Zika 疫情中 HealthMap 的早期探测同样领先。</li>
+    <li><strong>做法：</strong>多源聚合（新闻通稿多语种解析 + 航空流量数据 + 专家人工审核），而非单一搜索词拟合——这正是对 GFT 单一信号缺陷的修正。</li>
+    <li><strong>结果：</strong>信号识别正确且早，但<strong>流行病建模的后续预测（传播规模）仍需专业流行病学模型</strong>；说明"数字预警"与"科学建模"是两段互补的链条。</li>
+    <li><strong>教训：</strong>早期预警重在"快"，规模预测重在"准"——把两者混为一谈是 GFT 式失败的心理根源；多源信号 + 专家闭环（human-in-the-loop）是可落地的架构。</li>
+  </ul>
+
+  <div class="biz">
+    🎯 <strong>三个案例合起来看：</strong>J 告诉你平台设计中"信息暴露度"是可审计的政策变量（对独立站：评价/买家秀的暴露策略同样是双刃剑）；K 给出了"领先指标建模"的完整范式（机制先验 + 自然实验验证）；L 提醒预警类产品"快"与"准"要分阶段设计——三个都是可以直接迁移到消费者研究场景的方法论骨架。
+  </div>
+</section>
+
+<section id="s26">
+  <h2>2️⃣6️⃣ 案例详解（四）：三大主题的奠基案例</h2>
+  <p>本章回到 CSS 的三个立身之本——<strong>人类行为 · 社会网络 · 群体决策</strong>——每个主题一个奠基案例。</p>
+
+  <h3>🕶️ 人类行为：M. DARPA 红气球挑战（Pickard et al., 2011, <em>Science</em>）</h3>
+  <ul>
+    <li><strong>背景：</strong>2009 年 12 月，DARPA 在美国本土 10 个未知地点同时升起红色气象气球，奖金 4 万美元，要求用社媒最先定位全部气球——一个用传统情报手段"被认为不可能解决"的分布式动员问题。4000 多支队伍参赛，不少备战数月。</li>
+    <li><strong>做法：</strong>MIT 团队周四晚才上线网站，核心武器是<strong>递归激励机制</strong>：找到一只气球的人得 2000 美元，<strong>邀请他入队的人得 1000，邀请者的邀请者得 500，以此类推</strong>。关键设计：奖励沿"邀请链"分配，使人既有动力传播消息、又有动力让被邀请者继续传播——而不是截留信息。</li>
+    <li><strong>结果：</strong>两天内 5000 人正式加入、数十万访问；<strong>不到 9 小时定位全部 10 只气球</strong>击败所有重装团队。与新闻邮件订阅对照实验比较：气球任务的扩散级联规模显著更大、流失率更低、响应更快（Pickard et al., 2011）。</li>
+    <li><strong>教训：</strong>①大规模动员的瓶颈不是"覆盖"而是<strong>激励结构</strong>——想让信息走多远，就把收益分给链条上的每一环；②传统大众媒体与社媒互补：NYT 报道把日访问量从 1000 推到 2 万，社媒完成病毒式裂变；③同一套机制可迁移到灾后资源调度（"哪里有发电机？"五分钟内被五十万人想过一秒）。</li>
+  </ul>
+
+  <h3>🕸️ 社会网络：N. 强联系才是行为传播的引擎（Bond et al., 2012, <em>Nature</em> 的另一半）</h3>
+  <ul>
+    <li><strong>背景：</strong>案例 E 讲了 6100 万人的投票动员实验——它还有对"社会网络"主题更关键的另一半：信息在网络上<strong>经由谁传播</strong>？</li>
+    <li><strong>做法：</strong>除了随机分组，研究者还追踪了消息在好友网络中的<strong>再传播</strong>：谁在看到好友发布投票消息后，自己也发生了行为改变（自我表达、搜索信息、真实投票）。</li>
+    <li><strong>结果：</strong>消息的直接效应虽然显著，但<strong>好友间社会传导带来的行为改变大于消息本身的直接效应</strong>；且几乎全部传导发生在<strong>强联系</strong>（更可能有线下面对面的好友）之间，弱联系几乎不传导真实行为。</li>
+    <li><strong>教训：</strong>①"弱联系给你新信息，强联系才让你改变行为"——信息扩散与行为扩散走的是不同的网络通道（可与第 9 节 IC/LT 模型对照：信息用 IC，行为采纳更像 LT 阈值）；②线上平台动员现实行为，靠的是线下强联系在网络上的投影；③对营销的启示：撬动<strong>密友间转发</strong>（闺蜜推荐）比触达泛泛之交的 KOL 更能转化行为。</li>
+  </ul>
+
+  <h3>🧮 群体决策：O. 高顿的牛与 IEM 预测市场（1907；1988–2024）</h3>
+  <ul>
+    <li><strong>Galton 的牛（1907）：</strong>英国集市上 787 人竞猜一头牛的屠宰重（含屠夫、农夫等专家），每人答案偏差很大，但<strong>群体中位数 1197 磅，与真实值只差 1 磅</strong>。前提条件：判断独立、动机真实（六便士入场费挡住了捣乱者）、群体多元。</li>
+    <li><strong>IEM 预测市场（1988 起）：</strong>爱荷华大学把"群体智慧"变成市场机制——参与者买卖"候选人得票率"合约，价格逼近概率。结果：<strong>1988–2000 年历次大选前一周，IEM 平均误差 1.5 个百分点，优于盖洛普最终民调的 2.1 个百分点</strong>；选前 150 天误差仅 5 个百分点，远胜民调（Wolfers &amp; Zitzewitz, 2008, <em>Science</em>）。Google、惠普、礼来等公司都用内部预测市场预测新品销量与药品成功率。</li>
+    <li><strong>教训：</strong>①群体智慧 ≠ 多数暴政：成立的条件是<strong>独立、多元、有真实激励</strong>——三个条件缺一，群体就走向疯狂（回音室与从众正是条件被破坏的形态）；②市场价格把分散的私有信息聚合为一个概率，是"群体决策"的最高效形态；③IEM 2024 年预测也提醒：流动性薄的合约可能失真——聚合机制再好也要看数据质量。</li>
+  </ul>
+
+  <div class="biz">
+    🎯 <strong>三个案例合起来看：</strong>M 回答"如何设计激励让人行动"（众筹、内测拉新、灾备动员），N 回答"行为经由谁传播"（投放要打强联系链，不要只追泛流量），O 回答"如何把众人的判断变成可靠预测"（独立·多元·激励三条件——做用户调研、社区共创、内部预测市场时都适用）。三者正好是"用计算方法研究人类行为、社会网络与群体决策"的教科书式闭环。
+  </div>
+</section>
+
+</div>
+<footer>整理自公开学术资料 · 仅供个人学习使用 · 2026-12（共 26 章：基础概念 · 方法模型 · 商业应用 · 经典案例 · 批判伦理 · 资源工具 · 教程 · 书单 · 中文语境 · FAQ · 案例详解四）</footer>
+</body>
+</html>

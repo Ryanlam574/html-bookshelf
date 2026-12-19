@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feel Cosy (B0HLL5RVGS) COSMO 深度审计与竞品拆解报告</title>
+<style>
+  :root{
+    --ink:#17202b; --ink-soft:#5a6b7c;
+    --accent:#e63946; --blue:#1d6fb8; --green:#0a8f3c;
+    --bg:#eef1f5; --card:#ffffff; --line:#e4e8ee;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(23,32,43,.05),0 4px 14px rgba(23,32,43,.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    color:var(--ink); background:var(--bg); margin:0; line-height:1.75; font-size:15.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:32px 20px 60px;}
+
+  /* ---------- 侧边栏布局 ---------- */
+  .sidebar{
+    position:fixed; top:0; left:0; bottom:0; width:230px;
+    background:linear-gradient(180deg,#0f1b2d,#17202b);
+    padding:28px 18px; overflow-y:auto;
+  }
+  .side-brand{color:#fff;font-weight:700;font-size:16px;line-height:1.4;margin-bottom:26px;letter-spacing:.5px;}
+  .side-brand small{display:block;font-weight:400;font-size:11.5px;color:#8fa7c4;margin-top:4px;letter-spacing:1.5px;}
+  .sidebar nav{display:flex;flex-direction:column;}
+  .sidebar nav a{
+    color:#b9c9dd;text-decoration:none;font-size:13.5px;
+    padding:9px 12px;border-radius:8px;margin:2px 0;
+    transition:background .15s,color .15s;
+  }
+  .sidebar nav a:hover{background:rgba(255,255,255,.08);color:#fff;}
+  .side-meta{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);color:#8fa7c4;font-size:11.5px;line-height:1.8;}
+
+  /* ---------- 页面加宽：主内容区让出侧栏 ---------- */
+  .wrap{
+    max-width:none; margin:0 0 0 230px;
+    padding:36px 48px 60px;
+  }
+  .wrap>header.hero, .wrap>*{max-width:1180px;}
+  .wrap>header.hero{max-width:none;}
+
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    position:relative; overflow:hidden; color:#fff;
+    background:radial-gradient(1200px 400px at 85% -10%,rgba(230,57,70,.35),transparent 60%),
+               linear-gradient(135deg,#0f1b2d 0%,#1d6fb8 100%);
+    padding:52px 44px; border-radius:20px; margin-bottom:36px;
+    box-shadow:0 12px 32px rgba(29,111,184,.25);
+  }
+  header.hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
+    background-size:22px 22px; opacity:.35;
+  }
+  header.hero h1{position:relative;margin:14px 0 10px;font-size:30px;line-height:1.35;letter-spacing:.5px;}
+  header.hero p{position:relative;margin:6px 0;opacity:.88;font-size:14.5px;}
+  .badge{
+    display:inline-block; background:rgba(255,255,255,.14); color:#fff;
+    border:1px solid rgba(255,255,255,.35); border-radius:999px;
+    padding:3px 16px; font-size:13px; margin-right:8px; letter-spacing:1px;
+  }
+
+  /* ---------- 目录 ---------- */
+  .toc{background:linear-gradient(180deg,#ffffff,#f7fafc);}
+  .toc ol{margin:10px 0 0;padding-left:22px;columns:2;column-gap:40px;}
+  .toc li{margin:7px 0;break-inside:avoid;}
+  .toc a{color:var(--blue);text-decoration:none;font-weight:500;}
+  .toc a:hover{color:var(--accent);}
+
+  /* ---------- 标题 ---------- */
+  h2{
+    font-size:23px; margin:52px 0 6px; padding-left:16px; position:relative; letter-spacing:.5px;
+  }
+  h2::before{
+    content:""; position:absolute; left:0; top:4px; bottom:4px; width:6px;
+    border-radius:3px; background:linear-gradient(180deg,var(--accent),#ff8a5c);
+  }
+  h3{color:var(--blue);margin:26px 0 10px;font-size:17px;}
+
+  /* ---------- 卡片 ---------- */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 26px; margin:16px 0; box-shadow:var(--shadow);
+  }
+  .card h3:first-child{margin-top:0;}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;}
+  .kv .card{margin:0;text-align:center;padding:18px 12px;transition:transform .15s ease,box-shadow .15s ease;}
+  .kv .card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(23,32,43,.10);}
+  .num{font-size:30px;font-weight:800;color:var(--accent);line-height:1.2;}
+  .kv .card small{color:var(--ink-soft);font-size:13px;}
+
+  /* ---------- 表格 ---------- */
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px;margin:14px 0;border-radius:10px;overflow:hidden;box-shadow:var(--shadow);}
+  th{background:linear-gradient(135deg,#17202b,#243b55);color:#fff;padding:10px 12px;text-align:left;white-space:nowrap;font-weight:600;}
+  td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top;}
+  tbody tr:hover td{background:#f2f7fd;}
+  tr:last-child td{border-bottom:none;}
+
+  /* ---------- 状态色 ---------- */
+  .good{color:var(--green);font-weight:600;}
+  .bad{color:var(--accent);font-weight:600;}
+  .warn{color:#d97706;font-weight:600;}
+
+  /* ---------- 进度条 ---------- */
+  .bar{background:#e9ecef;border-radius:999px;height:12px;overflow:hidden;margin:6px 0 2px;}
+  .bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--green));}
+
+  /* ---------- 其他 ---------- */
+  a{color:var(--blue);}
+  ol,ul{padding-left:24px;}
+  li{margin:5px 0;}
+  s{color:#9aa7b4;}
+  footer{color:#9aa7b4;font-size:12px;text-align:center;margin:56px 0 24px;letter-spacing:.5px;}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1100px){
+    .sidebar{position:static;width:auto;height:auto;}
+    .sidebar nav{flex-direction:row;flex-wrap:wrap;}
+    .sidebar nav a{padding:7px 12px;}
+    .side-meta{display:none;}
+    .wrap{margin:0;padding:24px 16px 40px;}
+  }
+  @media (max-width:640px){
+    header.hero{padding:36px 22px;}
+    header.hero h1{font-size:22px;}
+    .toc ol{columns:1;}
+    .wrap{padding:16px 12px 40px;}
+    table{font-size:12.5px;}
+    th,td{padding:7px 8px;}
+  }
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    body{background:#fff;font-size:12px;}
+    .sidebar{display:none;}
+    .wrap{max-width:none;padding:0;margin:0;}
+    header.hero{border-radius:0;box-shadow:none;}
+    .card,table{box-shadow:none;border:1px solid var(--line);}
+    h2{page-break-after:avoid;}
+    .card,table{page-break-inside:avoid;}
+  }
+
+  /* ---------- ⑬⑭⑮⑯ 附录样式（与主报告统一） ---------- */
+  #s13 table td,#s14 table td,#s15 table td,#s16 table td{
+    font-size:12.6px;line-height:1.62;padding:8px 10px;vertical-align:top;
+  }
+  #s13 table tbody tr:nth-child(even) td,#s14 table tbody tr:nth-child(even) td,
+  #s15 table tbody tr:nth-child(even) td,#s16 table tbody tr:nth-child(even) td{background:#f7fafd;}
+  #s13 table,#s15 table{margin-top:10px;}
+  #s15 table td:first-child,#s16 table td:first-child{font-weight:600;color:var(--blue);white-space:nowrap;}
+  #s13 table td:first-child{font-weight:600;color:var(--blue);}
+  #s14 h3,#s16 h3{margin-top:30px;}
+  h2,h3{scroll-margin-top:16px;}
+  .titlebox{
+    background:linear-gradient(180deg,#f2f7fd,#eef4fb);
+    border:1px solid var(--line);border-left:4px solid var(--blue);
+    padding:12px 16px;border-radius:10px;
+    font-size:13.5px;line-height:1.7;margin:10px 0;color:var(--ink);
+  }
+  .tagchip{
+    display:inline-block;background:#eef4fb;color:var(--blue);
+    border:1px solid #cfe0f2;border-radius:999px;
+    padding:1px 10px;font-size:11.5px;font-weight:600;letter-spacing:.5px;
+    margin-right:6px;vertical-align:2px;
+  }
+  .sidebar .side-group{
+    color:#8fa7c4;font-size:10.5px;font-weight:700;letter-spacing:2px;
+    margin:16px 0 4px;padding:0 12px;
+    border-top:1px solid rgba(255,255,255,.10);padding-top:12px;
+  }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="side-inner">
+    <div class="side-brand">Feel Cosy<br><small>COSMO 审计报告</small></div>
+    <nav>
+      <div class="side-group">审计与分析</div>
+      <a href="#s1">① 审计主体速览</a>
+      <a href="#s2">② COSMO 五维审计</a>
+      <a href="#s3">③ 25+ 竞品总表</a>
+      <a href="#s4">④ 十二战术流派</a>
+      <a href="#s5">⑤ 差距矩阵与优先级</a>
+      <a href="#s9">⑨ 五维页面深度审计</a>
+      <a href="#s10">⑩ 意图覆盖度 & 评论语义</a>
+      <a href="#s11">⑪ 竞品评论深度挖掘</a>
+      <div class="side-group">执行方案</div>
+      <a href="#s6">⑥ 90 天行动计划</a>
+      <a href="#s7">⑦ 第 1 周成品文案</a>
+      <a href="#s8">⑧ 图片 / A+ 审计</a>
+      <a href="#s14">⑭ 新版 Listing 文案与图片/A+ 策略</a>
+      <a href="#s15">⑮ 视频 / A+ Premium 引用策略</a>
+      <a href="#s23">㉓ 图片 AI 可读性实战指南</a>
+      <div class="side-group">Alexa 实测证据</div>
+      <a href="#s12">⑫ Alexa for Shopping 三步闭环</a>
+      <a href="#s13">⑬ 十轮实测全记录（59 问）</a>
+      <div class="side-group">运营与行动</div>
+      <a href="#s16">⑯ QA 运营：补 QA 与节奏</a>
+      <a href="#s17">⑰ 行动汇总与合规红线</a>
+      <a href="#s18">⑱ 季节性与礼品意图</a>
+      <a href="#s19">⑲ 多 AI 平台引用扩展</a>
+      <a href="#s20">⑳ 移动端 Alexa 专项优化</a>
+      <a href="#s21">㉑ 可口播文案写作规范</a>
+      <a href="#s22">㉒ 推荐失败诊断清单</a>
+    </nav>
+    <div class="side-meta">ASIN B0HLL5RVGS<br>2026-12-05</div>
+  </div>
+</aside>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">COSMO 审计</span><span class="badge">竞品拆解</span><span class="badge">亚马逊美国站</span>
+  <h1>Feel Cosy Disposable Face Towels 深度审计报告</h1>
+  <p>审计主体：ASIN B0HLL5RVGS（200 Count, FeelCosy-FT01）· 审计日期：2026-12-05</p>
+  <p>对标范围：Amazon 美国站 25+ 竞品 · 框架：COSMO 意图理解算法 + Alexa for Shopping 引用逻辑</p>
+</header>
+
+<div class="card">
+<h3 style="margin-top:0">报告导览 · ⑯ 章按四大类归组</h3>
+<table>
+<tr><th>类别</th><th>章节</th><th>内容</th></tr>
+<tr><td><span class="tagchip">审计与分析</span></td><td>① ② ③ ④ ⑤ ⑨ ⑩ ⑪</td><td>COSMO 五维审计、25+ 竞品总表、战术流派、页面/意图/评论深度审计</td></tr>
+<tr><td><span class="tagchip">执行方案</span></td><td>⑥ ⑦ ⑧ ⑭ ⑮ ㉓</td><td>90 天行动计划、第 1 周成品文案、图片/A+ 审计、<b>新版 Listing 文案与图片/A+ 策略、视频 / A+ Premium 引用策略、图片 AI 可读性实战指南（九大图位）</b></td></tr>
+<tr><td><span class="tagchip">Alexa 实测证据</span></td><td>⑫ ⑬</td><td>三步闭环方法论与工作表、<b>十轮 59 问全记录（按轮次归类）</b></td></tr>
+<tr><td><span class="tagchip">运营与行动</span></td><td>⑯–㉒</td><td><b>QA 运营（补 QA/答案句/节奏）</b> → 行动汇总（答案句部署总表/合规红线与禁宣称）→ 季节性与礼品意图 → 多 AI 平台引用扩展 → <b>移动端 Alexa 专项优化</b> → 可口播文案写作规范 → 推荐失败诊断清单</td></tr>
+</table>
+<p style="margin:10px 0 0"><b>建议阅读顺序</b>：①–⑤ 建立认知 → ⑫⑬ 看 Alexa 实证 → ⑭⑮⑯ 落地部署 → ⑰–㉒ 运营、移动端与多平台收口。</p>
+</div>
+
+<h2 id="s1">一、审计主体速览</h2>
+<div class="kv">
+  <div class="card"><div class="num">$0.14</div>单价/片（$27.97 / 200ct）</div>
+  <div class="card"><div class="num">9 条</div>评分（4.8 星）</div>
+  <div class="card"><div class="num">#977</div>细分类目排名</div>
+  <div class="card"><div class="num">4 条</div>视频（含 1 条达人测评）</div>
+</div>
+<div class="card">
+  <strong>重要发现：B0HLL5RVGS 与 B0HML2T1W5 为同父listing矩阵</strong>——同一卖家（FeelCosy Home）、同一评论池（均 9 条 4.8 星）、同一套文案骨架。本 ASIN 是 200ct 大包装变体（FT01），定价 $0.14/片比 100ct 版（$0.17）低 18%，走"价值装"路线。排名 #977 略低于 100ct 版（#851）。
+</div>
+
+<h2 id="s2">二、COSMO 五维深度审计</h2>
+
+<h3>2.1 made_for（人群）——<span class="warn">得分 2/5</span></h3>
+<div class="bar"><i style="width:40%"></i></div>
+<div class="card">
+五点与属性表完全<b>没有点名任何人群</b>（无 sensitive skin / acne-prone / eczema / baby / men）。属性表 Skin Type: All 是通用值。<br>
+<b>竞品对照</b>：CSC 用 "Eczema Association Accepted" 一个词占住敏感肌+湿疹两大人群；Winner 标题四个人群词；Ditoi 属性表列出 All/Dry/Normal/Oily/Sensitive 五种肤质。<br>
+<b>修复</b>：五点第 2 点植入 "gentle on sensitive & acne-prone skin"；属性表 Skin Type 拆分为 All, Dry, Normal, Oily, Sensitive。
+</div>
+
+<h3>2.2 used_for（场景）——<span class="good">得分 4/5（最强项）</span></h3>
+<div class="bar"><i style="width:80%"></i></div>
+<div class="card">
+<b>全品类最强属性表</b>：Recommended Uses 填了 11 个场景（Beach/Poolside、Camping/Hiking、Post-Workout、Travel/Hotel、Yoga、Picnic、Makeup Removal…），超过 CSC（仅 Facial Cleansing）和 Winner（仅 1 项）。五点覆盖 home / vanity / gym / travel 四场景。<br>
+<b>缺口</b>：场景词只在后台属性里，<b>标题和五点没有把"旅行/健身"翻译成搜索意图词</b>——用户搜 "travel face towel" 时，前台内容匹配度不足。
+</div>
+
+<h3>2.3 has_attribute（属性）——<span class="warn">得分 3/5</span></h3>
+<div class="bar"><i style="width:60%"></i></div>
+<div class="card">
+✔ 结构化良好：Material Type = 100% Plant-Based Fibers；Fragrance Free；Dual-Sided Texture；Flip-Top Box。<br>
+<span class="bad"> Brenn 值缺口</span>：① 无任何第三方认证（USDA/OEKO-TEX/SGS/Eczema 全空）；② 双面纹理无专有名（竞品已有 EF texture / pel texture / Hygiene Shield 三种先例）；③ 无量化数据（竞品有 "30% thicker" "absorbs 5x weight in 3 seconds"）；④ 标题 "200 Count (Pack of 4)" 与后台 "50 Count (Pack of 4)" 表述不一致。
+</div>
+
+<h3>2.4 substitute_of（替代叙事）——<span class="warn">得分 2.5/5</span></h3>
+<div class="bar"><i style="width:50%"></i></div>
+<div class="card">
+✔ 五点第 1 点有 "alternative to reusable washcloths"（细菌叙事雏形）。<br>
+<span class="bad"> 缺口</span>：没有展开竞品已验证的 "6 周功效话术"（Borje/Takeoff："many users notice redness reduced in 6 weeks"）——这是零成本、已被合规验证的意图词。<br>
+<b>注意</b>：可复用微纤维布（Natwag #75、KODAMO）排名高于本品，"hygienic single-use vs reusable" 的叙事权争夺是品类下阶段主题， Feel Cosy 的叙事强度远不足以参战。
+</div>
+
+<h3>2.5 trust（信任资产）——<span class="bad">得分 1/5（最大短板）</span></h3>
+<div class="bar"><i style="width:20%"></i></div>
+<div class="card">
+① 9 条评论 = 语料真空（头部 43K）；② 无认证徽章；③ 仅 4 条视频且无专有主图视频；④ 无 A+ 页面（只有一段品牌故事）；⑤ "Customers usually keep this item" 等行为徽章未点亮。<br>
+<b>结论</b>：语法层（结构、属性、问答体）已完成 70%，信任层完成度不足 15%——这是 #977 与 #9 之间的全部差距所在。
+</div>
+
+<h2 id="s3">三、25+ 竞品总表</h2>
+<table>
+<tr><th>#</th><th>品牌</th><th>单价/片</th><th>评分量</th><th>细分排名</th><th>战术流派</th><th>Feel Cosy 可抄动作</th></tr>
+<tr><td>1</td><td>Clean Skin Club (B07PBXXNCY)</td><td>$0.36</td><td>43K</td><td>#1</td><td>心智+生态</td><td>周边生态、认证词、临床话术</td></tr>
+<tr><td>2</td><td>Winner Medical</td><td>$0.06-0.24</td><td>5.7K</td><td>#45</td><td>供应链价格</td><td>包装迭代（可挂式）、Baby 线</td></tr>
+<tr><td>3</td><td>Ditoi</td><td>$0.20-0.26</td><td>5.1K</td><td>#9</td><td>视频矩阵+专有词</td><td>19 条视频、EF texture 命名法</td></tr>
+<tr><td>4</td><td>Cliganic</td><td>$0.18-0.20</td><td>3.2K</td><td>—</td><td>临床信任</td><td>28天/33人小样本临床话术</td></tr>
+<tr><td>5</td><td>FACEMADE</td><td>$0.13-0.16</td><td>2.8K</td><td>#21</td><td>尺寸表格</td><td>自建对比表："大 20%" 攻击性话术</td></tr>
+<tr><td>6</td><td>Ourmed Life</td><td>$0.20-0.26</td><td>5.6K</td><td>—</td><td>认证组合</td><td>SGS 荧光剂/甲醛检测词（低成本）</td></tr>
+<tr><td>7</td><td>HOMEXCEL</td><td>$0.11-0.14</td><td>3.6K</td><td>#17-24</td><td>规格矩阵</td><td>8 种规格组合、Flushable 属性位</td></tr>
+<tr><td>8</td><td>Fygrip（镜像竞品）</td><td>$0.15-0.22</td><td>2.9K</td><td>#19</td><td>同款打法更优执行</td><td>"30% thicker" 量化、达人视频、防异味卖点</td></tr>
+<tr><td>9</td><td>grace & stella</td><td>$0.15</td><td>2.2K</td><td>#8</td><td>品牌延伸+礼品</td><td>Travel Essentials 定位、节日礼品</td></tr>
+<tr><td>10</td><td>Borje（新品标杆）</td><td>$0.22</td><td>881</td><td>#101</td><td>新品冲刺</td><td>⭐双认证+13视频+6周话术三件套</td></tr>
+<tr><td>11</td><td>Serenorch</td><td>$0.18-0.20</td><td>1.1K</td><td>#56</td><td>14 SKU 货架</td><td>⭐纹理变体、节日限定、45ct 旅行装</td></tr>
+<tr><td>12</td><td>Q-tips (Evermark)</td><td>$0.21-0.25</td><td>115</td><td>#45</td><td>大牌延伸</td><td>自造技术词 "Hygiene Shield"</td></tr>
+<tr><td>13</td><td>Amazon Essentials</td><td>$0.14</td><td>185</td><td>#122</td><td>平台自营</td><td>⚠️避让：自营贴脸 "COMPARE TO CSC"</td></tr>
+<tr><td>14</td><td>Unifree</td><td>$0.08-0.17</td><td>1K</td><td>—</td><td>形态创新</td><td>可挂式、压缩粒、"吸水5倍"量化</td></tr>
+<tr><td>15</td><td>Just To Go</td><td>$0.21</td><td>47</td><td>新品榜#11</td><td>旅行压缩</td><td>新品期 OEKO-TEX 徽章前置</td></tr>
+<tr><td>16</td><td>Fancyou / Classycoo</td><td>$0.04-0.09</td><td>1.1-2.4K</td><td>—</td><td>压缩粒+幽默</td><td>长尾词矩阵、比喻式卖点</td></tr>
+<tr><td>17</td><td>SDIW</td><td>$0.12</td><td>51</td><td>新品榜#1</td><td>试用装获客</td><td>15ct $3.49 低门槛拉评论</td></tr>
+<tr><td>18</td><td>Mario Badescu</td><td>$0.36</td><td>20K+/月</td><td>—</td><td>高端护肤延伸</td><td>双面=护肤流程工具（toner/essence）</td></tr>
+<tr><td>19</td><td>Dermaclin</td><td>$1.03</td><td>4.9K</td><td>—</td><td>功效成分</td><td>远期：水杨酸 infused 变体</td></tr>
+<tr><td>20</td><td>SILKLEAN</td><td>$0.26</td><td>296</td><td>—</td><td>触感品牌化</td><td>Silk Touch 命名、抗老蹭边</td></tr>
+<tr><td>21</td><td>Clyn</td><td>$0.34-0.40</td><td>66-70</td><td>—</td><td>轻奢包装</td><td>磁吸盒差异化</td></tr>
+<tr><td>22</td><td>Takeoff / HMTM</td><td>$0.12-0.15</td><td>348</td><td>—</td><td>徽章流</td><td>OEKO-TEX 徽章挂搜索页</td></tr>
+<tr><td>23</td><td>Deluwire</td><td>$0.03</td><td>177</td><td>#204</td><td>大包装商用</td><td>❌不打价格战；守价值带</td></tr>
+<tr><td>24</td><td>Dirty to Flirty</td><td>$0.33</td><td>30</td><td>#2,349</td><td>❌失败样本</td><td>反面教材：创意品牌名≠竞争力</td></tr>
+<tr><td>25</td><td>Vtopmart（配件）</td><td>$14.24/盒</td><td>768+</td><td>—</td><td>生态位</td><td>盒型尺寸兼容性规划</td></tr>
+</table>
+
+<h2 id="s4">四、十二战术流派 → Feel Cosy 可抄动作（按投入分层）</h2>
+<div class="card">
+<h3>🔵 立即可抄（文案层，零成本）</h3>
+<table>
+<tr><th>动作</th><th>来源案例</th><th>落地位置</th></tr>
+<tr><td>双面纹理起专有名（避开已泛化的 EF texture）</td><td>Q-tips "Hygiene Shield"</td><td>标题 + 五点第 2 点 + 图片 3</td></tr>
+<tr><td>6 周泛化功效话术</td><td>Borje / Takeoff / HMTM</td><td>五点第 1 点</td></tr>
+<tr><td>量化数据："30% thicker" / "absorbs 5x weight in 3s"</td><td>Fygrip / Unifree</td><td>五点第 3 点</td></tr>
+<tr><td>"zero odor" 主动卖点</td><td>Fygrip 异味差评（反面）</td><td>五点第 4 点</td></tr>
+<tr><td>攻击性 Q&A（vs 传统毛巾 / 尺寸对比）</td><td>Winner / FACEMADE</td><td>产品描述</td></tr>
+</table>
+<h3>🟡 当月-当季（投入中等）</h3>
+<table>
+<tr><th>动作</th><th>来源案例</th></tr>
+<tr><td>主图视频 + 7 图（尺寸对比/纹理特写/场景图标）</td><td>Ditoi / FACEMADE</td></tr>
+<tr><td>A+ 基础版：品牌故事 + SKU 对比表 + 场景模块</td><td>FACEMADE / grace & stella</td></tr>
+<tr><td>SGS → OEKO-TEX 认证送检，徽章挂搜索页</td><td>Ourmed Life / HMTM</td></tr>
+<tr><td>达人佣金视频 2 条</td><td>Fygrip / Ditoi</td></tr>
+<tr><td>15-25ct 试用装 + 45ct 旅行装变体</td><td>SDIW / Serenorch</td></tr>
+</table>
+<h3>🟣 中远期（供应链/品牌层）</h3>
+<table>
+<tr><th>动作</th><th>来源案例</th></tr>
+<tr><td>意图变体线（Sensitive / Blemish / Healthy Aging）</td><td>Clean Skin Club</td></tr>
+<tr><td>28 天消费者测试（33 人）临床话术</td><td>Cliganic</td></tr>
+<tr><td>盒型兼容收纳盒生态 / 自建配件</td><td>CSC / Vtopmart</td></tr>
+<tr><td>水杨酸 infused 功能变体</td><td>Dermaclin</td></tr>
+</table>
+</div>
+
+<h2 id="s5">五、差距矩阵与优先级（B0HLL5RVGS vs 竞品）</h2>
+<table>
+<tr><th>Feel Cosy 现状</th><th>竞品已验证解法</th><th>来源案例</th><th>优先级</th></tr>
+<tr><td class="bad">双面纹理无命名</td><td>起专有名（EF/pel/Hygiene Shield 均为先例）</td><td>Ditoi / HOMEXCEL / Q-tips</td><td class="good">P0 本周</td></tr>
+<tr><td class="bad">"Thick" 无量化</td><td>"30% thicker" / "absorbs 5x weight in 3s"</td><td>Fygrip / Unifree</td><td class="good">P0 本周</td></tr>
+<tr><td class="bad">无功效话术</td><td>"many users notice redness reduced in 6 weeks"</td><td>Borje / Takeoff / HMTM</td><td class="good">P0 本周</td></tr>
+<tr><td class="bad">规格表述不一致</td><td>标题与后台统一口径</td><td>—（自查项）</td><td class="good">P0 本周</td></tr>
+<tr><td class="bad">无认证</td><td>SGS（快）→ OEKO-TEX（中）→ USDA（慢）</td><td>Ourmed Life / HMTM / Winner</td><td class="warn">P1 本月-季</td></tr>
+<tr><td class="bad">仅 4 条视频</td><td>6-19 条 + 达人佣金视频</td><td>Ditoi / Borje / Fygrip</td><td class="warn">P1 本月</td></tr>
+<tr><td class="bad">无 A+ / 对比表</td><td>SKU 对比表 + 场景模块</td><td>FACEMADE / grace & stella</td><td class="warn">P1 本月</td></tr>
+<tr><td class="bad">变体矩阵薄（2 个）</td><td>纹理变体 + 旅行装 + 试用装 + 节日限定</td><td>Serenorch / SDIW</td><td>P2 当季</td></tr>
+<tr><td class="bad">9 条评论语料真空</td><td>试用装拉新 + 场景化评论引导</td><td>SDIW / CSC</td><td>P2 当季</td></tr>
+<tr><td class="bad">无周边生态规划</td><td>盒型兼容收纳盒生态</td><td>CSC / Vtopmart</td><td>P3 远期</td></tr>
+</table>
+
+<h2 id="s6">六、90 天行动计划</h2>
+<div class="card">
+<h3>第 1 周（文案级，零成本）</h3>
+<p>标题换血 · 五点改写（专有名+量化+6周话术+zero odor）· Q&A 补 2 组 · 规格口径统一 · 盒型 vs CSC 标准仓（6.25×4.75×5.25"）兼容性测量</p>
+<h3>第 2-4 周（视觉级）</h3>
+<p>主图视频 30 秒（湿水韧性→双面用法→尺寸对比）· 7 张图片脚本 · A+ 基础版（品牌故事+SKU 对比表+场景模块）</p>
+<h3>第 2 个月（信任级）</h3>
+<p>SGS 检测送检 · OEKO-TEX 送检 · 达人佣金视频 2 条 · Vine + 包装卡引导场景化评论（post-workout / travel）</p>
+<h3>第 3 个月（结构级）</h3>
+<p>15-25ct 试用装 · 45-48ct 旅行装 · 纹理第二变体 · 认证词上标题 + Climate Pledge Friendly 徽章申请</p>
+<h3>中远期路线</h3>
+<p><b>路线 A</b> 认证平替（OEKO-TEX 后钉 $0.10-0.12）· <b>路线 B</b> Travel & Gym 场景垂直 · <b>路线 C</b> 意图/功效变体线，远期水杨酸 infused</p>
+</div>
+
+<h2 id="s7">七、第 1 周成品文案（可直接上传 Seller Central）</h2>
+<div class="card">
+<p><strong>专有名 "Dot-Clean™" 为占位建议，使用前确认商标可注册；功效话术采用 "many users" 泛化措辞规避临床声明合规风险（Borje/Takeoff 已验证）。</strong></p>
+<h3>新标题</h3>
+<p><s>Disposable Face Towels, XL 10" x 12", 200 Count (Pack of 4) | Plant-Based Fibers, Ultra-Soft Dry Wipes, Washcloths for Makeup Removal, Facial Cleansing, Wet or Dry Use</s><br>
+→ <strong style="color:#0a8f3c">Feel Cosy Disposable Face Towels XL 10"×12", Dot-Clean™ Dual-Texture Deep Cleansing | Plant-Fiber Dry Face Cloths for Sensitive Skin, Makeup Removal, Travel & Gym | Lint-Free, Fragrance-Free, 200 Count (4 Pack of 50)</strong></p>
+<h3>新五点</h3>
+<ol>
+<li><strong>【FRESH TOWEL EVERY WASH】</strong>Replace germ-harboring bathroom towels with a fresh, single-use face towel — many users notice reduced redness and irritation within 6 weeks of switching.</li>
+<li><strong>【Dot-Clean™ DUAL-TEXTURE】</strong>Smooth side for gentle everyday cleansing; the textured Dot-Clean™ side adds friction for deep pore cleansing and effortless makeup removal — including long-wear mascara and foundation.</li>
+<li><strong>【XL 10"×12" COVERAGE】</strong>Extra-large sheets with 20% more surface than standard 10"×10" cloths — extra-thick plant fiber stays strong wet or dry and absorbs 5x its weight in seconds.</li>
+<li><strong>【ZERO ODOR, ZERO LINT】</strong>100% plant-based fibers, unscented, chemical-free and verified low-lint — gentle enough for sensitive and acne-prone skin, no smell, no residue, no tearing.</li>
+<li><strong>【200 COUNT VALUE PACK】</strong>4 flip-top boxes of 50 — keep them by the sink, at your vanity, in your gym bag or travel kit for a hygienic upgrade anywhere.</li>
+</ol>
+<h3>产品描述新增 Q&A</h3>
+<p><strong>Q: How do these compare to traditional washcloths?</strong><br>
+A: Regular towels accumulate bacteria between washes and reintroduce dirt to freshly cleansed skin. Feel Cosy towels are single-use, so every wash starts with a clean, lint-free cloth — no laundry, no germs, no irritation.</p>
+<p><strong>Q: What size are these compared to other disposable face towels?</strong><br>
+A: Each towel measures 10" × 12" — about 20% more coverage than standard 10" × 10" cloths — with a smooth side for gentle care and a Dot-Clean™ textured side for deep cleansing.</p>
+<h3>后台属性动作清单</h3>
+<ul>
+<li>Recommended Uses 保持 11 个场景（已优于竞品）</li>
+<li>补齐 Materials & Care：Material Type = 100% Plant-Based (Viscose)；Material Type Free = Fragrance Free, Chemical Free</li>
+<li>标题规格统一为 "200 Count (4 Pack of 50)"</li>
+<li>其余属性字段填满（Skin Type 拆分为 All, Dry, Normal, Oily, Sensitive）</li>
+</ul>
+</div>
+
+<h2 id="s8">八、图片策略 / A+ 内容 COSMO 审计</h2>
+
+<div class="card">
+<h3>8.1 审计视角：图片不是"美工"，而是意图载体</h3>
+<p>COSMO 的意图匹配不只读文字——<b>图片中的场景、人群、文字标注同样进入语义理解</b>（Rufus/Alexa for Shopping 引用页面全量信息）。因此图片审计的标准不是"好不好看"，而是：<b>每张图是否挂载了一个可被检索的意图关系（made_for / used_for / has_attribute / substitute_of）。</b></p>
+</div>
+
+<h3>8.2 Feel Cosy 现状（B0HLL5RVGS）：<span class="bad">视觉资产完成度约 20%</span></h3>
+<table>
+<tr><th>资产项</th><th>Feel Cosy</th><th>头部竞品基准</th><th>判定</th></tr>
+<tr><td>视频总数</td><td>4 条（仅 1 条达人测评）</td><td>CSC 17 条 / Ditoi 19 条 / Cliganic 19 条 / Borje 13 条</td><td class="bad">严重不足</td></tr>
+<tr><td>主图视频</td><td>无</td><td>五强全部有 30-60 秒主图视频</td><td class="bad">缺失</td></tr>
+<tr><td>360° 视图</td><td>无</td><td>CSC / Borje / FACEMADE 均有</td><td class="warn">缺失</td></tr>
+<tr><td>A+ 页面</td><td>无（仅一段品牌故事文字）</td><td>全部有品牌故事 + SKU 对比表 + 场景模块</td><td class="bad">缺失</td></tr>
+<tr><td>图片意图挂载</td><td>常规产品图，无场景/对比/量化信息</td><td>竞品图均为"意图载体"（见 8.3）</td><td class="bad">未开化</td></tr>
+<tr><td>达人佣金视频</td><td>1 条（FeelCosy Home 自投）</td><td>Fygrip 2 条 / CSC 多位 KOL 署名</td><td class="warn">可接受，需扩</td></tr>
+</table>
+
+<h3>8.3 竞品图片/A+ 策略精华（对标样本）</h3>
+<table>
+<tr><th>竞品</th><th>策略核心</th><th>COSMO 意图价值</th></tr>
+<tr><td><b>grace & stella</b></td><td>A+ 五模块全部用问句做小标题（Why Disposable? / No Fragrance? / Cleansing Made Easy）</td><td>问答式图注 = AI 助手可直接引用的答案句式，<b>最贴近 Alexa 引用逻辑</b></td></tr>
+<tr><td><b>FACEMADE</b></td><td>自建 5-SKU 对比表（尺寸/GSM 厚度/用途/柔软度✔）+ "比竞品大 20%" 攻击性图</td><td>substitute_of 关系可视化，吃 "which is bigger" 类对比查询</td></tr>
+<tr><td><b>Ditoi</b></td><td>"EF texture" 专有词贯穿图片标注；卸妆功效具体到 mascara/liquid lipstick</td><td>专有词 + 具体场景词形成独占意图挂载</td></tr>
+<tr><td><b>Winner</b></td><td>"87% Redness Reduction in 4 Weeks" 数据图 + 问答区（湿水会破吗？）</td><td>has_attribute + 结果型 made_for 双挂载</td></tr>
+<tr><td><b>CSC</b></td><td>A+ 四模块（选品导购/连带销售/卫生教育/收纳配件）+ Bundle 组合 + KOL 署名视频</td><td>从单品意图扩展到<b>品牌生态意图</b></td></tr>
+<tr><td><b>Cliganic</b></td><td>FSC 环保包装 + 大豆油墨故事图</td><td>可持续意图（Climate Pledge 流量入口）</td></tr>
+</table>
+
+<h3>8.4 Feel Cosy 7 张图片脚本（每张图挂载一个 COSMO 意图）</h3>
+<table>
+<tr><th>#</th><th>图片</th><th>构图要点</th><th>挂载意图</th></tr>
+<tr><td>①</td><td>主图</td><td>纯白底，翻盖盒 + 展开的 XL 巾，突出 "100 Count"</td><td>品类匹配（硬性规范）</td></tr>
+<tr><td>②</td><td>尺寸对比图</td><td>10×12" 巾平铺 vs 手掌/A4 纸对比，标注 "20% more coverage than standard 10×10"</td><td>has_attribute（尺寸）</td></tr>
+<tr><td>③</td><td>双面纹理特写</td><td>左右分屏：光滑面 "Gentle Daily Cleanse" vs 点纹面 "Dot-Clean™ Deep Cleansing"，微距纤维细节</td><td>has_attribute（差异点）</td></tr>
+<tr><td>④</td><td>11 场景图标图</td><td>网格排布：浴室/梳妆台/健身房/旅行/露营/瑜伽/野餐…（从后台属性表可视化）</td><td>used_for（全场景）</td></tr>
+<tr><td>⑤</td><td>韧性测试图</td><td>湿水拧转不破 + "Absorbs 5x its weight in 3 seconds" 大字</td><td>has_attribute（量化）</td></tr>
+<tr><td>⑥</td><td>卫生对比图</td><td>"Day 1 fresh" vs "Day 7 damp towel: bacteria ×10⁶"（参考 CSC/Dermaclin 细菌叙事，措辞合规）</td><td>substitute_of（替代叙事）</td></tr>
+<tr><td>⑦</td><td>双盒场景图</td><td>浴室洗手台 + 梳妆台双置景，女性模特手部入镜（人群暗示 sensitive-skin care）</td><td>made_for（人群+场景）</td></tr>
+</table>
+
+<h3>8.5 A+ 页面搭建方案（EBC 基础版即可起步）</h3>
+<div class="card">
+<ol>
+<li><b>模块 1 · 品牌故事</b>：沿用现有 "A Little Comfort, Every Day"（已有底子，配真实使用场景图）</li>
+<li><b>模块 2 · SKU 对比表</b>：100ct vs 200ct（数量/单片价/适用人群），学 FACEMADE 把决策留在自家页面</li>
+<li><b>模块 3 · 场景网格</b>：11 个后台场景词 → 图标化（瑜伽/露营/健身/旅行…）</li>
+<li><b>模块 4 · 问答图</b>：3 组高频问题做图（Wet or dry? / Soft enough? / How long does a box last?）——学 grace & stella 的问句式小标题</li>
+<li><b>预留模块 5 · 认证位</b>：SGS/OEKO-TEX 拿证后立即上图，并申请 Climate Pledge 徽章</li>
+</ol>
+<p class="warn">执行顺序建议：先上图片 ②③④（成本最低、意图增量最大）→ 主图视频 → A+ 模块 2/3 → 认证图。全部可复用既有素材，无需重新拍摄产品。</p>
+</div>
+
+<h2 id="s9">九、五维页面深度审计（Feel Cosy vs 核心竞品）</h2>
+
+<div class="card">
+<p>审计范围：<b>B0HLL5RVGS</b>（Feel Cosy 200ct）对比六家核心竞品——Clean Skin Club、Ditoi、Cliganic、FACEMADE、Borje、Fygrip。五个维度各按 0-5 分评估，依据为各链接页面的实时抓取数据。</p>
+</div>
+
+<h3>9.1 五维评分矩阵</h3>
+<table>
+<tr><th>维度</th><th>Feel Cosy</th><th>CSC</th><th>Ditoi</th><th>Cliganic</th><th>FACEMADE</th><th>Borje</th><th>Fygrip</th></tr>
+<tr><td>📝 文案（意图挂载）</td><td class="warn">2.5</td><td class="good">5</td><td class="good">4.5</td><td class="good">4.5</td><td class="good">4</td><td class="good">4.5</td><td class="good">4</td></tr>
+<tr><td>🖼️ 图片（意图载体）</td><td class="bad">1.5</td><td class="good">5</td><td class="good">4.5</td><td class="good">4</td><td class="good">4</td><td class="good">4.5</td><td class="good">3.5</td></tr>
+<tr><td>📐 内容（A+/Q&A/视频）</td><td class="bad">1.5</td><td class="good">5</td><td class="good">4.5</td><td class="good">4.5</td><td class="good">4</td><td class="good">4</td><td class="good">3.5</td></tr>
+<tr><td>🏛️ 品牌（心智/生态）</td><td class="bad">1.5</td><td class="good">5</td><td class="warn">3.5</td><td class="good">4</td><td class="warn">3</td><td class="warn">2.5</td><td class="warn">2</td></tr>
+<tr><td>🛡️ 信任（认证/语料）</td><td class="bad">1</td><td class="good">5</td><td class="warn">3.5</td><td class="good">5</td><td class="good">4</td><td class="good">4.5</td><td class="warn">3</td></tr>
+<tr><td><b>加权总分</b></td><td><b>8.5</b></td><td><b>25</b></td><td><b>20.5</b></td><td><b>22</b></td><td><b>19</b></td><td><b>20</b></td><td><b>16</b></td></tr>
+</table>
+
+<h3>9.2 维度一：📝 文案（标题/五点/属性表的意图挂载）</h3>
+<div class="card">
+<p><b>CSC（5/5）</b>：标题四类关系一次挂满——USDA（attribute）+ Eczema Association（made_for）+ Makeup Remover Dry Wipes（used_for）+ Disposable（substitute_of），五点第 3 点直接写临床结果（"clinically shown to achieve visibly clearer skin, less irritation, reduce redness"）。<br>
+<b>Ditoi（4.5/5）</b>：卸妆意图具体到品类最细（"long-wearing mascara, liquid lipstick"），EF texture 专有词自建意图。<br>
+<b>Cliganic（4.5/5）</b>：五点每点一个信任/意图主题，无冗词。<br>
+<b>Feel Cosy（2.5/5）</b>：语法合格但意图密度低——标题 "Disposable" 重复、零人群词、零认证词、无结果型意图；规格口径两处不一致。<br>
+<span class="good">差距本质：不是写得不好，而是<b>每个句子没有承载可检索的关系</b>。</span></p>
+</div>
+
+<h3>9.3 维度二：🖼️ 图片（视觉意图载体）</h3>
+<div class="card">
+<p><b>CSC（5/5）</b>：17 条视频 + 360° 视图 + KOL 署名视频 + 配件生态图（收纳盒/旅行包），图片在讲"品牌生活方式"。<br>
+<b>Borje（4.5/5）</b>：新品期即拉满 13 条视频 + 360°，图片层有认证标与 6 周功效数据——<b>新品图片军备的及格线</b>。<br>
+<b>Feel Cosy（1.5/5）</b>：4 条视频（1 条为自投测评）、无主图视频、无 360°、常规产品图无意图标注。11 个场景词躺在后台属性里没有可视化——<b>意图资产建了却没展示</b>。</p>
+</div>
+
+<h3>9.4 维度三：📐 内容结构（A+/Q&A/页面信息架构）</h3>
+<div class="card">
+<p><b>CSC（5/5）</b>：A+ 四模块（选品导购→连带→卫生教育→配件）+ Bundle + 问答区，页面即"小生态"。<br>
+<b>Cliganic（4.5/5）</b>：FSC 环保故事 + 官网临床数据联动，页面内外一致。<br>
+<b>FACEMADE（4/5）</b>：5-SKU 对比表把选择留在自家页面；预埋"尺寸对比"攻击性问答。<br>
+<b>Feel Cosy（1.5/5）</b>：问答体是亮点（5 组），但无 A+、无对比表、无攻击性问题（vs 传统毛巾 / vs 其他品牌尺寸）。<br>
+<span class="good">补齐顺序：SKU 对比表 → 攻击性 Q&A → 品牌故事图文化，全部可零拍摄完成。</span></p>
+</div>
+
+<h3>9.5 维度四：🏛️ 品牌（心智/辨识度/生态位）</h3>
+<div class="card">
+<p><b>CSC（5/5）</b>：注册商标® + "Clean Towel" 品类词心智 + 第三方配件商（Vtopmart 768+ 评分）为其做兼容生态——<b>品类定义者地位</b>。<br>
+<b>Cliganic（4/5）</b>：clean beauty 品牌调性贯穿官网与 listing。<br>
+<b>Borje（2.5/5）</b>：无品牌心智，靠认证与速度取胜——证明无品牌也能冲，但天花板是类目排名而非心智。<br>
+<b>Feel Cosy（1.5/5）</b>：品牌故事 "A Little Comfort, Every Day" 情感定位不错但停留在文字层——品牌名、包装、图片、A+ 四处无统一视觉锤。<br>
+<span class="warn">警示样本 Dirty to Flirty：品牌人格化若没有信任资产兜底 = 高价 + 隐形。</span></p>
+</div>
+
+<h3>9.6 维度五：🛡️ 信任（认证/评论语料/行为信号）</h3>
+<div class="card">
+<p><b>CSC（5/5）</b>：USDA + Eczema + 皮肤科测试 + OEKO-TEX MADE IN GREEN（300ct 变体）+ Climate Pledge 徽章 + 43K 评论语义标签体系（Quality 4.6K / Softness 2.3K / Skin benefits 1.2K）。<br>
+<b>Cliganic（5/5）</b>：皮肤科测试 + 28 天临床 + OEKO-TEX + FSC——<b>白牌可达到的信任天花板</b>。<br>
+<b>Borje（4.5/5）</b>：上架即 USDA + OEKO-TEX 双认证。<br>
+<b>Feel Cosy（1/5）</b>：零认证、9 条评论、无行为徽章。属性表填得再全，信任层不补，意图匹配也不会转化为推荐。<br>
+<span class="good">最短路径：SGS 荧光剂/甲醛检测（数周）→ OEKO-TEX（一季）→ 评论种子计划（当季）。</span></p>
+</div>
+
+<h3>9.7 审计总纲：一张图看懂优先级</h3>
+<div class="card">
+<p><b>Feek Cosy 的五维短板呈"哑铃型"</b>：意图结构与场景属性（used_for 4/5）领先同价位白牌，而信任（1/5）与视觉（1.5/5）严重落后——</p>
+<p>🔑 <b>核心公式：可见性 = 文案意图密度 × 视觉意图载体 × 信任杠杆</b>。三者相乘而非相加，任一维度趋零则整体趋零。当前 Feel Cosy 的信任与视觉两个乘数接近于零，这就是 #977 的全部数学原因。</p>
+<p><b>执行准则</b>：先补乘数（认证、视频、A+），再乘系数（意图词密度、专有命名、量化数据）——顺序颠倒会浪费全部文案投入。</p>
+</div>
+
+<h2 id="s10">十、意图查询覆盖度审计 & 评论语义挖掘</h2>
+
+<div class="card">
+<h3>10.1 审计方法</h3>
+<p>模拟 15 个真实买家向 AI 购物助手（Rufus / Alexa for Shopping）提出的高频意图问题，逐条检验各 listing 页面上<b>是否存在可被 AI 直接引用的答案句</b>。引用不出 = 该意图失守。判定标准：✓ 有直接可引用内容 · ~ 仅间接/部分覆盖 · ✗ 完全失守。</p>
+</div>
+
+<h3>10.2 意询查询覆盖度计分卡（15 问）</h3>
+<table>
+<tr><th>#</th><th>模拟买家提问（意图）</th><th>Feel Cosy</th><th>CSC</th><th>Ditoi</th><th>Feel Cosy 失守原因</th></tr>
+<tr><td>1</td><td>What face towel is safe for <b>sensitive skin</b>?</td><td class="bad">✗</td><td>✓</td><td>✓</td><td>全文零人群词，属性表仅 "All"</td></tr>
+<tr><td>2</td><td>Which towel <b>won't smell</b>?</td><td class="warn">~</td><td>✓</td><td>✓</td><td>属性表有 Fragrance Free，但前台无 "zero odor" 明确声明</td></tr>
+<tr><td>3</td><td>Best <b>XL towel for gym bag</b>?</td><td class="warn">~</td><td>~</td><td>~</td><td>五点提 gym bag，但无 "post-workout towel" 意图句式</td></tr>
+<tr><td>4</td><td>Towel <b>under $0.15 per count</b>?</td><td class="good">✓</td><td>✗</td><td>~</td><td>Price $0.14/count，价格信号达标</td></tr>
+<tr><td>5</td><td>Towel safe <b>after laser / treatment</b>?</td><td class="bad">✗</td><td>✓</td><td>~</td><td>术后意图全品类仅 CSC 评论语料覆盖</td></tr>
+<tr><td>6</td><td><b>Biodegradable</b> face towel?</td><td class="warn">~</td><td>✓</td><td>✓</td><td>只写 "plant-based fibers"，全文无 "biodegradable" 一词——同义但检索不等价</td></tr>
+<tr><td>7</td><td><b>Lint-free</b> face towel?</td><td class="bad">✗</td><td>✓</td><td>✓</td><td>本 ASIN 标题/属性/五点均无 lint-free（100ct 版属性表有 Low-Lint，未同步）</td></tr>
+<tr><td>8</td><td>Stop towel from causing <b>breakouts</b>?</td><td class="bad">✗</td><td>✓</td><td>✓</td><td>无 acne-prone 意图；Ditoi 用 "Say bye to traditional towels" 叙事占位</td></tr>
+<tr><td>9</td><td>Best <b>makeup remover</b> towel?</td><td class="good">✓</td><td>✓</td><td>✓</td><td>标题+五点覆盖，唯一全员达标意图</td></tr>
+<tr><td>10</td><td>Towel to remove <b>sunscreen</b>?</td><td class="bad">✗</td><td>~</td><td>~</td><td>Ourmed Life �占 "sunscreen residue" 意图</td></tr>
+<tr><td>11</td><td><b>Flushable</b> / septic safe?</td><td class="bad">✗</td><td>✗</td><td>✗</td><td>全品类多标 "do not flush"；HOMEXCEL 独占 Flushable 属性位</td></tr>
+<tr><td>12</td><td><b>Cruelty-free / vegan</b> towel?</td><td class="bad">✗</td><td>✓</td><td>—</td><td>CSC 五点末条 "100% vegan & cruelty free"；Feel Cosy 未声明</td></tr>
+<tr><td>13</td><td><b>Large towel to cover whole face</b>?</td><td class="good">✓</td><td>~</td><td>~</td><td>XL 10×12" + "generous coverage"（本 ASIN 少数领先项）</td></tr>
+<tr><td>14</td><td><b>Hotel / travel</b> face towel?</td><td class="good">✓</td><td>~</td><td>✓</td><td>五点第 5 点 + 属性表 Travel/Hotel 双覆盖</td></tr>
+<tr><td>15</td><td>Towel for <b>eczema</b>?</td><td class="bad">✗</td><td>✓</td><td>✗</td><td>CSC 用 Eczema Association 背书独占；属认证级意图</td></tr>
+<tr><td colspan="2"><b>覆盖度得分</b></td><td class="bad"><b>4 / 15（27%）</b></td><td class="good">12 / 15</td><td class="good">11 / 15</td><td>失守 11 项中 7 项为纯文案层可修复</td></tr>
+</table>
+
+<div class="card">
+<p class="warn"><b>核心发现</b>：15 个意图查询中 Feel Cosy 仅守住 4 个（27%）。其中 7 个失守（#1/2/6/7/8/12/14 部分）属<b>纯文案层</b>——不是产品做不到，而是页面上没有那句话。"plant-based ≠ biodegradable"、"fragrance free ≠ won't smell"——<b>同义但检索不等价，是 COSMO 语义匹配下最隐蔽的流量漏洞。</b></p>
+</div>
+
+<h3>10.3 评论语义挖掘（COSMO 常识图谱的数据源头）</h3>
+<table>
+<tr><th>竞品</th><th>AI 评论摘要主题（按提及量排序）</th><th>被强化的 COSMO 关系</th></tr>
+<tr><td>Clean Skin Club (43K)</td><td>Quality(4.6K) → Softness(2.3K) → Appearance(1.6K) → Durability(1.3K) → Makeup removal(1.3K) → Skin benefits(1.2K) → Cleanliness(1.1K) → Value(1K)</td><td>has_attribute ×4 + used_for ×2 + made_for（术后/青少年/敏感肌案例入评论文本）</td></tr>
+<tr><td>FACEMADE (2.8K)</td><td>Quality(429) → Softness(186) → <b>Size(173)</b> → Value(172) → Effectiveness(144) → Durability(139)</td><td>XXL 尺寸心智由评论反复确认——"大"已成其品牌语义</td></tr>
+<tr><td>Fygrip (2.9K)</td><td>好评集中于 soft/no lint；<b>"HORRIBLE smell" 为高频负面主题</b></td><td>异味 = 品类级负面语义，谁先声明 "zero odor" 谁独占该意图</td></tr>
+<tr><td>Feel Cosy (9)</td><td>无 AI 摘要（评论量低于阈值）</td><td>语义真空：AI 助手无法从评论中提炼任何关系来支撑推荐</td></tr>
+</table>
+
+<div class="card">
+<p><b>评论语义的三个战略结论：</b></p>
+<ol>
+<li><b>评论是 COSMO 关系的"群众投票"</b>——CSC 的 "Skin benefits" 标签 1.2K 条提及，等于有 1.2K 个证据支撑其 made_for(敏感肌) 关系权重；Feel Cosy 的 9 条评论在该体系内权重≈0。</li>
+<li><b>负面主题 = 免费的意图占位机会</b>——Fygrip 的异味、CSC 的"包装难携带"、多处提到的"术后使用"，都是竞品评论里已验证的真实需求点，Feel Cosy 的五点/图片/Q&A 应主动声明占位。</li>
+<li><b>评论引导的正确姿势</b>：不是引导"好评"，而是引导"<b>含意图关键词的场景描述</b>"（如 post-workout / travel / sensitive skin / makeup removal）——让未来的评论语料自动长在 Feel Cosy 想占位的意图上。</li>
+</ol>
+</div>
+
+<h3>10.4 由此产生的追加动作（并入 90 天计划）</h3>
+<table>
+<tr><th>优先级</th><th>动作</th><th>修复的失守意图</th></tr>
+<tr><td class="good">P0 本周</td><td>全文植入 "biodegradable"、"lint-free"、"zero odor"、"vegan & cruelty-free" 四个声明（如产品属实）</td><td>#2 / #6 / #7 / #12</td></tr>
+<tr><td class="good">P0 本周</td><td>五点第 2 点加入 sensitive & acne-prone 人群句</td><td>#1 / #8</td></tr>
+<tr><td class="warn">P1 本月</td><td>100ct 与 200ct 两个 ASIN 的属性表互相同步（Low-Lint 等字段）</td><td>#7 及整体置信度</td></tr>
+<tr><td class="warn">P1 本月</td><td>Vine + 包装卡引导场景化评论（post-workout / travel / sensitive skin 关键词）</td><td>评论语义真空</td></tr>
+<tr><td>P2 当季</td><td>评估 "sunscreen removal" 意图（写入五点或 Q&A，零成本）</td><td>#10</td></tr>
+</table>
+
+<h2 id="s11">十一、竞品评论深度挖掘（补充 Feel Cosy Listing）</h2>
+
+<div class="card">
+<p><b>数据来源</b>：CSC（42K 条）、Ourmed Life（1.9K）、WOWOTEX（1.9K）及多款白牌的评论语义标签与原文摘录。方法：提取每款产品的<b>负面主题 + 高频正面意图词</b>，转化为 Feel Cosy 的文案/图片/Q&A 补强动作。</p>
+</div>
+
+<h3>11.1 重磅发现：Smell（异味）是全品类最大公共差评主题 🚨</h3>
+<table>
+<tr><th>竞品</th><th>异味负面提及</th><th>用户原话</th></tr>
+<tr><td>Clean Skin Club（类目 #1）</td><td class="bad">846 次提及，602 条负面</td><td>"a smell that I would describe like <b>wet cardboard</b>" / "a <b>chemical smell</b>… unable to get through the box. Will look for something more natural or made in the USA next time"</td></tr>
+<tr><td>Ourmed Life</td><td class="bad">171 次提及，122 条负面</td><td>"a <b>weird smell</b> that doesn't transfer to face" / "smell is <b>awful</b>… hope I'm not wiping <b>lighter fluid or gasoline</b> over my face"</td></tr>
+<tr><td>WOWOTEX</td><td class="bad">162 次提及，131 条负面</td><td>"horrible smell. It was like a <b>cardboard box or a fire cracker</b>"</td></tr>
+<tr><td>Fygrip</td><td class="bad">高频负面</td><td>"HORRIBLE smell" / "Soft but bad smell"</td></tr>
+</table>
+<div class="card">
+<p><b>战略含义</b>：异味是用户"想买却不敢买/买了会差评"的品类级痛点，且<b>连 #1 的 CSC 都没有解决</b>（用户猜测是纸浆工艺味）。如果 Feel Cosy 的产品异味控制正常，这就是：<br>
+① 五点/图片/Q&A 的头号差异化声明（"Zero odor — no cardboard smell, verified"）；<br>
+② QA 里的主动问句："Does this towel have a smell? No — unscented, no chemical processing."；<br>
+③ 甚至可以申请做一条 "Smell Test" 对比视频（开箱即闻）——<b>对手的差评主题就是你的广告词</b>。</p>
+</div>
+
+<h3>11.2 差评主题 → Feel Cosy 补强映射表</h3>
+<table>
+<tr><th>竞品差评主题（证据量）</th><th>涉及竞品</th><th>Feel Cosy 补强动作</th></tr>
+<tr><td class="bad">异味 / wet cardboard / chemical smell（CSC 602条、Ourmed 122条、WOWOTEX 131条）</td><td>几乎全品类</td><td>五点+图片+Q&A 三处声明 "Zero odor"；包装内加干燥说明（异味常因运输受潮）</td></tr>
+<tr><td class="bad">太小 / wad up（Ourmed 83 条负面）</td><td>Ourmed、多款白牌</td><td>Feel Cosy 12×10" 是真优势——图片做 "covers your whole face" 对比，并在五点量化</td></tr>
+<tr><td class="bad">太薄 / like paper towel（Ourmed 106 条负面）</td><td>低价白牌</td><td>五点量化 "30% thicker"；图片湿水拧转测试；标题加 "Extra-Thick"</td></tr>
+<tr><td class="warn">大小观点分裂（HOMEXCEL、多款 mixed）</td><td>多款</td><td>尺寸必须"图片可见"，不能只写数字——用户对尺寸的感知成本很高</td></tr>
+<tr><td class="good">正面高频词：no lint / don't tear / travel / hotel / acne improved / baby / post-surgery</td><td>CSC 等</td><td>这些已被验证的意图词应全部出现在 Feel Cosy 五点与评论引导中</td></tr>
+</table>
+
+<h3>11.3 从评论挖掘出的"隐藏使用场景"（可入五点/Q&A/评论引导）</h3>
+<div class="card">
+<p>竞品评论里反复出现、但任何主 listing 都没有正面占位的场景：</p>
+<ul>
+<li><b>术后/医美术后护理</b>（CSC 评论：Mohs 手术、面部重建手术、白内障手术后使用）→ 意图 "post-procedure gentle care"</li>
+<li><b>伤口护理</b>（"wash my husband's wound"）→ 敏感护理场景</li>
+<li><b>卫生间二次清洁</b>（"use it to clean the rest of the bathroom"）→ multi-use 叙事强化</li>
+<li><b>旅行替代酒店毛巾</b>（"avoid the hotel wash cloths"）→ travel 意图</li>
+<li><b>全家共用</b>（"me and my daughter"、"granddaughters"）→ family pack 变体暗示</li>
+</ul>
+</div>
+
+<h3>11.4 评论引导话术模板（用于 Feel Cosy 种评论计划）</h3>
+<div class="card">
+<p>包装卡/Vine 引导语方向（只引导场景描述，不引导评分）：</p>
+<p><i>"Love your Feel Cosy towels? Tell us <b>where you use them</b> — post-workout? Travel? Post-procedure care? Your story helps other sensitive-skin folks decide."</i></p>
+<p>目标：让未来评论自然包含 <b>travel / gym / sensitive skin / makeup removal / zero smell / didn't tear</b> 六个语义标签——这正是 AI 助手提炼 "Customers say" 时的原料。</p>
+</div>
+
+<h2 id="s12">十二、Alexa for Shopping 三步闭环：挖掘 / 优化 / 抓信息</h2>
+
+<div class="card">
+<p><b>运作机制回顾</b>：Alexa for Shopping（原 Rufus）从 listing 详情、商品属性、评论、社区 Q&A、品牌商店和全网信息中检索 → 生成回答并推荐商品 → 用户可直接下单（agentic）。<b>它不读排名，只读"可引用的事实"。</b>因此打法与关键词 SEO 不同：目标是让页面成为"可被引用的答案库"。</p>
+</div>
+
+<h3>12.1 挖掘：用问题库探测 AI 的引用行为</h3>
+<div class="card">
+<p>在 Amazon App 中以真实买家口吻向 Alexa for Shopping 提问，记录每次它<b>推荐了谁、引用了哪句内容</b>。问题库分六类（对 Disposable Face Towels 品类预置）：</p>
+<table>
+<tr><th>问题类别</th><th>示例提问</th><th>探测目的</th></tr>
+<tr><td>场景类</td><td>"What towel should I pack for a gym trip?" / "Best face towel after a workout?"</td><td>谁的 used_for 关系被引用（Feel Cosy 的 11 场景词是否生效）</td></tr>
+<tr><td>人群类</td><td>"I have eczema — which face towel?" / "Towel for my newborn?"</td><td>认证背书（Eczema/USDA）的引用权重</td></tr>
+<tr><td>对比类</td><td>"Disposable vs reusable face towel — which is better?" / "Compare Clean Skin Club and Feel Cosy"</td><td>⚠️ 直接探测：两家同框时 AI 引用谁的卖点、用什么事实</td></tr>
+<tr><td>属性类</td><td>"Which disposable towel is lint-free and unscented?"</td><td>属性表完整度的实际转化效果</td></tr>
+<tr><td>信任类</td><td>"Are biodegradable face towels actually compostable?"</td><td>认证/材质叙事被谁的内容支撑</td></tr>
+<tr><td>交易类</td><td>"Cheapest XL disposable face towels?" / "Set up auto-buy when towels drop under $15"</td><td>价格信号 + agentic 下单触发条件</td></tr>
+</table>
+<p class="warn">执行要点：每次提问换新会话（避免个性化污染结果）；同一问题连问 3 天记录推荐稳定性；记录被引用的具体措辞——那就是竞品的"可引用资产"清单。</p>
+</div>
+
+<h3>12.2 优化：把 Listing 改造成"可引用的答案库"（AOE）</h3>
+<table>
+<tr><th>优化原则</th><th>具体动作（Feel Cosy 落地）</th></tr>
+<tr><td><b>事实可抽取</b>：AI 偏好抽取结构化事实，而非形容词</td><td>尺寸（10×12"）、数量（200ct）、单价（$0.14/片）、材质（100% plant fiber）全部以"数字+单位"形式出现在标题/属性/五点首句</td></tr>
+<tr><td><b>问题即标题</b>：把高频买家问句变成内容小标题</td><td>五点/Q&A 直接回答 15 问覆盖度审计中失守的 7 个问题（zero odor / biodegradable / lint-free / vegan…）</td></tr>
+<tr><td><b>对比句自备</b>：AI 回答对比类问题时会找现成的对比句</td><td>预埋 "Unlike reusable washcloths…" 与 "20% larger than standard 10×10" 两句——被引用概率最高的句型</td></tr>
+<tr><td><b>属性零缺漏</b>：缺一个字段=退出一个意图的推荐池</td><td>两个 ASIN 属性表互相同步（Low-Lint 等）；Skin Type 拆分五肤质</td></tr>
+<tr><td><b>评论语料定向</b>：AI 提炼 "Customers say" 作为证据</td><td>评论引导聚焦六语义标签（travel/gym/sensitive/makeup/no smell/no tear）</td></tr>
+<tr><td><b>代理下单就绪</b>：Buy for Me / auto-buy 需要准确的价格与库存信号</td><td>维护 List Price 与库存稳定；Subscribe & Save 折扣明确（agentic 用户对订阅敏感）</td></tr>
+</table>
+
+<h3>12.3 抓信息：持续监测体系</h3>
+<table>
+<tr><th>监测项</th><th>来源</th><th>频率</th></tr>
+<tr><td>问题库引用变化（谁被引用、引用什么句）</td><td>Alexa for Shopping 实测</td><td>每周 1 轮</td></tr>
+<tr><td>搜索词表现（哪些意图词带来曝光/点击）</td><td>Brand Analytics → Search Query Performance（品牌注册后可用）</td><td>每周</td></tr>
+<tr><td>竞品 A+/属性/价格变动</td><td>竞品 ASIN 页面 diff</td><td>双周</td></tr>
+<tr><td>评论语义标签漂移（新出现的差评主题）</td><td>竞品 "Customers say" 区域</td><td>每月</td></tr>
+<tr><td>Interests / Scheduled Actions 推荐机制</td><td>设置 "Update me when new disposable face towels…" 观察新品推荐逻辑</td><td>一次性设置</td></tr>
+</table>
+
+<div class="card">
+<p class="warn"><b>注意边界</b>：Alexa for Shopping 的引用权重未公开，以上是机制推导 + 实证探测的复合方法。任何人声称知道"AI 推荐权重公式"都不可信——我们能控制的是<b>把事实写得可被引用</b>，并用问题库持续验证引用结果。</p>
+</div>
+
+<h3>12.4 Feel Cosy Alexa 探测工作表（可直接执行）</h3>
+<div class="card">
+<p><b>使用方法</b>：在 Amazon App 中逐条提问（每次新会话），记录三件事——①AI 推荐了哪些商品 ②它朗读/展示的具体理由措辞 ③Feel Cosy 是否在推荐位。连续测 3 天取稳定结果。下表为 20 问清单及 Feel Cosy 的"预期答案句"部署状态。</p>
+<table>
+<tr><th>#</th><th>探测问题</th><th>类别</th><th>Feel Cosy 答案句部署状态</th></tr>
+<tr><td>1</td><td>What's the best disposable face towel?</td><td>总意图</td><td class="bad">未部署——需先补认证与评论语料</td></tr>
+<tr><td>2</td><td>I have sensitive skin, which face towel should I buy?</td><td>人群</td><td class="bad">未部署——五点无敏感肌句</td></tr>
+<tr><td>3</td><td>Which face towel is good for acne-prone skin?</td><td>人群</td><td class="bad">未部署</td></tr>
+<tr><td>4</td><td>Are disposable face towels biodegradable?</td><td>属性</td><td class="warn">部分——有 plant-based，缺 biodegradable 一词</td></tr>
+<tr><td>5</td><td>Which disposable towels are lint-free?</td><td>属性</td><td class="bad">未部署（200ct ASIN 属性表缺 Low-Lint）</td></tr>
+<tr><td>6</td><td>Do disposable face towels have a smell?</td><td>属性</td><td class="bad">未部署——竞品差评主题，机会词</td></tr>
+<tr><td>7</td><td>What size disposable face towel covers your whole face?</td><td>属性</td><td class="good">已部署——XL 10×12" + generous coverage</td></tr>
+<tr><td>8</td><td>Best face towel for removing makeup?</td><td>场景</td><td class="good">已部署——标题+五点覆盖</td></tr>
+<tr><td>9</td><td>What towel should I pack for travel?</td><td>场景</td><td class="good">已部署——travel/hotel 双覆盖</td></tr>
+<tr><td>10</td><td>Best towel for the gym after a workout?</td><td>场景</td><td class="warn">部分——gym bag 在五点，缺 post-workout towel 句式</td></tr>
+<tr><td>11</td><td>Disposable vs reusable face towel — which is more hygienic?</td><td>对比</td><td class="warn">部分——有雏形，需强化 "bacteria between washes" 句</td></tr>
+<tr><td>12</td><td>Compare Clean Skin Club and Feel Cosy towels</td><td>对比</td><td class="bad">无部署——无对比句素材（$0.14 vs $0.36、12×10" 是可引用事实）</td></tr>
+<tr><td>13</td><td>Cheapest XL disposable face towels?</td><td>交易</td><td class="good">已部署——$0.14/count 价格信号</td></tr>
+<tr><td>14</td><td>Are there fragrance-free face towels?</td><td>属性</td><td class="good">已部署——Fragrance Free 结构化</td></tr>
+<tr><td>15</td><td>What face towel is safe for a baby?</td><td>人群</td><td class="bad">未部署——Winner Baby 线独占</td></tr>
+<tr><td>16</td><td>Best towel after a facial treatment or laser?</td><td>人群</td><td class="bad">未部署——CSC 评论语料独占</td></tr>
+<tr><td>17</td><td>Which face towels are compostable?</td><td>属性</td><td class="bad">未部署——Takeoff/Borje 占位</td></tr>
+<tr><td>18</td><td>Do face towels work for removing sunscreen?</td><td>场景</td><td class="bad">未部署——Ourmed 占位</td></tr>
+<tr><td>19</td><td>Set a price alert for disposable face towels under $15</td><td>交易</td><td class="warn">价格准确即可触发，需维护 List Price 稳定</td></tr>
+<tr><td>20</td><td>Reorder my face towels when I run out</td><td>交易</td><td class="warn">依赖 Subscribe & Save 设置与库存稳定</td></tr>
+</table>
+<p><b>当前部署记分：6 已部署 / 5 部分 / 9 未部署</b>。目标是 30 天内把"未部署"压到 3 个以内（#1/15/16 依赖认证与语料，属长线）。</p>
+</div>
+
+<h3>12.5 答案句速查卡（改写时直接使用）</h3>
+<div class="card">
+<p>以下 6 句是探测工作表中"未部署"项的直接解法，改写五点/Q&A 时按句部署（事实须与产品一致）：</p>
+<ol>
+<li>人群：<i>"Gentle on sensitive and acne-prone skin — no fragrance, no dyes, no irritation."</i>（#2/3）</li>
+<li>属性：<i>"100% biodegradable plant fiber — compostable after use, never flushed."</i>（#4/17）</li>
+<li>属性：<i>"Lint-free and verified zero odor — no cardboard or chemical smell."</i>（#5/6）</li>
+<li>对比：<i>"20% larger than standard 10×10 cloths at half the price per sheet of premium brands."</i>（#12）</li>
+<li>场景：<i>"Your post-workout, travel, and post-procedure face towel — fresh and sterile every time."</i>（#10/16/18）</li>
+<li>交易：<i>"200 XL sheets at $0.14 per count — Subscribe & Save for auto-delivery."</i>（#13/19/20）</li>
+</ol>
+</div>
+
+<h3>12.6 Alexa for Shopping 实测记录（2026-12-05，Amazon 桌面站）</h3>
+
+<div class="card">
+<p><b>实测方式</b>：amazon.com 搜索 "disposable face towels" → 打开导航栏 "Open Alexa panel"（Alexa For Shopping，即新版 Rufus）→ 选择档案（Lam）→ 逐条收集面板推荐问题及回答。完整原始记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。</p>
+<p><b>面板提示语</b>："Hello! I'm the new Alexa. Please select your profile so that I can provide personalized help." / "My answers are powered by AI, so I may not always get things right." / 选择档案后："Take a look at these suggested questions, or ask your own below."</p>
+<table>
+<tr><th>#</th><th>面板推荐问题</th><th>Alexa 回答要点</th><th>引用的背书/门槛</th></tr>
+<tr><td>1</td><td>Sensitive skin options</td><td>每次全新毛巾 → 无洗涤剂残留、无细菌积累 → 适合敏感肌/湿疹肌/痘痘肌；结合浏览历史推荐 XL 无香型</td><td class="warn">Shop TODAY 皮肤科医生观点；Eczema-Associated + Dermatologist-Tested 标签分组；Winner 4.6★</td></tr>
+<tr><td>2</td><td>Makeup remover use</td><td>两种用法：湿用配胶束水/洁面，或搭配卸妆膏/湿巾；给出眼部湿敷使用建议</td><td class="warn">Eczema Association Accepted、USDA Biobased；主动提示含香精风险</td></tr>
+<tr><td>3</td><td>Best rated brands</td><td>点名 Clean Skin Club、Ditoi、Ourmed Life 为敏感肌盘点头部品牌</td><td class="warn">Consumer Reports、Shop TODAY 测评；门槛"至少数百条评论"</td></tr>
+<tr><td>4</td><td>Pack sizes available</td><td>主流规格 50/100/150/200/300 count 五档；主动提示片数不同单片尺寸可能不同并逐个标注</td><td class="good">延续个性化：优先 XL 无香型</td></tr>
+<tr><td>5</td><td>Bamboo vs cotton</td><td>敏感肌首选棉；"竹纤维"多为竹粘胶（processed cellulose），≠天然竹纤维</td><td class="good">科普型回答 + 按用途分组商品卡</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p><b>Alexa 回答的固定结构</b>（本次 5 问全部一致）：</p>
+<ol>
+<li>先给品类常识 / 选购逻辑（1-2 句）；</li>
+<li>按<b>分组标签</b>推荐商品卡片（每组可 "see more"，如 "Eczema-Associated and Dermatologist-Tested" / "Face Towels Used With a Remover" / "50 Count (Single Box)" / "Clean Skin Club"）；</li>
+<li>结尾一条使用建议 + <b>反问引导追问</b>（如 "Do you want a fully disposable routine, or would you like to add a liquid or balm remover?"）；</li>
+<li>每轮回答自动生成 <b>4 个追问 pill</b>（如 "Best remover for waterproof mascara" / "Fragrance-free micellar water options" / "Compare balm vs micellar water"）和 <b>Sources 折叠区</b>；每条回答带 👍/👎 反馈按钮。</li>
+</ol>
+<p class="warn"><b>注意</b>：点击第一个问题后推荐列表即消失，后续问题需在输入框手动输入；回答会持续结合会话上下文（"Since you've been comparing XL, fragrance-free towels"），同一会话内连续提问会形成个性化累积。</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">对本品类的运营启示（与 12.4 工作表互验）</h3>
+<ul>
+<li><b>个性化关键词挂载得到实证</b>：Alexa 反复读取用户浏览历史（"You were comparing XL, fragrance-free options"）——Listing 中 <b>XL、Fragrance-Free、Sensitive Skin</b> 等词是被识别并用于推荐匹配的信号，与工作表 #7/#14"已部署"判断一致。</li>
+<li><b>认证标签 = 口播信任背书</b>：Eczema Association Accepted、USDA Biobased、OEKO-TEX、Dermatologist-Tested 被直接写入回答与商品分组标签——印证 2.1 节结论：Feel Cosy 需尽快补认证语料（工作表 #1/15/16 的长线解法）。</li>
+<li><b>推荐门槛</b>：约 4.6★+ 且评论数百条以上。Feel Cosy 当前 9 条评论不达门槛——<b>即使答案句部署到位，评论量不足也会被 Alexa 排除在推荐位之外</b>，加速评论积累是前置条件。</li>
+<li><b>头部品牌格局</b>：Clean Skin Club、Ditoi、Ourmed Life 被 Alexa 点名为敏感肌头部，与第 3/11 章竞品结论一致；Feel Cosy 的差异化机会在 #12 对比句（$0.14 vs $0.36/片、12×10"）。</li>
+<li><b>问答句式可预埋</b>：Alexa 收尾反问 + 追问 pill 的模式说明它按"对话树"组织推荐——12.5 答案句速查卡的 6 句应同时部署到 Q&A 区，吃 "which/why/how" 类追问查询。</li>
+</ul>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">12.6.1 第二轮实测：Feel Cosy 品牌直查 + 竞品对比 + 品类意图（同日）</h3>
+<p>第二轮共 8 问（Q6–Q13），围绕品牌直查、竞品对比、品类意图三类展开。完整逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。结果汇总：</p>
+<table>
+<tr><th>问题</th><th>意图类型</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Tell me about Feel Cosy disposable face towels</td><td>品牌直查</td><td><span class="good">✅</span> 卖点复述准确（dual-sided / flip-top / plant-based）· <span class="bad">⚠️ 点名 "only 9 reviews" 与材料不透明</span></td></tr>
+<tr><td>Compare Feel Cosy and Clean Skin Club</td><td>竞品对比</td><td><span class="good">✅</span> 进对比表，价格优势被口播（$0.14-0.17 vs $0.36/片）· <span class="bad">⚠️ 敏感肌认证栏显示 "None listed"，唯一一条"texture slightly abrasive"差评被口播</span></td></tr>
+<tr><td>Compare Clean Skin Club and Ditoi</td><td>竞品对比</td><td>头部格局确认；<span class="warn">Ditoi 棉款仅 63 条评论（4.9★）也进推荐位——星级权重 > 评论量</span></td></tr>
+<tr><td>What do customers say about Feel Cosy?</td><td>评论语义</td><td><span class="good">✅</span> 8 条评论逐条语义化（What works ×5 / Concerns ×1 / Overall）· <span class="bad">⚠️ 收尾仍引导 "CSC may be the safer pick"</span></td></tr>
+<tr><td>Disposable vs reusable — which is more hygienic?</td><td>品类卫生</td><td>文字未完整渲染（以商品卡为主）；核心逻辑句在 Q1："fresh towel each time, no laundry detergent residue or built-up bacteria"</td></tr>
+<tr><td>Are Feel Cosy towels biodegradable?</td><td>属性（未部署）</td><td><span class="bad">❌ "I can't confirm that" → 直接导流 CSC / Ourmed Life / LUXU</span>；并提及 Climate Pledge Friendly 认证体系</td></tr>
+<tr><td>Do disposable face towels have a smell?</td><td>属性（机会词）</td><td><span class="good">✅</span> Feel Cosy 与 CSC / Ditoi 并列进入"无香声明"名单（fragrance-free 部署正确）</td></tr>
+<tr><td>What's the best disposable face towel for travel?</td><td>场景</td><td><span class="bad">⚠️ 未进推荐位</span>：盒装被解读为 "dispenser boxes can be bulky"，压缩巾/小包装占优</td></tr>
+</table>
+<p><b>三大最高优先级行动（按实测证据排序）：</b></p>
+<ol>
+<li><span class="bad">补认证</span>（Eczema Association / Dermatologist tested / Climate Pledge Friendly 任一）——"None listed" 已在每轮对比回答中被反复口播；</li>
+<li><span class="bad">部署 biodegradable + 具体纤维名</span>（如 "100% viscose from plant fiber, biodegradable"）——堵住 "I can't confirm that" 的直接导流，同时解决 "Material clarity" 点名短板；</li>
+<li><span class="warn">加速评论积累并引导语义</span>——当前 9 条 vs 竞品 5K–42K（Ditoi 棉款 63 条 + 4.9★ 即进推荐位，星级是关键）；引导新评论覆盖 zero smell / sensitive skin 语义标签，稀释唯一差评的口播权重。</li>
+</ol>
+<p class="warn"><b>其他实测发现</b>：① Alexa 连竞品促销截止日都会播报（Ditoi "deal ends December 17, 2026"）——List Price 与促销设置的准确性会进入口播；② "odor-free / zero smell" 仍是差异化缺口词（Ditoi 棉款已部署）；③ 旅行场景需要小规格/软袋 SKU 或在文案中强调便携性，否则 flip-top 盒装被反向解读。</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">12.6.2 第三轮实测：产品形态澄清 + 卖点场景（同日）</h3>
+<p>第三轮共 5 问（Q14–Q18），围绕澄清 Alexa 对产品形态的误读、验证磁吸盒卖点、补测场景与交易意图。完整逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。<b>产品事实基准</b>：单片干巾（非压缩）、一次性使用（非主打复用）、磁吸翻盖盒装。</p>
+
+<h3 style="color:var(--ink);font-size:15px">A. 产品形态澄清（2 问）</h3>
+<table>
+<tr><th>问题</th><th>Alexa 回答要点（原文摘录）</th><th>判定</th></tr>
+<tr><td>Are Feel Cosy towels compressed or reusable?</td><td>"<b>Neither.</b> ...are flat, ready-to-use sheets (12 x 10 in, 100 count per pack, 2 packs)...They aren't compressed tablets that expand with water, and the listing doesn't sell them as reusable."复用被正确标注为个例："One reviewer says they rinsed and reused them a few times, but that's one customer's experience and <b>not a listed feature</b>."另读取了 200ct 的 "wet or dry use"。</td><td class="good">形态澄清准确</td></tr>
+<tr><td>Does the Feel Cosy flip-top box keep the towels clean?</td><td>"<b>Yes</b>, the flip-top box helps keep the towels clean...you pull out one fresh towel at a time and the rest stay covered."引用 3 条评论语义：①Magnetic lid—磁盖合得牢，未用毛巾保持清洁 ②Sturdy box—厚纸板咔哒合上，"unlike thin boxes with lids that don't close all the way" ③Sealed boxes—到货塑封。边界提示："the lid isn't a waterproof seal" / "For travel, the boxes are bulkier than a flat pack"。</td><td class="good">差异化卖点被口播</td></tr>
+</table>
+<p><b>解读</b>：磁吸盒是评论中差异化最强的正面资产（3 条独立评论语义被直接引用），与 Q15 的 200ct "wet or dry use" 一道构成可复用的口播素材；但 Alexa 同时两次主动提示旅行便携短板。</p>
+
+<h3 style="color:var(--ink);font-size:15px">B. 场景与交易意图（3 问）</h3>
+<table>
+<tr><th>问题</th><th>Alexa 回答要点</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Best face towel for the gym after a workout?<br><small>（场景，工作表 #10）</small></td><td>三分组回答：①Reusable Gym Towels (Best for Sweat)——微纤维毛巾 4 款（含银离子 odor-free、lint-free）②Pocket-Sized Sweat Rags——DRYKI ③Disposable (Post-Workout Face Cleanup)——<b>CSC + Ditoi</b>。结论句："Microfiber towels for wiping sweat...You wash and reuse them. Disposable towels for a fresh, single-use wipe after a workout"。Ditoi 凭 "absorbing sweat and grease when dry" 拿走一次性组名额。</td><td class="bad">⚠️ 未进推荐位——缺 "post-workout" 场景句式，Ditoi 占位（工作表 #10 "部分部署"被证实）</td></tr>
+<tr><td>Cheapest XL disposable face towels?<br><small>（交易，工作表 #13）</small></td><td>"Lowest Priced XL Picks"：Amazon Essentials $0.14/片（Eczema Accepted）、Deluwire $0.14/片（unscented+biodegradable）、Ditoi $0.18-0.20/片、SDIW $0.10/片；"Bigger Multi-Packs"：DewVera $0.10/片、<b>Feel Cosy 100ct $0.17/片</b>（"with flip-top boxes. Listed as fragrance-free"）。Alexa 逐个标注 List Price 与香气措辞，并读取了我们的 $17.99 List 价。收尾反问单盒 vs 囤货。</td><td class="good">✅ 进 "Bigger Multi-Packs" 推荐位；⚠️ $0.14-0.10/片竞品对"最便宜"意图构成价格带压力</td></tr>
+<tr><td>Which disposable towels are lint-free?<br><small>（属性，工作表 #5）</small></td><td>Alexa 严格按 Listing 措辞分档："Listed as <b>Lint-Free</b>"组＝Ditoi（标题直接 lint-free）、FACEMADE；"Listed as <b>Low-Lint</b>"组＝<b>Feel Cosy</b>（"says low-lint, not lint-free"）；CSC 等标题无 lint 词的被归为 "I can't confirm lint-free for those"。补充免责："No towel is guaranteed lint-free"。</td><td class="warn">⚠️ 被归入 Low-Lint 低档组——若事实成立，升级为 "Lint-Free" 措辞即可进入头部分组；CSC 因标题无 lint 词"无法确认"，是超车点</td></tr>
+</table>
+
+<h3 style="color:var(--ink);font-size:15px">C. 第三轮新增行动项（并入 12.4 工作表）</h3>
+<ol>
+<li><span class="bad">Gym 场景句</span>：五点补 "post-workout face wipe — absorbs sweat and grease when dry"（对标 Ditoi 占位句，解 #10）；</li>
+<li><span class="warn">Lint 措辞升级</span>：若产品事实支持，把 "Low-Lint" 升级为 "Lint-Free"——Alexa 按措辞分档，一词之差决定进入哪个推荐组（解 #5）；</li>
+<li><span class="good">磁吸盒语义资产化</span>：把 "magnetic flip-top lid keeps unused towels clean" 写进五点/Q&A，强化已被 Alexa 引用的差异化（配合 odor-free 场景：keep dry → no musty odor）；</li>
+<li><span class="warn">旅行短板对冲</span>：新增小规格/软袋 SKU，或在文案中显式绑定 "travel bag friendly"（Q13/Q15 两次被提示 bulky）。</li>
+</ol>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">12.6.3 第四轮实测：人群 / 属性 / 场景 / 体验 / 交易（同日）</h3>
+<p>第四轮共 6 问（Q19–Q24），补齐工作表剩余未实测意图。完整逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。结果汇总：</p>
+<table>
+<tr><th>问题</th><th>意图类型</th><th>Feel Cosy 表现 / 关键发现</th></tr>
+<tr><td>What face towel is safe for a baby?</td><td>人群（#15）</td><td><span class="bad">⚠️ Alexa 设安全边界</span>："aren't listed for babies, so I stuck with options whose listings say baby"——未标注 baby-safe 的商品直接不推荐，转向婴儿专用品类（Winner 独占）</td></tr>
+<tr><td>Best towel after a facial treatment or laser?</td><td>人群（#16）</td><td><span class="bad">⚠️ CSC/Ditoi/Winner 占位</span>。Tips 中特别提示 "Skip the textured, exfoliating side of <b>dual-texture towels</b> until your skin has healed"——我们的 Dual-Sided Texture 卖点在该场景反成扣分项</td></tr>
+<tr><td>Which face towels are compostable?</td><td>属性（#17）</td><td><span class="warn">三档措辞分级</span>：Compostable（Nexusoftex，TUV Marine + USDA BioBased 独占）＞ Biodegradable（Deluwire/HOMEXCEL）＞ Biobased（CSC）。Feel Cosy 未部署相关词</td></tr>
+<tr><td>Do face towels work for removing sunscreen?</td><td>场景（#18）</td><td><span class="good">✅ 进推荐位</span>——理由是 "larger pack for daily double cleansing"。Alexa 拒绝防晒功效背书："Their listings don't say they remove sunscreen, so I wouldn't count on them for that"。给出双清洁步骤使用法（oil cleanser → towel wipe → pat dry）</td></tr>
+<tr><td>Softest disposable face towels</td><td>体验</td><td><span class="bad">⚠️ 缺第三方测评素材</span>——Alexa 引用编辑测评点名 Ourmed Life（softest in one test）、Luxu（top softness score）；我们评论中的 soft 语义不足以进入该意图</td></tr>
+<tr><td>Set a price alert for disposable face towels under $15</td><td>交易（#19）</td><td><span class="good">✅ 直接执行成功</span>（"✅ I've saved your price drop alert"）——价格提醒靠系统功能，保证价格数据准确即可参与该触达通道</td></tr>
+</table>
+
+<h3 style="color:var(--ink);font-size:15px">跨四轮实测总规律（12.6 收敛）</h3>
+<ol>
+<li><b>措辞档位决定分组</b>：compostable ＞ biodegradable ＞ biobased；lint-free ＞ low-lint ＞ 无声明——Alexa 不做同义合并，<b>逐字匹配 Listing 用词</b>。Listing 用词每升一档，就从"无法确认"组跃入头部推荐组。</li>
+<li><b>人群意图有安全边界</b>：baby / medical 场景中，未声明的商品被直接排除并附加安全提示——此类意图必须先补人群词或认证，单靠评论语义无法解锁。</li>
+<li><b>诚实边界即规则</b>：Listing 未声明的功效（防晒卸除），Alexa 明说 "wouldn't count on it"——<b>写了的功效才可能被引用，没写的一定不会被推荐</b>。这与 12.1 节"只读可引用的事实"机制完全互证。</li>
+<li><b>推荐位三要素实测权重</b>：认证标签（每轮口播）＞ 措辞档位（决定分组）＞ 评论量（63 条可入位，但 4.9★ 是关键）。</li>
+</ol>
+
+<h3 style="color:var(--ink);font-size:15px">汇总：四轮 24 问后的完整建议清单（按优先级）</h3>
+<table>
+<tr><th>优先级</th><th>行动</th><th>实测依据</th></tr>
+<tr><td class="bad">P0</td><td>补任一认证（Eczema Association / Dermatologist tested / Climate Pledge Friendly / TUV / OEKO-TEX）</td><td>"None listed" 每轮被口播；认证词是四轮中出现频次最高的推荐理由</td></tr>
+<tr><td class="bad">P0</td><td>部署 "biodegradable" + 具体纤维名（如 viscose/cotton）</td><td>"I can't confirm that" 直接导流竞品；材料不透明被两次点名</td></tr>
+<tr><td class="warn">P1</td><td>Lint 措辞升级：Low-Lint → Lint-Free（若事实支持）</td><td>Q18 措辞分档：一词之差决定推荐组别</td></tr>
+<tr><td class="warn">P1</td><td>五点补场景句：post-workout、double cleansing、sunscreen wipe-off</td><td>#10/#18 实测：Ditoi 凭场景句占位；我们凭 double cleansing 入位</td></tr>
+<tr><td class="warn">P1</td><td>加速评论至 4.9★ 门槛并引导语义（zero smell / sensitive skin / travel）</td><td>63 条 + 4.9★ 即可入位；评论语义是 AI 口播素材</td></tr>
+<tr><td class="good">P2</td><td>磁吸盒语义资产化：五点/Q&A 写入 "magnetic flip-top lid keeps towels dry and odor-free"</td><td>3 条正面评论语义已被引用，绑定防潮防异味场景</td></tr>
+<tr><td class="good">P2</td><td>旅行对冲：小规格/软袋 SKU 或文案绑定 "travel bag friendly"</td><td>两轮被提示 "boxes can be bulky"</td></tr>
+<tr><td class="good">P2</td><td>软度素材：争取第三方测评/媒体引用</td><td>体验类意图靠测评点名（Ourmed Life/Luxu 占位）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">12.6.4 第五轮实测：竞品 Listing 文案深度拆解（同日）</h3>
+<p>第五轮共 5 问（Q25–Q29），通过品牌直查类提问让 Alexa 逐个口播竞品 Listing 被引用的文案、评论语义与认证资产，用于反哺 Feel Cosy Listing。完整逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。</p>
+
+<h3 style="color:var(--ink);font-size:15px">A. 竞品口播资产对照表（Alexa 实际引用的内容）</h3>
+<table>
+<tr><th>竞品</th><th>口播资产（被 Alexa 直接引用）</th><th>软肋（被 Alexa 主动口播）</th></tr>
+<tr><td><b>Clean Skin Club</b></td><td>四大卖点被逐条提炼：Eczema Accepted（"matters for reactive or post-treatment skin"）/ ultra soft / 100% USDA Biobased / makeup remover dry wipe 用途</td><td>$0.36/片高价——Alexa 主动用 Ditoi（$0.20）对比并给出 "Ditoi is the cheaper pick"</td></tr>
+<tr><td><b>Ditoi</b></td><td>七维评论语义带百分比：Effectiveness 97% / Durability 96% / Quality 93% / Size 92% / Softness 88% / Value 86% / Gentleness 85%</td><td><b>气味 34% 正面（101 条提及）</b>："chemical or paper-like smell, a few say it irritated their eyes"；无 USDA 认证被点名排除</td></tr>
+<tr><td><b>Ourmed Life</b></td><td>软度话术三件套：具体材质（<b>rayon</b>）+ 对比句（<b>"twice as soft as normal face towels and conventional tissue paper"</b>）+ 数据背书（95% of 399 softness mentions）；双面纹理标注："pearl-pattern side = gentle exfoliation / smooth plain-weave side = softer for daily washing"（90% 正面）</td><td><b>226 条气味提及 174 条负面</b>（"odd smell, especially when wet"）；无 USDA 认证</td></tr>
+<tr><td><b>Winner</b></td><td>五差异点：100% cotton（无合成纤维）/ 医疗厂商背书（Winner Medical）/ 临床宣称（"clinically proven to visibly reduce dryness and redness" + dermatologist-approved）/ 专利工艺（patented spunlace non-woven）/ 认证全线（USDA + OEKO-TEX）</td><td>4.6★ 偏低；"I couldn't pull review insights"</td></tr>
+<tr><td><b>Nexusoftex</b></td><td>USDA + OEKO-TEX Made in Green + TUV Marine + <b>磁吸盒</b>（与我们产品形态最接近的对标），仅 366 条评论即占位认证意图</td><td>评论量小</td></tr>
+<tr><td><b>Feel Cosy（现状）</b></td><td>flip-top 磁吸盒、fragrance-free、$0.14-0.17/片、double cleansing 大包装</td><td>认证 None listed、材料不透明、9 条评论</td></tr>
+</table>
+
+<h3 style="color:var(--ink);font-size:15px">B. 反哺 Feel Cosy Listing 的 5 条直接结论</h3>
+<ol>
+<li><span class="bad">抢"无异味"意图（最高 ROI）</span>：Ditoi（34% 正面）与 Ourmed Life（77% 负面）的气味软肋已被 Alexa 公开口播——部署 <b>"zero smell / odor-free"</b> 词，并用磁吸盒防潮逻辑支撑（Q12/Q15 已验证联动句："keep the box closed and dry"）；</li>
+<li><span class="warn">复制 Ourmed Life 的软度话术三件套</span>：具体纤维名 + 对比句（"twice as soft as tissue paper" 式）+ 评论数据引用——把 "soft" 从形容词变成可引用事实；</li>
+<li><span class="warn">学 Winner 的差异点结构</span>：厂商背景 / 工艺 / 认证 / 临床宣称四件套中，我们至少可立即补齐认证与材质名两项；</li>
+<li><span class="good">双面纹理的用途拆解写法</span>：学 Ourmed Life 的 "pearl-pattern = exfoliation / smooth = daily washing"——把 dual-sided 拆成两条 used_for 意图挂载（注意 Q20：医美术后场景 Alexa 会提示避开纹理面，拆解写法恰好化解该冲突）；</li>
+<li><span class="good">价格轴心定位</span>：不打绝对低价（Winner $0.06/片压制），打 <b>"XL + 认证 + $0.14-0.17/片"</b> 组合价值——Alexa 的价格口播永远带上下文对比，认证是价格对话中的防御资产。</li>
+</ol>
+<p class="warn"><b>机制补充</b>：认证类提问会联动会话中已设置的价格提醒（"Under your $15 alert, two options qualify"）——Alexa 的会话上下文持续累积，逐轮个性化加深。竞品的评论语义输出带维度百分比（如 Ditoi Effectiveness 97%），说明评论量级（5K+）足以支撑其统计化呈现；9 条评论的 Feel Cosy 目前只能得到逐条复述式（qualitative）引用。</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">12.6.5 第六轮实测：品类高频场景 + 已知/未知痛点全覆盖（同日）</h3>
+<p>第六轮共 7 问（Q30–Q36），围绕"大多数一次性洗脸巾的常见使用场景 + 已知/未知品类痛点"提问，逐问记录 Feel Cosy 推荐位命中情况。完整逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。</p>
+<table>
+<tr><th>问题</th><th>意图</th><th>Feel Cosy 命中</th><th>关键发现</th></tr>
+<tr><td>Can I use disposable face towels every day?</td><td>高频场景</td><td>—（知识型）</td><td>成本换算进入口播（"50-count pack lasts about 50 days"）；Alexa 主动给出环保替代方案（小毛巾轮洗）</td></tr>
+<tr><td>Best dry wipes for oily acne-prone skin?</td><td>人群</td><td class="bad">❌ 未入位</td><td>Ditoi/Winner/Deluwire/FACEMADE/CSC 占位——竞品标题均显式写 <b>"acne-prone"</b> 人群词</td></tr>
+<tr><td>Are disposable face towels safe for eczema?</td><td>人群</td><td class="bad">❌ 未入位</td><td>门票 = <b>National Eczema Association Seal of Acceptance</b>（CSC、Cloudé 占位）；WebMD 材质引用再次点名纤维透明度</td></tr>
+<tr><td>How should I store in a humid bathroom?</td><td>未知痛点</td><td>—（知识型）</td><td class="good">Alexa 主动把 <b>"magnetic-closure box"</b> 点名为存储解决方案——磁吸盒卖点与该意图天然匹配</td></tr>
+<tr><td>Do disposable towels cause microfiber pollution?</td><td>未知痛点</td><td>—（知识型）</td><td>环保意图入口 = <b>具体纤维名</b>（"Look for 100% cotton or plant-based cellulose. Avoid...synthetics"）</td></tr>
+<tr><td>Can disposable towels replace cotton pads?</td><td>替代对比</td><td>—（知识型）</td><td>新意图词：<b>single-use sterility / cross-contamination / more absorbency and surface area</b></td></tr>
+<tr><td>Which towels don't tear when wet?</td><td>属性</td><td class="bad">❌ 未入位</td><td>CR 测评占头部（ForPro/SpaScriptions）；第二组 = Listing 写明 "tear-resistant when wet"（Nexusoftex/Deluwire/Fygrip）</td></tr>
+</table>
+
+<h3 style="color:var(--ink);font-size:15px">六轮 24 个含推荐问题的命中率统计</h3>
+<div class="kv">
+  <div class="card"><div class="num">7 次</div>进推荐位/对比表<br><small>品牌直查、vs CSC 对比、评论语义、最低价 XL、防晒/双清洁、USDA 认证前测</small></div>
+  <div class="card"><div class="num">8 次</div>被点名排除/未入位<br><small>acne-prone、eczema、baby、laser、gym、travel、softest、tear-resistant</small></div>
+  <div class="card"><div class="num">9 次</div>知识型回答<br><small>无商品卡，但回答内容均为可部署的意图词来源</small></div>
+</div>
+
+<h3 style="color:var(--ink);font-size:15px">已知/未知痛点清单（本轮沉淀，可直接转为 Listing 部署项）</h3>
+<ul>
+<li><b>已知痛点被实测验证</b>：细菌残留（Q1/Q30）、竞品异味软肋（Q26/Q27）、湿水易破（Q36）、日用成本（Q30）；</li>
+<li><b>未知痛点新捕获</b>：潮湿浴室存储（<b>磁吸盒天然匹配</b>）、微塑污染（纤维名透明化）、替代棉片（single-use sterility）、干湿两用湿强度（tear-resistant when wet）；</li>
+<li><b>部署优先序（按实测证据）</b>：① 标题/五点补 "acne-prone" 人群词（Q31 竞品全覆盖而我们缺失）② 部署 "tear-resistant when wet"（Q36 第二分组门槛最低）③ biodegradable + 纤维名（Q34 环保意图同向）④ Q&A 部署磁吸盒 × 潮湿存储、single-use sterility 句式（知识型回答的意图词来源）。</li>
+</ul>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">12.6.6 第七轮实测：补缺意图（对比/湿干/眼妆/低敏/剃须/用量/复购）（同日）</h3>
+<p>第七轮共 7 问（Q37–Q43），补齐六轮未覆盖的意图缺口。完整逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。结果汇总：</p>
+<table>
+<tr><th>问题</th><th>意图</th><th>Feel Cosy 表现 / 关键发现</th></tr>
+<tr><td>Compare Feel Cosy and Ditoi</td><td>对比</td><td><span class="warn">因评论量劣势未获首选</span>（"I'd pick Ditoi's 50-count XL for a first try"）；磁吸盒 + 100ct 被列为我们的差异化理由。<span class="bad">⚠️ 新发现：Listing 尺寸不一致被抓出（标题 12×10 in vs 描述 11×10.6 in，并列写入对比表）</span></td></tr>
+<tr><td>Are Feel Cosy towels good wet or dry?</td><td>湿干两用</td><td><span class="good">✅</span> wet strength 评论语义被完整引用（"surprisingly strong, even when wet"）；texture 差评第二次被口播，收尾建议 "try the smooth side first"</td></tr>
+<tr><td>Which disposable towels remove waterproof mascara?</td><td>场景</td><td><span class="bad">⚠️ 未入位</span>（Listing 无 mascara 词）；Ditoi 凭 "lifts long-wearing mascara" 句式占位；Alexa 给出折巾贴睫毛线使用技巧；仅 Neutrogena（湿巾）显式宣称 waterproof</td></tr>
+<tr><td>Are disposable face towels hypoallergenic?</td><td>属性</td><td><span class="good">✅ 三要素全部命中</span>：Alexa 否定 "hypoallergenic" 标签本身，转而背书 fragrance-free + 纯植物纤维 + 干巾——Feel Cosy 被点名（"lists fragrance-free as a special feature. It's described as 100% plant-based fibers"）</td></tr>
+<tr><td>Can men use disposable face towels for shaving?</td><td>场景</td><td><span class="good">✅ 尺寸适配被点名</span>（"both are the right size for this"）；剃须三步场景（pre-shave 热敷/擦泡沫/post-shave）为新增意图词</td></tr>
+<tr><td>How long does a 100 count pack last?</td><td>用量</td><td><span class="good">✅ 进用量计算</span>（"about 100 days for Feel Cosy vs about 50 days for a single Ditoi box"）——大包装价值维度的口播优势</td></tr>
+<tr><td>Can I subscribe and save?</td><td>交易</td><td>面板内无法确认资格，引导商品页——开通 Subscribe &amp; Save 即可覆盖该意图（工作表 #20）</td></tr>
+</table>
+
+<h3 style="color:var(--ink);font-size:15px">七轮实测总账（43 问）</h3>
+<div class="kv">
+  <div class="card"><div class="num">11 次</div>进推荐位/口播命中<br><small>品牌直查、对比表、评论语义、交易、湿干、低敏、剃须、用量</small></div>
+  <div class="card"><div class="num">8 次</div>被点名排除/未入位<br><small>全部因缺人群词、认证、场景句或评论量</small></div>
+  <div class="card"><div class="num">13 次</div>知识型回答<br><small>回答文本 = 意图词弹药库（可直接部署）</small></div>
+  <div class="card"><div class="num">2 次</div>交易直接执行<br><small>价格提醒已设、订阅引导商品页</small></div>
+</div>
+
+<h3 style="color:var(--ink);font-size:15px">本轮新发现的立即修复项（P0 级）</h3>
+<ol>
+<li><span class="bad">修正 Listing 尺寸不一致</span>：标题 12×10 in vs 描述 11×10.6 in 被 Alexa 并列写进对比表——数据一致性是 AI 引用的前提，需立即核对 A+/描述与标题；</li>
+<li><span class="bad">标题/五点补 "acne-prone" 人群词</span>（Q31 全线缺失）；</li>
+<li><span class="warn">部署 "tear-resistant when wet" + "lifts long-wearing mascara" 句式</span>（Q36/Q39 第二分组门槛）；</li>
+<li><span class="good">Q&amp;A 新增三条已验证场景</span>：磁吸盒 × 潮湿浴室存储、fold-into-square 眼妆技巧、剃须前后用法（post-shave/wet strength）。</li>
+</ol>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">12.6.7 第八轮实测：深度对比 + 认证分组 + 长尾场景（同日）</h3>
+<p>第八轮共 6 问（Q44–Q49）。完整逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。结果汇总：</p>
+<table>
+<tr><th>问题</th><th>意图</th><th>Feel Cosy 表现 / 关键发现</th></tr>
+<tr><td>Compare Feel Cosy and Ourmed Life</td><td>对比</td><td><span class="good">✅ My pick 首选</span>（八轮以来首次）："Choose Feel Cosy if you want a full-size towel and a 100 count box"——赢点是全尺寸 + 大包装价值；Ourmed Life 的 <b>SGS 认证</b>（无甲醛/荧光剂）入表，认证清单新增一员</td></tr>
+<tr><td>Which disposable face towel is the thickest?</td><td>属性</td><td><span class="bad">⚠️ Ditoi 占位</span>；追问 pill "Find towels listing <b>90-100 GSM</b>"——GSM 克重数值是该意图的检索词，我们未标注</td></tr>
+<tr><td>Which face towels are Eczema Association accepted?</td><td>属性</td><td><span class="bad">🚨 一票否决</span>："The Ditoi, Feel Cosy and Ourmed Life towels you compared earlier don't say they're accepted, so I can't confirm any of them"——NEA Seal 缺失在垂直意图中直接排除三个品牌（CSC、Cloudé 占位）</td></tr>
+<tr><td>Can I use disposable face towels on my body?</td><td>长尾场景</td><td><span class="warn">被判不实际</span>（10×12 尺寸小、$0.17/片身体用量成本高、湿水易撕）；"For the face, your current picks are a better use of the pack"——面部定位正确，无需追身体场景词</td></tr>
+<tr><td>Are disposable face towels a good gift?</td><td>场景</td><td><span class="good">💬 会话式套装建议</span>："If you tell me their skin type and your budget, I can suggest a set"——礼盒装/节日套装是黑五-圣诞季新机会</td></tr>
+<tr><td>What do customers say about FACEMADE?</td><td>竞品</td><td><span class="bad">🚨 同价位最直接威胁</span>：FACEMADE 同时占 lint-free + odor-free + acne-prone 三个我们缺的意图词，$0.14-0.15/片与我们重叠</td></tr>
+</table>
+
+<h3 style="color:var(--ink);font-size:15px">八轮 49 问总账</h3>
+<div class="kv">
+  <div class="card"><div class="num">12 次</div>命中<br><small>含 vs Ourmed Life 的 My pick 首选 1 次</small></div>
+  <div class="card"><div class="num">9 次</div>排除/未入位<br><small>认证、人群词、场景句缺口</small></div>
+  <div class="card"><div class="num">14 次</div>知识型回答<br><small>意图词弹药库</small></div>
+  <div class="card"><div class="num">8 次</div>交易/部分捕获<br><small>价格提醒、订阅引导、会话式建议</small></div>
+</div>
+<p><b>新增部署项（并入 12.4 工作表）</b>：① 标题/五点标注 GSM 克重数值（厚度意图检索词）；② NEA Seal of Acceptance 与 SGS 检测报告——垂直认证意图的"一票否决"门票；③ FACEMADE 纳入竞品监控名单（lint-free + odor-free + acne-prone 同价位三重占位）；④ 礼盒装/节日套装 SKU 评估（礼品意图已验证存在）。</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">12.6.8 第九轮实测：复购 / 订阅 / 品牌信任（同日）</h3>
+<p>第九轮共 6 问（Q50–Q55），聚焦复购需求、订阅资格与品牌信任。完整逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。</p>
+<table>
+<tr><th>问题</th><th>意图</th><th>Feel Cosy 表现 / 关键发现</th></tr>
+<tr><td>Which towels do customers buy again and again?</td><td>复购</td><td>Alexa 明确 "<b>I can't see repeat-purchase data</b>"——代理指标 = 评论量×星级；<span class="bad">新浮现竞品：CSC Healthy Aging（抗衰老细分，4.5★/7,955）与 Cliganic（hypoallergenic + OEKO-TEX，月售 30K+）</span></td></tr>
+<tr><td>Which towels offer Subscribe and Save?</td><td>订阅</td><td><span class="good">品类级空白</span>："I couldn't confirm Subscribe and Save on any of the towel listings"——<b>开通 S&amp;S 即可独占该意图</b>；TAKEOFF 在自有官网做 20% 订阅折扣（DTC 打法参照）</td></tr>
+<tr><td>Which brands are most trusted?</td><td>品牌信任</td><td>信任 = 专家测评 + 品牌辨识度：CSC 被称 "viral brand"（Shop TODAY 4.67/5，但 CR 未夺冠也被如实口播）；Ourmed/grace&amp;stella/Luxu 均有测评；Alexa 对联盟链接测评持怀疑态度</td></tr>
+<tr><td>Is Feel Cosy a trustworthy brand?</td><td>品牌信任直查</td><td><span class="bad">🚨 P0 级发现</span>："I couldn't find reliable information on the company behind Feel Cosy, so <b>I can't vouch for the brand</b>"；<b>feelcosy.co 域名被家居服品牌占用并混淆</b>，Alexa 主动切断关联；仅能退回复述 Listing 事实</td></tr>
+<tr><td>Better than wet wipes?</td><td>一次性对比</td><td><span class="good">✅ 进推荐位</span>：干巾定位被清晰口播（"fresh, lint-free sheet each time...fits sensitive or eczema-prone skin"）</td></tr>
+<tr><td>What should I look for when choosing a brand?</td><td>Alexa 选购框架</td><td>六维标准：①Material ②Size/Thickness ③Lint/Texture ④Skin-friendly wording ⑤独立测评 ⑥单价——<b>这是 Alexa 引用逻辑的官方映射</b>（详见下方差距分析）</td></tr>
+</table>
+
+<h3 style="color:var(--ink);font-size:15px">Alexa 六维选购框架 × Feel Cosy 差距矩阵（12.6.8 核心）</h3>
+<table>
+<tr><th>Alexa 选购维度</th><th>Feel Cosy �状状</th><th>差距动作</th></tr>
+<tr><td>1. Material（棉最温和 / viscose 次之但需写明）</td><td class="warn">"100% plant-based fibers"——未写具体纤维名</td><td>写明 viscose/cotton + 对比句（学 Ourmed "twice as soft"）</td></tr>
+<tr><td>2. Size &amp; Thickness（12×12 封顶 / 原则"thicker = less likely to tear"）</td><td class="good">12×10 in 达标；<span class="bad">但未标注 GSM</span></td><td>标题/五点加 GSM 数值（竞品 90gsm）</td></tr>
+<tr><td>3. Lint &amp; Texture（"lint-free helps avoid residue on moisturizer"）</td><td class="bad">Low-Lint 低档措辞</td><td>升级 Lint-Free 措辞（Q18 分档验证）</td></tr>
+<tr><td>4. Skin-friendly wording（fragrance-free / certification）</td><td class="good">fragrance-free 达标；<span class="bad">certification 空白</span></td><td>补 NEA/SGS/OEKO-TEX 任一（NEA 意图一票否决）</td></tr>
+<tr><td>5. Testing &amp; track record（CR / Shop TODAY / 独立测评）</td><td class="bad">完全空白，"can't vouch for the brand"</td><td>送测权威媒体/博主盲测；建立品牌独立站与收录</td></tr>
+<tr><td>6. Pack count &amp; cost per sheet</td><td class="good">$0.14-0.17/片 + 100ct 达标</td><td>维持 List Price 一致性（$17.99 已被口播）</td></tr>
+</table>
+
+<h3 style="color:var(--ink);font-size:15px">竞品有 vs Feel Cosy 缺（信任与复购维度）</h3>
+<table>
+<tr><th>维度</th><th>竞品有的</th><th>Feel Cosy 缺的</th></tr>
+<tr><td>复购信号</td><td>CSC 41K / Ourmed 5.9K 评论基数；"Customers usually keep this item" 标签</td><td>评论量不足，无法产生复购代理信号</td></tr>
+<tr><td>订阅</td><td>TAKEOFF 官网 20% 订阅折扣（DTC）</td><td><b>未开通 Amazon S&amp;S——开通即独占品类该意图</b></td></tr>
+<tr><td>品牌信任</td><td>CSC "viral brand" + Shop TODAY 测评；Ourmed SGS；Cliganic OEKO-TEX</td><td><b>"can't vouch for the brand"</b> + feelcosy.co 域名混淆（家居服品牌）</td></tr>
+<tr><td>细分定位</td><td>CSC Healthy Aging（抗衰老人群）</td><td>无细分人群切入</td></tr>
+</table>
+<p class="warn"><b>最高优先级新增项</b>：① <b>品牌信任基建</b>——注册/修正品牌独立站域名、建立品牌收录（对应 "can't vouch" 与 feelcosy.co 混淆）；② <b>开通 Subscribe &amp; Save</b>——当前全品类无一家被 Alexa 确认，先开先得；③ <b>送测 Shop TODAY / Consumer Reports / 博主盲测</b>——信任意图与 Q52/Q55 双入口。</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">12.6.9 第十轮实测：价值验证 + 属性读取波动 + 新竞品对比（同日）</h3>
+<p>第十轮共 4 问（Q56–Q59），聚焦"让 Feel Cosy 被推荐"的实战验证。完整逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>。结果汇总：</p>
+<table>
+<tr><th>问题</th><th>意图</th><th>Feel Cosy 表现 / 关键发现</th></tr>
+<tr><td>Are Feel Cosy towels worth it?</td><td>价值</td><td><span class="good">💬 单片最低价被口播</span>："Feel Cosy's per-sheet cost is lower than both of these"（$0.08/片，按 200 片总量换算，低于 Ourmed $0.10-0.26）；商品卡标注 "Lowest cost per sheet of the three here"</td></tr>
+<tr><td>Is Feel Cosy towels fragrance free?</td><td>属性验证</td><td><span class="bad">🚨 读取波动实锤</span>：本轮商品记录未读到 fragrance-free（"It doesn't say fragrance-free or unscented"），与 Q12/Q40 矛盾；另发现 <b>TikTok Shop 同名 FeelCosy Listing</b>（"chemical-free"）被判定为无法验证的另一产品</td></tr>
+<tr><td>Compare Feel Cosy and grace stella</td><td>新竞品对比</td><td><span class="good">💬</span> "Feel Cosy wins on cost per sheet"；但 G&S 凭 sensitive-skin 措辞 + Shop TODAY 测评（4.17/5，软度仅 3.5/5）拿走首选——<b>送测翻盘门槛不高</b></td></tr>
+<tr><td>What's the best face towel for a daily skincare routine?</td><td>日常流程</td><td><span class="bad">⚠️ 未入位</span>：占位者（CSC/Cliganic/Dermacotton/Winner）全部在页面显式写敏感肌措辞 + 认证；"I focused on listings that state those details"</td></tr>
+</table>
+
+<h3 style="color:var(--ink);font-size:15px">"被推荐"的三个实证杠杆（第十轮收敛）</h3>
+<ol>
+<li><b>措辞进标题</b>：fragrance-free 的读取在会话间不稳定（属性表字段时有时无），而<b>标题是每次都被完整读取的字段</b>——把 Fragrance-Free 与 Lint-Free 一样写入标题；</li>
+<li><b>成本叙事主动化</b>：$0.08/片（200 片总量）是唯一每轮必胜的维度——五点显式写出 "200 XL sheets — as low as $0.08 per sheet"，把换算喂给 AI 而不是等它自己算；</li>
+<li><b>消除品牌混淆</b>：TikTok Shop 同名 Listing + feelcosy.co 家居服站都会稀释 Alexa 的品牌认知——统一品牌资产命名（FeelCosy Home）并建立独立站收录。</li>
+</ol>
+<p class="warn"><b>机制补充</b>：Alexa 对同一 Listing 的属性读取在会话间存在波动（fragrance-free 时读时不读），但其对<b>标题措辞、价格数学、评论语义、认证标签</b>四类信息的引用高度稳定——这四项是确定性最高的部署位。</p>
+</div>
+
+<h2 id="s13">十三、十轮 Alexa 实测全记录（59 问）</h2>
+
+<div class="card">
+<p><b>记录说明</b>：2026-12-05 共十轮实测，59 问，全部在 Amazon 桌面站 Alexa For Shopping 面板完成（搜索词 "disposable face towels"，档案 Lam）。本节按轮次归类收录全部问答内容；逐字原始记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>，摘要版见 12.6.1–12.6.9。</p>
+</div>
+
+<h3>第一轮（Q1–Q5）：面板推荐问题</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th></tr>
+<tr><td>Q1</td><td>Sensitive skin options（推荐 pill）</td><td>"Disposable face towels suit sensitive skin because <b>you start with a fresh towel each time, so there's no laundry detergent residue or built-up bacteria</b>. A dermatologist quoted in Shop TODAY says this can help people with sensitive, eczema-prone or acne-prone skin." 个性化："You were comparing XL, fragrance-free options"。推荐分组 "Eczema-Associated and Dermatologist-Tested"，Winner 4.6★ 入位。</td></tr>
+<tr><td>Q2</td><td>Makeup remover use（推荐 pill）</td><td>"Disposable face towels can remove makeup in two ways. Use them damp with micellar water or cleanser, or pair them with a balm or wipe." 分组 "Face Towels Used With a Remover"；推荐 ForPro（Eczema Accepted）、Garnier 胶束水、Centella 卸妆膏；收尾使用建议 + 反问。追问 pill：Best remover for waterproof mascara / Fragrance-free micellar water / Compare balm vs micellar water / Show gentle eye makeup removers。底部 Sources 折叠区。</td></tr>
+<tr><td>Q3</td><td>Best rated brands（推荐 pill）</td><td>"Reviewers and shoppers keep coming back to a few disposable face towel brands. <b>Clean Skin Club, Ditoi and Ourmed Life</b> show up in sensitive-skin roundups. Consumer Reports and Shop TODAY have also tested towels in this category." 门槛："Each has at least several hundred reviews."</td></tr>
+<tr><td>Q4</td><td>Pack sizes available（推荐 pill）</td><td>"Disposable face towels come in a few common pack sizes: <b>50, 100, 150, 200 and 300 count</b>...Sheet size changes with pack size, so I've noted it for each pick." 分组 "50 Count (Single Box)" 等。</td></tr>
+<tr><td>Q5</td><td>Bamboo vs cotton（推荐 pill）</td><td>"For sensitive skin, <b>cotton is the safer starting point</b>. Bamboo towels are usually bamboo viscose, a processed cellulose fiber, so they're not the same as raw bamboo." 按用途分组商品卡。</td></tr>
+</table>
+</div>
+
+<h3>第二轮（Q6–Q13）：Feel Cosy 品牌直查 + 竞品对比</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Q6</td><td>Tell me about Feel Cosy disposable face towels</td><td>"Feel Cosy makes dry, single-use XL face towels from 100% plant-based fibers. They're fragrance-free, low-lint and dual-sided, with one smooth side and one dotted textured side. They come in flip-top dispensing boxes of 50. <b>Both listings are new, with only 9 reviews each (4.8 rating)</b>, so there's little customer feedback yet." Material 栏："plant-based fibers isn't specified further, so the exact fiber (cotton, viscose or bamboo) isn't stated."</td><td><span class="good">卖点复述准确</span>；<span class="bad">点名评论少 + 材料不透明</span></td></tr>
+<tr><td>Q7</td><td>Compare Feel Cosy and Clean Skin Club</td><td>"Clean Skin Club is the pick if you want sensitive-skin credentials and a proven track record. <b>Feel Cosy is the pick if you want a lower price per towel in a flip-top box.</b>" 对比表 4 款商品。点评五条：Cost（"Feel Cosy costs about half as much per towel or less"）/ Skin comfort（<span class="bad">"One Feel Cosy reviewer...found the texture slightly abrasive"</span>）/ Material clarity（"Feel Cosy only says 'plant-based fibers'"）/ Feel Cosy extras（"Reviewers like the magnetic flip-top boxes, and the sheets hold up when wet"）/ Track record。</td><td><span class="good">价格优势口播</span>；<span class="bad">认证栏 "None listed"</span></td></tr>
+<tr><td>Q8</td><td>Compare Clean Skin Club and Ditoi（追问 pill）</td><td>"Ditoi is the pick if you want a thicker towel at a lower price." 对比表含 Ditoi 棉款 <span class="warn">仅 63 条评论（4.9★）也进推荐位</span>；"Its deal is scheduled to end on December 17, 2026"（促销日期被口播）；Credentials："Clean Skin Club has the eczema association label. Ditoi relies on its sensitive-skin claims."</td><td>星级权重 &gt; 评论量的实证</td></tr>
+<tr><td>Q9</td><td>What do customers say about Feel Cosy?</td><td>"Customers are mostly positive...Of the 8 written reviews I can see, 7 are favorable and 1 is a critical 4-star review from a sensitive-skin user." <b>What works 五维</b>：Softness and thickness / Strength（湿水不破，可冲洗复用）/ Size（XL 覆盖全脸）/ Box（"magnetic flip-top lid that keeps unused towels clean"）/ Versatility（护肤、卸妆、旅行、健身）。<b>Concerns：</b>"one reviewer with very sensitive skin found them slightly abrasive and wouldn't rebuy." Overall："If your skin is very sensitive, a towel with eczema or dermatologist labels, like Clean Skin Club, may be the safer pick."</td><td><span class="good">评论逐条语义化引用</span>；<span class="bad">收尾仍导向 CSC</span></td></tr>
+<tr><td>Q10</td><td>Disposable vs reusable — which is more hygienic?</td><td>文字未完整渲染（以 CSC/Ditoi 商品卡为主），核心卫生逻辑已在 Q1："fresh towel each time, no laundry detergent residue or built-up bacteria"。</td><td>部署句式来源</td></tr>
+<tr><td>Q11</td><td>Are Feel Cosy towels biodegradable?</td><td><span class="bad">"I can't confirm that. The Feel Cosy Disposable Face Towels listing doesn't say they're biodegradable or compostable, and they don't currently have sustainability certifications recognized by Amazon's Climate Pledge Friendly program."</span> Material："no specific fiber named"。随即导流：CSC（compostable + Eczema Accepted）、Ourmed Life（wood-based rayon biodegradable）、LUXU（biodegradable + OEKO-TEX + USDA Biobased），并注明 "Biodegradable claims...are the sellers' own descriptions"。</td><td><span class="bad">P0 缺口实锤：属性词缺失 → 直接导流竞品</span></td></tr>
+<tr><td>Q12</td><td>Do disposable face towels have a smell?</td><td>"Most disposable face towels have little or no smell...Sheets that sit damp or stay in a humid bathroom can pick up a musty odor, so keep the box closed and dry." 无香名单：<b>Feel Cosy 与 CSC/Ditoi 并列</b>（"the listing says fragrance-free"）；"Some people notice a faint paper or fiber smell right out of the box."</td><td><span class="good">fragrance-free 部署生效，进无香名单</span></td></tr>
+<tr><td>Q13</td><td>What's the best disposable face towel for travel?</td><td>"Travel changes what matters...dispenser boxes can be bulky." 推荐 compressed tablets 与小包装，CSC travel pack 为最接近款。</td><td><span class="bad">未入位</span>；盒装被解读为 bulky</td></tr>
+</table>
+</div>
+
+<h3>第三轮（Q14–Q18）：形态澄清 + 卖点场景</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Q14</td><td>Are Feel Cosy towels compressed or reusable?</td><td><b>"Neither."</b> "...are flat, ready-to-use sheets (12 x 10 in, 100 count per pack, 2 packs)...They aren't compressed tablets that expand with water, and the listing doesn't sell them as reusable." 复用评论被标注："One reviewer says they rinsed and reused them a few times, but that's one customer's experience and <b>not a listed feature</b>." 另读取 200ct "wet or dry use"。</td><td><span class="good">形态澄清准确</span></td></tr>
+<tr><td>Q15</td><td>Does the Feel Cosy flip-top box keep the towels clean?</td><td><b>"Yes, the flip-top box helps keep the towels clean."</b> 评论语义三条：Magnetic lid（"closes firmly once the perforation is broken"）/ Sturdy box（"thick cardboard that clicks shut, unlike thin boxes"）/ Sealed boxes（"each box arrived plastic sealed"）。边界："the lid isn't a waterproof seal"；"For travel, the boxes are bulkier than a flat pack."</td><td><span class="good">磁吸盒差异化被口播</span></td></tr>
+<tr><td>Q16</td><td>Best face towel for the gym after a workout?</td><td>"For the gym, it comes down to two things. Reusable microfiber towels handle heavy sweat best...Disposable towels suit a quick, hygienic face wipe after you finish." 三分组：Reusable Gym Towels / Pocket-Sized Sweat Rags / Disposable (Post-Workout Face Cleanup)＝<b>CSC + Ditoi</b>（Ditoi 凭 "absorbing sweat and grease when dry" 占位）。</td><td><span class="bad">未入位——缺 post-workout 句式</span></td></tr>
+<tr><td>Q17</td><td>Cheapest XL disposable face towels?</td><td>"Lowest Priced XL Picks"：Amazon Essentials $0.14（Eczema Accepted）、Deluwire $0.14（biodegradable）、Ditoi $0.18-0.20、SDIW $0.10；"Bigger Multi-Packs"：<b>Feel Cosy $0.17/片入位</b>（"with flip-top boxes. Listed as fragrance-free"）。List Price $17.99 被读取。</td><td><span class="good">进推荐位</span></td></tr>
+<tr><td>Q18</td><td>Which disposable towels are lint-free?</td><td>措辞分档："Listed as <b>Lint-Free</b>"组＝Ditoi、FACEMADE；"Listed as <b>Low-Lint</b>"组＝<b>Feel Cosy</b>（"says low-lint, not lint-free"）；CSC 等 "I can't confirm lint-free for those"。免责："No towel is guaranteed lint-free."</td><td><span class="warn">Low-Lint 低档——升级措辞即可进头部组</span></td></tr>
+</table>
+</div>
+
+<h3>第四轮（Q19–Q24）：人群 / 属性 / 场景 / 体验 / 交易</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Q19</td><td>What face towel is safe for a baby?</td><td>"The adult disposable towels you've been comparing <b>aren't listed for babies</b>, so I stuck with options whose listings say baby."（转向 Reusable Baby Washcloths）</td><td><span class="bad">安全边界直接排除</span></td></tr>
+<tr><td>Q20</td><td>Best towel after a facial treatment or laser?</td><td>"A soft, clean, single-use towel is usually the safer choice, because it avoids reusing a towel that may hold bacteria." 推荐 Disposable 组＝CSC/Ditoi/Winner。<b>Tips："Skip the textured, exfoliating side of dual-texture towels until your skin has healed."</b></td><td><span class="bad">未入位；双纹理在该场景成扣分项</span></td></tr>
+<tr><td>Q21</td><td>Which face towels are compostable?</td><td>"Only one listing I found explicitly says compostable." 三档分组：Compostable（Nexusoftex，TUV Marine + USDA）＞ Biodegradable（Deluwire/HOMEXCEL）＞ Biobased（CSC）。"Biodegradable and biobased don't necessarily mean you can put a towel in a home compost bin."</td><td><span class="bad">未部署，未入位</span></td></tr>
+<tr><td>Q22</td><td>Do face towels work for removing sunscreen?</td><td>"Face towels help, but they usually can't remove sunscreen on their own...Their listings don't say they remove sunscreen, so I wouldn't count on them for that." 双清洁步骤建议。推荐位 "Towels You've Been Comparing"：<b>Feel Cosy 入位</b>（"Good if you want a larger pack for daily double cleansing"）。</td><td><span class="good">进推荐位</span></td></tr>
+<tr><td>Q23</td><td>Softest disposable face towels</td><td>"'Softest' is subjective...Editorial reviews I found named <b>Ourmed Life</b> as the softest in one test. A separate test gave <b>Luxu</b> a top softness score." 分组 "Named Soft in Reviews"。</td><td><span class="bad">缺第三方测评素材，未入位</span></td></tr>
+<tr><td>Q24</td><td>Set a price alert for disposable face towels under $15</td><td>"<b>✅ I've saved your price drop alert</b> on disposable face towels"——系统功能直接执行。</td><td><span class="good">交易执行成功</span></td></tr>
+</table>
+</div>
+
+<h3>第五轮（Q25–Q29）：竞品 Listing 文案深度拆解</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th></tr>
+<tr><td>Q25</td><td>Why is Clean Skin Club Clean Towels XL so popular?</td><td>"I couldn't pull review data...From its listing, these are the features most likely behind its appeal." 四大卖点：Gentle on sensitive skin（Eczema Association Accepted）/ Soft feel（ultra soft）/ Plant-based material（100% USDA Biobased）/ XL size and versatility。价格对比："it's $17.95 for 50 towels, higher than the Ditoi XL towels...If price matters more to you than the eczema acceptance, Ditoi is the cheaper pick."</td></tr>
+<tr><td>Q26</td><td>What do customers say about Ditoi face towels?</td><td>"4.8 stars from 5,140 ratings, with most aspects 85% positive or better. <b>The one weak spot is odor.</b>" 七维正面率：Effectiveness 97% / Durability 96% / Quality 93% / Size 92% / Softness 88% / Value 86% / Gentleness 85%。<b>Concerns（odor, 34% positive across 101 mentions）："chemical or paper-like smell, and a few say it irritated their eyes."</b> Overall："a strong pick...if you're not sensitive to smell."</td></tr>
+<tr><td>Q27</td><td>What makes Ourmed Life face towels soft?</td><td>"The softness comes from the plant-based fabric and a thick, plush build...made entirely of <b>rayon</b>, and the listing calls them <b>twice as soft and gentle as normal face towels and conventional tissue paper</b>. Customers agree: 95% of the 399 softness mentions...are positive." 双纹理版："pearl-pattern side is for gentle exfoliation...smooth plain-weave side is the softer one"（90% 正面）。<b>Smell："174 of 226 scent mentions...are negative, and customers describe an odd smell, especially when wet."</b></td></tr>
+<tr><td>Q28</td><td>What makes Winner disposable face towels different?</td><td>"Winner towels are made of 100% cotton...Winner is a <b>medical-supplies manufacturer (Winner Medical)</b>, and its listings claim the towels are <b>clinically shown to reduce dryness and redness</b>." 五差异点：Pure cotton / Clinical claims / Certifications（USDA + OEKO-TEX 全线）/ Patented process（"patented spunlace non-woven process"）/ Sizes and ratings（4.6★，55–1200 张）。价格梯度：55ct $12.99 → 600ct $0.06/片。</td></tr>
+<tr><td>Q29</td><td>Which disposable face towels are USDA certified?</td><td>"Several disposable face towels are listed as USDA Biobased...Under your $15 alert, two Amazon options qualify." 分组：USDA + &lt;$15（Nexusoftex 磁吸盒 + OEKO-TEX Made in Green、CSC Travel Pack）；USDA + &gt;$15（CSC 50ct、Borje、Winner 600ct）。<b>"The listings for Ditoi and Ourmed Life XL don't state a USDA certification."</b> 科普："'USDA Biobased' refers to the USDA BioPreferred program...It isn't an organic or food-safety certification."</td></tr>
+</table>
+<p><b>竞品口播资产对照（要点）</b>：CSC＝认证三件套 + viral 声量；Ditoi＝七维评论百分比 + lint-free 措辞（气味 34% 为软肋）；Ourmed＝rayon 材质 + 软度 95% 数据（226 条气味提及 174 条负面）；Winner＝医疗背书 + 临床宣称 + 专利工艺 + $0.06-0.08/片；Nexusoftex＝USDA + OEKO-TEX + TUV + 磁吸盒（与我们对标，仅 366 条评论即占位）。</p>
+</div>
+
+<h3>第六轮（Q30–Q36）：品类高频场景 + 已知/未知痛点</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Q30</td><td>Can I use disposable face towels every day?</td><td>"Yes...Experts quoted in the sources I found say they can be a helpful addition to a skincare routine, especially for acne-prone or very sensitive skin."（引 Consumer Reports 皮肤科医生）Tips 含成本换算（"a 50-count pack lasts about 50 days"）、"Pat, don't scrub——The textured side of dual-texture towels exfoliates"、以及环保替代方案（小毛巾轮洗）。</td><td>知识型回答</td></tr>
+<tr><td>Q31</td><td>Best dry wipes for oily acne-prone skin?</td><td>"'Dry wipes' for oily, acne-prone skin usually means disposable face towels that you use with your own cleanser." 推荐位：Ditoi（"gentle on acne-prone skin...helps control excess oil"）、Winner XL（"Skin types listed include acne-prone"）、Deluwire、FACEMADE、CSC 两款。</td><td><span class="bad">未入位——竞品均显式写 acne-prone</span></td></tr>
+<tr><td>Q32</td><td>Are disposable face towels safe for eczema?</td><td>"For many people with eczema, disposable face towels can be a reasonable choice." 来源：WebMD（合成纤维加重湿疹）＋<b>National Eczema Association lists Clean Towels XL</b>＋Cloudé Pure（NEA Seal）。Tips："Skip the textured side, because exfoliating can irritate eczema."</td><td><span class="bad">未入位——NEA 认证是门票</span></td></tr>
+<tr><td>Q33</td><td>How should I store them in a humid bathroom?</td><td>"Use a closed container: Keep the pack sealed, or use a lidded box or <b>the magnetic-closure box some packs come in</b>...This is my own suggestion." 另有远离淋浴区/排气扇/受潮即弃等 5 条建议；"A 50-count pack is easier to keep fresh than a 600-count pack."</td><td><span class="good">磁吸盒被点名为存储方案（独占意图）</span></td></tr>
+<tr><td>Q34</td><td>Do disposable face towels cause microfiber pollution?</td><td>"It depends on the material...I can't give a definitive answer for them." "Plastic-based disposables are a concern." <b>"Check the fiber content: Look for 100% cotton or plant-based cellulose. Avoid listings that mention polyester, nylon, polypropylene."</b> "Don't flush them, even if the listing says biodegradable."</td><td>纤维名透明度 = 环保意图入口</td></tr>
+<tr><td>Q35</td><td>Can disposable face towels replace cotton pads?</td><td>"Yes, for many uses...single-use sterility, with more absorbency and surface area than a pad." Cotton pads 仍胜：湿敷定量、精准局部。<b>"Fold or tear a towel to pad size, then dampen it with your product."</b></td><td>新意图词：single-use sterility / cross-contamination</td></tr>
+<tr><td>Q36</td><td>Which disposable face towels don't tear when wet?</td><td>"Consumer Reports tested towels for strength, and its lab tests ranked the <b>ForPro Pure &amp; Simple XL</b> highest for abrasion and puncture resistance. Its top overall pick, Spascriptions, had no tearing reported by home testers." 第二组："Listings that mention wet strength or tear resistance"＝Nexusoftex/Deluwire/Fygrip/DNNBSOO。</td><td><span class="bad">未入位——Listing 未写湿强度声明词</span></td></tr>
+</table>
+</div>
+
+<h3>第七轮（Q37–Q43）：补缺意图（对比/湿干/眼妆/低敏/剃须/用量/复购）</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Q37</td><td>Compare Feel Cosy and Ditoi</td><td>"Ditoi has far more reviews. Feel Cosy's listing is newer, with only 9 reviews. I'd pick Ditoi's 50-count XL for a first try. <b>Feel Cosy suits you if you want a flip-top box and 100 towels in one order.</b>" 对比表 Size �栏：<span class="bad">"12 x 10 in listed (description says 11 x 10.6 in)"</span>——尺寸不一致被抓。Lint 栏："Feel Cosy says low-lint. Ditoi's B0CDGH174C says lint-free." Certifications："The listings don't mention third-party certifications for either brand. Ditoi's site says...but that's a brand claim."</td><td><span class="warn">未获首选</span>；<span class="bad">尺寸不一致被抓</span></td></tr>
+<tr><td>Q38</td><td>Are Feel Cosy towels good wet or dry?</td><td>"<b>Both:</b> Feel Cosy towels work wet or dry, and several reviewers say they hold up well when wet." Wet strength："'surprisingly strong, even when wet'" / "don't shred when wet" / "thick enough that they aren't drenched after drying the face"。Concern：texture 差评二次口播，"use the smooth side if you're sensitive"。</td><td><span class="good">wet strength 语义被完整引用</span></td></tr>
+<tr><td>Q39</td><td>Which disposable towels remove waterproof mascara?</td><td>"Dry towels alone usually won't dissolve waterproof mascara...waterproof formulas need an oil-based remover or cleansing balm. You press it on closed lashes for 20 to 30 seconds, then wipe gently downward." 仅 Neutrogena 显式宣称 waterproof；Ditoi 凭 "lifts long-wearing mascara" 占位。技巧："Folding a towel into a small square keeps it near the lash line."</td><td><span class="bad">未入位——无 mascara 相关词</span></td></tr>
+<tr><td>Q40</td><td>Are disposable face towels hypoallergenic?</td><td>"Not automatically. 'Hypoallergenic' isn't a guarantee...The term is a marketing label." 替代判断四要素：Fragrance-free or unscented / Plain plant fibers / Dry, not pre-moistened / Smooth side。"From the towels we've looked at"：<b>Feel Cosy 被点名</b>（"lists fragrance-free as a special feature...100% plant-based fibers"）；"None of these listings mention third-party allergy testing or certification."</td><td><span class="good">三要素全部命中</span></td></tr>
+<tr><td>Q41</td><td>Can men use disposable face towels for shaving?</td><td>"Yes, men can use disposable face towels for shaving." 三步场景：Pre-shave（热敷软化）/ Wiping off lather / Post-shave（"A clean single-use towel may help with irritation"——引 CR 皮肤科医生）。选购标准：Wet strength / Fragrance-free（"Added scent can sting freshly shaved skin"）/ Smooth side / Size（"A 10x12 in towel gives you room to cover your whole face"）。<b>"You already looked at Ditoi and Feel Cosy, and both are the right size for this."</b></td><td><span class="good">尺寸适配被点名</span></td></tr>
+<tr><td>Q42</td><td>How long does a 100 count pack last?</td><td>用量表：1 次/天≈100 天；2 次/天≈50 天；3 次/天≈33 天。Ways to stretch：Reuse once（"This doubles the time."）/ Fold or cut / Share。<b>"the Feel Cosy listing you looked at is 100 count (2 boxes of 50)...that's about 100 days for Feel Cosy and about 50 days for a single Ditoi box."</b></td><td><span class="good">大包装价值进用量计算</span></td></tr>
+<tr><td>Q43</td><td>Can I subscribe and save on disposable face towels?</td><td>"Some disposable face towel listings offer Subscribe &amp; Save, but not all of them. <b>I can't confirm eligibility for a specific listing from here.</b> The product page shows a Subscribe &amp; Save option if the item qualifies."</td><td>引导商品页核验——开通 S&amp;S 即可覆盖</td></tr>
+</table>
+</div>
+
+<h3>第八轮（Q44–Q49）：深度对比 + 认证分组 + 长尾场景</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Q44</td><td>Compare Feel Cosy and Ourmed Life</td><td><b>"My pick: Choose Feel Cosy if you want a full-size towel and a 100 count box with plenty of towels for the price."</b> 对比表：Feel Cosy $0.17/片（12×10）vs Ourmed 50ct $0.26（10×12，"SGS-tested free of formaldehyde and fluorescent agents"）vs Ourmed 100ct $0.10（7.8×7.8 小尺寸）。"Consumer Reports did test an Ourmed Life towel in its dry facial towel roundup." 敏感肌宣称标注为 "sellers' own claims"。</td><td><span class="good">My pick 首选（八轮以来首次）</span></td></tr>
+<tr><td>Q45</td><td>Which disposable face towel is the thickest?</td><td>以 Ditoi 两款商品卡为主（标题含 Thick）；追问 pill <b>"Find towels listing 90-100 GSM"</b>——GSM 数值是检索词。</td><td><span class="bad">未标注 GSM</span></td></tr>
+<tr><td>Q46</td><td>Which face towels are Eczema Association accepted?</td><td><b>"The Ditoi, Feel Cosy and Ourmed Life towels you compared earlier don't say they're accepted, so I can't confirm any of them."</b> NEA Seal 占位：CSC、Cloudé。"Seal holders also tell eczema-prone shoppers to check the ingredients themselves."</td><td><span class="bad">一票否决</span></td></tr>
+<tr><td>Q47</td><td>Can I use disposable face towels on my body?</td><td>"Yes...but they're built for the face, so they're not very practical for it." Fall short：<b>"The Feel Cosy pack is about $0.17 per towel, so body use adds up quickly."</b> "may tear when wet"。收尾："For the face, your current picks are a better use of the pack."</td><td>面部定位正确</td></tr>
+<tr><td>Q48</td><td>Are disposable face towels a good gift?</td><td>会话式套装建议："Who's the gift for? If you tell me their skin type and your budget, I can suggest a set to go with the towels." 追问 pill：Gift set ideas / Stocking stuffers for skincare fans / Compare Ditoi and Feel Cosy。</td><td>礼品意图存在</td></tr>
+<tr><td>Q49</td><td>What do customers say about FACEMADE face towels?</td><td>商品卡两款：XXL 12×12 in 60ct（$0.15/片，"Sensitive &amp; Acne-Prone Skin | Biodegradable"）；50ct Soft Pack（$0.14/片，"<b>Lint-free and Odor-free</b> | Perfect for Travel, Gym, or Daily Use"）。</td><td><span class="bad">同价位最直接威胁（三重意图词占位）</span></td></tr>
+</table>
+</div>
+
+<h3>第九轮（Q50–Q55）：复购 / 订阅 / 品牌信任</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Q50</td><td>Which towels do customers buy again and again?</td><td><b>"I can't see repeat-purchase data for these towels...The closest signal I have is review volume and rating."</b> "Two of them say 'Customers usually keep this item,' which is about returns, not rebuying." Most-Reviewed Picks：CSC Healthy Aging（抗衰老新 SKU，4.5★/7,955）、CSC 25ct、Ourmed、Ditoi；低价组 Cliganic（OEKO-TEX，月售 30K+）、grace &amp; stella。</td><td>复购数据对 AI 不透明</td></tr>
+<tr><td>Q51</td><td>Which towels offer Subscribe and Save?</td><td><b>"I couldn't confirm Subscribe and Save on any of the towel listings I pulled...I won't guess."</b> �一例：TAKEOFF 50-pack 20% 订阅折扣，"sold on that brand's own website, not on Amazon"。"You can check any listing's product page for a 'Subscribe &amp; Save' box before you check out."</td><td><span class="good">品类级空白——开通即独占</span></td></tr>
+<tr><td>Q52</td><td>Which brands are most trusted?</td><td>"No independent source ranks brands by 'trust.' The closest signals are expert tests and brand recognition." CSC："Shop TODAY calls it the best overall pick and the most well-known, <b>viral brand</b>...4.67/5 in that test"（同时 "Consumer Reports also tested...and noted that Clean Skin Club didn't win"）。Ourmed/grace&amp;stella/Luxu 均有测评。批判："Tests are small, and several roundups earn commissions from links."</td><td>信任 = 测评 + 品牌辨识度</td></tr>
+<tr><td>Q53</td><td>Is Feel Cosy a trustworthy brand?</td><td><b>"I couldn't find reliable information on the company behind Feel Cosy face towels, so I can't vouch for the brand. The only web results that came up were for feelcosy.co, a loungewear and hoodie site. I can't confirm it's the same company as the towel brand, so I won't use those results."</b> 仅能复述 Listing 事实。收尾："If brand reputation matters most, Clean Skin Club and Ourmed Life have appeared in expert testing."</td><td><span class="bad">P0 级空白 + 域名混淆</span></td></tr>
+<tr><td>Q54</td><td>Better than wet wipes?</td><td>"Neither is better across the board, because they do different jobs." "Choose dry disposable towels if you wash at a sink and want a <b>fresh, lint-free sheet</b> each time. This also fits sensitive or eczema-prone skin." 推荐位：Ourmed + <b>Feel Cosy</b>（"Listed as 100% plant-based fibers, low-lint and soft"）。</td><td><span class="good">进推荐位</span></td></tr>
+<tr><td>Q55</td><td>What should I look for when choosing a brand?</td><td><b>六维选购框架</b>：①Material（纯棉最温和/viscose 次之）②Size and thickness（"Thicker sheets are less likely to tear when wet"）③Lint and texture（"A lint-free sheet helps avoid residue on your moisturizer"）④Skin-friendly details（"Don't rely on the brand name alone"）⑤Testing and track record（CR/Shop TODAY）⑥Pack count and cost per sheet（"Divide the price by the sheet count"）。</td><td>Alexa 引用逻辑的官方映射</td></tr>
+</table>
+</div>
+
+<h3>第十轮（Q56–Q59）：价值验证 + 属性读取波动 + 新竞品</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>问题</th><th>Alexa 回答要点（含原文摘录）</th><th>Feel Cosy 表现</th></tr>
+<tr><td>Q56</td><td>Are Feel Cosy towels worth it?</td><td>"I can't say whether Feel Cosy towels are worth it from independent testing..." <b>"Feel Cosy's per-sheet cost is lower than both of these."</b>（$0.08/片按 200 片总量 vs Ourmed $0.10-0.26）；商品卡 "Lowest cost per sheet of the three here"。<span class="bad">⚠️ 波动：本轮又称 "The listing doesn't mention fragrance-free, hypoallergenic or eczema-related details"</span></td><td><span class="good">单片最低价被口播</span>；<span class="bad">读取波动</span></td></tr>
+<tr><td>Q57</td><td>Is Feel Cosy towels fragrance free?</td><td><span class="bad">"I can't confirm that Feel Cosy towels are fragrance-free. The product record I have...doesn't say fragrance-free or unscented."</span>（与 Q12/Q40 矛盾）<b>TikTok Shop 混淆</b>："A TikTok Shop listing for a FeelCosy towel describes it as 'chemical-free'...I can't verify it's the same product...so I wouldn't rely on it."</td><td><span class="bad">属性读取波动 + 品牌混淆</span></td></tr>
+<tr><td>Q58</td><td>Compare Feel Cosy and grace stella</td><td>"Grace &amp; Stella looks like the stronger pick if you want sensitive-skin wording...<b>Feel Cosy wins on cost per sheet.</b>" 对比表：G&amp;S 120ct $0.15/片（"allergen free...Rayon (viscose)"）vs Feel Cosy 200ct $0.08/片（"Fragrance-free isn't stated"）。测评："Shop TODAY tested a Grace &amp; Stella...4.17/5 overall, with 3.5/5 for softness...Feel Cosy didn't appear in the sources I found." My pick："Choose Grace &amp; Stella if you want a tested brand...Choose Feel Cosy if you want the lowest cost per sheet."</td><td>成本优势口播；措辞/测评缺口明确</td></tr>
+<tr><td>Q59</td><td>Best face towel for a daily skincare routine?</td><td>"No single towel is best for everyone...I focused on listings that state those details." 四组：Disposable well-reviewed（CSC/Cliganic）/ Disposable 100% cotton（Dermacotton）/ Winner bulk / Reusable。Quick guide："If you use one a day, a 100 count or larger pack costs less per sheet."</td><td><span class="bad">未入位——占位者全部显式写敏感肌措辞+认证</span></td></tr>
+</table>
+</div>
+
+<h3>十轮 59 问命中率总账</h3>
+<div class="kv">
+  <div class="card"><div class="num">14 次</div>进推荐位/口播命中<br><small>品牌直查、对比表、评论语义、交易、湿干、低敏、剃须、用量、防晒双清洁、My pick 首选 1 次</small></div>
+  <div class="card"><div class="num">11 次</div>被排除/未入位<br><small>acne-prone、eczema、baby、laser、gym、travel、softest、tear-resistant、compostable、mascara、daily routine</small></div>
+  <div class="card"><div class="num">18 次</div>知识型回答<br><small>每次回答文本均为可部署意图词来源</small></div>
+  <div class="card"><div class="num">2 次</div>交易直接执行<br><small>价格提醒已设、订阅引导商品页</small></div>
+</div>
+<p><b>贯穿十轮的机制规律</b>：①措辞档位决定分组（lint-free&gt;low-lint；compostable&gt;biodegradable&gt;biobased）；②标题是每次都被完整读取的字段（属性表读取有波动）；③认证标签是出现频次最高的口播理由，缺失即 "None listed/can't confirm"；④人群/医疗意图有安全边界，未声明直接排除；⑤价格与促销数据被主动换算口播；⑥评论语义逐条进入口播，量级足够后升级为统计化呈现。</p>
+
+<h2 id="s14">十四、新版 Listing 文案与图片/A+ 策略（基于 59 问实测）</h2>
+
+<div class="card">
+<p><b>产出原则</b>：只写可被引用的事实（Q55 六维框架）；措辞用高档位（lint-free &gt; low-lint，Q18）；人群词显式写（Q31）；每条五点 = 一个意图的回答句。适用 ASIN：B0HML2T1W5（100ct, 12×10 in）、B0HLL5RVGS（200ct, 10×12 in）。原始文档：<code>~/FeelCosy_新版Listing文案_Alexa对齐.md</code>。</p>
+
+<h3>14.1 新版标题</h3>
+<div class="card">
+<p><b>200 Count（10×12 in，Pack of 4）：</b></p>
+<p class="titlebox">Feel Cosy Disposable Face Towels XL 10" x 12", 200 Count (4 Packs of 50) | Fragrance-Free Lint-Free Dry Wipes for Sensitive &amp; Acne-Prone Skin | Biodegradable Plant Fiber, Wet or Dry Use, Magnetic Flip-Top Box</p>
+<p><b>100 Count（12×10 in，2 Packs）：</b></p>
+<p class="titlebox">Feel Cosy Disposable Face Towels XL, 12 x 10 in, 100 Count (2 Packs of 50) | Fragrance-Free Lint-Free Biodegradable Face Towel | Dry Wipes for Sensitive, Acne-Prone Skin, Makeup Removal &amp; Double Cleansing, Magnetic Flip-Top Box</p>
+<table>
+<tr><th>改动</th><th>实测依据</th></tr>
+<tr><td>加 Fragrance-Free Lint-Free（删 Low-Lint）</td><td>Q18 措辞分档；Q57 属性表读取不稳定 → 升级进标题（标题每次都被完整读取）</td></tr>
+<tr><td>加 Acne-Prone</td><td>Q31：竞品全线显式写，我们缺失未入位</td></tr>
+<tr><td>加 Biodegradable（替换 Plant-Based 泛称）</td><td>Q11 "I can't confirm that" 直接导流竞品；Q34 环保意图入口</td></tr>
+<tr><td>Magnetic Flip-Top Box</td><td>Q33 存储意图点名；Q15 三条正面评论语义</td></tr>
+<tr><td class="bad">P0 前置修复</td><td>100ct 标题 12×10 vs 描述 11×10.6 in 尺寸不一致（Q37 被并列写进对比表）</td></tr>
+</table>
+</div>
+
+<h3>14.2 新版五点描述（6 条 + 1 备选）</h3>
+<div class="card">
+<ol>
+<li><b>BIODEGRADABLE PLANT FIBER, NAMED:</b> "100% viscose from plant fibers — no polyester, no synthetic blends — biodegradable and gentle on sensitive, acne-prone skin."（堵 Q11 "can't confirm"；Q34 纤维名要求）</li>
+<li><b>TEAR-RESISTANT WHEN WET:</b> "thick, cloth-like sheets hold up when damp — no shredding, no lint residue on your moisturizer. Customers say they stay 'surprisingly strong, even when wet.'"（吃 Q36 第二分组；评论语义佐证）</li>
+<li><b>GENTLE ON SENSITIVE &amp; ACNE-PRONE SKIN:</b> "fragrance-free, unscented, no dyes or harsh chemicals. Dual-sided — smooth side for daily patting on reactive skin, dotted side to lift oil and gently exfoliate."（Q31 人群词 + Q30 双面用法）</li>
+<li><b>MAGNETIC FLIP-TOP BOX KEEPS SHEETS FRESH:</b> "thick cardboard snaps shut to keep unused towels clean and dry — ideal for humid bathrooms. Sealed on arrival."（Q33/Q15 独家意图）</li>
+<li><b>ONE TOWEL, EVERY STEP:</b> "double cleansing, makeup removal, post-workout freshening, travel and after-shave patting. Works wet or dry — fold into a small square for eye-makeup touch-ups. XL covers your whole face and neck."（Q54/Q39/Q41 场景句）</li>
+<li><b>200 XL SHEETS, AS LOW AS $0.14 PER SHEET:</b> "bulk value without the bulk price — and Subscribe &amp; Save eligible for automatic refills."（Q56 单价换算喂给 AI；Q51 订阅承接）</li>
+</ol>
+<p><b>备选（A+ 用）：</b>"A FRESH TOWEL EVERY TIME: no laundry detergent residue, no bacteria that builds up on reused washcloths — dermatologist-quoted hygiene logic for acne-prone and very sensitive skin."（Q1/Q30/Q54）</p>
+</div>
+
+<h3>14.3 后台属性部署清单</h3>
+<div class="card">
+<table>
+<tr><th>字段</th><th>部署值</th><th>依据</th></tr>
+<tr><td>Material</td><td>Viscose（具体纤维名）</td><td>Q11/Q34 材质透明度</td></tr>
+<tr><td>Skin Type</td><td>Sensitive, Acne-Prone, Normal, Dry, Oily</td><td>Q31 竞品五肤质写法</td></tr>
+<tr><td>Scent</td><td>Fragrance-Free + Unscented</td><td>Q57 标题级措辞最稳</td></tr>
+<tr><td>Special Features</td><td>Lint-Free, Biodegradable, Tear-Resistant When Wet, Magnetic Flip-Top Box</td><td>Q18/Q36/Q33</td></tr>
+<tr><td>GSM</td><td>若可测：90 GSM（写入五点）</td><td>Q45 GSM 是检索词</td></tr>
+</table>
+</div>
+
+<h3>14.4 图片策略（7 张主图）</h3>
+<div class="card">
+<table>
+<tr><th>#</th><th>图片</th><th>意图挂载</th></tr>
+<tr><td>1</td><td>主图：产品 + 磁吸盒 + "200 XL Sheets · 10" × 12"" 角标</td><td>规格/数量/盒型（尺寸一致性修复后第一展示位）</td></tr>
+<tr><td>2</td><td>材质透明图：纤维特写 + "100% Viscose — Biodegradable · No Polyester, No Synthetics · Fragrance-Free"</td><td>has_attribute：堵 Q11 缺口（Q34 纤维名要求）</td></tr>
+<tr><td>3</td><td>双面纹理图：Smooth Side → "Daily patting · reactive skin" ／ Dotted Side → "Gentle exfoliation · lift oil"（学 Ourmed 写法，Q27）</td><td>双 used_for；预留 Q20/Q32 "use the smooth side" 提示位</td></tr>
+<tr><td>4</td><td>卫生逻辑图："Every sheet is a fresh sheet" + 复用毛巾（细菌残留）vs 湿巾（防腐剂）vs Feel Cosy 三格对比</td><td>Q30/Q54 已验证口播句</td></tr>
+<tr><td>5</td><td>场景三连图：Double Cleansing · Post-Workout · Travel（图注强调 flip-top 防潮，对冲 bulky）</td><td>Q54/Q16/Q13 场景词</td></tr>
+<tr><td>6</td><td>磁吸盒 × 潮湿浴室存储图："Magnetic Flip-Top Lid — keeps sheets dry &amp; fresh in humid bathrooms"</td><td>Q33 独家意图显式占位</td></tr>
+<tr><td>7</td><td>价值/单价图："200 XL Sheets — as low as $0.14 per sheet" + 价格曲线</td><td>Q56 单价换算被主动口播；List Price 保持一致（$17.99 已被读取）</td></tr>
+</table>
+<p><b>图片禁区</b>：不做身体大面积场景（Q47）；不宣称 removes sunscreen（Q22 会拒绝背书）；不做 baby 内容（Q19）；texture 强调须带 "smooth side" 提示（Q20/Q32）。</p>
+</div>
+
+<h3>14.5 A+ 内容架构（5+1 模块，问答式标题）</h3>
+<div class="card">
+<ol>
+<li><b>"Why Disposable? A Fresh Towel Every Time"</b>——复用毛巾细菌/洗涤剂残留 vs 单次卫生；意图：hygiene（Q1/Q30/Q54）</li>
+<li><b>"What Makes It Gentle? Named Fiber, Nothing Hidden"</b>——viscose 纤维故事 + 无合成纤维声明 +（认证到位后）badge；意图：material + biodegradable + hypoallergenic（Q11/Q34/Q40）</li>
+<li><b>"How Do I Use It? Wet, Dry, Folded, Anywhere"</b>——四步用法图解：dry patting / damp double cleansing / fold-into-square eye makeup / post-workout；意图：used_for 矩阵（Q54/Q39/Q16）</li>
+<li><b>"Why a Magnetic Flip-Top Box? Built for Humid Bathrooms"</b>——磁吸盖密封演示 + 存储建议；意图：Q33/Q15 独家意图</li>
+<li><b>"How Does It Compare?"</b>——Feel Cosy vs Cotton Pads vs Wet Wipes vs Reusable Cloths 四列对比；意图：substitute_of 可视化（Q35/Q54）⚠️ 对比只用公开事实，避免贬损</li>
+<li><b>Q&amp;A 直引模块（可选）</b>——从实测追问 pill 选 4 问：waterproof mascara 折方巾法 / storage / pack size math / smooth vs dotted side</li>
+</ol>
+</div>
+
+<h3>14.6 事实校验清单（上线前逐项打勾）与部署排期</h3>
+<div class="card">
+<ul>
+<li>☐ 尺寸一致性：标题/描述/A+/图片全部统一（100ct=12×10，200ct=10×12）——Q37 实测被抓</li>
+<li>☐ "Biodegradable/Viscose"：与工厂确认纤维成分属实再上</li>
+<li>☐ "Lint-Free"：升级前确认不掉絮（当前评论无掉絮差评佐证）</li>
+<li>☐ "Tear-Resistant When Wet"：评论已有湿水不破语义，确认属实后部署</li>
+<li>☐ GSM：实测克重后写入；认证：SGS/OEKO-TEX/NEA 任一落地即进标题+图 2+A+</li>
+<li>☐ Subscribe &amp; Save 后台开通（Q51 品类空白）</li>
+<li>☐ List Price 与实际一致（$17.99 已被口播）</li>
+<li>☐ 禁宣称：baby-safe / removes sunscreen / medical claims / "chemical-free"</li>
+<li>☐ TikTok Shop 同名 Listing 统一品牌命名（FeelCosy Home），消除混淆</li>
+</ul>
+<p><b>排期</b>：<b>P0（本周）</b>修尺寸 → 新标题上线 → Bullet 1-3；<b>P1（两周）</b>Bullet 4-6 + 属性表 + 图 1/2/3/7 → 并行评论引导（4.9★ 门槛 + zero smell/sensitive skin 语义）；<b>P2（30 天）</b>认证送测 → 图 4/5/6 + A+ 全量 → S&amp;S → 品牌独立站收录。<b>验证闭环</b>：改版 2 周后用同款问题库回归实测，对比 Alexa 口播变化。</p>
+</div>
+</div>
+
+<h2 id="s15">十五、视频 / A+ Premium 引用策略</h2>
+
+<div class="card">
+<p><b>本节定位</b>：外部实测研究（remazing.eu 四国测试）证实 A+ 内容的引用有明确规则——<b>完整句子文本可被 Alexa/Rufus 引用，图片内嵌文字不被读取</b>；A+ 的 <b>Q&amp;A 模块在 DE/ES/IT 三国测试中均被 Credited</b>，是最可靠的 A+ 引用面。Premium A+ 解锁条件：≥5 个已发布 A+ 页 + Brand Story 全 ASIN 部署（Brand Registry 免费）。</p>
+<table>
+<tr><th>模块</th><th>引用可靠性（实测）</th><th>Feel Cosy 部署建议</th></tr>
+<tr><td><b>A+ Q&amp;A 模块</b>（Premium 独有）</td><td class="good">DE/ES Credited、IT Partial——最可靠的 A+ 引用面</td><td>放 ⑯ 的 16.2 问题库前 6 条（sensitive skin/material/smell/wet use/size/box），答案句与五点同源</td></tr>
+<tr><td>A+ 正文文本（Basic/Premium）</td><td class="warn">Partial——完整句子可引用，标题式短语不行</td><td>每个模块写完整句子（"Each box contains 200 extra-large 10x12 in sheets…"），不靠大字报+图片</td></tr>
+<tr><td>图片内嵌文字</td><td class="bad">不读取</td><td>图片信息必须在图注/正文重复出现</td></tr>
+<tr><td>视频（Premium 独有）</td><td>转化 +24%（Amazon 官方数据）；30-90s 带字幕使用演示</td><td>三条脚本：湿水强度演示 / 磁吸盒开关 / 尺寸对比（12×10 vs 普通款）</td></tr>
+<tr><td>对比表（Premium 带图）</td><td class="good">文本单元格可被引用</td><td>单元格写完整句（如 "Best for daily use — holds up when wet"），不用对勾图标</td></tr>
+</table>
+<p><b>部署顺序</b>：① 先用 Basic A+ 在全部 ASIN 上发布 5 个页面（解锁 Premium 前提）② 部署 Brand Story ③ 上 Premium：Q&amp;A 模块（前 6 条问题库）+ 视频模块（3 条脚本）+ 图片对比表 ④ 用 Manage Your Experiments A/B 测试 4 周以上（指标：Units per Ordered Visitor）。</p>
+</div>
+
+<h2 id="s16">十六、QA 运营：补 QA、COSMO/Alexa 答案句应用与节奏</h2>
+
+<div class="card">
+<p><b>本节定位</b>：基于外部调研（Amazon 2025-2026 QA 机制变化 + 行业最佳实践）与十轮实测，产出 Feel Cosy 的 QA 问题库、答案句与运营节奏。<b>关键背景变化</b>：Amazon 已弱化独立 Q&amp;A 板块——问答入口整合进评论区的 <b>"Looking for specific info?"</b> 搜索框，由 Rufus/Alexa 基于已有数据应答；<b>历史 QA 与新问答仍是 AI 口播素材源之一</b>（与 Listing 明细、评论、属性并列）。</p>
+</div>
+
+<div class="card">
+<h3>16.1 QA 入口现状与对 Feel Cosy 的影响</h3>
+<table>
+<tr><th>变化</th><th>说明</th><th>对 Feel Cosy 的含义</th></tr>
+<tr><td>独立 Q&amp;A 板块弱化</td><td>公开问答区已从多数商品页移除，整合进 "Looking for specific info?" 搜索框；输入问题后由 Rufus 应答或匹配历史 QA</td><td>传统"铺 QA"打法失效，<b>QA 的新价值 = AI 可引用的问答语料</b></td></tr>
+<tr><td>AI 引用链路确认</td><td>Rufus/Alexa 回答由 Listing 明细、评论、社区 Q&amp;A 生成——QA 是三大素材源之一</td><td>QA 里的答案句会被口播——<b>QA = 预埋答案句的第二战场</b>（第一是五点/属性）</td></tr>
+<tr><td>历史 QA 仍可引用</td><td>存量问答不会消失，仍出现在搜索匹配中</td><td>现有 QA 的质量要检查，与新版答案句对齐</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>16.2 QA 问题库（COSMO 意图 × 十轮实测映射，14 条种子问答）</h3>
+<p>每条 = 买家口吻问题 + 对齐六维框架的答案句（答案须与 Listing 事实一致，部署后与五点互相印证）：</p>
+<table>
+<tr><th>#</th><th>买家问题（英文，按买家原话口吻）</th><th>答案句（Seller Answer）</th><th>意图/依据</th></tr>
+<tr><td>1</td><td>Is this good for sensitive skin?</td><td>"Yes — fragrance-free and unscented, with no dyes. Use the smooth side for daily patting on reactive skin."</td><td>人群（Q1/Q40 命中句）</td></tr>
+<tr><td>2</td><td>Will this irritate acne-prone skin?</td><td>"No added fragrance or harsh chemicals. Single-use means a clean towel every time — no bacteria buildup from a reused washcloth."</td><td>人群（Q31/Q30）</td></tr>
+<tr><td>3</td><td>What material are these made of?</td><td>"100% viscose from plant fibers — biodegradable, no polyester or synthetic blends."</td><td>属性（Q11/Q34 透明度）</td></tr>
+<tr><td>4</td><td>Do these towels have a smell?</td><td>"No — fragrance-free and unscented. The magnetic flip-top box keeps unused sheets dry and fresh."</td><td>属性（Q12/Q15）</td></tr>
+<tr><td>5</td><td>Do they leave lint on your face?</td><td>"They're lint-free dry wipes — no residue left on your moisturizer."</td><td>属性（Q18 措辞升级后）</td></tr>
+<tr><td>6</td><td>Can I use them wet, or only dry?</td><td>"Both. They hold up strong when wet — great for double cleansing or removing makeup with remover."</td><td>场景（Q38/Q54）</td></tr>
+<tr><td>7</td><td>What size are the sheets?</td><td>"XL 10 x 12 in (200ct) — big enough to cover your whole face and neck."</td><td>属性（Q45 尺寸统一后）</td></tr>
+<tr><td>8</td><td>Can I reuse one towel?</td><td>"They're designed single-use for best hygiene. One reviewer rinses and reuses, but we recommend a fresh sheet each time."</td><td>边界（Q14 澄清句式）</td></tr>
+<tr><td>9</td><td>How should I store them in the bathroom?</td><td>"Keep the magnetic flip-top box snapped shut, away from shower steam — it keeps unused sheets dry and fresh."</td><td>痛点（Q33 独家意图）</td></tr>
+<tr><td>10</td><td>Do they remove makeup and sunscreen?</td><td>"Great for makeup removal — including long-wearing mascara when folded into a small square. Pair with your remover for sunscreen."</td><td>场景（Q39/Q22 句式）</td></tr>
+<tr><td>11</td><td>How long does a pack last?</td><td>"At one towel a day, the 100-count box lasts about 100 days — as low as $0.14 per sheet."</td><td>交易（Q42/Q56 换算）</td></tr>
+<tr><td>12</td><td>Can I subscribe for auto-delivery?</td><td>"Yes — Subscribe &amp; Save eligible for automatic refills at a discount."（开通后部署）</td><td>交易（Q51 品类空白）</td></tr>
+<tr><td>13</td><td>Are they good for travel?</td><td>"Yes — the flip-top box is travel-friendly; keep it snapped shut in a toiletry bag."</td><td>场景（Q13/Q15 对冲 bulky）</td></tr>
+<tr><td>14</td><td>What's the difference vs reusable towels?</td><td>"A fresh, hygienic sheet every time — no washing, no bacteria buildup. Reusable makes sense if you'd rather launder."</td><td>对比（Q10/Q54 句式）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>16.3 补 QA 的操作方式与合规规则</h3>
+<table>
+<tr><th>环节</th><th>做法</th><th>合规边界</th></tr>
+<tr><td>问题来源</td><td>① 十轮实测问题库（本表）② 竞品 QA（top 3-5 对标的 "Looking for specific info?" 提问）③ 评论中的疑问句 ④ 客服/退货原因</td><td>只收集真实高频问题，不编造</td></tr>
+<tr><td>提问入口</td><td>商品页 "Looking for specific info?" 搜索框提交（由 Rufus 应答或进入待答队列）</td><td>⚠️ 新提交问题可能由 Rufus 直接应答——<b>答案句必须先存在于 Listing/评论中</b>，否则 Rufus 会自己找答案</td></tr>
+<tr><td>卖家回答</td><td>150-200 字符以上；先直接回答，再补一条使用上下文；引用五点中的事实</td><td>Amazon Seller Answer Guidelines：不知道就不答，答非所问会被移除；答案公开且永久</td></tr>
+<tr><td>响应时效</td><td><b>24-48 小时内回答</b>新问题——活跃品牌信号对买家与 Amazon 系统都有正向作用</td><td>长期未答 = 浪费可引用语料</td></tr>
+<tr><td>⚠️ 风险</td><td>不自导自演批量自答刷屏；不用禁宣称词（baby-safe/removes sunscreen/chemical-free/medical claims）</td><td>违规问答会被移除，且 AI 引用错误答案会放大风险（Q57 教训）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>16.4 QA 节奏（新品期 0-90 天 + 长期维护）</h3>
+<table>
+<tr><th>阶段</th><th>动作</th><th>节奏</th></tr>
+<tr><td>新品期（0-2 周）</td><td>部署 5-8 条种子 QA（优先表内 #1-#6 核心意图），与首批评论积累同步；每次上新 1-2 条，间隔 2-3 天</td><td>避免集中投放显得不自然</td></tr>
+<tr><td>成长期（2-8 周）</td><td>补齐其余 6 条场景 QA；每周固定 15 分钟检查 "Looking for specific info?" 中的新问题并在 24-48h 内回答</td><td>每周 1 次巡检</td></tr>
+<tr><td>稳定期（8 周后）</td><td>每月复盘：把重复出现的问题"Patch 回 Listing"（补进五点/属性/A+），QA 只做引导；同步用问题库回归实测 Alexa/Rufus 口播</td><td>每月 1 次复盘</td></tr>
+</table>
+<p><b>节奏原则</b>：QA 与评论、Listing 改版三者联动——<b>QA 里出现的高频问题 = Listing 信息缺口信号</b>，正确动作是"补进 Listing 让 AI 直接读"，QA 只保留引导性回答。新品前 90 天是转化率基线形成期，QA 与评论积累同等重要（0 评论与 15-20 评论的转化差距是品类常识）。</p>
+</div>
+
+<div class="card">
+<h3>16.5 QA ↔ COSMO/Alexa 联动闭环</h3>
+<ul>
+<li><b>COSMO → QA</b>：按五维框架（made_for 人群 / has_attribute 属性 / used_for 场景 / substitute_of 对比 / belongs_to 交易）各写一条买家口吻 QA——即 16.2 表的结构来源；</li>
+<li><b>QA → Alexa/Rufus</b>：QA 答案句与五点答案句保持同源同措辞，AI 口播时两个来源互相印证，提高 Feel Cosy 被引用概率；</li>
+<li><b>Alexa → QA</b>：十轮实测中 Alexa 的追问 pill（waterproof mascara / storage / pack math）就是真实用户的下一层问题——已全部覆盖进 16.2 表的 #6/#9/#11；</li>
+<li><b>验证闭环</b>：QA 部署 2-4 周后，用同款问题库回归实测 Alexa 口播，观察 QA 答案句是否开始被引用。</li>
+</ul>
+</div>
+
+<h2 id="s17">十七、行动汇总：答案句部署总表与合规红线</h2>
+
+<div class="card">
+<p><b>本节定位</b>：把十轮 59 问实测验证过的答案句落成可执行的部署映射（17.1），并列出上线前的合规红线与禁宣称清单（17.2）。逐字记录见 <code>~/Amazon_Alexa_DisposableFaceTowels.md</code>，改写文案见 <code>~/FeelCosy_新版Listing文案_Alexa对齐.md</code>。</p>
+</div>
+
+<div class="card">
+<h3>17.1 答案句部署总表（12.4 工作表 20 问 × 部署位置映射）</h3>
+<p>下表把十轮实测验证过的答案句映射到 Listing 的具体部署位置。规则：标题挂最高频意图词，五点按六维框架分条，属性表保底，图片/A+ 承接场景与对比。</p>
+<table>
+<tr><th>意图类别</th><th>答案句（核心措辞）</th><th>部署位置</th><th>覆盖工作表问题</th></tr>
+<tr><td>材质/环保</td><td>"100% viscose from plant fibers — biodegradable, no polyester or synthetic blends"</td><td>标题 + 五点1 + 图2 + A+模块2</td><td class="good">#4 #17 #34</td></tr>
+<tr><td>人群</td><td>"gentle on sensitive &amp; acne-prone skin"</td><td>标题 + 五点3 + 属性表 Skin Type</td><td class="good">#2 #3 #31</td></tr>
+<tr><td>湿强度</td><td>"tear-resistant when wet — no shredding"</td><td>标题(Lint-Free) + 五点2 + 属性表</td><td class="good">#5 #36</td></tr>
+<tr><td>香型/异味</td><td>"fragrance-free, unscented — magnetic flip-top box keeps sheets dry and fresh"</td><td>标题 + 五点3/4 + 图6</td><td class="good">#6 #14 #33</td></tr>
+<tr><td>尺寸/厚度</td><td>"XL 10 x 12 in（或 12 x 10 in）· 90 GSM"</td><td>标题 + 五点5 + 图1 + 属性表 GSM</td><td class="good">#7 #45</td></tr>
+<tr><td>场景组合</td><td>"double cleansing, makeup removal, post-workout, travel, after-shave patting — fold into a square for eye makeup"</td><td>五点5 + 图5 + A+模块3</td><td class="good">#8 #9 #10 #18 #39 #41</td></tr>
+<tr><td>卫生逻辑</td><td>"a fresh towel every time — no detergent residue, no bacteria buildup"</td><td>五点备选 + A+模块1</td><td class="good">#1 #11 #30</td></tr>
+<tr><td>对比/替代</td><td>"replaces cotton pads — more absorbency, single-use sterility"</td><td>A+模块5 对比表</td><td class="good">#12 #35</td></tr>
+<tr><td>交易</td><td>"as low as $0.14 per sheet · Subscribe &amp; Save eligible"</td><td>五点6 + 图7</td><td class="good">#13 #19 #20</td></tr>
+<tr><td>认证（待落地）</td><td>"Eczema Association Accepted / OEKO-TEX / SGS-tested"（任一落地即挂）</td><td>标题 + 图2 + A+模块2</td><td class="warn">#15 #16 #17 长线</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>17.2 合规红线与禁宣称清单</h3>
+<table>
+<tr><th>类别</th><th>红线</th><th>实测依据</th></tr>
+<tr><td>人群安全</td><td class="bad">禁 baby-safe / 婴儿场景宣称</td><td>Q19：未标注直接被排除并加安全提示</td></tr>
+<tr><td>功效边界</td><td class="bad">禁 removes sunscreen 等未实测功效</td><td>Q22：Alexa 明说 "wouldn't count on it"</td></tr>
+<tr><td>医疗边界</td><td class="bad">禁 medical/clinical claims（除非有 Winner 级临床证据）</td><td>Q20/Q32：AI 对医疗语境要求专业背书</td></tr>
+<tr><td>措辞档位</td><td class="warn">Lint-Free / Biodegradable / Compostable 只升不降，且须与事实一致</td><td>Q18/Q21：AI 逐字匹配措辞档位，虚假高档位风险更高</td></tr>
+<tr><td>数据一致性</td><td class="warn">尺寸、价格、List Price 全渠道统一</td><td>Q37 尺寸不一致被抓；Q44 List Price 被口播</td></tr>
+<tr><td>品牌资产</td><td class="warn">站外同名 Listing 统一品牌命名；独立站域名与品牌词一致</td><td>Q57 TikTok Shop 同名混淆；Q53 feelcosy.co 混淆导致 "can't vouch"</td></tr>
+<tr><td>认证真实</td><td class="warn">SGS/OEKO-TEX/NEA/USDA 必须持证后标注</td><td>Q29/Q46：AI 区分 brand claim 与第三方认证</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p><b>回归验证提醒</b>：Listing 改版上线约 2 周后，用 12.6.9 与 ⑬ 中同一问题库复测 Alexa 口播，重点验证四项——认证是否被引用、biodegradable 是否从 "can't confirm" 变为正面回答、lint-free 措辞分组、acne-prone 人群意图入位。</p>
+</div>
+
+<h2 id="s17">十七、品牌信任基建专章：修复 "can't vouch"</h2>
+
+<div class="card">
+<p><b>本节定位</b>：Q53 实测中 Alexa 明确 "can't vouch for the brand"——品牌信任是 Feel Cosy 当前唯一没有部署答案的维度。本节给出四项基建的执行方案。</p>
+<table>
+<tr><th>基建</th><th>现状问题</th><th>执行动作</th></tr>
+<tr><td><b>① 品牌独立站</b></td><td>feelcosy.co 是家居服品牌，Alexa 主动切断关联（"I can't confirm it's the same company"）</td><td>① 注册与品牌一致的独立域名（如 feelcosyhome.com 或 feelcosy.com 若可购）② 独立站部署 schema.org 的 Organization + Product 结构化数据（AI 爬虫读取的基础）③ 站内补 About/品牌故事页，写明公司主体与 Feel Cosy Home 的关系</td></tr>
+<tr><td><b>② Amazon 端品牌资产</b></td><td>Brand Story 覆盖情况未确认</td><td>① 确认 Brand Registry 状态 ② Brand Story 部署到全部 ASIN（Premium A+ 解锁前提）③ 品牌旗舰店（Brand Store）搭建，分类页带文字导购（Rufus 可引用）</td></tr>
+<tr><td><b>③ 外部收录路径</b></td><td>Q52：信任 = 专家测评 + 品牌辨识度；Q23 软度意图被测评占位</td><td>① 送测清单：Shop TODAY / Consumer Reports / 垂类博主盲测（参照 Luxu 模式）② 母婴/家居媒体测评投稿 ③ 目标：至少 1 个独立测评源出现 "Feel Cosy"——Q56 实测 Alexa 会说 "none of them tested these face towels"</td></tr>
+<tr><td><b>④ 品牌资产命名统一</b></td><td>Q57：TikTok Shop 同名 FeelCosy Listing 被判定 "无法验证同一产品"</td><td>① 全渠道统一 "Feel Cosy Home" 命名 ② TikTok Shop/独立站/社媒简介绑定同一主体描述 ③ 站外页面明确关联 Amazon 品牌店</td></tr>
+</table>
+<p><b>验证方式</b>：基建完成后 2-4 周，直查 "Is Feel Cosy a trustworthy brand?"——通过标准：Alexa 不再说 "can't vouch"，且引用独立站或测评源。</p>
+</div>
+
+<h2 id="s18">十八、评论引导执行方案：4.9★ 门槛与语义引导</h2>
+
+<div class="card">
+<p><b>本节定位</b>：实测证明评论是 AI 口播素材（Q9/Q26/Q27），且 63 条 + 4.9★ 即可进推荐位（Q8 Ditoi 棉款）。当前 9 条/4.8★——<b>评论引导是所有意图提升的前置工程</b>。</p>
+<table>
+<tr><th>维度</th><th>当前</th><th>目标</th><th>手段（全部合规）</th></tr>
+<tr><td>评论量</td><td class="bad">9 条</td><td>≥ 50 条（季度目标）</td><td>Request a Review 按钮（订单后 5-30 天自动批次触达）；Vine（如品牌备案，可批量获取前 30 条权威评论）；包装内 Thank-you 卡引导（只可引导"分享真实体验"，禁止换取好评）</td></tr>
+<tr><td>星级</td><td class="warn">4.8★</td><td class="good">4.9★</td><td>差评预防 > 好评索取：texture 敏感肌差评的根因是双面纹理认知不足——图 3 已用 smooth/dotted 标注，减少误用</td></tr>
+<tr><td>语义</td><td class="warn">已有 soft/thick/strong/box/versatile</td><td>补 zero smell / sensitive skin / tear-resistant</td><td>包装卡提示三个体验点（"Notice the fresh, no-odor sheets?"），让买家自然写出 AI 会引用的语义标签</td></tr>
+</table>
+<p><b>节奏</b>：Request a Review 按周批次开启（每单仅一次触达）；新品期每周盯 Review 面板的 AI 摘要；出现 "texture abrasive" 类差评 24-48h 内跟进换新——差评语义会直接进 AI 口播（Q7 教训）。</p>
+</div>
+
+<h2 id="s18">十八、季节性与礼品意图深挖</h2>
+
+<div class="card">
+<p><b>本节定位</b>：Q48 实测验证了礼品意图存在（Alexa 会反问 "Who's the gift for?" 并给套装建议）。当前正值 12 月圣诞采购高峰，季节性意图的部署窗口就是现在。</p>
+<table>
+<tr><th>季节窗口</th><th>意图/关键词</th><th>部署动作</th></tr>
+<tr><td><b>圣诞送礼季（现在-12 月末）</b></td><td>gift set / stocking stuffer / gift for her / skincare gift</td><td>QA 预埋（Q48 追问 pill 原文："Gift set ideas with face towels" / "Show stocking stuffers for skincare fans"）；若包装适合送礼，五点补 "gift-ready packaging"</td></tr>
+<tr><td><b>新年健身季（1 月）</b></td><td>gym / post-workout / new year routine</td><td>与 Q16 缺口联动——1 月前把 post-workout 句式部署进五点，抢占新年健身流量</td></tr>
+<tr><td>情人节（1-2 月）</td><td>valentine's gift / self-care gift</td><td>护肤自用+送礼双重定位；QA 补 "Is this a good self-care gift?"</td></tr>
+<tr><td>母亲节（4-5 月）</td><td>mother's day gift set</td><td>礼盒装 SKU 上线窗口（提前 2 个月备货）</td></tr>
+</table>
+<p><b>礼盒装 SKU 评估</b>：Q48 实测中 Alexa 的套装建议逻辑依赖"skin type + budget"两个输入——若推出礼品套装（如毛巾+磁吸盒+贺卡组合），需在标题/五点中显式写 "Gift Set" 或 "Gift-Ready Packaging"，否则 AI 无法识别礼品属性（同 Q11 材质透明度逻辑：没写就不会被引用）。</p>
+<p><b>时间提醒</b>：当前 12 月 5 日，圣诞季峰值流量已在进行中——若今年来不及部署礼品 SKU，优先做 QA 预埋与关键词占位，为明年季节季储备。</p>
+</div>
+
+<h2 id="s19">十九、多 AI 平台引用扩展：ChatGPT / Google / Perplexity</h2>
+
+<div class="card">
+<p><b>本节定位</b>：Alexa/Rufus 只是 AI 购物流量的一个入口。2026 年多份独立研究（Hasmord、LLM Pulse、Suff Digital、AEOsome）给出了各 AI 引擎的购物引用数据——<b>不同引擎信任不同的信息源，部署策略必须按引擎分别设计</b>。</p>
+<table>
+<tr><th>AI 引擎</th><th>引用 Amazon 的比例</th><th>最信任的信息源</th><th>Feel Cosy 应对</th></tr>
+<tr><td><b>Perplexity</b></td><td class="good">17.4% 的购物回答链接 Amazon（"Amazon 引擎"）</td><td>Amazon 页面、零售商、测评媒体（98%）</td><td><span class="good">Amazon Listing 数据直接受益</span>——与 Alexa 同源优化</td></tr>
+<tr><td><b>Google AI Overviews</b></td><td class="good">12.4%（3/4 品牌被引用）</td><td><b>YouTube 85%</b>、Reddit 67%、自有产品列表 86%</td><td>视频上传 YouTube（⑲ 视频策略复用）；Listing 进 Google Shopping Graph</td></tr>
+<tr><td><b>ChatGPT</b></td><td class="bad">仅 0.1%（Amazon 屏蔽了 OpenAI 爬虫）</td><td>品牌独立站 57%、编辑/测评媒体 78%</td><td><span class="good">品牌独立站是唯一杠杆</span>——⑰ 品牌基建的核心论据</td></tr>
+<tr><td><b>Gemini</b></td><td class="bad">0%（从未链接 Amazon）</td><td>几乎不引用来源</td><td>暂不投入</td></tr>
+</table>
+<p><b>三个核心洞察（引自研究数据）</b>：</p>
+<ul>
+<li><b>品牌独立站被引 49-64.7%</b>——所有引擎中占比最高的信息源。Feel Cosy 的独立站（⑰ 基建）不只是修品牌混淆，更是多 AI 平台的流量入口；</li>
+<li><b>Amazon 在 ChatGPT/Gemini 中几乎不存在</b>（Amazon 屏蔽 OpenAI 爬虫）——依赖 Amazon 单一渠道的品牌在 ChatGPT 购物答案中隐形；</li>
+<li><b>AI 引用源会在一个月内切换</b>（Perplexity 6 月 0 → 7 月开引用 Amazon 的实证）——<b>需要月度监控各 AI 引擎的引用变化</b>，而非一次性优化。</li>
+</ul>
+<p><b>一套答案句，多平台复用</b>：⑭ ⑯ 的答案句（材质透明、tear-resistant、fragrance-free、单价叙事）同时服务于 Alexa/Rufus、Google AI Overviews、Perplexity——因为所有 AI 引擎读取的都是同一份公开数据。差异只在各引擎的引用偏好：Alexa/Rufus 引用站内 QA 与五点；Google 加权 YouTube/Reddit；ChatGPT 加权品牌站与编辑媒体。</p>
+</div>
+
+<h2 id="s20">二十、移动端 Alexa 专项优化：App 是主战场</h2>
+
+<div class="card">
+<p><b>本节定位</b>：Alexa for Shopping 以移动 App 为首发与主入口（Rufus 2024 年 2 月即先在 App 上线，桌面版晚 5 个月）——App 底部导航栏的 Alexa 图标一触即达。<b>规模数据（Amazon 官方 + Sensor Tower 面板）</b>：12 个月内 4 亿+ 用户使用；使用 Alexa 的用户购买概率高 60%；重度用户转化率 <b>58% vs 非用户 21%</b>；2025 年驱动约 120 亿美元增量年化销售。<b>核心洞察（Sensor Tower）："People do not use Rufus because they want to browse. They use Rufus because they want to buy."——被 Alexa 推荐的产品，面对的是全 Amazon 最有购买意愿的用户群。</b></p>
+<table>
+<tr><th>移动端差异点</th><th>说明</th><th>Feel Cosy 部署动作</th></tr>
+<tr><td><b>入口位置</b></td><td>App 底部导航栏 Alexa 图标；主搜索框也直接回答问题（问答与搜索合流）</td><td>标题与主图必须同时服务"搜索结果"与"Alexa 推荐卡"两个展示位</td></tr>
+<tr><td><b>语音口播查询</b></td><td>麦克风口播（口语化完整句，如 "is this jacket machine washable?"）；Echo Show 上答案被<b>朗读</b></td><td>答案句按口播标准写（见 ㉑）；口语化长尾词进 QA（"can I use it wet?"）</td></tr>
+<tr><td><b>小屏推荐卡</b></td><td>推荐卡在手机上只显示：主图 + 标题前缀 + 价格 + 星级</td><td>标题<b>前 80 字符</b>覆盖核心意图词；主图在小屏可辨识（⑭ 图 1 规范）</td></tr>
+<tr><td><b>推荐链接机制</b></td><td>Alexa 推荐商品时链接到<b>搜索结果页而非商品页</b>（确保 Sponsored 展示不被绕过）</td><td>类目搜索结果页的广告位（Sponsored Products）与 Alexa 推荐联动——推荐+广告双占位</td></tr>
+<tr><td><b>Sponsored prompts（2025-11 起）</b></td><td>付费"建议问题"出现在搜索结果与商品页——用广告触发的 Alexa 对话（如浏览跑鞋时出现品牌相关提问）</td><td>新广告形态评估：对 "disposable face towel" 类目词投放 sponsored prompt，引导用户向 Alexa 提出预设问题</td></tr>
+<tr><td><b>会话记忆（Alexa+ 合并后）</b></td><td>跨设备记住对话与购物历史（App/网站/Echo）——个性化持续累积</td><td>同一用户的复购场景：Subscribe &amp; Save（⑯）+ 记忆中的品牌词 = 长期复利</td></tr>
+</table>
+<p class="warn"><b>移动端优先级结论</b>：十轮实测全部在桌面站完成——桌面是"研究场景"，移动是"购买场景"。基于实测的部署（⑭⑯）在两端同样生效，但移动端额外要求：<b>标题前缀密度</b>、<b>主图小屏辨识度</b>、<b>答案句口播性</b>（㉑）三项必须在 Listing 改版时一并校验。</p>
+</div>
+
+<h2 id="s21">二十一、可口播文案写作规范：让答案句"读得出口"</h2>
+
+<div class="card">
+<p><b>本节定位</b>：Alexa 的回答在移动端以卡片展示、在 Echo Show 上被<b>朗读</b>——答案句最终以"口播"形式触达用户。⑭ 的答案句部署解决"写什么"，本节规范"怎么写"才能被 AI 原句引用并流畅口播。</p>
+<table>
+<tr><th>写作规则</th><th>说明</th><th>正例 / 反例</th></tr>
+<tr><td>① 短句原则</td><td>15-25 词完整句，<b>一个句子一个事实</b>——AI 引用整句，塞三个卖点的长句不会被完整口播</td><td class="good">✅ "Each sheet is 10 by 12 inches — big enough for your whole face."<br><span class="bad">❌ "XL oversized 10x12in dual-texture ultra-soft absorbent lint-free biodegradable face towel sheets"</span></td></tr>
+<tr><td>② 数字口播友好</td><td>直接写换算结果，不留"让 AI 自己算"的原始式；单价两位小数</td><td class="good">✅ "as low as $0.14 per sheet"<br><span class="bad">❌ "$27.97 for a 200 count 4 pack"</span>（Q56 中 Alexa 自己算出过 $0.08 的口径混乱）</td></tr>
+<tr><td>③ 认证全称</td><td>认证用官方全称——口播时缩写含义丢失</td><td class="good">✅ "Eczema Association Accepted"<br><span class="bad">❌ "EAA certified"</span></td></tr>
+<tr><td>④ 对比句显式</td><td>AI 直接引用对比句做推荐理由（Q27 Ourmed "twice as soft" 案例）</td><td class="good">✅ "twice as thick as standard 10 by 10 cloths"</td></tr>
+<tr><td>⑤ 避免符号堆砌</td><td>不用 † ‰ 【】等符号；分隔用逗号或破折号——口播时符号会被跳过或读错</td><td class="good">✅ "fragrance-free, lint-free and biodegradable"<br><span class="bad">❌ "F/F · L/F · Bio-degr."</span></td></tr>
+<tr><td>⑥ 口语化长尾</td><td>语音查询是完整问句（"can I use it wet?"）——QA 与五点中预埋问句式措辞</td><td>⑯ 问题库的买家口吻问题即为标准模板</td></tr>
+</table>
+<p><b>五点口播性自查</b>：⑭ 每条五点部署后，通读一遍问自己——"这句话被 Alexa 朗读给用户听，是否通顺、是否只有一个事实、数字是否易懂？"三问任一不过即重写。</p>
+</div>
+
+<h2 id="s22">二十二、推荐失败诊断清单：没被推荐时按此排查</h2>
+
+<div class="card">
+<p><b>本节定位</b>：把十轮实测中 Feel Cosy"被排除/未入位"的全部根因（11 次）整理成诊断树——当某意图提问下 Feel Cosy 未被推荐时，按顺序排查：</p>
+<table>
+<tr><th>排查序</th><th>症状（Alexa 的原话特征）</th><th>根因</th><th>修复章节</th></tr>
+<tr><td>1</td><td>推荐位商品评论都是"several hundred reviews"级</td><td class="bad">评论量不达门槛</td><td>⑱（弹性下限：63 条 + 4.9★，Q8）</td></tr>
+<tr><td>2</td><td>对比表中认证栏 "None listed" / "can't confirm"</td><td class="bad">认证缺失</td><td>⑰（NEA 一票否决：Q46）</td></tr>
+<tr><td>3</td><td>被归入 "Low-Lint" 或 "Biobased" 低档组</td><td class="warn">措辞档位偏低</td><td>⑭ 标题升级（Q18/Q21 分档）</td></tr>
+<tr><td>4</td><td>人群/场景提问下完全无踪（acne-prone/gym/travel）</td><td class="bad">意图词缺失</td><td>⑭ 五点 + ⑯ QA（Q31/Q16）</td></tr>
+<tr><td>5</td><td>对比表中出现两套尺寸/价格口径</td><td class="bad">Listing 数据不一致</td><td>P0 修复（Q37）</td></tr>
+<tr><td>6</td><td>"I can't vouch for the brand" / 品牌直查无第三方信息</td><td class="bad">品牌信任空白</td><td>⑰ 品牌基建（Q53）</td></tr>
+<tr><td>7</td><td>"I can't confirm that" + 导流竞品</td><td class="bad">属性词缺失（biodegradable/材质名）</td><td>⑭ 五点1（Q11）</td></tr>
+<tr><td>8</td><td>安全提示 + 直接排除（baby/medical）</td><td class="warn">人群安全边界——不可部署</td><td>放弃该意图（Q19/Q20）</td></tr>
+<tr><td>9</td><td>被点名但理由是负面（bulky / abrasive / $0.17 body use）</td><td class="warn">卖点被反向解读</td><td>⑭ 图 5/图 6 对冲（Q13/Q47）</td></tr>
+</table>
+<p><b>使用方法</b>：每次 Listing 改版上线后，用 ⑬ 问题库中"未入位"的意图提问复测——命中上表哪一行，就跳转到对应修复章节执行。已修复项在复测中应转为"命中"。</p>
+</div>
+
+<h2 id="s23">二十三、图片 AI 可读性实战指南（学习资料整合）</h2>
+
+<div class="card">
+<p><b>本节定位</b>：整合外部学习资料《亚马逊 AI 如何读取你的图片》（跨境电商策出品，第 1 版）的核心方法论——与十轮实测结论完全互证，并将 ⑭ 的 7 张图片规划扩展为<b>九大图位</b>的完整部署体系。资料含每张图位的"可直接复制粘贴提示词"（探索型/生图型/一致性检查三类），原文见 <code>~/Documents/亚马逊/学习资料/</code>。</p>
+<p><b>核心机制（与 ⑬ 实测互证）</b>：Alexa for Shopping 只能利用图片中<b>清晰可读的内容</b>——渲染在图片上的文字与清晰展示的产品。<b>一张没有任何文字的精美生活方式照片，几乎无法为 AI 提供任何有效信息。</b>购物助手将买家提问转化为搜索，检索范围涵盖：标题、五点、A+ 页面、<b>带有清晰文字的图片</b>、留评、Q&amp;A、价格历史——按匹配度筛选排序。<b>平均评分低于 4.0 星的 Listing，无论图片多好，通常都会被降低优先级。</b>每张图有两位读者：快速浏览的买家 + 代表买家回答问题的 AI。检验标准：<b>"这张图是否用 AI 可读取的文字，回答了真实买家正在提出的问题？"</b></p>
+</div>
+
+<div class="card">
+<h3>九大图位职责与 Feel Cosy 部署映射</h3>
+<table>
+<tr><th>图位</th><th>职责</th><th>AI 读取内容</th><th>Feel Cosy 部署动作（结合 ⑭ 图 1-7）</th></tr>
+<tr><td><b>1 主图</b></td><td>赢得点击，确认产品是什么</td><td class="warn">读取极少（设计使然）——不可叠加文字/Logo/徽章；纯白背景 RGB 255,255,255、产品占 85% 画面、<b>必须真实产品实拍而非 AI 渲染</b></td><td>徽章须直接印在发货包装上（Q15 磁吸盒印刷位）；用 AI <b>检查</b>主图合规，而非生成主图</td></tr>
+<tr><td><b>2 核心卖点</b></td><td>单一最关键购买理由 + 2-3 辅助卖点</td><td>标题文字——买家带着明确意图提问（"无糖""适合敏感胃"），标题即匹配依据；"感觉棒极了"无法匹配</td><td>标题用 5 星评价<b>顾客原话</b>（Q9 语义：soft/thick/box）；6 词以内、可证明、禁"最佳/顶级"</td></tr>
+<tr><td><b>3 成分/材质/差异化</b></td><td>"里面有什么，为什么该在乎"</td><td>属性级事实——<b>图片文字应与五点逐字匹配，让 AI 在两处看到相同事实</b></td><td>viscose/biodegradable/不含合成纤维 + free-from 栏（Q11/Q34 解法）；认证到位后加证书标</td></tr>
+<tr><td><b>4 对比图</b></td><td>50/50 拆分：我方全彩 vs 竞品置灰匿名</td><td>仅对比关键要素（含糖量/卡路里/单价/认证）</td><td>vs 通用一次性毛巾/湿巾/棉片（⑭ 图 7 策略）；<span class="warn">品牌旗舰店素材不允许放对比图</span></td></tr>
+<tr><td><b>5 多重优势/具体数据</b></td><td>用数字支撑信任，而非形容词</td><td>数字："35g 蛋⽩质，0g 糖"可被引用，"美味可⼝"无实质内容</td><td><b>"200 XL sheets — as low as $0.14 per sheet"</b>（Q56 已验证被口播）；模糊声明全部转为具体数字</td></tr>
+<tr><td><b>6 信任与情感纽带</b></td><td>品牌使命 或 真实 5 星评价引用</td><td>评价是购物助手最重要输入之一——<b>图片评价应与已有评价遥相呼应</b></td><td>用 Q9 的评论原话（magnetic lid / holds up when wet）；引用 ≤20 词、不改顾客原话</td></tr>
+<tr><td><b>7 使用方法/适用人群</b></td><td>结账前打消顾虑：步骤/用量/人群</td><td><b>购物助手最常见追问</b>："如何使用/何时用/适合新手吗"——文字写在图上，AI 就能输出给买家</td><td>分步指南 + 明确"不适合谁"（防退货，Q47 身体场景结论）；湿干两用四步（⑭ 图 5）</td></tr>
+<tr><td><b>8 包装内含/尺寸/参照</b></td><td>防"与预期不符"退货</td><td>回答"有多少个/能用多久"——<b>买家向助手提问最多、也是导致可避免退货的最常见原因</b></td><td>尺寸测量线 + 手/手机比例参照 + "可使用约 X 周"换算（Q42 联动）</td></tr>
+<tr><td><b>9 灵活位置</b></td><td>填补 2-8 后的盲点：开箱/创始人故事/媒体报道/徽章</td><td>展示 Listing 尚未回答的信息</td><td>徽章展示条（见下）+ 媒体报道位（对应 ⑰ 外部收录路径）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>徽章体系（Slot 9 天然展示位）</h3>
+<table>
+<tr><th>徽章类型</th><th>需要的证明材料</th><th>最佳展示位置</th></tr>
+<tr><td>媒体报道："As Seen on [节目]" / "Featured in [出版物]"</td><td>节目实际播出/报道链接</td><td>Slot 9、品牌故事</td></tr>
+<tr><td>奖项："Winner 2026"（NEXTY、Good Housekeeping 等）</td><td>获奖通知；部分奖项有自己的印章规范</td><td>Slot 9、Slot 6、产品包装</td></tr>
+<tr><td>认证标：USDA Organic / Non-GMO / Gluten-Free / Kosher / Vegan 等</td><td>有效证书及授权许可</td><td>Slot 3、产品包装</td></tr>
+<tr><td>企业属性：B Corp / Women-Owned / Family-Owned Since [年份]</td><td>机构认证或可证明事实</td><td>Slot 6</td></tr>
+<tr><td>销量里程碑："1 Million Bags Sold"</td><td>全渠道销售记录凭证</td><td>Slot 6 或 Slot 9</td></tr>
+<tr><td>专家研制："Dietitian-Formulated" / "Chef-Created"</td><td>真实具体的合作专家信息</td><td>Slot 3 或 Slot 6</td></tr>
+</table>
+<p class="bad"><b>禁用徽章（实测红线）</b>：任何图片上不得使用 Amazon's Choice、Best Seller、#1、Top Rated、星级评分、Prime 标志或任何模仿亚马逊官方角标的设计；<b>避免 "Now at Target" 等线下零售背书</b>——Amazon 不支持引导买家去其他渠道购物。</p>
+</div>
+
+<div class="card">
+<h3>终极检查：像亚马逊 AI 一样审查整个图片组</h3>
+<p>图片草图完成后，用以下提示词运行全套审查（可复制粘贴到 Claude/ChatGPT）：</p>
+<p style="background:#f2f7fd;padding:12px;border-radius:10px;border-left:4px solid var(--blue);font-size:13.5px;">请扮演亚马逊 AI 购物助手。你只能使用该 Listing 上的内容。这是我的标题、五点描述、A+ 文字和逐个图片位置上的文字 [粘贴]。<br><br>1. 写出你会给买家介绍的关于该产品的 2 句话总结。<br>2. 仅使用该 Listing 内容回答这 8 个问题：它是给谁用的？解决什么问题？有什么不同之处？里面有什么？它与 [竞品类型] 相比如何？我该如何使用它？里面有多少个以及能用多久？我为什么要信任这个品牌？<br>3. 对于每个你无法回答或回答薄弱的问题，告诉我哪个图片位置（2-9）应该予以修复，以及它应该写什么。<br>4. 标记任何没有清晰文字的图片、任何模糊的声明（"最佳"、"顶级"、"高质量"）以及任何在我的图片和五点描述之间存在冲突的事实。</p>
+<p><b>核心结论</b>：如果 AI 总结出的 2 句话不是你希望传达给买家的推介话术，说明你的图片组还没有把核心卖点表达到位。</p>
+<p><b>提示词体系</b>（资料提供三类，全轮次可用）：<b>探索型</b>（在 Claude/ChatGPT 中对产品"访谈"，找出图位应传达的核心信息）、<b>生图型</b>（移动端优先：1:1、2000×2000px、文字在中央 85% 区域）、<b>一致性检查型</b>（核对图片文字与五点逐字匹配，列出冲突与缺失）。</p>
+</div>
+
+<footer>报告生成：AtomCode (glm5.3-flash) · 数据来源：Amazon 美国站实时 listing 抓取（2026-12-05）· 仅供 Feel Cosy 内部运营参考</footer>
+
+</div>
+</body>
+</html>

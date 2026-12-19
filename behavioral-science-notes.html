@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行为科学学习笔记：人为什么决策、购买、犹豫、改变习惯</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --ink: #2b2b2b;
+    --muted: #6b6b6b;
+    --accent: #0f6b5c;
+    --accent-light: #e3f2ef;
+    --warn: #b4532a;
+    --sidebar-w: 280px;
+    --divider: #e2e0da;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--bg); color: var(--ink);
+    margin: 0; line-height: 1.75; font-size: 16px;
+    display: flex; min-height: 100vh;
+  }
+
+  /* ===== 左侧目录 ===== */
+  aside.sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: #0d4f45;
+    color: #d9ece8;
+    padding: 28px 18px 40px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    font-size: 14px;
+  }
+  aside.sidebar .brand {
+    color: #fff; font-size: 17px; font-weight: 700;
+    margin-bottom: 4px; line-height: 1.4;
+  }
+  aside.sidebar .brand-sub {
+    font-size: 12px; opacity: .65; margin-bottom: 22px;
+  }
+  aside.sidebar .part {
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: #8ec7bb; text-transform: uppercase;
+    margin: 18px 0 6px; padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  aside.sidebar a {
+    display: block; color: #d9ece8; text-decoration: none;
+    padding: 4px 8px; border-radius: 6px; line-height: 1.5;
+  }
+  aside.sidebar a:hover {
+    background: rgba(255,255,255,.1); color: #fff;
+  }
+  aside.sidebar a.active {
+    background: rgba(255,255,255,.16); color: #fff; font-weight: 600;
+  }
+
+  /* ===== 右侧正文 ===== */
+  main.content {
+    flex: 1; min-width: 0;
+    padding: 0 48px 80px;
+    max-width: 1150px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #0f6b5c, #134e4a);
+    color: #fff; padding: 40px 32px;
+    border-radius: 0 0 16px 16px;
+    margin: 0 -48px 8px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 26px; }
+  header.hero p { margin: 0; opacity: .85; font-size: 15px; }
+
+  h2 {
+    font-size: 22px; color: var(--accent);
+    border-left: 5px solid var(--accent);
+    padding-left: 12px; margin: 44px 0 16px;
+  }
+  h3 { font-size: 18px; margin: 26px 0 10px; }
+  .card {
+    background: var(--card); border-radius: 12px;
+    padding: 20px 26px; margin: 16px 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .tag {
+    display: inline-block; background: var(--accent-light); color: var(--accent);
+    font-size: 12px; padding: 2px 10px; border-radius: 999px; margin-right: 6px;
+  }
+  .example {
+    background: #fff8ec; border-left: 4px solid #e0a940;
+    padding: 10px 14px; border-radius: 6px; margin-top: 10px; font-size: 15px;
+  }
+  .apply {
+    background: var(--accent-light); border-left: 4px solid var(--accent);
+    padding: 10px 14px; border-radius: 6px; margin-top: 10px; font-size: 15px;
+  }
+  .warning {
+    background: #fdeeea; border-left: 4px solid var(--warn);
+    padding: 10px 14px; border-radius: 6px; margin-top: 10px; font-size: 15px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--divider); padding: 8px 12px; text-align: left; }
+  th { background: #efede8; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .kicker { font-weight: 600; color: var(--accent); }
+  .part-divider {
+    margin: 56px 0 8px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .part-divider .part-no {
+    font-size: 13px; letter-spacing: 2px; color: var(--muted);
+  }
+  .part-divider .part-title {
+    font-size: 26px; font-weight: 700; color: var(--accent);
+  }
+
+  /* 窄屏回退：目录折叠到顶部 */
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    aside.sidebar {
+      position: static; width: 100%; height: auto;
+      border-radius: 0 0 16px 16px;
+    }
+    main.content { padding: 0 20px 60px; }
+    header.hero { margin: 0 -20px 8px; }
+  }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">行为科学学习笔记</div>
+  <div class="brand-sub">决策 · 购买 · 犹豫 · 习惯改变</div>
+
+  <div class="part">第一部 · 认知与决策基础</div>
+  <a href="#s1">一、大脑如何决策</a>
+  <a href="#s2">二、为什么购买</a>
+  <a href="#s3">三、为什么犹豫</a>
+  <a href="#s4">四、为什么难以改变</a>
+  <a href="#s5">五、助推与选择架构</a>
+
+  <div class="part">第二部 · 商业应用</div>
+  <a href="#s6">六、产品设计</a>
+  <a href="#s7">七、营销</a>
+  <a href="#s8">八、管理与团队</a>
+  <a href="#s9">九、用户体验（UX）</a>
+
+  <div class="part">附录 · 速查与资源</div>
+  <a href="#s10">十、认知偏见速查表</a>
+  <a href="#s11">十一、学习路径与书单</a>
+
+  <div class="part">第三部 · 进阶机制与证据</div>
+  <a href="#s12">十二、情绪、注意力与自控力</a>
+  <a href="#s13">十三、社会影响的深层机制</a>
+  <a href="#s14">十四、行为科学与公共政策</a>
+  <a href="#s15">十五、哪些干预真正有效</a>
+  <a href="#s16">十六、方法论：验证</a>
+
+  <div class="part">第四部 · 前沿交叉</div>
+  <a href="#s17">十七、神经科学基础</a>
+  <a href="#s18">十八、行为金融学</a>
+  <a href="#s19">十九、沟通、谈判与说服</a>
+  <a href="#s20">二十、AI 与行为科学</a>
+
+  <div class="part">第五部 · 学习资源</div>
+  <a href="#s21">二十一、教程、课程与社区</a>
+  <a href="#s22">二十二、推荐书单（完整版）</a>
+
+  <div class="part">第六部 · 案例与工具箱</div>
+  <a href="#s23">二十三、经典实验案例库</a>
+  <a href="#s24">二十四、自我认知偏差专题</a>
+  <a href="#s25">二十五、用行为科学管理自己</a>
+  <a href="#s26">二十六、术语中英对照表</a>
+
+  <div class="part">第七部 · 拓展专题与自测</div>
+  <a href="#s27">二十七、记忆与学习机制</a>
+  <a href="#s28">二十八、跨文化与人口差异</a>
+  <a href="#s29">二十九、群体决策与组织行为</a>
+  <a href="#s30">三十、自测题</a>
+
+  <div class="part">第八部 · 主题案例集</div>
+  <a href="#s31">三十一、决策案例集</a>
+  <a href="#s32">三十二、购买案例集</a>
+  <a href="#s33">三十三、犹豫案例集</a>
+  <a href="#s34">三十四、改变习惯案例集</a>
+</aside>
+
+<main class="content">
+<header class="hero">
+  <h1>行为科学学习笔记</h1>
+  <p>人为什么决策、购买、犹豫、改变习惯 —— 以及如何把这些规律用于产品设计、营销、管理与用户体验</p>
+</header>
+
+<!-- ============ 第一部 ============ -->
+<div class="part-divider">
+  <div class="part-no">PART 1</div>
+  <div class="part-title">认知与决策基础</div>
+</div>
+
+<!-- ============ 1 决策 ============ -->
+<h2 id="s1">一、大脑如何决策：核心机制</h2>
+
+<div class="card">
+  <h3>1. 双系统理论（Kahneman）</h3>
+  <p>诺贝尔奖得主卡尼曼提出，人有两套思考系统：</p>
+  <table>
+    <tr><th></th><th>系统 1（快思考）</th><th>系统 2（慢思考）</th></tr>
+    <tr><td>特点</td><td>自动、直觉、省力、情绪化</td><td>刻意、理性、费力、需要专注</td></tr>
+    <tr><td>速度</td><td>毫秒级</td><td>慢，且"懒惰"，能不启动就不启动</td></tr>
+    <tr><td>典型场景</td><td>刷手机时点开一条推荐</td><td>对比三个保险方案</td></tr>
+  </table>
+  <div class="example">🔑 <span class="kicker">关键洞察：</span>绝大多数日常决策（包括很多自以为"理性分析"后的决定）实际由系统 1 主导，系统 2 常常只是事后找理由合理化。<b>营销与产品设计应优先服务系统 1。</b></div>
+</div>
+
+<div class="card">
+  <h3>2. 启发式与偏见（Heuristics &amp; Biases）</h3>
+  <p>面对复杂世界，大脑依赖"思维捷径"快速下判断，捷径带来系统性偏差：</p>
+  <ul>
+    <li><b>可得性启发</b>：越容易想起来的事，越觉得常见。（新闻报导空难后不敢坐飞机）</li>
+    <li><b>代表性启发</b>：越像某个典型，越觉得它就是。（穿着专业的人被默认为专家）</li>
+    <li><b>锚定效应</b>：最先出现的数字会成为后续判断的参照点。</li>
+    <li><b>确认偏误</b>：人主动寻找支持自己已有观点的信息。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>3. 前景理论：损失厌恶</h3>
+  <p>卡尼曼与特沃斯基最重要的发现：<b>同等数额的损失带来的痛苦，约是收益带来快乐的 2～2.5 倍</b>。</p>
+  <ul>
+    <li>人对"参照点"敏感，而非绝对结果 —— 赚没赚不重要，"相对于昨天赚没赚"才重要。</li>
+    <li>面对收益时人规避风险，面对损失时人反而愿意赌一把。</li>
+  </ul>
+  <div class="example">📦 例：「不申请会员将每年多花 ¥300」比「申请会员每年省 ¥300」转化率更高 —— 前者触发了损失厌恶。</div>
+</div>
+
+<div class="card">
+  <h3>4. 框架效应（Framing）</h3>
+  <p>同一个事实，换一种表述，决策就完全不同。</p>
+  <div class="example">Classic：手术"90% 成功率" vs "10% 死亡率"；酸奶"95% 脱脂" vs "含 5% 脂肪"。</div>
+  <div class="apply">💡 应用：营销文案中，把信息框定成"避免损失"还是"获得收益"，取决于产品属性（保健品类用防损失框架更有效）。</div>
+</div>
+
+<!-- ============ 2 购买 ============ -->
+<h2 id="s2">二、为什么购买：消费行为背后的心理</h2>
+
+<div class="card">
+  <h3>1. 西奥迪尼影响力原则（Cialdini）</h3>
+  <table>
+    <tr><th>原则</th><th>机制</th><th>商业应用示例</th></tr>
+    <tr><td>互惠</td><td>先给予，产生亏欠感</td><td>免费试用、免费样品、赠品</td></tr>
+    <tr><td>承诺一致</td><td>公开承诺后倾向言行一致</td><td>先让用户做小承诺（投票、问卷、加购）</td></tr>
+    <tr><td>社会认同</td><td>不确定时看别人怎么做</td><td>"10,000+ 人已购买"、评价数、晒单</td></tr>
+    <tr><td>权威</td><td>服从专家与权威符号</td><td>认证标志、专家背书、实验室数据</td></tr>
+    <tr><td>稀缺</td><td>越少越想要</td><td>限时、限量、"仅剩 3 件"</td></tr>
+    <tr><td>喜好</td><td>喜欢谁就容易答应谁</td><td>真人测评、KOC 种草、品牌人格化</td></tr>
+    <tr><td>联盟</td><td>认同"我们是一伙的"</td><td>会员社群、共创活动、粉丝身份感</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>2. 价格心理学</h3>
+  <ul>
+    <li><b>心理账户</b>：钱不是等价的 —— " ¥500 买手机壳"太贵，" ¥500 给爱好的自己"可以接受。改变商品归类即可改变支付意愿。</li>
+    <li><b>诱饵效应（Decoy）</b>：在两个选项间加入"明显较差的第三项"，会让目标选项显得划算。《经济学人》订阅案例：只有两个选项时多选低价，加入"仅印刷版高价"诱饵后，多数人转选高价套餐。</li>
+    <li><b>锚定与对比</b>：先展示原价/高端款，再展示目标商品。电商页面"划线价"即此原理。</li>
+    <li><b>支付痛苦</b>：付款越"可见、即时"，越痛。预付、订阅、无现金支付都在降低支付痛感。</li>
+    <li><b>免费的力量</b>："免费"不只是降价到零，而是让人放弃理性比较（Ariely 蜜饯实验）。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>3. 购买决策的真实路径</h3>
+  <p>传统"五阶段模型"（需求→搜索→比较→购买→评价）假设人是理性的。行为科学视角下更真实的模型是：</p>
+  <p><b>注意 → 兴趣（情绪）→ 信任 → 降低门槛 → 行动瞬间</b></p>
+  <div class="apply">💡 关键结论：大部分"决定"发生在<b>行动前的最后几秒</b>（系统 1 时刻）。转化率优化的杠杆点不在长文案，而在结账页、按钮文案、运费呈现这些"最后 3 厘米"。</div>
+</div>
+
+<!-- ============ 3 犹豫 ============ -->
+<h2 id="s3">三、为什么犹豫：决策瘫痪与拖延</h2>
+
+<div class="card">
+  <h3>1. 选择过载（Paradox of Choice）</h3>
+  <p>Barry Schwartz：选项越多，人越难选、越不满意。著名的果酱实验：24 种果酱只有 3% 购买，6 种果酱有 30% 购买。</p>
+  <div class="apply">💡 应用：详情页 SKU 控制在 3～6 个；用"最受欢迎"标签降低比较成本。</div>
+</div>
+
+<div class="card">
+  <h3>2. 犹豫的五大来源</h3>
+  <ul>
+    <li><b>不确定性</b>：不知道选了会不会后悔 —— 提供 7 天无理由退换直接消解它。</li>
+    <li><b>后悔恐惧</b>：人是"最大化者（Maximizer）"还是"满足者（Satisficer）"？最大化者反复比较仍不买。</li>
+    <li><b>信息不足与信息过载并存</b>：既怕了解不够，又读不动长页面。</li>
+    <li><b>现状偏见（Status Quo Bias）</b>：不做决定 = 安全。默认什么都不买是最省力的选项。</li>
+    <li><b>跨期折扣（Hyperbolic Discounting）</b>：未来的收益在当下被大幅打折 —— "以后再买"的根源。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>3. 拖延的机制：意图—行动缺口（Intention-Action Gap）</h3>
+  <p>人往往"想做"却"没做"。缺口不是因为不想要结果，而是缺乏<b>启动的具体路径</b>。</p>
+  <div class="example">实验：只被提醒要打疫苗 vs 被要求"写下具体时间"的学生 —— 后者接种率显著更高。具体化（When / Where / How）能闭合缺口。</div>
+  <div class="apply">💡 应用：给用户明确的下一步 —— "今天就做"、"现在预订，10 月 1 日发货"，而不是模糊的"欢迎选购"。</div>
+</div>
+
+<!-- ============ 4 习惯 ============ -->
+<h2 id="s4">四、为什么难以改变：习惯的形成与打破</h2>
+
+<div class="card">
+  <h3>1. 习惯回环（Habit Loop）</h3>
+  <p>Charles Duhigg《习惯的力量》：<b>提示（Cue）→ 惯常行为（Routine）→ 奖赏（Reward）</b>。习惯是大脑省能的自动化回路；要改习惯，保留提示与奖赏，只替换中间的行为。</p>
+</div>
+
+<div class="card">
+  <h3>2. 福格行为模型（Fogg Behavior Model）</h3>
+  <p><b>B = MAP</b>：行为发生 = 动机（Motivation）× 能力（Ability）× 提示（Prompt）同时成立。</p>
+  <ul>
+    <li>动机不足时，降低难度比喊口号有效；</li>
+    <li>行为越简单（离现状只差一步），越可能发生；</li>
+    <li>没有提示，再强的动机也不会转化。</li>
+  </ul>
+  <div class="apply">💡 诊断口诀：用户不行动，先查"缺提示"，再查"太难了"，最后才考虑提升动机 —— 因为动机最难改变。</div>
+</div>
+
+<div class="card">
+  <h3>3. COM-B 能力模型</h3>
+  <p>行为 = 能力（Capability）× 机会（Opportunity）× 动机（Motivation）。适合系统性诊断"为什么目标人群不改变"：</p>
+  <table>
+    <tr><th>维度</th><th>问题</th><th>干预方向</th></tr>
+    <tr><td>能力</td><td>他们知道怎么做吗？有技能吗？</td><td>教育、培训、简化流程</td></tr>
+    <tr><td>机会</td><td>环境允许/触发这个行为吗？</td><td>改变环境、提示、社会规范</td></tr>
+    <tr><td>动机</td><td>他们想吗？习惯与情绪站在哪边？</td><td>激励、情感设计、身份认同</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>4. 上瘾模型（Hooked Model, Nir Eyal）</h3>
+  <p>让用户形成使用习惯的四步循环：<b>触发 → 行动 → 多变的奖赏 → 投入</b>。</p>
+  <ul>
+    <li><b>触发</b>：外部（推送）逐步内化为内部触发（无聊就想起你）；</li>
+    <li><b>行动</b>：做最简单的事（Fogg 原则）；</li>
+    <li><b>多变奖赏</b>：奖励不可预测才持久（社交奖赏 / 猎物奖赏 / 自我奖赏）；</li>
+    <li><b>投入</b>：用户投入时间、数据、内容后，离开成本变高（沉没成本 + 存储价值）。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>5. 行为改变的阶段性（跨理论模型）</h3>
+  <p>改变不是瞬间事件，而是过程：<b>前意向 → 意向 → 准备 → 行动 → 维持</b>。对不同阶段的人要说不同的话：对"前意向"人群讲道理没用，要先制造问题意识；对"行动"人群要降低门槛。</p>
+</div>
+
+<!-- ============ 5 助推 ============ -->
+<h2 id="s5">五、助推与选择架构：低成本改变行为</h2>
+
+<div class="card">
+  <p><b>助推（Nudge）</b>（Thaler &amp; Sunstein）：不禁止任何选项、不显著改变经济激励，只改变选项呈现方式，就能可预测地改变行为。</p>
+  <h3>EAST 四原则（英国行为洞察团队）</h3>
+  <table>
+    <tr><th>原则</th><th>含义</th><th>示例</th></tr>
+    <tr><td>Easy 易</td><td>降低摩擦是第一杠杆</td><td>默认选项、减少步骤、预填表单</td></tr>
+    <tr><td>Attractive 吸引</td><td>凸显、个性化、情绪</td><td>关键信息加粗、可信的信使</td></tr>
+    <tr><td>Social 社会</td><td>社会认同与规范</td><td>"90% 的邻居都做了"</td></tr>
+    <tr><td>Timely 及时</td><td>在决策此刻介入</td><td>发薪日推送储蓄提醒</td></tr>
+  </table>
+  <h3>常用助推手法</h3>
+  <ul>
+    <li><b>默认选项</b>：最强的助推。器官捐献"默认同意"的国家参与率超过 90%，"默认不同意"的国家只有百分之十几。</li>
+    <li><b>主动选择</b>：当默认不合适时，设置一个"必须做出选择"的停顿点。</li>
+    <li><b>承诺机制</b>：让人提前公开承诺目标，利用一致性心理。</li>
+    <li><b>提醒与具体化</b>：在正确的时间给出正确的提示。</li>
+  </ul>
+  <div class="warning">⚖️ <b>伦理边界：</b>助推是双刃剑。透明的助推（用户知情）可持续；利用偏见制造焦虑、暗黑模式（dark patterns）短期有效但侵蚀信任 —— 系统性研究显示其代价是用户抵触与信任流失。</div>
+</div>
+
+<!-- ============ 第二部 ============ -->
+<div class="part-divider">
+  <div class="part-no">PART 2</div>
+  <div class="part-title">商业应用</div>
+</div>
+
+<!-- ============ 6 产品设计 ============ -->
+<h2 id="s6">六、应用一：产品设计</h2>
+
+<div class="card">
+  <ul>
+    <li><b>降低摩擦优先于增加动力</b>：找出"用户想买/想做但没做成"的地方，每删一步流程，转化率提升是确定的。</li>
+    <li><b>默认值设计</b>：新用户引导中把推荐配置设为默认，而不是让用户配置 10 项。</li>
+    <li><b>进度效应</b>：注册进度从"已填 2/5"开始（ endowed progress），完成率显著提升。</li>
+    <li><b>让投入可见</b>：收藏夹、积分、等级、个人数据 —— 用户投入越多越难离开（Hooked 的"投入"环节）。</li>
+    <li><b>即时反馈</b>：行动后立刻给奖励/确认，比延迟一周的奖励有效得多（跨期折扣的反向利用）。</li>
+    <li><b>防错设计</b>：人在疲劳和分心时会退回系统 1，重要操作（删除、支付）要加"停顿点"。</li>
+  </ul>
+</div>
+
+<!-- ============ 7 营销 ============ -->
+<h2 id="s7">七、应用二：营销</h2>
+
+<div class="card">
+  <h3>1. 按购买旅程布置心理学杠杆</h3>
+  <table>
+    <tr><th>阶段</th><th>用户心理</th><th>可用手法</th></tr>
+    <tr><td>认知</td><td>注意力稀缺</td><td>可得性启发：具体场景、故事、熟悉感</td></tr>
+    <tr><td>兴趣</td><td>情绪先行</td><td>情绪唤起的内容比参数对比更易传播</td></tr>
+    <tr><td>比较</td><td>选择过载、锚定</td><td>减少 SKU、设置诱饵、先展示高端款</td></tr>
+    <tr><td>决策</td><td>损失厌恶、信任</td><td>防损失文案、社会认同、权威背书</td></tr>
+    <tr><td>付款</td><td>支付痛苦</td><td>分期、先享后付、免运费门槛（凑单）</td></tr>
+    <tr><td>售后</td><td>承诺一致、互惠</td><td>晒单激励、会员礼遇、复购提醒</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>2. 文案层面的行为科学</h3>
+  <ul>
+    <li>用<b>具体数字</b>代替模糊形容（"3 天见效" vs "快速见效"）。</li>
+    <li>用<b>第二人称</b>与损失框架（"你的时间正在被浪费"）。</li>
+    <li><b>身份认同</b>比功能卖点更持久："为跑者而生" 让购买成为身份宣言。</li>
+    <li><b>社会规范的双刃</b>：说"大多数人都乱扔垃圾"会鼓励乱扔（描述性规范的副作用）——强调"多数人都在做对的事"更安全。</li>
+  </ul>
+</div>
+
+<!-- ============ 8 管理 ============ -->
+<h2 id="s8">八、应用三：管理与团队</h2>
+
+<div class="card">
+  <ul>
+    <li><b>激励设计警惕"眼镜蛇效应"</b>：奖励什么就会得到什么 —— 为 KPI 优化而非目标本身优化。用行为视角审查每条激励的"意外行为"。</li>
+    <li><b>损失厌恶用于反馈</b>：批评前先肯定（参照点效应）；绩效反馈中"与同事相比"的排名会触发社会比较，可能适得其反。</li>
+    <li><b>默认与流程</b>：想推广新工具/新流程？把它设为默认，而不是靠宣讲。好会议习惯（议程、计时）本质是选择架构设计。</li>
+    <li><b>承诺与公开目标</b>：让员工公开写下目标与截止日，利用一致性心理。</li>
+    <li><b>心理安全 &gt; 物质激励</b>：内在动机（自主、胜任、归属，Self-Determination Theory）长期优于纯外部奖励；外部奖励过强反而会"挤出"内在动机（Motivation Crowding）。</li>
+    <li><b>决策卫生</b>：重大决策前用"事前验尸（Pre-mortem）"对抗过度自信与群体思维——让所有人写下"这个方案为什么会失败"。</li>
+  </ul>
+</div>
+
+<!-- ============ 9 UX ============ -->
+<h2 id="s9">九、应用四：用户体验（UX）</h2>
+
+<div class="card">
+  <h3>3B 框架（Irrational Labs）——把行为科学落地的实操方法</h3>
+  <ol>
+    <li><b>Behavior 行为</b>：定义目标行为，"具体到不舒服"——谁、在什么时候、做什么、完成标志是什么。</li>
+    <li><b>Barriers 障碍</b>：画出行为地图（像旅程图但只记录动作与环境），逐个识别摩擦点：步骤数、决策点、不确定性、自我关联度（"这是给我这种人用的吗？"）。</li>
+    <li><b>Benefits 收益</b>：挑一个障碍消除，或一个收益放大；先写假设，再 A/B 验证。</li>
+  </ol>
+  <div class="example">健身房注册流案例：卡在"这跟我有关吗"的用户 → 落地页加入目标人群的真实照片与证言（社会认同 + 身份线索）。</div>
+</div>
+
+<div class="card">
+  <h3>UX 中最常用的行为学规律</h3>
+  <ul>
+    <li><b>峰终定律（Peak-End Rule）</b>：人只记住体验的峰值和结尾 —— 设计好"惊喜时刻"和"结束动作"（如订单完成页）。</li>
+    <li><b>蔡格尼克效应</b>：未完成的任务萦绕心头 —— 进度条、断点续传、"还差一步"。</li>
+    <li><b>格式塔与视觉凸显</b>：系统 1 只看得到的 —— 关键按钮要"被看见"而不是"可发现"。</li>
+    <li><b>错误归因</b>：用户出错不是笨，是设计在诱导 —— 摩擦点是设计机会。</li>
+  </ul>
+</div>
+
+<!-- ============ 附录 ============ -->
+<div class="part-divider">
+  <div class="part-no">APPENDIX</div>
+  <div class="part-title">附录：速查与资源</div>
+</div>
+
+<!-- ============ 10 偏见速查 ============ -->
+<h2 id="s10">十、常见认知偏见速查表</h2>
+
+<div class="card">
+  <input id="biasSearch" type="text" placeholder="🔍 输入关键词过滤偏见（如：损失 / loss / 锚定）…"
+         style="width:100%;padding:10px 14px;border:1px solid var(--divider);border-radius:8px;font-size:15px;margin-bottom:4px;outline:none;">
+  <table id="biasTable">
+    <tr><th>偏见</th><th>一句话解释</th><th>典型应用</th></tr>
+    <tr><td>锚定效应</td><td>先入的数字成为参照</td><td>原价划线、套餐首推高价</td></tr>
+    <tr><td>损失厌恶</td><td>损失之痛 ≈ 2 倍收益之乐</td><td>"别错过"文案、试用到期提醒</td></tr>
+    <tr><td>现状偏见</td><td>不改最省力</td><td>默认选项、自动续订</td></tr>
+    <tr><td>社会认同</td><td>看别人怎么做</td><td>销量数、评价、UGC</td></tr>
+    <tr><td>可得性启发</td><td>容易想起 = 常见</td><td>案例故事、真实买家秀</td></tr>
+    <tr><td>沉没成本谬误</td><td>已投入的不愿放弃</td><td>会员积分、已投入的编辑内容</td></tr>
+    <tr><td>框架效应</td><td>表述改变选择</td><td>"成功率" vs "失败率"</td></tr>
+    <tr><td>过度自信</td><td>高估自己与他人一致</td><td>预测销量时用基准率修正</td></tr>
+    <tr><td>峰终定律</td><td>只记住峰值与结尾</td><td>设计惊喜点与收尾体验</td></tr>
+    <tr><td>跨期折扣</td><td>未来收益被打折</td><td>即时奖励、缩短回报周期</td></tr>
+  </table>
+  <p class="muted">完整清单可参考：Buster Benson 的《认知偏见分类图鉴》（基于 Wikipedia 200+ 条偏见，按"问题—解决—后果"分为四大类）。</p>
+</div>
+
+<!-- ============ 11 学习路径 ============ -->
+<h2 id="s11">十一、学习路径与书单</h2>
+
+<div class="card">
+  <h3>建议学习顺序（三个月）</h3>
+  <ul>
+    <li><b>第 1 月 · 建立地基</b>：《思考，快与慢》+ 《怪诞行为学》——理解双系统与偏见的存在。</li>
+    <li><b>第 2 月 · 学会改变行为</b>：《助推》+ 《福格行为模型》（Tiny Habits）——掌握 B=MAP、EAST、默认设计。</li>
+    <li><b>第 3 月 · 落地到商业</b>：《上瘾》+ 《影响力》+ NN/g「Behavioral Economics for UX」系列文章——把框架用于产品与增长。</li>
+  </ul>
+  <h3>书单速览</h3>
+  <table>
+    <tr><th>书</th><th>作者</th><th>核心价值</th></tr>
+    <tr><td>思考，快与慢</td><td>卡尼曼</td><td>双系统、前景理论（理论地基）</td></tr>
+    <tr><td>怪诞行为学</td><td>艾瑞里</td><td>实验化的消费行为洞察（易读）</td></tr>
+    <tr><td>助推</td><td>塞勒 &amp; 桑斯坦</td><td>选择架构与伦理边界</td></tr>
+    <tr><td>影响力</td><td>西奥迪尼</td><td>七大说服原则（营销必备）</td></tr>
+    <tr><td>上瘾</td><td>尼尔·埃亚尔</td><td>习惯型产品的四步模型</td></tr>
+    <tr><td>福格行为模型</td><td>福格</td><td>B=MAP，行为设计的操作手册</td></tr>
+    <tr><td>习惯的力量</td><td>杜希格</td><td>习惯回环与组织习惯</td></tr>
+  </table>
+  <h3>持续练习</h3>
+  <ul>
+    <li>每周找一个自己"想做而没做"或"买了没想买之物"的场景，用 B=MAP / 3B 做一次诊断；</li>
+    <li>在竞品和自己的产品里收集"助推案例库"；</li>
+    <li>所有干预都写成可证伪的假设并做 A/B 测试 —— 行为科学是概率工具，不是咒语。</li>
+  </ul>
+</div>
+
+<!-- ============ 第三部 ============ -->
+<div class="part-divider">
+  <div class="part-no">PART 3</div>
+  <div class="part-title">进阶机制与证据</div>
+</div>
+
+<!-- ============ 12 情绪与自控 ============ -->
+<h2 id="s12">十二、情绪、注意力与自控力</h2>
+
+<div class="card">
+  <h3>1. 注意力是稀缺资源</h3>
+  <p>行为科学五大核心原理之首（美国国家科学院 2024 报告）：<b>人的注意力与认知带宽极其有限</b>——只能注意到环境中极少数信息，处理复杂信息时经常出错，即使在简单情境下也会犯系统性错误。</p>
+  <ul>
+    <li><b>认知负荷（Cognitive Load）</b>：大脑同时处理的信息约为 4±1 个组块。超载时人会放弃思考，退回默认选项。</li>
+    <li><b>稀缺心态（Scarcity Mindset）</b>：Mullainathan &amp; Shafir 的研究——缺钱或缺时间会"租用"认知带宽，导致人在最需要理性时反而决策更差。穷人不还贷不是因为不懂，而是稀缺本身削弱了带宽。</li>
+    <li><b>凸显性（Salience）</b>：只有"被看见"的信息才参与决策。重要但不凸显的信息等于不存在。</li>
+  </ul>
+  <div class="apply">💡 推论：简化不是美化，而是决定决策质量的核心变量。任何"多一条信息更保险"的想法都要付出决策质量下降的代价。</div>
+</div>
+
+<div class="card">
+  <h3>2. 情绪先于认知</h3>
+  <ul>
+    <li><b>情绪启发式（Affect Heuristic）</b>：人对事物的好恶往往先于推理产生——"感觉对不对"决定判断方向，之后理性只是找证据。</li>
+    <li><b>躯体标记假说（Damasio）</b>：情绪受损的人反而无法做出正常决策——纯粹理性是 myth，情绪是决策的必要组件。</li>
+    <li><b>唤醒状态（Hot vs Cold State）</b>：人在"热状态"（饥饿、愤怒、冲动）下的偏好与冷静时完全不同，且无法准确预测（冷共情偏差, Hot-Cold Empathy Gap）。Diabetics 研究显示：饥饿的糖尿病人在饥饿时低估了未来对糖的渴望。</li>
+    <li><b>传播规律</b>：高唤醒情绪（敬畏、愤怒、兴奋）驱动分享；低唤醒情绪（满足、悲伤）驱动沉默（Jonah Berger《疯传》的研究）。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>3. 自控力与自我损耗</h3>
+  <ul>
+    <li><b>即时满足偏好</b>：现在的一颗棉花糖 vs 稍后两颗——儿童测试中的表现能预测长期人生结果（米歇尔棉花糖实验，注意：后续大规模重复研究显示效应受家庭社会经济背景显著影响）。</li>
+    <li><b>自我损耗（Ego Depletion）</b>：自控力像肌肉会疲劳（Baumeister 提出；注意：该效应近年大规模重复实验未能完全复现，应用时保持谨慎——更稳妥的解读是：避免把重要决策堆到疲劳时段）。</li>
+    <li><b>创造冗余（Slack）</b>：与其锻炼意志力，不如给系统留缓冲——提前决策、预先承诺、减少需要自控的场景。</li>
+  </ul>
+  <div class="example">📦 例：超市把糖果放在收银台，就是利用"购物全程自控已耗尽"的疲劳窗口；反过来，把重要目标放在一天精力最好时执行。</div>
+</div>
+
+<!-- ============ 13 社会影响 ============ -->
+<h2 id="s13">十三、社会影响的深层机制</h2>
+
+<div class="card">
+  <h3>1. 规范的三副面孔</h3>
+  <table>
+    <tr><th>类型</th><th>含义</th><th>关键点</th></tr>
+    <tr><td>描述性规范</td><td>多数人实际怎么做</td><td>"90% 的客人重复使用毛巾"</td></tr>
+    <tr><td>命令性规范</td><td>多数人认可应该怎么做</td><td>"这里的人重视环保"</td></tr>
+    <tr><td>动态规范</td><td>趋势方向（增多/减少）</td><td>"越来越多人开始..."暗示未来主流</td></tr>
+  </table>
+  <div class="warning">社会规范是一把双刃剑：告知"很多人酗酒"会让不酗酒的人趋向酗酒（Boomerang 效应）。正确做法：对多数派强调描述性规范，对少数派强调命令性规范，把少数派塑造成"特殊荣誉"而非"落后分子"。</div>
+</div>
+
+<div class="card">
+  <h3>2. 从众与服从的经典机制</h3>
+  <ul>
+    <li><b>阿希从众实验</b>：明显正确的答案，在群体一致错误时，约 1/3 的判断会跟随群体出错——一致性压力之大超出想象。</li>
+    <li><b>米格拉姆服从实验</b>：权威指令下，65% 的人愿意施加（他们以为的）危险电击——权威符号对行为的支配力。</li>
+    <li><b>旁观众效应（Bystander Effect）</b>：在场人数越多，单个旁观者越不可能施救——责任被稀释。点名求助（"你，穿蓝衣服的"）能打破它。</li>
+    <li><b>群体极化</b>：同质群体讨论后观点比讨论前更极端——回音室的底层机制。</li>
+    <li><b>沉默的螺旋</b>：人一旦感觉自己是少数派就会闭嘴，使主流观点显得更加主流。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>3. 身份、地位与公平</h3>
+  <ul>
+    <li><b>最后通牒博弈</b>：为了惩罚不公平分配，人宁可自己也不要钱——公平感是比自利更强的驱动力（行为经济学对"理性人"假设最有力的挑战之一）。</li>
+    <li><b>身份经济学（Identity Economics）</b>：人们的行为在相当程度上是在"演自己认同的身份"——改变行为的最大杠杆之一是让人把目标行为纳入自我形象。</li>
+    <li><b>地位焦虑</b>：相对比较的地位信号是消费的强大动机（凡勃伦商品：越贵越买，价格本身承载地位信息）。</li>
+  </ul>
+</div>
+
+<!-- ============ 14 公共政策 ============ -->
+<h2 id="s14">十四、行为科学与公共政策</h2>
+
+<div class="card">
+  <p>行为公共政策（Behavioural Public Policy）已成为全球标准工具：英国 BIT（2010 年成立的行为洞察团队）之后，全球超过 200 个政府机构与 public 部门设有"助推单位"（nudge units），OECD 发布了 LOGIC 最佳实践原则。</p>
+  <h3>五大行为原理如何映射到政策工具</h3>
+  <table>
+    <tr><th>行为原理</th><th>政策干预策略</th></tr>
+    <tr><td>有限注意力与认知</td><td>默认选项、主动选择、凸显提示、信息简化、精简表单</td></tr>
+    <tr><td>错误信念</td><td>纠偏信息、更新心智模型（可视化、类比、模拟）</td></tr>
+    <tr><td>现时偏见</td><td>自动储蓄递增计划（Save More Tomorrow）、预先承诺、提醒</td></tr>
+    <tr><td>参照点依赖与框架</td><td>检测行为用损失框架，预防行为用收益框架</td></tr>
+    <tr><td>社会偏好与规范</td><td>社会证明、同伴比较反馈、意见领袖示范</td></tr>
+  </table>
+  <h3>经典政策案例</h3>
+  <ul>
+    <li><b>退休储蓄</b>：Thaler 的 Save More Tomorrow——承诺"未来加薪的一部分"自动转入养老金，用现时偏见对抗现时偏见，参与率大幅提升。</li>
+    <li><b>器官捐献</b>：默认同意制度下的参与率差异（见第五章）。</li>
+    <li><b>能源账单</b>：Opower 的同伴比较报告——"你的邻居用电比你少 12%"使居民用电量下降 2–4%。</li>
+    <li><b>教师激励</b>：期末先发奖金、不达标退回的"预付式"设计，比达标后发放更能提升学生成绩（损失厌恶的公共应用）。</li>
+  </ul>
+  <div class="warning">⚖️ 公共视角的特别提醒：(1) 公平性——行为干预是否惠及最需要的人，还是反而扩大差距，是必须检验的问题；(2) 公众接受度——人们对"被设计"高度敏感，透明与可撤销是合法性的底线。</div>
+</div>
+
+<!-- ============ 15 证据视角 ============ -->
+<h2 id="s15">十五、证据视角：哪些干预真正有效</h2>
+
+<div class="card">
+  <p>Nature Reviews Psychology（2024）综合了跨领域元分析，按<b>实际影响力</b>对行为改变干预排序——结果与直觉相反：</p>
+  <h3>针对个人因素的干预（影响从小到大）</h3>
+  <p class="kicker">知识 → 一般技能 → 一般态度 → 信念 → 情绪 → 行为技能 → 行为态度 → <b>习惯</b></p>
+  <div class="warning">🚩 最重要的反直觉结论：<b>"提高认知/传授知识"几乎是效果最弱的干预</b>——但它却是政策与营销中最常用的手段（发传单、做科普）。真正靠前的是塑造习惯与情绪。</div>
+  <h3>针对社会结构因素的干预（影响从小到大）</h3>
+  <p class="kicker">法律处罚 → 提升机构可信度 → 命令性规范干预 → 监测与提醒 → 描述性规范 → 物质激励 → 社会支持 → <b>让目标行为更容易达成的政策（可及性）</b></p>
+  <div class="apply">💡 总结论：与其盯住"显眼但低效"的因素（知识、信念），不如聚焦<b>让人绕开障碍</b>——降低门槛、创造习惯、提供社会支持。</div>
+</div>
+
+<div class="card">
+  <h3>对个人因素证据的清醒认识</h3>
+  <ul>
+    <li><b>可重复性危机</b>：2015 年大规模重复项目（Open Science Collaboration）发现心理学经典效应中约 6 成无法完全复现。前文标注"复现存疑"的效应（自我损耗、棉花糖实验等）请谨慎引用。</li>
+    <li><b>效应量普遍很小</b>：多数助推的效应量在 1–5 个百分点之间，"一条文案让转化翻倍"的叙述几乎都是幸存者偏差。</li>
+    <li><b>情境依赖</b>：跨文化、跨人群的迁移常常失败——在本地小样本验证，是应用行为科学的前提。</li>
+  </ul>
+</div>
+
+<!-- ============ 16 方法论 ============ -->
+<h2 id="s16">十六、方法论：像行为科学家一样验证</h2>
+
+<div class="card">
+  <h3>从洞察到证据的完整流程</h3>
+  <ol>
+    <li><b>定义目标行为</b>：谁、何时、做什么、如何衡量（3B 的"行为"步骤）。</li>
+    <li><b>诊断障碍</b>：用 COM-B / 行为地图找出"能力、机会、动机"哪个环节卡住。</li>
+    <li><b>提出假设</b>：写成"如果我们做 X，目标人群的 Y 指标将提升 Z%"——可证伪。</li>
+    <li><b>选择干预</b>：优先选证据强度高、成本低、伦理透明的手法（参考第十五章排序）。</li>
+    <li><b>实验验证</b>：A/B 测试或随机对照试验（RCT）——对照组是灵魂，没有对照的"提升"无法归因。</li>
+    <li><b>复盘归档</b>：无论成败，记录到案例库——失败假设的价值不低于成功假设。</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h3>实验设计的五个陷阱</h3>
+  <table>
+    <tr><th>陷阱</th><th>说明</th><th>对策</th></tr>
+    <tr><td>样本过小</td><td>1–5% 的效应量需要大样本才显著</td><td>先估算所需样本量再开跑</td></tr>
+    <tr><td>窥视结果</td><td>实验中途见显著就停，假阳性飙升</td><td>预先设定实验时长/样本量</td></tr>
+    <tr><td>多重比较</td><td>同时测 20 个变体，总有"显著"的</td><td>控制整体错误率，事先登记假设</td></tr>
+    <tr><td>短期效应冒充长期</td><td>新异刺激（新奇性效应）会随时间衰减</td><td>追踪保持率，不只看首日转化</td></tr>
+    <tr><td>指标替代</td><td>优化了点击率却损害留存</td><td>始终有北极星指标兜底</td></tr>
+  </table>
+  <div class="apply">💡 一句话方法论：<b>行为科学给方向，实验给答案。</b>任何偏见/效应只是"值得测试的假设"，不是已经生效的开关。</div>
+</div>
+
+<!-- ============ 第四部 ============ -->
+<div class="part-divider">
+  <div class="part-no">PART 4</div>
+  <div class="part-title">前沿交叉</div>
+</div>
+
+<!-- ============ 17 神经科学 ============ -->
+<h2 id="s17">十七、神经科学：行为的生物学基础</h2>
+
+<div class="card">
+  <h3>1. 多巴胺与奖赏系统</h3>
+  <p>多巴胺并非"快乐分子"，而是<b>奖赏预期</b>信号——它驱动的是"想要"（wanting），而非"喜欢"（liking）。</p>
+  <ul>
+    <li><b>奖赏预测误差</b>（Schultz）：多巴胺神经元对"比预期更好的结果"反应最强——这解释了为什么"多变的奖赏"（Hooked 模型）比固定奖赏更能维持行为。</li>
+    <li><b>腹侧纹状体与 D2 受体</b>：神经影像研究显示，过度自信与奖赏回路的激活模式直接相关——成功经验导致多巴胺激增，强化了对自己能力的感知，同时<b>降低了对风险信号的敏感度</b>。</li>
+    <li><b>风险偏好与延迟折扣</b>：药理学与基因研究（2025 年 MDPI 综述）确认多巴胺张力影响风险承担、跨期折扣、社会公平判断——但这些效应存在"状态性"（瞬时的）与"特质性"（稳定的）之分，不要混为一谈。</li>
+  </ul>
+  <div class="warning">brain 🧠 <b>清醒提醒：</b>大众科普常把多巴胺简化为"成瘾按钮"。实际上人类证据多来自前临床/临床人群，机制层级不一（2025 年综述原话："证据仍然碎片化"）。把它当作组织理论的隐喻可以，当作精确机制引用要谨慎。</div>
+</div>
+
+<div class="card">
+  <h3>2. 双系统的神经对应物</h3>
+  <table>
+    <tr><th>行为科学概念</th><th>神经对应</th></tr>
+    <tr><td>系统 1（快直觉）</td><td>杏仁核（情绪）、纹状体（习惯/奖赏）</td></tr>
+    <tr><td>系统 2（慢理性）</td><td>前额叶皮层（执行控制、权衡）</td></tr>
+    <tr><td>损失厌恶</td><td>与情绪加工、社会认知相关脑区的活动模式相关</td></tr>
+    <tr><td>习惯行为</td><td>从目标导向（前额叶-纹状体）转向习惯回路（背外侧纹状体）</td></tr>
+  </table>
+  <div class="apply">💡 意义：神经科学为行为经济学提供了"偏见不是偶然失误，而是大脑构造的必然"这一生物学支撑——双系统、损失厌恶、奖赏敏感都有可测量的神经基础（Springer 2026 投资偏见章节）。</div>
+</div>
+
+<!-- ============ 18 行为金融 ============ -->
+<h2 id="s18">十八、行为金融学：投资中的偏见</h2>
+
+<div class="card">
+  <p>行为金融是行为经济学最早、最系统落地的分支。2026 年 PRISMA 系统综述（57 项实证研究，2010–2025）确认了偏见的分布规律。</p>
+  <h3>四大核心偏见</h3>
+  <table>
+    <tr><th>偏见</th><th>表现</th><th>实证发现</th></tr>
+    <tr><td>过度自信</td><td>高估自己信息与能力 → 过度交易（Odean, 1998）</td><td>31/57 项研究证实，最普遍；集中于年轻、男性、经验少的投资者</td></tr>
+    <tr><td>从众（Herding）</td><td>跟随大众买卖 → 追涨杀跌</td><td>26/57 项研究证实；代际差异明显</td></tr>
+    <tr><td>损失厌恶</td><td>亏损不卖，急于回本</td><td>更常见于女性、年长、财务安全感低的投资者</td></tr>
+    <tr><td>处置效应</td><td>急于卖出盈利股、死扛亏损股</td><td>横跨几乎所有金融市场，与参照点依赖直接相关</td></tr>
+  </table>
+  <h3>从个体偏见到市场崩盘</h3>
+  <p>个体偏差会聚合为系统性风险：互联网泡沫（1999–2000）、黑色星期一（1987）、2008 年金融危机中，过度自信 + 从众 + 近因偏见的叠加被广泛视为放大器。</p>
+  <h3>纠正手段</h3>
+  <ul>
+    <li><b>金融教育</b>：有作用但有限（知识是弱干预——见第十五章）；</li>
+    <li><b>行为助推</b>：默认分散化、冷静期提示、自动再平衡；</li>
+    <li><b>AI 适应性干预</b>：识别个体偏见模式后个性化纠偏（见第二十章）；</li>
+    <li><b>决策卫生</b>：投资委员会用事前验尸、基准率清单对抗过度自信。</li>
+  </ul>
+  <div class="apply">💡 迁移价值：即使不投资，这套"偏见 → 聚合 → 放大"的模型也适用于任何群体决策——公司经营、社区治理、舆论传播。</div>
+</div>
+
+<!-- ============ 19 沟通谈判 ============ -->
+<h2 id="s19">十九、沟通、谈判与说服</h2>
+
+<div class="card">
+  <h3>1. 信息呈现的心理学</h3>
+  <ul>
+    <li><b>信息架构</b>：先给结论（金字塔原理）符合系统 1 的处理方式——大脑需要"框架"才能安放细节；</li>
+    <li><b>信使效应</b>：同一句话，可信的信使（专家、相似者、受益者）效力完全不同——选对"谁来说"常比"说什么"更重要；</li>
+    <li><b>具体性与画面感</b>：" identifiable victim effect"——一个具体的人的故事比统计数字更能驱动行动（"统计是钝化的"——Slovic）；</li>
+    <li><b>对比原则</b>：谈判中先抛出高锚定值，再"让步"到目标——让步本身制造互惠感。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>2. 谈判中的行为科学工具</h3>
+  <ul>
+    <li><b>锚定在开价上的应用</b>：卖方先出价通常占据锚定优势；但若信息严重不足，先提问再出价更稳妥；</li>
+    <li><b>框架谈判议题</b>：把谈判框成"共同解决"而非"分配得失"，激活亲社会动机；</li>
+    <li><b>非经济区隔</b>：把选项拆成多维度（价格/交期/质保），创造"看似让步实则无成本"的交换空间；</li>
+    <li><b>最后期限与稀缺</b>：制造决策窗口，但要诚实——虚设期限在长期合作中是信任负债。</li>
+  </ul>
+</div>
+
+<!-- ============ 20 AI 交叉 ============ -->
+<h2 id="s20">二十、AI 与行为科学的交叉</h2>
+
+<div class="card">
+  <h3>1. AI 的行为偏见也会"继承"</h3>
+  <p>2026 年 <i>Journal of Financial Economics</i> 实验研究（Fedyk 等，1272 名人类受访者 + 1350 个 AI 生成智能体）发现：</p>
+  <ul>
+    <li>默认的大语言模型回应<b>过度代表年轻、高收入人群</b>——算法偏见是训练数据的镜像；</li>
+    <li>在提示词中加入人口统计信息后，AI 回应与人类调查的高度一致；</li>
+    <li>AI 能准确复现人类决策的<b>理由结构</b>（风险收益权衡、金融知识水平、过往经历）。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>2. AI 纠偏：新工具与新问题</h3>
+  <ul>
+    <li><b>识别违规</b>：研究发现，缺乏金融知识的人会用"无差异"来掩饰——表现为<b>偏好传递性的系统性破坏</b>。AI 可通过文本分析筛出这些隐藏的无知点，是人辅助"去偏见化"的新路径；</li>
+    <li><b>个性化助推</b>：AI 可根据个体偏见画像（冲动型、从众型、损失厌恶型）动态匹配干预时机与框架；</li>
+    <li><b>伦理约束</b>：透明度、知情同意、隐私、自主权是底线——"AI 替你做决定"与"AI 帮你想清楚"是两条路，行为科学应该选择后者。</li>
+  </ul>
+  <div class="warning">⚖️ 与第 5 章伦理边界呼应：当 AI + 行为科学结合，"助推"精度大幅提升，暗黑模式的杀伤力也随之提升。技术放大的是设计者的意图——好的或坏的。</div>
+</div>
+
+<div class="card">
+  <h3>3. 给学习者的启示</h3>
+  <ul>
+    <li>行为科学的未来在<b>交叉学科</b>：心理学 + 神经科学 + 数据科学 + 领域知识（金融/健康/政策）；</li>
+    <li>AI 时代人类的独特价值恰在于理解"人为何非理性"——机器擅长优化给定目标，<b>设定什么目标、如何理解人</b>仍需要行为科学的判断；</li>
+    <li>保持怀疑与验证习惯：本书标注的多处"复现存疑"提醒我们，这个学科仍在自我修正中。</li>
+  </ul>
+</div>
+
+<!-- ============ 第五部 学习资源 ============ -->
+<div class="part-divider">
+  <div class="part-no">PART 5</div>
+  <div class="part-title">学习资源</div>
+</div>
+
+<!-- ============ 21 教程与社区 ============ -->
+<h2 id="s21">二十一、教程、课程与社区资源</h2>
+
+<div class="card">
+  <h3>1. 在线课程（官方/大学平台）</h3>
+  <table>
+    <tr><th>课程</th><th>平台/主讲</th><th>说明</th></tr>
+    <tr><td>A Beginner's Guide to Irrational Behavior</td><td>Dan Ariely（原 Coursera，现已结课）</td><td>曾吸引近 20 万人选修的经典入门课；讲义与视频已在其个人网站 danariely.com/coursera 免费公开</td></tr>
+    <tr><td>Behavioral Finance</td><td>Duke University @ Coursera</td><td>入门级、4.4 分（4600+ 评价），行为金融最佳起点之一</td></tr>
+    <tr><td>Psychology and Economics</td><td>MIT OpenCourseWare</td><td>MIT 正式学分课的免费公开版，体系完整、偏学术</td></tr>
+    <tr><td>Narrative Economics</td><td>Yale（Robert Shiller）@ Coursera</td><td>4.8 分；叙事如何驱动经济与市场</td></tr>
+    <tr><td>Behavioral Economics</td><td>The Great Courses / Wondrium</td><td>约 12 小时系统课，适合通勤收听</td></tr>
+    <tr><td>Behavioural Economics &amp; Psychology in Marketing</td><td>Mindworx</td><td>营销向应用课，含 Rory Sutherland 等人的视频教程</td></tr>
+    <tr><td>Behavioral Economics / Behavioural Science for Brands</td><td>42courses（Rory Sutherland、Richard Shotton 等）</td><td>短小精悍的应用型课程，广告与品牌视角；有年票制</td></tr>
+    <tr><td>Behavior Design Sprint</td><td>Make It Toolkit</td><td>5 天行为设计实战营，Deloitte、UN 等机构采用其方法</td></tr>
+    <tr><td>Irrational Labs 课程与 3B 框架工作坊</td><td>irrationallabs.com</td><td>UX/产品向，第九章 3B 框架的官方训练</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>2. YouTube 与播客</h3>
+  <ul>
+    <li><b>MIT OpenCourseWare</b>：Behavioral Economics 全套讲座（YouTube 免费，单集约 48 分钟）；</li>
+    <li><b>Yale Behavioral Finance</b>讲座（YouTube，约 1 小时）：心理学偏见如何解释市场波动；</li>
+    <li><b>Behavioural Science Explained</b>：YouTube 上按概念逐条讲解的科普频道；</li>
+    <li><b>The Choiceology Podcast</b>（Katy Milkman，Schwab 出品）：每期一个行为科学主题+真实案例；</li>
+    <li><b>Hidden Brain</b>（NPR/Shankar Vedantam）：行为科学与心理学结合的最受欢迎播客之一；</li>
+    <li><b>Rory Sutherland 的 TED 演讲与访谈</b>：广告人视角的行为科学，《Alchemy》作者，演讲极富启发性。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>3. 社区、论坛与持续资源</h3>
+  <table>
+    <tr><th>资源</th><th>类型</th><th>特点</th></tr>
+    <tr><td>BehaviouralEconomics.com</td><td>行业枢纽</td><td>Alain Samson 创办；每年发布《行为经济学指南》（免费 PDF），含研究生项目清单、TED 演讲与期刊汇编；附 5 万+ 成员的 LinkedIn 小组</td></tr>
+    <tr><td>r/BehavioralEconomics</td><td>Reddit 论坛</td><td>从业者与学习者交流资源、讨论应用的真实社区</td></tr>
+    <tr><td>BIT（Behavioural Insights Team）博客</td><td>官方机构</td><td>全球首个政府"助推团队"的实战案例库</td></tr>
+    <tr><td>OECD Behavioural Insights</td><td>官方机构</td><td>LOGIC 原则与各国政策应用的汇总</td></tr>
+    <tr><td>NN/g（Nielsen Norman Group）</td><td>UX 机构</td><td>"Behavioral Economics for UX"系列文章——第九章 3B 框架的出处</td></tr>
+    <tr><td>Irrational Labs Newsletter</td><td>邮件订阅</td><td>每月行为科学应用案例与实验结果</td></tr>
+  </table>
+  <div class="apply">💡 使用建议：入门期以"1 本主线书 + 1 门视频课 + 1 个播客"组合推进；进阶后用 BehaviouralEconomics.com 年度指南追踪前沿，用 r/BehavioralEconomics 和 NN/g 文章保持应用视角。</div>
+</div>
+
+<!-- ============ 22 书单完整版 ============ -->
+<h2 id="s22">二十二、推荐书单（完整版）</h2>
+
+<div class="card">
+  <h3>1. 入门主线（先读）</h3>
+  <table>
+    <tr><th>书</th><th>作者</th><th>定位</th></tr>
+    <tr><td>思考，快与慢</td><td>丹尼尔·卡尼曼</td><td>理论地基：双系统、前景理论</td></tr>
+    <tr><td>怪诞行为学</td><td>丹·艾瑞里</td><td>最易读的实验故事集，入门首选</td></tr>
+    <tr><td>影响力</td><td>罗伯特·西奥迪尼</td><td>说服七原则，营销必备</td></tr>
+    <tr><td>助推（最终版）</td><td>塞勒 &amp; 桑斯坦</td><td>选择架构 + 伦理讨论</td></tr>
+  </table>
+  <h3>2. 行为改变与习惯</h3>
+  <table>
+    <tr><th>书</th><th>作者</th><th>定位</th></tr>
+    <tr><td>福格行为模型（Tiny Habits）</td><td>BJ Fogg</td><td>B=MAP，行为设计操作手册</td></tr>
+    <tr><td>上瘾（Hooked）</td><td>尼尔·埃亚尔</td><td>习惯型产品四步模型</td></tr>
+    <tr><td>习惯的力量</td><td>查尔斯·杜希格</td><td>个人与组织习惯回环</td></tr>
+    <tr><td>如何成为更聪明的人（How to Change）</td><td>凯蒂·米尔克曼</td><td>用行为科学精准改变自己，研究扎实</td></tr>
+    <tr><td>稀缺</td><td>穆来纳森 &amp; 沙菲尔</td><td>稀缺如何租用认知带宽</td></tr>
+  </table>
+  <h3>3. 决策与偏差进阶</h3>
+  <table>
+    <tr><th>书</th><th>作者</th><th>定位</th></tr>
+    <tr><td>噪声（Noise）</td><td>卡尼曼、西博尼、桑斯坦</td><td>决策中"不想要的变异性"，偏见的另一面</td></tr>
+    <tr><td>超预测（Superforecasting）</td><td>泰特洛克</td><td>如何校准判断、对抗过度自信</td></tr>
+    <tr><td>为什么（The Book of Why 相关阅读：信号与噪声）</td><td>—</td><td>延伸：因果思维与决策</td></tr>
+    <tr><td>清醒思考的艺术</td><td>罗尔夫·多贝里</td><td>52 个思维错误的口袋式清单</td></tr>
+  </table>
+  <h3>4. 商业与设计应用</h3>
+  <table>
+    <tr><th>书</th><th>作者</th><th>定位</th></tr>
+    <tr><td>一本正经又怪诞的行为经济学（Alchemy）</td><td>Rory Sutherland</td><td>广告人视角的"非理性价值创造"</td></tr>
+    <tr><td>细节营销（The Illusion of Choice）</td><td>Richard Shotton</td><td>16½ 个行为科学心理学效应的营销落地</td></tr>
+    <tr><td>疯传（Contagious）</td><td>Jonah Berger</td><td>STEPPS 传播六原则、高唤醒情绪</td></tr>
+    <tr><td>粘住（Made to Stick）</td><td>希思兄弟</td><td>信息如何被记住（SUCCESs 框架）</td></tr>
+    <tr><td>无价（Priceless）</td><td>威廉·庞德斯通</td><td>锚定与价格心理学专题</td></tr>
+    <tr><td>精益创业延伸：Experiment! 等</td><td>—</td><td>A/B 测试与实验设计入门</td></tr>
+  </table>
+  <h3>5. 批判与反思（防止过度迷信）</h3>
+  <ul>
+    <li><b>The De-Moralization of Society / 行为干预批判文献</b>：理解助推的伦理争议；</li>
+    <li><b>《行为的法则》等复现危机相关读物与文章</b>：了解哪些效应站得住脚；</li>
+    <li>建议搭配 BehaviouralEconomics.com 年度指南的最新章节，跟踪领域自我修正。</li>
+  </ul>
+  <div class="apply">💡 阅读策略：主线书按第十一章的三月路径读完即可；其余按"当前要解决的问题"选读——做产品读 Fogg/Eyal，做营销读 Sutherland/Shotton/Berger，做投资读行为金融类，做管理读 Noise/超预测。</div>
+</div>
+
+<!-- ============ 第六部 案例与工具箱 ============ -->
+<div class="part-divider">
+  <div class="part-no">PART 6</div>
+  <div class="part-title">案例与工具箱</div>
+</div>
+
+<!-- ============ 23 经典实验案例库 ============ -->
+<h2 id="s23">二十三、经典实验案例库</h2>
+
+<div class="card">
+  <p>正文散落的经典实验集中于此，按"背景 → 发现 → 启示"三段式整理，便于复习与引用。</p>
+  <h3>决策与偏见类</h3>
+  <table>
+    <tr><th>实验</th><th>做法与发现</th><th>启示</th></tr>
+    <tr><td>琳达问题（1983）</td><td>受试者认为"琳达是银行出纳员兼女权主义者"比"琳达是银行出纳员"更可能——合取事件概率不可能高于单一事件</td><td>代表性启发的经典错误：越"像故事"的描述越容易被判为真</td></tr>
+    <tr><td>亚洲病问题（1979）</td><td>同一问题用"救活 200 人"或"死 400 人"表述，多数人随框架改变选择</td><td>框架效应的奠基实验（前景理论）</td></tr>
+    <tr><td>锚定实验：转轮与非洲国家</td><td>先转一个随机数字轮，再猜"非洲国家占联合国比例"，随机数显著影响了估计值</td><td>锚定效应连"明显随机的数字"都能生效</td></tr>
+    <tr><td>计划谬误调查</td><td>学生预测毕业论文用时，实际平均比预测多一倍</td><td>人系统性地低估任务耗时——排期要打折扣</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>社会影响类</h3>
+  <table>
+    <tr><th>实验</th><th>做法与发现</th><th>启示</th></tr>
+    <tr><td>阿希从众实验（1951）</td><td>判断线段长短这一"明显"任务中，群体一致答错时约 1/3 的回答跟随出错</td><td>一致性压力强大到压倒感官证据</td></tr>
+    <tr><td>米尔格拉姆服从实验（1961）</td><td>权威指令下 65% 的受试者对陌生人施加（假想的）危险电击</td><td>"我只是执行命令"——权威符号对行为的支配力</td></tr>
+    <tr><td>斯坦福监狱实验（1971）</td><td>随机分配的"狱警"迅速表现出虐待倾向</td><td>情境力量论的代表；⚠️ 方法学争议严重（参与者被指导、选择偏差），引用需谨慎</td></tr>
+    <tr><td>旁观者实验（1968）</td><td>独处时 85% 的人起身施救，认为他人在场时仅 31%</td><td>责任稀释：在场者越多，个体行动越少</td></tr>
+    <tr><td>最后通牒博弈</td><td>为惩罚不公平的分配，人宁可自己一无所获</td><td>公平感是比自利更强的驱动力，"理性人"假设被推翻</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>动机与自我控制类</h3>
+  <table>
+    <tr><th>实验</th><th>做法与发现</th><th>启示</th></tr>
+    <tr><td>棉花糖实验（1972）</td><td>能等待两颗棉花糖的儿童，长期表现更好；大规模重复显示家庭背景显著调节该效应</td><td>延迟满足重要，但不是命运判决书</td></tr>
+    <tr><td>果酱实验（2000）</td><td>24 种果酱的摊位吸引更多驻足，6 种的摊位销量高 10 倍</td><td>选择过载：选项多 ≠ 体验好</td></tr>
+    <tr><td>默认器官捐献比较</td><td>默认同意的国家参与率 >90%，默认不同意的国家仅百分之十几</td><td>默认选项是最强的助推</td></tr>
+    <tr><td>Save More Tomorrow（1998）</td><td>承诺"未来加薪的一部分"自动转入养老金，储蓄率大幅上升</td><td>用现时偏见对抗现时偏见的巧妙设计</td></tr>
+    <tr><td>疫苗具体化实验</td><td>只被提醒接种 vs 被要求写下具体时间，后者接种率显著更高</td><td>闭合"意图—行动缺口"：具体化（When/Where/How）</td></tr>
+  </table>
+</div>
+
+<!-- ============ 24 自我认知偏差 ============ -->
+<h2 id="s24">二十四、自我认知偏差专题</h2>
+
+<div class="card">
+  <p>有一类偏见专门作用于"我们如何看自己"。它们出镜率极高，且最难被承认——因为承认本身就被偏差抵御着。</p>
+  <table>
+    <tr><th>偏差</th><th>表现</th><th>对策</th></tr>
+    <tr><td>达克效应（Dunning-Kruger）</td><td>能力越弱越容易高估自己——因为判断所需的能力恰是欠缺的</td><td>找外部基准（专家评分、客观数据），别信"我感觉不错"</td></tr>
+    <tr><td>自我服务偏差</td><td>成功归因于自己，失败归因于运气和环境</td><td>复盘时强制写下"我自己的贡献 / 外部因素"两栏</td></tr>
+    <tr><td>过度自信（校准不足）</td><td>自认"90% 确定"的事，实际正确率常只有 70–80%</td><td>给判断标注概率，事后核对（校准训练）</td></tr>
+    <tr><td>优于平均效应</td><td>90% 的司机认为自己的驾驶水平在平均之上</td><td>记住：这也是统计错觉——"平均之上"容不下 90% 的人</td></tr>
+    <tr><td>后见之明偏差</td><td>事情发生后觉得"我早就知道"</td><td>决策前把预测写下来（决策日志）</td></tr>
+    <tr><td>自利性归因与知识诅咒</td><td>自己懂了就以为别人也该懂；讲解跳步而不自知</td><td>给"三天前的自己"写信测试：没有上下文还能看懂吗</td></tr>
+  </table>
+  <div class="warning">😌 最讽刺的一点：读过这份清单的人会立刻觉得"身边的某某都中招了，我没有"——这本身就是偏见在运作（偏差盲点，Bias Blind Spot，Pronin 2002 年证实其普遍存在）。</div>
+</div>
+
+<!-- ============ 25 管理自己 ============ -->
+<h2 id="s25">二十五、用行为科学管理自己</h2>
+
+<div class="card">
+  <p>行为科学最初的问题就是"人如何改变自己"。前文方法都可用于自我设计，这里按目标场景汇总成一张"自我改造工具箱"。</p>
+  <h3>通用四步（对应 B=MAP）</h3>
+  <ol>
+    <li><b>缩小行为</b>：不立"健身"目标，改"下班回家先做 2 个俯卧撑"——让行为小到没有理由拒绝；</li>
+    <li><b>设计提示</b>：把新行为焊在既有习惯后面（"刷完牙就做"，即习惯叠加 Habit Stacking）；</li>
+    <li><b>即时奖励</b>：完成立刻庆祝/打卡——即时反馈对抗跨期折扣；</li>
+    <li><b>环境先于意志力</b>：想少看手机就把手机放到另一个房间，比"忍住不刷"有效一个量级。</li>
+  </ol>
+  <h3>按场景的工具选择</h3>
+  <table>
+    <tr><th>目标</th><th>可用工具（对应章节）</th></tr>
+    <tr><td>存钱 / 理财</td><td>自动转账默认化（十四）、预先承诺、把工资日设为提醒日（Timely）</td></tr>
+    <tr><td>健康 / 运动</td><td>习惯叠加（四）、损失框架——"缺席会破坏连胜"（Commitment Device）、社交监督（十三）</td></tr>
+    <tr><td>学习 / 深度工作</td><td>减少摩擦：把干扰源移出环境（十二）、番茄钟=主动选择停顿点（五）、间隔复习对抗遗忘</td></tr>
+    <tr><td>改掉坏习惯</td><td>不消灭习惯，替换行为（四·习惯回环）；给坏行为增加摩擦（删除 App、多设一道密码）</td></tr>
+    <tr><td>重大决策</td><td>决策日志防后见之明（二十四）、事前验尸（八）、外部基准率（一）</td></tr>
+  </table>
+  <div class="apply">💡 核心原则：<b>设计环境，而不是设计意志力。</b>行为科学对"自我"最大的贡献，就是把"我缺乏自律"重新表述为"我的系统没设计好"——前者是道德问题（无解），后者是工程问题（可解）。</div>
+</div>
+
+<!-- ============ 26 术语对照表 ============ -->
+<h2 id="s26">二十六、术语中英对照表</h2>
+
+<div class="card">
+  <p>检索英文文献时的速查参考，按拼音外字母排序。</p>
+  <table>
+    <tr><th>英文术语</th><th>中文译名</th><th>对应章节</th></tr>
+    <tr><td>Affect Heuristic</td><td>情绪启发式</td><td>十二</td></tr>
+    <tr><td>Anchoring Effect</td><td>锚定效应</td><td>一、十</td></tr>
+    <tr><td>Choice Architecture</td><td>选择架构</td><td>五</td></tr>
+    <tr><td>Cognitive Load</td><td>认知负荷</td><td>十二</td></tr>
+    <tr><td>COM-B Model</td><td>COM-B 行为模型</td><td>四</td></tr>
+    <tr><td>Confirmation Bias</td><td>确认偏误</td><td>一</td></tr>
+    <tr><td>Decoy Effect</td><td>诱饵效应</td><td>二</td></tr>
+    <tr><td>Default Option</td><td>默认选项</td><td>五</td></tr>
+    <tr><td>Disposition Effect</td><td>处置效应</td><td>十八</td></tr>
+    <tr><td>EAST (Easy, Attractive, Social, Timely)</td><td>EAST 四原则</td><td>五</td></tr>
+    <tr><td>Ego Depletion</td><td>自我损耗</td><td>十二</td></tr>
+    <tr><td>Framing Effect</td><td>框架效应</td><td>一</td></tr>
+    <tr><td>Habit Loop</td><td>习惯回环</td><td>四</td></tr>
+    <tr><td>Herd Behavior / Herding</td><td>从众行为</td><td>十三、十八</td></tr>
+    <tr><td>Hot-Cold Empathy Gap</td><td>冷热共情偏差</td><td>十二</td></tr>
+    <tr><td>Hyperbolic Discounting</td><td>双曲贴现（跨期折扣）</td><td>三</td></tr>
+    <tr><td>Intention-Action Gap</td><td>意图—行动缺口</td><td>三</td></tr>
+    <tr><td>Loss Aversion</td><td>损失厌恶</td><td>一</td></tr>
+    <tr><td>Mental Accounting</td><td>心理账户</td><td>二</td></tr>
+    <tr><td>Nudge</td><td>助推</td><td>五</td></tr>
+    <tr><td>Peak-End Rule</td><td>峰终定律</td><td>九</td></tr>
+    <tr><td>Prospect Theory</td><td>前景理论</td><td>一</td></tr>
+    <tr><td>Scarcity Mindset</td><td>稀缺心态</td><td>十二</td></tr>
+    <tr><td>Social Proof</td><td>社会认同（社会证明）</td><td>二、十三</td></tr>
+    <tr><td>Status Quo Bias</td><td>现状偏见</td><td>三</td></tr>
+    <tr><td>System 1 / System 2</td><td>系统 1 / 系统 2（双系统）</td><td>一</td></tr>
+  </table>
+</div>
+
+<!-- ============ 第七部 拓展专题与自测 ============ -->
+<div class="part-divider">
+  <div class="part-no">PART 7</div>
+  <div class="part-title">拓展专题与自测</div>
+</div>
+
+<!-- ============ 27 记忆与学习 ============ -->
+<h2 id="s27">二十七、记忆与学习机制</h2>
+
+<div class="card">
+  <h3>1. 记忆如何工作：三个关键事实</h3>
+  <ul>
+    <li><b>记忆是重构，不是回放</b>：每次回忆都会重写记忆（再固化，Reconsolidation）——所以"记忆"可以被事后信息污染（目击证词研究，Loftus："被遗忘的战争经历"实验中，约 1/4 的成年人被诱导"记起"从未发生的童年事件）。</li>
+    <li><b>遗忘遵循间隔规律</b>：艾宾浩斯遗忘曲线显示，学习后 24 小时内遗忘速度最快；间隔重复（Spaced Repetition）把每次"快要忘记时"的复习效果最大化。</li>
+    <li><b>提取即强化</b>：测试效应（Testing Effect）——主动回忆一遍比重读三遍效果好得多。Roediger &amp; Karpicke 实验：测试组的长期保持率显著高于重读组，差距随时间拉大。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>2. 与记忆相关的常见偏差</h3>
+  <table>
+    <tr><th>偏差</th><th>表现</th><th>应用</th></tr>
+    <tr><td>峰终定律</td><td>只记住体验的峰值与结尾</td><td>设计"惊喜时刻"与收尾（九）</td></tr>
+    <tr><td>玫瑰色回忆</td><td>过去的事回忆起来比当时更美好</td><td>老客户回流营销："还记得第一次……"</td></tr>
+    <tr><td>时近偏差</td><td>最近的事件压倒性地主导判断</td><td>复盘时要回看全周期数据，不只看上周</td></tr>
+    <tr><td>序列位置效应</td><td>开头（首因）和结尾（近因）的内容最容易被记住</td><td>演讲与文案：把重点放头尾，中间放次要信息</td></tr>
+    <tr><td>生动性偏差</td><td>具体、有画面的信息比统计数字更可信、更难忘</td><td>一个真实用户的故事胜过十个百分比（十九）</td></tr>
+  </table>
+  <div class="apply">💡 自学应用：本笔记的自测题（第三十章）就是测试效应的直接应用——先回忆、再对照，比重读全文高效。</div>
+</div>
+
+<!-- ============ 28 跨文化差异 ============ -->
+<h2 id="s28">二十八、跨文化与人口差异</h2>
+
+<div class="card">
+  <h3>1. 行为规律并非全球通用</h3>
+  <ul>
+    <li><b>WEIRD 样本问题</b>：Henrich 等（2010）指出，行为科学经典结论大多基于 WEIRD 人群（Western, Educated, Industrialized, Rich, Democratic）——他们恰是全球人口中最不具代表性的一群；</li>
+    <li><b>从众强度差异</b>：Asch 式从众实验在不同国家重复，从众率差异显著——集体主义文化背景下的从众水平通常更高，且差异与互动模式和情境相关（Bond &amp; Smith 1996 元分析，涵盖 17 国）；</li>
+    <li><b>损失厌恶的边界</b>：损失厌恶的强度在不同人群与情境中并不一致（部分研究者甚至质疑其普遍性），用时应先小规模验证；</li>
+    <li><b>公平观念差异</b>：最后通牒博弈的"公平出价"在不同社会的分布差异巨大——狩猎采集社会与工业社会对"该分多少"的标准截然不同。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>2. 人口因素的调节作用</h3>
+  <table>
+    <tr><th>因素</th><th>已知影响（PRISMA 2026 综述等）</th></tr>
+    <tr><td>年龄 / 经验</td><td>过度自信与从众集中于年轻、低经验群体；经验能部分校准偏见但不消除</td></tr>
+    <tr><td>性别</td><td>金融语境下过度自信更多见于男性、损失厌恶更多见于女性——注意：效应量小，个体差异远大于群体差异</td></tr>
+    <tr><td>金融知识 / 收入</td><td>知识水平降低部分偏见，但"知识是弱干预"（十五）——不改变情境与默认值</td></tr>
+  </table>
+  <div class="warning">🌐 应用提醒：把行为科学结论带进新市场/新人群前，把"这里是否也成立"列为第一个待验证假设——这是对第十六章方法论的必然要求，而非可选项。</div>
+</div>
+
+<!-- ============ 29 群体决策 ============ -->
+<h2 id="s29">二十九、群体决策与组织行为</h2>
+
+<div class="card">
+  <h3>1. 群体为什么会犯错</h3>
+  <ul>
+    <li><b>群体思维（Groupthink）</b>：Janis 对猪湾事件等的研究——凝聚力高 + 意见单一 + 压力大的团队会主动压制异议，得出比成员个体平均判断更差的结论；</li>
+    <li><b>信息级联（Information Cascade）</b>：按顺序发言时，后发言者会放弃自己的判断跟随前者——即使自己的私有信息更准确；</li>
+    <li><b>群体极化</b>：讨论后群体的立场比讨论前更极端（十三章）；</li>
+    <li><b>社会性懈怠（Social Loafing）</b>：群体中个人努力程度下降——Ringelmann 拉绳实验：拉绳人数翻倍，人均出力反而下降。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>2. 修正群体决策的工具</h3>
+  <table>
+    <tr><th>工具</th><th>做法</th><th>对抗的偏差</th></tr>
+    <tr><td>独立书写再汇总</td><td>开会前每人先匿名写下判断，再公布讨论</td><td>信息级联、从众</td></tr>
+    <tr><td>指定唱反调者（Devil's Advocate）</td><td>正式指派一人持续提出反对意见</td><td>群体思维</td></tr>
+    <tr><td>事前验尸（Pre-mortem）</td><td>假设方案已失败，全员倒推失败原因（八）</td><td>过度自信、群体思维</td></tr>
+    <tr><td>多样性</td><td>背景、专业、经验各异的团队——Hong &amp; Page 模型：认知多样性的收益常超过个体能力提升</td><td>群体极化、信息单一</td></tr>
+    <tr><td>超越平均水平的目标设定</td><td>用外部基准率而非团队成员自估（一）</td><td>计划谬误、优于平均效应</td></tr>
+  </table>
+  <div class="apply">💡 一句话总结：<b>群体的智慧取决于流程，而非成员的平均智商。</b>同样的成员，换一套决策流程，结果可能天差地别。</div>
+</div>
+
+<!-- ============ 30 自测题 ============ -->
+<h2 id="s30">三十、自测题</h2>
+
+<div class="card">
+  <p>先在心里选好答案，再点开查看解析（利用测试效应——先回忆再看答案，记忆效果最好）。</p>
+  <details>
+    <summary><b>题 1</b>：详情页同时展示"月供 ¥99"和总价"¥2376"，这利用了什么效应？先展示哪个更好？</summary>
+    <p>📌 <b>锚定效应</b>。通常先展示总价再拆分月供更利于建立价值感；若希望促进成交，先展示"月供 ¥99"降低支付痛苦（第二章），再用总价锚定。两种顺序服务于不同目标——关键是有意识地选择，而不是随手排。</p>
+  </details>
+  <details>
+    <summary><b>题 2</b>：你的团队开会讨论新产品方案，前两位发言者都很乐观，你私下有疑虑但开始动摇。这是哪种机制？最优对策是什么？</summary>
+    <p>📌 <b>信息级联 + 群体思维</b>。最优对策是流程改造：会前独立书写判断再匿名汇总（第二十九章），而不是靠"下次我鼓起勇气发言"。</p>
+  </details>
+  <details>
+    <summary><b>题 3</b>：B=MAP 中，发现用户有动机也有提示但就是不行动，最该先检查什么？</summary>
+    <p>📌 <b>能力（Ability）——行为是否太复杂</b>。福格模型的诊断顺序：先查提示是否存在，再查难度（缺能力则降低门槛），最后才考虑提升动机（四）。</p>
+  </details>
+  <details>
+    <summary><b>题 4</b>：想改掉睡前刷手机的习惯，行为科学的做法是什么？</summary>
+    <p>📌 <b>保留回环、替换行为 + 增加摩擦</b>：识别提示（躺床上无聊）与奖赏（放松），替换为等效的替代行为；同时增加原行为的摩擦（手机放客厅充电、App 卸载）。对抗意志力是下策（四、二十五）。</p>
+  </details>
+  <details>
+    <summary><b>题 5</b>：某行为干预在欧美 A/B 测试中效果显著，复制到你的市场前应该做什么？</summary>
+    <p>📌 <b>先小样本本地验证</b>。WEIRD 样本的教训（二十八）：行为效应存在跨文化差异，"本地是否成立"是第一个待测假设——这正是第十六章流程的第 1、2 步（定义本地行为 + 诊断障碍）。</p>
+  </details>
+  <details>
+    <summary><b>题 6</b>：为什么说"传授知识"是弱干预？那强干预是什么？</summary>
+    <p>📌 Nature Reviews Psychology 的元分析排序（十五）显示，针对知识的干预效果在个人因素中几乎垫底；效果最强的是<b>习惯塑造</b>与<b>让行为更容易达成的可及性改变</b>（降低门槛、默认设计、社会支持）。</p>
+  </details>
+</div>
+
+<!-- ============ 第八部 主题案例集 ============ -->
+<div class="part-divider">
+  <div class="part-no">PART 8</div>
+  <div class="part-title">主题案例集：决策 · 购买 · 犹豫 · 改变习惯</div>
+</div>
+
+<!-- ============ 31 决策案例集 ============ -->
+<h2 id="s31">三十一、决策案例集</h2>
+
+<div class="card">
+  <h3>案例 1：施瓦布的"目标日期基金"——用默认选项拯救退休储蓄</h3>
+  <p><b>做法：</b>美国 401(k) 养老金体系早期需要员工自己选基金、自己算比例，多数人拖着不办或配置混乱。2000 年代起，雇主纷纷把"目标日期基金"设为<b>默认选项</b>——不主动选择就自动按年龄配置，想改可以随时退出。</p>
+  <p><b>解释：</b>这是助推理论最成功的落地。决策者面对几十只基金陷入选择过载与现时偏见，默认选项把"复杂决策"变成"什么都不做也合理"，参与率从约 50% 提升到 90%+（五章、二十八）。</p>
+</div>
+
+<div class="card">
+  <h3>案例 2：英国税务局的催缴信——一句社会认同话术追回数亿英镑</h3>
+  <p><b>做法：</b>BIT 与英国 HMRC 合作，把催缴欠税信里的"逾期后果"警告替换为一句话：<b>"绝大多数纳税人（90%）都按时缴清了税款，你是少数尚未缴纳的人。"</b></p>
+  <p><b>解释：</b>利用描述性规范 + 少数派压力（十三）。税率回收率提升了约 5 个百分点，按规模折算追回数亿英镑——成本几乎为零，只是改了一句话。这是"知识/恐吓是弱干预，社会规范是强干预"的标杆案例。</p>
+</div>
+
+<div class="card">
+  <h3>案例 3：医生 vs 统计——具体案例压倒概率</h3>
+  <p><b>做法：</b>医学沟通研究反复发现：告诉患者"该治疗每年死亡率约 0.7%"效果有限；换成"每 1000 位做这个手术的人中，约 7 位在一年内去世，其中一位可能是 58 岁的教师王女士"——风险感知立刻被放大。</p>
+  <p><b>解释：</b>可得性启发 + 生动性偏差（十二、二十七）：具体形象比统计数字更容易被提取和共情。这就是为什么公共卫生传播越来越用"人物故事 + 数据"双轨呈现。</p>
+</div>
+
+<!-- ============ 32 购买案例集 ============ -->
+<h2 id="s32">三十二、购买案例集</h2>
+
+<div class="card">
+  <h3>案例 1：The Economist 的三栏订阅页——教科书级的诱饵效应</h3>
+  <p><b>做法：</b>三档价格：电子版 $59、印刷版 $125、印刷+电子套餐 $125。中间选项"只印电子版要 $125"看似毫无意义，但加入后，多数人放弃了单电子版，转选 $125 套餐。</p>
+  <p><b>解释：</b>诱饵效应（二）：$125 的中间档本身没人选，它的作用是让高端套餐"显得明显划算"，重置了参照点。去掉诱饵后，选择分布显著回流低价档——A/B 测试可直接验证。</p>
+</div>
+
+<div class="card">
+  <h3>案例 2：Costco 会员费——把沉没成本变成购买理由</h3>
+  <p><b>做法：</b>Costco 收取年费（$60–120），并让会员相信"多逛多买才回本"：免费试吃、大包装、会员专属价层层强化"我是会员，得赚回会费"的心理。</p>
+  <p><b>解释：</b>沉没成本谬误的反向利用（十）：已支付的会费成了持续光顾的理由；会员续费率全球约 90%。叠加互惠（试吃）与承诺一致（成为会员的身份认同），构成完整的忠诚度闭环（七）。</p>
+</div>
+
+<div class="card">
+  <h3>案例 3：Amazon Prime——免运费如何成为消费加速器</h3>
+  <p><b>做法：</b>Prime 把"满 $35 免运费"升级为"年费制无限免运费"。此后用户下单前不再为凑运费犹豫，客单频次与客单价双双上升。</p>
+  <p><b>解释：</b>支付痛苦（二）：运费是结账时最刺眼的"额外损失"。年费制一次性预付后，每单的边际支付痛感归零；叠加"不买就亏会费"的损失厌恶，购买从"每次决策"变成"默认行为"。</p>
+</div>
+
+<div class="card">
+  <h3>案例 4：餐厅菜单的"锚定菜"</h3>
+  <p><b>做法：</b>不少餐厅在菜单顶部放一道昂贵的招牌菜（如 ¥488 的和牛套餐），它点单率很低，但它的存在让 ¥198 的主菜显得"适中"。</p>
+  <p><b>解释：</b>锚定 + 参照点（一）：消费者判断"值不值"依赖相对比较而非绝对价格。同理，星巴克大杯与超大杯的定价，主要功能是把你推向"中杯"以上的目标档位。</p>
+</div>
+
+<!-- ============ 33 犹豫案例集 ============ -->
+<h2 id="s33">三十三、犹豫案例集</h2>
+
+<div class="card">
+  <h3>案例 1：Zappos 的"365 天退货"——用免费退货运费消灭犹豫</h3>
+  <p><b>做法：</b>卖鞋电商 Zappos 面临"网上买鞋没法试"的根本性犹豫，其解法是：365 天退货、双向免运费、鼓励买多双试穿后寄回。售后成本上升，但退货率被销售额增长远超覆盖。</p>
+  <p><b>解释：</b>犹豫的核心是不确定性 + 后悔恐惧（三）。"随时可撤销"把决策从"终身承诺"降格为"可逆实验"，绕过了损失厌恶——这也是"7 天无理由退货"成为电商标配的行为学根源。</p>
+</div>
+
+<div class="card">
+  <h3>案例 2：Booking.com 的"犹豫成本显示器"</h3>
+  <p><b>做法：</b>"仅剩 2 间房"、"已有 8 人正在查看这家酒店"、"过去 1 小时内 5 人预订"——Booking 把犹豫的隐性成本实时显性化。</p>
+  <p><b>解释：</b>稀缺 + 社会认同 + 损失厌恶的组合拳（二、五）：把"再想想"重新框定为"再等就没了"。⚠️ 注意伦理边界：这些信息若不真实就是暗黑模式，欧盟已对虚假稀缺展示开出罚单（五）。</p>
+</div>
+
+<div class="card">
+  <h3>案例 3：现金贷的"犹豫冷却期"与行为科学主张的"冷静期"相反的教训</h3>
+  <p><b>做法：</b>消费信贷产品普遍追求"3 分钟放款"，把一切犹豫摩擦（收入证明、二次确认）全部移除；而监管机构反向要求贷款广告加风险提示、设冷静期。</p>
+  <p><b>解释：</b>同一行为科学工具的两个方向：对正当商品，降低摩擦帮助用户跨过犹豫；对高风险决策（信贷、保险），摩擦是保护系统 1 的安全阀（六·防错设计）。设计者选择方向，行为科学不背锅。</p>
+</div>
+
+<div class="card">
+  <h3>案例 4：Duolingo 的连续打卡（Streak）——让"中断"比"坚持"更难</h3>
+  <p><b>做法：</b>Duolingo 用连续学习天数 + 打卡冻结道具 + "你已领先 98% 的学习者"把学习习惯游戏化。用户最舍不得的是已有连胜纪录。</p>
+  <p><b>解释：</b>损失厌恶作用于"已积累的投入"（沉没成本 + 承诺一致，十）：新用户犹豫时，Streak 提供了"今天只学 5 分钟"的最小行动门槛（B=MAP 的 Ability），老用户则被"不能断"锁住。财报显示 Streak 功能上线后次日留存显著提升。</p>
+</div>
+
+<!-- ============ 34 改变习惯案例集 ============ -->
+<h2 id="s34">三十四、改变习惯案例集</h2>
+
+<div class="card">
+  <h3>案例 1： toothpaste 的"示范泡沫"——商业史上最成功的习惯改造</h3>
+  <p><b>做法：</b>20 世纪初人们没有刷牙习惯，牙膏卖不动。Pepsodent 等品牌在广告中渲染"刷完后牙齿涩涩的、舌头舔到要紧"的体验——其实就是薄荷碱产生的刺激性凉感。</p>
+  <p><b>解释：</b>习惯回环（四）：提示（起床/睡前）→ 行为（刷牙）→ 奖赏（清凉感）。凉感不清洁牙齿，但它是即时、可感知的奖赏，让大脑把刷牙锁进习惯回路。十几年间美国人刷牙率从个位数变成全民习惯——人类史上最大规模的集体习惯改造。</p>
+</div>
+
+<div class="card">
+  <h3>案例 2：Opower 电费单——把看不见的行为变成可比的数据</h3>
+  <p><b>做法：</b>美国 Opower 与电力公司合作，在电费单上加入"你家 vs 邻居平均用电"的对比条形图和笑脸/皱眉表情，覆盖数百万家庭。</p>
+  <p><b>解释：</b>社会比较 + 描述性规范（十三）：省电看不见、没即时反馈，行为无从谈起；把行为"数据化 + 社会化"后，平均节电 2–4%——单户效果很小，但乘以百万户就是一座电厂。</p>
+</div>
+
+<div class="card">
+  <h3>案例 3：Fitbit/Apple Watch 的闭环——数据反馈 + 可变奖赏 + 身份认同</h3>
+  <p><b>做法：</b>运动手环把"走路"变成"步数 + 圆环 + 徽章 + 好友排行"。Apple Watch 的"合环"提醒、周报成就、好友比赛形成完整循环。</p>
+  <p><b>解释：</b>上瘾模型四件套（四）：通知=触发，走路=低门槛行动，圆环将满未满+徽章随机性=多变奖赏，好友排行与历史数据=投入。行为本身没变，被改变的是行为的"可感知性"与"奖赏结构"。</p>
+</div>
+
+<div class="card">
+  <h3>案例 4：英国"5 A DAY"运动——失败案例的教训</h3>
+  <p><b>做法：</b>英国政府花多年宣传"每天吃 5 份果蔬"，认知普及率很高——多数人能背出口号，但实际达标率多年停滞在 20–30%。</p>
+  <p><b>解释：</b>这正是"知识是弱干预"的活教材（十五、十四）：态度变了，环境没变（果蔬贵、不易得、准备麻烦）。对比之下，超市把果蔬放在动线入口、学校食堂默认配果蔬这类"可及性干预"效果更确定。宣传解决"知道"，设计才能解决"做到"。</p>
+</div>
+
+<div class="card">
+  <h3>案例 5：HeadSpace/Keep 的"最小可行动作"设计</h3>
+  <p><b>做法：</b>冥想 App Headspace 新手课程从"3 分钟"起，并明确告诉用户"前 10 次冥想感到走神是完全正常的"；Keep 的入门课从"7 分钟徒手"开始而非完整健身计划。</p>
+  <p><b>解释：</b>降低 Ability 门槛（四）+ 预防性归因引导：提前告诉用户"走神正常"，防止把一次失败归因为"我不适合冥想"而彻底放弃（自我服务偏差的反向运用，二十四）。习惯养成最大的杀手是"早期失败 → 全盘放弃"，设计者的任务是让第一次体验"低风险、必成功"。</p>
+</div>
+
+<p class="muted" style="margin-top:40px;">— 完 —　整理日期：2026-12-06（含扩展章节）</p>
+
+</main>
+<script>
+  (function () {
+    var input = document.getElementById('biasSearch');
+    var table = document.getElementById('biasTable');
+    if (!input || !table) return;
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      var rows = table.getElementsByTagName('tr');
+      for (var i = 1; i < rows.length; i++) {   // 跳过表头行
+        var text = rows[i].textContent.toLowerCase();
+        rows[i].style.display = (q === '' || text.indexOf(q) !== -1) ? '' : 'none';
+      }
+    });
+  })();
+</script>
+</body>
+</html>

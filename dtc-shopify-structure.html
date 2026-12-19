@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTC Shopify 网站结构拆解</title>
+<style>
+  :root { --bg:#f7f6f3; --card:#ffffff; --ink:#2b2b2b; --muted:#6b6b6b; --accent:#0f766e; --line:#e5e2dc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+  .layout { display:flex; min-height:100vh; }
+  nav { width:230px; flex-shrink:0; background:#1f2937; color:#d1d5db; padding:24px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  nav h2 { font-size:15px; color:#fff; margin:0 0 14px; }
+  nav a { display:block; color:#d1d5db; text-decoration:none; font-size:13px; padding:6px 8px; border-radius:6px; }
+  nav a:hover { background:#374151; color:#fff; }
+  main { flex:1; padding:40px 48px; max-width:980px; }
+  .hero { background:linear-gradient(135deg,#0f766e,#134e4a); color:#fff; border-radius:14px; padding:36px 32px; margin-bottom:32px; }
+  .hero h1 { margin:0 0 8px; font-size:26px; }
+  .hero p { margin:0; opacity:.85; font-size:14px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px 28px; margin-bottom:24px; }
+  h2.sec { font-size:20px; margin:0 0 12px; color:var(--accent); }
+  h3 { font-size:16px; margin:20px 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f0efe9; font-weight:600; }
+  td.brand { white-space:nowrap; font-weight:600; }
+  .note { background:#ecfdf5; border-left:4px solid var(--accent); padding:12px 16px; border-radius:6px; font-size:13.5px; margin:14px 0; }
+  .desc { color:var(--muted); font-size:14px; }
+  footer { color:var(--muted); font-size:12.5px; padding:16px 0 40px; }
+  @media (max-width:820px){ .layout{flex-direction:column} nav{position:static;width:100%;height:auto} main{padding:20px} }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h2>📦 网站结构拆解</h2>
+  <a style="color:#8bd3cd;font-weight:600" href="#s1">第一部分 · 方法总纲</a>
+  <a href="#s1">1. 通用叙事骨架</a>
+  <a style="color:#8bd3cd;font-weight:600" href="#s2">第二部分 · 品牌首页拆解（18 站）</a>
+  <a href="#s2">2. Blueland</a>
+  <a href="#s3">3. Dropps</a>
+  <a href="#s4">4. Allbirds</a>
+  <a href="#s5">5. Liquid Death</a>
+  <a href="#s6">6. Ridge</a>
+  <a href="#s7">7. 十站横向对比</a>
+  <a href="#s-gym">10. Gymshark</a>
+  <a href="#s-car">11. Caraway / O Positiv</a>
+  <a href="#s-ms">12. Magic Spoon / Wild One</a>
+  <a href="#s-mjl">14. Mejuri / Little Sleepies</a>
+  <a href="#s-beauty">15. Glossier / Birchbox + Footer</a>
+  <a href="#s-casper">16. Casper / Away</a>
+  <a href="#s-tfd">17. The Farmer's Dog</a>
+  <a href="#s-coto">18. Cotopaxi</a>
+  <a href="#s-fob">19. Function of Beauty</a>
+  <a href="#s-trade">20. Trade Coffee / Bouqs</a>
+  <a style="color:#8bd3cd;font-weight:600" href="#s8">第三部分 · PDP 与页面结构层</a>
+  <a href="#s8">8. PDP 拆解（4 种形态）</a>
+  <a href="#s-col">9. Collection 列表页</a>
+  <a href="#s-checkout">13. 购物车 / 促销落地页</a>
+  <a href="#s-pdp2">21. PDP 深挖 + 邮件流组件</a>
+  <a href="#s-vessi">22. Vessi PDP（鞋类尺码型）</a>
+  <a href="#s-funnel">26. 漏斗页深挖（Quiz/Trial/Blog）</a>
+  <a style="color:#8bd3cd;font-weight:600" href="#s-secondary">第四部分 · 品牌侧页面</a>
+  <a href="#s-secondary">24. Our Story / 供给侧目录</a>
+  <a href="#s-ld">25. Liquid Death PDP + Blog 中枢</a>
+  <a style="color:#8bd3cd;font-weight:600" href="#s9">第五部分 · 规律总纲</a>
+  <a href="#s9">27. 通用规律四十九条</a>
+  <a style="color:#8bd3cd;font-weight:600" href="#s-feelcosy">第六部分 · 落地应用</a>
+  <a href="#s-feelcosy">28. Feel Cosy 差距清单</a>
+</nav>
+<main>
+<div class="hero">
+  <h1>DTC Shopify 网站结构拆解</h1>
+  <p>Blueland / Dropps / Allbirds / Liquid Death / Ridge —— 首页与详情页逐区块分析 · 2026-12 抓取</p>
+</div>
+
+<section id="s-overview">
+  <h2 class="sec">📖 全文部分总览</h2>
+  <p class="desc">本文档按五个部分组织，27 个章节对应 21 个品牌首页、6 种 PDP 形态、2 个 Collection 页、4 类结构层、漏斗页深挖与 49 条通用规律。</p>
+  <table>
+    <tr><th>部分</th><th>内容</th><th>章节</th></tr>
+    <tr><td class="brand">第一部分 · 方法总纲</td><td>DTC 首页的说服链与通用叙事骨架</td><td>第 1 章</td></tr>
+    <tr><td class="brand">第二部分 · 品牌首页拆解</td><td>21 站逐区块拆解 + 十站横向对比（含 18 种品牌结构范式：理念清洁、功能订阅、鞋类时尚、人格化快消、EDC 标品、社区服饰、高客单家居、隐私健康、食品怀旧、宠物极简、珠宝、母婴、美妆、订阅盒、床垫大件、旅行箱包、户外使命、个护定制、咖啡匹配、鲜花时效）</td><td>第 2–7、10–12、14–20 章</td></tr>
+    <tr><td class="brand">第三部分 · PDP 与页面结构层</td><td>5 种 PDP 形态（套装订阅 / 订阅单品 / BYO 配置器 / 大促高客单 / 鞋类尺码）+ Collection 列表页 + 购物车/结账 + 促销落地页 + 邮件流组件 + Footer 结构 + 漏斗页（Quiz/Trial）</td><td>第 8–9、13、21–22、26 章</td></tr>
+    <tr><td class="brand">第四部分 · 品牌侧页面</td><td>Our Story 证据堆叠页、供给侧目录页，以及 Reviews / 对比页 / 教育页 / 融资页 / 转介绍等二级页面清单</td><td>第 24 章</td></tr>
+    <tr><td class="brand">第五部分 · 规律总纲</td><td>49 条通用规律，每条至少两个品牌实例互证</td><td>第 27 章</td></tr>
+    <tr><td class="brand">第六部分 · 落地应用</td><td>Feel Cosy 独立站落地差距清单：49 条规律按 Phase 0–4 转译为待办（P0×7 / P1×6 / P2×2），含不适用项标注</td><td>第 28 章</td></tr>
+  </table>
+  <div class="note"><strong>未覆盖缺口（外部不可达，如实标注）</strong>：Patagonia 首页（Akamai 排队系统对爬虫不可达）、Fabletics 首页（403 反爬）、Liquid Death 与 Allbirds 的 PDP 正文（限流，前者完全缺失、后者已有数据结构与机制拆解）、完整邮件流（存于 ESP）。全部已收集页面均标注数据来源与存档口径，见页脚。</div>
+</section>
+
+<section id="s1">
+  <h2 class="sec">一、DTC 首页的通用叙事骨架</h2>
+  <p class="desc">DTC 首页本质是一封「推销信」，从上到下遵循一条说服链。五个被拆解的站点全部严格按这条链排区块，只是各环节比重不同。</p>
+  <div class="note"><strong>抓注意 → 建信任 → 展产品 → 给证据 → 消顾虑 → 促转化 → 兜底</strong></div>
+  <p>落到区块上，通常依次为：公告条 → Hero 主视觉 → 社会证明大数字 → 产品/品类陈列 → 评价与背书 → 教育或理念区 → 订阅/捆绑转化区 → 信任徽章 → 社区 UGC → 收尾 CTA。</p>
+</section>
+<section id="s2">
+  <h2 class="sec">二、Blueland 首页拆解（环保清洁 / 理念转型型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>顶部滚动公告条</td><td>假日促销 "Holiday Hand Soap" + Rewards 计划 + "Free Shipping Over $50 + Free Returns"</td><td>转化率最高的黄金位：轮播 3 条信息——促销、忠诚度、物流承诺各占一条；$50 免运门槛同时暗示「多买一件就能免运」</td></tr>
+    <tr><td class="brand">1</td><td>Hero 主视觉</td><td>节日主题 + 单一 CTA "Shop Now"</td><td>只讲一件事、只有一个 CTA，DTC 首页 hero 切忌多目标</td></tr>
+    <tr><td class="brand">2</td><td>Shop By Category 分类宫格</td><td>8 个品类卡（Starter Kits / Refills / Dish / Laundry / Toilet / Hand Soap / Spray / Extras），每张配一句价值描述</td><td>让新客 3 秒找到自己的场景；品类名下反复押「plastic-free / refillable」标签强化卖点</td></tr>
+    <tr><td class="brand">3</td><td>Build Your Bundle 悬浮入口</td><td>独立按钮</td><td>引导凑单、提客单价，是品类浏览的「漏斗出口」</td></tr>
+    <tr><td class="brand">4</td><td>社会证明横幅</td><td>"4,000,000+ Homes Have Made the Switch" + 4 个卖点（有效/无塑/安全/省钱）</td><td>大数字背书放在产品之前，先给买理由</td></tr>
+    <tr><td class="brand">5</td><td>Bestsellers 产品滑块</td><td>精选爆品 + "Shop all"</td><td>核心转化区：只放验证过的爆品，降低选择负担</td></tr>
+    <tr><td class="brand">6</td><td>媒体报道条</td><td>"World Changing Ideas" 等媒体评语</td><td>第三方权威背书，打消「这牌子靠谱吗」</td></tr>
+    <tr><td class="brand">7</td><td>5 星评价墙</td><td>5 条长评，每条注明购买的<span style="color:#0f766e"><strong>具体产品</strong></span>并可点击</td><td>评价「具体到 SKU」是关键技巧：读者可直接落到商品页</td></tr>
+    <tr><td class="brand">8</td><td>How It Works</td><td>「一个瓶子永久续充」机制图解</td><td>教育型区块：refill 模式反直觉，不讲清楚就不转化</td></tr>
+    <tr><td class="brand">9</td><td>Autoship 订阅推广</td><td>Save up to 20% / No Commitment / 5% back</td><td>订阅独立成区，强调「无捆绑」降低心理门槛</td></tr>
+    <tr><td class="brand">10</td><td>认证徽章墙</td><td>B Corp、Cradle to Cradle、EPA Safer Choice、Leaping Bunny 等 8 个</td><td>环保品牌的信任货币，集中放大</td></tr>
+    <tr><td class="brand">11</td><td>Instagram 社区流</td><td>"Good Clean Fun" UGC 展示</td><td>展示「真实人用这个」，同时导流社媒</td></tr>
+    <tr><td class="brand">12</td><td>收尾 CTA</td><td>"Start Your Journey" → Shop All</td><td>最后一推</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：品牌叙事重——refill 理念、认证、媒体占近一半版面。它卖的是「理念转型」：用户买的不只是清洁剂，是「戒掉塑料」这件事，所以教育成本高。</div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">三、Dropps 首页拆解（洗衣日化 / 功能转化型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>"Starter Set 50% Off" + Free Shipping $35+</td><td>促销 + 免运双信息；免运门槛比 Blueland 低，客单更轻</td></tr>
+    <tr><td class="brand">1</td><td>Hero 轮播（3 屏）</td><td>①敏感肌定位（带 National Eczema Association 背书）②泛需求 "all of life's stains" ③成分教育 "What's actually in our pods"；每屏挂 "4.5 from 50K+ Reviews"</td><td>与 Blueland 最大差异：hero 是<strong>三个不同切入人群</strong>，且每一屏都压着评分数字——单一品牌分层攻不同痛点</td></tr>
+    <tr><td class="brand">2</td><td>成分「负面清单」横条</td><td>No phthalates · No phosphates · No dyes · No chlorine · No parabens · No SLS</td><td>一行 "No 列表" 高频重复恐惧解除，成本低效果高</td></tr>
+    <tr><td class="brand">3</td><td>双品类入口</td><td>SHOP LAUNDRY / SHOP DISH</td><td>品类极简（只有洗衣+洗碗），用两个大按钮而非宫格</td></tr>
+    <tr><td class="brand">4</td><td>"The Cleanup Crew" 产品卡</td><td>4 个核心 SKU，<strong>卡内直接嵌变体选择器</strong>：数量档（64/128/192，折扣递增 5%/10%）+ Subscribe & Save 10% vs 单次对比 + 配送频率选择</td><td>最值得学的区块：把订阅 vs 单次的选择前置到首页，用户不点进详情页就能加购；数量档阶梯折扣直接拉客单</td></tr>
+    <tr><td class="brand">5</td><td>场景化评价墙</td><td>"TRUSTED IN 1 BILLION+ WASHES" + 标签页（Set-in Stains / Sweat & Gym / Sensitive Skin / Pet Odor / Baby Messes…）每个标签下 3 条对应评价</td><td>评价按<strong>场景标签检索</strong>，访客自我对号入座（养狗的看养狗的、宝妈看宝妈的）</td></tr>
+    <tr><td class="brand">6</td><td>单点长评精选</td><td>每个产品一条高赞长评，署名 Verified buyer</td><td>第二轮评价轰炸：一轮宽、一轮深</td></tr>
+    <tr><td class="brand">7</td><td>UGC 社媒流</td><td>@dropps Instagram，图片直接挂商品链接</td><td>UGC 可购物，与 Blueland 的区别是导购而非导流</td></tr>
+    <tr><td class="brand">8</td><td>In the News + Why Dropps</td><td>媒体条 + 3 大品牌支柱 + 认证徽章</td><td>品牌收尾，与 Blueland 同构</td></tr>
+    <tr><td class="brand">9</td><td>购物车/搜索兜底面板</td><td>空购物车展示 Best Sellers 网格（12 个可一键加购）</td><td>转化细节：用户点了空车不弹走，而是看到爆品</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：功能转化重——订阅选择器、阶梯折扣、quick add 全前置，品牌教育只占少量版面。它卖的是「日耗品替代」，说服重点在「凭什么比超市货好」。</div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">四、Allbirds 首页拆解（鞋类 / 理念+时尚型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>促销公告条</td><td>"Holiday Sale Up to 60% off" + 男女分 shop 双链接</td><td>大促期把折扣放最顶，且第一层就按性别分流</td></tr>
+    <tr><td class="brand">1</td><td>巨型菜单导航</td><td>Men / Women 两大主线，每条线：Featured（促销/新品/畅销）→ 鞋型分类 → Customer Favorites（直达具体 3 个 SKU）→ 配饰</td><td>服装鞋类站的导航就是转化入口：菜单里直接放「顾客最爱」的具体商品链接。这是与日耗品站最大的结构差异——<strong>导航承担了首页一半的导购职责</strong></td></tr>
+    <tr><td class="brand">2</td><td>Hero</td><td>节日礼品主题 "Gifts they'll actually wear" + 男女双 CTA</td><td>电商型 hero：无产品叙事，直接指向两个核心 collection</td></tr>
+    <tr><td class="brand">3</td><td>分类图文导航（4 宫格）</td><td>New Arrivals / Mens / Womens / Best Sellers，悬停切换图片</td><td>大图导购位，承接 hero 的浏览动线</td></tr>
+    <tr><td class="brand">4</td><td>Best Sellers 产品网格</td><td>10+ SKU，卡片带状态角标（NEW / FINAL SALE / Final Few）、划线价、Quick add 按钮、双图悬停切换</td><td>服装站核心区块：角标制造稀缺（Final Few），划线价制造优惠感，Quick add 免跳页</td></tr>
+    <tr><td class="brand">5</td><td>系列推广条</td><td>Terralux™ Collection / New Arrivals / All-Weather 三条</td><td>主推新系列 + 季节性场景（All-Weather 是冬季当令）</td></tr>
+    <tr><td class="brand">6</td><td>品牌理念区</td><td>"Wear All Day Comfort" + "Materials From The Earth"（羊毛/树纤维/甘蔗）</td><td>理念型品牌和 Blueland 一样必须讲材料故事，但只占一小节，比重远低于 Blueland</td></tr>
+    <tr><td class="brand">7</td><td>功能兜底</td><td>运费提示（$100 免运）、国家选择器、购物车推荐位</td><td>$100 免运门槛 ≈ 1.3 双鞋的客单设计</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：电商目录型。宽 SKU、弱单品差异，靠「重型导航 + Best Sellers 网格 + 角标稀缺」驱动转化；材料故事只做信任底座。</div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">五、Liquid Death 首页拆解（快消水 / 人格化内容型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>三条轮播：不同时效的<strong>圣诞物流截止日</strong> + 礼品卡</td><td>用「倒计时式物流提醒」制造紧迫感，比单纯写促销更高明</td></tr>
+    <tr><td class="brand">1</td><td>Hero 大轮播（8 屏）</td><td>联名（Sixt / Feastables）、新品 Energy、买赠活动（买能量水送电锯）、每屏大字标语</td><td>整个首页就是「品牌人格展」：没有一处常规卖点文案，全靠品牌世界观做内容。内容区块的 CTA 不一定是购物——买赠跳落地页、联名跳视频页</td></tr>
+    <tr><td class="brand">2</td><td>全线产品速览</td><td>"MURDER YOUR THIRST"：18+ 个口味的大字排版墙，每个口味链接直达商品</td><td>介于导购和彩蛋之间：把「口味多」本身做成视觉奇观，每个口味名字都是内容（Severed Lime、Mango Chainsaw…）</td></tr>
+    <tr><td class="brand">3</td><td>理念宣言</td><td>"PLASTIC RECYCLING IS A MYTH… ALUMINUM IS INFINITELY RECYCLABLE"</td><td>只有一句话的理念区：用挑衅式宣言替代理性背书，与 Blueland 的 8 徽章墙形成两极</td></tr>
+    <tr><td class="brand">4</td><td>Merch 商品区</td><td>"KILLER MERCH" 周边</td><td>快消品的第二曲线：周边贡献复购和品牌忠诚，独立成区</td></tr>
+    <tr><td class="brand">5</td><td>社区/招募</td><td>Country Club（会员）、Death Peddlers（经销招募）</td><td>把粉丝和分销都做成品牌活动页，而不是常规 footer 链接</td></tr>
+    <tr><td class="brand">6</td><td>Footer</td><td>详细 FAQ（水质报告、奖励计划）+ 信息架构</td><td>快消品高频客诉（水质）前置到导航</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：首页目标是让「不熟的人觉得有趣」——理性背书全交给内页 FAQ。人格即转化策略。</div>
+</section>
+
+<section id="s6">
+  <h2 class="sec">六、Ridge 首页拆解（男士 EDC / 单品站扩品型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>"CYBER WEEK SALE | UP TO 49% OFF" 直链促销 collection</td><td>大促期整站只喊一个号令</td></tr>
+    <tr><td class="brand">1</td><td>国家/站点选择器</td><td>US / CA / UK / EU / AU 分站</td><td>全球化 Shopify 多店架构，顶部明示</td></tr>
+    <tr><td class="brand">2</td><td>主导航（仅 5 项）</td><td>Cyber Week Sale / Wallets / Rings / Tech / Travel</td><td>单品站扩品后的导航逻辑：<strong>一个核心品（钱包）+ 三个新胶囊品类</strong>，品类少到不需要下拉</td></tr>
+    <tr><td class="brand">3</td><td>Hero 双屏轮播</td><td>Cyber Week Sale + Gift Guide（"Gifts he'll still be carrying next December"）</td><td>促销 + 礼品双主题：男性品牌借送礼季拓圈（承接「给他买」的女性流量）</td></tr>
+    <tr><td class="brand">4</td><td>四大品类宫格</td><td>Wallets / Power Banks / Luggage / Rings，每格：折扣标签 + 品名 + 一句卖点 + Shop Now</td><td>首页主体是「品类矩阵」：钱包起家后把新品推到同等位置，每个品类挂自己的促销机制（50% off / Buy 2 Get 1 Free）</td></tr>
+    <tr><td class="brand">5</td><td>捆绑促销条</td><td>"BUY 2 GET 1 FREE … stack the savings with bundles" 直链 3 件装 bundle</td><td>男性 EDC 经典打法：<strong>用买二送一推多件捆绑 SKU</strong>（bundle 本身是独立商品），提客单不靠订阅靠凑件</td></tr>
+    <tr><td class="brand">6</td><td>SHOP BY COLLECTION（设计系列）</td><td>Fan Shop（体育联名）/ Forged Ember / Founder Spec / Kintsugi</td><td>把「配色/工艺」做成胶囊系列陈列——同款钱包换个工艺主题就是新品，制造回访理由</td></tr>
+    <tr><td class="brand">7</td><td>稀缺性文案条</td><td>"Once a year. Not for long."</td><td>给年度折扣框死时间，促销紧迫感的品牌级表达</td></tr>
+    <tr><td class="brand">8</td><td>SHOP BY PRODUCT 矩阵</td><td>8 个产品线卡片，各挂折扣标签</td><td>与 #4 相同素材的第二种陈列方式（按产品 vs 按系列），一次浏览两次曝光</td></tr>
+    <tr><td class="brand">9</td><td>信任四联条</td><td><strong>Lifetime Warranty / 99 天试用 / 快速免运 / Durable</strong></td><td>Ridge 招牌信任组合：终身保修 + 超长试用，"Risk-free" 直接写明全额退款</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：从单品站长成「男性 EDC 生态」，首页变成「品类矩阵 + 系列矩阵 + 捆绑促销」三层陈列。不订阅、不教育，靠<strong>终身保修 + 99 天试用 + 折扣紧迫感</strong>三件套驱动决策——耐用标品与日耗品（Dropps）、理念品（Blueland）在结构上的根本分野。</div>
+</section>
+
+<section id="s7">
+  <h2 class="sec">七、十站横向对比：结构由「品牌 × 品类」关系决定</h2>
+  <table>
+    <tr><th>维度</th><th>Blueland</th><th>Dropps</th><th>Allbirds</th><th>Liquid Death</th><th>Ridge</th><th>Gymshark</th><th>Caraway</th><th>O Positiv</th><th>Magic Spoon</th><th>Wild One</th></tr>
+    <tr><td class="brand">品牌类型</td><td>理念转型</td><td>功能替代</td><td>理念+时尚</td><td>人格化内容</td><td>男性 EDC 耐用标品</td><td>社区驱动运动服饰</td><td>高客单家居</td><td>订阅功能保健</td><td>食品饮料·怀旧定位</td><td>宠物极简设计</td></tr>
+    <tr><td class="brand">首页核心区块</td><td>How It Works 教育</td><td>产品卡内嵌订阅</td><td>Best Sellers 网格</td><td>Hero 内容轮播</td><td>品类矩阵</td><td>巨型菜单+多维 collection</td><td>游戏化凑单进度条</td><td>首屏即加购</td><td>定位公式三屏轮播</td><td>场景套装陈列</td></tr>
+    <tr><td class="brand">导航复杂度</td><td>简单（8 品类宫格在首页）</td><td>极简（2 品类）</td><td>重型巨型菜单</td><td>双菜单（饮料/周边）</td><td>超简（5 项）</td><td>最深（3 主线×9 组）</td><td>图标行（7 品类）</td><td>按需求/症状组织</td><td>5 品类横条</td><td>极简 4 格（场景制）</td></tr>
+    <tr><td class="brand">信任构建</td><td>认证徽章墙（8 个）</td><td>机构背书 + 评分 + 竞品对比表</td><td>材料故事</td><td>挑衅宣言（无徽章）</td><td>终身保修 + 99 天试用</td><td>评分 + 场景短语前置</td><td>检测报告全文公开</td><td>医生委员会 + 临床研究数</td><td>8 万评价 + 全国铺货</td><td>配色体系 + 线下零售</td></tr>
+    <tr><td class="brand">客单策略</td><td>Bundle 凑单</td><td>数量档阶梯折扣 + 订阅</td><td>角标稀缺 + Quick add</td><td>买赠活动</td><td>买二送一捆绑</td><td>礼品价格分档</td><td>阶梯满赠（15/20/25%）</td><td>Bundle 至 50% off</td><td>自选 bundle SKU + 订阅 26%</td><td>Walk Kit 场景套装</td></tr>
+    <tr><td class="brand">免运门槛</td><td>$50</td><td>$35</td><td>$100</td><td>—（线上为主）</td><td>无门槛免运</td><td>$75</td><td>$90</td><td>—</td><td>—</td><td>$90</td></tr>
+  </table>
+  <div class="note"><strong>首页形态 = 品类宽度 × 品牌理念强度</strong> 的二维选择：宽品类+强理念（Blueland）→ 教育宫格型；窄品类+强功能（Dropps）→ 转化深耕型；宽 SKU+弱差异（Allbirds）→ 电商目录型；强人格品牌（Liquid Death）→ 内容展示型；耐用标品扩品（Ridge）→ 品类矩阵型；社区服饰（Gymshark）→ 导航即首页型；高客单家居（Caraway）→ 凑单游戏型；隐私健康（O Positiv）→ 需求导航型；食品（Magic Spoon）→ 定位重复型；宠物（Wild One）→ 场景套装型。</div>
+</section>
+
+<section id="s8">
+  <h2 class="sec">八、PDP 商品详情页拆解</h2>
+  <h3>8.1 Blueland「Clean Suite Kit」套装页</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td>评分头</td><td>4.7 分 / 59,145 条评价放标题正上方</td><td>进 PDP 第一眼先看到社会证明，再读卖点</td></tr>
+    <tr><td class="brand">2</td><td>商品徽章</td><td>Giftable / 33% Kit Savings</td><td>对应两类购买动机：送礼季 + 省钱</td></tr>
+    <tr><td class="brand">3</td><td>「首次订单包含什么」清单</td><td>9 个组件逐条列出（Forever Bottle + Refill 结构）</td><td>套装页核心：把「首单 vs 续订单」拆开讲，杜绝「我到底买到什么」的疑虑</td></tr>
+    <tr><td class="brand">4</td><td>三档购买方案选择器</td><td>① Autoship（省 20% + 5% 返利，续订内容明细全列出）② Buy One Time（3% 返利）③ Today's Total vs Recurring 价格对照</td><td>最精密的区块：订阅/单次不是开关，而是带完整明细和返利差异的<strong>并排对比</strong>；"Delay or cancel anytime" 贴在旁边消解订阅恐惧</td></tr>
+    <tr><td class="brand">6</td><td>风险消除条</td><td>Free 100-Day Returns / Free Shipping over $50，放在 Add to Cart 正下方</td><td><strong>100 天退货</strong>——下单前最后一秒的风险消除，是转化关键位</td></tr>
+    <tr><td class="brand">7</td><td>Popular Add-On</td><td>关联商品带 Add 按钮</td><td>客单价提升位，紧跟主 CTA</td></tr>
+    <tr><td class="brand">8</td><td>详情 Tab</td><td>Overview / Ingredients / Sustainability 三段式</td><td>Tab 分流三类读者：想知道是什么的、担心成分的、看重环保的</td></tr>
+    <tr><td class="brand">9</td><td>量化环保账单</td><td>"每年省 65 个塑料容器 / 2853g CO2e / 14.06 磅塑料，减 91% 排放"</td><td>把环保从口号变成<strong>可量化数字</strong>——理念型品牌 PDP 的杀手锏</td></tr>
+    <tr><td class="brand">11</td><td>锚点跳转导航</td><td>What's Included / Our Values / Recommendations / Reviews</td><td>长页面给锚点，减少跳出</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：套装 + 订阅 = 两个复杂度叠加，所以把所有认知负担前置消化——首单/续单分开列、三档方案并排比、环保收益量化成数字。全页没有一句废话，都在回答「买什么、怎么买、为什么值」。</div>
+
+  <h3>8.2 Dropps「Laundry Pods」订阅单品页</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>免运 / 订阅省 10% / <strong>"Dropps is now at Target!"</strong></td><td>第三条是关键：线下渠道背书——「我连 Target 都进了」，暗示规模与可信度</td></tr>
+    <tr><td class="brand">2</td><td>购买决策区</td><td>评分 → 一句话文案 → 香型变体（4 选 1 含售罄态）→ 数量档（64/128/192 折扣递增）→ 订阅 vs 单次并排 → 配送频率</td><td>变体-数量-订阅三层选择器全在一屏内；"Deliver every 3 months <strong>(most common)</strong>"——用多数人选择引导订阅，经典默认值设计</td></tr>
+    <tr><td class="brand">3</td><td>风险消除条</td><td>Free Shipping $35+ / 30 天退款保证</td><td>与 Blueland 的 100 天退货同位，但天数更保守</td></tr>
+    <tr><td class="brand">4</td><td>Description 四段式</td><td>Description（除臭科技/六酶配方/任意水温）→ Ingredients（正面成分+负面清单+认证）→ Impact（减塑/节水/碳中和/B Corp）</td><td>内容分区对应三类读者；负面清单（Free From）每次必出现</td></tr>
+    <tr><td class="brand">6</td><td>评价区</td><td>3 条长评 + 场景标签 + 30M+ 洗次大数字</td><td>评价不只证产品，还在替订阅模式代言（有一条直接夸订阅省心）</td></tr>
+    <tr><td class="brand">7</td><td>Our Formula 卡片</td><td>Biobased 58% / 六酶三表活 / Never Made With / PVOH 膜说明</td><td><strong>成分完全透明</strong>：连争议点 PVOH 膜都主动解释并链接 "See the science"——抢先回应质疑</td></tr>
+    <tr><td class="brand">9</td><td>竞品对比表</td><td>Dropps vs Blueland vs Seventh Generation vs Molly's Suds vs Tide vs Earth Breeze，8 行特性打勾打叉</td><td>全场最激进区块：<strong>在自家 PDP 点名对比六个竞品</strong>，脚注还精准贬损竞品包装（"工业堆肥≠路边可回收"）。适合自己确实全绿的品牌</td></tr>
+    <tr><td class="brand">11</td><td>Good Questions FAQ</td><td>6 条：PVOH 降解、冷水/HE 兼容性等</td><td>FAQ 回应的是「质疑」而非「用法」——攻防导向</td></tr>
+    <tr><td class="brand">12</td><td>成分全披露</td><td>每个香型的完整 INCI 成分表，逐条标注功能</td><td>成分透明做到行业顶格：不仅披露，还逐条解释「这个成分是干嘛的」</td></tr>
+  </table>
+  <div class="note"><strong>三个最值得抄的设计</strong>：①「多数人选择」默认值——订阅频率标注 (most common)；②竞品对比表——高置信度品牌专属武器，脚注注明数据来源留护身符；③成分透明三件套——负面清单 + 正面解释 + 主动回应争议成分，构成完整信任闭环。</div>
+
+  <h3>8.3 PDP 通用结构框架</h3>
+  <table>
+    <tr><th>顺序</th><th>区块</th><th>要点</th></tr>
+    <tr><td class="brand">1</td><td>首屏</td><td>图集（左）+ 购买决策区（右）：评分 → 标题 → 价格 → 变体/方案 → CTA → 风险消除</td></tr>
+    <tr><td class="brand">2</td><td>风险消除条</td><td>退货政策、运费、时效——贴着 CTA 放</td></tr>
+    <tr><td class="brand">3</td><td>卖点三段</td><td>一句话概述 → 负面清单（不含有害物）→ 认证背书</td></tr>
+    <tr><td class="brand">4</td><td>社会证明</td><td>好评带图、带具体使用场景</td></tr>
+    <tr><td class="brand">5</td><td>量化价值</td><td>把抽象卖点换算成数字（省多少/减排多少/多少人在用）</td></tr>
+    <tr><td class="brand">6</td><td>交叉销售</td><td>主 CTA 后、页面尾部各一次</td></tr>
+    <tr><td class="brand">7</td><td>FAQ + 锚点导航</td><td>长页面标配</td></tr>
+  </table>
+
+  <h3>8.4 Ridge「Ridge Wallet」BYO 配置器页（2024.7 存档）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>30% off EDC 配件 + <strong>99-DAY RISK-FREE TRIAL</strong> + Free Shipping | Lifetime Guarantee</td><td>三条公告全在消风险，促销反而放角落</td></tr>
+    <tr><td class="brand">1</td><td>「Build Your Own」配色配置器</td><td>10 个颜色一屏选，<strong>按材质分三档价：铝 $95 → 皮革 $125 → 碳纤维 $150</strong></td><td>核心设计：一个商品页承载全部材质线，选色即选价——同一产品用材质档位拉开价格阶梯（表带站「钛/编织/皮革」结构的直接对标）</td></tr>
+    <tr><td class="brand">2</td><td>加购附件墙</td><td>AirTag Cash Strap $35、QuickDraw $25、Money Clip $35、Coin Tray、钛金属开瓶器、Ultra Light Keys 等 9 件，每个带独立 ADD 按钮</td><td>把「配件连带销售」做成 PDP 独立区块：主品页直接变成迷你 bundle 货架</td></tr>
+    <tr><td class="brand">3</td><td>信任四联条</td><td>Original Design / Built To Last / Free Shipping &amp; Returns / Secure Checkout</td><td>图标+短语的轻量信任行，紧跟 Add to Cart</td></tr>
+    <tr><td class="brand">4</td><td>评价区（Okendo）</td><td>5.0 分 / 4 条评价；星级分布条 + "100% of reviewers would recommend"；支持按 Photos &amp; Videos 排序</td><td>评价系统带媒体筛选入口——视频晒单可单独过滤，为 UGC 素材库服务；评价量小也敢放，信任靠保修条款而非评价数</td></tr>
+    <tr><td class="brand">5</td><td>导航兜底</td><td>Best Sellers / Everyday Essentials / 联名页（RIDGE X MKBHD）/ Personalize / Gift Cards</td><td>名人联名做成常设导航入口</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：标品无功能差异，PDP 全部精力放在两件事——①用材质把一个 SKU 拆出价格阶梯（配置器替代传统变体下拉）；②用附件墙吃满连带率。</div>
+
+  <h3>8.5 三家 PDP 对比</h3>
+  <table>
+    <tr><th>维度</th><th>Blueland（套装）</th><th>Dropps（订阅单品）</th><th>Ridge（耐用标品）</th></tr>
+    <tr><td class="brand">决策复杂度</td><td>首单/续单分开讲</td><td>变体-数量-订阅三层选择器</td><td>BYO 配置器：选色即选价</td></tr>
+    <tr><td class="brand">订阅引导</td><td>三方案并排 + 返利差异</td><td>默认勾选 + most common 标注</td><td>无订阅：靠附件墙连带</td></tr>
+    <tr><td class="brand">风险消除</td><td>100 天退货</td><td>30 天退款</td><td>终身保修 + 99 天试用</td></tr>
+    <tr><td class="brand">独有武器</td><td>量化环保账单</td><td>竞品对比表 + 成分全披露</td><td>材质价格阶梯 + 附件墙</td></tr>
+    <tr><td class="brand">加购推荐</td><td>单品跳转</td><td>带完整订阅选择器</td><td>9 件附件独立 ADD 按钮</td></tr>
+  </table>
+</section>
+
+<section id="s-col">
+  <h2 class="sec">九、Collection 列表页拆解</h2>
+  <h3>9.1 Dropps「Shop Laundry」列表页（2026.10 存档）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>与全站一致：免运 $35+ / 订阅省 10% / Target 入驻</td><td>列表页保持全站信任环境</td></tr>
+    <tr><td class="brand">1</td><td>商品网格（9 SKU）</td><td>每张卡带<strong>完整购买选项</strong>：Best Seller 角标 → 品名价格 → 香型变体 → 数量档（64/128/192 折扣递增）→ 订阅 vs 单次（"BEST VALUE"）→ 配送频率（2/3/4 个月，most common 标注）→ Add to cart</td><td>列表页不是「浏览页」而是「购买页」：PDP 的决策区被完整复制进每张卡，可在列表页直接完成订阅加购；售罄态有 Notify me 兜底</td></tr>
+    <tr><td class="brand">2</td><td>低价锚点</td><td><strong>Travel &amp; Trial Box $12</strong> 混在正装中间</td><td>犹豫的新客有零门槛入口；不打乱正装价格锚</td></tr>
+    <tr><td class="brand">3</td><td>高价锚点</td><td><strong>Year Supply $140</strong>（6×64ct）也在网格内</td><td>「$12 – $29 – $140」全价格带陈列：一次浏览覆盖尝鲜/常规/囤货三种意图</td></tr>
+    <tr><td class="brand">4</td><td>Why Dropps 三支柱</td><td>成分/清洁力/无塑包装 + 4 个认证徽章</td><td>列表页中段插入品牌栏：给从广告直接落到列表页的用户补信任课</td></tr>
+    <tr><td class="brand">5</td><td>Good Questions FAQ</td><td>3 条：清洁成分标准 / PVOH 膜 / 包装回收</td><td>FAQ 上提到列表页层级——争议成分（PVOH）在每个层级都主动回应</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：Dropps 把 Collection 页做成「第二个首页」——广告流量可以不经过首页、不经过 PDP，在列表页一屏内完成决策加购。对订阅型日耗品，这缩短了整条转化路径。</div>
+
+  <h3>9.2 Allbirds Collection 页的后台数据结构（技术拆解）</h3>
+  <table>
+    <tr><th>#</th><th>机制</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td>母集合架构（PARENT_COLLECTION）</td><td>/collections/mens 是父集合，下设 Sneakers/Slip Ons/Sandals 等子集合，面包屑带 parent_collection_breadcrumb——分类树清晰，SEO 权重集中</td></tr>
+    <tr><td class="brand">2</td><td>商品标签系统</td><td>每个变体挂 15+ 个结构化标签：silhouette（鞋型）/ material（tree/wool）/ hue（色系）/ price-tier（msrp/tier-1/tier-2）/ FINAL SALE / loop::returnable——<strong>筛选器、角标、推荐位全部吃同一套标签</strong>，不用为每个展示位单独维护</td></tr>
+    <tr><td class="brand">3</td><td>列表页直选尺码</td><td>每个色卡下挂完整尺码表（8–15 含 .5 码），用户在列表页选完尺码直接进 PDP 结账态</td></tr>
+    <tr><td class="brand">4</td><td>主商品/变体分离（masterId）</td><td>同一鞋型的所有配色共享 master，列表页按配色展开成独立卡——配色数即货架宽度</td></tr>
+    <tr><td class="brand">5</td><td>图片命名规范</td><td>PDP_LEFT / PDP_BACK / PDP_TD / PDP_SOLE / PDP_PAIR_3Q 五机位标准化拍摄，列表页悬停切换和 PDP 图集共用同一套图</td></tr>
+  </table>
+</section>
+
+<section id="s-gym">
+  <h2 class="sec">十、Gymshark 首页拆解（运动服饰 / 社区驱动型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>五联滚动公告条</td><td>假日发货截止日 / $75 免运 / 学生 12% 折 / 好友推荐得 $10 / 退货延长至 1 月 31 日</td><td>前五站最多 3 条，Gymshark 塞 5 条——<strong>把「推荐计划」和学生折扣也放进公告条</strong>，公告条被当成「利益点总清单」而非单纯促销位</td></tr>
+    <tr><td class="brand">1</td><td>三主线巨型菜单</td><td>Women / Men / Accessories 三条独立菜单树，每条线下分 9 组</td><td>与 Allbirds 类似但更深：Trending / 单品细分 / Products / Gifting / Shop by Collection / Shop by Activity / Shop by Color / Accessories / Last Chance</td></tr>
+    <tr><td class="brand">2</td><td>多维导购矩阵</td><td>同一批商品提供 4 种切法：按系列（Vital Seamless）、按活动（Running/Pilates）、<strong>按颜色（Pink Gym Sets / Black Gym Sets）</strong>、按价格（Gifts Under $30/$60）</td><td>最值得学的区块：<strong>承认用户带着不同决策框架来</strong>——每种切法都是独立 collection 落地页（同时全是 SEO 资产）</td></tr>
+    <tr><td class="brand">3</td><td>菜单内 Featured 位</td><td>每条菜单底部挂 2 个图文推广位（Apex x Analis / GIFTS FOR HER）</td><td>巨型菜单的「首页广告位」：新品联名直接推到导航第一层</td></tr>
+    <tr><td class="brand">4</td><td>产品卡信息密度</td><td>卡上带：New 角标 + <strong>评分（4.7）+ 评价数 + 场景短语（"all day comfort"/"light support"/"slim fit"）</strong>+ Regular Price</td><td>比 Allbirds 更进一步：把用户高频疑问（合身度/支撑强度）直接写成卡片短语，评分前置到列表层</td></tr>
+    <tr><td class="brand">5</td><td>新品系列横排</td><td>"New in: Apex x Analis" 大 banner + 10 个变体卡</td><td>名人联名按「系列整排」陈列，一条 collection 独占首屏</td></tr>
+    <tr><td class="brand">6</td><td>礼品双入口</td><td>Gifts for Her / Gifts for Him 双 banner</td><td>送礼季第二主推</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：「导航即首页」的极端样本——首页几乎被巨型菜单吃掉一半。信息架构核心是<strong>同一批 SKU 的多维 collection 矩阵</strong>（系列×活动×颜色×价格×人群），每个维度都是独立的、可投放的落地页。</div>
+</section>
+
+<section id="s-car">
+  <h2 class="sec">十一、Caraway 与 O Positiv 首页拆解</h2>
+  <h3>11.1 Caraway 首页（厨具 / 高客单家居，$365–$665 套装）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>"Save 47% on Best-Selling Cookware Sets" 直链套装</td><td>高客单品牌促销只推「套装」——不散卖折扣，所有优惠导向大件</td></tr>
+    <tr><td class="brand">1</td><td><strong>动态凑单进度条</strong></td><td>"Spend $85 to unlock 15% off! → 20% → 25% → Free Gift" 四级解锁，header 常驻</td><td>全场最先进的转化组件：把阶梯折扣做成<strong>游戏化进度条</strong>，用户为解锁下一档不断加购，比静态满减有效得多</td></tr>
+    <tr><td class="brand">2</td><td>Hero</td><td>假日大促 + 双 CTA（套装 / 全场）</td><td>高客单站 hero 依旧克制：一个主题两个入口</td></tr>
+    <tr><td class="brand">3</td><td>信任三联条</td><td>Free Shipping $90+ / Hassle-Free Returns / <strong>Free 30-Day Trial</strong></td><td>厨具的品类障碍是「摸不到涂层手感」，用 30 天试用对冲</td></tr>
+    <tr><td class="brand">4</td><td>七品类快速导航</td><td>Cookware / Bakeware / Coffee / Storage / Tools / Trash / Accessories 一行图标位</td><td>品类多但都围绕「厨房」一个场景，用图标行而非宫格</td></tr>
+    <tr><td class="brand">5</td><td><strong>价格带礼品导航</strong></td><td>Gifts under $75 / $150 / $250 / $450 + Bundle &amp; Save</td><td>与 Gymshark 的 Gifts Under $30 同构但分四档——高客单品牌把「预算筛选」做到导航级，因为送礼是最大场景</td></tr>
+    <tr><td class="brand">6</td><td><strong>透明度声明区</strong></td><td>"Transparency Is Our Standard"：600+ 种 PFAS 检测零检出、20+ 重金属全清、<strong>第三方报告全文公开链接</strong>，甚至写明 "they cannot sue away"</td><td>面对竞品诉讼仍把检测报告全文公开——把「成分安全」从徽章升级成<strong>可验证的证据链</strong>，高客单健康顾虑品的信任天花板做法</td></tr>
+    <tr><td class="brand">7</td><td>UGC 商品墙</td><td>8 个真实用户卡片：头像 + 姓名 + 一句话 + 所购商品直链</td><td>与普通 UGC 墙的区别：每条 UGC 直接绑定商品购买入口，晒单即货架</td></tr>
+    <tr><td class="brand">8</td><td>品牌四支柱</td><td>Clean Cooking / Tried, True, Tested / Crafted With Care / Your Home, Made Better</td><td>收尾理念区，与 Blueland 同构</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：高客单 + 安全顾虑品类的转化公式 = <strong>游戏化凑单 + 证据链式信任 + 预算分档礼品导航</strong>。它不订阅（厨具不是耗材），靠套装客单和礼品季。</div>
+
+  <h3>11.2 O Positiv 首页（女性健康 / 订阅功能型）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>首屏即购物车推荐</td><td>页面开头就是 "Explore our best-sellers" + 4 个商品卡带<strong>评价数（105,753 Reviews）+ 价格 + Add 按钮</strong></td><td>极端转化型：登录前首屏就允许加购；把最大的社会证明（10 万+评价）当头图用</td></tr>
+    <tr><td class="brand">1</td><td>关键词标签行</td><td>Women's Health / Sexual Health / Vaginal Health / PMS / Menopause…</td><td>一行搜索式标签：用户按「症状」找产品，不按产品名找</td></tr>
+    <tr><td class="brand">2</td><td>Best Sellers 四宫格</td><td>全部挂 BEST SELLER 角标</td><td>四个 hero SKU 各占一个需求场景</td></tr>
+    <tr><td class="brand">3</td><td>临床标准声明区</td><td>"2,500+ Clinical Studies / GMP &amp; 3rd Party Tested / OB/GYN-Formulated / <strong>7.2M Women Served</strong>"</td><td>功能型保健品的三级信任：研究→认证→医生，数字全部具体化</td></tr>
+    <tr><td class="brand">4</td><td>评价墙（8 条）</td><td>每条标题是用户自己的话 + 症状改善细节 + Verified Purchase + <strong>对应商品链接</strong></td><td>评价按「症状→产品」一一对应：看评价的人已经被分配到某个 SKU</td></tr>
+    <tr><td class="brand">5</td><td>By Need 六分类</td><td>Vaginal &amp; Intimate / Hormone / Menopause / Pregnancy / Gut / Functional Nutrition</td><td>导航按「需求」而非产品线组织——与 DTC 常规的按品类导航完全不同</td></tr>
+    <tr><td class="brand">6</td><td>Bundle 区</td><td>"Hand-Curated Kits with Built-In Savings, Save up to 50%"</td><td>多瓶组合装：保健品的标准客单提升器</td></tr>
+    <tr><td class="brand">7</td><td><strong>医疗顾问委员会</strong></td><td>4 位 OB/GYN MD + ND 的照片、姓名、头衔</td><td>保健品品类的终极信任层：真名真执照的医生背书，比认证徽章更重</td></tr>
+    <tr><td class="brand">8</td><td>Blog 内容区</td><td>"The Daily Vitamin"：激素知识 + 健康问答</td><td>内容营销即 SEO + GEO 语料（健康类查询是 AI 搜索重灾区）</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：卖「不好意思开口的问题」的品牌，信任结构比转化结构还重——医生委员会 + 临床研究数 + 评价按症状索引。导航按需求（need）而非品类组织是它的独门结构。</div>
+</section>
+
+<section id="s-ms">
+  <h2 class="sec">十二、Magic Spoon 与 Wild One 首页拆解</h2>
+  <h3>12.1 Magic Spoon 首页（食品饮料 / 怀旧定位型）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>"80,000+ 5-Star Reviews" + "FREE Bowl Set for New Subscribers" 🥣</td><td>食品 DTC 双钩子：<strong>大数字评价 + 订阅实物赠品</strong>——小赠品比百分比折扣更有开箱感，降低订阅首单门槛</td></tr>
+    <tr><td class="brand">1</td><td>品类横条（5 项）</td><td>Cereal / Oatmeal / Pastries / Treats / Granola</td><td>食品站的品类即「产品形态」：同一健康配方换形态就是新品类线（对比 Ridge 的工艺胶囊系列，食品靠形态扩张）</td></tr>
+    <tr><td class="brand">2</td><td>三屏 Hero 轮播</td><td>①"Childhood Classics. Grown-Up Ingredients." ②"High-Protein Cereal That Actually Tastes Like Cereal" ③"Your Favorite Treat, Reimagined"</td><td>每屏都是一句话定位公式：<strong>「怀旧的东西 × 成人化的成分」</strong>——左词打「健康吗」，右词打「好吃吗」，三屏重复强化</td></tr>
+    <tr><td class="brand">3</td><td>订阅区块</td><td>Subscribe &amp; Save 26%：免费碗组 / 新品优先购 / <strong>Change flavors anytime</strong> / Skip or cancel anytime</td><td>四条订阅权益全是「控制权」——食品订阅最大恐惧是吃腻，「随时换口味」排在「随时取消」前面</td></tr>
+    <tr><td class="brand">4</td><td>Best Sellers 卡</td><td>3 张卡：Variety Pack（4.6/25,958 评）/ Treats / <strong>Build Your Own Bundle（4.6/31,158 评）</strong></td><td><strong>自选凑单本身是一个商品页</strong>（custom-mixed-bundle-6-box），评价数甚至高于单品——凑单从促销手段变成产品</td></tr>
+    <tr><td class="brand">5</td><td>口味产品流</td><td>Cocoa / Marshmallow / Fruity… 每个口味独立卡 + 独立评分</td><td>食品站按「口味」而非功能线陈列：口味即复购理由，每口味独立评分收集转化数据</td></tr>
+    <tr><td class="brand">6</td><td>营养参数 Tab 组</td><td>每品类一排：High Protein / 0-2g Sugar / 高纤维；Pastries 写 "80% Less Sugar *Than the leading toaster pastry competitor"</td><td>参数全数字化；竞品对比用脚注写进文案——比 Dropps 对比表轻，但保留攻击性</td></tr>
+    <tr><td class="brand">7</td><td>线下背书 + 保证</td><td>"AVAILABLE NATIONWIDE" + Happiness 100% Guaranteed</td><td>货架存在感=可信度（同 Dropps 的 Target）；食品风险消除必须全额兜底——第一口不满意就是流失</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：一句话定位（怀旧×健康）在每屏重复、口味即货架、自选 bundle 是 SKU。食品 DTC 的首页不是在展示产品，是在反复回答「真的好吃吗 + 真的健康吗」这一对矛盾。</div>
+
+  <h3>12.2 Wild One 首页（宠物用品 / 极简设计型）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>三联公告条</td><td>狗用品 50% off / 猫用品 20% off / 免运 $90+</td><td>宠物站第一刀切「养什么」：猫狗分线促销，公告条就开始分流</td></tr>
+    <tr><td class="brand">1</td><td>四格场景导航</td><td>Dog Walk Kits / Harnesses / Poop Bags / Cat Collection</td><td>导航极简到 4 格：按<strong>「使用场景」</strong>而非产品类型组织——极简品牌连导航都做减法</td></tr>
+    <tr><td class="brand">2</td><td>Dog Favorites 网格</td><td>8 个 SKU，卡带划线价 + Save 金额 + 功能短语 + <strong>配色数提示（"+5 colors"）</strong></td><td>设计型品牌里配色就是货架深度，卡上直接标 "+10 colors" 暗示去 PDP 挑</td></tr>
+    <tr><td class="brand">3</td><td><strong>Walk Kits 套装区</strong></td><td>4 个套装：Harness+Leash+Poop Bag Carrier，$59–$84，"Includes…" 三件套明示</td><td>核心商业设计：<strong>把「遛狗三件套」做成捆绑 SKU</strong>——新养狗人一单买齐，客单从 $38 拉到 $84</td></tr>
+    <tr><td class="brand">4</td><td>Cat Favorites</td><td>4 个 SKU + Cat Kit</td><td>猫线独立成区但浅——猫主购玩具，狗才是主战场</td></tr>
+    <tr><td class="brand">5</td><td>线下体验区</td><td>"Experience Wild One IRL" + Find A Store</td><td>设计型品牌靠触感转化，把零售网络当首页卖点而非藏在 footer</td></tr>
+    <tr><td class="brand">6</td><td>Ambassador 招募</td><td>"Join The Pack" 达人计划入口放首页</td><td>宠物品类的 UGC 引擎：晒狗内容天然可产，达人计划常设</td></tr>
+    <tr><td class="brand">7</td><td>玩具促销区</td><td>玩具 50% off（全站最深折扣）</td><td>引流耗材策略：<strong>用最深的折扣卖复购率最高的品类</strong>，牵引绳保持原价保毛利</td></tr>
+  </table>
+  <div class="note"><strong>结构特点</strong>：极简设计与「场景套装」商业模型的组合。SKU 少（约 30 个），首页用「套装 &gt; 单品」的陈列顺序把新养狗人一单转化；配色体系和实物零售是两个信任支柱。</div>
+</section>
+
+<section id="s-checkout">
+  <h2 class="sec">十三、补充拆解：Allbirds PDP、购物车与促销落地页</h2>
+  <h3>13.1 Allbirds「Wool Runner Go」PDP（2025.12 存档，补齐老缺口）</h3>
+  <table>
+    <tr><th>#</th><th>机制</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td><strong>「exposed_sizes」布局</strong></td><td>尺码不是下拉框而是直接平铺在 PDP 上——选配色、点尺码即加购，两次点击压缩成一次</td></tr>
+    <tr><td class="brand">2</td><td><strong>配色即商品（colorway-as-product）</strong></td><td>每个配色是独立 handle（-natural-white、-deep-navy…），通过 masterId 归组——PDP 配色切换实际是在独立商品间跳转，每个配色有自己的 URL、库存与 SEO 权重</td></tr>
+    <tr><td class="brand">3</td><td>逐尺码库存矩阵</td><td>每个配色 × 每个尺码（8–14 含 .5）的 available 状态实时暴露在前端——售罄尺码直接灰显，「最后几双」的稀缺感由真实库存驱动</td></tr>
+    <tr><td class="brand">4</td><td>价格层级标签</td><td>price-tier（tier-4）配合 FINAL SALE 标签——折扣深度由标签系统统一管理，与筛选器、推荐位共用</td></tr>
+  </table>
+
+  <h3>13.2 购物车与结账（基于已收集证据）</h3>
+  <table>
+    <tr><th>品牌</th><th>机制</th><th>设计作用</th></tr>
+    <tr><td class="brand">Allbirds</td><td>购物车抽屉："Spend more to earn free shipping!" 免运差额进度 + 加购后推荐位（post-atc-recommendations）</td><td>购物车是「差一点就免运」的凑单推手：差额进度条实时可见，加购后立刻推送关联品</td></tr>
+    <tr><td class="brand">Dropps</td><td>空购物车铺 10 个可一键加购的 Best Sellers</td><td>空车即货架：点了空车不弹走，而是看到爆品网格</td></tr>
+    <tr><td class="brand">说明</td><td colspan="2">/cart 为动态页，Wayback 不收录（404）；结账页托管在 Shopify checkout 域名下，静态抓取不可得——此层结构标记为「未收集」</td></tr>
+  </table>
+
+  <h3>13.3 Caraway「Holiday Savings」促销落地页</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td><strong>落地页 = 全功能 Collection 页</strong></td><td>不是静态素材页，而是带完整 Filters（Category/Color/Material/Product Type/Value Sets）+ Sort 的可筛选货架——大促流量直接落在可自助筛选的页面上</td></tr>
+    <tr><td class="brand">2</td><td>满赠门槛置顶</td><td>Save up to 25% + <strong>$725+ 送 Mini Storage Set</strong>——满赠线设在客单约 1.5 倍处，推动买套装而非单品</td></tr>
+    <tr><td class="brand">3</td><td>信任条随行</td><td>免运 $90+ / 30 天试用 / 1 年保修在落地页重复出现——从首页到落地页信任环境不断档</td></tr>
+    <tr><td class="brand">4</td><td>邮件弹窗线索</td><td>首页 HTML 中可见 dialog:promotional-hub——Caraway 把注册/优惠弹窗与凑单进度条做成同一组件，弹窗即购物动机展示。注：各家弹窗多为 JS 渲染，静态抓取仅能取到挂载点</td></tr>
+  </table>
+  <div class="note"><strong>新增规律</strong>：25）鞋类 PDP 用「配色即商品 + 尺码平铺」——每配色独立 URL 收 SEO，逐尺码库存灰显制造真实稀缺（Allbirds）；26）促销落地页做成可筛选货架——满赠门槛置顶 + 信任条随行，而非静态素材页（Caraway）。</div>
+</section>
+
+<section id="s-mjl">
+  <h2 class="sec">十四、Mejuri 与 Little Sleepies 首页拆解</h2>
+  <h3>14.1 Mejuri 首页（高级珠宝 / 日常化定位）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条 + 倒计时 Hero</td><td>"Order by Dec 21 for holiday delivery" + "THE COUNTDOWN IS ON"</td><td>珠宝的节日紧迫感不用折扣驱动，用<strong>物流截止日倒计时</strong>驱动（同 Liquid Death 手法）</td></tr>
+    <tr><td class="brand">1</td><td>礼品四象限轮播</td><td>MOST GIFTED / MAKE IT PERSONAL（刻字定制）/ GIFTS FOR HIM / <strong>LUXURY GIFTS（$500+）</strong></td><td>按送礼意图分层：热卖、个性化、男性线、高价档各一个入口——高价品牌连「贵的礼物」都单独成区</td></tr>
+    <tr><td class="brand">2</td><td>品牌宣言</td><td>"jewelry you can live in"——珠宝不该锁在丝绒盒里等纪念日，该天天戴</td><td><strong>品类重定义</strong>：把高级珠宝从「场合品」重定义为「日常品」，给「自己买给自己」合理化——与 Tracksmith 心理画像定位同一手法</td></tr>
+    <tr><td class="brand">3</td><td>Stores &amp; Services 三卡</td><td>门店 / <strong>Piercing Studio（预约穿孔师）</strong>/ 到店活动</td><td>服务即护城河：穿孔服务把线上品牌做出线下体验壁垒，也直接拉动耳饰叠戴（stack）连带</td></tr>
+    <tr><td class="brand">4</td><td>「Picked Just For You」推荐流</td><td>10 个商品卡，徽章分四类：<strong>Trending / Investment Worthy / Top Rated / Most Stacked</strong></td><td>徽章按购买动机分类——买来戴的看 Trending，当投资的看 Investment Worthy，叠戴爱好者看 Most Stacked；每种动机都有自己的货架</td></tr>
+    <tr><td class="brand">5</td><td>产品卡材质透明</td><td>卡上直接标材质：Solid Yellow Gold (10k) / 18k Gold Vermeil / Lab Grown vs Natural Diamond，价格 $68–$648</td><td><strong>材质即价格锚</strong>：同形态耳环按材质拉开 10 倍价差，材质写进卡片让价格阶梯自解释</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：珠宝是「礼物驱动 + 自我犒赏」双引擎，首页一半给送礼（四象限+倒计时），一半给自我购买（宣言+动机徽章）；材质透明承担全部价格锚定。</div>
+
+  <h3>14.2 Little Sleepies 首页（母婴睡衣 / 花色收藏型）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>免运 <strong>$25+</strong>（本合集最低）/ "12 Days of Sleepies | <strong>30% Off Today Only</strong>"</td><td>「12 天每日一折」把假日大促拆成 12 个「今日截止」——日历化限时制造每日回访</td></tr>
+    <tr><td class="brand">1</td><td><strong>年龄段主导航</strong></td><td>Baby / Toddler / Kid / Family Matching / Sale</td><td>母婴站第一刀不切产品切<strong>孩子年龄</strong>——孩子长大 = 自然复购阶梯</td></tr>
+    <tr><td class="brand">2</td><td>Just Dropped 花色行</td><td>Rockin' Reef / Pizza Pals / <strong>Pixar Christmas Village</strong>…每个花色一个 collection</td><td><strong>花色即 collection</strong>：月度上新像潮牌 drop 滚动，收藏欲驱动复购（Magic Spoon 口味逻辑的服装版）</td></tr>
+    <tr><td class="brand">3</td><td>New to LS? Start Here</td><td>Our Famous Zippy / <strong>Registry Must-Haves（婴儿礼物登记表）</strong>/ Dream Print Finder</td><td>新客引导区 + Baby Registry——登记表把「一人买」变成「一群人送」</td></tr>
+    <tr><td class="brand">4</td><td>Family Matching</td><td>Mommy &amp; Me / Daddy &amp; Me / Sibling Matching / <strong>Gifts for Fur Babies（宠物线）</strong></td><td>全家 matching 连宠物都不放过——把「购买单位」从一件衣服扩大到全家福</td></tr>
+    <tr><td class="brand">5</td><td>巨型菜单 = 筛选器 URL</td><td>菜单里每个链接都带 refinementList 参数（按 size/gender/product type 预过滤）</td><td>导航不是手工维护的静态 collection，而是<strong>搜索筛选参数的直接输出</strong>——菜单数据驱动，与 Allbirds 标签体系同源但更工程化</td></tr>
+    <tr><td class="brand">6</td><td>Bundle + 定制</td><td>Bundle &amp; Save 25% + Personalization Shop 刻字定制</td><td>定制提升礼赠感，捆绑提升客单，礼赠季双标配</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：母婴站的结构全部围绕「会长大的孩子」设计——年龄段导航、花色滚动上新、Registry 全家送礼；菜单直接由筛选参数生成，是多维 collection 矩阵的工程化终极形态。</div>
+</section>
+
+<section id="s-beauty">
+  <h2 class="sec">十五、Glossier 与 Birchbox 首页拆解 + Footer 结构</h2>
+  <h3>15.1 Glossier 首页（美妆 / 社区共创范式）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>GWP（满赠）按国家分四级：$75 / $100+ / €95+ / ¥990+ 各自不同赠品与门槛</td><td>美妆标配是 <strong>GWP（满赠）而非折扣</strong>——赠品保住价格锚，多国差异全在一根公告条里轮播</td></tr>
+    <tr><td class="brand">1</td><td>Hero</td><td>只有一句品牌语 "<strong>You look good.</strong>"</td><td>没有产品没有促销——社区型品牌的 hero 是态度宣言，产品全部留给下方货架</td></tr>
+    <tr><td class="brand">2</td><td>产品卡三态</td><td><strong>Coming soon</strong> / NEW / Limited Edition / Best Seller / <strong>Engrave it（刻字）</strong>/ MIX+MATCH（自选组合）</td><td>美妆卡的状态系统最丰富：售罄不是删除而是「Coming soon + 邮件提醒」，把断货变成邮件捕获入口</td></tr>
+    <tr><td class="brand">3</td><td>卡内变体价格阶梯</td><td>同一香水 100ml $116 / 50ml $82 / 8ml $32，三档价全部平铺在卡上</td><td><strong>尺寸阶梯全暴露</strong>：8ml 入门装把「试试看」的门槛降到 $32——美妆的规格策略就是新客策略</td></tr>
+    <tr><td class="brand">4</td><td>购物车抽屉</td><td>"BUY MORE + SAVE" / 免运 + Free gift 双门槛 / 空车文案 "Your bag is empty, <strong>but you still look good.</strong>"</td><td>连空车都在说品牌语——社区型品牌每个触点保持人格一致；凑单双门槛（免运+赠品）并进</td></tr>
+    <tr><td class="brand">5</td><td>补货通知组件</td><td>"Get notified"：留邮箱当商品再上架时第一个知道</td><td><strong>断货即邮件捕获</strong>：美妆单品波动大，每次售罄都是一次邮箱收集</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：美妆的转化靠「低门槛入门（小规格）+ 满赠保锚（GWP）+ 断货变邮件资产」，品牌人格渗透到空购物车文案的每个角落。</div>
+
+  <h3>15.2 Birchbox 首页（订阅盒鼻祖 / 模型自证型）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条 + 全站单目标</td><td>"Turn Down, Glow Up This December" 直链订阅页</td><td>全站只有一个转化目标：订盒子。所有区块都通向 /subscriptions/monthly-box</td></tr>
+    <tr><td class="brand">1</td><td>Hero</td><td>"Beauty That Moves With You" + <strong>"A customizable box"</strong></td><td>一个词定差异化：customizable——针对订阅盒品类的核心差评「不能选」</td></tr>
+    <tr><td class="brand">2</td><td>How It Works 三步</td><td>①Share your beauty goals（问卷）→ ②Choose your products（可自选）→ ③Discover new beauty</td><td>把订阅流程做成三步图：<strong>问卷→自选→发现</strong>，每步都在回应「盒子是黑箱」的品类顾虑</td></tr>
+    <tr><td class="brand">3</td><td>Past Boxes 内容展示</td><td>"Beauty Picks from Past Boxes"：往期盒子里的品牌与产品</td><td>订阅盒最难的是「晒内容」：往期盒子就是商品橱窗，证明盒子价值</td></tr>
+    <tr><td class="brand">4</td><td>Why Birchbox 对比</td><td>"Other beauty boxes limit your choices… Not here."</td><td>直接点名对比整个订阅盒品类——Dropps 竞品对比表的软性版本</td></tr>
+    <tr><td class="brand">5</td><td>会员评价</td><td>"What our members are saying"</td><td>订阅盒的社会证明来自「会员」而非「买家」，措辞强化长期关系</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：订阅盒首页是「模型自证页」——三步流程图 + 往期盒子橱窗 + 点名对比品类惯例，全部为回应「盒子是黑箱」这一个顾虑服务。</div>
+
+  <h3>15.3 Footer 结构横向观察（取自已抓首页）</h3>
+  <table>
+    <tr><th>品牌</th><th>Footer 结构要点</th></tr>
+    <tr><td class="brand">Liquid Death</td><td><strong>信息最重</strong>：水质报告、奖励计划、礼品卡余额查询全进 footer——快消品的客诉与售后入口前置</td></tr>
+    <tr><td class="brand">Gymshark</td><td>Footer 极薄（帮助/博客/邮件注册），导购全在巨型菜单里——<strong>首页重的站 footer 轻，反之亦然</strong></td></tr>
+    <tr><td class="brand">Allbirds</td><td>ReRun（二手转售子站）、Our Stores、Help——循环经济业务与线下入口进 footer</td></tr>
+    <tr><td class="brand">Ridge</td><td>多国分站、Sitemap、Blog、招聘——SEO 分站矩阵在 footer 收口</td></tr>
+    <tr><td class="brand">共性</td><td>三层收纳：<strong>合规层</strong>（隐私/Terms/Accessibility）、<strong>工具层</strong>（账户/客服/物流信息）、<strong>内容层</strong>（博客/品牌故事/奖励计划）；多国站都有 Store &amp; Language selector</td></tr>
+  </table>
+</section>
+
+<section id="s-casper">
+  <h2 class="sec">十六、Casper 与 Away 首页拆解</h2>
+  <h3>16.1 Casper 首页（床垫 / 大件家居 · 试用条款驱动型）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td>假日全场 25% off + <strong>Refer a friend 30/30</strong> + Sleep Specialist 电话直拨</td><td>大件家居的公告条不只促销：转介绍（双向 30%）和真人顾问电话都是第一层触点</td></tr>
+    <tr><td class="brand">1</td><td>巨型菜单按「支撑等级」组织</td><td><strong>Foams → Hybrids → Maxes</strong> 三条产品线，每条挂命名 SKU，菜单顶部带 "Compare mattresses" 对比页入口</td><td>床垫无法试躺，<strong>产品线命名 = 支撑梯度</strong>；quiz 链接（mattress/pillow quiz、guided shop）遍布菜单——<strong>测验是导航通道</strong></td></tr>
+    <tr><td class="brand">2</td><td>The Casper Promise 四联条</td><td><strong>100 晚试用 / 10 年保修 / 免运配送 / 0% APR 融资</strong></td><td>大件家居信任三件套+融资；试用条款写明「身体需 30 晚适应期」——<strong>主动管理退货预期</strong>，预防「睡三晚不习惯就退」</td></tr>
+    <tr><td class="brand">3</td><td>产品价格阶梯</td><td>Foams $699 → Hybrids $1,295 → Maxes $2,175，每档标 Comp. Value 划线锚 + "Available as" 变体清单</td><td>三档价格自解释：预算直接把你分配到对应产品线，划线锚制造折扣感</td></tr>
+    <tr><td class="brand">4</td><td>数据背书区</td><td>110,000+ 五星评价 / 4 of 5 推荐 / 9 of 10 睡眠改善 / <strong>Consumer Reports 5 次上榜</strong> + 媒体引言轮播（CNET/Conde Nast）</td><td>大件的信任靠第三方评测机构，比自有评价更重</td></tr>
+    <tr><td class="brand">5</td><td>"Shop the room" 卧室套组轮播</td><td>每轮播 = 一张床垫 + 配套枕/床单/保护垫 + 穿插用户评价引言</td><td><strong>按「房间」交叉销售</strong>：床垫是入口，床品是毛利，一屏打包整个卧室</td></tr>
+    <tr><td class="brand">6</td><td>融资独立区块</td><td>"Sleep now, pay over time"：Affirm 3-24 期 0% APR / <strong>Katapault 零信用检查租赁</strong></td><td>$2,175 的床垫靠融资转化——「零信用要求」的租赁专为大额消费兜底</td></tr>
+    <tr><td class="brand">7</td><td>线下入口</td><td>Find a store + Sleep Specialist 邮件/电话/Chat</td><td>床垫终局是躺，门店和服务顾问是转化兜底</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：大件家居转化公式 = <strong>长试用 + 长保修 + 融资</strong>三件套；产品线按性能梯度命名、quiz 补位「无法试躺」的品类缺口、按房间打包交叉销售。</div>
+
+  <h3>16.2 Away 首页（旅行箱包 / 系统销售型）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条</td><td><strong>15% off 2 件 / 20% off 3+ 件</strong>（Mix, match &amp; save）+ 假日 40% off select + 礼品指南</td><td>量折驱动多件——行李箱是「天然多件」品类（大箱+小箱+收纳包）</td></tr>
+    <tr><td class="brand">1</td><td>巨型菜单 + 门店列表</td><td>Luggage / Bags / Accessories / New Arrivals 四线；<strong>16 家门店地址全列</strong>；ID.me 验证 9 折</td><td>线下体验网络是箱包（要拖要摸）的信任层，与 Casper 同构</td></tr>
+    <tr><td class="brand">2</td><td>产品网格</td><td>卡带评价数 (7.1K) / "in 8 colors" 配色数 / <strong>"Almost gone"</strong> 库存角标</td><td>配色数和评价数写上卡——与 Mejuri 动机徽章、Gymshark 评分前置同一逻辑</td></tr>
+    <tr><td class="brand">3</td><td><strong>「系统」销售区</strong></td><td>"A system for the way you actually travel"：Companion bags + Packing Cubes designed to work together；每卡色板直切 + inline Add to cart</td><td>不卖单品卖系统：<strong>箱子+伴侣包+收纳袋互相咬合</strong>，量折让「配齐一套」比单买便宜——Wild One Walk Kit 的色系串联版</td></tr>
+    <tr><td class="brand">4</td><td><strong>LifetimeCare™ 保修 + Pro 升级</strong></td><td>终身免费维修（含航空损坏）；加购 <strong>Pro：5 年延至 10 年 + 两次整机更换</strong></td><td>保修本身做成可加购的商品——加购弹窗里推保修升级，大件品牌的第二利润层</td></tr>
+    <tr><td class="brand">5</td><td>Away Reclaimed + 定制</td><td>官方翻新箱子子站 + Monogram 刻字</td><td>翻新站收二手/环保人群，刻字提升礼赠感——与 Mejuri 的 Engrave it 同构</td></tr>
+    <tr><td class="brand">6</td><td>媒体引言轮播</td><td>Traveler "best we've tested" 等评测引言</td><td>大件耐用品信任靠第三方评测（同 Casper 的 CR 上榜）</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：箱包卖「系统」不卖单品——量折驱动「箱+包+收纳」配齐；保修做成可加购的升级 SKU（LifetimeCare Pro）是大件品牌的第二利润层。</div>
+</section>
+
+<section id="s-tfd">
+  <h2 class="sec">十七、The Farmer's Dog 首页拆解（宠物鲜粮 / 问卷先行订阅型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>Hero</td><td>"More good years start here." + 兽医研发/临床证明支持健康衰老 + <strong>电话号码与 CTA 并排</strong></td><td>情感钩子（更多好年）+ 临床背书同屏；给「想先问后买」的养宠人一个电话位</td></tr>
+    <tr><td class="brand">1</td><td><strong>需求六宫格（问卷入口）</strong></td><td>Adult health / Weight loss / Picky eating / Senior longevity / Puppy growth / I have multiple dogs，每个按钮进入预置参数的注册流程</td><td>首页第一个转化组件就是问卷：按「需求/生命周期」分流，<strong>答案即订阅数据</strong>——比 Shop All 的电商开场彻底得多</td></tr>
+    <tr><td class="brand">2</td><td>品类重定义区</td><td>"It's time for a fresh approach to dog food"：human-grade 真肉真菜</td><td>与 Mejuri 的 "jewelry you can live in" 同一手法：把狗粮从「饲料」重定义为「食物」</td></tr>
+    <tr><td class="brand">3</td><td><strong>对比表（vs 传统狗粮）</strong></td><td>5 行打勾打叉：human-grade vs feed-grade / 未超加工 vs 高温超加工 / 补水 vs 不补水 / 个性化配比 vs 通用喂食量 / <strong>真人 24/7 vs 聊天机器人</strong></td><td>打的不是竞品品牌而是<strong>「品类惯例」</strong>——每行对应换粮动机，客服也变成对比项</td></tr>
+    <tr><td class="brand">4</td><td>大数字 + 评价流</td><td>Over 1 billion meals delivered + 8 条评价，署名「Giovanni's person」</td><td>评价署名用「某狗的主人」——宠物品类的 UGC 情感技巧</td></tr>
+    <tr><td class="brand">5</td><td>临床研究区</td><td><strong>Cornell 大学一年期代谢研究</strong>：支持健康衰老、减少衰老相关有害化合物</td><td>效果型订阅的终极背书：第三方学术机构 + 具体结论，比「兽医推荐」重一个量级</td></tr>
+    <tr><td class="brand">6</td><td>品类线扩展</td><td>Fresh（鲜粮）+ <strong>Instant Fresh®（加水即成鲜粮的干粮）</strong></td><td>用「形态创新」扩品类线——与 Magic Spoon 的形态扩张同构</td></tr>
+    <tr><td class="brand">7</td><td>收尾 CTA</td><td>50% off 首盒 + 任意套餐免运 + Cancel anytime + 24/7 客服</td><td>订阅四件套收口：首单折扣、免运、无捆绑承诺、随时服务</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：鲜粮的首页不是货架，是<strong>问诊台</strong>——六宫格需求入口直接接问卷，答案变成订阅方案；信任靠「学术研究 + 对比品类惯例」双保险，情感靠「更多好年」一句贯穿。注：Patagonia 本轮恰逢全站维护未能抓取，留待下次重试。</div>
+</section>
+
+<section id="s-coto">
+  <h2 class="sec">十八、Cotopaxi 首页拆解（户外装备 / 使命驱动 B Corp 型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td><strong>购物车内的捐赠模块</strong></td><td>空车旁挂 "Donate today and help end extreme poverty"：100% 捐款转交披露 + Foundation 解释（犹他州 501c3、年营收 1% 捐出）</td><td>使命型品牌把「行善」做成购物车级组件，且用<strong>审计式披露</strong>（转交机制、nonprofit 注册号）防止被质疑作秀</td></tr>
+    <tr><td class="brand">1</td><td>Route 运输保障加购</td><td>$1.15 的运单险（丢失/损坏/被盗），弹窗详列保险条款与承保方</td><td><strong>订单保险作为第二收入层</strong>：低客单价附件在购物车里自然加购——与 Away 的保修 Pro 同为「购物车金融产品」</td></tr>
+    <tr><td class="brand">2</td><td>Guaranteed for Good™ 四选一保障</td><td>维修 / 更换 / 退款 / <strong>以旧换新折让（trade-in credit）</strong>，一句话全包</td><td>户外装备的耐用承诺打包成品牌商标（™），把售后从成本变成品牌资产</td></tr>
+    <tr><td class="brand">3</td><td>GWP 满赠 + 随机色条款</td><td>$100+ 送礼，Del Día 礼包<strong>颜色随机</strong>、条款写明不可折换</td><td>户外品牌标志性的 random-color 产品（回收面料限制）反而成为稀缺卖点，条款把「随机」前置免责</td></tr>
+    <tr><td class="brand">4</td><td><strong>人设礼品导航</strong></td><td>The Traveler / The Everyday / The Outdoorsy / The Cozy 四个「人格」入口</td><td>比 Gymshark 的 Shop by Activity 更进一步：不按活动按<strong>人格原型</strong>送礼——每个原型一个 collection 落地页</td></tr>
+    <tr><td class="brand">5</td><td>Gear For Good 影响力区</td><td>2025 Foundation 年报 + <strong>Cotopaxi x ThredUp 二手合作</strong></td><td>年报公开（可审计）+ 二手平台合作收环保人群——与 Allbirds ReRun、Away Reclaimed 同构</td></tr>
+    <tr><td class="brand">6</td><td>限定联名</td><td>Cotopaxi x instax™ 胶片相机联名</td><td>户外 × 生活方式联名制造破圈话题</td></tr>
+    <tr><td class="brand">7</td><td>多国站选择器</td><td>17 个国家/地区</td><td>全球化 Shopify 多店架构（同 Ridge）</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：使命驱动型的结构 = <strong>「可审计的善因营销」贯穿每个触点</strong>——购物车里能捐款、年报可下载、二手可交易、保修可换新；人格化礼品导航承接节日流量。与 Blueland（理念清洁）同属使命型，但 Cotopaxi 把使命做成了可验证的交易机制而非仅是叙事。</div>
+</section>
+
+<section id="s-fob">
+  <h2 class="sec">十九、Function of Beauty 首页拆解（个护 / 定制配方型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td><strong>四层公告条堆叠</strong></td><td>25% off 全场免码 / $50+ 送迷你梳 / $75+ 送 Getaway Kit / $40+ 免运</td><td>把 Caraway 式阶梯满赠拆成静态四层堆叠——每层一个独立钩子（折扣/小赠品/大赠品/免运），总有一层打动你</td></tr>
+    <tr><td class="brand">1</td><td>善因营销匹配</td><td>"Buy more, give more"：假日季<strong>销售额 dollar-for-dollar 匹配捐赠</strong>（Dancers Against Cancer）</td><td>捐赠与客单挂钩——「你买得越多，捐得越多」，比单纯打折多一层购买正义感（与 Cotopaxi 审计式披露互补）</td></tr>
+    <tr><td class="brand">2</td><td>The Function Standard 信任区</td><td>自营沙龙性能测试 / 毒理学家审核 / 皮肤科+稳定性+微生物测试；角标：cruelty-free / sulfate-free / paraben-free / <strong>100% Vegan</strong> / Dermatologist Tested</td><td>定制品最大疑虑是「算法配的靠谱吗」——用<strong>专家 + 自有测试设施 + 五连认证角标</strong>三重回应</td></tr>
+    <tr><td class="brand">3</td><td>创始人三卡</td><td>MIT 工程师（可持续发展 PhD）/ 行业化学家 / MIT 供应链+数据科学，「把顾客放进实验室白大褂」+ 算法生产中心</td><td><strong>把个性化算法本身讲成护城河</strong>：不是「AI 配方」空话，而是三个真实创始人的分工背书</td></tr>
+    <tr><td class="brand">4</td><td>媒体评测引言</td><td>Marie Claire / ELLE / Cosmopolitan 评测直链</td><td>定制美妆的第三方背书靠主流时尚媒体，与 Casper 的 Consumer Reports 同构</td></tr>
+    <tr><td class="brand">5</td><td>品牌语</td><td>"The Function Standard"</td><td>把自家测试标准注册成「标准」——理念品牌的语言资产化</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：定制配方的首页不展示产品（产品因人而异），而是展示<strong>「配方是怎么被信任的」</strong>——专家、实验室、媒体、创始人四层证据链。签名式的问卷漏斗为 JS 渲染，静态抓取不可见（如实标注）。</div>
+</section>
+
+<section id="s-trade">
+  <h2 class="sec">二十、Trade Coffee 与 Bouqs 首页拆解</h2>
+  <h3>20.1 Trade Coffee 首页（咖啡订阅 / 精选匹配型）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>公告条 + 双钩子 Hero</td><td>礼品订阅 8 折 + <strong>Discovery Trial 首袋免费</strong></td><td>咖啡订阅的转化钥匙是「试」不是「省」：首袋免费 &gt; 百分比折扣</td></tr>
+    <tr><td class="brand">1</td><td><strong>烘焙商地图</strong></td><td>Viroqua, WI / Austin, TX / Nashville… 每个城市一张咖啡卡</td><td>把「全国 500+ 精品咖啡」的供给做成<strong>地图叙事</strong>——本地感 + 发现感，是咖啡品类的独有资产</td></tr>
+    <tr><td class="brand">2</td><td>问卷漏斗</td><td>"First, tell us what flavors you love" → <strong>3 家烘焙商各 1 袋、一次一袋寄送</strong>，首袋免费</td><td>与 The Farmer's Dog 同构：问卷即订阅数据；「一次一袋」把大额首单拆成连续三次惊喜</td></tr>
+    <tr><td class="brand">3</td><td><strong>匹配方法论产品化</strong></td><td>杯测由 Q Grader 执行 / 每支豆按烘焙度·酸度·醇厚度·风味笔记打分 / 500+ 在架 / 年杯测 1000+ / <strong>13M+ 次匹配</strong></td><td>把推荐算法做成公开内容资产：「为什么推给你」有完整方法论——个性化订阅的信任核心</td></tr>
+    <tr><td class="brand">4</td><td>烘焙商目录</td><td>15+ 家小众烘焙商各一段故事 + 城市 + 主理人叙事（queer-owned、家族二代、自由冷冻生豆工艺）</td><td>市场部模型：<strong>平台替供给侧讲故事</strong>，每家烘焙商都是一篇内容，用户「探索」而非「选购」</td></tr>
+    <tr><td class="brand">5</td><td>社区大数字</td><td>435,000+ 咖啡饮用者 + Barista support at every step + Love it or we'll replace it</td><td>订阅风险消除：不合口味就换（同 Magic Spoon 的换口味权益）</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：精选匹配型订阅把「选品方法论」本身当内容卖——评分体系公开、匹配数据量化、供给侧故事化，问卷只是入口，方法论才是信任。</div>
+
+  <h3>20.2 Bouqs 首页（鲜花 / 农场直发 + 时效驱动型，2026.12 存档）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">0</td><td>Hero 轮播</td><td>"THEY DEF DON'T HAVE THIS——Gift a Flower Subscription" + "55k+ People on the Nice List"</td><td>鲜花站假日主推<strong>订阅作为礼物</strong>（送「持续一整年的花」），俚语标题年轻化</td></tr>
+    <tr><td class="brand">1</td><td>信任跑马灯</td><td>Farm-Fresh / Responsibly Sourced / Modern Bouquets / 55K+ 5-Star Reviews</td><td>四个词概括供应链差异，滚动常驻</td></tr>
+    <tr><td class="brand">2</td><td><strong>时效层级导航</strong></td><td>Christmas / Birthday / Sympathy / <strong>Next Day / Same Day</strong></td><td>鲜花是「时效即品类」：首屏导航先按时效分（当天/次日），再按场合分——与其他所有品类的导航逻辑都不同</td></tr>
+    <tr><td class="brand">3</td><td>订阅可变收件人</td><td>订阅每周/双周/月付，<strong>每次可改花束与收件地址</strong></td><td>把订阅变成「持续关系工具」：这个月送妈妈、下个月送闺蜜——一单订阅覆盖全年送礼场景（呼应 UrbanStems 案例）</td></tr>
+    <tr><td class="brand">4</td><td>UGC 墙</td><td>"Bouqs in the Wild" @thebouqsco</td><td>晒花是天然社交内容，@引导 + 可购物</td></tr>
+    <tr><td class="brand">5</td><td>长文 SEO 区</td><td>农场直发故事、四季场合矩阵、本地门店城市列表（1500+ 词）</td><td>花卉关键词（flower delivery 等）竞争全在内容长度——footer 前放长文 SEO 是品类惯例</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：易逝品的首屏永远先回答「多快能到」——时效层级导航 &gt; 场合导航；订阅的可变收件人设计把单次消费变成全年关系。</div>
+</section>
+
+<section id="s-pdp2">
+  <h2 class="sec">二十一、PDP 深挖补充：Caraway 套装页 + 邮件流组件观察</h2>
+  <h3>21.1 Caraway「Cookware Set」PDP（高客单套装 + 大促形态）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td><strong>套装规模阶梯 tabs</strong></td><td>12-pc → 16-pc（Best Seller）→ 24-pc → 31-pc 四档并列切换</td><td>套装大小即变体：把「买多省多」的阶梯直接做成切换器，16-pc 挂 Best Seller 引导中档——与 Ridge 材质阶梯同构，但按「件数」分级</td></tr>
+    <tr><td class="brand">2</td><td><strong>紧迫感四重堆叠</strong></td><td>🔥 SELLING FAST + 预计发货日 12/29 + <strong>Limit 2 per order 限购</strong> + 划线 Save $319</td><td>四个元素各司其职：热销暗示、物流时效（礼品季关键）、限购制造稀缺、划线价锚定</td></tr>
+    <tr><td class="brand">3</td><td><strong>结账码二次优惠</strong></td><td>"Add to cart and save when you add code HOLIDAYBONUS at checkout"</td><td>加购后还有一个码要用——把「去结账」本身变成有奖励的动作；限购 2 件防止优惠滥用</td></tr>
+    <tr><td class="brand">4</td><td>附件加购带</td><td>Add Glass Lids 开关 + "Don't Forget These"：Utensil Set / Mixing Bowl Set / Cutting Board</td><td>与 Away 附件墙同构，但分两级：小件开关式、大件卡片式</td></tr>
+    <tr><td class="brand">5</td><td>合规与专利反复出现</td><td>Third-Party Tested + <strong>CA AB1200 合规</strong> + 专利声明链接</td><td>高客单健康顾虑品在 PDP 每个区块都重申检测——与首页透明度声明呼应成体系</td></tr>
+    <tr><td class="brand">6</td><td>保养 FAQ</td><td>只能手洗 / 低火烹饪 / 用高烟点油</td><td><strong>保养 FAQ 是退货预防工具</strong>：陶瓷涂层损坏多因误用，提前教保护 = 降低退货与差评</td></tr>
+    <tr><td class="brand">7</td><td>Trust 条随行</td><td>Free Shipping $90+ / 30-Day Trial / 1-Year Warranty 在页尾再出现一次</td><td>从首页→PDP→页尾，信任条三段重复（与促销落地页观察一致）</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：大促期高客单套装 PDP = 规模阶梯 + 紧迫感四重堆叠 + 结账码二次优惠 + 附件加购，每一层都是独立的转化尝试。</div>
+
+  <h3>21.2 邮件流 / 站内捕获组件观察（基于 21 站可视证据）</h3>
+  <table>
+    <tr><th>品牌</th><th>可见组件</th><th>设计作用</th></tr>
+    <tr><td class="brand">Caraway</td><td>promotional-hub 弹窗 = 凑单进度条弹窗；欢迎模态为国家选择器</td><td>弹窗即购物动机展示：注册动作与阶梯折扣合并为同一交互</td></tr>
+    <tr><td class="brand">Glossier</td><td><strong>Get notified 补货通知</strong>（售罄 SKU → 邮箱捕获）+ 30 天退货欢迎模态</td><td>断货即邮件资产：每次售罄都是一次邮箱收集机会</td></tr>
+    <tr><td class="brand">Cotopaxi</td><td>订阅成功页 "Success! You're now subscribed" → Continue Shopping</td><td>注册成功即引导回货架，不浪费回访动线</td></tr>
+    <tr><td class="brand">Trade Coffee</td><td>账户仪表盘直接管理口味偏好与配送排期</td><td>订阅品牌的「账户区」是留存主战场：改偏好 &gt; 取消订阅</td></tr>
+    <tr><td class="brand">说明</td><td colspan="2">完整邮件流（欢迎系列/弃单挽回/购后流水）存于 ESP，站外静态抓取不可得；以上仅站内可见的捕获组件，如实标注</td></tr>
+  </table>
+</section>
+
+<section id="s-vessi">
+  <h2 class="sec">二十二、Vessi PDP 拆解（鞋类尺码型）</h2>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td><strong>男女分组 + 配色独立链接</strong></td><td>同一 PDP 内 Women / Men 两个 product group 切换，每个配色是独立 URL，色板下<strong>直接显示各配色现价（$119–$150 不等）</strong></td><td>配色即商品（同 Allbirds），但更进一步：<strong>色板本身就是价格比较器</strong>——清仓配色更便宜，用颜色做库存驱动的动态定价</td></tr>
+    <tr><td class="brand">2</td><td><strong>全尺码矩阵 + 宽度变体</strong></td><td>尺码平铺且带宽度后缀（5N 窄版 / 5C 舒适版 / 标准版），女装含 13.5 半码</td><td>尺码系统覆盖三种脚型宽度——鞋类退货最大原因是尺码不合，矩阵越细退换越少</td></tr>
+    <tr><td class="brand">3</td><td><strong>版型警示三连</strong></td><td>"NEW FIT. Runs small, go a full size up" + Size Guide 在尺码区、第二双选择器、预订流程里<strong>重复出现三次</strong></td><td>主动告知「偏小请买大一码」——一句话预防最大退货原因，与 Caraway 保养 FAQ 同为退货预防工具</td></tr>
+    <tr><td class="brand">4</td><td><strong>第二双加购选择器</strong></td><td>"Add any 2nd pair, save an extra $25"：可换款/换色/换码的候选列表，<strong>每项预计算后价（now $94, was $150）</strong></td><td>量折不是抽象规则而是可视化选购器：选完直接显示折后价，量折的数学题消掉（Away 量折的交互深化版）</td></tr>
+    <tr><td class="brand">5</td><td><strong>断码转预订流程</strong></td><td>售罄尺码 "Only a few left" → 预订保留 + 政策弹窗（可全额取消、30 天退换照常、预订折扣不叠加）</td><td>售罄不是死路：预订=预售，政策弹窗提前讲清规则——把缺货变成预约资产</td></tr>
+    <tr><td class="brand">6</td><td>BNPL 三连</td><td>Shop Pay / Sezzle / Afterpay 三家「4 期免息」并列，<strong>$32.25/期</strong>的具体数字</td><td>$150 鞋类用 BNPL 降门槛：具体到每期金额，而非只放 logo</td></tr>
+    <tr><td class="brand">7</td><td><strong>365 天防水保证</strong></td><td>"Socks get wet? Get a new pair, on us." + Dyma-tex™ 专利叙事（built-in, never sprayed）</td><td>技术专利翻译成一句大白话承诺；「built-in not coated」直接回应竞品的喷涂层方案</td></tr>
+    <tr><td class="brand">8</td><td>信任条</td><td>免运 $135+ / 免费换码至 2027.1.16（假日延长）</td><td>换码截止日给到具体日期——假日换码焦虑一次解决</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：鞋类尺码型 PDP 的全部结构围绕「尺码正确性」展开——全尺码矩阵、宽度变体、版型警示、断码预订，再把「第二双」做成可视化选购器承接量折。</div>
+</section>
+
+<section id="s-secondary">
+  <h2 class="sec">二十四、品牌侧页面拆解：Our Story 与供给侧目录</h2>
+  <h3>24.1 Casper「Why Casper?」品牌故事页</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td><strong>证据堆叠而非叙事</strong></td><td>开篇即 Consumer Reports 榜单：99 款床垫中 The One 第一 + <strong>评测报告 PDF 直链（reprints 授权转载）</strong></td><td>大件高客单的 Our Story 不是讲故事，是「证据堆叠页」——每个主张都链接到可下载的第三方证据</td></tr>
+    <tr><td class="brand">2</td><td>测试设施量化</td><td>产品测试次数 / 原型测试机台数 / 人体工学师（链接博客人物专访）</td><td>研发实力全部数字化，人物专访导流回博客——内容矩阵互链</td></tr>
+    <tr><td class="brand">3</td><td>品牌哲学三条</td><td>"We sweat the details" / "We believe you can always be cozier" / <strong>"We give gimmicks a rest"</strong>（不玩噱头，每个材料必须有用且被测试）</td><td>用「反营销」做营销：暗讽竞品噱头功能，与 The Farmer's Dog 打品类惯例同构</td></tr>
+    <tr><td class="brand">4</td><td>信任条重复 + 产品阶梯收尾</td><td>100 晚试用/10 年保修/融资再次全量出现 + 三档价格阶梯 + quiz CTA</td><td><strong>品牌页的终点仍是转化</strong>：About 页是信任的终点站兼商店入口</td></tr>
+  </table>
+  <div class="note"><strong>Casper Explore 菜单暴露的完整二级页面清单</strong>：Reviews 汇总页 / Casper vs Competition 对比页 / Sleep Education / Financing / Discount Program 特殊人群折扣 / Refer A Friend / Welcome Offer 邮件订阅页 / Promotional Details 促销条款 / Delivery &amp; Returns / Designed in America 本地制造页——大件品牌的二级页面几乎都是「证据或服务」页。</div>
+
+  <h3>24.2 Trade「Our Roasters」供给侧目录页</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td>Roaster Promise 三价值观</td><td>Craft &amp; quality / Sustainable bonds / Community impact</td><td>平台先把<strong>「招商标准」公开</strong>——入选即背书</td></tr>
+    <tr><td class="brand">2</td><td>烘焙商故事卡 ×15</td><td>每家：一段故事 + 城市 + <strong>链接到该品牌专属 collection</strong>（非商品页）</td><td>每个供应商 = 一个故事 + 一个可逛的子店；目录页即 SEO 矩阵（roaster near me 类关键词全覆盖）</td></tr>
+    <tr><td class="brand">3</td><td>Partner Spotlight 创始人引言</td><td>Alma、Huckleberry 创始人实名感谢 Trade 带来的增长</td><td><strong>供给侧的证言</strong>：平台型品牌的社会证明来自供应商——反向信任传递</td></tr>
+    <tr><td class="brand">4</td><td>收尾回转化</td><td>"Voted America's #1 coffee subscription" + Discovery Trial 首袋免费</td><td>内容页终点仍拉回订阅漏斗</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：平台型品牌把供给侧目录做成内容资产——招商标准公开 + 每供应商一个故事与专属 collection + 创始人实名引言，招商、SEO、信任转移三合一。</div>
+</section>
+
+<section id="s-ld">
+  <h2 class="sec">二十五、Liquid Death PDP 拆解 + Blog 内容中枢</h2>
+  <h3>25.1 Liquid Death「Mountain Water」PDP（2026.10 存档，内容型品牌的商品页）</h3>
+  <table>
+    <tr><th>#</th><th>区块</th><th>内容</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td>品类线 Tab 置顶</td><td>Mountain Water / Soda-Flavored Sparkling / Iced Tea / Energy 四条品类线在 PDP 顶部互切</td><td>商品页内完成品类线导购——快消的多口味多品类，靠顶部 Tab 串起来</td></tr>
+    <tr><td class="brand">2</td><td><strong>攻击性文案进 PDP</strong></td><td>"Many bottled water brands are just processed municipal tap water in plastic bottles" + 四条 bullet（Real Mountain Source / Ice Cold Cans / Infinitely Recyclable / 捐赠反塑料污染）</td><td>首页的人格不「降级」：打品类惯例的攻击性文案直接进商品描述——大多数品牌 PDP 会转中性，Liquid Death 不转</td></tr>
+    <tr><td class="brand">3</td><td><strong>规格 × 形态双选择器</strong></td><td>形态三选（Still / Sparkling / Mini Keg）× 规格五选（12oz 6-pack → 19.2oz 12-pack）</td><td>快消 PDP 的标准双维选择器：先选形态再选规格，每档独立 SKU</td></tr>
+    <tr><td class="brand">4</td><td><strong>SHOP IN STORE（带 UPC）</strong></td><td>按钮链接带该商品 UPC 参数直达门店查询页</td><td>线上线下连接：罐装水的主战场在便利店，PDP 直接告诉你在哪家店能买到</td></tr>
+    <tr><td class="brand">5</td><td>一句话短评流</td><td>三条极短评（"I'm a water snob…"），只有名字没有署名头衔</td><td>评价也保持口语人格——与品牌语气一致，不用 Verified buyer 徽章撑严肃感</td></tr>
+    <tr><td class="brand">6</td><td>宣言区照搬进 PDP</td><td>"PLASTIC RECYCLING IS A MYTH" 整块复刻 + LEARN MORE 链接到宣言落地页</td><td>首页的理念宣言在 PDP 中段原样出现——内容型品牌的全站一致性</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：内容型品牌的 PDP 人格不降级——攻击性文案、幽默短评、宣言区照样进商品页，人格一致性贯穿到转化最后一层。</div>
+
+  <h3>25.2 Blog / 内容中枢结构（Gymshark / Trade / Casper / Liquid Death）</h3>
+  <table>
+    <tr><th>品牌</th><th>结构要点</th></tr>
+    <tr><td class="brand">Gymshark</td><td>Blog 与 <strong>Guide 页</strong>（Leggings Guide / Running Hub / 66 Challenge 挑战）组成内容矩阵，全部挂进主导航 Explore 分组——Guide 直接导购到 collection，挑战赛当博客文章运营</td></tr>
+    <tr><td class="brand">Trade Coffee</td><td>Coffee 101 博客 + Espresso Hub 作为菜单<strong>一级项</strong>——教育内容占菜单一级位置</td></tr>
+    <tr><td class="brand">Casper</td><td>Sleep Education 独立页 + 博客人物专访（人体工学师）与品牌页互链</td></tr>
+    <tr><td class="brand">Liquid Death</td><td>Timewaster 5000（内容游戏页）、Death to Plastic（宣言落地页）进 footer——内容即品牌活动</td></tr>
+    <tr><td class="brand">共性</td><td>内容页与商品页互相导流（Guide→collection、评测→PDP），博客不是新闻列表而是「SEO + 导购的枢纽层」</td></tr>
+  </table>
+</section>
+
+<section id="s-funnel">
+  <h2 class="sec">二十六、漏斗页深挖：Quiz 测验页 / Trial 试订阅页 / Blog 文章页</h2>
+  <h3>26.1 Casper「Mattress Quiz」测验页</h3>
+  <table>
+    <tr><th>#</th><th>机制</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td><strong>Email-first 测验</strong></td><td>第一步不是题目，是 "Where should we send your results?"——要求先留邮箱才给结果；把「看结果」变成留邮箱的理由，价值感在提问前建立；同时保留 Skip 跳过按钮，不强扣好感</td></tr>
+    <tr><td class="brand">2</td><td>时长框定</td><td>"2-minute quiz" 降低启动门槛</td></tr>
+    <tr><td class="brand">3</td><td>测验页自带异议 FAQ</td><td>侧睡选什么 / 双人床防扰动 / 100 晚试用 / <strong>Comp. Value 定义</strong>——异议处理前置到测验页；Comp. Value 定义 FAQ 是划线价锚定的合规披露</td></tr>
+  </table>
+
+  <h3>26.2 Trade「Discovery Trial」试订阅页</h3>
+  <table>
+    <tr><th>#</th><th>机制</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td><strong>双入口分流</strong></td><td>Take the quiz（引导式）vs Browse collections（自助式）并排——同一个试订阅产品服务两种人：选择疲劳的走 quiz，自己有主张的直接逛，漏斗不分对错只分流</td></tr>
+    <tr><td class="brand">2</td><td>礼品场景分支</td><td>送礼是 holiday 期第二入口，直接挂 20% off</td></tr>
+    <tr><td class="brand">3</td><td>预制 collection 四个</td><td>Crowd faves / Everyday medium / Single-origin / Dark roast，全部带 From $16.99 起价——<strong>不答题的人也有零思考入口</strong></td></tr>
+    <tr><td class="brand">4</td><td>"How your Trial works" 四卡</td><td>3 袋匹配 / 随时换停 / 烘焙到单 / 咖啡师支持——订阅机制的四条承诺在漏斗页最后再讲一遍</td></tr>
+  </table>
+
+  <h3>26.3 Gymshark「Leggings Fit Guide」Blog 文章页</h3>
+  <table>
+    <tr><th>#</th><th>机制</th><th>设计作用</th></tr>
+    <tr><td class="brand">1</td><td><strong>双 URL 架构</strong></td><td>/pages/leggings-guide（Guide 枢纽页）与 /blog/article/...fit-guide（文章页）并存且在导航互链——hub 页做导购汇总，文章页做深度内容与 SEO</td></tr>
+    <tr><td class="brand">2</td><td>内容矩阵覆盖全旅程</td><td>按性别分 Guides（Leggings / Shorts / Sports Bra / Running）+ New to Gymshark 新客引导页 + Loyalty 会员入口 + 66 Challenge 社群挑战——从新客到社区全覆盖</td></tr>
+    <tr><td class="brand">3</td><td>如实标注</td><td>文章正文为 JS 渲染被巨型菜单 DOM 淹没，正文结构留待浏览器方案</td></tr>
+  </table>
+  <div class="note"><strong>核心逻辑</strong>：漏斗页（Quiz/Trial/Guide）是首页与 PDP 之间的「中间转化层」——Quiz 收数据与邮箱、Trial 把订阅机制拆成三步、Guide 用内容承接搜索流量，三者都通向同一个商品货架。</div>
+</section>
+
+<section id="s-feelcosy">
+  <h2 class="sec">二十八、Feel Cosy 独立站落地差距清单（49 条规律对照）</h2>
+  <p class="desc">背景：Feel Cosy 为一次性洗脸巾品牌，现阶段 Amazon 为主、独立站预备。核查时 feelcosy.com 域名尚托管在 HugeDomains 待售、独立站未上线——因此本清单是「上线前建站差距清单」：把 49 条规律按建站阶段转译为待办，标注 P0（上线日必须）/ P1（首月内）/ P2（增长后）。结构范式定位：Dropps（功能订阅）60% + O Positiv（隐私健康）25% + Magic Spoon（复购消耗）15%。</p>
+
+  <h3>Phase 0 · 域名与基建</h3>
+  <table>
+    <tr><th>缺口</th><th>对照规律</th><th>优先级</th></tr>
+    <tr><td class="brand">feelcosy.com 在 HugeDomains 待售</td><td>买回或改用 feelcosy.co / getfeelcosy.com 等——域名决定品牌信任基线</td><td>P0</td></tr>
+    <tr><td class="brand">主题选型</td><td>Shopify 主题需支持：订阅选择器前置、Quick add、状态角标</td><td>P0</td></tr>
+  </table>
+
+  <h3>Phase 1 · 首页（上线日）</h3>
+  <table>
+    <tr><th>缺口</th><th>对照规律</th><th>优先级</th></tr>
+    <tr><td class="brand">公告条三层</td><td>订阅省 15% / 满额免运（建议 $25–35）/ 皮肤科测试背书</td><td>P0</td></tr>
+    <tr><td class="brand">Hero 单一人群单一 CTA</td><td>敏感肌 / 母婴 / 卸妆三选一先打一个，忌多目标</td><td>P0</td></tr>
+    <tr><td class="brand">需求宫格 → 问卷入口</td><td>洗脸后护理 / 婴儿用 / 卸妆 / 旅行装，每个入口预置参数</td><td>P0</td></tr>
+    <tr><td class="brand">评价两次出现</td><td>大数字造势 + 按场景（婴儿/敏感肌/卸妆）分类；上线时评价少，先用皮肤科测试补位</td><td>P1</td></tr>
+    <tr><td class="brand">认证徽章贴近 CTA</td><td>皮肤科测试 + 可堆肥 + Vegan 五连角标</td><td>P0</td></tr>
+  </table>
+
+  <h3>Phase 2 · PDP（上线日）</h3>
+  <table>
+    <tr><th>缺口</th><th>对照规律</th><th>优先级</th></tr>
+    <tr><td class="brand">订阅 vs 单次并排</td><td>带 "most common" 配送频率标注，答案即订阅数据</td><td>P0</td></tr>
+    <tr><td class="brand">规格阶梯全暴露</td><td>30/60/90 抽三档价格平铺——美妆 8ml→100ml 逻辑的日耗品版</td><td>P0</td></tr>
+    <tr><td class="brand">风险消除条贴 CTA</td><td>30 天退款 + 试用条款写清「打开也可退」与否</td><td>P0</td></tr>
+    <tr><td class="brand">使用/保存 FAQ</td><td>湿水会怎样、如何存放——退货预防工具</td><td>P1</td></tr>
+    <tr><td class="brand">断货/补货邮件捕获</td><td>Coming soon → Get notified，断货即邮件资产</td><td>P1</td></tr>
+  </table>
+
+  <h3>Phase 3 · Collection 与购物车（上线后 1 个月内）</h3>
+  <table>
+    <tr><th>缺口</th><th>对照规律</th><th>优先级</th></tr>
+    <tr><td class="brand">Collection 页整卡订阅选择器</td><td>列表页即第二首页，广告流量可跳过 PDP 直接成交</td><td>P1</td></tr>
+    <tr><td class="brand">试用装低价锚 + 年装高价锚同格</td><td>「$5–12 旅行装 – 正装 – 年装」覆盖尝鲜/常规/囤货三种意图</td><td>P1</td></tr>
+    <tr><td class="brand">空购物车铺爆品兜底</td><td>点了空车不弹走，而是看到可一键加购的爆品</td><td>P2</td></tr>
+    <tr><td class="brand">漏斗双入口</td><td>quiz（引导式）vs 直接浏览（自助式）汇入同一订阅产品</td><td>P1</td></tr>
+  </table>
+
+  <h3>Phase 4 · 品牌侧页面（上线后 3 个月内）</h3>
+  <table>
+    <tr><th>缺口</th><th>对照规律</th><th>优先级</th></tr>
+    <tr><td class="brand">Our Story = 证据堆叠页</td><td>临床/检测报告可下载、human-grade 类配方故事、创始人分工背书</td><td>P1</td></tr>
+    <tr><td class="brand">Blog 枢纽</td><td>三个答案页（洗脸后护理/婴儿/卸妆）+ 用法指南，内容页与商品页互链</td><td>P1</td></tr>
+    <tr><td class="brand">Reviews 汇总页 + 对比页</td><td>未来加「洗脸巾 vs 毛巾 vs 湿巾」对比页——打品类惯例而非竞品品牌</td><td>P2</td></tr>
+  </table>
+
+  <h3>不适用项（如实标注，不要照抄）</h3>
+  <p class="desc">BYO 配置器（Ridge）、尺码矩阵与版型警示（Vessi）、门店连接与 SHOP IN STORE（Liquid Death）、购买动机徽章（Mejuri）、线下体验区（Wild One）——这些是耐用标品/鞋类/珠宝/宠物特有结构，硬套会稀释订阅型日耗品的转化动线。</p>
+  <div class="note"><strong>汇总</strong>：P0 共 7 项（上线日必须），P1 共 6 项（首月内），P2 共 2 项。最大单项缺口是<strong>域名</strong>——feelcosy.com 在第三方待售，建议尽早就收回或确定品牌域名。</div>
+</section>
+
+<section id="s9">
+  <h2 class="sec">二十七、通用规律四十九条</h2>
+  <table>
+    <tr><th>#</th><th>规律</th><th>依据</th></tr>
+    <tr><td class="brand">1</td><td><strong>前 2 屏定生死</strong>：公告条（促销+免运）→ Hero（单一人群单一 CTA）→ 社会证明大数字，顺序不能乱</td><td>五站一致</td></tr>
+    <tr><td class="brand">2</td><td><strong>品类区块的形态由品类数量决定</strong>：多品类用宫格（每格一句价值句），少品类用大按钮</td><td>Blueland vs Dropps</td></tr>
+    <tr><td class="brand">3</td><td><strong>评价要出现两次</strong>：一次宽泛造势（大数字+轮播），一次精准对号（按场景/可点击）</td><td>Blueland / Dropps</td></tr>
+    <tr><td class="brand">4</td><td><strong>转化组件前置</strong>：订阅/变体选择、quick add 能做进首页产品卡就不让用户多跳一页</td><td>Dropps 范本</td></tr>
+    <tr><td class="brand">5</td><td><strong>教育型产品必须留 "How It Works" 区块</strong>，功能型产品可以省掉</td><td>Blueland vs Dropps</td></tr>
+    <tr><td class="brand">6</td><td><strong>信任徽章和媒体背书放在页面下半部收尾</strong>——用户已看过产品和评价，此刻需要的是「最后放心」</td><td>Blueland / Allbirds / Ridge</td></tr>
+    <tr><td class="brand">7</td><td><strong>首页形态 = 品类宽度 × 品牌理念强度</strong>的二维选择</td><td>五站对比</td></tr>
+    <tr><td class="brand">8</td><td><strong>服装鞋类把导购重负放在导航</strong>（巨型菜单直达具体 SKU），日耗品放在首页区块——日耗品用户带着明确任务来，服装用户需要「逛」</td><td>Allbirds vs Dropps</td></tr>
+    <tr><td class="brand">9</td><td><strong>产品卡状态角标是服装站标配</strong>（NEW / FINAL SALE / Final Few），给无差异 SKU 制造紧迫感</td><td>Allbirds</td></tr>
+    <tr><td class="brand">10</td><td><strong>理念型品牌建信任区收尾</strong>；人格化品牌（Liquid Death）根本不建信任区——首页的目标是让不熟的人觉得有趣，理性背书交给 FAQ 内页</td><td>Liquid Death</td></tr>
+    <tr><td class="brand">11</td><td><strong>标品耐用品用「配置器 PDP」替代传统变体</strong>：选色即选价（Ridge $95/125/150 三档），比下拉菜单转化好，还能在一个页面内做满价格锚定</td><td>Ridge</td></tr>
+    <tr><td class="brand">12</td><td><strong>附件墙是耐用标品的订阅替代品</strong>：Dropps 靠订阅复购，Ridge 靠 PDP 附件连带——两者都是把「第二单」设计进第一次购买动线</td><td>Dropps vs Ridge</td></tr>
+    <tr><td class="brand">13</td><td><strong>评价区带媒体筛选</strong>（Photos &amp; Videos 排序）：评价区同时是 UGC 素材库，评价量小也可用保修条款兜底信任</td><td>Ridge</td></tr>
+    <tr><td class="brand">14</td><td><strong>Collection 页是订阅型日耗品的「第二首页」</strong>：整卡购买选择器 + 试用装低价锚 + 年装高价锚同格陈列，让广告流量跳过首页直达成交</td><td>Dropps</td></tr>
+    <tr><td class="brand">15</td><td><strong>一套标签驱动全部展示位</strong>：筛选器、角标、推荐、促销分组都从商品 tag 读数，SKU 多的站要先建标签体系再做页面</td><td>Allbirds</td></tr>
+    <tr><td class="brand">16</td><td><strong>导航即首页</strong>：重型服饰站的巨型菜单本身就是导购中枢，菜单底部要留 2 个「Featured 广告位」推新品联名</td><td>Gymshark / Allbirds</td></tr>
+    <tr><td class="brand">17</td><td><strong>同一批 SKU 建多维 collection 矩阵</strong>：系列/活动/颜色/价格/人群每种切法一个落地页，既是导购结构也是 SEO 与广告投放的素材库</td><td>Gymshark（Shop by Color / Gifts Under $30）</td></tr>
+    <tr><td class="brand">18</td><td><strong>评分与场景短语前置到产品卡</strong>：卡片直接回答「合身吗、支撑够吗」——列表层就完成 PDP 要做的事</td><td>Gymshark</td></tr>
+    <tr><td class="brand">19</td><td><strong>阶梯折扣做成游戏化进度条</strong>：把静态「满减」改成 header 常驻的「还差 $X 解锁下一档」，加购动机可视化</td><td>Caraway</td></tr>
+    <tr><td class="brand">20</td><td><strong>高客单 + 安全顾虑 = 证据链式信任</strong>：不只挂认证徽章，把第三方检测报告全文公开，信任从「声明」升级到「可验证」</td><td>Caraway / O Positiv</td></tr>
+    <tr><td class="brand">21</td><td><strong>按「需求/症状」组织导航</strong>：当用户的问题是隐私的或模糊的，导航应按 need 而非 product line 组织，评价也按症状索引</td><td>O Positiv</td></tr>
+    <tr><td class="brand">22</td><td><strong>一句定位公式在每屏重复</strong>：食品 DTC 的所有文案都是「怀旧承诺 × 健康证明」的变体，三屏 hero 说三遍——转化文案不是换着说，是钉着说</td><td>Magic Spoon</td></tr>
+    <tr><td class="brand">23</td><td><strong>自选凑单本身做成一个 SKU</strong>：把 "Build Your Own Bundle" 做成可加购的商品页并收集独立评价（31,158 条），凑单从促销手段变成产品</td><td>Magic Spoon</td></tr>
+    <tr><td class="brand">24</td><td><strong>套装的驱动力看品类</strong>：耗材型用折扣驱动凑件（Ridge 买二送一），场景型用「一单买齐」驱动（Wild One 的 Walk Kit）——同为捆绑 SKU，钩子完全不同</td><td>Ridge vs Wild One</td></tr>
+    <tr><td class="brand">25</td><td><strong>鞋类 PDP 用「配色即商品 + 尺码平铺」</strong>：每配色独立 URL 收 SEO，尺码直接暴露免一次点击，逐尺码库存灰显制造真实稀缺</td><td>Allbirds</td></tr>
+    <tr><td class="brand">26</td><td><strong>促销落地页做成可筛选货架</strong>：大促页不是静态素材页，而是带完整筛选排序的 collection + 满赠门槛置顶 + 信任条随行</td><td>Caraway</td></tr>
+    <tr><td class="brand">27</td><td><strong>珠宝徽章按购买动机分类</strong>：Trending / Investment Worthy / Most Stacked 各自成货架，材质透明写进产品卡承担价格锚定</td><td>Mejuri</td></tr>
+    <tr><td class="brand">28</td><td><strong>母婴站围绕「会长大的孩子」建结构</strong>：年龄段导航 + 花色即 collection + Baby Registry 把购买单位扩大到全家；巨型菜单直接由搜索筛选参数生成</td><td>Little Sleepies</td></tr>
+    <tr><td class="brand">29</td><td><strong>美妆用 GWP 替代折扣，规格阶梯全暴露</strong>：满赠保价格锚，卡上平铺 8ml→100ml 全档价格把新客门槛降到最低；断货用「Coming soon + 邮件提醒」变邮件资产</td><td>Glossier</td></tr>
+    <tr><td class="brand">30</td><td><strong>订阅盒首页是「模型自证页」</strong>：三步流程图 + 往期盒子橱窗 + 点名对比品类惯例，全部为回应「盒子是黑箱」这一个顾虑服务</td><td>Birchbox</td></tr>
+    <tr><td class="brand">31</td><td><strong>大件家居信任三件套 = 长试用 + 长保修 + 融资</strong>：试用条款主动解释「身体需 30 天适应」预防过早退货；融资含零信用租赁兜底大额消费</td><td>Casper</td></tr>
+    <tr><td class="brand">32</td><td><strong>产品线按性能等级命名并配价格锚</strong>：Foams/Hybrids/Maxes 三档价格自解释，quiz 和对比页是导航通道——大件无法试用的缺口由测验补位</td><td>Casper</td></tr>
+    <tr><td class="brand">33</td><td><strong>箱包卖「系统」不卖单品</strong>：量折驱动「箱+包+收纳」配齐，保修本身做成可加购的升级 SKU（LifetimeCare Pro）是大件品牌的第二利润层</td><td>Away</td></tr>
+    <tr><td class="brand">34</td><td><strong>订阅定制品的首页开场是「需求宫格→问卷」</strong>：按需求/生命周期分流（成犬健康/减肥/挑食/老年延寿/幼犬/多宠），每个入口带预置参数——问卷答案即订阅数据</td><td>The Farmer's Dog</td></tr>
+    <tr><td class="brand">35</td><td><strong>对比表打「品类惯例」而非竞品品牌</strong>：human-grade vs feed-grade 的标准之争 + 学术机构临床研究，是效果型订阅的双重信任结构（与 Dropps 点名对比表互补）</td><td>The Farmer's Dog</td></tr>
+    <tr><td class="brand">36</td><td><strong>使命驱动型品牌的信任是「可审计的善因营销」</strong>：捐赠 100% 转交披露 + 年度影响力报告 + 二手/维修循环体系，把行善从口号做成可验证机制</td><td>Cotopaxi</td></tr>
+    <tr><td class="brand">37</td><td><strong>购物车金融化</strong>：低单价附件（运单险 $1.15、保修升级 Pro）在购物车/加购弹窗自然加购，是大件与装备品牌的第二利润层</td><td>Cotopaxi / Away</td></tr>
+    <tr><td class="brand">38</td><td><strong>定制品的信任公式 = 专家团队 + 自有测试设施 + 媒体评测</strong>：个性化算法要讲成护城河（创始人分工 + 生产中心），而不是一句「AI 配方」空话</td><td>Function of Beauty</td></tr>
+    <tr><td class="brand">39</td><td><strong>精选匹配型订阅把「选品方法论」产品化</strong>：评分维度公开（杯测师/酸度/醇厚度/风味笔记）+ 匹配数据大数字（13M+），推荐算法本身就是内容资产</td><td>Trade Coffee</td></tr>
+    <tr><td class="brand">40</td><td><strong>易逝品按「时效层级」组织导航</strong>：Same-Day / Next-Day / 提前预订，首屏永远先回答「多快能到」；订阅可改收件人把单次消费变全年关系</td><td>Bouqs</td></tr>
+    <tr><td class="brand">41</td><td><strong>大促 PDP 的「紧迫感堆叠」</strong>：SELLING FAST + 预计发货日 + 限购 + 结账码二次优惠，四元素各自独立作战、互为冗余——大促期转化靠多次尝试而非单一钩子</td><td>Caraway</td></tr>
+    <tr><td class="brand">42</td><td><strong>鞋类 PDP 三件套 = 全尺码平铺 + 宽度变体 + 版型警示</strong>：尺码正确性是鞋类退货第一大因，「偏小请买大一码」一句警示值回多次转化</td><td>Vessi（与 Allbirds exposed_sizes 互补）</td></tr>
+    <tr><td class="brand">43</td><td><strong>断码转预订 + 保修大白话化</strong>：售罄尺码转预售且政策弹窗前置；技术专利翻译成用户语言（"Socks get wet? Get a new pair, on us."）</td><td>Vessi</td></tr>
+    <tr><td class="brand">44</td><td><strong>高客单品牌的 Our Story 是「证据堆叠页」</strong>：每个主张链接可下载证据（评测 PDF/年报/检测报告），叙事只占一句，结尾接回 quiz/商店——About 页是信任终点站兼转化入口</td><td>Casper</td></tr>
+    <tr><td class="brand">45</td><td><strong>平台型品牌把供给侧目录做成内容资产</strong>：招商标准公开 + 每供应商一个故事与专属 collection + 创始人实名引言，招商、SEO、信任转移三合一</td><td>Trade Coffee</td></tr>
+    <tr><td class="brand">46</td><td><strong>内容型品牌的 PDP 人格不降级</strong>：攻击性文案、幽默短评、宣言区照样进商品页——人格一致性贯穿到转化最后一层</td><td>Liquid Death</td></tr>
+    <tr><td class="brand">47</td><td><strong>快消 PDP = 形态×规格双选择器 + 线下连接</strong>：罐装快消的主战场在线下，PDP 带 UPC 直达门店查询，线上线下互为入口</td><td>Liquid Death</td></tr>
+    <tr><td class="brand">48</td><td><strong>Quiz 漏斗在结果之前收邮箱</strong>：以「结果发给你」为由索取邮箱，Skip 逃生门保留好感；测验页自带异议 FAQ 与划线价的合规定义</td><td>Casper</td></tr>
+    <tr><td class="brand">49</td><td><strong>试订阅漏斗做双入口</strong>：引导式 quiz 与自助式浏览并排、汇入同一试订阅产品，预制 collection 兜底零思考用户</td><td>Trade Coffee</td></tr>
+  </table>
+  <div class="note"><strong>方法论一句话总结</strong>：先判断自己的「品类宽度 × 理念强度」落在哪个象限，选对首页形态；再按说服链排区块顺序；最后把转化组件（订阅/捆绑/quick add）尽量前置到浏览动线里，把风险消除（退货/保修）贴在每一个 CTA 旁边。</div>
+</section>
+
+<footer>DTC Shopify 网站结构拆解 · 数据来源：2026-12 对 blueland.com / dropps.com / allbirds.com / liquiddeath.com / ridge.com / gymshark.com / carawayhome.com / opositiv.com / magicspoon.com / wildone.com / mejuri.com / littlesleepies.com / glossier.com / birchbox.com / casper.com / awaytravel.com / thefarmersdog.com / cotopaxi.com / functionofbeauty.com / drinktrade.com / bouqs.com / vessi.com 的首页与商品页实抓（Ridge/Allbirds/Dropps/Bouqs/Vessi/Liquid Death PDP 部分经 Wayback 存档；Patagonia 因 Akamai 排队系统、Fabletics 因 403 反爬不可达，暂缺；Allbirds PDP 正文限流，仅有数据结构拆解） · 未重新核验各品牌业绩数字</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 我的书架</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#2d2a24; --sub:#6f6a5e;
+    --line:#e8e4da; --accent:#b0532c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .hero{background:linear-gradient(135deg,#2c3a4b 0%,#3d5a5b 60%,#b0532c 130%);color:#fff;padding:64px 24px 48px;text-align:center}
+  .hero h1{font-size:2.2rem;letter-spacing:.05em}
+  .hero p{margin-top:8px;opacity:.85;font-size:.95rem}
+  .hero .count{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 16px;font-size:.85rem}
+  .toolbar{max-width:1080px;margin:-22px auto 0;padding:0 24px;position:relative;z-index:2}
+  .search{width:100%;padding:13px 20px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:var(--card);box-shadow:0 6px 24px rgba(40,35,25,.08);outline:none}
+  .search:focus{border-color:var(--accent)}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 8px}
+  .pill{padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.88rem;color:var(--sub);transition:all .15s}
+  .pill:hover{border-color:var(--accent);color:var(--accent)}
+  .pill.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  main{max-width:1080px;margin:0 auto;padding:12px 24px 80px}
+  section{margin-top:40px}
+  .cat-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:20px}
+  .cat-head h2{font-size:1.25rem}
+  .cat-head span{font-size:.85rem;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .book{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:inherit;display:block;border-top:4px solid var(--c,#b0532c);transition:transform .15s,box-shadow .15s}
+  .book:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(40,35,25,.1)}
+  .book h3{font-size:1.02rem;margin-bottom:6px}
+  .book p{font-size:.85rem;color:var(--sub);margin-bottom:10px}
+  .book .meta{font-size:.75rem;color:#a09a8c;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+  .empty{text-align:center;color:var(--sub);padding:60px 0;display:none}
+  footer{text-align:center;color:var(--sub);font-size:.8rem;padding:30px 0;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>📚 我的书架</h1>
+  <p>个人学习教程与研究文档 · 部署于 GitHub 私有仓库 + Cloudflare Pages</p>
+  <div class="count" id="totalCount"></div>
+</div>
+<div class="toolbar">
+  <input class="search" id="search" type="text" placeholder="🔍 搜索标题或关键词…">
+  <div class="pills" id="pills"></div>
+</div>
+<main id="main"></main>
+<div class="empty" id="empty">😮 没有找到匹配的书，换个关键词试试</div>
+<footer>最后更新：<span id="updated"></span> · 仅本人可见（Cloudflare Access 保护）</footer>
+<script>
+const CATS = [
+  {id:"dtc",  name:"🛒 DTC 独立站",        color:"#b0532c"},
+  {id:"amz",  name:"📦 亚马逊运营",         color:"#e8862a"},
+  {id:"ads",  name:"🎯 广告投放",           color:"#3d5a5b"},
+  {id:"econ", name:"💰 经济与数据",         color:"#1a5fb4"},
+  {id:"stem", name:"🗂️ 理工 · 计算 · 中医", color:"#7c3aed"},
+  {id:"proj", name:"🧩 项目实战 · FeelCosy × 洗脸巾", color:"#2e7d5b"}
+];
+const BOOKS = [
+  {cat:"dtc", file:"dtc-competitor-research.html", title:"DTC 独立站竞品研究合集", desc:"五大部分:24 个品类案例、研究方法论、深度拆解(含失败案例)、榜单与素材打法、运营基准与专属手册"},
+  {cat:"dtc", file:"dtc-social-media-tutorial.html", title:"DTC 社媒运营 0-1 教程", desc:"39 章:平台打法、钩子与 DM、直播与 BFCM、邮件 SMS、联盟、合规、寄样 SOP、年度日历"},
+  {cat:"dtc", file:"dtc-notes.html", title:"DTC 学习笔记", desc:"方法论:研究五步法、单品站公式、灵感库、AI 搜索与 GEO 获客"},
+  {cat:"dtc", file:"viral-site-0to1.html", title:"爆品站 0-1 教程", desc:"爆品站从选品、建站到投放的完整路径"},
+  {cat:"dtc", file:"brand-site-0to1.html", title:"品牌站 0-1 教程", desc:"品牌站的定位、视觉、内容与长期经营"},
+  {cat:"dtc", file:"ecommerce-product-research.html", title:"跨境电商选品学习指南", desc:"跨境选品的框架、数据来源与验证方法"},
+  {cat:"dtc", file:"dtc-shopify-structure.html", title:"DTC / Shopify 网站结构拆解", desc:"主流 DTC 站点的页面结构、模块与转化路径拆解"},
+  {cat:"amz", file:"amazon-product-selection.html", title:"亚马逊选品 0-1 教程", desc:"60 章 12 篇:认知、市场数据、方法测算、落地执行、16 个单类目、案例实战、自检工具表"},
+  {cat:"amz", file:"amazon-ads-playbook.html", title:"亚马逊广告打法教程", desc:"操作 / 进阶 / 学科 / 系统四篇,含 SP 民间九十七式、SBV、差异化捡漏"},
+  {cat:"amz", file:"amazon-ads-training.html", title:"亚马逊广告训练台", desc:"SP 模拟器 + 12 道闯关题 + localStorage 沙盘 + AI 教练(需本地代理)"},
+  {cat:"ads", file:"google-ads-tutorial.html", title:"Google 广告教程", desc:"Google Ads 广告体系与实操打法"},
+  {cat:"ads", file:"dtc-google-ads-issues.html", title:"DTC × Google Ads 问题集", desc:"DTC 投放中 Google Ads 的常见问题与解法"},
+  {cat:"ads", file:"meta-ads-creative-notes.html", title:"Meta 广告素材学习笔记", desc:"Meta 素材结构、测试与迭代方法"},
+  {cat:"ads", file:"chatgpt-ads-0to1-tutorial.html", title:"ChatGPT 广告 0-1 教程", desc:"AI 生成广告素材与文案的工作流"},
+  {cat:"ads", file:"amazon-ads-study.html", title:"亚马逊广告研究(长文合集)", desc:"广告研究长文合集(约 1.3MB 大文件)"},
+  {cat:"econ", file:"investment-basics.html", title:"投资学 0-1 教程", desc:"21 章四篇+附录:资产配置、估值、组合管理与避坑"},
+  {cat:"econ", file:"behavioral-economics.html", title:"行为经济学 0-1 教程", desc:"18 章四篇:入门、核心效应、应用实战、进阶防御"},
+  {cat:"econ", file:"applied-statistics.html", title:"应用统计学 0-1 教程", desc:"20 章六篇:概率分布、推断统计、关系建模与实战避坑"},
+  {cat:"econ", file:"econometrics-tutorial.html", title:"计量经济学 0-1 教程", desc:"回归、识别与因果推断的计量基础"},
+  {cat:"econ", file:"stock-investing-guide.html", title:"股票从 0 到 1 学习指南", desc:"股票投资的基础知识与决策框架"},
+  {cat:"econ", file:"decision-science-guide.html", title:"决策科学学习指南", desc:"决策模型、概率思维与常见认知偏差"},
+  {cat:"econ", file:"causal-inference-guide.html", title:"因果推断与实验科学学习指南", desc:"A/B 测试、因果识别与实验设计"},
+  {cat:"econ", file:"behavioral-science-notes.html", title:"行为科学学习笔记", desc:"行为科学的核心概念与应用"},
+  {cat:"stem", file:"university-physics.html", title:"大学物理 0-1 教程", desc:"27 节:力学、振动与波、热学、电磁学、光学、近代物理+公式总表"},
+  {cat:"stem", file:"theoretical-mechanics.html", title:"理论力学 0-1 教程", desc:"静力学、运动学与动力学的系统教程"},
+  {cat:"stem", file:"data-structures.html", title:"数据结构 0-1 教程", desc:"22 章:链表、树、图、排序、动态规划"},
+  {cat:"stem", file:"computational-social-science.html", title:"计算社会科学学习笔记", desc:"用计算方法研究社会现象的入门笔记"},
+  {cat:"stem", file:"systems-science-or.html", title:"系统科学与运筹学知识库", desc:"系统思维与运筹学模型知识库"},
+  {cat:"stem", file:"tcm-intro.html", title:"中医学入门 0-1 教程", desc:"18 章:阴阳五行、脏腑经络与养生实操"},
+  {cat:"proj", file:"feelcosy-cosmo-audit.html", title:"FeelCosy COSMO 审计报告", desc:"FeelCosy 独立站的 COSMO 审计"},
+  {cat:"proj", file:"feelcosy-homepage-prototype.html", title:"FeelCosy 首页原型", desc:"首页原型设计"},
+  {cat:"proj", file:"feelcosy-homepage-v2.html", title:"FeelCosy 首页原型 v2", desc:"首页原型第二版"},
+  {cat:"proj", file:"feelcosy-pdp.html", title:"FeelCosy PDP 页面", desc:"产品详情页设计"},
+  {cat:"proj", file:"feelcosy-site-optimization.html", title:"FeelCosy 独立站优化方案", desc:"站点诊断与优化方案"},
+  {cat:"proj", file:"feelcosy-theme-library.html", title:"FeelCosy 主题样式库", desc:"可复用的主题样式组件库"},
+  {cat:"proj", file:"feelcosy-renovation-blueprint.html", title:"FeelCosy 装修执行蓝图", desc:"独立站装修的执行蓝图"},
+  {cat:"proj", file:"feelcosy-meta-ads-script.html", title:"FeelCosy Meta 广告素材脚本", desc:"Meta 广告素材脚本"},
+  {cat:"proj", file:"face-towels-market-report.html", title:"洗脸巾深度市场报告", desc:"一次性洗脸巾市场调研(2026-10)"},
+  {cat:"proj", file:"face-towels-competitor-research.html", title:"洗脸巾竞品研究报告", desc:"一次性洗脸巾竞品研究"},
+  {cat:"proj", file:"face-towels-gtm-report.html", title:"洗脸巾 4Pack Go-to-Market 报告", desc:"4Pack SKU 的上市打法(2026-10)"},
+  {cat:"proj", file:"face-towels-dual-sku-ops-plan.html", title:"洗脸巾双 SKU 运营方案", desc:"2Pack $16.97 / 4Pack $27.97 双 SKU 运营计划(2026-10)"},
+  {cat:"proj", file:"face-towels-90day-ops-plan.html", title:"洗脸巾 90 天运营方案", desc:"新品 90 天三段式运营计划(2026-10)"}
+];
+
+const main = document.getElementById("main");
+const pills = document.getElementById("pills");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+let activeCat = "all";
+
+document.getElementById("totalCount").textContent =
+  `共 ${BOOKS.length} 本 · ${CATS.length} 个分类`;
+
+// 渲染分类 pill
+const allPill = document.createElement("button");
+allPill.className = "pill active";
+allPill.textContent = "🌱 全部";
+allPill.dataset.cat = "all";
+pills.appendChild(allPill);
+CATS.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "pill";
+  b.textContent = c.name;
+  b.dataset.cat = c.id;
+  pills.appendChild(b);
+});
+pills.addEventListener("click", e => {
+  const b = e.target.closest(".pill");
+  if (!b) return;
+  activeCat = b.dataset.cat;
+  document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === b));
+  render();
+});
+search.addEventListener("input", render);
+
+function match(b) {
+  const catOk = activeCat === "all" || b.cat === activeCat;
+  const q = search.value.trim().toLowerCase();
+  const qOk = !q || (b.title + b.desc + b.file).toLowerCase().includes(q);
+  return catOk && qOk;
+}
+
+function render() {
+  let shown = 0;
+  main.innerHTML = "";
+  CATS.forEach(c => {
+    const books = BOOKS.filter(b => b.cat === c.id && match(b));
+    if (!books.length) return;
+    shown += books.length;
+    const sec = document.createElement("section");
+    sec.innerHTML = `<div class="cat-head"><h2>${c.name}</h2><span>${books.length} 本</span></div><div class="grid"></div>`;
+    const grid = sec.querySelector(".grid");
+    books.forEach(b => {
+      const a = document.createElement("a");
+      a.className = "book";
+      a.href = b.file;
+      a.style.setProperty("--c", c.color);
+      a.innerHTML = `<h3>${b.title}</h3><p>${b.desc}</p><div class="meta">${b.file}</div>`;
+      grid.appendChild(a);
+    });
+    main.appendChild(sec);
+  });
+  empty.style.display = shown ? "none" : "block";
+  document.getElementById("updated").textContent = document.lastModified || "";
+}
+
+render();
+</script>
+</body>
+</html>

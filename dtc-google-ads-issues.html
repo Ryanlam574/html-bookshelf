@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DTC 独立站 Google 广告问题与解决方案全解</title>
+  <style>
+    :root {
+      --primary: #1a5fb4;
+      --accent: #e66100;
+      --navy: #12263a;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #2d3436;
+      --muted: #636e72;
+      --border: #e6e8ec;
+      --side-w: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    section.card,
+    .part-banner {
+      scroll-margin-top: 20px;
+    }
+
+    .container {
+      margin-left: var(--side-w);
+      padding: 0 48px 80px;
+      max-width: 1100px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1a5fb4 0%, #12263a 100%);
+      color: #fff;
+      border-radius: 0 0 14px 14px;
+      padding: 48px 48px 44px;
+      margin: 0 0 40px;
+      margin-left: var(--side-w);
+    }
+
+    .tags {
+      margin-top: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255,255,255,.14);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+
+    header.hero h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    header.hero p {
+      color: #cfdcec;
+      font-size: 15.5px;
+    }
+
+    header.hero p + p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      opacity: .85;
+    }
+
+    nav.toc {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--side-w);
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--navy);
+      padding: 28px 0 40px;
+    }
+
+    nav.toc h2 {
+      font-size: 15px;
+      padding: 0 22px 14px;
+      margin-bottom: 10px;
+      color: #fff;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      border-bottom-width: 1px;
+    }
+
+    nav.toc ol {
+      margin-left: 0;
+      list-style: none;
+    }
+
+    nav.toc li {
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    nav.toc a {
+      color: #b8c7d8;
+      text-decoration: none;
+      display: block;
+      padding: 7px 22px;
+      border-left: 3px solid transparent;
+      transition: background .15s, color .15s;
+    }
+
+    nav.toc a:hover {
+      color: #fff;
+      background: rgba(255,255,255,.06);
+      border-left-color: var(--accent);
+    }
+
+    a.toc-part {
+      display: block;
+      margin-top: 14px;
+      padding: 0 22px;
+      font-size: 11.5px;
+      color: #7d92a8;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    a.toc-part:hover {
+      color: #fff;
+      background: rgba(255,255,255,.06);
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 34px 38px;
+      margin-bottom: 28px;
+      min-width: 0;
+    }
+
+    section.card h2 {
+      font-size: 23px;
+      color: var(--primary);
+      margin-bottom: 6px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eef1f5;
+    }
+
+    section.card h3 {
+      font-size: 17.5px;
+      margin: 24px 0 10px;
+      color: var(--navy);
+    }
+
+    section.card > h3:first-child {
+      font-size: 23px;
+      color: var(--primary);
+      margin: 0 0 6px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eef1f5;
+    }
+
+    section.card > table {
+      margin-bottom: 18px;
+    }
+
+    section.card > h3 + table {
+      margin-top: 4px;
+    }
+
+    .part-banner {
+      background: linear-gradient(135deg, #1a5fb4 0%, var(--navy) 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px 32px;
+      margin: 34px 0 14px;
+    }
+
+    .part-banner h2 {
+      color: #fff;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .part-banner p {
+      color: #cfdcec;
+      margin: 4px 0 0;
+      font-size: 13.5px;
+    }
+
+    section.card p,
+    section.card li {
+      font-size: 14.8px;
+      color: var(--text);
+    }
+
+    section.card ul,
+    section.card ol {
+      margin: 10px 0 10px 22px;
+      font-size: 14.8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: #eef3fa;
+      color: var(--navy);
+      text-align: left;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td,
+    tr:nth-child(even) th {
+      background: #fafbfd;
+    }
+
+    section.card table tr:hover td {
+      background: #eef3fa;
+    }
+
+    .formula {
+      background: #eef3fa;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+    }
+
+    .tip {
+      background: #fff8ee;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .warn {
+      background: #fef7e0;
+      border-left: 4px solid #fbbc04;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .flow {
+      list-style: none;
+      margin-left: 0 !important;
+    }
+
+    .flow li {
+      position: relative;
+      padding: 6px 0 6px 34px;
+    }
+
+    .flow li::before {
+      content: attr(data-n);
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: .8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .refs {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .refs strong {
+      color: var(--muted);
+    }
+
+    .refs ul {
+      margin: 6px 0 0 20px;
+    }
+
+    .refs a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .refs a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      background: #eef1f5;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+      padding: 20px 0 40px;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .nav-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: inline-block;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 120;
+        background: var(--navy);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,.25);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 13.5px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,.3);
+      }
+
+      .nav-toggle:active {
+        background: var(--primary);
+      }
+
+      nav.toc {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(82vw, 320px);
+        height: 100vh;
+        margin: 0;
+        border-radius: 0;
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+        z-index: 110;
+        box-shadow: 0 0 30px rgba(0,0,0,.45);
+      }
+
+      body.nav-open nav.toc {
+        transform: translateX(0);
+      }
+
+      .nav-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.45);
+        z-index: 105;
+      }
+
+      body.nav-open .nav-backdrop {
+        display: block;
+      }
+
+      .container {
+        display: block;
+        margin-left: 0;
+        max-width: none;
+        padding: 0 14px 60px;
+      }
+
+      section.card {
+        padding: 20px 18px;
+        overflow-x: auto;
+      }
+
+      header.hero {
+        margin-left: 0;
+        padding: 44px 24px 36px;
+      }
+
+      header.hero h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <button class="nav-toggle" id="nav-toggle" aria-label="打开目录">☰ 目录</button>
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <header class="hero">
+    <h1>DTC 独立站 · Google 广告投放问题与解决方案全解</h1>
+    <p>按「账户 → 关键词 → 广告类型 → 落地页 → 数据 → 政策 → 季节性 → 跨境」分类，每问必附解决方法</p>
+    <p style="margin-top:10px;font-size:.85rem;opacity:.85">📄 最后更新：2026-12-12 ｜ 内容快照：2026-12（平台功能以官方文档为准） ｜ 性质说明：正文与
+      A–F 节均附来源链接；各章「进阶深化（精华版）」及 O–R 节为行业经验总结，其中标注「行业经验值」的数字无官方出处</p>
+    <div class="tags">
+      <span class="tag">Google Ads</span>
+      <span class="tag">DTC 独立站</span>
+      <span class="tag">Amazon 投手对照</span>
+      <span class="tag">14 章 · 问题集 A–R</span>
+      <span class="tag">四部分结构</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <nav class="toc">
+      <h2>DTC Google 广告全解</h2>
+
+      <a class="toc-part" href="#part-1">第一部分 · 导航与诊断</a>
+      <ol>
+        <li><a href="#symptom-index">症状速查索引（遇到问题先来这里）</a></li>
+        <li><a href="#metrics">📊 指标漏斗诊断（Amazon 指标对照 Google）</a></li>
+      </ol>
+
+      <a class="toc-part" href="#part-2">第二部分 · 核心问题手册（14 章）</a>
+      <ol>
+        <li><a href="#s1">账户与预算问题</a></li>
+        <li><a href="#s2">关键词与搜索词问题</a></li>
+        <li><a href="#s3">出价与竞争力问题</a></li>
+        <li><a href="#s4">搜索广告问题</a></li>
+        <li><a href="#s5">PMax 效果最大化问题</a></li>
+        <li><a href="#s6">Shopping 购物广告问题</a></li>
+        <li><a href="#s7">展示 / Demand Gen / 视频广告</a></li>
+        <li><a href="#s9">受众与再营销策略（跨类型）</a></li>
+        <li><a href="#s10">落地页与转化问题</a></li>
+        <li><a href="#s11">数据与追踪问题</a></li>
+        <li><a href="#s12">政策合规与账号健康</a></li>
+        <li><a href="#s13">季节性与大促问题</a></li>
+        <li><a href="#s14">跨境 DTC 特有问题</a></li>
+      </ol>
+
+      <a class="toc-part" href="#part-3">第三部分 · 官方与实战问题集</a>
+      <ol>
+        <li><a href="#s16">官方与论坛实战问题集（A–R 十八轮）</a></li>
+      </ol>
+
+      <a class="toc-part" href="#part-4">第四部分 · 清单、案例与工具</a>
+      <ol>
+        <li><a href="#s15">每周排查清单（含月度/季度）</a></li>
+        <li><a href="#s16case">贯穿案例：12 个月全流程（含失败案例）</a></li>
+        <li><a href="#s17templates">附录 A、五套可直接抄走的模板</a></li>
+        <li><a href="#s18glossary">附录 B、术语与缩略语速查表</a></li>
+      </ol>
+    </nav>
+
+    <div class="part-banner" id="part-1">
+      <h2>第一部分 · 导航与诊断</h2>
+      <p>症状速查索引与指标漏斗诊断——遇到问题先定位，再进正文。</p>
+    </div>
+
+    <!-- ============ 症状速查索引 ============ -->
+    <section class="card" id="symptom-index">
+      <h2>🔍 症状速查索引（遇到问题先来这里）</h2>
+      <p>按你<b>看到的症状</b>查，跳到对应章节按排查顺序执行。本索引不展开解法，只负责"送你到对的地方"。</p>
+      <table>
+        <tr>
+          <th>症状</th>
+          <th>最可能的原因（按概率排序）</th>
+          <th>去哪里查</th>
+        </tr>
+        <tr>
+          <td><b>系列不消耗 / 零展示</b></td>
+          <td>账号被中止 → 日期设置 → 素材被拒登 → 广告效力低 → 出价/预算过低 → 定位过窄</td>
+          <td><a href="#s16f">十四-F 排查顺序</a>、<a href="#s1">一 预算</a>、<a href="#s16">十四-A/B 账号风控</a></td>
+        </tr>
+        <tr>
+          <td><b>消耗正常但零转化</b></td>
+          <td>流量意图不匹配 → 落地页转化断裂 → 转化追踪断链（可能真没转化的被漏记）</td>
+          <td><a href="#s10">九 落地页</a>、<a href="#s2">二 关键词</a>、<a href="#s11">十 追踪</a></td>
+        </tr>
+        <tr>
+          <td><b>CPA 突然变高</b></td>
+          <td>市场波动（先看「说明」）→ 近期改动副作用 → 搜索词漂移 → 质量得分下降</td>
+          <td><a href="#s3">三 出价</a>、<a href="#s16n">十四-N 诊断工具</a>、<a href="#s2">二 关键词</a></td>
+        </tr>
+        <tr>
+          <td><b>钱花得快、花不对</b></td>
+          <td>广泛匹配垃圾流量 → 否定词缺失 → 预算分配错位</td>
+          <td><a href="#s2">二 关键词与搜索词</a>、<a href="#s1">一 预算</a></td>
+        </tr>
+        <tr>
+          <td><b>Google 报的转化和后台对不上</b></td>
+          <td>转化延迟口径差 → 重复计数 → 增强转化/Consent 未配 → 建模占比高</td>
+          <td><a href="#s16">十四-D 对账要点</a>、<a href="#s11">十 数据追踪</a></td>
+        </tr>
+        <tr>
+          <td><b>PMax ROAS 虚高 / 全吃品牌词</b></td>
+          <td>品牌排除缺失 → 增量未验证 → 渠道偏斜</td>
+          <td><a href="#s5">五 PMax</a>、<a href="#s16">十四-E 深度坑点</a></td>
+        </tr>
+        <tr>
+          <td><b>GMC 被判虚假陈述 / 封店</b></td>
+          <td>网站信息不一致 → 隐蔽不一致项 → 未整改就申诉</td>
+          <td><a href="#s16">十四-C 申诉清单</a>、<a href="#s6">六 Shopping</a></td>
+        </tr>
+        <tr>
+          <td><b>广告被拒登</b></td>
+          <td>功效/超级用语 → 编辑规范 → 图片/视频规格 → 落地页问题</td>
+          <td><a href="#s4">四 搜索广告</a>、<a href="#s16j">十四-J 拒登细节</a>、<a href="#s12">十一 政策</a></td>
+        </tr>
+        <tr>
+          <td><b>账号被暂停/中止</b></td>
+          <td>付款问题 → 虚假陈述 → 规避系统 → 关联连坐</td>
+          <td><a href="#s12">十一 政策合规</a>、<a href="#s16">十四-A 官方规则</a>、<a href="#s16g">十四-G 验证</a></td>
+        </tr>
+        <tr>
+          <td><b>新账户跑不动</b></td>
+          <td>冷启动数据不足 → 出价策略跳级 → 学习期乱改</td>
+          <td><a href="#s16">十四-B 社区实战</a>、<a href="#s3">三 出价</a></td>
+        </tr>
+        <tr>
+          <td><b>再营销/受众没量</b></td>
+          <td>列表规模不足 → 受众被当"定向"掐死流量 → 过期萎缩</td>
+          <td><a href="#s9">八 受众与再营销</a></td>
+        </tr>
+        <tr>
+          <td><b>旺季 CPC 暴涨 / 大促手忙脚乱</b></td>
+          <td>未提前蓄水 → 目标/预算联动错 → 结构重建误触</td>
+          <td><a href="#s13">十二 季节性</a></td>
+        </tr>
+        <tr>
+          <td><b>改了东西找不到谁改的</b></td>
+          <td>多人共管无守护人 → 脚本/规则无人值守 → 修改历史未用</td>
+          <td><a href="#s16n">十四-N 修改历史</a>、<a href="#s16k">十四-K 自动化安全</a>、<a href="#s16o">十四-O 协作</a></td>
+        </tr>
+      </table>
+      <div class="tip"><b>使用方式：</b>先按症状锁定行 → 按第三列顺序逐个排查 → 处理完把新发现补回对应章节。速查索引覆盖高频症状；低频问题直接用目录按主题查。</div>
+    </section>
+
+    <!-- ============ 指标漏斗诊断 ============ -->
+    <section class="card" id="metrics">
+      <h2>📊 指标漏斗诊断：Amazon 指标对照 Google（曝光 → 点击 → CPC → 转化 → ACOS）</h2>
+      <p>从 Amazon 广告转 Google 的投手，最先遇到的不是新功能，而是<b>同一套指标换了名字和口径</b>。本节先做指标对照，再逐指标列高频问题与解法。</p>
+
+      <h3>指标对照总表</h3>
+      <table>
+        <tr>
+          <th>Amazon 指标</th>
+          <th>Google 对应</th>
+          <th>最关键的口径差异</th>
+        </tr>
+        <tr>
+          <td><b>曝光量</b></td>
+          <td>展示次数（Impressions）</td>
+          <td>Amazon 按关键词维度看曝光；Google 的展示跨搜索/购物/展示/YouTube 混报——必须先用渠道细分拆开，否则数字没有解释力。</td>
+        </tr>
+        <tr>
+          <td><b>曝光份额</b></td>
+          <td>展示份额 IS（含「IS 损失-预算」「IS 损失-排名」两列）</td>
+          <td>Google 直接把"为什么没拿满曝光"拆成两个原因列——预算不够还是排名不够，行动方向是现成的（一章、三章）。</td>
+        </tr>
+        <tr>
+          <td><b>点击 / CTR</b></td>
+          <td>点击次数 / 点击率</td>
+          <td>逻辑相同；但 Google 搜索位是文字主导（标题文案决定 CTR）、购物位是图片+价格主导（主图决定 CTR），两类基准分开看（四、六章）。</td>
+        </tr>
+        <tr>
+          <td><b>CPC</b></td>
+          <td>实际 CPC</td>
+          <td>Google 是 Ad Rank 次价竞价：<b>质量越好，实际 CPC 越低于出价</b>——"降 CPC"的正解是提质量，不是降出价（三章、十四-J）。</td>
+        </tr>
+        <tr>
+          <td><b>转化率 CVR</b></td>
+          <td>转化率</td>
+          <td>Google 按点击日归因 + 转化窗口（30/90 天可设），与后台按下单日统计天然有差——对账方法见十四-D（十章）。</td>
+        </tr>
+        <tr>
+          <td><b>ACOS</b></td>
+          <td><b>1 ÷ ROAS</b>（广告花费 ÷ 广告收入）</td>
+          <td>ACOS 越低越好 = ROAS 越高越好，同一个东西取倒数；Google 生态（出价系统、价值优化）以 ROAS 为主语言——tROAS 就是"目标 ACOS"的倒数。</td>
+        </tr>
+        <tr>
+          <td><b>TACOS</b>（总广告占比）</td>
+          <td>无现成列——用「净毛利 ROAS」体系核算</td>
+          <td>Amazon 用 TACOS 看广告对总营收的侵蚀；Google 场景的对应做法是"投放→财务"翻译表，算出净毛利 ROAS 再评估（十四-P、十二章）。</td>
+        </tr>
+        <tr>
+          <td><b>关键词排名</b></td>
+          <td>广告评级（Ad Rank）/ 页首出价率</td>
+          <td>Amazon 的自然排名是慢变量；Google 排名是每次竞价的即时结果——页首出价率才是"排名健康度"的监测位（三章）。</td>
+        </tr>
+        <tr>
+          <td><b>否定词</b></td>
+          <td>否定关键字</td>
+          <td>Amazon 否定分精准/词组；Google 否定<b>不匹配紧密变体</b>、区分单复数——从 Amazon 迁移来的否定习惯需要重建（二章）。</td>
+        </tr>
+      </table>
+
+      <h3>逐指标高频问题与解法</h3>
+      <table>
+        <tr>
+          <th>指标</th>
+          <th>问题（Amazon 投手熟悉的说法）</th>
+          <th>Google 语境下的原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td rowspan="3"><b>曝光</b></td>
+          <td>曝光量上不去</td>
+          <td>IS 损失-预算（预算限）或 IS 损失-排名（出价/质量限），另加广告评级门槛挡在页外</td>
+          <td>先读两列损失原因：预算限 → 盈利系列加预算；排名限 → 先修质量得分三要素再小步加价（一、三章）</td>
+        </tr>
+        <tr>
+          <td>曝光突然掉光</td>
+          <td>账号被中止/结算问题 → 素材被拒登 → 学习期重置 → 定位过窄</td>
+          <td>按十四-F 的 9 步排查顺序走，前 3 项 2 分钟可排除；新账户冷启动跑不动另见十四-B</td>
+        </tr>
+        <tr>
+          <td>曝光很大、乱七八糟的词都有</td>
+          <td>广泛匹配 + 智能出价缺数据，系统乱探索</td>
+          <td>否定词体系先行 + 新系列从词组匹配起步，30–50 转化后再放开广泛（二章）</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><b>点击 / CTR</b></td>
+          <td>有曝光没人点</td>
+          <td>搜索位：标题没写出差异化；购物位：主图/价格/评分不占优；附加信息缺失导致占屏小</td>
+          <td>搜索位补 RSA 标题四角度 + 附加信息全套；购物位修主图与评分基数（四、六章）</td>
+        </tr>
+        <tr>
+          <td>CTR 高但转化烂（标题党）</td>
+          <td>广告承诺与落地页不一致——Google 同时用质量得分惩罚这种错配</td>
+          <td>广告-落地页一一对应（九章）；只修文案不改页面，等于把浪费从 CTR 挪到 CVR</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><b>CPC</b></td>
+          <td>CPC 越来越贵</td>
+          <td>IS 损失-排名说明竞争加剧或自家质量掉队——先看竞价洞察输给谁、输在哪</td>
+          <td>质量得分最弱项优先（多数是落地页体验）；出价是最后手段，不是第一反应（三章）</td>
+        </tr>
+        <tr>
+          <td>CPC 便宜得可疑</td>
+          <td>流量去了低意图版位：展示网络、搜索合作伙伴、App 内误触</td>
+          <td>网络细分报告逐渠道看转化成本；搜索系列默认取消"合作伙伴"与"展示扩展"勾选（十四-K）</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><b>转化</b></td>
+          <td>点击多、就是不下单</td>
+          <td>Amazon 场景用户在平台内已被信任背书；独立站要在自家页面重建信任——运费后置、支付方式缺失、信任要素弱是三大流失口</td>
+          <td>GA4 四级漏斗定位最大流失层（九章）；Guest Checkout + 本地支付 + 信任区是补建优先级</td>
+        </tr>
+        <tr>
+          <td>CVR 突然掉一半</td>
+          <td>先别改广告——可能是追踪断了（代码被插件更新覆盖、交易 ID 重复）而非真降</td>
+          <td>转化对账（Ads vs 后台）先行；确认是真降再动结构（十、十四-D）</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><b>ACOS / ROAS</b></td>
+          <td>ACOS 高于毛利线，卖得越多亏得越多</td>
+          <td>出价目标超过了毛利承受力；或高 ACOS 来自不赚钱的查询</td>
+          <td>用净毛利反推目标（十四-P）；词级对账砍掉亏钱查询，而不是全线压出价（十二、二章）</td>
+        </tr>
+        <tr>
+          <td>ACOS 忽高忽低、不可预测</td>
+          <td>转化延迟 + 学习期被频繁改动打断——评估窗口错配</td>
+          <td>评估窗口 = 2 倍转化延迟周期；单次单变量、改幅 ±20% 内（三章）</td>
+        </tr>
+        <tr>
+          <td>报表 ACOS 很低，但利润没见涨</td>
+          <td>品牌词/再营销在"收割"自然需求 + 平台口径未扣真实成本——ACOS 的水分问题</td>
+          <td>挤水三步（排品牌、排老客、地理实验）+ 净毛利口径核算（五、十二章）</td>
+        </tr>
+      </table>
+
+      <h3>指标联动速诊（异常组合读法）</h3>
+      <table>
+        <tr>
+          <th>异常组合</th>
+          <th>最可能的解释</th>
+        </tr>
+        <tr>
+          <td>曝光 ↓ + CPC ↓ + 转化正常</td>
+          <td>预算/出价被动收紧或竞争下降——量级问题，查 IS 损失两列，不是转化问题</td>
+        </tr>
+        <tr>
+          <td>曝光 ↑ + CTR ↓</td>
+          <td>系统扩展到了更宽泛的人群（广泛匹配/AI Max 扩展）——意图稀释信号，加否定词</td>
+        </tr>
+        <tr>
+          <td>CTR ↑ + CVR ↓</td>
+          <td>素材承诺过强或定位到弱意图人群——查广告-落地页一致性与词的意图质量</td>
+        </tr>
+        <tr>
+          <td>CPC ↑ + CVR ↑（同时涨）</td>
+          <td>往往抢到了更精准的流量——算"每次转化成本"而非单看 CPC，多数情况是好事</td>
+        </tr>
+        <tr>
+          <td>全部指标同步劣化</td>
+          <td>先查非营销因素：账号风控状态、追踪断链、网站改版、政策预警——再查投放</td>
+        </tr>
+      </table>
+      <h3>后台与产品对照：Amazon 广告 → Google 广告</h3>
+      <table>
+        <tr>
+          <th>Amazon 里你熟悉的</th>
+          <th>Google 里对应的</th>
+          <th>小白最容易踩的理解偏差</th>
+        </tr>
+        <tr>
+          <td>SP 商品广告（Sponsored Products）</td>
+          <td>标准 Shopping 购物广告</td>
+          <td>Amazon 的"商品"以 ASIN 为单位自动匹配；Google 靠 Feed 数据匹配——Feed 质量差 = 商品"隐形"，先养 Feed 再谈投放（六章）。</td>
+        </tr>
+        <tr>
+          <td>SB 品牌广告（Sponsored Brands）</td>
+          <td>搜索广告（品牌词系列）</td>
+          <td>Google 没有现成的"品牌旗舰店入口"位——品牌保护靠品牌词系列 + 完全匹配 + PMax 品牌排除自己搭（二、五章）。</td>
+        </tr>
+        <tr>
+          <td>SD 展示广告（Sponsored Display）</td>
+          <td>展示广告 / Demand Gen</td>
+          <td>Amazon 的展示再营销有平台购物意图加持；Google 展示流量更杂，必须配排除与分层（七章）。</td>
+        </tr>
+        <tr>
+          <td>SBV 品牌视频</td>
+          <td>Demand Gen / YouTube 视频系列</td>
+          <td>视频计费与优化逻辑不同（CPV/转化），素材规格竖版优先（七章）。</td>
+        </tr>
+        <tr>
+          <td>广告活动（Campaign）→ 广告组（Ad Group）</td>
+          <td>广告系列（Campaign）→ 广告组（Ad Group）</td>
+          <td>层级概念相同；但 Google 系列还承担"网络选择、出价策略、预算"三件事，新建系列时的设置项多得多（一章）。</td>
+        </tr>
+        <tr>
+          <td>品牌旗舰店（Store）</td>
+          <td>无直接对应（落地页自己建）</td>
+          <td>Google 的"店面"就是你的独立站——落地页质量第一次真正影响广告成本（质量得分，九章）。</td>
+        </tr>
+        <tr>
+          <td>Amazon 归因（14 天窗口）</td>
+          <td>转化窗口（30/90 天可设）+ 点击日归因</td>
+          <td>窗口更长且可调；对账意识必须建立——平台数与后台数对不上是常态而非故障（十、十四-D）。</td>
+        </tr>
+      </table>
+
+      <h3>关键词与出价机制对照：三个"直觉失灵"的地方</h3>
+      <table>
+        <tr>
+          <th>机制</th>
+          <th>Amazon 的规则（你的旧直觉）</th>
+          <th>Google 的规则（新直觉）</th>
+          <th>会踩的坑 → 正确做法</th>
+        </tr>
+        <tr>
+          <td><b>匹配类型</b></td>
+          <td>广泛/词组/精准三档；Amazon 广泛匹配本来就比较收敛，且系统自动覆盖紧密变体</td>
+          <td>广泛/词组/完全三档，但 Google 广泛匹配是<b>真·语义级扩展</b>（同义、改写、相关意图全覆盖），AI 时代更激进</td>
+          <td>坑：把 Amazon 广泛的收敛直觉带过来 → Google 广泛一开就"乱七八糟的词都有"。<br>正确做法：新系列词组起步 + 否定词体系先行，30–50 转化后再放开广泛（二章）。</td>
+        </tr>
+        <tr>
+          <td><b>否定词</b></td>
+          <td>否定精准/词组，自动含复数与变体</td>
+          <td>否定关键字<b>不匹配紧密变体</b>、区分单复数、超 16 词失效——否定词要"手动补全家"</td>
+          <td>坑：否定了一个词就以为挡住一类查询 → 垃圾词源源不断。<br>正确做法：每条否定主动补齐复数/变体/近义，用共享否定词表全账户挂载（二章）。</td>
+        </tr>
+        <tr>
+          <td><b>出价</b></td>
+          <td>单次竞价自己出价（动态竞价只是 ±% 微调），竞价压低 = 省钱</td>
+          <td>智能出价（tCPA/tROAS）每次竞价实时出价，<b>实际 CPC 由次价机制+质量决定</b>——出价高低不等于花多少钱</td>
+          <td>坑：用 Amazon 的手动压价逻辑管 Google → 系统减投、量级崩塌。<br>正确做法：定目标（tCPA/tROAS）而不是定出价，把功夫花在信号与质量上（三章）。</td>
+        </tr>
+        <tr>
+          <td><b>竞价胜负</b></td>
+          <td>主要看出价 + SKU 相关性，输了大半是出价问题</td>
+          <td>Ad Rank = 出价 × 质量三要素 × 附加信息——<b>质量可以花钱买不到</b></td>
+          <td>坑：输排名就加价 → 质量差的广告加价也上不了页首，还抬高全账户成本基线。<br>正确做法：竞价洞察先诊断"输在出价还是质量"（三章）。</td>
+        </tr>
+      </table>
+
+      <h3>🏪 Amazon 习惯的"误区翻译表"（每条都是真实踩坑形态）</h3>
+      <table>
+        <tr>
+          <th>Amazon 习惯 / 直觉</th>
+          <th>在 Google 会发生什么</th>
+          <th>正确做法</th>
+        </tr>
+        <tr>
+          <td>"ACOS 是终极指标，越低越好"</td>
+          <td>把品牌词关掉、再营销停掉来压 ACOS——总销量反而跌</td>
+          <td>用 ROAS 体系 + 净毛利口径；品牌词亏损也投（它压低全账户真实获客成本）（二章、十二章）。</td>
+        </tr>
+        <tr>
+          <td>"新品先给大曝光，转化好再说"</td>
+          <td>Google 没有平台内流量兜底，新品无历史数据时智能出价系统直接不给量</td>
+          <td>新品隔离冷启动：独立系列 + 最大化点击/转化，4 周后再并入主力（三章、十二章 V）。</td>
+        </tr>
+        <tr>
+          <td>"刷单/测评驱动评论，评论驱动转化"</td>
+          <td>Google 生态没有这套玩法——虚假评论直接触发 GMC 虚假陈述封店</td>
+          <td>评论靠合规催评（售后邮件）+ 独立站评论体系积累；评分是购物卡片的终身资产（六章）。</td>
+        </tr>
+        <tr>
+          <td>"秒杀/Deal 是流量入口"</td>
+          <td>Google 没有平台秒杀位——促销要通过促销附加信息、购物促销注解、素材 urgency 表达</td>
+          <td>促销落地为：促销附加信息 + Merchant Promotions + 素材 urgency（六、十二章）。</td>
+        </tr>
+        <tr>
+          <td>"平台规则封了可以换号重来"</td>
+          <td>Google 关联连坐：同付款方式/身份的新号自动中止，4 个月没法开户</td>
+          <td>被封先整改申诉原账户；把"多账户防火墙"理解为隔离预案而非换号预案（十一、十四-A）。</td>
+        </tr>
+        <tr>
+          <td>"每天调几次出价，盯盘是本职"</td>
+          <td>盯盘式微调让智能出价永远在学习期，越勤快越差</td>
+          <td>定纪律：单次单变量、改幅 ±20% 内、评估窗口 ≥2 倍转化延迟——把盯盘时间换给搜索词与素材（三章）。</td>
+        </tr>
+      </table>
+
+      <h3>🗓️ 从 Amazon 转 Google：第一个 30 天习惯重建清单</h3>
+      <ul class="flow">
+        <li data-n="1"><b>第 1 周（只建不动）</b>：搭追踪（转化 + 增强型转化 + 对账表）；Feed 体检；账户结构按意图分层；<b>一个都不开</b>——先让数据管道就位（十章）。</li>
+        <li data-n="2"><b>第 2 周（小流量开跑）</b>：品牌词 + 品类核心词两个系列、词组匹配、最大化点击；共享否定词表上线；每天只做一件事：清搜索词（二、四章）。</li>
+        <li data-n="3"><b>第 3 周（建立节奏）</b>：第一次周清单全流程跑一遍（十五章）；转化数据够 30+ 后评估切智能出价；把 Amazon 的直觉每触发一次就记录一次——你会有意识地发现自己在用错直觉。
+        </li>
+        <li data-n="4"><b>第 4 周（定基线）</b>：两周数据定出首批基线（真实 CPC、CVR、CPA）；按三章公式设 tCPA/tROAS；把账户剧本一页纸建好——30
+          天后你拥有的是"有基线、有纪律、有剧本"的起点，而不是一个烧了预算的黑盒。</li>
+      </ul>
+      <h3>💰 预算分配对照：Amazon 的预算习惯 → Google 怎么设</h3>
+      <table>
+        <tr><th>Amazon 里你熟悉的</th><th>Google 里对应的位置与规则</th><th>小白最容易踩的理解偏差</th></tr>
+        <tr>
+          <td>每个广告活动一个日预算，花完自动停</td>
+          <td>每个系列一个日预算（系列设置 → 预算），但<b>系统最多可超投至日均 2 倍</b>，月度封顶 30.4 倍日均、不会超过总额</td>
+          <td>"今天怎么花超了 1.8 倍？！"——超投是特性不是 bug：系统在转化好的日子多花、差的日子少花，月度总量封顶。看月消耗，别纠结单日。</td>
+        </tr>
+        <tr>
+          <td>预算组合（Portfolio）统一管理多个活动的预算</td>
+          <td><b>共享预算</b>（共享库 → 预算）：多个系列共用一个预算池，花不完的自动给兄弟系列</td>
+          <td>共享预算要求成员系列"效果同档"——把爆款和清仓放进同一个池子 = 合法互相吸血；每月审计一次成员构成（一章）。</td>
+        </tr>
+        <tr>
+          <td>SP/SB/SD 各自预算，手动挪</td>
+          <td>同理按结构分配：四层架构（品牌/竞品/品类/长尾）各自独立预算</td>
+          <td>Google 多了 PMax 这种"跨渠道吃预算"的系列——它的预算要单列，否则看不清搜索渠道的真实成本（一章、五章）。</td>
+        </tr>
+        <tr>
+          <td>预算花不满 = 关键词/出价有问题</td>
+          <td>同样成立，但先看「IS 损失-预算」列：花不满且 IS 损失-预算 = 0，说明量级天花板到了，不是设置问题</td>
+          <td>Amazon 直觉"花不满就加词"；Google 先分清"加词能解决"还是"市场搜索量就这么多"（四章）。</td>
+        </tr>
+        <tr>
+          <td>促销季前一次性大幅提预算</td>
+          <td>提预算也讲节奏：<b>单次 ±20% 内、4–6 周阶梯爬升</b>；大改会重置学习期</td>
+          <td>一天翻倍 = 学习重置 + 量价齐崩。旺季提预算要在 D-30 开始分步走（三章、十二章）。</td>
+        </tr>
+      </table>
+
+      <h3>🕐 投放节奏与排期对照：Amazon 的排期在 Google 里怎么设</h3>
+      <table>
+        <tr><th>Amazon 里你熟悉的</th><th>Google 里的对应设置（位置）</th><th>实操要点</th></tr>
+        <tr>
+          <td>按星期几/时段调整出价（+50%）</td>
+          <td><b>广告排期</b>（系列设置 → 广告排期）：定义投放时段 + 时段出价调整系数</td>
+          <td>先用「细分 → 时段」报告看自己账户的真实转化分布，再对高转化时段加权——凭"我觉得晚上买得多"设定的排期是拍脑袋（三章）。</td>
+        </tr>
+        <tr>
+          <td>全天投放，预算自然消耗</td>
+          <td>默认全天投放；排期只在你主动设置时生效</td>
+          <td>新手建议：先全天投放积累 4 周时段数据 → 再启用时段调整；一上来就限时段，系统失去学习样本。</td>
+        </tr>
+        <tr>
+          <td>大促/夜间手动暂停活动</td>
+          <td>手动暂停/启用系列会<b>打断学习状态</b>——用排期 + 出价调整（时段系数调到最低）代替开关</td>
+          <td>"关掉明天再开"的 Amazon 习惯在 Google 代价高：一次暂停-重启 ≈ 一次学习期重置（三章）。</td>
+        </tr>
+        <tr>
+          <td>多站点（美/欧/日）各自活动排期</td>
+          <td>多市场账户按<b>目标市场当地时间</b>设排期；欧洲促销开跑=北京时间下午</td>
+          <td>排期按当地时间设，报表按账户时区看——先搞清楚账户时区再读时段报告，否则结论全是错位的（十三章）。</td>
+        </tr>
+        <tr>
+          <td>促销活动限时开关（Prime Day 专属价）</td>
+          <td>促销附加信息/系列设<b>开始与结束日期</b>（带起止日期自动上下线）</td>
+          <td>用带日期的促销机制替代人肉开关，到期自动下线——大促忘关促销文案是高频事故（十二、十四-L）。</td>
+        </tr>
+      </table>
+
+      <h3>💠 预算分配框架对照（从 Amazon 三分法到 Google 四层法）</h3>
+      <table>
+        <tr><th>维度</th><th>Amazon 习惯（SP/SB/SD 三分）</th><th>Google 建议的四层分配（供起步参考，随数据校准）</th></tr>
+        <tr><td>结构</td><td>按广告产品类型分预算</td><td>按<b>意图层</b>分：① 品牌词（保底，10–15%）② 竞品词（测试，5–10%）③ 品类大词（主力，40–50%）④ 长尾场景词 + PMax/购物（30–40%）——每层独立预算与考核</td></tr>
+        <tr><td>节奏</td><td>月度看 ACOS 挪预算</td><td>固定每周同一天调（±20% 内），旺季留 20% 机动；预算挪动跟着「IS 损失」与边际回报走，不跟平均 ROAS（一章）</td></tr>
+        <tr><td>考核</td><td>每个活动看 ACOS</td><td>每层有自己的 KPI：品牌层看 IS 与 CPC（不看 ROAS）、品类层看净毛利 ROAS、长尾层看学习进度与 CPA——混在一个指标里考核必然误判（十章）</td></tr>
+      </table>
+      <div class="tip"><b>新手起步参考：</b>首月预算别追求"分配最优"——按 50% 品类主力 / 20% 品牌词 / 30% 测试（PMax 或长尾）粗分，跑满 4 周拿到第一批词级数据后，再按十二章的框架做第一次真正再分配。起步期最大的浪费不是分配不优，而是频繁重分。</div>
+      <div class="tip"><b>一句话对照：</b>Amazon 投手最要建立的三个新肌肉记忆——① ACOS 换脑成 ROAS 与净毛利口径；② "降 CPC"靠质量分不靠压出价；③ 曝光问题永远先读 IS
+        损失的两列原因。</div>
+    </section>
+
+    <div class="part-banner" id="part-2">
+      <h2>第二部分 · 核心问题手册</h2>
+      <p>14 章问题手册：每章 = 问题表 + 六轮进阶深化，从账户到跨境逐层展开。</p>
+    </div>
+
+    <!-- ============ 1 ============ -->
+    <section class="card" id="s1">
+      <h2>一、账户与预算问题</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>预算限制<br>(Limited by budget)</b></td>
+          <td>每天下午/傍晚预算耗尽，晚间黄金时段无曝光。原因：出价×点击量超过日预算，或热门词 CPC 过高。</td>
+          <td>
+            <ul>
+              <li>查看「展示份额损失 – 预算」列，损失 &gt;20% 且该系列 ROAS 达标时才加预算</li>
+              <li>把钱从亏损系列挪到达标系列，而不是平均分配</li>
+              <li>调整投放时段（Ad Schedule），砍掉低转化时段把预算留给黄金时段</li>
+              <li>日预算可设为日均的 2 倍（系统月度封顶 30.4×日均，不会超总预算）</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>预算分配错位</b></td>
+          <td>表现差的系列吃掉大部分预算。原因：结构惯性、没人按 ROAS 再分配。</td>
+          <td>
+            <ul>
+              <li>每周按系列级 ROAS/CPA 排序，向盈利系列倾斜预算</li>
+              <li>亏损系列先降预算 20–30% 观察，而不是直接关（保留学习数据）</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>学习期反复重置</b></td>
+          <td>效果忽好忽坏、CPA 波动大。原因：频繁改动出价/预算/受众，智能出价反复退出学习期。</td>
+          <td>
+            <ul>
+              <li>单次改动幅度控制在 20% 以内</li>
+              <li>改动之间至少间隔一个完整学习期（约 7 天）</li>
+              <li>建「改动日志」：改了什么、何时改的，方便归因效果波动</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>账户结构混乱</b></td>
+          <td>系列命名无规范，多系列共享关键词互相竞争。</td>
+          <td>
+            <ul>
+              <li>统一命名规范：如 <code>[国家]_[类型]_[产品线]_tROAS</code></li>
+              <li>用「关键词冲突」诊断排查同词多系列竞争，合并或分区</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>时区/货币设置错误</b></td>
+          <td>建账户时选错时区导致报表日期错位，或币种与结算币种不一致产生汇损。</td>
+          <td>时区建错<b>无法修改</b>只能重建账户；新建账户前先确认币种（与主流客单价货币一致）。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>四层账户架构（DTC 标配）</b>：品牌层（完全匹配+高预算保底）→ 竞品层（小预算测试）→ 品类大词层（智能出价主力）→ 长尾场景层（广泛+智能出价放量）。四层各自独立预算，才能看清每一层真实 ROI；系列每周 15–30 个转化才喂得饱智能出价，过碎的合并——数据密度比颗粒度重要。</li>
+        <li><b>预算纪律三件事</b>：① 固定每周同一天调，单次 ±20% 内，大改重置学习期；② 用「IS 损失-预算/排名」两列定加减——预算限的盈利系列加预算，排名限的亏损系列先修质量；③ 账户设硬红线（最高 CPA/最低 ROAS），跌破连续 14 天自动降预算，没有红线的账户亏损总能被"再观察一周"拖下去。</li>
+        <li><b>超投与封顶的真相</b>：系统按日均 ×2 超投、月封顶 30.4 倍——超投是特性不是事故，看月消耗别纠结单日；财务日历式预算会造成月末停投断信号，按月预算均摊到日；共享预算只给效果同档的系列用，每月审计成员构成。</li>
+        <li><b>预算翻倍的正确路径</b>：4–6 周每次 +15–20% 阶梯爬升，每档停留观察；同时配合加词/扩受众/开新市场让系统有新的量可学——只加钱不加深度的翻倍必然翻车。再分配看边际回报而非平均 ROAS：系列最后 $100 花在 ROAS 1 的查询上，挪走后整体反而会涨。</li>
+        <li><b>增长瓶颈的诊断顺序</b>：量级卡住按序排查——预算受限 → 出价目标过紧 → 受众/搜索量天花板 → 落地页转化瓶颈 → 产品毛利本身撑不起。多数账户卡在出价与意图层，直接加预算是绕开真问题。</li>
+        <li><b>账户是资产不是开销</b>：老号历史加速新系列冷启动（别轻易换户）；每月导出报表快照存档（大改前必做）；向管理层用"资产负债表"表达——受众规模、词库、评分评论、品牌搜索量都是买来的资产。</li>
+        <li><b>规模化与组织</b>：月投放 30 万美元内单账户足够，超 50 个系列再考虑拆户挂 MCC（经验参考值）；多品牌站独立 GMC+账户是安全底线；全职投手承载 2–3 个主力账户，超载信号是周清单漏做、改动日志断更。</li>
+        <li><b>制度沉淀四件套</b>：① 一页操作手册（目标红线/系列地图/改动规则）② 危机剧本（封号/连坐/支付冻结的第一小时动作）③ 交接期 4 周双轨制 ④ 月度复盘四页结构（目标达成/结构变化/三大发现/下月动作）——把个人手感变成团队可复制的方法论。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 2 ============ -->
+    <section class="card" id="s2">
+      <h2>二、关键词与搜索词问题</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>广泛匹配烧钱</b></td>
+          <td>搜索词报告充满无关查询（free、DIY、jobs…），预算花在无购买意图上。原因：新账户直接开广泛匹配，智能出价又缺转化数据。</td>
+          <td>
+            <ul>
+              <li>新系列从<b>完全/词组匹配</b>起步，积累 30–50 个转化后再放开广泛</li>
+              <li>广泛匹配必须搭配智能出价 + 转化数据才有意义</li>
+              <li>前两周每天看搜索词报告，及时否定</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>否定关键词缺失</b></td>
+          <td>流量大转化率极低。原因：搜索词报告没人清理。</td>
+          <td>
+            <ul>
+              <li>建立<b>共享否定词表</b>，全账户挂载：cheap / free / DIY / wholesale / second hand…</li>
+              <li>每周固定清理一次搜索词报告，按 CPA 排序找垃圾词</li>
+              <li>否定词分三个层级维护：账户级（通用）→ 系列级（品类）→ 广告组级（具体）</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>同系列内部竞争</b></td>
+          <td>同一搜索词触发多个关键词，出价混乱、排名不可控。</td>
+          <td>一个广告组聚焦一个主题；用 Google Ads「冲突」诊断工具排查，互斥处理。</td>
+        </tr>
+        <tr>
+          <td><b>品牌词被竞品蹭</b></td>
+          <td>竞品广告出现在自己品牌搜索结果上，截流。</td>
+          <td>
+            <ul>
+              <li>品牌词单独建 Campaign，CPC 通常只需 $0.1–0.5 即可占住首位</li>
+              <li>对商标侵权（竞品文案中使用你的商标）可提交商标申诉</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>品牌词增量存疑</b></td>
+          <td>品牌搜索转化全被自己接住，但其中很多用户本来就会直接访问网站。</td>
+          <td>品牌词与非品牌词分 Campaign；用「品牌排除 + 地理实验（Drafts & Experiments）」验证品牌投放的真实增量。</td>
+        </tr>
+        <tr>
+          <td><b>长尾词覆盖不足</b></td>
+          <td>只投大词，CPC 高、竞争激烈；长尾场景词（high intent）无人覆盖。</td>
+          <td>从产品评论、FAQ、客户邮件中挖长尾词；DTC 优势在场景词/人群词（如 "gift for runner wife"）。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>五类关键词分层打法</b>：① 品牌词——完全匹配、CPC 极低、独立系列；② 竞品词——文案禁用对方商标、小预算测增量；③ 品类大词——词组匹配、智能出价、控制预算占比；④ 长尾场景词——转化率最高；⑤ 对比评测词（"best XX for…"）——信息意图强，搜索+Demand Gen 组合承接。</li>
+        <li><b>匹配类型规则（与 Amazon 最大的不同）</b>：① 否定关键字<b>不匹配紧密变体</b>、严格区分单复数、超 16 词失效——每条否定要手动补齐全家；② 完全匹配 &gt; 词组/广泛 的优先级系统是"意图拦截"的机制依据；③ 广泛匹配是真·语义级扩展，前提是转化数据充足——新系列词组起步，30–50 转化后再放开。</li>
+        <li><b>否定词体系三件套</b>：① 三级维护（账户级通用垃圾词 → 系列级 → 广告组级），共享否定词表全账户挂载；② 每条否定主动补齐复数/同义词/错拼，每月复核；③ 日常批量否定用否定词组最稳妥，每月做一次否定词与在投词的"协同审计"，消灭自相矛盾的内耗。</li>
+        <li><b>搜索词报告的量化纪律</b>：单搜索词消耗 &gt;2 倍客单价 0 转化 → 否定；&gt;1 倍客单价且 CVR 低于均值一半 → 观察名单；有转化 → 提为完全匹配单独出价。「列 → 属性」里打开关键词列可溯源垃圾词由哪个关键字触发。</li>
+        <li><b>看不见的查询是新常态</b>：约 1/3 花费流向"其他搜索字词"（阈值官方未公布），AI 搜索还在加剧——用拉长时间范围、搜索字词洞察（56 天主题归类）、预防性否定三招应对；判断意图漂移靠主题占比+落地页 CVR，别只盯逐词报告。</li>
+        <li><b>词库是状态机不是清单</b>：候选 → 测试中（≥4 周判定）→ 稳定 → 观察 → 休眠（保留历史，旺季唤醒）→ 淘汰；季节词淡季休眠、旺季前 3 周唤醒。词级绩效账本每月过 Top 20 消耗词；已验证高转化词是 SEO 选题、Meta 定向、DG 信号的共享资产。</li>
+        <li><b>意图工程三件套</b>：① 每个意图分组绑定唯一承接物（落地页/资产组/受众信号）；② 关键词-落地页映射矩阵先修错位再优化页面；③ 搜索漏斗分层承接（认知/对比/交易三层各自出价考核）——AI Max 类自动扩展启用前，这三件必须先就位。</li>
+        <li><b>选词与调研方法</b>：规划师（官方口径）+ 三方工具（补竞品词缺口）+ SERP 实测（前十全是文章页=信息意图，别投）三源互补；最高 CPC = 客单价 × 毛利率 × 转化率，用公式砍词；季度把搜索词报告里的"用户原话"导出给文案——广告验证过的语言就是最好的落地页语言。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 3 ============ -->
+    <section class="card" id="s3">
+      <h2>三、出价与竞争力问题</h2>
+      <div class="formula">Ad Rank = 出价 × 质量得分 × 附加信息等因素<br>→ 排名输掉时先判断是「出价输」还是「质量输」，提分比加价便宜。</div>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>展示份额损失-排名</b></td>
+          <td>广告有资格展示但排名不足。原因：出价或质量得分不够。</td>
+          <td>先修质量得分三要素（预期 CTR、相关性、落地页体验），再小步加价；对比「竞价洞察」看输在哪一环。</td>
+        </tr>
+        <tr>
+          <td><b>智能出价没有数据支撑</b></td>
+          <td>tROAS/tCPA 跑不起来，或转化稀少。原因：每周转化 &lt;30。</td>
+          <td>
+            <ul>
+              <li>先跑「最大化点击/最大化转化」过渡积累数据</li>
+              <li>或扩大转化定义（加购、发起结账）提高数据密度</li>
+              <li>合并过碎的系列，让每个系列每周都有足够转化</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>tROAS 定得不现实</b></td>
+          <td>目标过高，系统干脆减少投放，量级崩塌。</td>
+          <td>从历史实际 ROAS 起步，每次 ±10–20% 小步调整；新系列先跑「最大化转化价值」两周看基准。</td>
+        </tr>
+        <tr>
+          <td><b>被大品牌/平台压价</b></td>
+          <td>核心大词 CPC 高，毛利被吃光。</td>
+          <td>DTC 避开红海大词，转攻长尾场景词、人群词；大词只保底出价维持曝光。</td>
+        </tr>
+        <tr>
+          <td><b>出价调整期效果跳水</b></td>
+          <td>改完 tROAS 后量价齐跌。原因：调整幅度过大，系统重新探索。</td>
+          <td>每次只调一个系列的一个变量；调整后至少观察 14 天再下结论。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>按转化数据量选策略，跳级是大忌</b>：月转化 &lt;10 → 手动 CPC/最大化点击；10–30 → 最大化点击养数据；30–50 → 最大化转化；&gt;50 且有价值数据 → tCPA/tROAS。最常见的崩盘就是数据不足硬上 tROAS；新系列起步公式：tCPA = 历史同类 CPA × 1.2，tROAS = 历史均值 × 0.8，永远从宽到严。</li>
+        <li><b>转化延迟决定评估窗口</b>：DTC 典型延迟 3–7 天（高客单 2 周以上），任何出价改动至少等 1.5–2 倍延迟周期再评估，用「转化次数（按转化时间）」列看趋势；给每类系列标注预期延迟并写进操作手册，避免"系统刚学到位就被没效果的评价打断"。</li>
+        <li><b>出价受限的四步处理</b>：目标与实际的差距 &lt;10% 等系统消化；10–30% 分两次各半下调；&gt;30% 回历史均值重设；同时检查学习期是否没走完。配套月检五项信号：转化统计方式、价值口径、延迟设置、增强转化覆盖率、重复率——出价"突然变差"先查信号再查出价。</li>
+        <li><b>Ad Rank 门槛 + 竞价输赢读法</b>：质量不达标出价再高也展示不了；竞价洞察"重叠率高、胜出率低"查质量得分，"排名高于竞品率低"查广告强度与附加信息——先诊断输法再决定加不加价；淡旺季目标切换分两周阶梯过渡。</li>
+        <li><b>价值规则 + 分层预算制</b>：用价值规则按地区/设备/受众调整转化价值（只改出价信号不改报表）；预算按确定性分层——品牌层保底、验证层按历史均值、探索层放宽 30% 单独记账；竞品动作分级响应（结构性降价/大促/噪音级），响应前先问"这会改变我的客户结构吗"。</li>
+        <li><b>产品生命周期 × 出价联动</b>：新品隔离冷启动（最大化点击/转化，4 周后并入主力）；清仓品按"资金回收速度"倒推出价、结束即下架 Feed；季节品按"养数据—收割—静默"三段式走年度日历；换代时新系列继承老广告组结构、受众名单过户复用——广告资产跟着产品生命周期走。</li>
+        <li><b>毛利是出价的前审条件</b>：毛利 60% 时设的 tROAS，在毛利率滑到 45% 后就是亏钱指令——出价目标每次调整前核对当期真实毛利，与财务毛利表建立月度联动；智能出价表现 = 信号质量 × 数据密度 × 目标合理性，三者月检全绿才有资格说"系统不行"。</li>
+        <li><b>人机分工与知识更新</b>：机器管逐次竞价，人管三件它管不了的事——转化定义（喂什么信号）、结构（数据怎么分组）、目标（赚多少算赢）；出价知识每年双源校准（向外看官方实践变化 + 向内看自家数据验证），只向外学变复读机，只向内学错过代际变化。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 4 ============ -->
+    <section class="card" id="s4">
+      <h2>四、搜索广告（Search）问题</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>质量得分低</b></td>
+          <td>5/10 以下。三要素逐项诊断：预期 CTR 低 / 广告相关性差 / 落地页体验差。</td>
+          <td>
+            <ul>
+              <li>把核心关键词写进标题与描述</li>
+              <li>落地页主题与广告组一致，别一律导到首页</li>
+              <li>补充附加链接、结构化摘要，提高预期 CTR</li>
+              <li>质量得分 &lt;4 的词先暂停，别让它们拖 Ad Rank</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>广告被拒登</b></td>
+          <td>违反政策：超级用语（best/#1）、功效声明、前后对比图等。</td>
+          <td>在「政策管理器」逐条修复后请求审核；DTC 高发于保健品、美妆的宣称文案，改用"有助于/适合"等合规表述。</td>
+        </tr>
+        <tr>
+          <td><b>广告强度低 / RSA 组合差</b></td>
+          <td>标题描述数量不足，或系统随机组合导致文案错位。</td>
+          <td>
+            <ul>
+              <li>填满 15 标题 + 4 描述，开启全部附加信息</li>
+              <li>标题按主题分组并 Pin 位置，保证核心组合必现</li>
+              <li>每月淘汰低效标题（看"组合"报告）</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>附加信息没配置</b></td>
+          <td>搜索结果中广告下方一片空白，Ad Rank 被压低。</td>
+          <td>至少配置：附加链接（Sitelink）4 条、宣传短语、结构化摘要、促销（Promotion）。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>RSA 语义分配 + 图片素材</b>：15 条标题按"5 品牌产品名 + 5 核心卖点 + 3 促销信任 + 2 行动号召"分配，让任何意图都有语义可组；Pin 只留法律必需与品牌位（≤2–3 个）；图片素材用足 20 张配额（1:1 与 1.91:1 都覆盖），广告组级上传相关性最高。</li>
+        <li><b>广告组"主题单一"硬标准</b>：一个广告组 = 一类搜索意图 + 一套落地页——组内关键词换到别的落地页更合适就拆组，这是质量得分"广告相关性"的最大杠杆；RSA"效果不佳"评级只代表组合多样性不足，先补标题角度（卖点/场景/信任/促销四角度）而不是重建广告。</li>
+        <li><b>品牌词与非品牌词的预算守恒</b>：品牌词系列亏损也投（它是全账户 ROAS 的地板），IS 保持在 90%+，跌破 85% 查竞品加码或自家质量；非品牌词按各自 CPA 独立考核——两类混算时品牌词的高 ROAS 会掩盖真实亏损。每年做一次"停掉品牌词两周"的地理实验验证真金价值。</li>
+        <li><b>关键词寿命状态机 + 双向搬运</b>：成长（30 转化内）→ 稳定 → 衰退（CPA 超标 30% 连续 4 周）→ 淘汰（90 天零转化），每月状态评审；"搜索词提纯为完全匹配"+"烧钱词收编为否定"两条搬运线每周各走一次——多数账户的问题不是策略差，是搬运线停摆。</li>
+        <li><b>附加信息三层叠加</b>：账户级挂通用（退保/评论）、系列级挂产品专属（促销/深层链接）、广告组级挂最相关直链——三层占屏面积翻倍，直接挤压竞品与自然结果。</li>
+        <li><b>淡季养词 + 季节日历化</b>：淡季 CPC 低是积累关键词历史的时间窗（小预算保曝光），旺季开档即高 Ad Rank 起步；季节查询（xmas gift 等）建年度日历词表、提前 3 周加预算建组——季节词 CVR 是平日 2–4 倍，抢的是先手。</li>
+        <li><b>搜索词库是第一资产 + 需求雷达</b>：词库（哪些词转化/是坑/有季节性）是竞品抄不走的复利资产，结构化维护可跨账户跨渠道迁移；年度测算搜索天花板避免盲目加码；搜索词报告的意外流量是免费市场情报——新品机会与内容选题都藏在里面。</li>
+        <li><b>AI 时代的双轨 + 边界管理</b>：传统高意图词吃搜索红利，内容资产向"AI 愿意引用的深度答案"倾斜；与经销商同场竞价要划词域写进协议防内部抬价；SEO 打不上的商业意图词用广告补位，广告验证的词反哺 SEO 选题——共享一份"已验证关键词库"。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 5 ============ -->
+    <section class="card" id="s5">
+      <h2>五、PMax 效果最大化问题</h2>
+      <div class="warn"><b>DTC 最常用也最黑盒的系列</b>——PMax 自动分配流量到搜索/购物/展示/YouTube，核心矛盾是「看不见、管不住」。</div>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>蚕食品牌流量</b></td>
+          <td>PM 报的 ROAS 虚高，大量转化来自本来就会买的品牌搜索。</td>
+          <td>
+            <ul>
+              <li>给 PMax 系列设置<b>品牌排除列表</b></li>
+              <li>保留独立品牌搜索系列做对照，验证真实增量</li>
+              <li>用地理实验对比「开 PMax」vs「关 PMax」的品牌词表现</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>搜索词不可见</b></td>
+          <td>无法系统化否定垃圾搜索词。</td>
+          <td>账户级否定词表 + 品牌排除全量挂载；用脚本导出 PMax 搜索洞察报告定期分析。</td>
+        </tr>
+        <tr>
+          <td><b>素材资产质量差</b></td>
+          <td>素材少、比例不全，系统只能低质分发，"资产强度"显示差/一般。</td>
+          <td>
+            <ul>
+              <li>每个资产组至少：3 张 1:1、1 张 16:9 图片 + 5 条视频（含 ≤15s 竖版）</li>
+              <li>长期文案 + 短文案 + 5 条标题 + 5 条描述全配齐</li>
+              <li>每 4–6 周更新一轮素材，淘汰低分项</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>资产组表现失控</b></td>
+          <td>系统只推某个资产组，其他组没曝光。</td>
+          <td>按产品线/受众拆分资产组；在「资产组细分」里看曝光分布，淘汰长期无量的弱组。</td>
+        </tr>
+        <tr>
+          <td><b>过度依赖单一 PMax</b></td>
+          <td>全账户压在 PMax，搜索/购物数据源枯竭，算法可参考信号越来越少。</td>
+          <td>保留品牌搜索 + Shopping 对照系列形成结构冗余；信号枯竭时 PMax 是第一个崩的。</td>
+        </tr>
+        <tr>
+          <td><b>最终 URL 扩展开启失控</b></td>
+          <td>广告把流量带到非预期页面（政策页、博客），转化率低。</td>
+          <td>先关 Final URL Expansion 跑稳，再小范围测试开启。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>资产组按"意图阶段"拆分 + 信号纯净度</b>：按冷/温/热受众拆资产组（每组素材与信号配套），自检法是问一句"我给的搜索细分、客户名单、自定义细分是否都描述同一类人"——混着给系统就学到四不像；信号决定系统去哪找，素材决定找到后给谁看什么，冷启动期信号占主导、稳定期拼素材迭代。</li>
+        <li><b>新客获取目标 + 三级挤水法</b>：跑增量开「新客户获取」目标并给新客溢价，避免 ROAS 被老客复购稀释；报表 ROAS 要挤三次水才见真——挤品牌词（品牌排除）、挤再营销（对比老客贡献）、挤跨渠道自然增量（地理实验），三级挤完仍达标才配放量。</li>
+        <li><b>纯 Feed vs 标准 PMax 的选择</b>：标品/配件等不靠素材讲故事的类目用纯 Feed PMax（清空素材组），视觉驱动类目才投素材运营跑标准 PMax；Feed 质量是隐形地基——标题含混、图片单薄、GTIN 缺失的账户，"PMax 效果差"近半是 Feed 问题而非系列问题。</li>
+        <li><b>与 Shopping 同投的产品池划分</b>：两者抢同一产品时 Shopping 优先——用 custom_label 错开产品池（新品+清仓给 PMax、爆款主力给标准 Shopping）；库存分层写进结构：爆款单独系列温和放量防断货、长尾合并放量，库存数据同步越实时系统踩空越少。</li>
+        <li><b>品牌排除 + 大促专用结构</b>：PMax 必须排除品牌词（同投搜索时防收割）；旺季复制"大促 PMax"（促销素材+促销落地页）、常设降预算保底，结束后关停——大促素材不污染常设学习状态。</li>
+        <li><b>诊断的三条硬证据链 + 周节律观察</b>：渠道成效报告看预算去向、搜索洞察看意图分布、位置报告看品牌安全，两条腿每两周走一遍；看趋势用 7 天滚动窗口、月度对比"同星期几对齐"排除节律噪音；资产组赛马唯一动作是每月淘汰末位，人频繁插手等于把骑手换下来自己跑。</li>
+        <li><b>人工的五个杠杆点</b>：转化信号的定义与质量、受众信号纯净度、素材供给广度（建 UGC 池+模板库供应链）、产品池结构划分、排除机制配置——每月问一次这五个杠杆动过没；多市场先共享跑量、单市场周转化 ≥15 再拆分隔离。</li>
+        <li><b>何时该放弃 PMax</b>：三信号同现即降级——连续 8 周挤水后 ROAS 仍低于目标 30%+、Search/Shopping 渠道占比超 80%（只是个昂贵的搜索工具）、素材投入产出不成正比；放弃不是关账户，收缩到纯 Feed 或标准 Shopping+搜索组合。超低客单、极强品牌依赖、B2B 长决策链的业务，本来就与自动化逻辑不匹配。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 6 ============ -->
+    <section class="card" id="s6">
+      <h2>六、Shopping 购物广告问题</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>Feed 被拒登 / 警告</b></td>
+          <td>GTIN 缺失或错误、图片带水印/促销文字、价格库存与落地页不一致。</td>
+          <td>
+            <ul>
+              <li>每周检查 Merchant Center「诊断」页，先修"拒登"再修"警告"</li>
+              <li>保证 Feed 与网站实时同步（价格、库存、运费）</li>
+              <li>Shopify 等平台用官方 Google Channel App 自动同步，减少手工 Feed</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>账号被暂停（Misrepresentation）</b></td>
+          <td>独立站被判「虚假陈述」——DTC 最常见封号原因。</td>
+          <td>
+            <ul>
+              <li>整改后再申诉：补齐关于我们、联系页（含真实地址电话）、退换货政策、隐私条款、支付安全标识</li>
+              <li>删除误导性价格对比（划线价虚高）、虚假倒计时</li>
+              <li>申诉信逐条列出整改项与截图；未整改直接申诉基本被拒</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>产品分组未分层</b></td>
+          <td>爆款和清仓品同出价，低毛利品拖垮 ROAS。</td>
+          <td>按毛利/销量把产品拆分到不同 Product Group，差异化 tROAS；新品单独分组用「最大化转化」冲曝光。</td>
+        </tr>
+        <tr>
+          <td><b>Feed 字段质量差</b></td>
+          <td>标题只堆品牌名、缺 product_type，搜索相关性差。</td>
+          <td>标题写法：品牌 + 核心词 + 属性（颜色/尺码/材质），80 字符内前置关键信息。</td>
+        </tr>
+        <tr>
+          <td><b>购物排名被压制</b></td>
+          <td>同类产品竞品排前面。原因：Feed 质量 + 出价 + 落地页综合分低。</td>
+          <td>用「竞价洞察」报告对比，看输在出价还是 Feed 质量，对症下药。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>Feed 标题公式 + custom_label 四用法</b>：标题 = 品牌 + 品类词 + 关键属性 + 变体，前 40 字符决定移动端展示（把搜索词高频部分前置）；custom_label 四用法——毛利等级/新品标记/清仓断码/旺季礼品，配合产品分组实现差异化 tROAS，是精细化运营的核心杠杆。</li>
+        <li><b>产品分层出价 + "毛利×库存"二维法</b>：爆款（历史转化 &gt;10）tROAS 收紧 10–20% 收利润、腰部维持、新品最大化转化冲曝光 4 周定去留；分组再叠库存维度——高毛利高库存做出价主力、低毛利低库存直接不投，二维矩阵每季度随库存水位重刷。</li>
+        <li><b>GMC 健康维护节奏 + Feed 工程化</b>：每天看诊断页新增拒登、每周抽查 10 个 SKU 价格库存一致性、每月全量审计；拒登占比 &gt;5% 停投先修 Feed。SKU 过百的站点把运营策略写成 Feed 规则（毛利/库存/评分自动分桶），系统生成 99%、人工抽查 1%——人只管规则设计与例外。</li>
+        <li><b>购物卡片"可见性四要素"诊断 + 评分前置建设</b>：竞争不过同行时按标题匹配度、图片吸引力、价格竞争力、评分数量逐一排查，最弱项就是优化优先级；评分要 10+ 条评论才展示——新品先用催评把基数做起来再放大投放，无评分硬投是花高价买低位展示。</li>
+        <li><b>GTIN 与变体的正确姿势</b>：白牌产品如实标"不需要 GTIN"合规，乱填错误 GTIN 会让产品挂错品类节点——宁可没有不可乱填；多变体产品图片用变体本身（色卡对应）而非共用一图，变体 title 用搜索词报告验证当地叫法。</li>
+        <li><b>非价格卡位 + 再营销叠加</b>：拼不过价格时让运费结构、套装捆绑、时效标注、评分数量替你说"贵得有道理"；购物+再营销双触点（Demand Gen 商品轮播追浏览未购用户）是 Shopping 账户最稳的增量来源，转化率显著高于单触点。</li>
+        <li><b>竞品 Feed 情报 + 结构化监控</b>：Shopping 结果页是零成本公开情报——定期截图存档核心词的竞品卡片（标题写法/图片风格/价格带/促销注解），每月采样一次，半年读出对手战略轨迹；同时监控竞品上新节奏与价格带漂移。</li>
+        <li><b>国际化与库存联动</b>：多市场用"统一主数据 + 市场层差异"自动生成各国 Feed（手动维护迟早出合规事故）；把广告计划的销量预估反哺库存计划（未来 4 周预估销量 vs 库存安全线每周同步）——预测联动做得好，大促"卖穿爆款"的事故率能降一个数量级。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 7 ============ -->
+    <section class="card" id="s7">
+      <h2>七、展示 / Demand Gen / YouTube 视频广告问题</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>低质量展示流量</b></td>
+          <td>App 内误触、游戏内广告，点击多转化少。</td>
+          <td>
+            <ul>
+              <li>看「展示位置」报告，排除 low quality placement</li>
+              <li>排除 Mobile App 类别（Content 排除选项）</li>
+              <li>用高意图受众（再营销、自定义受众）收窄投放</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>品牌安全问题</b></td>
+          <td>广告出现在敏感/争议内容旁。</td>
+          <td>开启品牌安全设置 + 敏感内容排除 + 维护位置排除列表。</td>
+        </tr>
+        <tr>
+          <td><b>CPC 便宜但量虚</b></td>
+          <td>CPC $0.3 看着便宜，实际全是无意图点击。</td>
+          <td>用转化而非点击评估；展示广告定位为冷启动种草 + 再营销收口，不承担直接转化。</td>
+        </tr>
+        <tr>
+          <td><b>素材规格缺失</b></td>
+          <td>响应式广告部分位置无素材可用，覆盖不足。</td>
+          <td>补齐 1:1 / 4:3 / 16:9 / 32:9 图片 + Logo + 短长文案组合。</td>
+        </tr>
+        <tr>
+          <td><b>视频跳过率高</b></td>
+          <td>前 5 秒没钩子，用户直接跳过。</td>
+          <td>开头直接抛卖点/痛点/悬念，品牌 Logo 前 5 秒露出；一个产品做 2–3 版开头做 A/B。</td>
+        </tr>
+        <tr>
+          <td><b>视频 CPV 低但没转化</b></td>
+          <td>便宜观看 ≠ 有效观看，受众过宽。</td>
+          <td>用自定义受众（搜索过品类/竞品词的人群）+ 网站再营销叠加；按「转化」而非观看优化。</td>
+        </tr>
+        <tr>
+          <td><b>视频素材生产成本高</b></td>
+          <td>DTC 团队没有视频制作能力。</td>
+          <td>用图片素材跑 Demand Gen 或 PMax 生成式视频工具过渡；UGC 素材（达人授权）性价比最高。</td>
+        </tr>
+        <tr>
+          <td><b>视频归因难</b></td>
+          <td>视频触达在转化路径前段，最后点击归因下显得"没用"。</td>
+          <td>用数据驱动归因或以品牌搜索提升量（Branded Search Lift）评估，而不是孤立看直接转化。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>素材矩阵三维度 + 3 秒金标准</b>：格式（16:9/9:16/1:1）× 信息角度（痛点/效果/UGC/促销）× 深度（冷启动/再营销）组合出素材池；冷流量素材只有一个金标准——3 秒内不用声音也能看懂"卖什么 + 给谁 + 为什么不同"；对着内部人投票选素材是冷流量素材翻车的主因。</li>
+        <li><b>展示广告只留两个合法用途</b>：① 再营销收口（加购/结账放弃者，高预算低频次）② 新客种草（自定义受众 + 高意图版位）——除此之外的"泛投展示"在 DTC 账户里几乎都是预算黑洞，用这条标准分类后泛投的直接停。</li>
+        <li><b>Demand Gen 的规格与配比</b>：竖版 9:16 主力、横版兜底、图片 1:1 与 9:16 备足、透明底 Logo；预算占视觉渠道 60–70%、目标比搜索/PMax 宽松 30%，考核看"新客覆盖 + 品牌搜索增量 + 辅助转化"三件套；单渠道可取舍（如只投 Shorts），网络细分报告定去留。</li>
+        <li><b>频次疲劳与再营销频控</b>：频次 &gt;5 且 CTR 环比降 20% 轮换素材、降 50% 换组；DG 系列设置里直接设频次上限（浏览 ≤4 次/周、促单 ≤10 次/周），PMax 无频控是预算别全压它的原因之一；轮换换信息角度比换图更有效（疲劳延缓效果 2 倍以上）。</li>
+        <li><b>视频的"两条腿"结构与 3 秒指标</b>：触达线（CPV、受众宽、负责品牌搜索增量）+ 转化线（tCPA、窄投、负责直接效果）分开跑；看「前 3 秒观看率」而不是完播率——&lt;60% 换开头不换整条，一支视频剪 3 版开头 A/B 是最便宜的优化。</li>
+        <li><b>素材生产的产线/研发分工与版权资产</b>：产线（已验证角度批量变体）与研发（每月 2–3 条新角度试验）70/30 配比；达人/UGC/音乐字体建立版权资产表（授权范围/渠道/期限），到期前 30 天预警；多市场用"母版 + 替换层"工程化，本地化成本控制在母版 20% 内。</li>
+        <li><b>配比与节奏的动态管理</b>：效果素材 70–80% + 品牌向 20–30%（后者管三年后的 CTR）；视频起量期占 70%、收割期图片反而更低——按季用素材报告重排；季度预算按周均分，视觉系列频繁 ±30% �预算永远在学习期。</li>
+        <li><b>数据反哺与季节资产沉淀</b>：视觉数据是全账户创意情报库——高 CTR 钩子翻译成 RSA 标题、视觉角度做成 Feed 主图；大促/节日素材按"可复用资产"标准生产归档（去年份去一次性价格），次年微调复用；达人合作用金字塔结构（头部 1 / 腰部 3 / 素人 6），头部买影响力、素人买真实感。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 9 ============ -->
+    <section class="card" id="s9">
+      <h2>八、受众与再营销策略（跨类型通用）</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>受众列表太小</b></td>
+          <td>&lt;1000 用户无法投放，DTC 新站常见。</td>
+          <td>先跑冷启动积累流量；用 GA4 受众同步到 Google Ads；把受众有效期设长（如 180 天）加速累积。</td>
+        </tr>
+        <tr>
+          <td><b>受众过期萎缩</b></td>
+          <td>列表有效期 30–540 天，没续会缩水。</td>
+          <td>每周看受众规模趋势，及时调整有效期或补充新流量入口。</td>
+        </tr>
+        <tr>
+          <td><b>Cookie 政策影响</b></td>
+          <td>iOS 隐私限制、Consent Mode 下未授权用户无法加入受众。</td>
+          <td>配置 Consent Mode v2 + <b>Customer Match</b>（上传邮箱/电话第一方数据）弥补，这是 DTC 对抗 cookie 流失的核心手段。</td>
+        </tr>
+        <tr>
+          <td><b>再营销频次疲劳</b></td>
+          <td>加购用户被同一广告追一周，反感甚至投诉。</td>
+          <td>按互动深度分层（浏览 / 加购 / 结账放弃），每层不同素材、不同频控与优惠力度。</td>
+        </tr>
+        <tr>
+          <td><b>优惠策略单一</b></td>
+          <td>再营销只会打折，把用户训练成"等折扣再买"。</td>
+          <td>分层用不同钩子：浏览层用社评/UGC，加购层用免运费/小赠品，老客层用新品通知，减少直接折扣。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>受众金字塔五层 + 状态机</b>：访客 → 订阅者 → 首购 → 复购 → VIP → 沉睡 → 流失，每层独立素材、出价与频控，从下往上优先级递增；高阶做法是把生命周期画成状态机——每个状态的进入/退出事件、对应广告动作、专属素材都定义清楚，受众运营从"建列表"升级为"运营状态转移率"。</li>
+        <li><b>Customer Match 三用 + 合规留痕</b>：一份名单三用——再营销（老客复购/唤醒）、排除（已购不重复收广告）、相似受众种子（按 LTV 分层选种子，别混入退货用户和羊毛党）；名单每月刷新、来源留痕（怎么来的/同意了什么/能不能退），欧盟对齐 GDPR——来源不清的名单被投诉是法律问题。</li>
+        <li><b>时间衰减 + 定向/观察的加减法</b>：7 天内访客转化率常达 60 天访客的数倍——0–7 天层单独建高预算促单系列，30 天以上转低价种草；受众"定向"叠加是 AND 逻辑会掐死新客流量——拉新系列用观察或排除，只有促单系列才用定向。</li>
+        <li><b>沉睡客户唤醒的经济学</b>：唤醒 90 天未购老客成本约为拉新的三分之一，但 6 个月未购已接近新客价——90 天未购启动唤醒序列、180 天未购降级为年度大促触达；跨渠道统一排除与促单逻辑（共享主数据表），防止用户在 Google 被新客广告轰炸、在 Meta 又收折扣。</li>
+        <li><b>三源合一 + 自动更新基建</b>：网站行为（GA4）+ 交易数据（Customer Match）+ 互动数据三源拼完整客户视图，每季度做交集/差集分析（已购但活跃浏览未复购的人是最贵的机会）；名单用 GA4 自动同步 + API 定期任务让"活水自动流"，上线后验证成员新鲜度——自动化最大的坑是"管道通了但流的是死水"。</li>
+        <li><b>隐私时代的采集面 + 退场机制</b>：账单邮箱、会员注册、售后问卷都是合法采集口，网站给"注册理由"（折扣/积分）而非干巴巴的输入框；同时建立退场规则——多次唤醒无效移出高频触达、退订用户降级频次、要求删除的从 Customer Match 移除，名单干净度直接影响再营销质量。</li>
+        <li><b>重叠度健康检查 + 反脆弱设计</b>：多系列受众信号重叠度 &gt;40% 时互相抢人抬价——用"信号差异化"解决（每系列描述不同人群）；受众体系多通道并行采集（网站标签 + 订单数据 + 客服记录），单一通道失效时名单仍能维持规模与新鲜度。</li>
+        <li><b>受众数据反哺全组织</b>：产品线 × 受众交叉矩阵（哪些客群看哪条产品线）、加购未购集中的 SKU（价格/库存问题）、高 LTV 客群特征（选品参考）——每季度输出一页"用户资产报告"给产品与内容团队，用业务语义命名受众（别叫"受众1/2"）并维护受众字典，广告部门从成本中心变成情报中心。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 10 ============ -->
+    <section class="card" id="s10">
+      <h2>九、落地页与转化体验问题（DTC 高发）</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>广告-落地页不一致</b></td>
+          <td>广告讲 A 产品，落地页是全站首页，跳出率高。</td>
+          <td>广告与落地页一一对应；点击广告里的产品，就落在该产品详情页。这同时会提升质量得分。</td>
+        </tr>
+        <tr>
+          <td><b>加载速度慢</b></td>
+          <td>移动端 &gt;3s 打开，转化率减半；质量得分里"落地页体验"也受损。</td>
+          <td>
+            <ul>
+              <li>用 PageSpeed Insights 逐页体检（重点移动端）</li>
+              <li>压缩图片（WebP）、延迟加载第三方脚本</li>
+              <li>广告落地页尽量精简组件，别套全站通用头部</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>结算流程断裂</b></td>
+          <td>加购多、结账少：运费晚知道、支付方式缺、强制注册。</td>
+          <td>启用 Guest Checkout；运费在购物车页前置展示；增加 Apple Pay / Google Pay / PayPal。</td>
+        </tr>
+        <tr>
+          <td><b>信任要素缺失</b></td>
+          <td>独立站没评论、没退款政策，用户不敢下单。</td>
+          <td>接入评论系统（Judge.me / Yotpo）、展示退款保障与物流时效、社媒活跃证明。</td>
+        </tr>
+        <tr>
+          <td><b>追踪不到「页面级」问题</b></td>
+          <td>只知道转化低，不知道漏在加购还是结账。</td>
+          <td>用 GA4 漏斗探索（view_item → add_to_cart → begin_checkout → purchase）逐级看流失，先修最大流失点。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>基准线先分层再看</b>：全站 CVR 1.5–3%、广告流量低于自然流量 30–50%；四级漏斗——加购率 8–12%、结账发起 40–50%、完成率 50–60%，哪级显著低于区间先修哪级；品牌词页 CVR 5–10%、品类词 1–3%、冷流量 0.5–1% 都正常（行业经验区间）——按流量意图分层考核，别用同一基准误杀种草系列。</li>
+        <li><b>专属落地页是 DTC 最快见效的动作</b>：主力系列配专用页（去导航、单一 CTA、广告卖点延续），通常比首页转化高 30–100%；"单页定律"——每个出站链接都是漏水的洞，相关推荐放到订单确认页去推；广告里的每个承诺（免运/时效/退保）在结账页显性回显一遍，契约感 = 完成率。</li>
+        <li><b>速度是硬前提</b>：LCP &lt;2.5s、广告落地页 &lt;2MB，移动端每慢 1 秒转化掉约 20%；广告落地页独立模板——禁用重型第三方脚本、首屏内联样式、预加载 LCP 元素；给 5 个核心页配月度自动检测，插件更新后 LCP 回弹是常态，性能当资产维护。</li>
+        <li><b>移动端与结账字段审计</b>：付费流量 70%+ 在移动端但桌面 CVR 更高——两端分开看漏斗；CTA 放拇指区 + 吸底悬浮；结账每个必填字段流失成本约 2–5%——邮编前置、电话改选填；按市场补支付方式（美 Apple Pay/PayPal、德 Klarna/发票），用 GA4 交叉看放弃用户卡在哪一步。</li>
+        <li><b>信任的证据梯度 + 购物车挽回链路</b>：真实评价/实拍 &gt; 安全认证 &gt; 通用徽章——最强的放决策点，用户原话产品化到页面；购物车放弃 72 小时三环挽回——邮件 1 小时内 → 再营销广告 24–72h → 折扣兜底，三环协同挽回率可到两位数。</li>
+        <li><b>A/B 的正确姿势 + 反指标监控</b>：单变量、预设样本量（每组 ≥100 转化）、跑满周期，测试前登记假设与判定标准（半年后登记表比单个结论更值钱）；优化加购率时盯客单价、强化紧迫感时盯退款率——只看目标指标的优化是拆东墙补西墙。</li>
+        <li><b>证据金字塔 + 季度人肉走查</b>：定量（漏斗数据）+ 定性（会话录制/热图）+ 质询（客服/差评原话）三级证据指向同一问题才动手，一次大改胜过十次小猜；小流量团队用 5 个真实用户的可用性测试替代硬跑 A/B 更划算；每季度从广告点击到下单真实买一单（含退款测试），任何监控都替代不了。</li>
+        <li><b>体系化与组织</b>：优化想法池按"影响面 × 成本 × 证据强度"每季度排 Top 5 进路线图；"系列 × 落地页"交叉报告定位页面问题（多系列下 CPA 都差才是页面的锅）；订单确认页是复购起点（推荐位+订阅确认）——首单体验决定 90 天复购，复购率反向决定能承受的 CPA 上限；转化率是全公司的成绩单，用共享看板明确跨部门责任人。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 11 ============ -->
+    <section class="card" id="s11">
+      <h2>十、数据与追踪问题（跨类型通用）</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>转化追踪断链</b></td>
+          <td>Tag 安装错误、GA4 与 Google Ads 转化重复计入或不计。</td>
+          <td>用 Google Tag Assistant + GA4 DebugView 验证；账户里只保留一条<b>主转化源</b>，其余导入的转化标记为次要（观察用）。</td>
+        </tr>
+        <tr>
+          <td><b>归因失真</b></td>
+          <td>默认最后点击归因，品牌搜索吃掉所有功劳，效果评估失真。</td>
+          <td>切换数据驱动归因（DDA）；用 GA4 / 增量实验交叉验证，别只看 Google 报的自家数据。</td>
+        </tr>
+        <tr>
+          <td><b>Consent Mode v2 缺失</b></td>
+          <td>欧盟流量被拒或数据大面积缺失。</td>
+          <td>CMP 接入 Consent Mode v2，开启 ads_data_redaction 与 URL 透传（gclid 跨页保留）。</td>
+        </tr>
+        <tr>
+          <td><b>转化价值不准</b></td>
+          <td>把订阅/好评等也算进价值，tROAS 优化方向跑偏。</td>
+          <td>只有「购买」主转化传价值，其他转化不参与出价。</td>
+        </tr>
+        <tr>
+          <td><b>隐私导致数据缺口</b></td>
+          <td>平台报告与后台订单对不上。</td>
+          <td>启用 Enhanced Conversions（增强转化）+ Customer Match 补第一方信号；接受±10–20% 的常态误差，看趋势而非绝对值。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>月度转化审计五问 + 目标分层复审</b>：① 主转化是否只有"购买"？② 价值只挂购买？③ 统计方式符合业务？④ 废弃转化还在计数？⑤ 跨账号跟踪开启？转化目标随业务阶段变——起盘期优化"加购"、成长期"购买"、成熟期"新客购买价值"，每季度问一次"现在喂给出价系统的信号还是不是最想要的动作"。</li>
+        <li><b>归因差异的正确读法</b>：最后点击 vs DDA 的差值集中在品牌搜索与再营销——说明它们是"收割者"不是"创造者"，用差值判断渠道的漏斗角色；GA4 管"人"（路径/受众）、Ads 管"钱"（出价/ROAS），两套口径故意不一致别强行对平，对账只做总量 ±20% 校验。</li>
+        <li><b>First-party 补信号的优先级</b>：从大到小——① 增强型转化（哈希邮箱补 iOS/隐私缺口）② Consent Mode 建模恢复 ③ Customer Match ④ 线下转化导入，顺序做反事倍功半；Consent Mode 欧盟必合规，非强制区也要布（拒绝率高时建模恢复仍能找回信号）。</li>
+        <li><b>双账本 + LTV 回填</b>：平台账本（首单 ROAS，用于出价优化）+ 业务账本（90 天 LTV ROAS，用于预算决策）分开记——业务账本高出平台 30%+ 的渠道就是被低估的渠道；用价值规则或离线转化把 LTV 回填出价系统，是 DTC 从"卖货"走向"买客户"的关键一步。</li>
+        <li><b>变更冻结期 + 事故预案</b>：转化代码/定义/归因的任何改动前导出 30 天基线、改动后 14 天不叠加新改动；三类高频事故各配预案——转化断流当天回滚、重复计数切"仅一次"查交易 ID、归因误改回滚标断点；每周转化对账（Ads vs 后台订单 ±20% 内正常）是发现事故的唯一手段。</li>
+        <li><b>建模数据与抽样纪律</b>：建模转化看"建模占比"列——&lt;30% 报表可信，&gt;60% 只看趋势不看绝对值；任何出价决策至少基于 2 周数据和足够样本，周中小样本的 CVR 差异大多不显著；看趋势用 14–28 天窗口。</li>
+        <li><b>指标的因果分层 + 单点故障清单</b>：结果层（ROAS/CPA）变差往回查过程层（CTR/CVR/AOV）和机制层（信号质量/数据密度），病根多在机制层；把点击到入账的链路画出来，每个节点标注"坏了谁发现、多久发现、谁修"（GTM 误发布、插件覆盖、支付回调、唯一懂数据的人离职）。</li>
+        <li><b>组织化四件套</b>：① 一页指标字典统一口径（"转化"有几种算法？）；② 报表分层自动化（投手日级/主管周级/管理层月级，Looker Studio 自助看板）；③ 数据异常分级告警（P0 断流即时、P1 超偏差 40% 当日、P2 周会）；④ 多渠道统一事件定义 + 向管理层主动披露数据局限（建模占比/口径差）——数字的可信声誉是数据团队最大的资产。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 12 ============ -->
+    <section class="card" id="s12">
+      <h2>十一、政策合规与账号健康</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>账号暂停（Suspension）</b></td>
+          <td>虚假陈述、规避系统、被关联风险站。</td>
+          <td>
+            <ul>
+              <li>申诉前彻底整改：政策页、真实联系方式、商品真实性、价格一致</li>
+              <li>申诉信逐条列整改项 + 截图</li>
+              <li>被拒后别频繁重复申诉，先补整改再提交</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>广告被拒登</b></td>
+          <td>功效词、超级用语、图片规范（前后对比、夸张放大）。</td>
+          <td>按「政策管理器」逐条修复后申请审核；建立内部素材审核清单，拒登词提前避开。</td>
+        </tr>
+        <tr>
+          <td><b>无效流量扣款</b></td>
+          <td>账单与点击报告出现异常差值。</td>
+          <td>Google 自动过滤大部分；确认异常（同 IP 集中点击等）可联系支持申请退款。</td>
+        </tr>
+        <tr>
+          <td><b>商标争议</b></td>
+          <td>用了他人商标词被投诉拒登。</td>
+          <td>竞品品牌名可作为关键词投放（视地区），但<b>绝不写进广告文案</b>。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>合规前置清单 + 三层防御</b>：上线前过清单——文案无超级用语/功效宣称、无前后对比、落地页政策链接齐全、联系方式与营业执照一致、价格库存一致（含落地页本身——审核是"广告+落地页"整体评估）；防御分三层——预防（清单+月度自查）、监控（政策管理中心周检）、应急（申诉模板库+整改台账），多数账户只有第二层。</li>
+        <li><b>验证信息的"一致性三角"</b>：营业执照 ↔ Ads 账单资料 ↔ 网站页脚三处逐字一致（GMC 后台是第四处），任何一处改动（搬家/更名/换主体）四处同步，否则随时触发重新验证或虚假陈述误判。</li>
+        <li><b>高危品类差异化红线</b>：美妆/保健品禁"治愈/根治"、材质表述须属实、健康声明按目标市场监管——每类建自己的禁用词表写进素材审核清单；多市场按"就高不就低"原则用最严标准统一素材；落地页留版本记录（截图+时间戳），误判时是最硬的申诉证据。</li>
+        <li><b>被中止后的优先级</b>：先付款验证 → 再整改（截图留证）→ 后申诉（一次做足）→ 最后才是新账户规划（连坐风险下新户多为死路）。90% 精力花在整改上——申诉审核看整改证据不看文笔；申诉信是写给审核员的整改报告：违规点 → 整改动作 → 证据 → 防复发，逐条对应政策原文。</li>
+        <li><b>多账户防火墙</b>：不同业务用不同付款方式与验证身份；某账户被封立即检查其他账户的付款资料共享情况；绝不互通被封账户的登录环境。</li>
+        <li><b>供应链与合作方的合规传导</b>：宣称"有机/某材质"必须有供应商资质文件兜底——证据链断在供应商手里与虚假宣称同罪；代运营/素材商/分销商用你品牌投放的，合同写明合规标准、权限最小化、定期抽查——他们的违规处罚落在你的账户上。</li>
+        <li><b>组织化与规模化</b>：合规责任"岗位化"（素材签发/页面上线/政策值守/申诉执笔各有清单，人可以换清单不空转）；政策"情报哨"订阅官方更新+月扫变更；违规分级预案（拒登 48h / 警示 3 天窗口 / 中止启动应急）；新品类过"合规门禁"再投放；合规清单版本化管理，政策变了清单跟着升版本。</li>
+        <li><b>合规是信用资产不是成本</b>：一次账号中止的损失常见可达月投放额数倍，而每月 2 小时自查几乎为零；账户长期良好记录在平台审核机制里是事实上的信用分——申诉通过率、新功能灰度资格都参考它；新品/新市场立项模型里写进合规成本线，被砍掉的合规成本都会以事故形式加倍回来。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 13 ============ -->
+    <section class="card" id="s13">
+      <h2>十二、季节性与大促问题（Q4 / 黑五 / Prime Day）</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>旺季 CPC 飙升</b></td>
+          <td>黑五前后 CPC 翻倍，预算瞬间烧完。</td>
+          <td>
+            <ul>
+              <li>提前 4–6 周提高预算积累学习数据</li>
+              <li>用「季节性调整」（Seasonality Adjustments）应对短期转化率跳变</li>
+              <li>旺季砍掉长尾低效词，聚焦核心转化词</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>大促期间智能出价跟不上</b></td>
+          <td>转化率突然翻倍，但 tROAS 系统反应滞后，错过流量。</td>
+          <td>大促开启前把 tROAS 下调一档、预算上调；结束后立即回调，避免余温期高预算低效果。</td>
+        </tr>
+        <tr>
+          <td><b>淡季效果崩塌</b></td>
+          <td>Q4 后 CPA 暴涨，以为账户坏了。</td>
+          <td>这是行业性波动；淡季转向品牌建设（视频/Demand Gen）+ 受众养草，为下一旺季蓄水。</td>
+        </tr>
+        <tr>
+          <td><b>促销信息不同步</b></td>
+          <td>广告还挂着已结束的折扣文案。</td>
+          <td>使用带起止日期的「促销附加信息」，到期自动下线；大促前后检查一遍所有系列文案。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul class="flow">
+        <li data-n="1"><b>倒排日历</b>：D-90 盘点去年数据/定主推 SKU → D-60 素材生产、新系列冷启动 → D-30 预算上调 30–50%、更新再营销名单 → D-7 tROAS 降一档换量 → 大促期允许超投、每天看一次不动手 → D+7 回落预算、复盘真实增量</li>
+        <li data-n="2"><b>增量挤水分复盘</b>：黑五 GMV 涨 ≠ 广告增量涨——拆三块：非品牌词直接转化（真增量）、品牌词超额部分、再营销促单；用「净毛利 ROAS」（算进折扣让利、旺季 CPC 溢价、Q4 订单 Q1 退货）做大促复盘的唯一标准</li>
+        <li data-n="3"><b>结构稳定、表层轮换</b>：黑五→圣诞→新年连打用一个常年大促结构，每节点只换促销层（文案/附加信息/预算），避免每场重建系列反复重置学习期；素材按预热/爆发/返场三波提前做完，爆发期当天不产新素材</li>
+        <li data-n="4"><b>产能前置 + 决策降频</b>：D-45 与供应链对齐（库存按广告流量反推备货、客服按流量换算工时、物流缓冲话术），广告与库存用同一张联动表防"卖穿"；高峰周只允许三类操作——补预算、轮换疲劳素材、处理拒登，出价/结构调整一律推迟到 D+3</li>
+        <li data-n="5"><b>礼品季与双高峰</b>：提前 6 周建礼品词组（按收礼人/场景分组）+ 礼品向落地页；12 月初"计划型购买"与 12 月中"最后一刻送礼"两波意图不同分开建组（后者主打发货截点）；26 日–1 月 15 日是低竞争高意图余温窗口，按品类重排自己的年度日历</li>
+        <li data-n="6"><b>预算与资产沉淀</b>：Q4 获客预算可占全年 40–50%，但淡季维持 60–70% 种草预算蓄水（淡季 CPC 更低）；大促后 30 天内三件沉淀——购买者名单入库、新词进词库、净毛利复盘写进下轮预案；大促买家按客单/折扣敏感度分层入库（VIP 培育线/促销敏感标记）</li>
+        <li data-n="7"><b>全年节奏纪律</b>：账户重构/出价切换只安排在淡季月初，大促前 6 周进入"结构冻结期"；季节交替提前 3 周冷启动换季系列、老系列阶梯降预算防塌方；淡季是全年最便宜的实验季（新落地页/新出价架构/新市场）；每个峰值后 48 小时做"峰值快照"存档</li>
+      </ul>
+    </section>
+
+    <!-- ============ 14 ============ -->
+    <section class="card" id="s14">
+      <h2>十三、跨境 DTC 特有问题</h2>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象与原因</th>
+          <th>解决方法</th>
+        </tr>
+        <tr>
+          <td><b>多国混投互相污染</b></td>
+          <td>一个系列投全球，弱市场吃掉预算，报表币种混乱。</td>
+          <td>按国家/语言分 Campaign（至少分主力市场 vs 其他）；主力市场单独出价与预算。</td>
+        </tr>
+        <tr>
+          <td><b>语言与素材本地化不足</b></td>
+          <td>英语广告投非英语国家，CTR 与转化双低。</td>
+          <td>按语言分广告组；落地页语言、货币、支付方式与目标市场匹配。</td>
+        </tr>
+        <tr>
+          <td><b>物流承诺不落地</b></td>
+          <td>广告页写 7 天达，实际 20 天，差评退款拖垮 LTV。</td>
+          <td>广告与落地页只承诺可兑现的时效；分仓/海外仓市场才投激进文案。</td>
+        </tr>
+        <tr>
+          <td><b>税费/关税争议</b></td>
+          <td>欧盟 VAT、美国销售税未前置说明，纠纷多。</td>
+          <td>价格页明确 DDP/DUO 说明；购物广告价格字段含税口径保持一致。</td>
+        </tr>
+        <tr>
+          <td><b>退货成本失控</b></td>
+          <td>跨境广告拉来的订单退货率高，扣掉运费后亏本。</td>
+          <td>按退货率分层商品，高退货品类降低投放权重；把尺寸表/材质描述做准从源头降低误购。</td>
+        </tr>
+      </table>
+      <h3>进阶深化（精华版）</h3>
+      <ul>
+        <li><b>三级市场打法 + 增量验证法</b>：主力市场（美/英/澳）独立系列+智能出价+完整漏斗；测试市场标准购物+手动出价验证 60–90 天；观望市场只开购物+品牌词。新市场先用 10–15% 主力预算投 4 周，CPA 达主力 1.5 倍以内即有放量价值；真金白银投放前先看三个零成本信号——自然搜索国家分布、社媒粉丝地域、邮件名单占比。</li>
+        <li><b>本地化五件套 + 支付天花板</b>：币种含税展示、母语文案、本地支付（德 Klarna/发票、荷 iDEAL、日便利店支付）、尺码单位、退换货本地化——缺任何一项广告效率都打折；支付覆盖达不到市场主流时，广告端一切优化都在给漏斗破口注水，支付与广告预算同等级优先。</li>
+        <li><b>货币与汇率的双重损耗</b>：结算币种选主流销售市场货币，投放前按实时汇率重算各市场真实毛利率；跨币种定价设"价格缓冲带"（漂移超阈值才调价），调价与出价重估同步；多市场汇总报表统一折算母币种并锁定汇率口径，别混看本地币种 ROAS。</li>
+        <li><b>账户结构 + 时区投放</b>：年投放 50 万美元内单账户多系列，超过再按市场独立账户挂 MCC；广告排期按目标市场当地时间设，用 Ad Schedule 给各市场黄金时段加权（行业经验常有两位数效率差）；多市场素材"70% 全球化 + 30% 本地化"，母语文案+本地面孔至少做一项。</li>
+        <li><b>合规外溢是系统工程</b>：数据隐私（GDPR）、消费者保护（德国 Impressum、法国法语条款）、产品合规（CE/UKCA/FCC）任一失守都反噬广告账户；德国 14 天无理由退货是法定权利；各市场合规变化维护成"合规日历"（生效前 30 天预警、责任到人）——坑多数不在不知道规则，在规则生效时没人记得改。</li>
+        <li><b>节假日日历本地化</b>：各市场的季节性预算曲线独立排——美国黑五、德国圣诞季、日本年中年末商战各不同；被遗忘的本地节点（荷兰 Sinterklaas、英国 Boxing Day）是低竞争窗口；别复制美国节奏。</li>
+        <li><b>物流与客服的广告联动</b>：物流承诺分级（海外仓 3–7 天、直邮只承诺发货+预计区间），宁可保守不毁评分；旺季物流延误/清关变化/运费跳涨各配好广告联动预案（暂停时效文案、调免运门槛、暂停市场），事件发生按预案切换；客服承诺与真实响应能力对齐——跨境差评的大头是响应延迟不是产品。</li>
+        <li><b>组织与税务深水区</b>：市场优先级用"容量×可服务性×竞争密度"三维评分排序；健康市场的标志是广告依赖度逐年下降（付费/自然占比半年一看）；欧盟 VAT/美国州税的税务矩阵与广告扩张同步更新——未注册就放量，广告越放风险越大；本地化决策保留"母语者回路"，中央备份主数据（名单/素材/凭证），区域人员流动资产不流失。</li>
+      </ul>
+    </section>
+
+    <div class="part-banner" id="part-3">
+      <h2>第三部分 · 官方与实战问题集</h2>
+      <p>A–R 十八轮收集：官方规则原文 + 社区投手实战 + 组织协作问题。</p>
+    </div>
+
+    <!-- ============ 16 ============ -->
+    <section class="card" id="s16">
+      <h2>十四、官方与论坛实战问题集（2026 收集）</h2>
+      <p>来源：Google Ads 官方帮助/政策中心 + Veryfb 社区投手实战帖。官方侧重点讲清「规则与申诉机制」，论坛侧反映真实投放中的高频痛点。</p>
+
+      <h3>A. 官方政策与账号风控（来源：Google Ads 帮助中心）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>官方规则要点</th>
+          <th>解决方法 / 申诉要点</th>
+        </tr>
+        <tr>
+          <td><b>严重违规立即封号，无警告</b></td>
+          <td>规避系统、仿冒、协同欺诈、恶意软件、不可接受的商业行为、露骨色情等属严重违规——<b>不提前警告，直接中止账号</b>。</td>
+          <td>日常自查这些红线；一旦因严重违规被中止，申诉门槛极高，重在日常合规预防。</td>
+        </tr>
+        <tr>
+          <td><b>屡次违规警示制度</b></td>
+          <td>普通政策违规不警告直接执行；屡犯触发警示制：第 1 次警示冻结 3 天、第 2 次冻结 7 天、第 3 次中止账号。90 天内再犯同一政策会计次。</td>
+          <td>收到警示后要么整改并填确认表、要么申诉；不处理账号会一直冻结。同一政策 90 天内别再犯。</td>
+        </tr>
+        <tr>
+          <td><b>申诉次数限制</b></td>
+          <td>同一广告最多申诉 3 次；申诉间隔至少 24 小时；滥用申诉功能会被暂停处理 7 天。账号中止后有 6 个月申诉期。</td>
+          <td>申诉前彻底整改再提交，一次做对；申诉被标记重复时，微调广告文字或 URL 强制系统重新抓取。</td>
+        </tr>
+        <tr>
+          <td><b>关联账号连坐</b></td>
+          <td>被中止账号的关联账号（同一付款方式、同一验证身份）会被连带中止；被封后新建账号也会被自动中止。</td>
+          <td>付款方式与验证身份是关联纽带——别用被封账号的卡开新号；正确路径是先把原账号申诉恢复。</td>
+        </tr>
+        <tr>
+          <td><b>结算/付款类中止</b></td>
+          <td>未付余额、可疑付款活动、银行拒付（chargeback）、滥用促销代码都会导致中止；申诉前可能要求 30 天内完成支付方式验证。</td>
+          <td>别对 Google 账单发起拒付；促销代码不可买卖或多账户重复使用；被封后先完成付款验证再申诉。</td>
+        </tr>
+        <tr>
+          <td><b>伪装真实内容（Cloaking）</b></td>
+          <td>向 Google 爬虫展示合规页、向用户展示另一页属于严重违规；点击跟踪代码重定向到违规页也算。</td>
+          <td>落地页对所有访问者保持一致；使用 Google 认证的点击跟踪代码；定期用安全浏览工具检查站点是否被植入伪装内容。</td>
+        </tr>
+      </table>
+
+      <h3>B. Veryfb 社区实战高频问题（投手视角）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>社区场景</th>
+          <th>实战解法（社区共识）</th>
+        </tr>
+        <tr>
+          <td><b>新账户冷启动跑不动</b></td>
+          <td>新独立站 + 新广告账户，转化数据少，tROAS/tCPA 无法启用，点击贵、无转化。</td>
+          <td>先用「最大化点击」+ 低出价养数据；多建几个系列同时测试（有的系列会明显跑量）；冷启动期不看出价建议，看趋势。</td>
+        </tr>
+        <tr>
+          <td><b>广告不消耗 / 展示少</b></td>
+          <td>新系列开着没量，或跑着跑着突然不花钱。</td>
+          <td>排查链路：出价是否压得过低 → 账户/业务验证是否未完成 → Feed 是否被拒 → 受众是否过窄。社区经验：极低出价先跑通消耗，正常花钱后再逐步抬价扩量。</td>
+        </tr>
+        <tr>
+          <td><b>tROAS 早期乱调导致停摆</b></td>
+          <td>购物广告才 10 个转化就想设 200% tROAS，结果直接失去展示、彻底跑不动。</td>
+          <td>转化量不足时不动 tROAS（能出单就继续跑）；要调也只在「价值模型成熟后」小步改，宁可先调"单次转化金额"。</td>
+        </tr>
+        <tr>
+          <td><b>低客单价产品 ROI 上不去</b></td>
+          <td>客单 $20 左右的产品，Google CPC 高，算下来 ROI 达不到 10+。</td>
+          <td>低客单产品依赖极致 CPC 控制与 Feed 分层；客单价过低时 Google 只适合做辅助渠道，主力预算放 Meta/TK，Google 承接品牌与再营销。</td>
+        </tr>
+        <tr>
+          <td><b>高 ROAS 后扩量瓶颈</b></td>
+          <td>FB 跑出 3.8 ROAS 后，Google PMax + Shopping 的预算怎么加都放不大，GMV 增长卡住。</td>
+          <td>「强保利润率」与放量存在系统逻辑矛盾——扩量期先放宽 tROAS 1–2 档换取量级；潜力 SKU 单独建冷启动系列，不和主力系列混预算。</td>
+        </tr>
+        <tr>
+          <td><b>PMax「受预算限制」焦虑</b></td>
+          <td>系列状态出现"受预算限制"，订单量跟着下滑一段时间。</td>
+          <td>社区实测：能出单时此提示不一定要加预算（可能只是系统提示）；真正要看的是 IS 损失与转化成本，数据达标再扩。</td>
+        </tr>
+        <tr>
+          <td><b>Demand Gen：多系列还是多组</b></td>
+          <td>不同产品线分系列还是合并预算。</td>
+          <td>官方建议预算不足 $100 合并，但实战发现合并会限制测新与扩量——预算允许时按产品线分系列，各自独立学习。</td>
+        </tr>
+        <tr>
+          <td><b>账户验证与风控</b></td>
+          <td>广告主身份验证（广告客户验证）、支付方式验证频繁被要求；时区/账单国家绑定问题（账单国家决定可选时区）。</td>
+          <td>建账户时就确认账单国家与币种（后改不动）；验证材料提前备齐（营业执照、法人证件、支付凭证），验证失败 3 次将无法申诉封号。</td>
+        </tr>
+        <tr>
+          <td><b>旺季全渠道 ROI 暴跌</b></td>
+          <td>黑五前夕 Meta/Google/TK 同时 ROI 触底、预算花不满。</td>
+          <td>属于旺季流量疲劳 + 竞争加剧的行业现象；提前 4 周养账户权重，旺季内用老素材轮换 + 提频次扛衰减，别临时大改结构。</td>
+        </tr>
+        <tr>
+          <td><b>GMC 虚假陈述与申诉</b></td>
+          <td>独立站被 GMC 判虚假陈述封店，社区申诉帖常年高热。</td>
+          <td>整改清单：真实联系方式+地址、退换货/隐私/物流政策齐全、价格一致、删除虚假划线价 → 每项附截图申诉；申诉一次做足，别反复提交。</td>
+        </tr>
+      </table>
+      <h3>C. GMC 虚假陈述申诉实战清单（官方规则 + 行业申诉经验）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>原因 / 官方规则</th>
+          <th>解决方法 / 整改清单</th>
+        </tr>
+        <tr>
+          <td><b>网站模块不完整被判虚假陈述</b></td>
+          <td>90% 以上的 GMC 封号源于虚假陈述；常见于多品牌独立站的站点模块填写随意。</td>
+          <td>逐项统一：网站底部 / 联系我们 / 关于我们 / FAQ / 隐私政策 / 服务条款 / 退换货页面中的公司名、地址、电话、邮箱——<b>全站信息一致</b>，且与 GMC 后台企业信息一致。</td>
+        </tr>
+        <tr>
+          <td><b>隐蔽的不一致项</b></td>
+          <td>容易被忽略却会被机器审核抓到：</td>
+          <td>
+            <ul>
+              <li>产品重量未填（GMC 默认 0KG，运费却已设 → 判虚假陈述）</li>
+              <li>GMC 未设税费但网站勾选了 Charge Tax（税费口径不一致）</li>
+              <li>SEO 标题里残留折扣词（"50% off"）但产品实际无折扣 → 诱导点击</li>
+              <li>导入的五星假评论 → 申诉期间暂时关闭评论显示</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>申诉流程与次数</b></td>
+          <td>GMC 账户只有 2 次申诉机会，第二次后触发一周冷却期；未整改就点"申请审核"属无效申请。</td>
+          <td><b>先整改、后申诉，一次做足</b>：把诊断页问题全部修完、Feed 无新错误后再提交；申诉表逐条说明违规原因 + 已做修改 + 附件（营业执照、产品实拍、整改截图）。</td>
+        </tr>
+        <tr>
+          <td><b>封号后开新 GMC</b></td>
+          <td>封户后不改就重复开户属"规避系统"——<b>严重违规</b>，4 个月内都无法再开户。</td>
+          <td>封号后先定位原因、整改原账户；已重复开户的尽快注销多余账户只留一个再申诉。</td>
+        </tr>
+        <tr>
+          <td><b>地址真实性审核</b></td>
+          <td>Google 会用 Google Map + 搜索引擎交叉验证联系页地址；图片格式地址、为过支付审核编的美国地址都会露馅。</td>
+          <td>没有海外实体就老实展示与营业执照一致的中国地址（英文规范书写）；About 页定位与地址匹配，别写"在美国经营 20 年"这类对不上的故事。</td>
+        </tr>
+        <tr>
+          <td><b>Feed 六大质量违规</b></td>
+          <td>价格 / 图片 / 语言 / 运送 / 库存 / 货币任一项与落地页不一致即违规。</td>
+          <td>图片无水印无促销字；如实填写运输时间；及时更新库存与价格；Feed 与网站币种语言一致；Shopify 用户检查模板外链是否有效（常见跳到登录页或无效页）。</td>
+        </tr>
+      </table>
+
+      <h3>D. 转化数据对不上的官方排查要点（Google Ads vs 后台/GA4）</h3>
+      <table>
+        <tr>
+          <th>原因</th>
+          <th>官方说明与解决方法</th>
+        </tr>
+        <tr>
+          <td><b>转化延迟</b></td>
+          <td>Google Ads 按广告<b>展示日期</b>记转化，其他工具按<b>转化发生日期</b>记——天然存在口径差。用「转化次数（按转化时间）」列对齐；重大改动后数据最多需 7 天才完整；与 GA4 对比前等
+            24–48 小时同步。</td>
+        </tr>
+        <tr>
+          <td><b>转化重复统计</b></td>
+          <td>用户重新打开/刷新订单确认页会重复触发代码。解决：给转化代码加<b>唯一交易 ID（订单号）</b>，同 ID 第二次会被识别为重复不计入；Shopify 等平台确认已正确传入动态订单号（静态值会导致严重漏计）。
+          </td>
+        </tr>
+        <tr>
+          <td><b>统计方式设置</b></td>
+          <td>「记录每一次」vs「只记录一次」直接影响转化数；购买类用"每一次"、留资类用"仅一次"。查「重复率」列可估算切换后的数字。</td>
+        </tr>
+        <tr>
+          <td><b>价值虚高</b></td>
+          <td>加购、浏览等非购买操作被设为带价值的主转化。解决：切为<b>次要转化</b>或去掉价值，只让"购买"参与出价。</td>
+        </tr>
+        <tr>
+          <td><b>模型估算与无效流量</b></td>
+          <td>跨设备转化靠模型估算；无效点击的转化会被事后剔除（13 个月内），报表会小幅"回落"。属正常现象，看趋势而非逐笔对账。</td>
+        </tr>
+        <tr>
+          <td><b>增强转化未启用</b></td>
+          <td>iOS/隐私缺口靠增强型转化（SHA256 哈希第一方数据）补齐；2026 年 4 月起已统一为单一开关（网站代码/数据管理器/API 三种 UPD
+            通道合并）。用「转化诊断」页检查覆盖率与数据质量（目标：每周至少 20 次转化才能充分生效）。</td>
+        </tr>
+      </table>
+      <h3>E. PMax 深度坑点与 B2B 询盘投放问题（2026 补充收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 原因</th>
+          <th>解决方法（社区实战 + 官方新功能）</th>
+        </tr>
+        <tr>
+          <td><b>PMax 预算 100% 跑 Search</b></td>
+          <td>钱全烧在搜索渠道，一半出单还靠品牌词收割——社区高频求助帖。</td>
+          <td>Search 意图最强、预算偏斜属正常；但纯靠品牌词收割必须处理：设置<b>品牌排除</b> + 检查落地页/素材质量（素材弱时系统只敢投搜索）。用 2025 年起的「渠道成效报告」看预算分配与转化贡献。
+          </td>
+        </tr>
+        <tr>
+          <td><b>PMax 突然不消耗 / 展示骤降</b></td>
+          <td>预算充足但展示从 4 万掉到 100。</td>
+          <td>排查两条线：① <b>PMax 内部 Feed 冲突</b>（与 Shopping 系列抢同一批产品）；② 账户风控违规预警。纯 Feed 类商品改用「纯 Feed PMax」结构（素材留空、去掉自动生成素材）。
+          </td>
+        </tr>
+        <tr>
+          <td><b>高客单产品 0 转化</b></td>
+          <td>客单几千刀的家具类，出价选「争取更多点击」，每天烧 $50、CPC $0.3 就是不出单。</td>
+          <td>机器把钱分给了易点击无购买意图的流量。高客单从第一天就用<b>价值类出价</b>（最大化转化价值），预算按 ≥10 倍目标 CPA 设置，给足 3–6 周学习期。</td>
+        </tr>
+        <tr>
+          <td><b>学习期内乱改</b></td>
+          <td>第一周效果差就改出价改预算，学习期每次重置，永远跑不出来。</td>
+          <td>PMax 学习期至少 6 周不做大幅调整；改一次重置一次。上线前把受众信号、转化追踪、素材全部配齐再开跑。</td>
+        </tr>
+        <tr>
+          <td><b>没用上 2025 排除新功能</b></td>
+          <td>很多账户还不知道：PMax 已支持<b>系列层级排除关键词</b>（每个系列最多 10,000 个）。</td>
+          <td>同跑搜索广告时，PMax 必须排除品牌词，否则抢走品牌流量推高整体成本；结构分工：搜索广告用完全匹配保护品牌词+高转化词，PMax 负责拓新。</td>
+        </tr>
+        <tr>
+          <td><b>最终网址扩展开关拿捏</b></td>
+          <td>开启后流量被引到不相关页面（吸引错误询盘/低质点击）。</td>
+          <td>发现广告落在错误页面就先关 Final URL Expansion；需要精细化时申请白名单排除特定页面。B2B 名单型账户建议默认关闭。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ F ============ -->
+    <section class="card" id="s16f">
+      <h3>F. AI Max 新功能坑点与「广告不消耗」排查（2026-12 补充收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 原因</th>
+          <th>解决方法（官方说明 + 实操经验）</th>
+        </tr>
+        <tr>
+          <td><b>AI Max 默认开启没注意</b></td>
+          <td>新建搜索系列 AI Max <b>默认打开</b>；启用后所有关键词默认按广泛匹配处理，搜索词报告出现匹配类型"AI Max"的陌生查询。</td>
+          <td>建系列时在「关键字和广告」步骤主动检查开关；不想全放开就在<b>广告组级关闭搜索字词匹配</b>（disable_search_term_matching），关闭后各关键词的匹配类型才重新生效。</td>
+        </tr>
+        <tr>
+          <td><b>AI Max 动态着陆页 404</b></td>
+          <td>启用最终到达网址扩展后，配合跟踪模板出现 404 或跳到静态地址。原因：跟踪模板不含 {lpurl} 标记或用法非标准。</td>
+          <td>检查跟踪模板：无参数时用 {lpurl}；避免把 {lpurl} 嵌进参数中间（如 foo={lpurl}value）；启用 AI Max 前先验证动态着陆页与现有跟踪模板兼容。</td>
+        </tr>
+        <tr>
+          <td><b>AI Max 扩展失控怎么诊断</b></td>
+          <td>CPA 变崩时说不清"哪个搜索词 × 哪条广告文 × 落到哪个页"。</td>
+          <td>现状要手工串 4 份报告：搜索字词（看"来源"列）→ 关键字（看 AI Max 汇总行）→ 素材（Google AI 生成的文案）→ 着陆页（"选择方法"列筛出 AI 选定的 URL，与指定 URL 比
+            CVR/CPA）。官方已发布「搜索词-广告组合」连结报告，落地前先按周巡检 4 类异常：意图偏离词、意外着陆 URL、汇总行激增、生成文案表述跑偏。启用后至少 2 周不做大改。</td>
+        </tr>
+        <tr>
+          <td><b>广告不消耗总排查顺序</b></td>
+          <td>新系列 3 个工作日零展示——按顺序查，前 3 项 2 分钟就能排除多数情况。</td>
+          <td>官方顺序：① 账号是否被中止/结算问题 → ② 日期范围与开始结束日期 → ③ 广告/素材是否被拒登 → ④ 广告效力 → ⑤ 出价目标过低 → ⑥ 预算过低 → ⑦ 定位过窄 → ⑧ 系列间竞价重叠 → ⑨
+            转化追踪问题。注意：预算只是天花板不是目标——没显示"受预算限制"时加预算不会带来消耗。</td>
+        </tr>
+        <tr>
+          <td><b>Demand Gen 流量偏低</b></td>
+          <td>官方数据：80% 以上的需求开发系列流量低是预算限制所致。</td>
+          <td>
+            <ul>
+              <li><b>10 倍规则</b>：日预算 ≥ tCPA × 10（或"尽可能提高转化次数"≥ $100/天）</li>
+              <li>目标放宽 20–30%：漏斗中端格式，tROAS 目标应比 PMax/搜索宽松约 30%</li>
+              <li>Feed 类：至少 4 款获批、不同、有货的商品（建议 50 款），库存不足 4 款直接停投</li>
+              <li>保持「未知」性别年龄勾选——取消会排除大量未登录 iOS 流量</li>
+              <li>别同时用「新客户获取」目标 + 相似细分受众（算法冲突缩量）</li>
+              <li>72 小时内的大改会重置学习期，改幅控制在 ±15%，等 5–7 天再评估</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><b>展示次数正常波动误判</b></td>
+          <td>某周展示/点击突降就慌着改结构。原因：竞争对手加价、季节性搜索量变化、GDN 定价微调都属正常波动。</td>
+          <td>先用「说明」功能（悬停指标 → 查看说明）看官方归因，再决定动手；别为单周波动重置学习期。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ G ============ -->
+    <section class="card" id="s16g">
+      <h3>G. 广告客户验证（KYC）与无效流量问题（2026-12 第五轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>错过验证期限账号被暂停</b></td>
+          <td>Google 通知后 30 天内未启动验证、再 30 天内未完成——账号会被暂停（非中止），有预算也投不出去。审核周期 3–5 个工作日。</td>
+          <td>收到邮件/账号通知别忽视：30 天启动 + 30 天完成两个期限都要盯；状态更新最多滞后 5 个工作日，期间留意邮箱。被暂停后需联系客服重新获得申诉资格。</td>
+        </tr>
+        <tr>
+          <td><b>只有管理员能提交验证</b></td>
+          <td>验证入口只有账户<b>管理员权限</b>能看到和操作；代理商开的账户，投手常误用代理身份去验证。</td>
+          <td>先确认登录邮箱有管理员权限；代理商账户<b>切勿以代理商身份验证</b>（如误点需联系 Google 客服修改重新验证）；资料由投手准备、管理员提交。</td>
+        </tr>
+        <tr>
+          <td><b>验证反复被拒（名称/地址不一致）</b></td>
+          <td>官方列出的高频被拒原因：组织名与营业执照法定全名不完全一致（含后缀标点）、地址与证件不符、网站与账号无关联。</td>
+          <td>三处信息逐字一致：营业执照 ↔ 身份证 ↔ Google Ads 账单资料；地址证明文件须为近 90 天内签发；有行业资质要求（医疗/金融等）要附执照。</td>
+        </tr>
+        <tr>
+          <td><b>文件不合格</b></td>
+          <td>截图、网页截图、数字身份证件<b>不被接受</b>；模糊、有眩光、缺页、压缩包都会被拒。</td>
+          <td>用纸质文件原件的照片/扫描件（PDF/JPG/PNG），彩色、四角清晰、全页无遮挡；多次被拒的账户先对照官方文件要求页逐项自检再重提。</td>
+        </tr>
+        <tr>
+          <td><b>业务运营验证卡壳</b></td>
+          <td>需说明业务模式、合作伙伴关系、价值链第三方（代理商、域名所有者、登录账号的其他方），信息不足即被拒。</td>
+          <td>提前准备：与品牌方的正式协议/合同、印有对方抬头的业务关系证明；网站上提及但无正式关系的第三方，要么补文件要么删掉提及；验证前完成广告客户身份验证（3 次验证失败将失去申诉资格）。</td>
+        </tr>
+        <tr>
+          <td><b>更名/合并触发重新验证</b></td>
+          <td>更新账单法定名称、支付资料、账单地址会立即触发新一轮验证。</td>
+          <td>改名/合并前先规划好材料；验证状态会公开在广告信息公开中心（名称、更名历史、投放记录），保持公示信息与实际一致。</td>
+        </tr>
+        <tr>
+          <td><b>无效流量（IVT）被扣款？</b></td>
+          <td>恶意点击/机器人流量其实<b>不计费</b>：2026 年官方博客披露，系统升级已使广告主接触无效线索平均减少 30%。</td>
+          <td>在系列报告添加「无效点击」列看系统已过滤的量；账单「调整」下拉里的「Invalid activity」是事后退款抵扣；报告编辑器里用「无效活动退款报告」看扣除后的真实净效果。</td>
+        </tr>
+        <tr>
+          <td><b>怀疑被恶意点击怎么办</b></td>
+          <td>点击激增但转化掉队，怀疑竞品或机器人攻击。注意：第三方工具标记的"可疑 IP"可能已被 Google 过滤，勿重复恐慌。</td>
+          <td>① 账户设置里添加 <b>IP 排除</b>；② 近 60 天的异常流量可向 Google 提交「无效流量调查请求」（附尽可能多的证据，调查需数个工作日）；③
+            对比「无效点击」列趋势——该列上涨说明系统在主动保护预算。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ H ============ -->
+    <section class="card" id="s16h">
+      <h3>H. 品牌词截流与开户渠道风险（2026-12 第六轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>竞品投我的品牌词，能告吗？</b></td>
+          <td>Google 商标政策<b>不限制把商标用作关键词</b>——竞品完全可以竞价你的品牌词，只要广告文案里不冒充官方。竞价分析报告能发现重叠广告主，但不展示对方的完整关键词和出价配置。</td>
+          <td>按证据分级处理：① 用「竞价分析」报告（记录日期/设备/范围）找到重叠域名 → ② 查广告信息公开中心核实对方身份与素材 → ③
+            明显冒充官方（商标用于文案、仿冒展示）才走商标投诉；普通竞价属正常竞争，回到自己的广告质量和落地页应对。</td>
+        </tr>
+        <tr>
+          <td><b>动态关键词插入（DKI）截流</b></td>
+          <td>竞品竞价你的品牌词并开 DKI，Google 会自动把用户搜索词（你的品牌名）插进对方广告标题——竞品从没手写你的商标，系统内不算违规，用户看到却像官方关联。</td>
+          <td>Google Ads 后台内很难直接发现，需要<b>人工审计搜索结果页</b>；通常在品牌 CPC 上升或转化率下滑后才察觉。发现后截图保存（广告、展示域名、落地页、日期）再走投诉路径。</td>
+        </tr>
+        <tr>
+          <td><b>对比型落地页打擦边球</b></td>
+          <td>竞品广告文案完全中性（"Compare top tools"），落地页却是"XX alternatives / XX vs 对比表"——平台审广告不管落地页内容，形成灰色地带。</td>
+          <td>保存落地页证据；若页面有误导性关联或虚假对比可投诉；同时检查自家品牌落地页的产品识别和转化路径——落地页转化差时先改页面，别只加出价硬扛。</td>
+        </tr>
+        <tr>
+          <td><b>品牌变体+修饰词绕开审核</b></td>
+          <td>竞品不投你的品牌全名，专投"品牌名 + alternative / pricing / review"等修饰组合，广告不点名但吃搜索语境。</td>
+          <td>这是政策允许的操作；防御思路：自家品牌系列用完全匹配守住品牌主词 + 品牌设置（Brand Settings）里的「限定的品牌」功能精确圈定品牌流量；对变体词做监控表持续跟踪。</td>
+        </tr>
+        <tr>
+          <td><b>代理开户 vs 自主开户</b></td>
+          <td>社区常问：开户找代理还是自己下？代理户（企业户/海外账单户）有返点和 GMC 辅导，但自主户资料更可控。</td>
+          <td>自投 DTC 建议自主开户 + 官方认证代理商协助（资质、账单、GMC 更稳）；选代理时认准官方认证资质；无论哪种，验证资料必须与营业执照一致（见 G 节）。</td>
+        </tr>
+        <tr>
+          <td><b>黑户/购号的连坐风险</b></td>
+          <td>黑产用收购的境外个人账户、空壳资质批量开户投放——一旦被检测，关联付款方式与验证身份的账号全部连坐中止（官方 FAQ 明确：被封账号相关联的账号也会被中止，新建账号也会被自动中止）。</td>
+          <td>绝不购买他人身份开设的账户；自己多个账户确保每个都关联真实业务、使用安全支付方式；曾被中止的账号先用同身份文件成功申诉恢复，再考虑新开。</td>
+        </tr>
+        <tr>
+          <td><b>账单拒付 = 账号中止</b></td>
+          <td>对正当 Google Ads 费用发起银行拒付（chargeback），账号会被中止；银行裁定退款成立则账号留下逾期未结款项。</td>
+          <td>对不明扣款先用官方「不明扣款排查工具」识别来源（账单显示 GOOGLE*ADS + 10 位客户 ID）；确属盗刷走退款流程并换卡；自己的账号有争议联系 Google Ads 支持而非银行。</td>
+        </tr>
+        <tr>
+          <td><b>仿冒 Google 官方的钓鱼广告</b></td>
+          <td>黑产投"my business"等词仿冒 GBP 登录页窃取商户账号凭据，受害者主页被接管后遭篡改或二次投放。</td>
+          <td>商户自查：管理后台一律手动输入官方域名直达，别点搜索结果置顶赞助商广告；账号启用两步验证；发现凭据泄露立即填官方「账号被盗用表单」并改密码。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ I ============ -->
+    <section class="card" id="s16i">
+      <h3>I. UAC 应用推广与版位盲区问题（2026-12 第七轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 原因</th>
+          <th>解决方法（官方规则 + 社区实战）</th>
+        </tr>
+        <tr>
+          <td><b>AC 系列类型选错</b></td>
+          <td>新手把 AC2.5 当成在"应用互动"子类型里选，导致系列类型一开始就错，数据达不到预期还找不到原因。</td>
+          <td>AC1.0~3.0 带数字的系列<b>都选「应用安装」子类型</b>，区别在出价与目标：1.0 按 tCPI 拉安装（新品发行）、2.0 按 tCPI 拉"可能完成应用内操作的安装"、2.5 按 tCPA
+            优化应用内事件（需 Firebase/第三方回传）、3.0 按 tROAS 优化价值（必须接 Firebase）。</td>
+        </tr>
+        <tr>
+          <td><b>UAC 预算出价倍数不达标</b></td>
+          <td>预算不足导致学习数据不够，系统只能选择性展示，越跑越慢。</td>
+          <td>官方推荐：安装类日预算 ≥ tCPI × 50；事件类日预算 ≥ tCPA × 10；AC1.0 出价可比实际单价高 30–50%（部分地区 2 倍）来喂饱学习期；AC3.0 的 tROAS 初期设为低于历史 7
+            天均值 20–30%，先学起来再收紧。</td>
+        </tr>
+        <tr>
+          <td><b>优化事件太深，系统学不动</b></td>
+          <td>直接优化购买等深度事件，但该事件每天连 10 个不同用户都完不成，算法没有学习信号。</td>
+          <td>官方建议：选<b>每天至少 10 个不同用户能完成</b>的最深事件；购买太稀疏就先上移一层（加购、试用开始）；事件回传对接的准确性在上线初期重点盯。</td>
+        </tr>
+        <tr>
+          <td><b>iOS 72 小时回传延迟</b></td>
+          <td>调整出价/预算后 1–2 天内看不到效果，急着再调，结果学习失败、预算不升反降。</td>
+          <td>iOS 有 72 小时回传延迟；调整最快隔 1–2 天一次、幅度 ≤20%、一次只动一个变量；重大改动会重置 7–14 天学习期。</td>
+        </tr>
+        <tr>
+          <td><b>UAC 素材"数量够但组合单一"</b></td>
+          <td>同一条视频横竖屏裁三份填满位槽，看似素材多，算法组合空间其实为零。</td>
+          <td>
+            素材按<b>角度多样化</b>（问题陈述/结果展示/用户见证）而不是按尺寸裁剪；每个广告组聚焦一个功能或受众诉求，素材报告才能告诉你哪种信息有效；淘汰"Low"素材一次只换几张，别全换引发学习震荡；评分差但几乎没展示的素材不是被拒绝，看清展示量再动手。
+          </td>
+        </tr>
+        <tr>
+          <td><b>多 AC 系列互相抢量</b></td>
+          <td>扩量时复制多个系列，用户群高度重叠，互相竞价推高 CPA。</td>
+          <td>用素材差异化、地区差异化、优化事件类型差异化来避免同型竞争；饱和后可加 Web Campaign 补量；扩量优先开新系列针对不同目标，而不是在老系列里硬加预算。</td>
+        </tr>
+        <tr>
+          <td><b>PMax/Demand Gen 版位数据"看不见"</b></td>
+          <td>想知道广告具体投到了哪里，发现报告数据有限。原因：展示位置报告只覆盖部分广告资源（网页/移动应用/YouTube 视频），Gmail、Discover 等自有自营版位被汇总归类。</td>
+          <td>官方明确：<b>展示位置报告是品牌保障工具，不是效果评估工具</b>——评估效果用渠道成效报告 + 网络细分（Discover/Gmail/YouTube/GDN/Maps 分开看）；Demand Gen
+            已支持渠道控制（Channel Controls）按版位取舍，如只投 YouTube Shorts。</td>
+        </tr>
+        <tr>
+          <td><b>搜索不到自己广告就慌</b></td>
+          <td>手动搜索看不到自己的广告，以为投放失败。原因：广告预览工具只模拟单次竞价，且受搜索记录、位置、设备影响。</td>
+          <td>以账号内<b>实际展示次数指标</b>为准，别靠手动搜索判断；配合「广告预览及诊断」工具和诊断分析定位问题；关键字显示"搜索量较低"属正常状态而非故障。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ J ============ -->
+    <section class="card" id="s16j">
+      <h3>J. 广告审核拒登细节与质量得分深度问题（2026-12 第八轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>编辑类拒登（标点/大写/间距）</b></td>
+          <td>标题用感叹号或多个感叹号、"FREE" 全大写、标点后无空格或标点前有空格（"High Quality.Low Price"）、使用【 】等非常规符号，均违反编辑政策。</td>
+          <td>大写只用于词首字母；例外：商标/品牌名（全站一致大小写）、常见缩写（ASAP/USA）、优惠券代码；修正后保存即自动重审。</td>
+        </tr>
+        <tr>
+          <td><b>图片素材资源被拒</b></td>
+          <td>高频拒登原因：图片上叠加文字/徽标（搜索图片素材严禁，PMax 允许但建议每比例至少 1 张干净图）、后期拼贴、过多空白、模糊/扭曲/裁剪不当、裸露或性暗示内容。</td>
+          <td>使用门槛：账号满 60 天 + 政策记录良好 + 过去 30 天有搜索支出；规格 1:1（≥300×300，建议 1200×1200）与 1.91:1，重要内容放中间 80%
+            区域，≤5120KB；启动态图片素材增加投放资格。</td>
+        </tr>
+        <tr>
+          <td><b>视频不可用导致拒登</b></td>
+          <td>YouTube 视频被设为私享/已删除/仅限赞助者/直播首映，广告随之拒登；广告上线后又编辑了视频内容，同样触发拒登。</td>
+          <td>确保视频"公开"且不设年龄限制（受限需申诉或换视频）；上线后不要编辑源视频——改了就删广告重建新广告用更新后的链接。</td>
+        </tr>
+        <tr>
+          <td><b>目标页面无法抓取</b></td>
+          <td>robots.txt 屏蔽了大部分内容、robots.txt 读取超时、或网站抓取容量不足（近期提交大量广告+点击跟踪代码占用配额）。</td>
+          <td>用 Search Console 验证 AdsBot 可访问；跟踪代码影响抓取容量时把广告分批、分几天提交；检查抓取错误与抓取速度。</td>
+        </tr>
+        <tr>
+          <td><b>诱骗点击内容</b></td>
+          <td>假"下载/安装"按钮、假系统警告或错误弹窗、模仿发布商内容或消息通知、透明背景、无法正常使用的假控件（播放键/滑块）。</td>
+          <td>广告必须与发布商内容有明显区隔（背景/边框反差），清楚标明品牌、产品或宣传内容；移除所有欺骗性元素后重审。</td>
+        </tr>
+        <tr>
+          <td><b>竞争性言辞（最高级/比较级）</b></td>
+          <td>"best"、"#1"、"better than" 等用语需着陆页提供第三方证明；<b>定向中国的简繁体广告一律禁用</b>最高级和比较级，即使有证明。</td>
+          <td>DTC 出海文案自查：删掉或改为可验证的具体卖点；同一素材按目标市场区分版本。</td>
+        </tr>
+        <tr>
+          <td><b>把质量得分当优化目标</b></td>
+          <td>官方明确：质量得分是<b>诊断工具</b>，不参与竞价计算，且随每次搜索的情境变化——不必纠结那个 1–10 的数字本身。</td>
+          <td>看三要素状态（预期 CTR/广告相关性/着陆页体验，各分"低于/平均/高于平均"）找最弱项；相关性差→按主题重组广告组；预期 CTR 差→文案突出独特卖点和明确 CTA；着陆页差→广告承诺与页面一致 +
+            移动端适配 + 加载速度。</td>
+        </tr>
+        <tr>
+          <td><b>影响质量得分的认知误区</b></td>
+          <td>官方澄清常见误解：出价金额、账号结构（不改广告文案的重组）、展示频率、报告的转化数、是否投放其他网络、广告在页面上的位置——<b>都不影响</b>广告质量评估。</td>
+          <td>别为质量得分去抬出价或重排结构；新关键字会继承相关关键词/广告/落地页的历史表现，所以账户整体健康度会带动新词起步。</td>
+        </tr>
+        <tr>
+          <td><b>质量差的真实代价：CPC 降不下来</b></td>
+          <td>广告质量差时，即使搜索词竞争不激烈，实际 CPC 也会接近最高出价；质量还决定广告评级门槛——质量不够，出价再高也上不了页首。</td>
+          <td>提分路径优先于加价：先修着陆页体验（最常被忽视），再修文案相关性，最后才考虑加价；用"页首展示率"验证改善效果。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ K ============ -->
+    <section class="card" id="s16k">
+      <h3>K. 搜索合作伙伴与自动化规则/脚本安全问题（2026-12 第九轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>搜索合作伙伴默认开启</b></td>
+          <td>新建搜索系列<b>默认包含搜索合作伙伴</b>（非 Google 的搜索网站、YouTube 搜索结果页等）；官方直言这些网站的点击"未必总是高度精准的目标流量"。</td>
+          <td>以抓 Google 搜索意图为主的系列：在广告系列设置的「投放网络」中取消勾选"包括 Google 搜索合作伙伴"；同一区块的"展示广告网络扩展"也建议不勾选，避免预算流向内容网站。</td>
+        </tr>
+        <tr>
+          <td><b>合作伙伴流量质量存疑</b></td>
+          <td>CPC 与 Google 搜索一样按点击计费，但流量意图更弱、更不稳定，常成为预算悄悄流失的去处。</td>
+          <td>判断依据：用「细分 → 网络（含搜索合作伙伴）」单独看合作伙伴的消耗、转化和线索质量，与 Google 搜索的转化成本对比——让数字决定开关，而不是凭感觉。</td>
+        </tr>
+        <tr>
+          <td><b>想排除个别伙伴站但排不干净</b></td>
+          <td>账户级展示位置排除 2024 年 3 月起也适用于搜索合作伙伴网络，但只支持<b>整域排除</b>——子域名、子页面排除在合作伙伴网络上无效。</td>
+          <td>路径：工具 → 内容适用性 → 高级设置 → 排除的展示位置，输入完整域名（每账户上限 65,000 条）；也可先试 2026 年 10 月起推出的「渠道优先级」：把合作伙伴设为 Low priority
+            并给小额预算分配做测试。</td>
+        </tr>
+        <tr>
+          <td><b>PMax 无法关闭合作伙伴</b></td>
+          <td>效果最大化系列无手动网络控制，官方明确不能选择退出特定网络（含搜索合作伙伴）。</td>
+          <td>唯一工具是账户级展示位置排除 + PMax 品牌排除；需要精确网络控制时用标准搜索系列，不要全压 PMax。</td>
+        </tr>
+        <tr>
+          <td><b>自动化规则在"无人值守"时改账户</b></td>
+          <td>已启用的规则带着自己的条件和时间表运行——即使条件触发的执行人早已下班；规则名叫"周末保护"，实际动作却可能是改预算或暂停。官方文档：计划规则可能在条件触发后 2 小时内执行。</td>
+          <td>定期导出所有已启用规则（工具 → 批量操作 → 规则），逐条读<b>动作和范围</b>而不是只看名字；每条会写入账户的规则指定负责人；版本历史 + 修改历史能看到规则改了什么。</td>
+        </tr>
+        <tr>
+          <td><b>脚本的修改无法撤销</b></td>
+          <td>官方文档明确：脚本执行的更改<b>不可通过批量操作撤销</b>（批量撤销只覆盖批量修改、复制粘贴、自动化规则和批量上传）；脚本最长可运行 30 分钟，且可在无人登录时按计划执行。</td>
+          <td>铁律：让脚本在改动前把<b>旧值写入日志或表格</b>，出错才能手动还原；新脚本先做只读的报告/告警类，预览模式检查 Changes/Logs 后再小范围上线；经理账号脚本会在多个子账号同时生效，风险成倍放大。
+          </td>
+        </tr>
+        <tr>
+          <td><b>第三方工具的授权残留</b></td>
+          <td>脚本、第三方优化工具的授权长期有效，原作者失去账号权限后脚本会停但授权可能仍在；API 修改也走同样的权限通道。</td>
+          <td>定期在 Google 账号「安全性 → 第三方访问权限」清理授权；排查异常修改时用修改历史（Change History）过滤 API 来源，记录账户 ID、时区、受影响系列和新旧值，再找对应工具的负责人对账。
+          </td>
+        </tr>
+        <tr>
+          <td><b>规则互相对打</b></td>
+          <td>两条自动化对同一系列做相反操作（一个提价一个降价、一个暂停一个启用），来回拉锯。</td>
+          <td>登记表的列结构、示例行与铁律自查见<b>附录模板 4</b>（自动化登记表）；此处只强调两条：避免两条规则能互相撤销对方的操作；促销季前导出登记表，事后才能区分人为改动与自动化副作用。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ L ============ -->
+    <section class="card" id="s16l">
+      <h3>L. 促销附加信息、本地服务广告与结算税务问题（2026-12 第十轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>促销附加信息被拒</b></td>
+          <td>常见拒登点：优惠码字段填的不是优惠码（写成产品描述、电话号码、宣传语）；宣传的优惠在落地页找不到或难以找到（无法兑现的优惠）；各字段指向的广告主不一致（相关性不明确）。</td>
+          <td>优惠码字段只填真实可用的优惠码；确保促销在落地页醒目可见且价格准确；附加信息被拒不会连累广告本身，但不会展示——旺季前提前检查促销附加信息状态。</td>
+        </tr>
+        <tr>
+          <td><b>本地服务广告（LSA）资质门槛</b></td>
+          <td>LSA 要求通过 Google 的筛查验证：执照、保险、背景调查（企业实体/企业主/服务人员），锁匠、车库门维修等品类还需高级验证（含视频面试）。必须关联已验证的 Google Business Profile。
+          </td>
+          <td>先创建并验证 Google Business Profile 再开 LSA；确保执照/保险在有效期内且覆盖服务地区（边境两州的执照问题要注意）；高级验证审核 Google Ads
+            账户历史、公开数据，行为记录很重要。</td>
+        </tr>
+        <tr>
+          <td><b>LSA 诚实定价要求</b></td>
+          <td>官方政策禁止：到现场后抬价（除非工作范围明显变化）、不披露诊断费/上门费、就未完成的工作收费、拒绝提供收据。多次消费者投诉会降低排名甚至不展示。</td>
+          <td>报价即承诺；诊断费/上门费在电话里就披露清楚；每单提供收据；差评和投诉会直接影响 LSA 排名，客服纠纷要主动解决并留痕。</td>
+        </tr>
+        <tr>
+          <td><b>后付费扣款频率困惑</b></td>
+          <td>"为什么一个月被扣了好几次？"——后付费在费用达到起付金额时即扣款，加上每月 1 日结算未付余额，一个月可能多次扣款。</td>
+          <td>例：起付金额 $500、月消费 $1500 → 当月扣 3 次。账单显示 GOOGLE*ADS + 10 位客户 ID；多账户用户先核对是哪个账户的扣款再用官方排查工具定位。</td>
+        </tr>
+        <tr>
+          <td><b>发票与交易记录对不上</b></td>
+          <td>月度结算活动费用与发票费用相差一两天；预付款账户会收到两组账单（预付时一组、月底一组）。</td>
+          <td>属正常现象——Google Ads 与银行系统的时间差；调整项/赠送金额在同一结算周期使用也会造成增值税发票与交易记录不一致。交易页面时间固定按太平洋时间显示，与其他报表对账时先换算时区。</td>
+        </tr>
+        <tr>
+          <td><b>增值税号与税务信息</b></td>
+          <td>常把增值税登记号误输为税号——增值税登记号以国家/地区 ID 开头 + 最多 12 位数字或字母；账单本身具法律效力，可作增值税抵扣凭证，无需盖章签名。</td>
+          <td>在「结算 → 设置 → 付款人详细信息 → 管理税务信息」中添加增值税号；月度增值税发票次月第 5 个工作日生成；印尼等预扣税市场需按规定提交税单据（如 Bukti Potong）避免账户产生未结余额。</td>
+        </tr>
+        <tr>
+          <td><b>月结发票付款不生效</b></td>
+          <td>已付款但发票仍显示未结。注意：月结在线付款仅限特定币种（美国/USD 走 Google Ads 界面，英国与 19 个欧盟国家走 Google Payments Center）。</td>
+          <td>先确认款项已从银行账户扣出；超过 5 个工作日仍未到账，通过官方「发票付款求助」表单提交付款资料 ID（发票封面 12 位数）、发票号、金额和付款凭证。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ M ============ -->
+    <section class="card" id="s16m">
+      <h3>M. 线下转化导入与 MCC 经理账号管理问题（2026-12 第十一轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>线下转化导入通道迁移</b></td>
+          <td>2026 年 6 月 15 日起，线下转化导入和增强型潜在客户转化上传迁移至 <b>Data Manager API</b>，Google Ads API 中的旧通道被禁用；2026 年 1–6
+            月无请求的开发者令牌不在旧版许可名单内。</td>
+          <td>还在用 API 脚本调 UploadClickConversions 的先检查迁移；界面操作走「数据管理器」（Data Manager）的文件上传或连接器；GCLID
+            导入已是旧版功能，官方推荐新设置直接用<b>增强型潜在客户转化</b>。</td>
+        </tr>
+        <tr>
+          <td><b>GCLID 导入 vs 增强型潜在客户转化怎么选</b></td>
+          <td>两者窗口期不同：GCLID 导入 90 天有效；增强型潜在客户转化 63 天（自最后一次点击起）。无 GCLID 时传统导入无法匹配，增强型可凭哈希后的邮箱/电话匹配。</td>
+          <td>落地页表单用隐藏字段捕获 GCLID（保留原始大小写）+ 邮箱/电话 + 时间戳；同一转化事件可同时提交 GCLID 和用户提供的数据；GBRAID/WBRAID（iOS 流量）与 GCLID
+            可同行提交（2025-10 起不报错），但用 BRAID 时转化次数设置必须是「每一次」。</td>
+        </tr>
+        <tr>
+          <td><b>线下转化导入常见报错</b></td>
+          <td>官方 FAQ 高频报错：转化名称在目标账号找不到、转化日期早于点击日期、点击太久无法导入、系统仍在处理需 12 小时后重传。</td>
+          <td>逐条对治：MCC 上传统一账单时启用跨账号转化跟踪；转化时间延后 1–2 天或检查时区；GCLID 超 90 天的数据无法导入 → 提高上传频率；定期上传前等 6
+            小时。验证：转化操作必须先建（"导入点击后发生的转化"类型）。</td>
+        </tr>
+        <tr>
+          <td><b>智能出价 + 线下转化的节奏</b></td>
+          <td>导入频率太低、数据不全会导致智能出价优化方向失真。</td>
+          <td>官方建议：至少每天上传（做不到就固定每 2 天/每周）；上传所有转化并带价值；tROAS 场景先等 6 周让回报率对齐再评估；预算准备好承受最多 2 倍日均。转化上传后 55
+            天内可用「转化调整」改数值——但"撤销"过的转化不能再调整。</td>
+        </tr>
+        <tr>
+          <td><b>MCC 关联上限与层级限制</b></td>
+          <td>官方硬限制：一个 Google Ads 账号最多被 5 个经理账号直接管理；一个经理账号只能被 1 个上级直接管理；层级最深 6 层；同一 MCC 层级内一个账号只能关联一个经理账号；关联数量上限按过去 12
+            个月消费额决定。</td>
+          <td>规划账户树前先对齐这些上限；最多 20 个 Google Ads 账号可关联同一邮箱；关联现有账号不会改动其历史、登录信息和付款方式（除非主动启用合并结算）。</td>
+        </tr>
+        <tr>
+          <td><b>关联 ≠ 所有权</b></td>
+          <td>经理账号关联子账号后默认<b>没有管理所有权</b>——无法添加管理员、恢复账号、解除其他经理账号、转移所有权。</td>
+          <td>需要完全管理权的场景（月结、信用额度申请）要在子账号里把 MCC 设为"所有者"；代理商交接时重点核对所有权归属；单人管理员账户是单点风险，官方建议至少配两名管理员。</td>
+        </tr>
+        <tr>
+          <td><b>多方审批（MPA）机制</b></td>
+          <td>3 名以上管理员的账户可开启：敏感更改（用户管理、MCC 关联、结算更改）需第二位管理员批准，20 天不响应自动过期；MCC 请求关联独立账户时强制执行 MPA。</td>
+          <td>管理员团队约定好查看「访问权限和安全 → 安全请求」标签页的习惯（系统只发产品内通知，审批类不发邮件）；别把审批流程压在一个人身上——支持团队无法代批。</td>
+        </tr>
+        <tr>
+          <td><b>账户被入侵的应急处理</b></td>
+          <td>可疑登录、不明修改、不明扣款。官方应急三步：全设备恶意软件扫描 → 改 Google 账号密码及同密码的其他账号 → 启用两步验证。</td>
+          <td>进阶防护：Passkey 替代密码、多方审批、Security Agent 异常监测；账号被盗用填官方「账号被盗用表单」；日常定期审计用户列表、移除不活跃用户、按需授权。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ N ============ -->
+    <section class="card" id="s16n">
+      <h3>N. 报表口径、诊断工具与批量操作问题（2026-12 第十二轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>「说明」（Explanations）该什么时候用</b></td>
+          <td>成本、点击、展示、转化指标单日/单周大幅波动时，系统在指标旁提供自动归因说明（竞品动态、搜索量变化、季节性、网站问题等）。很多投手不知道这个功能，靠猜。</td>
+          <td>波动时先悬停指标看「查看说明」，官方归因能直接排除大部分瞎猜；说明没有覆盖的原因（如落地页改版）再用修改历史交叉对账——两者都不指向原因时才动结构。</td>
+        </tr>
+        <tr>
+          <td><b>诊断分析与广告预览的区别</b></td>
+          <td>广告预览只模拟一次竞价（且受个人搜索历史影响），诊断分析则批量检查账户级别的投放资格问题（政策、预算、出价、定位）。</td>
+          <td>确认广告真实状态永远用账户内数据 + 广告预览及诊断工具，别手动搜索；广告预览生成的链接发给同事复查不会计入展示次数，可以放心用。</td>
+        </tr>
+        <tr>
+          <td><b>修改历史（Change History）是复盘的后悔药</b></td>
+          <td>效果突变的归因争议（"我没改过"vs"肯定有人动过"）在多人协作账户高频出现。修改历史记录所有人工/自动化/API/脚本改动，含时间、操作人、改动前后值。</td>
+          <td>效果异常第一时间打开修改历史，过滤到波动开始时间点之前的 72 小时，看改了什么；注意学习期重置型操作（出价策略切换、预算大改、素材重建）的效果是延迟 1–2 周显现的，归因时间窗要放宽。</td>
+        </tr>
+        <tr>
+          <td><b>草稿与实验的门槛</b></td>
+          <td>很多账户从没做过正规 A/B——结构实验（草稿系列 vs 当前系列均分流量）需要实验系列日预算 ≥ 当前系列的 1 倍，且实验期至少 4–6 周才有统计意义。</td>
+          <td>三个必做实验场景：① 品牌词增量验证（品牌排除 on/off）② PMax 与标准 Shopping 的同池对决 ③ 新落地页转化率。只做 1–2 个关键实验，别把账户变成实验场——每个实验都有机会成本。
+          </td>
+        </tr>
+        <tr>
+          <td><b>报表编辑器与自定义列的效率差</b></td>
+          <td>逐个系列点开看数据是新手节奏；老手用报表编辑器（Report Editor）搭建"系列 × 设备 × 国家"交叉表 + 自定义列一次看全。</td>
+          <td>把常用交叉表存成模板每周调用；自定义列加上「搜索展示份额损失」「转化次数（按转化时间）」「重复率」三列，能提前发现大部分结构问题。</td>
+        </tr>
+        <tr>
+          <td><b>批量操作撤销的安全网</b></td>
+          <td>批量修改、复制粘贴、自动化规则、批量上传这四类操作支持批量撤销，但撤销窗口有限且<b>脚本改动不在覆盖范围</b>。</td>
+          <td>大批量改动前先导出改动对象的旧值快照（CSV）；改完立即抽查 5–10 条；发现错误马上撤销别拖——超过撤销窗口后只能靠修改历史手动逐条回滚，成本十倍。</td>
+        </tr>
+        <tr>
+          <td><b>多账户 MCC 报表的口径统一</b></td>
+          <td>MCC 汇总报表里各子账户时区、币种、转化窗口不一致，直接加总得出错误结论。</td>
+          <td>MCC 层看趋势（趋势不受口径影响），绝对值核对下到各子账户原生报表看；强制要求所有子账户统一转化窗口与归因模型（MCC 级别可设默认值），新开子账户继承同一套口径。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ O ============ -->
+    <section class="card" id="s16o">
+      <h3>O. 素材资产、竞品情报与团队协作问题（2026-12 第十三轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>素材库的"版本管理"缺失</b></td>
+          <td>素材改了几版、哪版在跑、哪版被淘汰全靠记忆——素材疲劳该换时找不到上一版的好素材，重复试错。</td>
+          <td>台账的完整列结构、状态枚举与命名规则见<b>附录模板 3</b>（素材台账）；核心原则：素材命名带版本号（如 hero_v3_UGC），让"换素材"从手感变成流程。</td>
+        </tr>
+        <tr>
+          <td><b>素材生产与投放的脱节</b></td>
+          <td>设计团队凭感觉出素材，投放团队事后看数据挑——产出大量"好看但不跑量"的素材，迭代效率低。</td>
+          <td>反向工作流：投放团队从搜索词报告 + 组合报告提炼"什么说法在跑量" → 翻译成素材需求单（角度+钩子+规格）→ 设计按单生产 → 数据回流验证。素材是数据的产物，不是创意的赌注。</td>
+        </tr>
+        <tr>
+          <td><b>竞品素材情报的系统化收集</b></td>
+          <td>只在"感觉被卷"时才去看竞品广告，情报零散。广告信息公开中心可按品牌/域名查全量在投素材与投放时长。</td>
+          <td>每月固定一次：核心 5–10 个竞品的广告信息公开中心巡检（新素材、投放时长=预算信号、落地页变化）+ 订阅竞品邮件/社媒观察促销节奏；汇总成一页竞品情报简报给团队。</td>
+        </tr>
+        <tr>
+          <td><b>多语言素材的翻译陷阱</b></td>
+          <td>机翻文案在目标市场"能看懂但不地道"，RSA 标题超过字符上限被截断关键词，德语复合词超长导致移动端展示残缺。</td>
+          <td>翻译工作流：母语者校对语义 + 保留 10–20% 字符余量（德语法语普遍比英语长 20–30%）+ 关键词在各语言的本地同义词覆盖（别直译英文词表）；素材文案本地化成本必须算进市场预算。</td>
+        </tr>
+        <tr>
+          <td><b>团队分工的"账户守护人"制度</b></td>
+          <td>多人共管账户，出价、预算、素材谁都能改，效果波动找不到原因（配合修改历史也理不清）。</td>
+          <td>每个系列指定唯一守护人（改动脉络可追溯）；改动走"申请—审批—记录"三步（大改动过群确认）；把 N 节的修改历史检查列入周会固定议程——账户治理的本质是改动的可追溯。</td>
+        </tr>
+        <tr>
+          <td><b>与代运营的考核博弈</b></td>
+          <td>代运营按投放额抽佣 → 有放大预算的动力；品牌方按 ROAS 考核 → 有收紧目标的动力，目标错位导致互相指责。</td>
+          <td>合同里写清三方数字：品牌方出毛利底线与红线 CPA、代理承诺数据密度建设动作（而非绝对 ROAS）、双方共享后台原始数据（不只看代理报表）；月度会用"净毛利 ROAS"对齐（见十二章），而不是平台报表 ROAS。
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ P ============ -->
+    <section class="card" id="s16p">
+      <h3>P. 复盘方法论、增长架构与职业协作问题（2026-12 第十四轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>复盘只看结果不看假设</b></td>
+          <td>月度复盘对着结果数字感叹"这个月不错/不行"，没有假设验证环节——同样的认知错误每季度重演一遍。</td>
+          <td>复盘改为"假设台账"制：月初写下 2–3 个待验证假设（如"礼品词 CVR 更高"）+ 判定标准，月底逐条对数据裁决；假设台账积累一年，就是这份账户最值钱的经验库。</td>
+        </tr>
+        <tr>
+          <td><b>增长杠杆的"优先级"判断</b></td>
+          <td>投放做到一定量级后困惑：下一步该加预算、加词、扩渠道还是改页面？凭心情选择，杠杆错配浪费季度。</td>
+          <td>用"约束点"定位法：当前制约增长的单点是什么——流量不足（加预算/加词）、转化不足（改页面/修意图）、还是毛利不足（调价/调品）？一次只解决一个约束点，解决后再找下一个——增长的顺序错了，用力全白费。</td>
+        </tr>
+        <tr>
+          <td><b>平台功能更新的"采纳节奏"</b></td>
+          <td>Google 一年发布大量新功能（AI Max、渠道控制、品牌设置…），两种极端都有代价：全部第一时间吃螃蟹当小白鼠，或全部无视错过红利。</td>
+          <td>采纳分级：成熟功能（官方稳定 6 个月+社区验证）30 天内试点； beta 功能只在非核心系列试；营销号吹的新概念等官方文档与社区实证齐了再动——用"半年观察期"换稳定性，性价比最高。</td>
+        </tr>
+        <tr>
+          <td><b>投放数据与财务口径的鸿沟</b></td>
+          <td>投手说 ROAS 3 挺好，财务说再算上仓储退货就亏了——两套口径没有翻译层，投放决策与生意决策脱节。</td>
+          <td>建立"投放→财务"的翻译表：广告口径 ROAS → 扣渠道费 → 扣仓储物流 → 扣退货 → 净毛利 ROAS，每个层级单列一行；投放目标按"净毛利 ROAS 达标"反推平台目标，季度校准一次系数。</td>
+        </tr>
+        <tr>
+          <td><b>和老板/客户沟通的"预期管理"</b></td>
+          <td>老板预期"投了就赚钱"，遇到学习期/数据修复期的波动就质疑；投手被迫短期动作讨好报表，账户长期受损。</td>
+          <td>事前把波动写成契约：新系列/大改动前给出"预期效果曲线"（前 2–4 周数据差是正常的）与判定标准，签下共识再动手——把"预期管理"从违约后的解释，提前到动手前的共识。</td>
+        </tr>
+        <tr>
+          <td><b>从投手到"增长操盘手"的能力跃迁</b></td>
+          <td>只会平台操作的投手可替代性极高——平台按钮随时会改版，但生意的增长逻辑不变。</td>
+          <td>能力跃迁的四个方向：向上懂生意（毛利结构/LTV/库存）、向外懂全渠道（广告只是获客一环）、向深懂数据（SQL/实验设计）、向懂用户（产品与定价的反馈回路）——平台是壳，这四层是内核。</td>
+        </tr>
+        <tr>
+          <td><b>这份文档本身的使用方式</b></td>
+          <td>问题集文档越写越厚，但"看过"不等于"会用"——多数团队缺的不是知识而是把知识变成动作的机制。</td>
+          <td>用法建议：每周排查清单（十五章）当周会模板跑；遇到具体问题时按目录定位到对应章节执行；每季度把"本季验证过的新结论"补写回对应章节——文档要长在流程上，而不是躺在收藏夹里。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ Q ============ -->
+    <section class="card" id="s16q">
+      <h3>Q. 效率工具、脚本入门与时间管理问题（2026-12 第十五轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>脚本要不要学</b></td>
+          <td>重复劳动多（报表导出、预算检查、异常告警），但投手不是程序员——脚本的正确定位是消除重复，不是炫技。</td>
+          <td>从三类高回报脚本起步：① 预算超支告警（邮件通知）② 零消耗/零转化系列日报 ③ 每周搜索词/购物关键词导出。用官方脚本库与社区模板改参数即可，会读比会写重要——读得懂改动范围才敢让它无人值守跑。</td>
+        </tr>
+        <tr>
+          <td><b>无人值守脚本的"炸桶"风险</b></td>
+          <td>脚本带条件逻辑自动改账户，条件写错（漏了负号、范围选错）会在多系列同时执行错误操作——且脚本改动不可批量撤销（见 K 节）。</td>
+          <td>三条纪律：改动类脚本上线前先在测试账户跑两周；脚本里写入"旧值日志"（改动前导出受影响对象）；上限保护写进脚本（如单次总改动 ≤ 10 个对象）。让脚本先学会"保守"，再让它"勤快"。</td>
+        </tr>
+        <tr>
+          <td><b>规则的"告警化"改造</b></td>
+          <td>自动化规则常被用来改预算改出价，但更安全的用法是只发通知不执行——把规则变成"轮班值守的眼睛"。</td>
+          <td>把高频检查点全部规则化告警：消耗异常、拒登新增、转化断流、预算耗尽时间点——人只处理告警不巡检，每天省下的巡检时间投给搜索词与素材这两个真正需要人脑的作业。</td>
+        </tr>
+        <tr>
+          <td><b>投手时间的"价值密度"分配</b></td>
+          <td>投手的常见时间黑洞——反复看实时数据、手工搬运报表、被临时取数打断；而高价值作业（搜索词、素材、结构诊断、实验设计）反而没时间做。</td>
+          <td>每周把时间分成三桶：必做高价值（搜索词/素材/诊断，约占 50%）、例行作业（能自动化的优先自动化）、响应性工作（设定每日固定时段集中处理）。时间分配每两周对照一次改动日志——产出与时间花在哪里，一目了然。
+          </td>
+        </tr>
+        <tr>
+          <td><b>多账户操作的"批量驾驶舱"</b></td>
+          <td>MCC 下多个账户逐个点开操作效率极低；官方提供批量操作但入口深、学习者少。</td>
+          <td>用 MCC 层的跨账户工具：批量操作（跨账户改）、跨账户转化跟踪、经理账号级规则与脚本；报表层用 Looker Studio 连 MCC
+            数据源做统一驾驶舱——多账户的第一原则是"能在一层做完的，绝不下子账户做两遍"。</td>
+        </tr>
+        <tr>
+          <td><b>AI 工具在投放流程里的合规使用</b></td>
+          <td>用 AI 生成广告文案/素材已成为常态，但平台审核与品牌一致性风险常被忽略——AI 生成的功效宣称、竞品对比语可能直接违规。</td>
+          <td>把 AI 当初稿引擎而非终稿：AI 产出的文案必须过人工合规清单（禁用词/宣称证据）与品牌口径校对后再上线；素材同理（版权、肖像、竞品元素）。效率提升与合规底线，一个都不让。</td>
+        </tr>
+        <tr>
+          <td><b>知识管理的"个人系统"缺失</b></td>
+          <td>投手的知识散落在聊天记录、收藏夹、脑子里——每次遇到同款问题都重新搜一遍，成长不成复利。</td>
+          <td>最小知识系统：一个可搜索的笔记库（按本文档的章节分类法即可）+ 每周固定 30 分钟把本周的坑与结论写进去 + 季度整理一次进团队剧本。工具不重要，"每周写"的节奏才重要。</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ============ R ============ -->
+    <section class="card" id="s16r">
+      <h3>R. 目标设定、团队协作与职业发展问题（2026-12 第十六轮收集）</h3>
+      <table>
+        <tr>
+          <th>问题</th>
+          <th>现象 / 官方规则</th>
+          <th>解决方法 / 实操要点</th>
+        </tr>
+        <tr>
+          <td><b>投放目标与商业目标"对不上"</b></td>
+          <td>公司目标"今年利润率提升"，投放还在优化"ROAS 最大化"——两个体系各自为战，投放做得越好可能离商业目标越远。</td>
+          <td>目标翻译三层：商业目标（利润/增长）→ 投放目标（净毛利 ROAS/新客成本上限）→ 账户参数（tROAS/预算分配），每层有明确的推导关系并写成文档；商业目标变了，下层目标一季内跟着校准。</td>
+        </tr>
+        <tr>
+          <td><b>OKR 式目标在投放岗的落地变形</b></td>
+          <td>把"ROAS 达到 4"写成 O（目标）——结果可控性太差（市场/竞品不可控），季度末必然失真。</td>
+          <td>投放岗的 OKR：O 写"建立可规模化的获客引擎"这类方向性目标，KR 写可控的过程承诺（新市场验证完成/实验 N 个/数据基建达标）——结果指标做看板，过程承诺做考核，两者别混。</td>
+        </tr>
+        <tr>
+          <td><b>跨部门会议的"投放翻译"能力</b></td>
+          <td>投放同事在产品会/供应链会上说不上话——说的是 CPC、tROAS，别人关心的是毛利、库存、周转。</td>
+          <td>准备一套"翻译词典"随身用：对供应链说"广告预估销量与库存联动"，对产品说"搜索需求数据反映真实用户要什么"，对财务说"获客成本对应首单回收周期"——能翻译的投手，才进得了商业决策圈。</td>
+        </tr>
+        <tr>
+          <td><b>招聘投手的"考察什么"</b></td>
+          <td>只考平台操作（后台哪里设置出价）招到的是执行员；平台知识半年一变，判断力才是稀缺品。</td>
+          <td>面试三问：给一个真实异常数据让候选人现场诊断（看思路是否分层）、给一个失败案例问复盘（看归因是否诚实）、问最近一次推翻自己认知的经历（看学习机制）。操作细节入职两周就能学，判断结构才是本质。</td>
+        </tr>
+        <tr>
+          <td><b>投放团队的"能力梯队"设计</b></td>
+          <td>一人扛全账户的团队，人员流动即业务地震；纯粹分工（只管素材/只管报表）又肢解了判断力的养成。</td>
+          <td>梯队设计：执行层（按 SOP 跑日作业）→ 结构层（诊断与调整决策）→ 战略层（目标/预算/组合决策）——每一层都有明确的"可交付物"考核，且每层至少 2 人可达（防单点）；晋升 = 上一层的可交付物能独立产出。
+          </td>
+        </tr>
+        <tr>
+          <td><b>与平台客服/支持资源的关系管理</b></td>
+          <td>多数广告主从没用过 Google 的支持资源；用的时候（账号被中止）才发现临时抱佛脚没用。</td>
+          <td>健康的使用方式：非危机时也建立联系（认证代理伙伴的专属支持、账户健康顾问），了解各类支持的边界（客服能解决什么、申诉表单才能解决什么）；危机时刻的支持质量，取决于平时的账户档案完备度与沟通记录。</td>
+        </tr>
+        <tr>
+          <td><b>这个职业的长期价值锚点</b></td>
+          <td>平台按钮会一直变、AI 会持续接管操作层——把职业价值锚定在"会开广告"上的投手，护城河随平台简化而消失。</td>
+          <td>长期锚点四层：生意理解（用投放语言回答商业问题）→ 实验方法论（设计与裁决假设的能力）→ 数据体系（口径、基建、归因）→ 组织能力（把个人经验变团队流程）。平台是壳，这四层随年限增值。</td>
+        </tr>
+      </table>
+    </section>
+
+    <div class="refs">
+      <strong>收集来源：</strong>
+      <ul>
+        <li><a href="https://support.google.com/google-ads/answer/9841640" target="_blank">Google Ads 账号中止概览 - 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/adspolicy/answer/15938075" target="_blank">规避系统（伪装真实内容 / 多账号滥用）-
+            官方政策</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/13704200" target="_blank">账号因结算和付款问题被中止 - 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/adspolicy/answer/9338593" target="_blank">修正被拒登的广告或申诉 - 官方政策</a></li>
+        <li><a href="https://veryfb.com/tag/google-ads/" target="_blank">Veryfb 社区 Google Ads 精华帖</a>（含 tROAS、GMC
+          申诉、冷启动、扩量等专题）</li>
+        <li><a href="https://support.google.com/merchants/answer/6150127" target="_blank">GMC 虚假陈述政策 - 官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/7457111" target="_blank">数据差异：因素与问题排查方法 - 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/6386790" target="_blank">使用交易 ID 避免重复统计转化 - 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/13262500" target="_blank">增强型网站转化设置（2026 统一开关）-
+            官方帮助</a></li>
+        <li><a href="https://veryfb.com/hub/google/" target="_blank">Veryfb Google 广告优化指南</a>（PMax 跑量架构、搜索意图拦截、GMC
+          申诉深度解析）</li>
+        <li><a href="https://blog.google/products/ads-commerce/new-performance-max-features-2025/" target="_blank">PMax
+            2025 新功能（系列级排除关键词 / 品牌排除）- Google 官方博客</a></li>
+        <li><a href="https://blog.google/products/ads-commerce/channel-performance-reporting-coming-to-performance-max/"
+            target="_blank">PMax 渠道成效报告 - Google 官方博客</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/15910187" target="_blank">AI Max 搜索广告系列的运作方式 -
+            官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/14713361" target="_blank">需求开发广告系列未投放或流量偏低排查 -
+            官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/12092760" target="_blank">广告系列未投放或流量偏低的 10 个常见原因 -
+            官方帮助</a></li>
+        <li><a
+            href="https://developers.google.com/google-ads/api/docs/campaigns/ai-max-for-search-campaigns/getting-started"
+            target="_blank">AI Max for Search 启用/停用与设置（API 文档）</a></li>
+        <li><a href="https://support.google.com/adspolicy/answer/9703665" target="_blank">广告客户验证 - 官方政策帮助</a></li>
+        <li><a href="https://support.google.com/adspolicy/answer/11938893" target="_blank">业务运营验证被拒原因 - 官方政策帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/11182074" target="_blank">无效流量管理 - 官方帮助</a></li>
+        <li><a href="https://blog.google/products/ads-commerce/invalid-traffic-overview-google-ads"
+            target="_blank">无效流量透明度工具（Invalid Traffic Overview）- Google 官方博客</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/13721847" target="_blank">搜索与效果最大化广告系列的品牌设置 - 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/2579754" target="_blank">竞价分析报告（Auction Insights）-
+            官方帮助</a></li>
+        <li><a href="https://support.google.com/adspolicy/answer/6118" target="_blank">Google Ads 商标政策 - 官方政策帮助</a></li>
+        <li><a href="https://adstransparency.google.com/" target="_blank">Google 广告信息公开中心（查竞品广告素材）</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/10560092" target="_blank">如何就 Google Ads 扣款提出异议（拒付风险）-
+            官方帮助</a></li>
+        <li><a href="https://searchengineland.com/how-competitors-target-branded-traffic-google-ads-481453"
+            target="_blank">竞品如何用 DKI/对比页/修饰词截流品牌流量 - Search Engine Land</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/12171560" target="_blank">应用广告系列未投放或流量偏低排查 - 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/11465047" target="_blank">效果最大化广告系列展示位置报告（含版位类型定义）-
+            官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/15973205" target="_blank">Demand Gen
+            渠道控制（YouTube/Gmail/Discover/GDN/Maps）- 官方帮助</a></li>
+        <li><a href="https://support.google.com/adspolicy/answer/7374309" target="_blank">促销附加信息要求 - 官方政策帮助</a></li>
+        <li><a href="https://support.google.com/adspolicy/answer/6245891" target="_blank">本地生活服务广告要求（含诚实定价政策）-
+            官方政策帮助</a></li>
+        <li><a href="https://support.google.com/localservices/answer/6230381" target="_blank">本地服务广告商家资格筛查（执照/保险/背景调查）-
+            官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/2375373" target="_blank">后付费扣款简介（起付金额机制）- 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/2375370" target="_blank">您所在国家/地区的税款（增值税号与发票）-
+            官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/2998031" target="_blank">线下转化数据导入功能简介（2026-06 迁移 Data
+            Manager）- 官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/10029210" target="_blank">线下转化数据导入常见问题解答（GCLID 90
+            天等报错）- 官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/15479791" target="_blank">如何升级线下数据导入（增强型潜在客户转化）-
+            官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/7456530" target="_blank">关联账号与经理账号（5 个 MCC/6 层层级上限）-
+            官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/16891189" target="_blank">多方审批（MPA）功能简介 - 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/9978556" target="_blank">访问权限级别简介（管理员/结算/只读）- 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/7478529" target="_blank">关键字匹配选项简介（含优先级系统）- 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/2453972" target="_blank">否定关键字简介（匹配类型差异与 16 词限制）-
+            官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/2453981" target="_blank">构建关键字列表的基本技巧 - 官方帮助</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/12159290" target="_blank">广泛匹配指南（配合智能出价）- 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/2472708" target="_blank">关于搜索字词报告（隐私阈值与洞察差异）- 官方帮助</a>
+        </li>
+        <li><a href="https://support.google.com/google-ads/answer/11386930" target="_blank">搜索字词相关的分析信息（56 天主题归类）-
+            官方帮助</a></li>
+        <li><a href="https://ppcconsultancy.com/insights/google-ads-hidden-search-terms-report" target="_blank">Google
+            Ads 隐藏搜索词实测（34% 花费无可见搜索词）- PPC Consultancy</a></li>
+        <li><a
+            href="https://searchengineland.com/ai-search-activity-invisible-google-ads-search-terms-reports-study-500872"
+            target="_blank">AI 搜索活动在搜索词报告中的可见性研究 - Search Engine Land</a></li>
+        <li><a href="https://semrush.com/blog/google-ads-competitor-analysis" target="_blank">Google Ads 竞品分析工具与方法 -
+            Semrush</a></li>
+      </ul>
+    </div>
+    </section>
+
+    <div class="part-banner" id="part-4">
+      <h2>第四部分 · 清单、案例与工具</h2>
+      <p>每周/月/季排查清单、贯穿案例与失败案例、五套模板、术语速查表。</p>
+    </div>
+
+    <!-- ============ 15 ============ -->
+    <section class="card" id="s15">
+      <h2>十五、每周排查清单（Checklist）</h2>
+      <ul class="flow">
+        <li data-n="1"><b>搜索词报告</b>：否定垃圾词、发现新长尾词（每周一次，雷打不动）</li>
+        <li data-n="2"><b>预算与份额</b>：检查「预算受限」「IS 损失」系列，按 ROAS 再分配</li>
+        <li data-n="3"><b>Merchant Center 诊断</b>：拒登产品清零、Feed 同步正常</li>
+        <li data-n="4"><b>转化数据对账</b>：Google Ads vs 后台订单，误差 &gt;20% 先修追踪</li>
+        <li data-n="5"><b>素材健康</b>：被拒登广告清零；PMax 资产强度保持良好以上</li>
+        <li data-n="6"><b>落地页漏斗</b>：GA4 四级漏斗（view → cart → checkout → purchase）看最大流失点</li>
+        <li data-n="7"><b>改动记录</b>：本周改了什么、为什么改、何时复盘</li>
+      </ul>
+      <h3>月度深度清单</h3>
+      <ul class="flow">
+        <li data-n="1"><b>结构体检</b>：系列/广告组数据密度达标？过碎的合并、跑不动的处理</li>
+        <li data-n="2"><b>素材迭代</b>：RSA 低效标题替换；PMax 资产强度复查；视频素材轮换</li>
+        <li data-n="3"><b>竞品情报</b>：竞价分析报告过一遍品牌词重叠；广告信息公开中心查新入局者</li>
+        <li data-n="4"><b>归因复核</b>：转化操作设置、统计方式、价值规则是否还匹配业务现状</li>
+        <li data-n="5"><b>自动化审计</b>：已启用规则/脚本/第三方授权清单过一遍，清掉过期授权</li>
+      </ul>
+      <h3>季度深度清单</h3>
+      <ul class="flow">
+        <li data-n="1"><b>账户结构重构评估</b>：当前架构是否还匹配产品线与市场策略</li>
+        <li data-n="2"><b>增量实验</b>：地理实验或草稿系列验证 1–2 个核心假设（如 PMax 增量、品牌词价值）</li>
+        <li data-n="3"><b>LTV 深挖</b>：按获客渠道分析 90 天复购与 LTV，调整 tROAS 目标的真实口径</li>
+        <li data-n="4"><b>政策复审</b>：全站政策页、落地页、Feed 合规全面自查一次（防患于未然）</li>
+      </ul>
+      <div class="tip"><b>一句话总结：</b>DTC 投 Google 的顺序是——先修追踪（数据准），再修落地页（转化稳），再谈放量（预算与出价）。顺序颠倒的账户，加预算只会加速亏钱。</div>
+    </section>
+
+    <!-- ============ 16 贯穿案例 ============ -->
+    <section class="card" id="s16case">
+      <h2>十六、贯穿案例：一个客单 $60 配件 DTC 站的 12 个月</h2>
+      <p>虚拟案例，但每一步都对应本文档真实章节：背景设定为北美市场、Shopify 独立站、客单 $60、毛利率 60%、月预算 $3,000 起步。以下数字为演示用假设值，重点是<b>每一步的决策逻辑与踩坑位置</b>。</p>
+      <h3>第 1–2 月：冷启动（对应：一章、二章、三章、九章）</h3>
+      <ul class="flow">
+        <li data-n="1"><b>踩坑：</b>上来就建 5 个系列、全部广泛匹配 + tROAS 200%——两周烧掉 $800、转化 3 单，系列全部"学习受限"。<b>对应教训：</b>数据不足硬上 tROAS
+          是最常见的崩盘（三章）；新账户起手应是词组匹配 + 最大化点击（二章冷启动 SOP）。</li>
+        <li data-n="2"><b>纠偏：</b>砍到 2 个系列（品牌词 + 品类核心词），30 个词组匹配关键词，共享否定词表挂上 free/cheap/DIY；同步修落地页——广告全落到首页，改成核心产品页 +
+          Guest Checkout。<b>结果：</b>第 6 周起 CPA 稳定在 $35 左右。</li>
+      </ul>
+      <h3>第 3 月：GMC 虚假陈述封店（对应：六章、十一章、十四-C）</h3>
+      <ul class="flow">
+        <li data-n="1"><b>踩坑：</b>黑五前购物广告跑得正好，GMC 突然判虚假陈述——复盘发现是网站页脚的联系邮箱与 GMC 后台不一致，且 SEO 标题里残留了过期的折扣词。</li>
+        <li data-n="2"><b>处理：</b>没有急着申诉（GMC 只有 2 次机会），先花 5
+          天逐项整改：全站四页信息统一、删折扣残留词、补产品重量字段，每项截图留痕，然后一次申诉通过。<b>对应教训：</b>"先整改、后申诉，一次做足"（十四-C）；一致性三角要逐字对齐（十一章）。</li>
+      </ul>
+      <h3>第 4–6 月：结构成型与数据积累（对应：三章、四章、十章）</h3>
+      <ul class="flow">
+        <li data-n="1">品牌词独立系列 + 完全匹配守住（CPC $0.3、CVR 9%）；品类词系列转 tCPA（目标 = 历史均值 ×1.2
+          放宽起步）；每周清理搜索词报告，转化的词提为完全匹配、垃圾词进共享否定表——两条搬运线固定为周作业（四章）。</li>
+        <li data-n="2">同步开通增强型转化 + Consent Mode v2，转化对账误差从 -35% 收窄到 -12%。<b>对应教训：</b>先修追踪再谈放量（十章）；出价目标从宽到严而不是从严到松（三章）。
+        </li>
+      </ul>
+      <h3>第 7 月：引入 PMax 的博弈（对应：五章、十四-E）</h3>
+      <ul class="flow">
+        <li data-n="1"><b>踩坑：</b>加预算开 PMax 冲量，一个月后看报表 ROAS 5.2 很开心——细看发现 Search 渠道占了 75%，一半转化是品牌词收割，PMax 在替搜索"抢功"。</li>
+        <li data-n="2"><b>纠偏：</b>PMax 设置品牌排除 + 系列级排除品牌词；产品池用 custom_label 划分（新品/长尾给 PMax，爆款主力留给标准
+          Shopping）；资产组按"素材齐规格"重建。<b>结果：</b>挤水后 PMax 真实 ROAS 约 3.4，与品类词系列形成互补而非内耗。</li>
+      </ul>
+      <h3>第 8–9 月：落地页与受众杠杆（对应：九章、八章）</h3>
+      <ul class="flow">
+        <li data-n="1">漏斗诊断发现加购率 10% 达标、结账发起率只有 28%——运费在结账页才展示是主因，前置到购物车页 + 加 Apple Pay 后完成率回升；给主力系列做去导航专用落地页，CVR 从 2.1%
+          到 3.3%。</li>
+        <li data-n="2">积累到 4,000 买家后分层：已购 30/90 天排除拉新；加购未购做促单再营销（频控 8 次/周）；90
+          天未购启动唤醒序列。<b>对应教训：</b>排除逻辑与定向逻辑同样重要（八章）；大问题优先于微优化（九章）。</li>
+      </ul>
+      <h3>第 10–12 月：黑五实战与复盘（对应：十二章、十一章、附录）</h3>
+      <ul class="flow">
+        <li data-n="1"><b>D-60 起按倒排日历执行：</b>常设大促结构 + 表层轮换（不重建系列）；礼品词组提前 6 周上线；D-7 tROAS 下调一档、预算
+          +40%。<b>黑五周执行"决策降频"：</b>只补预算、轮素材、清拒登。</li>
+        <li data-n="2"><b>复盘挤水：</b>黑五 GMV 涨 180%，但拆解后真增量只有六成（品牌词超额 + 老客复购各占两成）；按净毛利 ROAS 核算，大促广告实际回报达标但比平台报表低
+          40%——沉淀出三份资产：大促买家名单、季节新词库、下一年预案（十二章）。<b>全年在险时刻：</b>2 次广告被拒登（功效词，48 小时内修复）、1 次验证通知（30
+          天内完成）——合规前置清单让它们没有升级成事故（十一章）。</li>
+      </ul>
+      <h3>反面案例一：低价冲量的品牌透支（12 个月失败复盘）</h3>
+      <ul class="flow">
+        <li data-n="1"><b>背景：</b>客单 $25 的大众配饰站，为快速起量把 Google 预算全押在"折扣驱动"素材 + 低于成本价的引流款上，前 3 个月 ROAS 表现亮眼（报表 4+）。</li>
+        <li data-n="2"><b>恶性循环：</b>折扣驱动的获客结构筛选出的是"促销敏感型"用户——复购要等下一次折扣、邮件打开率随促销频率递减、自然客单越拉越低；第 6
+          个月起主力款毛利被促销常态化吃光，广告一停销量就归零。</li>
+        <li data-n="3"><b>失败根因：</b>① 把"获客成本"当成了唯一优化指标，从未校验获客人群的质量结构（对应十章双账本）；② 用引流款的价格锚定击穿了对品牌的常规定价预期（对应九章价格呈现）；③
+          发现问题时已积累了 8 个月"折扣脑"用户名单，品牌再营销池里全是不打折不买的人。</li>
+        <li data-n="4"><b>可吸取的教训：</b>获客结构决定用户结构——广告在冷启动期筛选什么人，品牌未来就是什么人；报表 ROAS 达标的账户照样可能在结构性亏损，净毛利与人群质量双口径必须从第一个月就建立。
+        </li>
+      </ul>
+      <h3>反面案例二：盲目扩市场拖垮现金流（6 个月失败复盘）</h3>
+      <ul class="flow">
+        <li data-n="1"><b>背景：</b>美国站跑顺后（月投 $40k、ROAS 3.2），团队同时开 5 个欧洲市场，每市场均分 $5k 月预算，预期"3 个月复制美国模型"。</li>
+        <li data-n="2"><b>崩塌过程：</b>5 个市场的本地化只做了机翻文案——支付方式缺失（德法各少主流本地支付）、物流时效承诺兑现不了、退货政策与当地法规冲突；CPC 是美国 1.6 倍、CVR
+          不到美国一半，且税务合规（欧盟 VAT 注册）滞后于销售，回款周期被打乱。</li>
+        <li data-n="3"><b>失败根因：</b>① 违反市场分级原则（十三章：测试市场要单点验证 60–90 天，而不是平均撒钱）；② 把"广告投放"当成了市场进入的全部，落地页、支付、物流、税务四个前提一个没闭环；③
+          现金流被 5 个市场同时抽血，没有预留任何一个市场独立验证周期的成本。</li>
+        <li data-n="4"><b>可吸取的教训：</b>市场扩张的瓶颈从来不是广告预算，而是本地化闭环的完成度——先在一个测试市场跑通"广告 → 转化 → 履约 →
+          回款"全链路，再复制；广告能放大优势，也能同倍放大没有闭环的伤口。</li>
+      </ul>
+      <div class="tip"><b>案例的一句总纲：</b>12
+        个月里真正决定结果的不是某次出价技巧，而是三件事做对了顺序——追踪先准、落地页先稳、预算最后放量；以及每次事故（封店、拒登、验证）都因为"前置的清单"而没有演变成灾难。</div>
+    </section>
+
+    <!-- ============ 附录 模板 ============ -->
+    <section class="card" id="s17templates">
+      <h2>附录：五套可直接抄走的模板</h2>
+      <p>正文多处提到的管理工具，这里给出可直接复制的表格结构。建到什么程度算够？——每周真的有人填、复盘时真的有人看，就是够。</p>
+
+      <h3>模板 1：改动日志（对应：一章、十四-N）</h3>
+      <table>
+        <tr>
+          <th>日期/时间</th>
+          <th>操作人</th>
+          <th>对象（系列/广告组/词）</th>
+          <th>改动内容</th>
+          <th>为什么改（假设）</th>
+          <th>何时复盘</th>
+          <th>复盘结论</th>
+        </tr>
+        <tr>
+          <td>2026-12-08 10:00</td>
+          <td>张三</td>
+          <td>DE_Search_品类_tCPA</td>
+          <td>tCPA $28→$33（+18%）</td>
+          <td>假设：德语词意图准，可放宽抢量</td>
+          <td>12-22</td>
+          <td>（待填）</td>
+        </tr>
+      </table>
+      <p>使用规则：单次改动幅度 &gt;20% 的必须记录；复盘结论回填后，本表就是账户的"已验证假设库"（对应 P 节假设台账）。</p>
+
+      <h3>模板 2：账号申诉信结构（对应：十一、十一-B/C）</h3>
+      <table>
+        <tr>
+          <th>段落</th>
+          <th>内容</th>
+          <th>示例</th>
+        </tr>
+        <tr>
+          <td>① 违规确认</td>
+          <td>复述收到的政策通知原文与编号</td>
+          <td>"我司账号于 X 日因虚假陈述被暂停，违反政策条款 Y"</td>
+        </tr>
+        <tr>
+          <td>② 根因分析</td>
+          <td>自查出的具体原因（不辩解）</td>
+          <td>"页脚联系邮箱与 GMC 后台登记不一致"</td>
+        </tr>
+        <tr>
+          <td>③ 整改动作</td>
+          <td>逐条列整改项 + 完成时间</td>
+          <td>"已统一四处信息（附截图1）；已删除折扣残留词（附截图2）"</td>
+        </tr>
+        <tr>
+          <td>④ 证据附件</td>
+          <td>带时间戳的整改截图、证照</td>
+          <td>整改前后对比图、营业执照</td>
+        </tr>
+        <tr>
+          <td>⑤ 防复发措施</td>
+          <td>制度性动作而非口头保证</td>
+          <td>"已建立上线前合规清单，信息变更需双人核对"</td>
+        </tr>
+      </table>
+
+      <h3>模板 3：素材台账（对应：十四-O）</h3>
+      <table>
+        <tr>
+          <th>素材 ID</th>
+          <th>版本/日期</th>
+          <th>信息角度</th>
+          <th>使用系列</th>
+          <th>上线数据（CTR/CVR）</th>
+          <th>状态</th>
+        </tr>
+        <tr>
+          <td>hero_v3_UGC</td>
+          <td>2026-11-20</td>
+          <td>用户见证</td>
+          <td>DG_再营销_促单</td>
+          <td>CTR 1.8% / CVR 4.2%</td>
+          <td>🟢 在投</td>
+        </tr>
+        <tr>
+          <td>promo_bf_v1</td>
+          <td>2026-11-05</td>
+          <td>促销紧迫</td>
+          <td>黑五_爆发期</td>
+          <td>CTR 2.1%（连续 21 天下降）</td>
+          <td>🔴 疲劳轮换</td>
+        </tr>
+      </table>
+      <p>状态枚举：🟢在投 / 🟡观察 / 🔴疲劳轮换 / ⚫淘汰。命名规则：角度_版本_类型，团队内统一即可。</p>
+
+      <h3>模板 4：自动化登记表（对应：十四-K）</h3>
+      <table>
+        <tr>
+          <th>规则/脚本名</th>
+          <th>类型</th>
+          <th>触发条件</th>
+          <th>动作</th>
+          <th>最大幅度</th>
+          <th>负责人</th>
+          <th>回滚方式</th>
+        </tr>
+        <tr>
+          <td>周末保护</td>
+          <td>脚本（每日 08:00）</td>
+          <td>CPC &gt; 2 倍账户均值</td>
+          <td>该词出价 -10%</td>
+          <td>单词单日 -10%</td>
+          <td>张三</td>
+          <td>脚本日志存旧值，手动回填</td>
+        </tr>
+      </table>
+      <p>铁律自查：是否存在两条规则能互相撤销对方动作？脚本改动（不可批量撤销）是否都写了旧值回滚路径？</p>
+
+      <h3>模板 5：账户剧本（一页纸，对应：十四-O、一章）</h3>
+      <table>
+        <tr>
+          <th>板块</th>
+          <th>要写的内容</th>
+          <th>示例条目</th>
+        </tr>
+        <tr>
+          <td>目标与红线</td>
+          <td>底线 CPA / 最低 ROAS / 月预算上限</td>
+          <td>"净毛利 ROAS ≥ 2.0；单系列 CPA 超红线 $45 连续 14 天即降预算"</td>
+        </tr>
+        <tr>
+          <td>系列地图</td>
+          <td>每个系列一行：存在理由 + 出价 + 主责人</td>
+          <td>"US_Search_品牌：守品牌水位线，完全匹配，CPC≤$0.5，张三"</td>
+        </tr>
+        <tr>
+          <td>已验证结论</td>
+          <td>试过且有效的（链到改动日志）</td>
+          <td>"专用落地页比首页 CVR 高 57%（2026-09 验证）"</td>
+        </tr>
+        <tr>
+          <td>禁忌清单</td>
+          <td>试过且失败的，防止后人再踩</td>
+          <td>"勿对 PMax 复制系列扩量（2026-07 内耗验证）"</td>
+        </tr>
+        <tr>
+          <td>联络与权限</td>
+          <td>管理员名单、代理联系人、验证资料存放处</td>
+          <td>"管理员：A/B；验证资料：公司网盘 /finance/google"</td>
+        </tr>
+      </table>
+      <div class="tip"><b>一句话总结：</b>五套模板的共同点是——把"存在某个人脑子里的经验"变成"存在表里的流程"。账户交接、代运营更换、事故复盘时，它们就是你的保险单。</div>
+    </section>
+
+    <!-- ============ 附录 术语表 ============ -->
+    <section class="card" id="s18glossary">
+      <h2>附录：术语与缩略语速查表</h2>
+      <p>按字母/拼音混排。定义给的是"投放语境下的意思"，不是教科书定义；词条后括号指向详解章节。</p>
+      <table>
+        <tr>
+          <th>术语</th>
+          <th>一句话定义</th>
+        </tr>
+        <tr>
+          <td><b>GMC</b>（Google Merchant Center）</td>
+          <td>Google 的商品数据后台，购物广告与 PMax 购物分发的"产品数据库"，Feed 在此上传与诊断（六章、十四-C）。</td>
+        </tr>
+        <tr>
+          <td><b>Feed</b>（产品 Feed）</td>
+          <td>结构化的商品信息文件（标题/图片/价格/库存等），购物广告的原材料，质量决定购物卡片展示（六章）。</td>
+        </tr>
+        <tr>
+          <td><b>GTIN</b></td>
+          <td>全球贸易项目代码（条形码数字），产品的全球唯一身份；错误比缺失更危险（六章）。</td>
+        </tr>
+        <tr>
+          <td><b>IS / IS 损失</b>（Impression Share）</td>
+          <td>展示份额；"IS 损失-预算/排名"表示因预算或排名错过的展示比例，扩量判断的核心指标（一章、三章）。</td>
+        </tr>
+        <tr>
+          <td><b>tCPA / tROAS</b></td>
+          <td>目标 CPA / 目标 ROAS——智能出价要达成的成本或回报目标；设太紧系统会减投（三章）。</td>
+        </tr>
+        <tr>
+          <td><b>CPC / CPM / CPV</b></td>
+          <td>每次点击 / 千次展示 / 每次观看的成本，三种计费模式（三章、七章）。</td>
+        </tr>
+        <tr>
+          <td><b>CTR / CVR</b></td>
+          <td>点击率（点击÷展示）与转化率（转化÷点击）——前者衡量素材吸引力，后者衡量落地页说服力（九章）。</td>
+        </tr>
+        <tr>
+          <td><b>CPA</b>（Cost per Acquisition）</td>
+          <td>获得一次转化的成本，DTC 日常盯的核心结果指标（三章）。</td>
+        </tr>
+        <tr>
+          <td><b>ROAS</b>（Return on Ad Spend）</td>
+          <td>广告花费回报（收入÷广告费）；注意区分平台口径与净毛利口径（十、十二章）。</td>
+        </tr>
+        <tr>
+          <td><b>质量得分</b>（Quality Score）</td>
+          <td>关键词级的诊断分（1–10），由预期 CTR、广告相关性、落地页体验三要素构成；不参与竞价计算，用来找最弱项（四、十四-J）。</td>
+        </tr>
+        <tr>
+          <td><b>广告强度</b>（Ad Strength）</td>
+          <td>RSA/PMax 素材多样性的评级（差→优秀），衡量系统可组合空间；"一般/差"优先补素材多样性（四、五）。</td>
+        </tr>
+        <tr>
+          <td><b>资产组</b>（Asset Group）</td>
+          <td>PMax 内组织素材与信号的单元，系列下可多个"赛马"；有独立学习状态与淘汰机制（五章）。</td>
+        </tr>
+        <tr>
+          <td><b>竞价洞察</b>（Auction Insights）</td>
+          <td>看同场竞价对手的展示份额、重叠率、胜出率等对比报告，用于诊断"输在出价还是质量"（三、十四-H）。</td>
+        </tr>
+        <tr>
+          <td><b>学习期</b>（Learning）</td>
+          <td>智能出价/新系列重新探索的过渡状态——重大改动会重置学习期，改幅纪律（±20% 内、单变量）就是为保护它（一、三章）。</td>
+        </tr>
+        <tr>
+          <td><b>LTV</b>（Life Time Value）</td>
+          <td>客户生命周期价值——一个客户在整个关系期内贡献的总利润，决定你能出多高的获客成本（十章）。</td>
+        </tr>
+        <tr>
+          <td><b>PMax</b>（Performance Max）</td>
+          <td>效果最大化广告系列——一个系列自动跨搜索/购物/展示/YouTube 分发，黑盒但量大（五章）。</td>
+        </tr>
+        <tr>
+          <td><b>RSA</b>（响应式搜索广告）</td>
+          <td>提供多条标题描述、由系统自由组合的搜索广告形态（四章）。</td>
+        </tr>
+        <tr>
+          <td><b>Demand Gen</b>（需求开发系列）</td>
+          <td>承接展示广告升级版的视觉类系列，覆盖 YouTube/Shorts/Gmail/Discover（七章）。</td>
+        </tr>
+        <tr>
+          <td><b>AI Max</b></td>
+          <td>搜索系列的 AI 扩展功能：关键词默认广泛化 + 自动生成文案与着陆页匹配（十四-F）。</td>
+        </tr>
+        <tr>
+          <td><b>UAC / AC 系列</b></td>
+          <td>应用推广广告系列（App Campaign），按安装/事件/价值三种深度（十四-I）。</td>
+        </tr>
+        <tr>
+          <td><b>DDA</b>（数据驱动归因）</td>
+          <td>按转化路径贡献分配功劳的归因模型，替代"最后一次点击"的旧默认（十章）。</td>
+        </tr>
+        <tr>
+          <td><b>Consent Mode v2</b></td>
+          <td>向 Google 传递用户同意状态的协议——欧盟投放的合规前提，未同意流量可建模恢复（十章）。</td>
+        </tr>
+        <tr>
+          <td><b>增强型转化</b>（Enhanced Conversions/SHA）</td>
+          <td>把第一方数据（邮箱等）哈希后上报，补回 iOS/隐私造成的数据缺口（十章）。</td>
+        </tr>
+        <tr>
+          <td><b>Customer Match</b></td>
+          <td>把第一方名单（邮箱/电话）上传给 Google 用于再营销/排除/相似扩展的受众机制（八章）。</td>
+        </tr>
+        <tr>
+          <td><b>MCC</b>（经理账号）</td>
+          <td>管理多个广告账号的上级账户，多账户/代理协作的中枢（十四-M）。</td>
+        </tr>
+        <tr>
+          <td><b>DKI</b>（动态关键词插入）</td>
+          <td>把用户搜索词自动插入广告标题的功能，也是竞品截流的擦边手段（十四-H）。</td>
+        </tr>
+        <tr>
+          <td><b>IVT</b>（无效流量）</td>
+          <td>机器/恶意产生的无效点击——系统自动过滤不计费，可查"无效点击"列（十四-G）。</td>
+        </tr>
+        <tr>
+          <td><b>LCP</b></td>
+          <td>最大内容绘制——页面主内容加载完成的时间，落地页速度的核心指标（九章）。</td>
+        </tr>
+        <tr>
+          <td><b>custom_label</b></td>
+          <td>Feed 自定义标签字段（0–4），用于产品分组与差异化出价的自定义维度（六章）。</td>
+        </tr>
+      </table>
+      <div class="tip"><b>使用方式：</b>读正文遇到陌生缩略语时来此速查；新人入职第一周建议先把本表过一遍，再进正文。</div>
+    </section>
+
+    <footer>
+      DTC Google Ads 学习资料 · 2026-12 · 建议配合 Google Ads 官方政策中心与 Merchant Center 诊断页使用
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('nav-toggle');
+      var backdrop = document.getElementById('nav-backdrop');
+      var toc = document.querySelector('nav.toc');
+      function closeNav() { document.body.classList.remove('nav-open'); }
+      if (btn) {
+        btn.addEventListener('click', function () {
+          document.body.classList.toggle('nav-open');
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', closeNav);
+      }
+      if (toc) {
+        toc.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') closeNav();
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

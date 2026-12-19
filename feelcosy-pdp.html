@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean Towels · 1 Box — FeelCosy</title>
+<style>
+  :root{
+    --green:#0d6e5e; --green-d:#0b4a3f; --cream:#faf7f0; --sand:#f0ead9;
+    --ink:#22261f; --sub:#5f6358; --line:#e5e2da; --gold:#b8860b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,"SF Pro Text","Helvetica Neue","PingFang SC",sans-serif;
+    color:var(--ink); background:#fff; line-height:1.7; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .announce{background:var(--green-d); color:#fff; text-align:center; font-size:14px; padding:9px 16px;}
+  .announce b{color:#ffd98a;}
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; border-bottom:1px solid var(--line); background:var(--cream);
+  }
+  .logo{font-family:Georgia,serif; font-size:22px; letter-spacing:2px; color:var(--green-d);}
+  .logo span{color:var(--gold);}
+  .cart{font-size:14px; font-weight:700; color:var(--green-d); text-decoration:none;}
+  .breadcrumb{max-width:1120px; margin:0 auto; padding:16px 32px 0; font-size:13.5px; color:var(--sub);}
+  .breadcrumb a{color:var(--sub); text-decoration:none;}
+  .breadcrumb a:hover{color:var(--green);}
+
+  /* ===== PDP layout ===== */
+  .pdp{max-width:1120px; margin:0 auto; padding:8px 32px 64px; display:grid; grid-template-columns:1.08fr 1fr; gap:56px; align-items:start;}
+
+  /* gallery */
+  .gmain{
+    aspect-ratio:4/3.6; border-radius:18px; margin-bottom:14px;
+    background:linear-gradient(160deg,#eef7f4,var(--sand));
+    display:flex; align-items:center; justify-content:center; position:relative;
+    box-shadow:0 10px 30px rgba(11,74,63,.10);
+  }
+  .gmain .ph-core{font-size:120px; filter:drop-shadow(0 14px 18px rgba(11,74,63,.18));}
+  .gmain .ph-tag{
+    position:absolute; bottom:16px; left:16px; background:#fff; border-radius:8px;
+    padding:7px 14px; font-size:12.5px; font-weight:600; color:var(--green-d);
+    box-shadow:0 2px 6px rgba(20,30,50,.10);
+  }
+  .gthumbs{display:grid; grid-template-columns:repeat(5,1fr); gap:10px;}
+  .gthumb{
+    aspect-ratio:1/1; border-radius:12px; background:var(--cream);
+    border:1.5px solid var(--line); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:3px; cursor:pointer;
+  }
+  .gthumb .e{font-size:24px;}
+  .gthumb small{font-size:9.5px; color:var(--sub); letter-spacing:.2px; text-align:center;}
+  .gthumb.active{border:2px solid var(--green);}
+  .gthumb:hover{border-color:var(--green);}
+
+  /* buy box */
+  .buybox .badge{
+    display:inline-block; background:#eef7f4; color:var(--green); font-size:12.5px;
+    font-weight:800; letter-spacing:1.2px; text-transform:uppercase;
+    border-radius:20px; padding:4px 14px; margin-bottom:14px;
+  }
+  .buybox h1{font-family:Georgia,serif; font-size:33px; line-height:1.25; color:var(--green-d); margin-bottom:8px;}
+  .stars{color:#e2a500; font-weight:700; font-size:14.5px; margin-bottom:16px;}
+  .stars span{color:var(--sub); font-weight:400;}
+  .price{display:flex; align-items:baseline; gap:12px; margin-bottom:4px;}
+  .price .now{font-family:Georgia,serif; font-size:30px; font-weight:700; color:var(--green-d);}
+  .price .was{font-size:15.5px; color:var(--sub); text-decoration:line-through;}
+  .per{font-size:13.5px; color:var(--sub); margin-bottom:22px;}
+  .per b{color:var(--green-d);}
+  .plans{display:flex; flex-direction:column; gap:10px; margin-bottom:22px;}
+  .plan{
+    display:flex; align-items:center; gap:14px; border:1.5px solid var(--line);
+    border-radius:12px; padding:15px 16px; cursor:pointer; position:relative; background:#fff;
+  }
+  .plan .radio{width:18px; height:18px; border-radius:50%; border:2px solid var(--line); flex-shrink:0;}
+  .plan.selected{border:2px solid var(--green); background:#f4faf8;}
+  .plan.selected .radio{border-color:var(--green); background:radial-gradient(circle,var(--green) 55%,#fff 60%);}
+  .plan .pt{flex:1;}
+  .plan .pt b{display:block; font-size:15.5px; color:var(--green-d);}
+  .plan .pt small{color:var(--sub); font-size:13px;}
+  .plan .pprice{font-weight:700; font-size:16.5px; color:var(--green-d);}
+  .plan .pprice small{font-weight:400; color:var(--sub); font-size:12px;}
+  .plan .tag{
+    position:absolute; top:-10px; right:14px; background:var(--gold); color:#fff;
+    font-size:11px; font-weight:800; letter-spacing:1px; padding:2px 10px; border-radius:10px;
+  }
+  .addbtn{
+    display:block; width:100%; background:var(--green-d); color:#fff; font-weight:700;
+    font-size:16px; letter-spacing:.8px; padding:17px; border:0; cursor:pointer;
+    border-radius:12px; margin-bottom:14px; font-family:inherit;
+  }
+  .addbtn:hover{background:var(--green);}
+  .subnote{font-size:13.5px; color:var(--sub); text-align:center;}
+  .subnote b{color:var(--green-d);}
+
+  /* ===== below the fold ===== */
+  .strip{
+    display:flex; justify-content:center; flex-wrap:wrap; gap:14px 38px;
+    background:var(--cream); padding:20px 24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .strip span{font-size:14px; font-weight:600; color:var(--green-d);}
+  .sect{max-width:1020px; margin:0 auto; padding:64px 32px;}
+  .sect.center{text-align:center;}
+  .sect h2{font-family:Georgia,serif; font-size:30px; color:var(--green-d); margin-bottom:10px;}
+  .sect .lead{color:var(--sub); margin-bottom:36px; font-size:16px;}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+  .photocard{
+    background:linear-gradient(160deg,#eef7f4,var(--sand)); border-radius:16px;
+    aspect-ratio:4/3.4; display:flex; align-items:center; justify-content:center;
+    font-size:64px; margin-bottom:14px; box-shadow:0 6px 18px rgba(11,74,63,.10);
+  }
+  .photocard b{font-family:Georgia,serif; color:var(--green-d); font-size:17px;}
+  .photocard small{display:block; color:var(--sub); font-size:13.5px; margin-top:4px;}
+  .split p{font-size:14.5px; color:var(--sub); margin:0;}
+  .split b{color:var(--green-d); font-family:Georgia,serif; font-size:16.5px;}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .step{background:var(--cream); border-radius:14px; padding:26px 24px;}
+  .step .n{
+    font-family:Georgia,serif; font-size:15px; color:var(--gold); font-weight:700;
+    display:inline-block; border-bottom:2px solid var(--gold); margin-bottom:10px; padding-bottom:2px;
+  }
+  .step .ic{font-size:40px; margin-bottom:10px;}
+  .step b{display:block; font-family:Georgia,serif; color:var(--green-d); font-size:17px; margin-bottom:4px;}
+  .step p{font-size:14.5px; color:var(--sub); margin:0;}
+  .guarstrip{background:var(--green-d); color:#fff; text-align:center; padding:52px 32px;}
+  .guarstrip h2{color:#fff; font-family:Georgia,serif; font-size:28px; margin-bottom:8px;}
+  .guarstrip p{color:rgba(255,255,255,.85); max-width:600px; margin:0 auto;}
+  .cross{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; max-width:820px; margin:0 auto;}
+  .cs{
+    background:var(--cream); border-radius:14px; padding:22px; display:flex;
+    gap:18px; align-items:center; text-decoration:none; color:var(--ink);
+  }
+  .cs .ic{font-size:40px;}
+  .cs b{display:block; color:var(--green-d); font-family:Georgia,serif; font-size:16.5px;}
+  .cs small{color:var(--sub);}
+  .stickybar{
+    position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line);
+    display:flex; align-items:center; gap:16px; padding:10px 20px; z-index:20;
+    box-shadow:0 -4px 14px rgba(20,30,50,.10);
+  }
+  .stickybar .st{flex:1; line-height:1.3;}
+  .stickybar .st b{display:block; font-size:14px; color:var(--green-d);}
+  .stickybar .st small{color:var(--sub); font-size:12.5px;}
+  .stickybar .add{
+    background:var(--green-d); color:#fff; border:0; font-weight:700;
+    padding:12px 26px; cursor:pointer; font-size:14px; border-radius:10px; font-family:inherit;
+  }
+  @media (max-width:900px){
+    .pdp{grid-template-columns:1fr; gap:30px; padding:8px 20px 48px;}
+    .split,.steps,.cross{grid-template-columns:1fr;}
+    .sect{padding:48px 20px;}
+    body{padding-bottom:64px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">🌿 <b>Subscribe &amp; Save 20%</b> · Free shipping over $30 · 30-Day Money-Back Guarantee</div>
+
+<nav>
+  <div class="logo">FEEL<span style="color:var(--gold)">COSY</span></div>
+  <div style="font-size:14px; font-weight:600"><a href="#" style="color:var(--ink); text-decoration:none">← Back to Shop</a></div>
+  <a class="cart" style="font-size:14px; font-weight:700; color:var(--green-d); text-decoration:none" href="#cart">Cart · 0</a>
+</nav>
+
+<div class="breadcrumb"><a href="#">Home</a> / <a href="#">Shop</a> / <span style="color:var(--ink)">Clean Towels · 1 Box (50)</span></div>
+
+<div class="pdp">
+  <!-- gallery -->
+  <div>
+    <div class="gmain">
+      <div class="ph-core">🖐️🧼</div>
+      <div class="ph-tag">📷 摄影位：手持比例 · 全脸覆盖演示（10"×12"）</div>
+    </div>
+    <div class="gthumbs">
+      <div class="gthumb active"><span class="e">🖐️</span><small>比例</small></div>
+      <div class="gthumb"><span class="e">🙂😤</span><small>双面</small></div>
+      <div class="gthumb"><span class="e">💧💪</span><small>湿水测试</small></div>
+      <div class="gthumb"><span class="e">🧼📄</span><small>卖点卡</small></div>
+      <div class="gthumb"><span class="e">📸📓</span><small>使用法</small></div>
+    </div>
+  </div>
+
+  <!-- buy box -->
+  <div class="buybox">
+    <span class="badge">Est. 2013 · 23,000+ TikTok orders</span>
+    <h1>Clean Towels · 1 Box (50)</h1>
+    <div class="stars">★★★★★ <span>4.9 · 10,800+ reviews</span></div>
+    <div class="price"><span class="now">$19.99</span><span class="was">$26.99</span></div>
+    <div class="per">Less than <b>40¢ a day</b> for visibly calmer skin.</div>
+
+    <div class="plans">
+      <label class="plan selected">
+        <span class="radio"></span>
+        <span class="pt"><b>One-Time Purchase</b><small>50 XL towels · ships in 24h</small></span>
+        <span class="pprice">$19.99</span>
+      </label>
+      <label class="plan">
+        <span class="tag">SAVE 20%</span>
+        <span class="radio"></span>
+        <span class="pt"><b>Subscribe &amp; Save</b><small>50 towels every 30 days · cancel anytime</small></span>
+        <span class="pprice">$15.99</span>
+      </label>
+    </div>
+
+    <button class="addbtn">ADD TO CART — $19.99</button>
+    <p class="subnote"> 🚚 <b>Ships in 24h</b> · 30-day money-back guarantee, even if opened · <b>Free shipping over $30</b></p>
+  </div>
+</div>
+
+<div class="strip">
+  <span>🌿 Plant Fiber</span>
+  <span>🤍 Fragrance &amp; Dye Free</span>
+  <span>✅ OEKO-TEX® Certified</span>
+  <span>🌍 Compostable</span>
+  <span>🙅 Plastic-Free</span>
+</div>
+
+<div class="sect center">
+  <h2>Two sides. One towel.</h2>
+  <p class="lead">Smooth to press dry. Textured to lift makeup, SPF and the day's build-up. No extra products needed.</p>
+  <div class="split">
+    <div class="photocard">🙂🖐️</div>
+    <div class="photocard" style="background:linear-gradient(160deg,var(--sand),#e0d8c4)">😤🖐️</div>
+  </div>
+  <div class="split" style="margin-top:6px">
+    <p><b>Smooth side — press &amp; dry</b><br>Low-friction patting for freshly cleansed, sensitive skin. Also your makeup-removal workhorse.</p>
+    <p><b>Textured side — lift &amp; buff</b><br>Gentle emboss lifts waterproof mascara and flaky skin in one pass — a couple of times a week is all you need.</p>
+  </div>
+</div>
+
+<div class="sect center" style="background:var(--cream); max-width:none">
+  <h2>See it in your hands.</h2>
+  <p class="lead">Every listing says "XL". Ours shows you exactly what that means — before you buy.</p>
+  <div class="steps">
+    <div class="step"><div class="ic">🖐️📐</div><div class="n">SCALE</div><b>10" × 12" — printed on the box</b><p>Covers face and neck in one pass. No "newborn wipe" surprises.</p></div>
+    <div class="step"><div class="ic">💧💪</div><div class="n">WET TEST</div><b>70gsm — strong when wet</b><p>Rinse it, wring it, use it again mid-routine. It holds.</p></div>
+    <div class="step"><div class="ic">🤍🔬</div><div class="n">NO SMELL</div><b>Third-party tested, zero wet-odor</b><p>The #1 complaint in this category — settled, visually, before you order.</p></div>
+  </div>
+</div>
+
+<div class="sect center">
+  <h2>Real photos, real customers.</h2>
+  <p class="lead">From 10,800+ reviews on TikTok Shop. Tag @feelcosy to get featured — and 15% off your next box.</p>
+  <div class="steps">
+    <div class="step"><div class="ic">📸🙂</div><b>Emma</b><p>"No smell, super thick. They look great on my counter."</p></div>
+    <div class="step"><div class="ic">📸😌</div><div class="n">VERIFIED</div><b>Oliver</b><p>"Breakouts calmed in two weeks. I never went back."</p></div>
+    <div class="step"><div class="ic">📸🌍</div><div class="n">TRAVEL</div><b>Luna</b><p>"Travel essential now. Gym bag, carry-on, done."</p></div>
+  </div>
+</div>
+
+<div class="guarstrip">
+  <h2>Calmer skin, or your money back.</h2>
+  <p>Try FeelCosy for 30 days. If your skin doesn't feel the difference, we refund your first box in full — even if it's opened. No return shipment needed.</p>
+</div>
+
+<div class="sect center" style="padding-top:48px">
+  <h2>Complete your ritual.</h2>
+  <div class="cross">
+    <a class="cs" href="#"><span class="ic">🧳</span><span><b>Travel Pack · 10 towels</b><small>$6.99 — fits any bag, sealed fresh</small></span></a>
+    <a class="cs" href="#"><span class="ic">📦</span><span><b>4 Boxes · 200 towels</b><small>$32.99 — our TikTok bestseller</small></span></a>
+  </div>
+</div>
+
+<div class="stickybar">
+  <div class="st"><b>Clean Towels · 1 Box (50)</b><small>$19.99 <s style="color:var(--sub)">$26.99</s> · ★4.9</small></div>
+  <button class="add">ADD TO CART</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据结构 0-1 教程</title>
+<style>
+  :root{
+    --primary:#1a5fb4; --accent:#e66100; --bg:#f7f8fa; --card:#ffffff;
+    --text:#2d3436; --muted:#636e72; --border:#e6e8ec; --side-w:280px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  /* 侧边栏 */
+  .sidebar{position:fixed;top:0;left:0;width:var(--side-w);height:100vh;overflow-y:auto;background:#12263a;color:#dbe4ee;padding:28px 0 40px}
+  .sidebar h2{font-size:15px;padding:0 22px 14px;color:#fff;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .sidebar a{display:block;padding:7px 22px;font-size:13.5px;color:#b8c7d8;text-decoration:none;border-left:3px solid transparent}
+  .sidebar a:hover{color:#fff;background:rgba(255,255,255,.06);border-left-color:var(--accent)}
+  .sidebar .group{margin-top:14px;padding:0 22px;font-size:11.5px;color:#7d92a8;letter-spacing:2px}
+  /* 主内容 */
+  .main{margin-left:var(--side-w);padding:0 48px 80px;max-width:1100px}
+  .hero{background:linear-gradient(135deg,#1a5fb4 0%,#12263a 100%);color:#fff;border-radius:14px;padding:56px 48px;margin:32px 0 40px}
+  .hero h1{font-size:32px;margin-bottom:12px}
+  .hero p{color:#cfdcec;font-size:15.5px;max-width:720px}
+  .hero .tags{margin-top:18px}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.14);padding:4px 14px;border-radius:20px;font-size:12.5px;margin-right:8px;margin-top:6px}
+  section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:34px 38px;margin-bottom:28px}
+  section h2{font-size:23px;color:var(--primary);margin-bottom:6px;padding-bottom:10px;border-bottom:2px solid #eef1f5}
+  section h3{font-size:17.5px;margin:24px 0 10px;color:#12263a}
+  section p{margin:10px 0;font-size:14.8px}
+  section ul,section ol{margin:10px 0 10px 22px;font-size:14.8px}
+  section li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th{background:#eef3fa;color:#12263a;text-align:left}
+  th,td{border:1px solid var(--border);padding:9px 12px;vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfd}
+  .tip{background:#fff8ee;border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+  .key{background:#eef3fa;border-left:4px solid var(--primary);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+  .dabai{background:#f0faf0;border-left:4px solid #2e8b57;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14.2px}
+  .dabai b{color:#1d6b3f}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+  .mini{background:#f4f7fb;border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+  .mini b{color:var(--primary)}
+  code{background:#eef1f5;padding:2px 7px;border-radius:5px;font-size:13px}
+  pre{background:#12263a;color:#dbe4ee;padding:16px 18px;border-radius:10px;overflow-x:auto;margin:14px 0;font-size:13px;line-height:1.6}
+  pre code{background:none;padding:0;color:inherit}
+  @media(max-width:900px){.sidebar{display:none}.main{margin-left:0;padding:0 14px 60px}}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <h2>数据结构 0-1 教程</h2>
+  <div class="group">入门篇</div>
+  <a href="#c1">1. 什么是数据结构</a>
+  <a href="#c2">2. 算法与复杂度分析</a>
+  <div class="group">线性结构篇</div>
+  <a href="#c3">3. 数组</a>
+  <a href="#c4">4. 链表</a>
+  <a href="#c5">5. 栈</a>
+  <a href="#c6">6. 队列与双端队列</a>
+  <a href="#c7">7. 哈希表</a>
+  <div class="group">树形结构篇</div>
+  <a href="#c8">8. 递归</a>
+  <a href="#c9">9. 树与二叉树</a>
+  <a href="#c10">10. 二叉搜索树</a>
+  <a href="#c11">11. 平衡树：AVL 与红黑树</a>
+  <a href="#c12">12. 堆与优先队列</a>
+  <a href="#c13">13. Trie（前缀树）</a>
+  <a href="#c14">14. 并查集</a>
+  <div class="group">图结构篇</div>
+  <a href="#c15">15. 图基础与遍历</a>
+  <a href="#c16">16. 最短路径与最小生成树</a>
+  <div class="group">经典算法篇</div>
+  <a href="#c17">17. 排序算法</a>
+  <a href="#c18">18. 查找算法</a>
+  <a href="#c19">19. 字符串与匹配</a>
+  <div class="group">进阶篇</div>
+  <a href="#c20">20. B 树 / B+ 树与数据库索引</a>
+  <a href="#c21">21. 跳表、布隆过滤器与位图</a>
+  <a href="#c22">22. 结构选型总结与学习路线</a>
+</nav>
+
+<div class="main">
+  <div class="hero">
+    <h1>数据结构 0-1 教程</h1>
+    <p>从"什么是数据"讲到"如何为真实问题选对结构"——系统覆盖数组、链表、栈队列、哈希、树、图与经典算法，每一章都讲清三件事：它解决什么问题、怎么实现、什么场景用它。数据结构不是背概念，而是学会"把问题翻译成结构"的思维方式。</p>
+    <div class="tags">
+      <span class="tag">零基础</span><span class="tag">复杂度分析</span><span class="tag">树与图</span><span class="tag">排序查找</span><span class="tag">工程选型</span>
+    </div>
+  </div>
+
+  <section id="c1">
+    <h2>第一章：什么是数据结构</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>把数据结构想象成<b>收拾屋子</b>。同一堆衣服，你可以全塞一个袋子里（找一件要翻半天），也可以按季节分格子、贴好标签（找衣服 3 秒钟）。衣服没变，<b>摆的方式变了，找的速度天差地别</b>。数据结构就是干这个的：数据怎么摆，才能让你后面找得快、放得快。别怕那些英文名词，每一章我都会先给你一个"摆屋子"式的类比，再讲术语。</div>
+    <h3>1.1 一句话定义</h3>
+    <p><b>数据结构 = 数据的组织方式 + 允许的操作集合</b>。它回答的问题是：一组数据该"怎么摆"，才能让后面的"查找、插入、删除、遍历"做得又快又省。</p>
+    <div class="tip"><b>为什么重要：</b>程序 = 数据结构 + 算法（Pascal 之父 Niklaus Wirth 的名言）。算法是在结构上运行的，选错结构，再优雅的算法也快不起来。你日常用到的每一处——微信的消息列表（队列）、输入法的候选词（Trie）、MySQL 的索引（B+ 树）——背后都是某个数据结构在支撑。</div>
+    <h3>1.2 逻辑结构与存储结构</h3>
+    <p>学习数据结构要一直区分两个层面：</p>
+    <ul>
+      <li><b>逻辑结构</b>：数据之间"看起来"是什么关系——线性（一对一）、树形（一对多）、图（多对多）、集合（无序无重复）。</li>
+      <li><b>存储（物理）结构</b>：在内存里"实际"怎么放——顺序存储（一段连续内存）、链式存储（节点 + 指针散落各处）、索引存储、散列存储。</li>
+    </ul>
+    <div class="key"><b>核心思想：</b>同一种逻辑结构可以有不同的物理实现。比如"列表"既可以底层用数组实现（随机访问快），也可以用链表实现（中间插删快）。理解了这一点，你就掌握了半个数据结构学科。</div>
+    <h3>1.3 常见结构速览</h3>
+    <table>
+      <tr><th>结构</th><th>逻辑关系</th><th>典型代表</th><th>一句话用途</th></tr>
+      <tr><td>数组</td><td>线性</td><td>Python list、Java 数组</td><td>按位置快速存取</td></tr>
+      <tr><td>链表</td><td>线性</td><td>LinkedList、LRU 缓存</td><td>频繁插删</td></tr>
+      <tr><td>栈/队列</td><td>线性（受限）</td><td>函数调用栈、消息队列</td><td>控制先后顺序</td></tr>
+      <tr><td>哈希表</td><td>集合</td><td>dict、HashMap</td><td>按 key 秒查</td></tr>
+      <tr><td>树</td><td>一对多</td><td>文件系统、BST、堆</td><td>层级与有序组织</td></tr>
+      <tr><td>图</td><td>多对多</td><td>社交网络、地图导航</td><td>关系网络</td></tr>
+    </table>
+    <h3>1.4 怎么学这本书</h3>
+    <p>每一章都按固定套路展开：<b>① 它解决什么问题 → ② 核心思想与图示 → ③ 关键操作与复杂度 → ④ 代码骨架 → ⑤ 什么时候用/别用 → ⑥ 常见考题与坑</b>。建议边读边用一门语言（推荐 Python 或 C++）把每个结构的增删改查亲手敲一遍，学完一章的标志是：能不看书写出实现 + 能向别人讲清它为什么快。</p>
+  </section>
+
+  <section id="c2">
+    <h2>第二章：算法与复杂度分析</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>比两个方法谁快，别拿秒表——你家电脑和他家电脑跑得不一样快。正确姿势是问一个问题：<b>"活儿多 10 倍，干活时间也多 10 倍吗？还是多 100 倍？"</b>。"多 10 倍"的是好方法（线性 O(n)），"多 100 倍"的是笨方法（O(n²)）。最爽的是 O(1)——活儿再多也只要一下，比如看户口本直接翻到固定那页。记住一条即可：<b>指数高一个数量级，数据大了就是生与死的区别</b>。别去抠公式，把 2.2 那张表看熟，够用了。</div>
+    <h3>2.1 为什么不直接计时</h3>
+    <p>同样一段代码，在手机和服务器上跑的时间差几十倍。所以算法好坏不看"秒数"，看<b>操作次数随数据量增长的趋势</b>——这就是时间复杂度。空间复杂度同理，看"额外内存"随数据量的增长。</p>
+    <h3>2.2 大 O 记号：只看量级</h3>
+    <p>O(f(n)) 的含义是：当 n 足够大时，运行时间增长得像 f(n) 那样快。<b>去掉常数、只保留最高阶项</b>——因为数量级才是决定性的。</p>
+    <table>
+      <tr><th>复杂度</th><th>名称</th><th>n=1000 时约需操作数</th><th>典型例子</th></tr>
+      <tr><td>O(1)</td><td>常数</td><td>1</td><td>数组按下标取值、哈希查找</td></tr>
+      <tr><td>O(log n)</td><td>对数</td><td>约 10</td><td>二分查找、平衡树查找</td></tr>
+      <tr><td>O(n)</td><td>线性</td><td>1000</td><td>遍历一遍数组</td></tr>
+      <tr><td>O(n log n)</td><td>线性对数</td><td>约 10000</td><td>归并排序、快速排序</td></tr>
+      <tr><td>O(n²)</td><td>平方</td><td>1,000,000</td><td>冒泡排序、双重循环</td></tr>
+      <tr><td>O(2ⁿ)</td><td>指数</td><td>天文数字</td><td>暴力枚举子集</td></tr>
+    </table>
+    <div class="tip"><b>直觉标尺：</b>现代 CPU 一秒约执行 10⁸~10⁹ 次基本操作。竞赛/刷题时，n ≤ 10⁵ 的题,O(n²) 约 10¹⁰ 次会超时，必须想 O(n log n) 或 O(n) 的做法。</div>
+    <h3>2.3 分析三步法</h3>
+    <ol>
+      <li><b>找循环</b>：单层遍历 n 次是 O(n)；嵌套两层各 n 次是 O(n²)。</li>
+      <li><b>看折半</b>：每轮把问题规模砍半（二分、堆化）是 O(log n)；外层 n 内层 log n 是 O(n log n)。</li>
+      <li><b>算总和</b>：顺序执行的取最大者；有递归时画递归树或用主定理（如归并 T(n)=2T(n/2)+O(n) → O(n log n)）。</li>
+    </ol>
+    <h3>2.4 均摊复杂度：一个容易忽略的概念</h3>
+    <p>动态数组的"尾部追加"：数组满时才扩容一次（拷贝全部元素），平时只是放一个数。单看最坏一次是 O(n)，但把扩容成本摊到每次操作上，<b>均摊只有 O(1)</b>。哈希表插入同理。分析数据结构时，"均摊"视角经常能解释"为什么偶尔慢一下也整体很快"。</p>
+    <h3>2.5 最好、最坏与平均</h3>
+    <p>例如"在无序数组里找某数"：最好 O(1)（第一个就是）、最坏 O(n)（最后一个）、平均 O(n/2)≈O(n)。面试中若只允许说一个，通常说最坏——工程上要为最坏情况设计（比如哈希表退化为链表时的 O(n)）。</p>
+    <div class="key"><b>本章小结：</b>复杂度是数据结构的"共同语言"。后面每章的表格里那串 O(...)，现在你已经完全读懂了。接下来逐个上手真正的结构。</div>
+  </section>
+
+  <section id="c3">
+    <h2>第三章：数组</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>数组就是<b>电影院的连排座位</b>：座位是连着的、编号清楚，你说"第 5 个座"，检票员直接带你走过去，一步到位——这就是 O(1) 随机访问。但坑也在这儿：如果第 3 座有人退票、想腾出空位，<b>后面所有人都要往左挪一个</b>——这就是为什么中间插入删除是 O(n)。所以口诀很简单：<b>经常按位置拿东西 → 用数组；经常在队伍中间塞人拔人 → 别用数组</b>。</div>
+    <h3>3.1 解决什么问题</h3>
+    <p>把<b>同类型</b>的一批数据按顺序紧凑地放进<b>一段连续内存</b>，让你能凭下标"一步到位"地取出任何一个元素。它是几乎所有语言自带的、最基础的结构。</p>
+    <h3>3.2 核心思想</h3>
+    <p>连续内存 + 固定元素大小 → 地址可以算出来：<code>地址 = 首地址 + 下标 × 元素大小</code>。所以 <code>a[5]</code> 不需要任何查找，一次内存访问即可，这就是 O(1) 随机访问的来源——也是数组一切优缺点的根源。</p>
+    <h3>3.3 关键操作与复杂度</h3>
+    <table>
+      <tr><th>操作</th><th>复杂度</th><th>说明</th></tr>
+      <tr><td>按下标访问 a[i]</td><td>O(1)</td><td>地址直接计算</td></tr>
+      <tr><td>尾部追加（有预留空间）</td><td>均摊 O(1)</td><td>满了才扩容</td></tr>
+      <tr><td>中间插入 / 删除</td><td>O(n)</td><td>后面的元素整体搬家</td></tr>
+      <tr><td>查找某值（无序）</td><td>O(n)</td><td>只能从头扫</td></tr>
+      <tr><td>查找某值（有序）</td><td>O(log n)</td><td>二分查找</td></tr>
+    </table>
+    <h3>3.4 动态数组</h3>
+    <p>真实语言里的"数组"（Python list、C++ vector、Java ArrayList）其实是<b>动态数组</b>：空间不够时，申请一块约 1.5~2 倍大的新内存，整体搬过去。理解了这一点就明白：预知大致规模时最好先 <code>reserve</code>/<code>预分配</code>，避免反复扩容拷贝。</p>
+    <pre><code># 动态数组（Python list 即是）
+a = [1, 2, 3]
+a.append(4)        # 尾部加，均摊 O(1)
+a[0] = 9           # 改，O(1)
+a.pop(1)           # 中间删，O(n)：后面元素前移</code></pre>
+    <h3>3.5 什么时候用 / 别用</h3>
+    <ul>
+      <li>✔ 数据量可估、以"读"为主、需要按位置访问 —— 首选数组。</li>
+      <li>✘ 频繁在中间插删、或元素超大且数量未知 —— 考虑链表或分块。</li>
+    </ul>
+    <div class="tip"><b>经典考题：</b>双指针（原地删重复、两数之和）、滑动窗口（最长无重复子串）、前缀和（区间和查询）。这些技巧全都是建立在"数组 O(1) 随机访问"上的。</div>
+  </section>
+
+  <section id="c4">
+    <h2>第四章：链表</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>链表是<b>寻宝游戏</b>：你在一个盒子里（节点）找到宝物和一张纸条，纸条写着下一个盒子的地址。想找第 50 个宝物？没办法，只能一个盒子一个盒子顺着纸条找（O(n)，惨）。但反过来，往队伍里<b>塞一个新盒子</b>只要改两张纸条，旁边的盒子们一动不动（O(1)，爽）。所以数组和链表是天生一对反义词：<b>数组找得快插得慢，链表插得快找得慢</b>。写链表代码时，手边拿张纸画盒子和小箭头，永远比脑子里空想靠谱。</div>
+    <h3>4.1 解决什么问题</h3>
+    <p>数组在中间插删要"整体搬家"，O(n) 代价太大。链表把元素拆成一个个<b>节点</b>，节点里存数据 + 指向下一个节点的<b>指针</b>，散落在内存各处——插删只需"改两根指针"。</p>
+    <h3>4.2 三种形态</h3>
+    <ul>
+      <li><b>单链表</b>：node → node → node，只有 next 指针。</li>
+      <li><b>双向链表</b>：每个节点有 prev 和 next，可倒着走、删除前驱方便（Java LinkedList、LRU 缓存的底层）。</li>
+      <li><b>循环链表</b>：尾节点指回头，适合"轮转"场景（约瑟夫问题、轮流调度）。</li>
+    </ul>
+    <h3>4.3 关键操作与复杂度</h3>
+    <table>
+      <tr><th>操作</th><th>复杂度</th><th>说明</th></tr>
+      <tr><td>访问第 i 个</td><td>O(n)</td><td>必须从头顺着指针数</td></tr>
+      <tr><td>已知位置处插入/删除</td><td>O(1)</td><td>改指针即可（找到位置本身仍是 O(n)）</td></tr>
+      <tr><td>头插/头删</td><td>O(1)</td><td>链表的传统强项</td></tr>
+    </table>
+    <pre><code>class Node:
+    def __init__(self, val):
+        self.val = val
+        self.next = None
+
+# 头插法建表
+head = None
+for v in [1, 2, 3]:
+    n = Node(v)
+    n.next = head
+    head = n
+
+# 单链表反转（必会模板）
+def reverse(head):
+    prev, cur = None, head
+    while cur:
+        cur.next, prev, cur = prev, cur, cur.next
+    return prev</code></pre>
+    <h3>4.4 什么时候用 / 别用</h3>
+    <ul>
+      <li>✔ 频繁头尾插删（配合尾指针）、元素数量剧烈变化、实现栈/队列的底层。</li>
+      <li>✘ 需要按下标随机访问（用数组）、数据量小（数组更快——缓存友好，连续内存对 CPU 缓存极友好，这也是实际工程中数组往往赢过链表的原因）。</li>
+    </ul>
+    <div class="tip"><b>必会套路：</b>快慢指针判环、找中点；哑节点（dummy node）简化头节点处理；合并两个有序链表。链表题 80% 是指针操作训练，画图再动手。</div>
+  </section>
+
+  <section id="c5">
+    <h2>第五章：栈</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>栈就是<b>叠盘子</b>：洗好的盘子只能摞在最顶上，用的时候也只能从最顶上拿——最后放上去的，最先被拿走。听着像约束？其实约束就是它的价值：你按 Ctrl+Z 撤销时，<b>必须先撤销"最近"的操作</b>吧？最后做的先撤销，这正是栈。写括号匹配那题时你就懂了：左括号压进去，遇到右括号就弹出来对一对，天造地设。</div>
+    <h3>5.1 解决什么问题</h3>
+    <p>栈是一种<b>受限的线性表</b>：只允许在顶端进出，<b>后进先出（LIFO）</b>。它的价值恰恰在"受限"——当你的问题天然具有"最后发生的先处理"的性质时，栈就是正确答案。</p>
+    <h3>5.2 生活与工程中的栈</h3>
+    <ul>
+      <li><b>函数调用栈</b>：函数一层层调进去，返回时一层层退出来。</li>
+      <li><b>浏览器的后退</b>、编辑器的撤销（Ctrl+Z）。</li>
+      <li><b>括号匹配</b>、表达式求值（后缀表达式）。</li>
+      <li><b>DFS 深度优先</b>的显式实现、单调栈求"下一个更大元素"。</li>
+    </ul>
+    <h3>5.3 操作与实现</h3>
+    <p>只有三个核心操作：<code>push</code>（入栈）、<code>pop</code>（出栈）、<code>peek</code>（看栈顶），全部 O(1)。用数组（尾端做栈顶）或链表（头部做栈顶）实现都行。</p>
+    <pre><code>stack = []
+stack.append(1)      # push
+top = stack[-1]      # peek
+stack.pop()          # pop
+
+# 经典题：有效括号
+def is_valid(s):
+    pair = {')':'(', ']':'[', '}':'{'}
+    st = []
+    for ch in s:
+        if ch in '([{':
+            st.append(ch)
+        elif not st or st.pop() != pair[ch]:
+            return False
+    return not st</code></pre>
+    <div class="tip"><b>进阶技巧——单调栈：</b>维护栈内元素单调递增/递减，O(n) 解决"下一个更大元素""每日温度""柱状图最大矩形"一类问题。套路：元素入栈前把比它小（或大）的都弹掉。</div>
+  </section>
+
+  <section id="c6">
+    <h2>第六章：队列与双端队列</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>队列就是<b>奶茶店排队</b>：先来的先买到先走，谁也不能插队。哪里讲"先来后到"，哪里就用它——任务排队、消息排队、BFS 一层层扩散，全是排队。双端队列更凶：<b>队头队尾都能进出</b>，等于把"叠盘子（栈）"和"排队（队列）"合成了一个全能工具。循环队列也别怕，就是一排人围成<b>圆桌</b>：座位不够绕圈坐，头上的空位不浪费。</div>
+    <h3>6.1 队列：先进先出（FIFO）</h3>
+    <p>和栈相反，队列像排队：先来的先走。核心操作 <code>enqueue</code>（入队尾）、<code>dequeue</code>（出队头），均 O(1)。</p>
+    <h3>6.2 典型应用</h3>
+    <ul>
+      <li><b>任务缓冲</b>：消息队列（Kafka/RabbitMQ 的思想）、打印队列、线程池的任务队列。</li>
+      <li><b>BFS 广度优先搜索</b>：图的层序遍历离不开队列。</li>
+      <li><b>生产者-消费者模型</b>：两端速度不一致时的缓冲带。</li>
+    </ul>
+    <h3>6.3 循环队列</h3>
+    <p>用数组实现队列时，出队后头部空出的空间会浪费，于是让下标"绕圈"：<code>rear = (rear + 1) % capacity</code>，这就是循环队列——用一块固定数组实现高效队列的标准手法，也是面试常考的写法。</p>
+    <h3>6.4 双端队列（Deque）</h3>
+    <p>两端都能进出。它统一了栈和队列：只用一端就是栈，一进一出就是队列。</p>
+    <pre><code>from collections import deque
+dq = deque()
+dq.append(1)        # 右进
+dq.appendleft(0)    # 左进
+dq.pop()            # 右出
+dq.popleft()        # 左出，均摊 O(1)
+
+# 经典题：滑动窗口最大值（单调双端队列）
+def max_window(nums, k):
+    dq, res = deque(), []   # dq 存下标，值单调递减
+    for i, v in enumerate(nums):
+        while dq and nums[dq[-1]] &lt;= v: dq.pop()
+        dq.append(i)
+        if dq[0] &lt;= i - k: dq.popleft()
+        if i &gt;= k - 1: res.append(nums[dq[0]])
+    return res</code></pre>
+    <div class="key"><b>栈 vs 队列选择口诀：</b>要"回头处理"（撤销、回溯、匹配）用栈；要"保持次序"（排队、层序、缓冲）用队列；要"滑动窗口最值/去缓冲抖动"用单调双端队列。</div>
+  </section>
+
+  <section id="c7">
+    <h2>第七章：哈希表</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>哈希表就是<b>游乐园的存包柜</b>：工作人员把你的包按"名字算个柜号"塞进对应柜子，下次你报名字，他不用翻箱倒柜，<b>直接走到那个柜子</b>——所以取东西是秒级的。麻烦是"两个人算出同一个柜号"（哈希冲突）：办法一是在柜子里挂个小链子，两人挤一格；办法二是去隔壁找空柜。记住它的脾气：<b>找东西天下第一，但柜子里的东西没顺序</b>——想按编号从小到大参观，别找它。</div>
+    <h3>7.1 解决什么问题</h3>
+    <p>数组和链表里找"某个值在哪"都要 O(n) 或 O(log n)。哈希表的目标更激进：<b>按 key 一步定位，平均 O(1) 完成查找、插入、删除</b>。它是使用频率最高的结构——Python 的 dict、Java 的 HashMap、JS 的对象，全是它。</p>
+    <h3>7.2 核心思想：哈希函数</h3>
+    <p>用哈希函数把 key 映射成数组下标：<code>index = hash(key) % capacity</code>，然后按下标放进数组（这个数组叫"桶数组"）。问题来了：不同 key 可能映射到同一下标——<b>哈希冲突</b>。解决冲突有两条主流路线：</p>
+    <ul>
+      <li><b>链地址法</b>：同一个桶里挂一条链表（Java 8 的 HashMap：冲突多时链表转红黑树，把最坏 O(n) 拉回 O(log n)）。</li>
+      <li><b>开放寻址法</b>：冲突了就往后找下一个空位（Python dict 用其变体）。优点是缓存友好，缺点是删除麻烦（要打墓碑标记）。</li>
+    </ul>
+    <h3>7.3 扩容与负载因子</h3>
+    <p>负载因子 = 已存元素数 ÷ 桶数。超过阈值（Java 默认 0.75）就扩容翻倍并<b>重新散列</b>所有元素。这就是为什么单次插入最坏是 O(n)，但均摊 O(1)（见 2.4 均摊复杂度）。</p>
+    <h3>7.4 关键操作与复杂度</h3>
+    <table>
+      <tr><th>操作</th><th>平均</th><th>最坏（退化）</th></tr>
+      <tr><td>查找 get</td><td>O(1)</td><td>O(n)</td></tr>
+      <tr><td>插入 put</td><td>均摊 O(1)</td><td>O(n)</td></tr>
+      <tr><td>删除 delete</td><td>O(1)</td><td>O(n)</td></tr>
+      <tr><td>有序遍历</td><td colspan="2">❌ 哈希表无序！需要有序请用树（第 10/11 章）</td></tr>
+    </table>
+    <pre><code># 用dict统计词频（哈希表最常见用法）
+def word_count(s):
+    freq = {}
+    for w in s.split():
+        freq[w] = freq.get(w, 0) + 1
+    return freq
+
+# 经典题：两数之和——用哈希把 O(n²) 降为 O(n)
+def two_sum(nums, target):
+    seen = {}                      # 值 -> 下标
+    for i, x in enumerate(nums):
+        if target - x in seen:
+            return [seen[target - x], i]
+        seen[x] = i</code></pre>
+    <h3>7.5 设计一个能用的 key</h3>
+    <ul>
+      <li>key 必须是<b>不可变</b>的（字符串、数字、元组）；放列表进去会发生"改了 key 就找不到自己"的诡异 bug。</li>
+      <li>哈希函数要<b>均匀</b>：key 集中在一起会退成链表。工程里自定义对象作 key 时要同时重写 hash 和 equals。</li>
+    </ul>
+    <div class="tip"><b>刷题直觉：</b>看到"判断出现过没有""计数""分组"，第一反应就是哈希表/集合。"空间换时间"是哈希的灵魂——用 O(n) 额外空间把查找从 O(n) 砍到 O(1)。</div>
+  </section>
+
+  <section id="c8">
+    <h2>第八章：递归</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>递归就是<b>俄罗斯套娃</b>：想知道最大的娃里是什么，就得打开一层看小的，再打开一层……直到最里面那个实心小娃（这就是 base case，"到底了，不用再开了"）。初学者最大的坎是<b>总想在心里把每一层都演一遍</b>——别！你只要确认两件事：① 到底的情况对不对；② 相邻两层之间怎么接。中间的一万层，让电脑去操心。敢"相信下一层是对的"，你就学会递归了。</div>
+    <h3>8.1 为什么先学递归</h3>
+    <p>后面的树、堆、图的遍历，全都要靠递归思维。递归就是<b>函数调用自己</b>去解决一个"更小的同类问题"。它是树形结构的母语——树的每个子树还是树，天然递归。</p>
+    <h3>8.2 写对递归的三要素</h3>
+    <ol>
+      <li><b>基准情形（base case）</b>：最小的、不用再递归的情况，直接给答案。没有它 → 无限递归栈溢出。</li>
+      <li><b>递归步骤</b>：把问题缩小一步，相信"子问题的答案已经算对了"，只管拼装。</li>
+      <li><b>收敛</b>：每层递归都要朝 base case 逼近。</li>
+    </ol>
+    <pre><code># 阶乘：最简单的递归
+def fact(n):
+    if n &lt;= 1:          # base case
+        return 1
+    return n * fact(n-1) # 收敛：n 变小
+
+# 斐波那契：注意朴素递归是 O(2^n)，要配合记忆化
+from functools import lru_cache
+@lru_cache(maxsize=None)     # 记忆化 → O(n)
+def fib(n):
+    if n &lt;= 1: return n
+    return fib(n-1) + fib(n-2)</code></pre>
+    <h3>8.3 递归 vs 迭代</h3>
+    <p>递归代码短、贴近数学定义，但每次调用占用栈帧；深度达到百万级会栈溢出。任何递归都能用<b>显式栈 + 循环</b>改写成迭代（树的遍历、DFS 都有迭代版）。原则：<b>深度可控（≤ 几万层）优先递归求清晰，深度不可控改迭代</b>。</p>
+    <h3>8.4 三个递归思想模型</h3>
+    <ul>
+      <li><b>分治</b>：切一半、分别解、再合并——归并排序、快排（第 17 章）。</li>
+      <li><b>回溯</b>：做选择 → 递归 → 撤销选择，走遍所有可能——全排列、N 皇后、子集枚举。</li>
+      <li><b>自底向上（动态规划）</b>：先解最小子问题，表格式地填上去，本质是带记忆的递归。</li>
+    </ul>
+    <div class="tip"><b>调试技巧：</b>别在脑子里展开每一层！只在两处下功夫——base case 对不对、单层递归逻辑对不对。"相信递归"是初学最大的心法。</div>
+  </section>
+
+  <section id="c9">
+    <h2>第九章：树与二叉树</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>树就是<b>家谱 / 公司组织架构图</b>：最顶上是老板（根），往下是部门经理（子节点），最底下是没有下属的基层员工（叶子）。它和链表的区别就一句话：<b>链表一个人只牵一个人的手，树是一个人能管好几个人</b>。四种遍历别死记，用人话说：前序=先拜访你再管下属（汇报顺序）、中序=处理完左边的事再轮到你、后序=先把下属全办完才轮到你、层序=按职级一层层见人。做树题的万能起手式：先写"树是空的怎么办"，再想"左边的答案和右边的答案怎么拼成我的答案"。</div>
+    <h3>9.1 树：天然的层级结构</h3>
+    <p>树由一个根节点出发，每个节点向下连接若干子节点，<b>任意两节点间有且只有一条路径</b>。文件目录、公司组织架构、HTML DOM、数据库执行计划，全是树。</p>
+    <ul>
+      <li>基本术语：根、叶子（无子节点）、深度（到根的距离）、高度（到最深叶子的距离）、层次。</li>
+      <li>重要性质：n 个节点的树恰有 n-1 条边。</li>
+    </ul>
+    <h3>9.2 二叉树：每节点至多两个孩子</h3>
+    <p>最常用、最值得学的树形。特殊形态：<b>满二叉树</b>（每层都满）、<b>完全二叉树</b>（只允许最底层缺右边的连续部分——堆的形状）、<b>二叉搜索树</b>（下一章）。</p>
+    <h3>9.3 四种遍历（必背）</h3>
+    <table>
+      <tr><th>遍历</th><th>顺序</th><th>记忆</th><th>典型用途</th></tr>
+      <tr><td>前序</td><td>根 → 左 → 右</td><td>"根"在头</td><td>复制树、序列化</td></tr>
+      <tr><td>中序</td><td>左 → 根 → 右</td><td>"根"在中</td><td>BST 中序 = 升序序列！</td></tr>
+      <tr><td>后序</td><td>左 → 右 → 根</td><td>"根"在尾</td><td>先算子树再算自己（删除、统计）</td></tr>
+      <tr><td>层序</td><td>一层层从左到右</td><td>用队列</td><td>按层处理、最短层数问题</td></tr>
+    </table>
+    <pre><code>class TreeNode:
+    def __init__(self, val):
+        self.val, self.left, self.right = val, None, None
+
+def inorder(root):          # 中序遍历
+    if not root: return
+    inorder(root.left)
+    print(root.val)
+    inorder(root.right)
+
+from collections import deque
+def level_order(root):      # 层序遍历（BFS）
+    if not root: return
+    q, res = deque([root]), []
+    while q:
+        node = q.popleft()
+        res.append(node.val)
+        if node.left:  q.append(node.left)
+        if node.right: q.append(node.right)
+    return res</code></pre>
+    <div class="tip"><b>刷题套路：</b>二叉树题 90% 的模板是"以根的视角做选择"——先写 `def solve(root):`，再想：空树返回什么？答案 = f(左子树) 与 f(右子树) 怎么合并？代表题：最大深度、翻转二叉树、最近公共祖先、路径总和。</div>
+  </section>
+
+  <section id="c10">
+    <h2>第十章：二叉搜索树（BST）</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>BST 就是<b>图书馆里按编号排的书架</b>，且每个书架都立着规矩："比我小的全在我左边，比我大的全在我右边"。找 205 号书：站在根上看一眼，比根小往左走，比根大往右走——<b>每走一步就淘汰一半书架</b>，跟猜数字一样爽。中序遍历=沿书架从左到右走一遍，天然从小到大，这就是它的身份证。但有个大坑：要是有人按 1、2、3、4、5 的顺序往里塞书，整棵树会歪成一条<b>项链</b>，找书就得一个个摸——所以下一章要请"整理书架的管理员"（平衡树）出场。</div>
+    <h3>10.1 解决什么问题</h3>
+    <p>哈希表查找快但<b>无序</b>。BST 在"快"与"有序"之间取得平衡：<b>左子树所有节点 &lt; 根 &lt; 右子树所有节点</b>（递归成立），于是查找、插入、删除都是 O(log n)（平衡时），且随时能按顺序遍历、找前驱后继、做范围查询。</p>
+    <h3>10.2 核心操作</h3>
+    <ul>
+      <li><b>查找</b>：比大小走一边，像二分——"当前节点大往左走，小往右走"。</li>
+      <li><b>插入</b>：走到空位挂上去；新节点总是成为叶子。</li>
+      <li><b>删除</b>（最复杂）：叶子直接删；只有一个孩子则"孩子顶位"；<b>两个孩子则用右子树的最小节点（中序后继）替换自己再删后继</b>。</li>
+      <li><b>中序遍历</b>：永远得到升序序列——这是 BST 的身份证。</li>
+    </ul>
+    <pre><code>def insert(root, val):
+    if not root: return TreeNode(val)
+    if val &lt; root.val:  root.left  = insert(root.left, val)
+    else:               root.right = insert(root.right, val)
+    return root
+
+def search(root, val):
+    while root and root.val != val:
+        root = root.left if val &lt; root.val else root.right
+    return root</code></pre>
+    <h3>10.3 致命弱点：退化</h3>
+    <p>按 1,2,3,4,5... 顺序插入，BST 退化成<b>一条链</b>，查找变 O(n)。解法就是下一章的平衡树——这也是"为什么工程上不用裸 BST，用 AVL/红黑树"的答案。</p>
+    <div class="key"><b>BST vs 哈希表速选：</b>只要"按 key 快速取"→ 哈希表；要"范围查询/排序遍历/最大最小/前驱后继" → BST（或跳表、B+ 树）。语言内置对应物：Java 的 TreeMap / C++ 的 map 都是有序映射（红黑树），HashMap/unordered_map 是哈希。</div>
+  </section>
+
+  <section id="c11">
+    <h2>第十一章：平衡树：AVL 与红黑树</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>上一章说 BST 会歪成项链，平衡树就是那位<b>强迫症图书管理员</b>：每次放完新书，发现书架歪了就"转一下"（旋转）把架子扶正，保证左右永远差不多厚。他有两种风格：<b>AVL 是严格派</b>——歪一点都不行，所以书架特别整齐（查得快），但每次整理费劲（插删慢）；<b>红黑树是差不多先生</b>——允许稍微歪一点，用红黑标签记着，整理起来省事（插删快）。现实工程几乎都用红黑树，因为"查稍微慢一点、但增删省力气"整体更划算。初学不用会手写，看懂 visualgo 上的旋转动画、知道"它负责防歪"就够了。</div>
+    <h3>11.1 解决什么问题</h3>
+    <p>BST 一插歪就退化。平衡树通过<b>在插入/删除后自我调整（旋转）</b>，强制保持树高 ≈ log n，把最坏操作稳定在 O(log n)。工程上你几乎不用手写它——但要懂原理，因为 TreeMap、红黑树的 C++ map、数据库索引全是它的领地。</p>
+    <h3>11.2 AVL 树：严格平衡</h3>
+    <p>任何节点左右子树高度差 ≤ 1。插入后沿路径向上检查，失衡处做<b>旋转</b>修复（LL→右旋、RR→左旋、LR→先左后右、RL→先右后左）。查找快（更矮），但插入删除旋转多，适合<b>读多写少</b>。</p>
+    <h3>11.3 红黑树：松弛平衡</h3>
+    <p>给节点上红/黑两色 + 五条染色规则（如：红节点的孩子必黑、任一节点到叶子的黑高相同），保证<b>最长路径 ≤ 最短路径两倍</b>。旋转次数少，增删改查都是 O(log n)，是<b>写多读少/综合场景</b>的赢家——Java TreeMap、Linux 内核 CFS 调度器、C++ std::map 全用它。</p>
+    <table>
+      <tr><th>对比项</th><th>AVL</th><th>红黑树</th></tr>
+      <tr><td>平衡程度</td><td>严格（高差≤1）</td><td>宽松（≤2倍）</td></tr>
+      <tr><td>查找</td><td>稍快</td><td>稍慢</td></tr>
+      <tr><td>插入/删除</td><td>旋转多、代价大</td><td>旋转少、整体优</td></tr>
+      <tr><td>典型应用</td><td>读密集型</td><td>STL map、Java TreeMap、内核</td></tr>
+    </table>
+    <div class="tip"><b>学习建议：</b>面试手写红黑树极少见，重点掌握：① 为什么需要平衡（BST 退化）；② 旋转的概念（左旋=右子变根）；③ 红黑树只需"知道在哪用、复杂度多少"。要动手练习可用可视化网站（visualgo.net）转一圈，胜过死记规则。</div>
+  </section>
+
+  <section id="c12">
+    <h2>第十二章：堆与优先队列</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>堆就是<b>运动会领奖台</b>：你永远只能一眼看到冠军（堆顶），至于谁是亚军季军，台子不保证——它只保证"冠军最大（或最小）"。每来一个新选手，往堆里一塞，它会自动"冒泡"到该待的位置；冠军下台，底下的人自动补位。最妙的是实现：这个金字塔<b>直接用一排数组就能装下</b>，连指针都不用（孩子的下标=自己×2）。日常信号词：看到"反复取最大/最小""前 K 个"，闭眼上堆。</div>
+    <h3>12.1 解决什么问题</h3>
+    <p>大量场景只关心<b>"当前最大/最小的那个"</b>：任务调度取优先级最高的、限流取最近最早的、Top-K 热搜。堆是一个<b>完全二叉树</b>，保证堆顶永远是极值——取极值 O(1)、增删 O(log n)，比"全排序"便宜得多。</p>
+    <h3>12.2 核心性质与数组实现</h3>
+    <ul>
+      <li><b>大顶堆</b>：父 ≥ 两个孩子；<b>小顶堆</b>：父 ≤ 孩子。兄弟之间无序！</li>
+      <li>用数组存完全二叉树：下标 i 的<b>左孩子 2i+1、右孩子 2i+2、父 (i-1)/2</b>——无需指针，缓存友好。</li>
+      <li><b>上滤</b>（插入后向上换）与<b>下滤</b>（删顶后向下换）是仅有的两个核心动作，均 O(log n)。</li>
+    </ul>
+    <pre><code>import heapq
+h = [5, 1, 3]
+heapq.heapify(h)             # 建堆 O(n)（不是 n log n！）
+heapq.heappush(h, 0)         # 插入 O(log n)
+smallest = heapq.heappop(h)  # 取最小 O(log n)，堆顶 O(1)
+
+# 经典题：Top-K 大的 K 个数 → 维护大小为 K 的小顶堆，O(n log k)
+import heapq
+def top_k(nums, k):
+    heap = nums[:k]
+    heapq.heapify(heap)
+    for x in nums[k:]:
+        if x &gt; heap[0]:
+            heapq.heapreplace(heap, x)
+    return heap</code></pre>
+    <h3>12.3 什么时候用 / 别用</h3>
+    <ul>
+      <li>反复取最值、Top-K、合并 K 路有序流、Dijkstra 最短路、中位数流（大顶堆+小顶堆对偶）——全是堆。</li>
+      <li>不需要"排序全量"、也不支持按任意下标查询——要随机访问请回数组/BST。</li>
+    </ul>
+    <div class="tip"><b>一句话区分三种"找最值"：</b>只找一次 → 遍历 O(n)；反复增删取最值 → 堆 O(log n)；既要最值又要有序遍历 → BST/有序集合 O(log n)。</div>
+  </section>
+
+  <section id="c13">
+    <h2>第十三章：Trie（前缀树）</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>Trie 就是<b>字典的翻页过程</b>：查 "apple"，先翻到 a 开头那一块，再翻 ap 那一块，再翻 app……<b>每打一个字母就往下钻一层</b>。你手机输入法打 "app" 自动冒出 apple、apply，就是因为这些词在树里共享了 app 这条"走廊"。它牛在：不管词典里存了 1 万还是 100 万个词，<b>查一个词只跟这个词本身多长有关</b>（走 L 步），跟词典多大没关系。记住：只要题目带"前缀"俩字，先想它。</div>
+    <h3>13.1 解决什么问题</h3>
+    <p>哈希表能查"整个单词在不在"，但查不了"<b>以 'app' 开头的词都有哪些</b>"。Trie 把字符串按字符逐层存进树里，公共前缀共享同一条路径——前缀查询、自动补全、拼写检查的专用结构。</p>
+    <h3>13.2 结构与复杂度</h3>
+    <p>每个节点是一个字符 + 一组孩子（常用 26 长度数组或哈希），节点上可打"词尾"标记。插入/查找/前缀查询的复杂度都是 <b>O(单词长度)</b>——与词典大小、词条数量无关，这是它碾压对比法的根本优势。</p>
+    <pre><code>class Trie:
+    def __init__(self):
+        self.ch = {}      # 字符 -> 子Trie
+        self.end = False  # 词尾标记
+
+    def insert(self, word):
+        node = self
+        for c in word:
+            node = node.ch.setdefault(c, Trie())
+        node.end = True
+
+    def search(self, word):
+        node = self._walk(word)
+        return node is not None and node.end
+
+    def starts_with(self, prefix):
+        return self._walk(prefix) is not None
+
+    def _walk(self, s):
+        node = self
+        for c in s:
+            if c not in node.ch: return None
+            node = node.ch[c]
+        return node</code></pre>
+    <div class="tip"><b>应用清单：</b>输入法候选词、搜索框自动补全、路由最长前缀匹配（网络协议）、敏感词过滤（多模式匹配可升级为 AC 自动机）。代价：每个节点开销大，字符集大时用哈希表存孩子而不是数组。</div>
+  </section>
+
+  <section id="c14">
+    <h2>第十四章：并查集</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>并查集就是<b>江湖门派管理系统</b>：每个人只记一件事——"我老大是谁"。问两个人是不是一伙的？各自顺着老大往上爬到顶（掌门），<b>掌门相同就是一伙的</b>。两个门派合并怎么办？一个掌门对另一个说"以后你归我管"，完事。两个优化也是人话：路径压缩="既然都问了，干脆直接认掌门当爹，省得下次再爬楼"；按大小合并="小帮派并进大帮派，别让帮派越挂越长"。它可能是所有数据结构里<b>性价比之王</b>：代码 30 行，威力无穷。</div>
+    <h3>14.1 解决什么问题</h3>
+    <p>动态维护"若干元素分成了哪些<b>团伙</b>"：合并两组、查询两个元素是否同组。社交网络的好友圈、判断图中两点是否连通、最小生成树 Kruskal，全靠它。没有它这些操作要 O(n)，有了它<b>近乎 O(1)</b>。</p>
+    <h3>14.2 两个动作 + 两大优化</h3>
+    <ul>
+      <li><b>find(x)</b>：x 的团伙代表（根）。<b>union(x,y)</b>：把两个团伙合成一个。</li>
+      <li>优化① <b>路径压缩</b>：find 途中把沿途节点直接挂到根上，树越来越扁。</li>
+      <li>优化② <b>按秩/大小合并</b>：小树挂到大树下。两者合用，单次操作复杂度 O(α(n))，α 是反阿克曼函数——工程上视为常数。</li>
+    </ul>
+    <pre><code>class DSU:
+    def __init__(self, n):
+        self.p = list(range(n))   # 父指针，初始各自为帮
+        self.sz = [1] * n
+
+    def find(self, x):
+        while self.p[x] != x:
+            self.p[x] = self.p[self.p[x]]  # 路径压缩（隔代跳跃）
+            x = self.p[x]
+        return x
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb: return False
+        if self.sz[ra] &lt; self.sz[rb]: ra, rb = rb, ra  # 按大小合并
+        self.p[rb] = ra
+        self.sz[ra] += self.sz[rb]
+        return True
+
+    def connected(self, a, b):
+        return self.find(a) == self.find(b)</code></pre>
+    <div class="tip"><b>刷题信号词：</b>"是否连通""朋友圈个数（连通分量）""合并集合""冗余连接"。看到它们先想并查集，30 行内解决。</div>
+  </section>
+
+  <section id="c15">
+    <h2>第十五章：图基础与遍历</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>图就是<b>微信好友关系</b>：你和好友之间拉条线，几亿人互相拉线就是一张大网。存图两种记账方式：邻接表=<b>每人手里一份自己的好友名单</b>（省纸，用得多）；邻接矩阵=<b>一张几亿人×几亿人的巨型表格</b>（废纸，但查"他俩认识吗"一眼看穿）。遍历背两个画面：BFS 是<b>往水里丢石头，水波一圈圈荡开</b>——所以先碰到谁谁最近，天然求最短路；DFS 是<b>走迷宫一条道走到黑，撞墙再回头换岔路</b>。</div>
+    <h3>15.1 图：最通用的结构</h3>
+    <p>前面所有结构都只支持"有限的关系"：图允许<b>任意节点两两相连</b>——社交好友、地图路口、依赖关系（编译顺序）、推荐系统。图由 <b>V（顶点）+ E（边）</b>组成，可分：无向/有向、无权/带权。</p>
+    <h3>15.2 两种存法（必须二选一）</h3>
+    <table>
+      <tr><th>存法</th><th>做法</th><th>空间</th><th>查"两点相邻"</th><th>遍历邻居</th><th>适合</th></tr>
+      <tr><td>邻接表</td><td>每点存一个邻居列表</td><td>O(V+E)</td><td>O(degree)</td><td>快</td><td>稀疏图（现实主流）</td></tr>
+      <tr><td>邻接矩阵</td><td>V×V 布尔矩阵</td><td>O(V²)</td><td>O(1)</td><td>慢（扫一行）</td><td>稠密小图、快速判邻</td></tr>
+    </table>
+    <pre><code># 邻接表（Python 字典版）
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D'],
+    'C': ['A', 'D'],
+    'D': ['B', 'C'],
+}</code></pre>
+    <h3>15.3 两大遍历：BFS 与 DFS</h3>
+    <ul>
+      <li><b>BFS 广度优先</b>（队列，第 6 章的队列来了）：一圈圈向外扩。<b>无权图最短路就是 BFS</b>——先到的点层数一定最浅。也用于层序处理、多源扩散（腐烂的橘子）。</li>
+      <li><b>DFS 深度优先</b>（递归/显式栈）：一条路走到底再回头。用于连通分量计数、判环、拓扑排序、回溯搜索。</li>
+    </ul>
+    <pre><code>from collections import deque
+
+def bfs(graph, start):
+    visited, q = {start}, deque([start])
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in graph[u]:
+            if v not in visited:
+                visited.add(v)
+                q.append(v)
+    return order
+
+def dfs(graph, u, visited=None):
+    visited = visited or set()
+    visited.add(u)
+    for v in graph[u]:
+        if v not in visited:
+            dfs(graph, v, visited)
+    return visited</code></pre>
+    <div class="tip"><b>必会衍生题：</b>岛屿数量（网格 DFS/BFS）、课程表（拓扑排序：入度表 + 队列，判有向图无环）、克隆图、单词接龙（BFS 最短变换）。网格题的小技巧：把每个格子当图节点，向上下左右四方向连边。</div>
+  </section>
+
+  <section id="c16">
+    <h2>第十六章：最短路径与最小生成树</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>最短路径就是<b>导航软件</b>：从家到公司哪条路最快。无权图（每段路都一样长）用水波纹 BFS 就行；路有长短（带权）就上 Dijkstra——它的贪心思路是：<b>"离我最近的城市肯定不会在有更近的路线了，先把它钉死"</b>，一个城市一个城市往外钉。最小生成树换个画面：<b>村里要拉网线，把所有人家都连上，用的电线最短</b>——反正每家只需要通就行，绕远的线全砍掉。Kruskal 是"把所有电线从短到长排队，能连新家就拉上"，Prim 是"从村委会出发，每次朝最近的没通电的人家修过去"。</div>
+    <h3>16.1 最短路：从 A 到 B 的最优走法</h3>
+    <table>
+      <tr><th>算法</th><th>适用</th><th>复杂度</th><th>一句话原理</th></tr>
+      <tr><td>BFS</td><td>无权图</td><td>O(V+E)</td><td>层层扩散，先到即最短</td></tr>
+      <tr><td>Dijkstra</td><td>带权、<b>无负权</b></td><td>O(E log V)（堆优化）</td><td>贪心：每次确定离源点最近的点</td></tr>
+      <tr><td>Bellman-Ford</td><td>允许负权、判负环</td><td>O(VE)</td><td>松弛所有边 V-1 轮</td></tr>
+      <tr><td>Floyd-Warshall</td><td>多源、全对最短路</td><td>O(V³)</td><td>动态规划：允许经过中转点 k 否？</td></tr>
+    </table>
+    <h3>16.2 Dijkstra（最常用，必会）</h3>
+    <pre><code>import heapq
+def dijkstra(graph, start):        # graph[u] = [(v, w), ...]
+    dist = {start: 0}
+    heap = [(0, start)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d &gt; dist.get(u, float('inf')):  # 过期条目，跳过
+            continue
+        for v, w in graph[u]:
+            nd = d + w
+            if nd &lt; dist.get(v, float('inf')):
+                dist[v] = nd
+                heapq.heappush(heap, (nd, v))
+    return dist</code></pre>
+    <h3>16.3 最小生成树（MST）</h3>
+    <p>用 V-1 条边把所有点连通且总权重最小——铺电缆、修路网、聚类。两种经典算法：</p>
+    <ul>
+      <li><b>Kruskal</b>：边按权排序，从小到大选不成环的（<b>判环用第 14 章并查集</b>！），选满 V-1 条为止。O(E log E)。</li>
+      <li><b>Prim</b>：从一个点出发，每次选"连接树内外的最小边"向外长，用堆维护候选边，O(E log V)。</li>
+    </ul>
+    <div class="key"><b>口诀：</b>无权最短路 BFS；单源带权 Dijkstra；有负权 Bellman-Ford；全源 Floyd；连通最小花销 MST（Kruskal/Prim）。</div>
+  </section>
+
+  <section id="c17">
+    <h2>第十七章：排序算法</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>把一堆乱牌排好序有无数种笨办法和几种聪明办法。冒泡/插入排序是<b>笨办法</b>：一张张挪，牌少无所谓，牌多了能急死人。聪明的两种必须懂画面：<b>归并</b>=把牌切成两摞，各自排好，然后<b>两摞都是整齐的牌合成一摞</b>——像拉链一样左右捏合，又快又稳（稳定=同样大小的牌不乱序）。<b>快排</b>=随手抽一张牌当标杆，比它小的甩左边、大的甩右边，再各自重复。日常排序交给语言内置的 <code>sorted</code> 就好，你要做的是<b>会挑</b>：要稳定选归并系，值都是小区间的分数选计数排序，其他默认快排系。</div>
+    <h3>17.1 总览表（面试高频）</h3>
+    <table>
+      <tr><th>算法</th><th>平均</th><th>最坏</th><th>空间</th><th>稳定?</th><th>一句话</th></tr>
+      <tr><td>冒泡/插入/选择</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>前两者稳定</td><td>教学用，n 小才用</td></tr>
+      <tr><td>归并排序</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>稳定</td><td>分治合并，稳定之王</td></tr>
+      <tr><td>快速排序</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>❌</td><td>平均最快，工程默认</td></tr>
+      <tr><td>堆排序</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>❌</td><td>原地，缓存不友好</td></tr>
+      <tr><td>计数/桶排序</td><td>O(n+k)</td><td>O(n+k)</td><td>O(k)</td><td>可稳定</td><td>值域小时碾压一切</td></tr>
+    </table>
+    <h3>17.2 两个 O(n log n) 主力的思想</h3>
+    <ul>
+      <li><b>归并</b>（分治）：切两半→各自排好→线性合并两个有序数组。它稳定、可并行、还是"链表排序""逆序对计数"的底座。</li>
+      <li><b>快排</b>：选一个基准 pivot，把小于它的放左边、大的放右边（partition），递归两边。最坏 O(n²) 出现在"已排序数组 + 取头为 pivot"，随机选 pivot 即可避免；数据量大时配合"递归到底层改用插入排序"提速。</li>
+    </ul>
+    <pre><code>def quicksort(arr):
+    if len(arr) &lt;= 1: return arr
+    pivot = arr[len(arr)//2]
+    left  = [x for x in arr if x &lt; pivot]
+    mid   = [x for x in arr if x == pivot]
+    right = [x for x in arr if x &gt; pivot]
+    return quicksort(left) + mid + quicksort(right)
+
+def merge_sort(arr):
+    if len(arr) &lt;= 1: return arr
+    m = len(arr)//2
+    l, r = merge_sort(arr[:m]), merge_sort(arr[m:])
+    out, i, j = [], 0, 0
+    while i &lt; len(l) and j &lt; len(r):
+        if l[i] &lt;= r[j]: out.append(l[i]); i += 1
+        else:            out.append(r[j]); j += 1
+    return out + l[i:] + r[j:]</code></pre>
+    <div class="tip"><b>稳定性是什么、为什么重要：</b>相等元素排序后保持原相对顺序叫稳定。按"分数"排序后还想保持"班级"次序，必须稳定排序。语言内置排序（Python sorted 的 Timsort、Java 对象排序）都是稳定的——Timsort = 归并 + 插入的混合体，专吃真实数据里的"部分有序"。</div>
+  </section>
+
+  <section id="c18">
+    <h2>第十八章：查找算法</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>二分查找就是<b>猜数字游戏</b>：心里想一个 1~100 的数，我猜 50，你说"大了"，我直接砍掉后 50 个——每猜一次淘汰一半，7 次之内必中。前提只有俩：答案是<b>排好序的</b>，且<b>能直接翻到中间</b>（数组能，链表不能）。二分最难的不是想法，是 <code>lo、hi、mid</code> 这些<b>边界</b>——三个下标老打架。对策很简单：背一套固定模板（这章给的"左闭右闭"版），别每道题现场重新发明，边界 bug 会少 90%。还有个高级玩法叫"二分答案"：不知道答案是多少，但知道"答案越大越难满足"——那就对答案本身玩猜数字。</div>
+    <h3>18.1 二分查找：最优雅的 O(log n)</h3>
+    <p>前提：<b>有序 + 随机访问</b>。每次比较砍掉一半。它不只是"查数组"——"在答案区间上二分"（二分答案）是竞赛与工程通用的杀手锏。</p>
+    <pre><code>def bsearch(nums, target):
+    lo, hi = 0, len(nums) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target: return mid
+        elif nums[mid] &lt; target: lo = mid + 1
+        else: hi = mid - 1
+    return -1
+# 变体：找左边界把 == 改为 &gt;= 保留向左收缩；找右边界对称。</code></pre>
+    <div class="tip"><b>二分的边界心法：</b>永远用<b>左闭右闭 [lo, hi]</b> 或<b>左闭右开 [lo, hi)</b> 之一，全程一致；while 条件与返回值配套背一套模板，不要每题现场推导——边界是二分 90% 出错的地方。</div>
+    <h3>18.2 查找结构横向对比</h3>
+    <table>
+      <tr><th>手段</th><th>查找</th><th>有序?</th><th>适用</th></tr>
+      <tr><td>顺序扫描</td><td>O(n)</td><td>❌</td><td>一次性查询、n 小</td></tr>
+      <tr><td>二分（有序数组）</td><td>O(log n)</td><td>✔</td><td>静态数据，建一次查千万次</td></tr>
+      <tr><td>哈希表</td><td>O(1) 均摊</td><td>❌</td><td>等值查询为主</td></tr>
+      <tr><td>BST/红黑树</td><td>O(log n)</td><td>✔</td><td>动态数据 + 范围查询</td></tr>
+      <tr><td>B+ 树（第 20 章）</td><td>O(log n)</td><td>✔</td><td>磁盘数据库索引</td></tr>
+    </table>
+    <div class="key"><b>选型一句话：</b>数据不变 + 有序 → 排序后二分；动态增删 + 有序 → 平衡树；只要等值 → 哈希。二分答案模板：当"答案满足单调性（≤x 都行、&gt;x 都不行）"时，在答案上二分验证。</div>
+  </section>
+
+  <section id="c19">
+    <h2>第十九章：字符串与匹配</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>字符串题看着多，其实就是<b>一只毛毛虫在单词上爬</b>。双指针是左右两只脚；滑动窗口是毛毛虫身体：右头往前爬（吃到新字符），肚子太胀（出现重复）左尾巴就缩一下——<b>一边爬一边记身体里的货，从不从头重来</b>，所以快。KMP 好比一个聪明的质检员：比对失败时不把货从头再看一遍，而是利用提前算好的"备忘录"（next 数组）直接跳到该跳的位置。日常写业务记住一句就好：拼字符串别用加号循环，用 join；找子串直接用语言内置函数，面试才需要手写 KMP。</div>
+    <h3>19.1 字符串作为数据的载体</h3>
+    <p>字符串本质是字符数组，但有自己的高频专题：不可变性（Python/Java 中修改会创建新串）、拼接陷阱（循环 += 在 Python 里是 O(n²)，用 join）、以及大量基于"子串"的算法题。</p>
+    <h3>19.2 双指针与滑动窗口（子串问题主力）</h3>
+    <ul>
+      <li><b>双指针</b>：首尾夹逼（两数之和 II）、快慢指针（原地处理）。</li>
+      <li><b>滑动窗口</b>：右指针扩张、左指针收缩，把"最长/最短子串"从 O(n²) 降到 O(n)——无重复最长子串、最小覆盖子串、含所有字符的子串。</li>
+    </ul>
+    <pre><code>def longest_unique(s):
+    win, left, best = {}, 0, 0
+    for right, c in enumerate(s):
+        win[c] = win.get(c, 0) + 1
+        while win[c] &gt; 1:          # 有重复则收缩左端
+            win[s[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best</code></pre>
+    <h3>19.3 高效匹配：KMP 与正则</h3>
+    <ul>
+      <li><b>KMP</b>：利用"模式串自身的最长公共前后缀表（next 数组）"，失配时不回退主串指针，把匹配做到 O(n+m)。</li>
+      <li><b>前缀结构复用</b>：多模式串匹配 → Trie + AC 自动机；判回文 → 中心扩展法或 Manacher（O(n)）。</li>
+      <li><b>工程现实</b>：日常开发直接用正则/内置 find，但面试与文本处理引擎（grep、日志系统）的底层就是 KMP 一族。</li>
+    </ul>
+    <div class="tip"><b>字符串题工具箱：</b>子串问题先想滑动窗口；子序列问题先想双指针/动态规划；多个字符串共享前缀 → Trie；匹配统计 → KMP/哈希（Rabin-Karp 用哈希滚动作 O(n) 匹配，也是"字符串哈希"通法）。</div>
+  </section>
+
+  <section id="c20">
+    <h2>第二十章：B 树 / B+ 树与数据库索引</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>前面讲的结构都在内存里，速度飞快。但数据库的硬盘是个<b>慢性子</b>：读一次盘的时间够 CPU 干几千件事。所以策略变成"<b>少读盘、每次读就多带点</b>"。B+ 树就是为此设计的"矮胖书架"：一层书架塞几百个书号（一整页盘），整棵树只有三四层——<b>查一条数据最多读三四次盘</b>，而红黑树那样瘦高的树要读几十次。B+ 树还把所有真数据放在最底层，<b>并且底层像项链一样串起来</b>：想查"3 月到 6 月的订单"？找到 3 月，顺着项链一路摸到 6 月就行，这就是数据库范围查询飞快的秘密。</div>
+    <h3>20.1 为什么磁盘时代不用红黑树</h3>
+    <p>内存随机访问很快，但<b>磁盘按块（页，通常 4KB/16KB）读取</b>。红黑树是二叉的，存千万数据高达几十层，意味着查一次要几十次磁盘 IO——灾难。B 树的思路：<b>一个节点塞进一整页，装几百个键、几百个分叉</b>，树高三四层就能覆盖亿级数据，每次 IO 读一整页物尽其用。</p>
+    <h3>20.2 B 树与 B+ 树</h3>
+    <ul>
+      <li><b>B 树</b>：多路平衡搜索树，所有节点既存键也存数据，查找可能在任何一层命中。</li>
+      <li><b>B+ 树</b>：改进版——<b>数据只存在叶子层</b>，且叶子之间<b>用链表串起来</b>。非叶子层只做导航，所以更矮胖；叶子链表让<b>范围查询/全表扫描变成顺着链表走</b>，这正是数据库最爱的操作。</li>
+    </ul>
+    <table>
+      <tr><th>对比</th><th>B 树</th><th>B+ 树</th></tr>
+      <tr><td>数据位置</td><td>所有节点</td><td>仅叶子</td></tr>
+      <tr><td>范围查询</td><td>需中序回溯</td><td>叶子链表顺序扫，极快</td></tr>
+      <tr><td>单点查询</td><td>快（可能中途命中）</td><td>稳定 log n（必到叶子）</td></tr>
+      <tr><td>典型用户</td><td>文件系统（部分）</td><td>MySQL InnoDB、PostgreSQL</td></tr>
+    </table>
+    <div class="key"><b>把全书串起来的一道题：</b>MySQL 为什么用 B+ 树而不用哈希表？——哈希等值快，但无序，范围查询/排序/前缀匹配全废；B+ 树兼顾等值与范围。为什么不用红黑树？——树太高，磁盘 IO 次数太多。一句话：<b>数据结构选型永远取决于存储介质与查询模式</b>。</div>
+  </section>
+
+  <section id="c21">
+    <h2>第二十一章：跳表、布隆过滤器与位图</h2>
+    <div class="dabai">🗣️ <b>大白话：</b><b>跳表</b>是给链表修了条"<b>地铁快线</b>"：普通站一站一站数（慢），但头顶上有快线层，先坐快线到大致区域，再下楼慢慢找——几分钟能到几小时路程的地方，还不用手动维护（自动生成线路）。<b>布隆过滤器</b>是个<b>原则性极强但记性马虎的门卫</b>：你问他"张三来过吗"，他会说"肯定没来"（这个答案 100% 可信）或"可能来过"（偶尔冤枉）。数据库用它挡在门口：门卫说没来过，连查询都省了。<b>位图</b>最朴实：一排灯开关，第几个数来了就把第几个灯打开——查重、求交集就是看灯的组合。</div>
+    <h3>21.1 跳表：链表的"二分化"</h3>
+    <p>链表查找 O(n) 太慢。跳表给链表<b>建多层索引</b>：每层是下层的"快车道"，查找从顶层高速公路下来，期望 O(log n)。插入删除按"抛硬币"决定提升层数，无需旋转，实现远比红黑树简单。<b>Redis 的有序集合（ZSET）、LevelDB/RocksDB、Kafka 的内部索引都在用跳表</b>——它是"为什么不用红黑树"最流行的工程答案。</p>
+    <pre><code>Level 3:  head ------------------------&gt; 50
+Level 2:  head --------&gt; 23 ----------&gt; 50
+Level 1:  head --&gt; 7 --&gt; 23 --&gt; 41 --&gt; 50
+查找 41：顶层先大步走，下降一层继续，逐层逼近。</code></pre>
+    <h3>21.2 布隆过滤器：用极小内存说"一定没有"</h3>
+    <p>超大集合里判"在不在"，哈希表太占内存。布隆过滤器用一个<b>位数组 + 多个哈希函数</b>：插入时把 k 个位置全置 1；查询时 k 个位置<b>任一是 0 → 一定不在</b>，全是 1 → <b>可能在（有误判率）</b>。特点：极省内存、快，但会误报"有"、不能删除（计数布隆可解）。</p>
+    <div class="tip"><b>典型应用：</b>缓存穿透防护（先问过滤器，不存在直接拒绝）、垃圾邮件黑名单、Chrome 恶意网址库、爬虫去重。思路："允许一点误判，换取百倍内存节省"。</div>
+    <h3>21.3 位图（BitMap）</h3>
+    <p>用每一个二进制位表示一个元素的存在性：<code>第 i 位 = 1</code> 表示 i 存在。10 亿个不重复整数去重只需约 120MB。位图上"与/或"直接对应交集/并集，是海量整数去重、用户签到（Redis BITMAP 的 setbit）的底座。布隆过滤器可以看作位图与多哈希的结合体。</p>
+    <div class="key"><b>进阶三件套的共同哲学：</b>都是"以可控的精度/表达力换极致的空间效率"。当面试官问"十亿数据怎么去重/判存在"，标准答案就是这三种里挑——精确且有序选 B+ 树/位图，允许误判省内存选布隆，动态有序选跳表。</div>
+  </section>
+
+  <section id="c22">
+    <h2>第二十二章：结构选型总结与学习路线</h2>
+    <div class="dabai">🗣️ <b>大白话：</b>最后送你一个<b>"选结构就像请员工"</b>的比喻收尾：数组是<b>守时的档案管理员</b>（按编号拿东西最快，但档案柜满了搬一次家费劲）；链表是<b>灵活的传话员</b>（队伍中间加人拔人最快，点名要一个个数）；哈希表是<b>超强前台</b>（报名字秒找到人，但让她按工号排队念名单会懵）；树是<b>懂整理的图书管理员</b>（又快又有条理）；堆是<b>只关心冠军的教练</b>；图是<b>关系网专家</b>。招错人（选错结构），活儿照样能干，但累死还慢——所以选型的四问法（22.2）要像肌肉记忆一样背下来。学完不是终点，把 22.3 的路线走一遍、每章代码亲手敲一遍，才真正从 0 到 1。</div>
+    <h3>22.1 全书操作复杂度总表（收藏级）</h3>
+    <table>
+      <tr><th>结构</th><th>查找</th><th>插入/删除</th><th>有序?</th><th>一句话场景</th></tr>
+      <tr><td>数组</td><td>O(1) 按下标 / O(n) 按值</td><td>中间 O(n)</td><td>—</td><td>读多写少、按位访问</td></tr>
+      <tr><td>链表</td><td>O(n)</td><td>已知位置 O(1)</td><td>—</td><td>频繁头尾增删</td></tr>
+      <tr><td>栈/队列</td><td>O(n)</td><td>端点 O(1)</td><td>—</td><td>顺序控制、缓冲</td></tr>
+      <tr><td>哈希表</td><td>O(1) 均摊</td><td>O(1) 均摊</td><td>❌</td><td>等值查询、计数</td></tr>
+      <tr><td>BST/平衡树</td><td>O(log n)</td><td>O(log n)</td><td>✔</td><td>动态有序、范围查询</td></tr>
+      <tr><td>堆</td><td>极值 O(1)</td><td>O(log n)</td><td>仅极值序</td><td>Top-K、调度</td></tr>
+      <tr><td>Trie</td><td>O(L) 按串长</td><td>O(L)</td><td>字典序</td><td>前缀、补全</td></tr>
+      <tr><td>并查集</td><td>连通 O(α(n))</td><td>合并 O(α(n))</td><td>—</td><td>连通性、分组</td></tr>
+      <tr><td>图</td><td>BFS/DFS O(V+E)</td><td>—</td><td>—</td><td>关系网络、导航</td></tr>
+      <tr><td>B+ 树</td><td>O(log n)</td><td>O(log n)</td><td>✔</td><td>磁盘索引、数据库</td></tr>
+      <tr><td>跳表</td><td>O(log n)</td><td>O(log n)</td><td>✔</td><td>简单实现的有序集合</td></tr>
+      <tr><td>布隆过滤器</td><td>可能误判 O(k)</td><td>O(k)</td><td>❌</td><td>海量存在性粗判</td></tr>
+    </table>
+    <h3>22.2 选型四问法（遇到问题的思考框架）</h3>
+    <ol>
+      <li><b>查询模式是什么？</b>等值 → 哈希；范围/有序 → 树族；前缀 → Trie；极值 → 堆；连通 → 并查集。</li>
+      <li><b>读写比例？</b>读多 → 数组/严格平衡树；写多 → 链表/红黑树/LSM。</li>
+      <li><b>数据在哪？</b>内存 → 一切皆可；磁盘 → B+ 树、按页组织。</li>
+      <li><b>能容忍近似吗？</b>能 → 布隆过滤器/位图，空间降百倍。</li>
+    </ol>
+    <h3>22.3 0-1 学习路线（照着走）</h3>
+    <ul>
+      <li><b>第 1–2 周（本书入门篇+线性篇）</b>：数组、链表、栈、队列、哈希，每章手写实现 + 刷 5 道基础题（LeetCode 简单级）。</li>
+      <li><b>第 3–4 周（树形篇）</b>：递归 → 二叉树遍历 → BST → 堆。树是重心，二叉树模板题（深度、翻转、LCA）全部过一遍。</li>
+      <li><b>第 5 周（图与算法篇）</b>：BFS/DFS → 拓扑排序 → Dijkstra → 排序八股与手写快排归并。</li>
+      <li><b>第 6 周（进阶与复盘）</b>：并查集、Trie、跳表、B+ 树原理；把 22.1 总表默写一遍，给每个结构配一道代表题。</li>
+      <li><b>持续</b>：用可视化工具（visualgo.net、LeetCode 动画）巩固直觉；每学一个结构问自己"它在真实系统（Redis/MySQL/内核）里出现在哪"。</li>
+    </ul>
+    <div class="key"><b>结语：</b>数据结构的学习终点不是"背下多少种结构"，而是拿到任何需求，都能走完"问题特征 → 查询模式 → 复杂度约束 → 选定结构"这条推理链。愿你从 0 到 1 之后，在每一个真实项目里完成从 1 到 100。</div>
+  </section>
+
+</div>
+</body>
+</html>

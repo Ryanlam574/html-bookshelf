@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Ads 从 0 到 1 实战教程</title>
+<style>
+  :root {
+    --blue: #1a73e8; --blue-dark: #185abc; --blue-soft: #e8f0fe;
+    --ink: #1f2328; --text-2: #5f6368;
+    --grey-1: #f8f9fa; --grey-2: #f1f3f4; --line: #e0e3e7;
+    --sidebar-w: 300px; --amber: #ffb300;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        color: var(--ink); font-size: 15.5px; line-height: 1.85;
+        background: linear-gradient(180deg, var(--grey-1) 0%, #fff 240px); }
+  /* ─── 顶栏 ─── */
+  header.topbar { position: fixed; top: 0; left: 0; right: 0; height: 56px;
+        background: linear-gradient(90deg, #174ea6, var(--blue) 55%, #4a9df0);
+        color: #fff; display: flex; align-items: center; gap: 14px; padding: 0 24px;
+        z-index: 10; box-shadow: 0 1px 6px rgba(23,78,166,.35); }
+  header.topbar .logo { font-weight: 700; font-size: 18px; letter-spacing: .3px; }
+  header.topbar .logo::before { content: "❖ "; opacity: .9; }
+  header.topbar .sub { opacity: .85; font-size: 13px; border-left: 1px solid rgba(255,255,255,.35);
+        padding-left: 14px; }
+  #progress { position: fixed; top: 56px; left: 0; height: 3px; width: 0;
+        background: linear-gradient(90deg, #ffd54f, #ffb300); z-index: 11;
+        transition: width .1s linear; border-radius: 0 2px 2px 0; }
+  /* ─── 侧栏 ─── */
+  nav.sidebar { position: fixed; top: 59px; left: 0; bottom: 0; width: var(--sidebar-w);
+        background: #fff; border-right: 1px solid var(--line);
+        overflow-y: auto; padding: 12px 10px 60px; scrollbar-width: thin;
+        scrollbar-color: #c8ccd0 transparent; }
+  nav.sidebar::-webkit-scrollbar { width: 6px; }
+  nav.sidebar::-webkit-scrollbar-thumb { background: #d5d9dd; border-radius: 3px; }
+  nav.sidebar .nav-title { font-size: 12px; font-weight: 700; color: var(--text-2);
+        text-transform: uppercase; letter-spacing: 1.5px; padding: 8px 14px 10px; }
+  .nav-part { font-size: 11px; font-weight: 700; color: var(--blue);
+        letter-spacing: 1px; padding: 14px 14px 5px; border-top: 1px solid var(--grey-2);
+        margin-top: 10px; }
+  .nav-part:first-of-type { border-top: none; margin-top: 0; }
+  .nav-part.active { color: var(--blue-dark); }
+  .nav-part.active::before { content: "▍"; margin-right: 2px; }
+  a.nav-item { display: flex; align-items: baseline; gap: 10px; padding: 7px 14px;
+        margin: 1px 0; color: var(--ink); font-size: 13.5px; line-height: 1.5;
+        text-decoration: none; border-radius: 8px; transition: background .15s, color .15s; }
+  a.nav-item .nav-num { flex: none; min-width: 26px; text-align: center; font-size: 11px;
+        font-weight: 700; color: var(--text-2); background: var(--grey-2);
+        border-radius: 10px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+  a.nav-item:hover { background: var(--grey-2); }
+  a.nav-item.active { background: var(--blue-soft); color: var(--blue-dark); font-weight: 600; }
+  a.nav-item.active .nav-num { background: var(--blue); color: #fff; }
+  /* ─── 主体 ─── */
+  main { margin-left: var(--sidebar-w); padding: 76px 52px 90px; max-width: 920px; }
+  h1 { font-size: 32px; font-weight: 700; letter-spacing: .5px;
+        background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+  div.part { margin: 72px 0 6px; padding: 18px 22px; border-radius: 12px;
+        background: linear-gradient(135deg, var(--blue-soft), #f3f8ff);
+        border-left: 4px solid var(--blue); }
+  div.part .part-label { font-size: 12px; font-weight: 700; color: var(--blue);
+        text-transform: uppercase; letter-spacing: 2.5px; }
+  div.part .part-name { font-size: 24px; font-weight: 700; margin-top: 2px; color: var(--blue-dark); }
+  h2 { font-size: 22px; font-weight: 700; margin-top: 56px; scroll-margin-top: 76px;
+        padding-left: 12px; border-left: 4px solid var(--blue); line-height: 1.4; }
+  h3 { font-size: 17px; font-weight: 700; margin-top: 34px; color: var(--blue-dark); }
+  h3::before { content: "▎"; color: var(--blue); margin-right: 2px; }
+  h4 { font-size: 15px; }
+  p { margin: 12px 0; }
+  /* ─── 表格 ─── */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 18px 0;
+        font-size: 14px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px 14px;
+        text-align: left; vertical-align: top; }
+  th { background: linear-gradient(180deg, #f4f6f8, var(--grey-2)); font-weight: 600;
+        font-size: 13.5px; color: var(--blue-dark); border-bottom: 2px solid var(--blue); }
+  td { background: #fff; }
+  tr:nth-child(even) td { background: var(--grey-1); }
+  tbody tr:hover td { background: #f0f6ff; }
+  /* ─── 代码与引用 ─── */
+  code { background: var(--blue-soft); color: var(--blue-dark); border-radius: 5px;
+        padding: 1px 7px; font-size: 13px; font-family: "SF Mono", ui-monospace, Consolas, monospace; }
+  pre { background: #23272e; color: #e6e6e6; border-radius: 10px;
+        padding: 16px 18px; overflow-x: auto; }
+  pre code { background: none; color: #a6d3ff; padding: 0; }
+  blockquote { border-left: 4px solid var(--blue); background: var(--blue-soft);
+        margin: 18px 0; padding: 12px 20px; color: #2b3a4e; border-radius: 0 10px 10px 0; }
+  blockquote p { margin: 6px 0; }
+  hr { border: none; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+        margin: 44px 0; }
+  /* ─── 洞察卡片 ─── */
+  .insight { background: linear-gradient(135deg, #fffdf5, #fff8e1); border: 1px solid #ffe082;
+        border-left: 4px solid var(--amber); border-radius: 12px; padding: 14px 20px;
+        margin: 28px 0; box-shadow: 0 1px 4px rgba(255,179,0,.12); }
+  .insight-title { font-weight: 700; color: #8d6e00; font-size: 14px; margin-bottom: 6px; }
+  .insight ul { margin: 6px 0; padding-left: 22px; }
+  .insight li { margin: 5px 0; }
+  .checklist input { margin-right: 8px; }
+  /* ─── 返回顶部 ─── */
+  #backtop { position: fixed; right: 28px; bottom: 32px; width: 44px; height: 44px;
+        border-radius: 50%; border: none; background: var(--blue); color: #fff;
+        font-size: 18px; cursor: pointer; opacity: 0; pointer-events: none;
+        transition: opacity .25s, transform .25s; transform: translateY(8px);
+        box-shadow: 0 4px 14px rgba(26,115,232,.4); z-index: 9; }
+  #backtop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  #backtop:hover { background: var(--blue-dark); }
+  @media (max-width: 900px) {
+    nav.sidebar { display: none; }
+    main { margin-left: 0; padding: 76px 20px 60px; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="backtop" title="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<header class="topbar">
+  <span class="logo">ChatGPT Ads</span>
+  <span class="sub">从 0 到 1 实战教程 · 2026-12</span>
+</header>
+<nav class="sidebar">
+  <div class="nav-title">目录</div>
+  <div class="nav-part">第一部分 · 基础认知</div>
+  <a class="nav-item" href="#ch-第一章-什么是-chatgpt-ads-底层逻辑"><span class="nav-num">01</span>什么是 ChatGPT Ads（底层逻辑）</a>
+  <a class="nav-item" href="#ch-第二章-发展时间线与平台现状"><span class="nav-num">02</span>发展时间线与平台现状</a>
+  <a class="nav-item" href="#ch-第三章-广告长什么样-格式与规格"><span class="nav-num">03</span>广告长什么样：格式与规格</a>
+  <a class="nav-item" href="#ch-第四章-定向机制-没有关键词的世界"><span class="nav-num">04</span>定向机制：没有关键词的世界</a>
+  <a class="nav-item" href="#ch-第五章-出价与计费体系"><span class="nav-num">05</span>出价与计费体系</a>
+  <div class="nav-part">第二部分 · 投放全流程</div>
+  <a class="nav-item" href="#ch-第六章-账户结构与投放操作全流程"><span class="nav-num">06</span>账户结构与投放操作全流程</a>
+  <a class="nav-item" href="#ch-第七章-衡量体系-pixel-capi-与归因"><span class="nav-num">07</span>衡量体系：Pixel、CAPI 与归因</a>
+  <div class="nav-part">第三部分 · 效果与案例</div>
+  <a class="nav-item" href="#ch-第八章-真实效果基准与案例"><span class="nav-num">08</span>真实效果基准与案例</a>
+  <a class="nav-item" href="#ch-第九章-适合谁投-不适合谁投"><span class="nav-num">09</span>适合谁投、不适合谁投</a>
+  <div class="nav-part">第四部分 · 开户与实战路线</div>
+  <a class="nav-item" href="#ch-第十章-中国卖家-跨境主体的开户路径"><span class="nav-num">10</span>中国卖家/跨境主体的开户路径</a>
+  <a class="nav-item" href="#ch-第十一章-实战打法-checklist-0-1-上手路线"><span class="nav-num">11</span>实战打法 checklist（0→1 上手路线）</a>
+  <a class="nav-item" href="#ch-第十二章-常见坑与注意事项"><span class="nav-num">12</span>常见坑与注意事项</a>
+  <a class="nav-item" href="#ch-第十三章-附-官方与第三方资料索引"><span class="nav-num">13</span>附：官方与第三方资料索引</a>
+  <div class="nav-part">第五部分 · 品类定制示例</div>
+  <a class="nav-item" href="#ch-第十四章-示例一-apple-watch-表带-dtc-中客单配饰-完整投放方案"><span class="nav-num">14</span>示例一：Apple Watch 表带 DTC 完整投放方案</a>
+  <a class="nav-item" href="#ch-第十五章-示例二-一次性洗脸巾低客单个护-dtc-完整投放方案"><span class="nav-num">15</span>示例二：一次性洗脸巾低客单个护 DTC 方案</a>
+  <div class="nav-part">第六部分 · 进阶、合规与格局</div>
+  <a class="nav-item" href="#ch-第十六章-广告漏斗-按漏斗层级设计-chatgpt-ads"><span class="nav-num">16</span>广告漏斗：按漏斗层级设计</a>
+  <a class="nav-item" href="#ch-第十七章-进阶定向与投放技巧"><span class="nav-num">17</span>进阶定向与投放技巧</a>
+  <a class="nav-item" href="#ch-第十八章-案例库-按品类与投放对象分类"><span class="nav-num">18</span>案例库：按品类与投放对象分类</a>
+  <a class="nav-item" href="#ch-第十九章-新广告形态深挖"><span class="nav-num">19</span>新广告形态深挖：Sponsored Agents 等</a>
+  <a class="nav-item" href="#ch-第二十章-ai-广告平台格局与市场动态"><span class="nav-num">20</span>AI 广告平台格局与市场动态</a>
+  <a class="nav-item" href="#ch-第二十一章-合规政策与账户审核"><span class="nav-num">21</span>合规政策与账户审核</a>
+  <a class="nav-item" href="#ch-第二十二章-预算节奏与季节性投放"><span class="nav-num">22</span>预算节奏与季节性投放</a>
+  <a class="nav-item" href="#ch-第二十三章-context-hints-官方写作指南与-api 细节"><span class="nav-num">23</span>Context Hints 官方写作指南与 API 细节</a>
+  <a class="nav-item" href="#ch-第二十四章-分市场表现与全球趋势"><span class="nav-num">24</span>分市场表现与全球趋势（九国数据）</a>
+  <a class="nav-item" href="#ch-第二十五章-大白话实操问答手册"><span class="nav-num">25</span>大白话实操问答手册</a>
+  <a class="nav-item" href="#ch-第二十六章-单图广告深度专章"><span class="nav-num">26</span>单图广告深度专章（基础到进阶）</a>
+  <a class="nav-item" href="#ch-第二十七章-多图广告深度专章"><span class="nav-num">27</span>多图广告深度专章（基础到进阶）</a>
+  <a class="nav-item" href="#ch-第二十八章-商品feed广告深度专章"><span class="nav-num">28</span>商品 Feed 广告深度专章（基础到进阶）</a>
+  <a class="nav-item" href="#ch-第二十九章-geo实战-让chatgpt自然回答推荐你"><span class="nav-num">29</span>GEO 实战：让 ChatGPT 自然回答推荐你</a>
+  <a class="nav-item" href="#ch-第三十章-ads-api-自动化与新beta"><span class="nav-num">30</span>Ads API、自动化与酒店广告 Beta</a>
+  <a class="nav-item" href="#ch-第三十一章-分品类案例库-第二辑"><span class="nav-num">31</span>分品类案例库·第二辑（官方+论坛）</a>
+  <a class="nav-item" href="#ch-第三十二章-创意生产与测试体系"><span class="nav-num">32</span>创意生产与测试体系（AI 工作流）</a>
+  <a class="nav-item" href="#ch-第三十三章-sponsored-agents-深挖"><span class="nav-num">33</span>Sponsored Agents 深挖：Agent 设计全模板</a>
+  <a class="nav-item" href="#ch-第三十四章-拒审原因完整对照表"><span class="nav-num">34</span>拒审原因完整对照表</a>
+  <a class="nav-item" href="#ch-第三十五章-渠道预算组合策略"><span class="nav-num">35</span>渠道预算组合策略</a>
+  <a class="nav-item" href="#ch-第三十六章-术语表与模板附录"><span class="nav-num">36</span>术语表与模板附录</a>
+  <a class="nav-item" href="#ch-第三十七章-geo深度专章-检索机制与引用科学"><span class="nav-num">37</span>GEO 深度专章：检索机制与引用科学</a>
+  <a class="nav-item" href="#ch-第三十八章-视觉广告深度专章"><span class="nav-num">38</span>视觉广告深度专章（图像生成中插播）</a>
+  <a class="nav-item" href="#ch-第三十九章-失败案例复盘专章"><span class="nav-num">39</span>失败案例复盘专章：六种死因与预防</a>
+  <a class="nav-item" href="#ch-第四十章-ai购物代理化与未来趋势"><span class="nav-num">40</span>AI 购物代理化与未来趋势</a>
+  <a class="nav-item" href="#ch-第四十一章-新手faq速答"><span class="nav-num">41</span>新手 FAQ 速答（20 问）</a>
+</nav>
+<main>
+<blockquote>
+<p>一本写给独立站卖家/跨境品牌的 ChatGPT Ads 完整入门书
+整理日期：2026-12-02　|　信息来源：OpenAI 官方帮助中心 + 第三方投放实测公开数据</p>
+</blockquote>
+<hr />
+<div class="part"><div class="part-label">Part Ⅰ</div><div class="part-name">基础认知</div></div>
+<h2 id="ch-第一章-什么是-chatgpt-ads-底层逻辑">第一章 什么是 ChatGPT Ads（底层逻辑）</h2>
+
+<h3>1.1 一句话定义</h3>
+<p>ChatGPT Ads 是 OpenAI 在 ChatGPT 对话界面中推出的付费广告位：广告出现在 AI 回答的<strong>下方</strong>，带明确「Sponsored（赞助）」标识，基于<strong>当前对话的上下文与意图</strong>匹配展示，且不影响 ChatGPT 本身的回答内容。</p>
+<h3>1.2 底层逻辑：与 Google、Meta 的本质区别</h3>
+<p>假设你是一家卖户外露营装备的卖家，三个平台的逻辑分别是：</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>用户状态</th>
+<th>广告逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Ads</td>
+<td>用户主动搜索「best camping tent」</td>
+<td>承接明确搜索需求，关键词竞价</td>
+</tr>
+<tr>
+<td>Meta Ads</td>
+<td>用户刷信息流，本无购买计划</td>
+<td>兴趣/行为标签触发，激发兴趣</td>
+</tr>
+<tr>
+<td>ChatGPT Ads</td>
+<td>用户正在问「第一次露营需要什么装备？」「两人帐篷选哪种？」</td>
+<td>对话意图匹配，在需求成形时触达</td>
+</tr>
+</tbody>
+</table>
+<p>三个关键底层认知：</p>
+<ol>
+<li><strong>广告是「答案之后」，不是「答案之中」。</strong> 用户看到广告时，问题已经被回答过一遍，广告接的是「答完之后还想干什么」。你付费不能改变 AI 的回答，也不能让 ChatGPT 推荐你——那属于 GEO（生成式引擎优化，即自然推荐）的范畴。</li>
+<li><strong>没有关键词竞价。</strong> 系统读取的是对话上下文、你的落地页内容、广告文案和你写的 context hints（上下文提示），用 LLM 两步完成匹配：先拉候选广告，再由模型重排。自然语言描述取代了关键词清单。</li>
+<li><strong>意图比搜索更早期。</strong> 用户在 ChatGPT 里说「帮我把公司这堆销售数据理一理」时，还没形成任何可搜索的关键词，但 CRM 广告已经可以出现在旁边——在需求刚成形时触达，比用户去 Google 搜索更早一步。</li>
+</ol>
+<h3>1.3 为什么是现在：OpenAI 的商业布局</h3>
+<ul>
+<li>广告是 OpenAI 多元化收入的核心支柱之一（订阅 + 企业 + API + 广告），支撑免费层向 10 亿+ 周活用户开放。</li>
+<li>上线不到 200 天，ChatGPT Ads 年化收入已达 <strong>10 亿美元</strong>，数万广告主在使用。</li>
+<li>OpenAI 内部对广告业务的预期：2026 年约 25 亿美元，2030 年 1000 亿美元（接近当前 Meta 广告体量）——这不是副业。</li>
+<li>生态合作方：代理侧有 Dentsu、Omnicom、Publicis、WPP；技术侧有 Adobe、Criteo、Kargo、Pacvue、StackAdapt；2026 年 9 月起 HubSpot、Shopify（美国商家）可直连投放。</li>
+</ul>
+<hr />
+<h2 id="ch-第二章-发展时间线与平台现状">第二章 发展时间线与平台现状</h2>
+
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-02-09</td>
+<td>ChatGPT 在美国免费版/Go 版开始展示广告，首批内测为 Best Buy、Lowe's、VistaPrint、Target 等大品牌（管家式代投）</td>
+</tr>
+<tr>
+<td>2026-05-05</td>
+<td>自助后台 <strong>Ads Manager Beta</strong> 开放（ads.openai.com），美国企业可自投，引入 CPC 竞价</td>
+</tr>
+<tr>
+<td>2026-06-06</td>
+<td>英国上线——北美/大洋洲之外第一个市场；当月 ChatGPT 广告亮相戛纳创意节，开始<strong>多广告主投放测试（二价拍卖定价）</strong></td>
+</tr>
+<tr>
+<td>2026-06-22</td>
+<td>日本、韩国上线；自助后台向英国广告主开放</td>
+</tr>
+<tr>
+<td>2026-07</td>
+<td>Ads Manager 覆盖七大市场（美/英/加/澳/新/日/韩）；据报道试点上线不到两个月、不到 600 个广告主，年化收入已破 1 亿美元</td>
+</tr>
+<tr>
+<td>2026-07-22</td>
+<td>「Advertise in ChatGPT」自助入口正式对外开放</td>
+</tr>
+<tr>
+<td>2026-08</td>
+<td>进入 31 个欧洲市场 + 印度、中东、北非；巴西成第 8 个可开户国；上线转化优化、自定义受众、Pixel/CAPI</td>
+</tr>
+<tr>
+<td>2026-08 底</td>
+<td>覆盖 40+ 国家，年化收入 10 亿美元</td>
+</tr>
+<tr>
+<td>2026-09-16</td>
+<td>HubSpot、Shopify（美国商家）接入</td>
+</tr>
+<tr>
+<td>2026-10-05</td>
+<td>图像生成过程中的视觉广告开测（美国）</td>
+</tr>
+<tr>
+<td>2026-10-26</td>
+<td>多图广告开放 Beta；11 月 9 日起 Target CPA/Target CPC 取代 Max Bid/Max CPC</td>
+</tr>
+</tbody>
+</table>
+<p><strong>覆盖现状速览：</strong></p>
+<ul>
+<li>可开户国家（企业注册地）：美国、加拿大、英国、澳大利亚、新西兰、日本、韩国、巴西等（注意：「已宣布开放」和「实际可开户」是两回事，以后台为准）。</li>
+<li>广告可见人群：仅 <strong>Free 和 Go 套餐</strong>、18 岁以上用户。Plus/Pro/Business/Enterprise/Edu 用户完全看不到广告。</li>
+<li>关键限制：<strong>中国大陆注册的企业主体目前无法自助开户</strong>（详见第十章）。</li>
+</ul>
+<p><strong>付费用户看不到广告的双刃剑</strong>：展示环境干净、无对抗；但每月付 20 美元以上的高购买力人群（往往也是 B 端决策者）不在覆盖内。高客单价和 B2B 业务评估时必须算进这一条。</p>
+<hr />
+<h2 id="ch-第三章-广告长什么样-格式与规格">第三章 广告长什么样：格式与规格</h2>
+
+<h3>3.1 广告位构成</h3>
+<p>每条广告出现在 ChatGPT 回答下方，包含：广告主名称、Favicon（品牌 logo）、标题（headline）、描述（copy）、落地页链接、图片素材。带明确 Sponsored 标识，与回答在视觉上区隔。用户可通过「About this ad」面板查看广告主及展示原因。</p>
+<h3>3.2 四种格式</h3>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>内容</th>
+<th>状态（2026-11）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单图广告</td>
+<td>1 张图 + 标题 + 描述 + 1 个落地页</td>
+<td>标准格式，全量开放</td>
+</tr>
+<tr>
+<td>多图广告</td>
+<td>4–6 张 1:1 方图可滑动，共享同一落地页，CTA 仅「Learn more」</td>
+<td>开放 Beta（2026-10-26 起）</td>
+</tr>
+<tr>
+<td>商品 Feed 广告</td>
+<td>从商品目录生成：商品图、标题、星级评分、价格/促销价</td>
+<td>零售广告主可投；Beta 期只出现在广告位、不进自然回答</td>
+</tr>
+<tr>
+<td>Sponsored Agents / 图像生成广告</td>
+<td>点击广告可开一个由广告主赞助的 AI 对话；或在 AI 生成图片时展示广告</td>
+<td>美国小范围测试，未开放购买</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 素材规格与写法</h3>
+<ul>
+<li><strong>标题</strong>：上限 50 字符，建议 <strong>16–24 字符</strong>，直接给出利益点。</li>
+<li><strong>描述</strong>：上限 100 字符，建议 <strong>32–48 字符</strong>，补充标题没说的新信息（功能、场景、细节）。</li>
+<li><strong>图片</strong>：横版 16:9（1200×675）或方图 1:1（1200×1200），PNG/JPG。</li>
+<li><strong>落地页</strong>：指向最相关的产品页/合集页，<strong>不要默认放首页</strong>；可直接加 UTM 参数；落地页不得屏蔽 OpenAI 爬虫（OAI-AdsBot、OAI-SearchBot）。</li>
+</ul>
+<h3>3.4 创意的核心原则：为覆盖面而建</h3>
+<p>这是与所有平台最大的不同——OpenAI 官方明确要求：</p>
+<ol>
+<li><strong>量大</strong>：每个产品写多组标题/描述变体，让系统匹配到更多样的对话场景。</li>
+<li><strong>变体之间角度不同</strong>：十种说法重复同一个卖点不增加覆盖；每种变体要引入新角度（材质、场景、人群、痛点）。</li>
+<li><strong>利益导向而非口号</strong>：说清楚「实用价值是什么、给谁用、什么时候有用」，而不是堆营销话术。</li>
+<li><strong>诚实准确</strong>：广告素材、图片、落地页必须一致且符合广告政策，误导性内容会被拒登。</li>
+<li><strong>AI 文案定制（可选）</strong>：开启后，系统可按对话自动改写标题描述并翻译成用户语言；Ads Manager 还能从你网站元数据预填广告草稿。</li>
+</ol>
+<blockquote>
+<p>经验数据：承诺「具体、快速解决某个痛点任务」的创意，胜过讲功能、讲品牌定位的创意。判断标准要看深层转化，不能只看 CTR。</p>
+</blockquote>
+<hr />
+<h2 id="ch-第四章-定向机制-没有关键词的世界">第四章 定向机制：没有关键词的世界</h2>
+
+<h3>4.1 系统读取什么</h3>
+<p>没有关键词、没有兴趣标签、没有 Lookalike。匹配依据是四类信号：</p>
+<ol>
+<li><strong>Context hints（上下文提示）</strong>——广告主唯一的定向抓手，在<strong>广告组层级</strong>设置；</li>
+<li><strong>落地页内容</strong>；</li>
+<li><strong>广告标题与文案</strong>；</li>
+<li><strong>广告个性化信号</strong>（用户开启个性化时，可能参考其记忆和近期对话）。</li>
+</ol>
+<p>广告主永远看不到用户对话。</p>
+<h3>4.2 Context hints 怎么写</h3>
+<p>它描述「我的广告适合出现在什么对话里」，是<strong>语义描述，不是精确匹配关键词</strong>，不保证特定对话中必现。</p>
+<p>写法对比（官方示例思路）：</p>
+<ul>
+<li>❌ 太泛：<code>running shoes</code></li>
+<li>✅ 好的写法：<code>cushioned everyday running shoes for beginners training for their first 5K</code>（为准备首个 5K 的新手准备的缓震日常跑鞋）</li>
+</ul>
+<p>实操要点：</p>
+<ul>
+<li>每个广告组只做一个主题；两个产品线/两种信息需要不同落地页时，拆成不同广告组。</li>
+<li>单个广告组最多 2000 条 context hints；用描述性短语堆数量。</li>
+<li>提示词可以想象成「用户会在 ChatGPT 里说出的原话」。</li>
+</ul>
+<h3>4.3 硬定向（campaign 层级）</h3>
+<ul>
+<li><strong>国家</strong>：要投美国必须<strong>显式勾选美国</strong>——仅排除其他国家不能限制投放范围。</li>
+<li><strong>地域</strong>：美国境内可细到州、DMA、邮政编码；美国以外目前只能选国家级。</li>
+<li><strong>平台</strong>：iOS App/iOS Web、Android App/Android Web、桌面 Web。</li>
+<li><strong>自定义受众</strong>：上传邮箱/电话（哈希或明文）客户列表做包含（须 ≥2.5 万匹配用户）或排除。</li>
+<li><strong>日期、预算</strong>。</li>
+<li>EEA/瑞士暂无个性化广告，官方不建议对这两个市场用自定义受众。</li>
+</ul>
+<h3>4.4 底层逻辑的延伸：从「关键词」到「意图锁定」</h3>
+<p>把三代广告放一句话里：<strong>Google 抢的是搜索需求，Meta 抢的是受众注意力，ChatGPT 抢的是「决策当下的意图」</strong>。</p>
+<p>关键差异：用户在 ChatGPT 里说出的往往不是关键词，而是完整的需求、预算和限制条件。一个人不一定搜「CRM 系统」，他可能问：「我们会员很多，但一直不知道怎么做分众营销，有没有适合零售品牌的工具？」——他没说 CRM 三个字，但从需求看，他已经比搜索「CRM 是什么」的人更接近购买决策。</p>
+<p>所以做 ChatGPT Ads 时，真正的问题从「我要买什么关键词」变成：<strong>「什么问题发生的时刻，我希望品牌出现？」</strong>实操上就是整理用户会问的原始问题（如行李箱店：「去欧洲十天行李箱要多大？」「常出差买硬壳还是软壳？」），把它们写成 context hints 和创意角度。</p>
+</ul>
+<hr />
+<h2 id="ch-第五章-出价与计费体系">第五章 出价与计费体系</h2>
+
+<h3>5.1 三种目标</h3>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>计费</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Views / Reach（CPM）</td>
+<td>按千次展示付费</td>
+<td>冲曝光、拉新</td>
+</tr>
+<tr>
+<td>Clicks（CPC）</td>
+<td>按有效点击付费</td>
+<td>引流到站</td>
+</tr>
+<tr>
+<td>Conversions</td>
+<td>oCPC（按有效点击计费）或 oCPM（按展示计费），<strong>不按转化付费</strong></td>
+<td>优化到注册/购买等事件；需接好 Pixel/CAPI</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 出价策略（2026-11-09 起的新体系）</h3>
+<ul>
+<li><strong>智能出价（Intelligent bidding，原 Maximize Results/Autobid）</strong>：系统在预算内自动调价，不设成本目标。</li>
+<li><strong>Target CPA</strong>：转化目标的平均成本目标（如 $50 = 目标平均 $50/转化，单次可高于或低于此值）。替代原 Max Bid。</li>
+<li><strong>Target CPC</strong>：点击目标的平均成本目标。替代原 Max CPC。</li>
+<li>旧的 Max Bid / Max CPC 将于 <strong>2027-01-01 退役</strong>；新账户直接用 Target 系即可。</li>
+</ul>
+<h3>5.3 竞价机制大白话：相关性加权的二价拍卖</h3>
+<p>ChatGPT Ads 采用<strong>相关性加权的二价拍卖（relevance-weighted second-price auction）</strong>。大白话：系统判断谁的广告该展示时，不只看出价高低，还同时看相关性——对话在聊什么、落地页是否对应需求、标题描述是否清楚、hints 是否合理、预期互动好不好。<strong>相关性强的人用更低的出价赢同样的展示</strong>。结论：出价高低不是全部，「我的产品跟这个人正在解决的问题有多相关」直接决定竞争力。</p>
+<h3>5.4 价格走势参考</h3>
+<ul>
+<li>2 月上线：CPM 约 $60（预填最高出价至今仍是 $60）；约十周内跌到 $25；4 月开放竞价后进入 $15–45 区间。</li>
+<li>趋势解读：溢价十周内近乎腰斩，说明<strong>广告库存开放速度快于广告主需求</strong>——对早进场者是低价高关注度的窗口。</li>
+<li>历史门槛：托管期 $200K → $50K → 2026-05 自助开放后最低消费取消。</li>
+</ul>
+<li>官方建议 CPC 起步出价 <strong>$3–5/点击</strong>；Ads Manager 有出价强度提示，判断出价是否有竞争力。</li>
+</ul>
+<h3>5.3 预算</h3>
+<ul>
+<li>总预算（campaign-total，全周期花费上限，控制更严）或日预算；美国自助账户最低 <strong>$25/天</strong>。</li>
+<li>注意：CPM 结算对预算消耗节奏的控制系统性较弱，可能出现单日暴量（实测案例中有单日花掉 $1636 的记录），CPM 投放要盯紧日耗。</li>
+</ul>
+<hr />
+<div class="part"><div class="part-label">Part Ⅱ</div><div class="part-name">投放全流程</div></div>
+<div class="insight"><div class="insight-title">💡 Part Ⅰ 补充洞察（2026-12 更新）</div>
+<ul>
+<li><strong>竞价机制</strong>：ChatGPT Ads 采用<strong>相关性加权的二价拍卖</strong>（relevance-weighted second-price auction）——相关性决定你一半的价格，写得更好的广告用更低的出价赢下同一次曝光。</li>
+<li><strong>成本快速通缩</strong>：CPM 从 2 月上线时的 $60（预填最高出价仍是 $60）跌到 4 月起开放竞价的 $15–45；每访问收入 $0.89（Google 搜索为 $2.45）——渠道仍处红利期。</li>
+<li><strong>计费货币化</strong>：最低日预算已多币种化（$25 / €15 / £15 / ₹725 等 21 种货币），无账户级最低消费、无开户费、投放后才计费。</li>
+</ul>
+</div>
+<h2 id="ch-第六章-账户结构与投放操作全流程">第六章 账户结构与投放操作全流程</h2>
+
+<h3>6.1 三层结构</h3>
+<pre><code>Campaign（目标/预算/日期/国家/受众）
+  → Ad Group（出价 + context hints + 默认落地页）
+      → Ad（标题/描述/图片/落地页）
+</code></pre>
+<p>账户上限：5000 campaigns / 5000 ad groups / 5000 ads。</p>
+<h3>6.2 从零开投六步</h3>
+<p><strong>Step 1 建账户</strong>：ads.openai.com，用工作邮箱 OpenAI 账号登录 → 设置里加品牌 logo → 配置账单资料和付款方式 → 完成账户验证 → 邀请团队成员。</p>
+<p><strong>Step 2 建 Campaign</strong>：选目标（Views/Clicks/Conversions）、设预算、起止日期、勾选国家（显式勾选目标市场）、可选平台与自定义受众。</p>
+<p><strong>Step 3 建 Ad Group</strong>：设定价/出价，写 context hints。一个 campaign 内建多个广告组测试不同主题与价值主张。</p>
+<p><strong>Step 4 建 Ads</strong>：按第三章规格上传创意；可用「Add new ad」从网站元数据预填草稿；也支持 CSV 批量上传（模板中 campaign/ad group 名称必须跨 sheet 完全一致）。</p>
+<p><strong>Step 5 提交审核</strong>：每条广告过政策审核；投放还要求账户验证、账单就绪。改动广告可能触发重审导致投放暂停——<strong>提前预备已过审的「冷备」素材</strong>，需要调整时直接切换而非改在投版本。</p>
+<p><strong>Step 6 监测与迭代</strong>：展示/点击/CTR 约 15 分钟刷新一次；<strong>花费数据延迟 7–8 小时</strong>（显示 $0 不代表没扣费）。支持行内编辑、批量编辑、CSV 报表导出。前 14 天尽量不动结构，避免基于噪声过早优化。</p>
+<hr />
+<h2 id="ch-第七章-衡量体系-pixel-capi-与归因">第七章 衡量体系：Pixel、CAPI 与归因</h2>
+
+<h3>7.1 三层测量</h3>
+<ol>
+<li><strong>Ads Manager 内部</strong>：展示、点击、花费、CTR，以及 Pixel/CAPI 回传的转化。同一转化同时走 Pixel 和 CAPI 时要用<strong>同一事件 ID</strong>去重；报告数含建模转化，只到 campaign 级、不涉及个体。</li>
+<li><strong>自有分析</strong>：<strong>不要指望 ChatGPT 给你的流量打标</strong>——它用的是自家点击标识 <code>oppref</code>（不是 gclid），移动端浏览器还可能移除 Referrer，导致 GA4 把一部分 ChatGPT 流量误判为直接访问。务必在落地页 URL 上加自己的 UTM。</li>
+<li><strong>业务大盘</strong>：ChatGPT 自然流量、品牌词搜索、直接访问、转化率与订单增长一起看。</li>
+<li><strong>爬虫访问不计费</strong>：OpenAI 的广告审核爬虫可能带着追踪参数访问你提交的落地页，第三方工具会把它们算成「付费流量」——但这类访问<strong>不是计费广告点击，不产生点击费用</strong>，对账时别把爬虫当点击。</li>
+</ol>
+<h3>7.2 CAPI（Conversions API）几乎是必备</h3>
+<ul>
+<li>官方数据：Pixel + CAPI 比只用 Pixel <strong>多测得 57% 的转化、测得 CPA 低 28%</strong>（1000+ 广告主样本；CPA 下降部分是分母变大，但转化出价只能朝「看得见」的方向优化）。</li>
+<li>两个实操坑：</li>
+<li>批量回传是「全有或全无」，一条不合规整批被拒——上线前先 <code>validate_only</code> 校验；</li>
+<li>事件时间戳必须在<strong>最近约 7 天</strong>内，离线转化要在窗口内及时补回。</li>
+<li>转化优化出价需先接好 Pixel/CAPI 并积累足够转化事件才能解锁。</li>
+</ul>
+<h3>7.3 官方基准（OpenAI 2026 年 8 月 48 页报告）</h3>
+<ul>
+<li>转化优化 vs 点击出价：中位 <strong>CPA 低 44%</strong>（27 个广告主样本）。</li>
+<li>用商品 Feed 的广告主：<strong>CTR 高 74%</strong>（1 万+ 广告主样本）。</li>
+<li>官方案例（均标注「观察性数据」）：旅行客户 CPA 降 80% 且预订量 +123%；招聘客户注册成本降 95%；零售客户订单成本降 65%。</li>
+<li>在册表态的品牌：Best Buy、VistaPrint、HubSpot、Figma、Canva 等。</li>
+</ul>
+<hr />
+<div class="insight"><div class="insight-title">💡 Part Ⅱ 补充洞察（2026-12 更新）</div>
+<ul>
+<li><strong>归因窗口（官方默认）</strong>：点击后 <strong>30 天</strong>、展示后 <strong>1 天</strong> 内的转化计入归因；浏览归因（view-through）采用固定 1 天窗口，且<strong>不计入出价与计费</strong>。</li>
+<li><strong>20 家衡量伙伴分四类</strong>（2026-10-05 公告）：①转化数据接入 Hightouch / Tealium / LiveRamp；②归因与 CAPI（10 家）AppsFlyer、Triple Whale、Adjust、DV Rockerbox、Northbeam、Branch、Singular、Kochava、Airbridge、Tenjin；③全漏斗测量 Fospha / Measured / INCRMNTAL；④地理增量实验 Haus / Measured / WorkMagic。</li>
+<li><strong>对投放的意义</strong>：你的 Triple Whale / AppsFlyer 若已在用，ChatGPT Ads 可进入与 Meta、Google 同一张报表——渠道从「实验品」变成常规渠道。</li>
+<li><strong>两个新合规动作</strong>：自动高级匹配（advanced matching）默认开启、10 天内可opt out；品牌安全验证接入 DoubleVerify 与 IAS。</li>
+</ul>
+</div>
+<div class="part"><div class="part-label">Part Ⅲ</div><div class="part-name">效果与案例</div></div>
+<h2 id="ch-第八章-真实效果基准与案例">第八章 真实效果基准与案例</h2>
+
+<h3>8.1 第三方汇总基准（184 个数据点中位数）</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>中位数</th>
+<th>区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPM</td>
+<td>$37.64</td>
+<td>$4 – $86.81</td>
+</tr>
+<tr>
+<td>CPC</td>
+<td>$4.00</td>
+<td>$0.05 – $30</td>
+</tr>
+<tr>
+<td>CTR</td>
+<td>0.98%</td>
+<td>0.35% – 2.78%（约九成低于 2%）</td>
+</tr>
+<tr>
+<td>CVR</td>
+<td>1.95%</td>
+<td>0.03% – 4.85%</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 正面案例</h3>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WKND：旧金山律所</td>
+<td>$11,982 花费 / 47 天，114 条线索，CPL $105.11，比 Google（$248）低 58%；CPC $2.62</td>
+</tr>
+<tr>
+<td>WKND：3 家 B2B SaaS</td>
+<td>110+ 合格线索，单线索成本比 Google 低 60%，平均 CPC ~$7</td>
+</tr>
+<tr>
+<td>Jotform（OpenAI 官方发布）</td>
+<td>10%+ 点击注册率，注册成本比付费搜索低 30%、比付费社交低 60%</td>
+</tr>
+<tr>
+<td>AFA Stores（Quartile）</td>
+<td>60 天 4.7x ROAS，ChatGPT 直接流量订单 +112%，转化率 +11%</td>
+</tr>
+<tr>
+<td>10 个 Shopify 客户 90 天（$178K 花费）</td>
+<td>平均 4.8x ROAS（对比同期 Google Shopping 3.4x）；互动-转化率 6.1%</td>
+</tr>
+<tr>
+<td>欧洲配件电商 3 站（4 国，25 天）</td>
+<td>2287 次点击，CTR 2.41%，CPC €0.44，€1003 花费带来 €3006 归因订单</td>
+</tr>
+<tr>
+<td>Criteo（2026-10，2000+ 品牌/89 市场）</td>
+<td><strong>80%+ 访客从未到过广告主网站</strong>；土耳其航空落地访问 +183%</td>
+</tr>
+</tbody>
+</table>
+<h3>8.3 负面/警示案例</h3>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>教训</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brafton（$1524 / 72 天）</td>
+<td>CTR 0.57%、CPC $5.80、1 个转化。「定价像搜索，行为像付费社交」</td>
+</tr>
+<tr>
+<td>Synter（$4429 / 9 天 / 5 市场）</td>
+<td>各市场 CPM 差不多（$25–37），CTR 差 6.5 倍——<strong>CTR 决定一切</strong>；NZ 市场 CPC 高达 $22.89</td>
+</tr>
+<tr>
+<td>B2B 反查（$7000 CAD）</td>
+<td>336 次点击反查出 146 家公司，只有 5 家符合 ICP——便宜的点击可能不是你的客户</td>
+</tr>
+<tr>
+<td>Choice OMG（$415 / 2 周）</td>
+<td>9000 曝光 0 购买，CTR ~0.6%，估算 CPC ~$7</td>
+</tr>
+<tr>
+<td>巴西代理商 6 周连续数据</td>
+<td>预算放大 6 倍后：CPC 从 R$1.03 涨到 R$4.09，转化率跌 88%——<strong>放量别急</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>8.4 一句话画像</h3>
+<p>量不大、单价不便宜，但<strong>新客占比全渠道最高（90%+）</strong>、深层意图强（会话级深层转化 ~10.5%，Meta ~3%，TikTok &lt;1%）。它现在是<strong>拉新/需求挖掘渠道</strong>，不是走量渠道。反面共识：按展示买，按点击算钱，最终由你的 CTR 和落地页质量决定生死。</p>
+<hr />
+<h2 id="ch-第九章-适合谁投-不适合谁投">第九章 适合谁投、不适合谁投</h2>
+
+<h3>9.1 行业适配度</h3>
+<table>
+<thead>
+<tr>
+<th>行业</th>
+<th>参考 CTR / CPC</th>
+<th>适配判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 工具 / SaaS</td>
+<td>CTR ~4%，CPC ~$1.8</td>
+<td>⭐⭐⭐ 最匹配，用户即 AI 用户</td>
+</tr>
+<tr>
+<td>3C / 智能硬件</td>
+<td>CTR ~2.9%，CPC ~$2.8</td>
+<td>⭐⭐ 参数比较型购买，承接「帮我选」场景</td>
+</tr>
+<tr>
+<td>跨境电商 / DTC</td>
+<td>CTR 3–4%，CPC $2.0–3.5</td>
+<td>⭐⭐⭐ 长链路研究型消费，AI 预热后进站易成交</td>
+</tr>
+<tr>
+<td>游戏互动娱乐</td>
+<td>—</td>
+<td>⭐⭐「找同类推荐」场景</td>
+</tr>
+<tr>
+<td>旅游 / B2B / 高客单</td>
+<td>单价更高</td>
+<td>⭐️ 做高质量曝光与占位，别指望即时转化</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 判断标准</h3>
+<p>适合投的信号：</p>
+<ul>
+<li>购买前用户会<strong>反复研究、对比</strong>的品类（研究成本高、决策周期长）；</li>
+<li>有自己的独立站（转化发生在站外，你拥有数据和复购）；</li>
+<li>想拉<strong>全新客</strong>（80–90%+ 是从未到访的新访客）；</li>
+<li>对「抢占新渠道红利期」有耐心，能接受前期是测试费用。</li>
+</ul>
+<p>慎投的场景：</p>
+<ul>
+<li>极度追求即时 ROI、要求首月回本的团队；</li>
+<li>目标人群高度集中在 ChatGPT 付费订阅用户（看不到广告）；</li>
+<li>需要精细人群/关键词控制的投手（当前工具仍偏基础）。</li>
+</ul>
+<hr />
+<div class="insight"><div class="insight-title">💡 Part Ⅲ 补充洞察（2026-12 更新）</div>
+<ul>
+<li><strong>Amazon DSP 试点（2026-09-10）</strong>：Amazon 广告主可把 DSP campaign 延伸进 ChatGPT（美国受邀制、托管式购买，managed DSP 通常月预算 $50K 起步）；注意与亚马逊自家 AI 助手里的 Sponsored Prompts（自助、CPC、2026-03-25 起）是两回事。</li>
+<li><strong>给卖家的现实路径</strong>：多数卖家现在还进不了 ChatGPT 试点——可先做 Listing 的 AI 助手优化、跑 Sponsored Prompts、把 DSP 账户准备好，等试点扩容。</li>
+<li><strong>判断渠道价值的新口径</strong>：与其比单次点击成本，不如比<strong>每访问收入</strong>（ChatGPT $0.89 vs Google 搜索 $2.45）与增量——记得用 geo 增量实验回答「因果」问题。</li>
+</ul>
+</div>
+<div class="part"><div class="part-label">Part Ⅳ</div><div class="part-name">开户与实战路线</div></div>
+<h2 id="ch-第十章-中国卖家-跨境主体的开户路径">第十章 中国卖家/跨境主体的开户路径</h2>
+
+<p><strong>硬门槛：中国大陆注册主体目前无法自助开户。</strong> 可开户国以企业注册地为准（美、加、英、澳、新、日、韩、巴等）。</p>
+<p><strong>市场动态（2026-09）</strong>：台湾已被列入 Ads Manager 自助投放开放地区——只要负责投放与付款的企业法律实体设立在支持市场即可开户。<strong>开户前务必核对</strong>：公司名称、官网、国家地区、币别、时区、付款方式——部分信息开户后未必能随时修改。</p>
+<p>三条现实路径：</p>
+<ol>
+<li><strong>海外主体自投</strong>：用美国（或其他可开户国）注册的公司实体走 ads.openai.com 自助流程。拥有美国公司主体的跨境卖家这是最直接的方式。</li>
+<li><strong>官方授权代理</strong>：通过 OpenAI 授权的合作代理/技术伙伴（如 Criteo、Nexad/Soku.ai、爱竞 LoveAd 等服务商）代开户投放。Criteo 已将 ChatGPT Ads 扩展到 89 个市场的 2000+ 品牌，出海品牌可在其平台内直接启用，无需新集成。</li>
+<li><strong>平台直连</strong>：美国 Shopify 商家可通过 Shopify App Store 的 ChatGPT Ads App 直连；用 HubSpot 的团队也可从 HubSpot 创建与追踪。</li>
+</ol>
+<p>提醒：「已宣布开放」（如墨西哥）≠「已开放」，任何计划前先确认后台实际可选选项。早期进场的价值不只是流量便宜，而是趁竞争少把账户、审核、归因链路和品类基准跑顺。</p>
+<h3>10.x 支付环节：虚拟信用卡（VCC）是社区的验证解法</h3>
+<p>很多卖家开好户后卡在「付款方式」——OpenAI 广告账户需要能通过风控的海外卡。中文跨境社区 Veryfb 维护了一份覆盖 138 个海外平台的虚拟卡兼容性清单，其中 <strong>OpenAI/ChatGPT 付款场景</strong>有实测卡段数据：美国/新加坡 BIN（如 428852、49372410 等）、开卡费 $1 起、支持 USDT 充值、部分卡段通过率经卡商实测验证。要点：</p>
+<ul>
+<li>选 VCC 时核对三项：<strong>是否支持 OpenAI 广告扣款场景、卡段归属地与账户注册地是否匹配、是否有历史风控记录</strong>；</li>
+<li>广告投放属于高频扣款场景，优先选「广告投放类」实测卡段而非「AI 订阅类」卡段（后者为 $20/月订阅设计，扛不住日耗扣款节奏）；</li>
+<li>费率结构通常为：开卡费 $1 起 + 卡充值 3% 左右，量大可谈返现；</li>
+<li>风险提示：预付型虚拟卡不是授信卡，余额不足会直接导致扣款失败、广告停投——大促前务必确认卡内余额充足。</li>
+</ul>
+<h3>10.x 开户后的「准备度框架」（代理机构五步法）</h3>
+<p>综合头部代理的服务框架，进场的正确顺序是：</p>
+<ol>
+<li><strong>准备度诊断</strong>：评估品牌、数据、落地页是否已为该渠道做好准备；</li>
+<li><strong>意图策略</strong>：梳理适合展示你产品的对话和时机；</li>
+<li><strong>对话式创意</strong>：做适合「回答情境」而非「横幅情境」的文案与素材；</li>
+<li><strong>启动与测试</strong>：按可用形式搭建 campaign，测试推广方案与目标页面；</li>
+<li><strong>衡量与规模化</strong>：衡量对潜在客户和营收的实际影响，只放大有回报的部分。</li>
+</ol>
+<p>核心心法：<strong>越早把基础、数据、创意、落地页和衡量体系搭好，规模化到来时越占先机</strong>——且付费曝光与 GEO 自然曝光相互补充，两条腿一起布局。</p>
+<hr />
+<h2 id="ch-第十一章-实战打法-checklist-0-1-上手路线">第十一章 实战打法 checklist（0→1 上手路线）</h2>
+
+<h3>第一阶段：准备（第 0 周）</h3>
+<ul>
+<li>[ ] 选 1–2 条最符合「对话研究场景」的产品线（不要一上来全铺）</li>
+<li>[ ] 解决主体/开户问题（美实体 or 代理）</li>
+<li>[ ] 落地页就绪：产品页/合集页而非首页，加 UTM，确认未屏蔽 OAI-AdsBot</li>
+<li>[ ] 接好 OpenAI Pixel + CAPI，跑通转化回传（先 validate_only），GA4 侧备好流量识别</li>
+</ul>
+<h3>第二阶段：小规模测试（第 1–2 周）</h3>
+<ul>
+<li>[ ] 结构：1 个 campaign（Conversions 或 Clicks）→ 2–3 个广告组（每组建一个主题的 context hints）→ 每组 5–10 组不同角度的标题/描述变体</li>
+<li>[ ] 出价：CPC 起步 $3–5（跟随官方建议），或 Target CPA 若已有转化数据</li>
+<li>[ ] 预算：日预算 $25–50 试水；零售商上传商品 Feed（CTR +74%）</li>
+<li>[ ] 前 14 天不做结构性改动，只观察</li>
+</ul>
+<h3>第三阶段：读数与聚焦（第 2–4 周）</h3>
+<ul>
+<li>[ ] 按广告组读 CTR（不是按市场、不是按账户）：&gt;1% 算正常，&gt;2% 稀缺，&lt;0.5% 换 context hints 和创意角度</li>
+<li>[ ] 「广撒低价、读一周 CTR、再集中」——不要把美国预算结构照搬到其他市场</li>
+<li>[ ] 核对平台点击 vs GA4 会话差异，校准自己的归因口径</li>
+<li>[ ] 用深层转化（注册/加购/进付费）而非末次点击购买来评估</li>
+</ul>
+<h3>第四阶段：放量（第 5 周起）</h3>
+<ul>
+<li>[ ] 预算逐步上调（参考巴西案例：一次放大 6 倍导致 CPC 涨 4 倍，每周最多 +30–50%）</li>
+<li>[ ] SKU 集中：头部案例把 70–85% 预算集中在 15–25 个 SKU 上，ROAS 高出约 35%</li>
+<li>[ ] 重写商品描述（比用 Shopify 默认描述转化率高 40–60%）</li>
+<li>[ ] 备好已过审冷备素材，避免改动触发重审中断学习</li>
+<li>[ ] 同时布局 GEO：广告位买「答案之下」，答案本身用内容、口碑、被模型信任的来源去争取——双占位最强（实测答案推荐你时，下方广告只有 1.7% 概率是你、5.1% 概率是竞品）</li>
+</ul>
+<hr />
+<h2 id="ch-第十二章-常见坑与注意事项">第十二章 常见坑与注意事项</h2>
+
+<ol>
+<li><strong>改动即重审</strong>：修改在投广告会触发重新审核并暂停投放，学习数据可能清零。备冷备素材，切换而非修改。</li>
+<li><strong>花费显示延迟 7–8 小时</strong>：不要把「显示 $0」当成没花钱，CPM 尤其危险。</li>
+<li><strong>CPM 日耗不可控</strong>：有单日暴量 15 倍的实测记录，CPM 投放盯日耗或直接用 CPC。</li>
+<li><strong>排除≠定向</strong>：只排除国家不能限制投放，必须显式包含目标国。</li>
+<li><strong>上下文提示不是关键词</strong>：写得泛 = 匹配不到对话；写得像用户原话 = 覆盖面大。</li>
+<li><strong>便宜的点击≠好流量</strong>：欧洲 €0.16 的点击伴随高跳出率；用深层转化和（B2B 场景）访客反查评估质量。</li>
+<li><strong>平台数据与 GA4 对不上</strong>：oppref 标识 + Referrer 丢失所致，用 UTM + CAPI 建自己的口径。</li>
+<li><strong>官方无公开基准</strong>：所有数字都来自第三方样本，只能当方向参考，别当预算依据。</li>
+<li><strong>自然推荐 vs 广告是两套系统</strong>：花钱买不到回答里的推荐位；两件事要并行做。</li>
+<li><strong>别过早优化</strong>：日日调账户的团队跑不过「14 天不动、看足数据再动」的团队（10 个 Shopify 客户 90 天实测结论）。</li>
+</ol>
+<hr />
+<h2 id="ch-第十三章-附-官方与第三方资料索引">第十三章 附：官方与第三方资料索引</h2>
+
+<p><strong>OpenAI 官方（help.openai.com → ChatGPT Ads 分类）</strong></p>
+<ul>
+<li>Ads in ChatGPT: The Basics（格式/投放/计费/测量总览）</li>
+<li>Creating campaigns / ad groups / ads for ChatGPT Ads（三层结构最佳实践）</li>
+<li>Bidding strategies and how pricing works（出价体系，Target CPA/CPC）</li>
+<li>Quickstart: Launch your first campaign（首发六步）</li>
+<li>Ads in ChatGPT FAQ（用户侧隐私与控制）</li>
+<li>openai.com/index/expanding-access-to-ai-with-chatgpt-ads（10 亿年化、扩张公告）</li>
+</ul>
+<p><strong>实操指南与实测数据</strong></p>
+<ul>
+<li>Search Engine Land《How to run ChatGPT ads: A step-by-step guide》——开户到测量的完整步骤</li>
+<li>Graphite《ChatGPT Ads Playbook》——定向两步匹配机制与创意打法</li>
+<li>Synter《130,000 Impressions in 9 Days》——多市场 CPM/CTR 对比</li>
+<li>Brafton《$1,524 Testing》——CPC/CTR/转化率对照 Google/LinkedIn 基准</li>
+<li>kuldeep.cc/data/chatgpt-ads/benchmarks——184 个数据点的基准聚合表</li>
+<li>Search Engine Journal《6 Months Into ChatGPT Ads》——负面对照与流量质量讨论</li>
+<li>Criteo 中文博客《在 ChatGPT 中投放广告》——代理路径与出海品牌数据</li>
+<li>彩虹桥《ChatGPT 广告平台开放八国》——中文世界最完整的事实核对稿</li>
+<li>人人都是产品经理《如何在 ChatGPT 中投放广告》——行业适配度与 Nexad 数据</li>
+<li>Quartile、WKND、PromptMarketing、scalewiseva——各行业案例原始数据</li>
+</ul>
+<hr />
+<p><em>注：本书数据截至 2026 年 12 月。ChatGPT Ads 仍处快速迭代期（Ads Manager Beta），所有规格、出价选项与可开户国家以后台实时为准；第三方数据样本有限，作方向参考，不作收益承诺。</em></p>
+<hr />
+<div class="insight"><div class="insight-title">💡 Part Ⅳ 补充洞察（2026-12 更新）</div>
+<ul>
+<li><strong>$500 广告金活动</strong>：新广告主在开户后 <strong>14 天内花满 $500，得 $500 广告金</strong>；另有 $50/$100 小额档，OpenAI 仍在调整力度（以后台实际展示为准）。</li>
+<li><strong>广告金细则</strong>：授予后约 <strong>90 天过期</strong>，自动抵扣合格广告花费，无现金价值、不与其他 credit 叠加。</li>
+<li><strong>正确用法</strong>：把「首笔 $500 + 赠金 $500」当作一个整体测试周期规划——第一阶段测 context hints、创意变体与早期互动趋势，而不是为了拿赠金而花钱。</li>
+<li><strong>成本历史坐标</strong>：2 月门槛 $200K–250K（$60 CPM）→ 4 月 $50K（$25 CPM）→ 5 月 CPC 竞价近零门槛——准入成本在 3 个月内塌缩，早开户者拿到的是结构性红利。</li>
+</ul>
+</div>
+<div class="insight"><div class="insight-title">💡 Part Ⅴ 补充洞察（2026-12 更新）</div>
+<ul>
+<li><strong>用足广告金</strong>：两条业务线都符合 $500 送 $500 条件——建议表带店先走（客单高、经得起 $3–5 CPC），洗脸巾店用赠金做第二轮订阅模式测试，一个周期内两线并行不串预算。</li>
+<li><strong>表带店×新形态</strong>：Sponsored Agents 开放后非常适合「这款表带适配我的 Ultra 2 吗」这类咨询——把兼容表写进 Business info，Agent 直接答疑再导流产品页。</li>
+<li><strong>洗脸巾店×衡量伙伴</strong>：若已在用 Triple Whale/Northbeam，直接接入 ChatGPT Ads 归因，把「深层转化好但末次点击归因弱」的渠道价值摆进同一张报表说服自己与团队。</li>
+<li><strong>季节卡位</strong>：表带主打黑五 15% off（Feed 提前同步促销价）；洗脸巾把「节日礼物 $30 以内」「12 月 18 日前下单」写进 context hints 与文案（礼品场景是大促期对话增量的主要来源）。</li>
+</ul>
+</div>
+<div class="part"><div class="part-label">Part Ⅵ</div><div class="part-name">进阶、合规与格局</div></div>
+<h2 id="ch-第十四章-示例一-apple-watch-表带-dtc-中客单配饰-完整投放方案">第十四章 示例一：Apple Watch 表带 DTC（中客单配饰）完整投放方案</h2>
+
+<blockquote>
+<p>以 ultimal.com 类型的店铺为原型：户外/运动/钛金属 Apple Watch Ultra 表带 + 保护壳，价格带 $26–159，主打 EN/DE/JA 多语言市场。</p>
+</blockquote>
+<h3>14.1 为什么这个品类和 ChatGPT Ads 高度契合</h3>
+<ul>
+<li><strong>「适配性」是对话里的天然问题。</strong> 配饰类目的买家核心疑问是「这个适不适合我的设备/场景」——欧洲配件电商案例（3 站 4 国，25 天 CTR 2.41%、CPC €0.44、3.0x 归因回报）证明：用户真的会直接问 ChatGPT「XX 兼容吗、哪个适合我」，而广告就出现在答案下方。</li>
+<li><strong>已有同类广告在跑。</strong> 广告库监测显示，2026 年 10 月 US 市场已有品牌在 Apple Watch 相关对话下投表带广告（如 Bluebonnet 针对对话「apple watch vs analog watch for someone who wants to look more polished at work」投放「A leather band for Apple Watch Ultra」）；IWC、Vaerwatches、GOVX（卖 Garmin 运动表）等钟表/运动表品牌也在投。赛道还空旷。</li>
+<li><strong>用户旅程完整经过 ChatGPT：</strong> 从「Ultra 用什么表带适合徒步」到「钛合金和氟橡胶哪个耐用」再到「$50 以内有什么推荐」——发现、比较、决策在一个对话里完成，正是 ChatGPT Ads 的设计场景。</li>
+<li><strong>参照同结构案例：</strong> WKND 鞋履品牌（$60K 花费，按买家问题分广告组，944 单、新客 CAC $70.59、复购后 6 个月打平转正）； jewelry 品牌（2.61x ROAS）。中客单配饰 + 按买家问题建广告组，是被验证过的结构。</li>
+</ul>
+<h3>14.2 账户结构设计</h3>
+<pre><code>Campaign A｜Conversions（oCPC）— 美国，日预算 $50–80
+├── 广告组 1：户外/运动场景（预算 40%）
+├── 广告组 2：兼容性与选购对比（预算 40%）
+└── 广告组 3：材质与耐用性（预算 20%）
+
+Campaign B｜Clicks（CPC $3–5）— 德国/日本（本地化落地页）
+└── 各场景广告组，验证 EN/DE/JA 三个市场的 CTR 再集中预算
+
+Campaign C｜商品 Feed 广告 — 美国（Feed 覆盖 15–25 个核心 SKU）
+└── 官方数据：用 Feed 的广告主 CTR +74%；SKU 集中策略头部 ROAS 高约 35%
+</code></pre>
+<h3>14.3 Context hints 写法示例（广告组 1：户外/运动）</h3>
+<p>写给「用户会在 ChatGPT 里说出的原话」：</p>
+<ul>
+<li><code>rugged titanium Apple Watch Ultra band for hiking and backpacking</code></li>
+<li><code>best watch band for trail running that won't irritate skin during long runs</code></li>
+<li><code>durable replacement band for Apple Watch that survives saltwater diving</code></li>
+<li><code>lightweight sport band for mountain biking with secure clasp</code></li>
+<li><code>hiking watch setup recommendations, bands and protective cases for Apple Watch Ultra</code></li>
+</ul>
+<p>（广告组 2/3 同理：围绕「compatible bands for Apple Watch Series X / 49mm Ultra 2」「titanium vs fluoroelastomer band durability」等选购对比语言展开。避免只写 <code>watch band</code>——太泛匹配不到具体对话。）</p>
+<h3>14.4 创意示例（多角度变体）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>标题（≤50 字符）</th>
+<th>描述（≤100 字符）</th>
+<th>角度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Titanium Band for Apple Watch Ultra</td>
+<td>49mm 接口即装即用。航空级钛合金，徒步/潜水/越野一把抓。</td>
+<td>兼容+材质</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Built for the Trail, Not the Couch</td>
+<td>防 saltwater、防刮花的钛表带，户外玩家实测耐用。</td>
+<td>场景痛点</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Your Ultra Deserves Better Bands</td>
+<td>户外/运动/日常三条产品线，26 美元起，45 天退换。</td>
+<td>价格+保障</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Secure-Lock Clasp, Zero Worry</td>
+<td>卡扣不松、汗不怕，跑步骑行从不掉表。</td>
+<td>功能细节</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ultra Case + Band Bundles</td>
+<td>表带配保护壳一站配齐，省 15% 黑五价。</td>
+<td>捆绑促销</td>
+</tr>
+</tbody>
+</table>
+<p>图片：真实户外佩戴场景照（单图横版 1200×675 + Feed 方图 1200×1200）；避免纯白底渲染图堆砌——「图像与标题/文案一致」是官方创意准则。</p>
+<h3>14.5 预期指标与评估口径</h3>
+<p>参照同品类/同结构案例的中等偏保守预期：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>预期区间</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTR</td>
+<td>1.5–2.5%</td>
+<td>配件电商案例 2.41%；九成品类 CTR &lt;2%，&gt;1% 即正常</td>
+</tr>
+<tr>
+<td>CPC</td>
+<td>$2–4</td>
+<td>WKND 鞋履 $2.80；官方建议区间 $3–5</td>
+</tr>
+<tr>
+<td>会话→购买</td>
+<td>4–5%</td>
+<td>WKND 鞋履 4.6%、家居配饰 5.0%</td>
+</tr>
+<tr>
+<td>单均获客成本</td>
+<td>$60–75</td>
+<td>鞋履 $63.56 / 配饰 $73.71（AOV $145–240）</td>
+</tr>
+<tr>
+<td>新客占比</td>
+<td>80–93%</td>
+<td>Criteo 80%+；Portland Leather 93%（Triple Whale 口径）</td>
+</tr>
+<tr>
+<td>ROAS</td>
+<td>首月 1.5–3x，含复购后上调</td>
+<td>鞋履复购后 6 个月转正；表带品类毛利结构更优</td>
+</tr>
+</tbody>
+</table>
+<p><strong>评估要点：</strong> 表带是「一次购买 + 多次配件复购」结构——按「新客 CAC + 6 个月复购贡献」评估，别用首单 ROAS 一票否决（鞋履案例首单贡献为负、复购后转正）。</p>
+<h3>14.6 独家加分项</h3>
+<ul>
+<li><strong>黑五 15% off 做成独立促销 campaign</strong>：Newegg 促销期 ROAS 3x→7x，说明「预算低 + 季节性优惠 + Feed 广告」在活动期会被放大。</li>
+<li><strong>免运门槛 $45 正好是广告文案钩子</strong>：「Free shipping over $45 — grab two bands」引导双件成交拉高 AOV。</li>
+<li><strong>多语言 = 蓝海</strong>：DE/JA 市场竞争者更少（欧洲 CPC €0.16–2.68 远低于美国），但注意欧洲暂无个性化广告，匹配全靠对话上下文——context hints 要写德语/日语本地化版本。</li>
+<li><strong>GEO 并行</strong>：让 ChatGPT 的自然回答提到你（评测内容、Amazon/Reddit 口碑、参数对比页），再在答案下方投广告，实现「答案推荐你 + 广告是你」的双占位。</li>
+</ul>
+<hr />
+<h2 id="ch-第十五章-示例二-一次性洗脸巾低客单个护-dtc-完整投放方案">第十五章 示例二：一次性洗脸巾低客单个护 DTC 完整投放方案</h2>
+
+<blockquote>
+<p>原型：一次性洗脸巾/洁面巾 DTC 店铺，客单价约 $10–25（订阅制复购为主），美国市场为主。</p>
+</blockquote>
+<h3>15.1 品类特点与渠道判断</h3>
+<p>先说结论：<strong>低客单 × 一次性个护，是 ChatGPT Ads 的「可投但要精算」品类</strong>——打法与表带完全不同。</p>
+<p>有利面：</p>
+<ul>
+<li><strong>个护是 ChatGPT 广告生态最活跃的类目之一</strong>：广告库监测显示美妆个护下有 119 个广告主、416 条在投广告（2026-11），远超配饰类（3 个广告主）——说明需求真实存在，但竞争已开始。</li>
+<li><strong>真实对话场景极多</strong>：广告库记录的触发问题包括「affordable skincare routine for a guy under $40」「alternatives to sk-ii essence」「best at home laser hair removal for someone tired of shaving」——一次洗脸巾天然嵌在「敏感肌怎么洗脸」「毛巾 vs 一次性洁面巾」「旅行怎么带护肤」这类对话里。</li>
+<li><strong>AI 引荐流量转化更好</strong>：Adobe 数据显示 AI 引荐零售流量转化率连续 11 个月高于非 AI 流量（2026-07 高 60%），对冲动型低客单个护尤其友好。</li>
+</ul>
+<p>不利面（必须正视）：</p>
+<ul>
+<li>客单 $10–25，经不起 $5 的 CPC × 2% 转化率（=$250 CAC）这种搜索式账——<strong>必须靠订阅制/多件装拉高单均价值</strong>才能算平账；</li>
+<li>Food &amp; Beverage 案例（$30K 花费 900 单，单均获客 $33.33、2.88x ROAS）是低客单的参照线：获客成本必须压到 $30–40 以内。</li>
+</ul>
+<h3>15.2 账户结构设计</h3>
+<pre><code>Campaign A｜Conversions（oCPC，事件=order_created / subscription_created）
+├── 广告组 1：毛巾 vs 一次性洁面巾（对比焦虑场景，预算 35%）
+├── 广告组 2：敏感肌/痘痘肌洁面流程（预算 35%）
+├── 广告组 3：旅行/健身房/宿舍场景（预算 20%）
+└── 广告组 4：订阅补货（预算 10%，落地页=订阅页）
+
+Campaign B｜Clicks（CPC $1.5–3）— 大促期冲量
+└── 黑五/节日礼盒，多件装页
+
+Campaign C｜商品 Feed 广告 — 全 SKU
+└── 注意：Feed 广告最低 100 SKU（gptadsai 披露的门槛），SKU 不足时
+    用 ads_metadata 自定义标签把变体（规格×包装）拆到 100+
+</code></pre>
+<h3>15.3 Context hints 写法示例</h3>
+<ul>
+<li><code>should I use a towel or disposable face towels for acne-prone skin</code></li>
+<li><code>gentle face cleansing routine for sensitive skin that stings easily</code></li>
+<li><code>best face towel for traveling light, carry-on skincare</code></li>
+<li><code>reusable vs disposable facial towels, which is more hygienic</code></li>
+<li><code>post-gym face cleansing without a sink</code></li>
+</ul>
+<p>⚠️ 个护特有的红线：<strong>不要写健康状况</strong>。参照护肤品牌指南——「治疗痤疮/湿疹」这类 hint 既可能落在不展示广告的健康对话里，又会被当作医疗声明导致拒审。写「acne-prone skin（易痘肌）」这类肤质描述是安全的，写「treat cystic acne（治疗囊肿性痘痘）」不行。</p>
+<h3>15.4 创意示例（多角度变体）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>标题（≤50 字符）</th>
+<th>描述（≤100 字符）</th>
+<th>角度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ditch Your Bathroom Towel</td>
+<td>毛巾重复用 3 天 = 细菌擦脸。一次性洁面巾，干湿两用，敏感肌友好。</td>
+<td>卫生焦虑</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sensitive Skin? Wash Without Worry</td>
+<td>无香精无荧光剂，湿水即用，痘痘肌也能天天用。</td>
+<td>肤质安全</td>
+</tr>
+<tr>
+<td>3</td>
+<td>60-Count From $12 · Never Run Out</td>
+<td>订阅立减 15%，自动补货到家，可随时取消。</td>
+<td>价格+订阅</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Gym → Commute → Clean</td>
+<td>免洗洗手级便携包装，出差旅行健身随包带。</td>
+<td>场景便携</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4-Pack Bundle, Ship Free</td>
+<td>按月配好全家用量，囤够 90 天。</td>
+<td>多件免运</td>
+</tr>
+</tbody>
+</table>
+<p>图片：真实使用场景（水龙头边、化妆台、旅行洗漱包）+ 干湿两用对比图；低客单品创意要突出「一包多少钱、能用多久」的价格锚。</p>
+<h3>15.5 预期指标与算账模型（关键差异）</h3>
+<p>低客单的核心是<strong>把 CAC 算进订阅生命周期</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>预期区间</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTR</td>
+<td>0.8–1.5%</td>
+<td>个护大盘 ~1.3%（Tru Commerce 自有投放）；行业 0.98% 中位</td>
+</tr>
+<tr>
+<td>CPC</td>
+<td>$2–3.5</td>
+<td>Nexad 报告 DTC 品类 $2.0–3.5</td>
+</tr>
+<tr>
+<td>会话→购买</td>
+<td>2–4%</td>
+<td>Adobe AI 引荐 +60% 转化加成后的保守值</td>
+</tr>
+<tr>
+<td>首单获客成本</td>
+<td>$25–45</td>
+<td>Food &amp; Beverage 案例线 $33.33</td>
+</tr>
+<tr>
+<td>订阅 LTV</td>
+<td>首单 2.5–4 倍</td>
+<td>订阅制是本品类能否盈利的胜负手</td>
+</tr>
+</tbody>
+</table>
+<p><strong>算平账示例</strong>：CPC $3 × 会话购买率 3% = 首单获客 $100？不——若落地页把 60 抽 $12 单件引导成 $12×3 + 订阅（首单 $36+），CAC 分摊后 $30–40 可达。<strong>落地页首屏必须主打多件装/订阅，而不是单品。</strong></p>
+<h3>15.6 与表带业务的关键差异对比</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Apple Watch 表带</th>
+<th>一次性洗脸巾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客单结构</td>
+<td>$26–159，可拉双件捆绑</td>
+<td>$10–25，必须订阅/多件</td>
+</tr>
+<tr>
+<td>决策周期</td>
+<td>数天研究对比</td>
+<td>冲动型，当日决策</td>
+</tr>
+<tr>
+<td>目标出价</td>
+<td>Target CPA $60–75</td>
+<td>Target CPA $25–40</td>
+</tr>
+<tr>
+<td>竞争密度</td>
+<td>低（刚起步）</td>
+<td>中高（119 家在投）</td>
+</tr>
+<tr>
+<td>转化事件</td>
+<td>order_created</td>
+<td>order + subscription 双事件</td>
+</tr>
+<tr>
+<td>预算节奏</td>
+<td>耐心养 6 个月复购</td>
+<td>快进快出，大促集中</td>
+</tr>
+<tr>
+<td>市场顺序</td>
+<td>美国→德/日（低竞争蓝海）</td>
+<td>先美国跑通，暂不扩散</td>
+</tr>
+<tr>
+<td>风险点</td>
+<td>付费用户看不到广告（B 端无关，影响小）</td>
+<td>CPC 稍高就亏，健康声明红线</td>
+</tr>
+</tbody>
+</table>
+<h3>15.7 低客单品类的省钱要诀</h3>
+<ol>
+<li><strong>Feed 广告优先</strong>：官方口径「Feed 广告是我们项目里表现最强的广告之一」，且省去逐条写创意； rejected feed 项无法申诉，声明用语先自查再上传。</li>
+<li><strong>SKU 集中</strong>：70–85% 预算压在 1–2 个主推规格（如 60 抽×4 包），别把预算摊到全部变体。</li>
+<li><strong>出价保守起步</strong>：10 个 Shopify 客户实测——第一周高出底价 30% 抢量的，30 天表现一致更差；跟着系统默认/建议出价让模型学习。</li>
+<li><strong>冷备素材</strong>：个护广告审核对声明敏感，改动即重审；按月提前备好过审素材池。</li>
+<li><strong>别指望走量</strong>：低客单在 ChatGPT 里买的是「新客 + 订阅入口」，量级天花板明显低于 Meta——把 ChatGPT 定位为第二增量渠道，而非主力。</li>
+</ol>
+<hr />
+<p><em>示例两章中的具体数字均为基于公开案例的推演预期，实际投放请以自己账户前 30 天数据为准。</em></p>
+<hr />
+<div class="part"><div class="part-label">Part Ⅵ</div><div class="part-name">进阶、合规与格局</div></div>
+<h2 id="ch-第十六章-广告漏斗-按漏斗层级设计-chatgpt-ads">第十六章 广告漏斗：按漏斗层级设计 ChatGPT Ads</h2>
+
+<h3>16.1 ChatGPT 独特的「漏斗折叠」现象</h3>
+<p>传统漏斗是「认知 → 兴趣 → 考虑 → 转化」层层往下走，但 ChatGPT 把它折叠进了<strong>同一次对话</strong>：用户从「第一次露营带什么」问到「两人帐篷推荐」再到「$200 以内哪个牌子好」，可能在 10 分钟内走完全漏斗。因此 ChatGPT Ads 的漏斗设计不是「分层投不同渠道」，而是<strong>按对话深度分层</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>对话阶段</th>
+<th>用户在说什么</th>
+<th>你的应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>探索期</td>
+<td>「怎么选」「什么是X」</td>
+<td>广告做铺垫，给科普型落地页，冲曝光（CPM）</td>
+</tr>
+<tr>
+<td>比较期</td>
+<td>「X vs Y」「best X for Y」</td>
+<td><strong>最高意图时刻</strong>：专用对比广告组+对比表落地页</td>
+</tr>
+<tr>
+<td>决策期</td>
+<td>「$XX预算哪个好」「哪里买」</td>
+<td>转化优化 campaign，直落产品页/促销页</td>
+</tr>
+<tr>
+<td>售后期</td>
+<td>「怎么用」「补货」</td>
+<td>订阅/补货 campaign（include 现有客户）</td>
+</tr>
+</tbody>
+</table>
+<p>Google 官方数据佐证比较期价值：AI Mode 里以「which」开头的选择类查询增速比整体快 40%。「which one should I buy」是全漏斗意图最高的时刻，而绝大多数广告主把它留给了自然回答。</p>
+<h3>16.2 漏斗层 × campaign 目标映射</h3>
+<pre><code>上层漏斗（认知/发现）
+  → Views (CPM)：冲曝光，测 context hints 的对话覆盖面
+  → 广告组按场景主题分；落地页用内容页/合集页
+
+中层漏斗（比较/考虑）
+  → Clicks (CPC $3–5)：引流对比页
+  → 「X vs Y」「best X for Y」「alternative to X」专用广告组
+  → 落地页必须有对比表、价格、差异化理由
+
+下层漏斗（转化）
+  → Conversions (oCPC，事件=order/lead/trial)
+  → 需 Pixel+CAPI 跑顺；VistaPrint 实测转化优化比点击优化
+    单均成本降约 90%、ROAS 5.9x
+
+存量运营（复购/增值）
+  → 自定义受众 include 现有客户 → 补货/升级/Win-back campaign
+  → 或 exclude 现有客户 → 纯拉新 campaign（见第十七章）
+</code></pre>
+<h3>16.3 「买场景」漏斗框架（What / Who / When）</h3>
+<p>主流打法共识（Lapis 12 策略之首）：<strong>买「买家处境」，不买关键词</strong>。每个处境 = 谁 + 问题 + 触发点 + 约束条件。</p>
+<ul>
+<li>❌ 类目词：「expense software（费用软件）」</li>
+<li>✅ 处境：「一家 60 人的公司，月结要花两周，第一次审计前」</li>
+</ul>
+<p>操作步骤：</p>
+<ol>
+<li>从销售通话、客服工单、买家提问里收集 3–5 个核心处境；</li>
+<li>每个处境一个广告组，context hints 按 What（产品是什么）/ Who（给谁用）/ When（什么时候有用）三段式写；</li>
+<li>每个处境出 8–12 条不同角度的创意；</li>
+<li>每个广告组落到「接完 ChatGPT 那个答案」的落地页——用户看完 AI 的回答后你的页面要回答下一个问题；</li>
+<li>优先处境单独开 campaign（平台会把预算倾斜给 CTR 高的广告组，混投会饿死其他测试组）。</li>
+</ol>
+<h3>16.4 落地页 = 广告的一部分</h3>
+<p>OpenAI 官方把落地页列为投放信号之一。设计要点：</p>
+<ul>
+<li>移动优先：欧洲实测 <strong>96% 的点击来自移动端</strong>——落地页必须在手机上完成「回答问题→成交」；</li>
+<li>对比型对话 → 落对比表页；场景型对话 → 落场景合集页；型号型对话 → 落产品详情页；</li>
+<li>价格、库存、配送、退换信息放在购买动作附近；</li>
+<li>全链路保留 <code>oppref</code> + UTM，页面刷新不重复触发购买事件。</li>
+</ul>
+<hr />
+<h2 id="ch-第十七章-进阶定向与投放技巧">第十七章 进阶定向与投放技巧</h2>
+
+<h3>17.1 自定义受众：三种用法（2026-09 规则更新后）</h3>
+<p>上传邮箱/电话/GAID（明文或 SHA-256 哈希）的客户名单（UTF-8 CSV/TXT，≤500MB，可超 500 万成员），三种用法：</p>
+<table>
+<thead>
+<tr>
+<th>用法</th>
+<th>层级</th>
+<th>门槛</th>
+<th>经典用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inclusion（包含）</td>
+<td>Campaign</td>
+<td>≥2.5 万匹配用户（建议 10 万+）</td>
+<td>复购/Win-back 专投</td>
+</tr>
+<tr>
+<td>Exclusion（排除）</td>
+<td>Campaign</td>
+<td><strong>无门槛</strong></td>
+<td>拉新 campaign 排除现有买家/退款户/员工</td>
+</tr>
+<tr>
+<td>竞价系数（Bid multiplier 0.1x–10x）</td>
+<td>Ad group</td>
+<td>≥2.5 万匹配用户</td>
+<td>对高价值人群加价竞价</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最高效的第一步往往是「排除」而非「定向」</strong>：把现有买家名单作为 exclusion 挂到所有拉新 campaign 上，一次配置、长期受益（Grayvault 实操经验）。建议建一组长期维护的抑制名单：现有客户、退款客户、流失风险、员工——每周增量更新、每月全量替换。</p>
+<p>⚠️ 现实约束：AirOps 用 2 万人的 B2B 名单做 inclusion，<strong>始终没有起量</strong>——匹配用户数才是门槛，名单大≠匹配多。另外 EEA/瑞士市场暂不建议用自定义受众。</p>
+<h3>17.2 负向短语（Negative Phrases）</h3>
+<p>部分合格广告主可用：排除与品牌政策冲突的特定展示语境。注意它不同于关键词否定——只能窄化投放排除，不能当关键词管理用。</p>
+<h3>17.3 投放技巧清单（来自多agency实测）</h3>
+<p><strong>结构与测试</strong></p>
+<ol>
+<li>A/B 测试用<strong>独立 campaign</strong>做，不要用同一 campaign 下的广告组——预算会全部流向 CTR 高的一侧，测试另一侧被饿死（Graphite）。</li>
+<li>批量上传的坑：<strong>CSV 更新是整体替换 context hints</strong>——给有 20 条 hint 的广告组上传 3 条，就只剩 3 条。</li>
+<li>广告常出现在<strong>第二轮对话</strong>而非首轮（AirOps 观察），session 内一个品牌最多出现一次——所以 context hints 要覆盖追问的表达方式，别只覆盖第一问。</li>
+</ol>
+<p><strong>出价与预算</strong></p>
+<ol start="4">
+<li>按单位经济学出价，别按官方建议：官方建议 $3–5，但 Graphite 的 B2B 实测真实意图点击要 $15–20（与 Google/Bing 搜索持平），月预算按 $5–10K 规划。</li>
+<li><strong>加价买不到量</strong>（装修公司案例）：最贵周 CPC $10.94 与便宜周拿到同样多的日点击——本地市场日对话量就是天花板，加价只是加单价。放量靠增加对话覆盖面（hints/变体），不靠加价。</li>
+<li>新账户可能只能投注册国本土市场，随账户历史积累解锁更多国家——计划别排太满。</li>
+</ol>
+<p><strong>测量与风控</strong></p>
+<ol start="7">
+<li>平台和 CRM 会打架：ChatGPT 与 HubSpot 报的转化数一样、但归到不同 campaign（AirOps）——以 CRM 内带 UTM 的记录做仲裁。</li>
+<li>排除竞对与同行的点击：给广告加 UTM 后按 IP/行为特征识别「同行调研点击」，必要时在 CRM 打标剔除。</li>
+<li>别把不同事件混着算 ROAS：内容浏览和订单是两类转化，混算会虚高（欧洲配件案例教训）。</li>
+<li>开户/审核无 SLA、人工进行——<strong>提前数周启动入驻</strong>，别卡着大促日期开账户。</li>
+</ol>
+<hr />
+<h2 id="ch-第十八章-案例库-按品类与投放对象分类">第十八章 案例库：按品类与投放对象分类</h2>
+
+<h3>18.1 零售/电商（含官方在册品牌）</h3>
+<table>
+<thead>
+<tr>
+<th>品牌/案例</th>
+<th>品类</th>
+<th>核心结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VistaPrint（官方）</td>
+<td>定制印刷</td>
+<td>转化优化 campaign ROAS <strong>5.9x</strong>，单均归因成本比前一版点击 campaign 低约 90%，多数转化是新客</td>
+</tr>
+<tr>
+<td>Newegg（官方）</td>
+<td>3C 电商</td>
+<td>常青 campaign 28 天 3x；大促两周 <strong>7x</strong>；「常青 + 季节性」双轨策略</td>
+</tr>
+<tr>
+<td>AFA Stores（Quartile）</td>
+<td>家具家居（5 万 SKU）</td>
+<td>60 天 4.7x ROAS，ChatGPT 直接流量订单 +112%</td>
+</tr>
+<tr>
+<td>欧洲配件电商（PromptMarketing）</td>
+<td>配件（4 国）</td>
+<td>25 天 3.0x，CPC €0.44，96% 移动端点击</td>
+</tr>
+<tr>
+<td>Portland Leather（官方）</td>
+<td>皮具</td>
+<td>93% 访客为新访客（Triple Whale 口径）</td>
+</tr>
+<tr>
+<td>10 家 Shopify 店 90 天</td>
+<td>多品类</td>
+<td>平均 4.8x ROAS vs Google Shopping 3.4x；SKU 集中 + 重写描述是两大杠杆</td>
+</tr>
+</tbody>
+</table>
+<h3>18.2 B2B / SaaS</h3>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>核心结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 家 B2B SaaS（WKND）</td>
+<td>110+ 合格线索，CPL 比 Google 低 60%，CPC ~$7</td>
+</tr>
+<tr>
+<td>Toronto 代理 3 客户（InterTeam）</td>
+<td>150+ 合格线索，CPL 约为 Google 一半，CPC ~$5；覆盖 AI/税务/采购/项目管理 SaaS，客单 $3K–$50K+</td>
+</tr>
+<tr>
+<td>开发者工具（WKND）</td>
+<td>~1.8x ROAS（$15K 测试组回 $27K）；打法=围绕开发者正在解决的技术问题建 campaign</td>
+</tr>
+<tr>
+<td>B2B 反例（Search Engine Journal）</td>
+<td>$7,000 CAD、CPC $9.29，反查 146 家公司只有 5 家符合 ICP——B2B 必须做线索质量验证</td>
+</tr>
+</tbody>
+</table>
+<h3>18.3 本地服务 / 高客单服务</h3>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>核心结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旧金山律所（WKND）</td>
+<td>CPL $105.11，比 Google 低 58%；114 线索/47 天</td>
+</tr>
+<tr>
+<td>东海岸装修公司（Verity）</td>
+<td>首月 $1,296 → 1 个 $65,000 设计合同（服务端追踪到单条广告）；CTR 1.35% 接近美国均值两倍；<strong>加价不增量、预算只用到 43%</strong>——本地市场受对话量天花板约束</td>
+</tr>
+<tr>
+<td>版权务（Distl，澳洲）</td>
+<td>$2,250 → 4 条电话询盘；结论：买曝光和流量很好，别按 CPA 渠道考核</td>
+</tr>
+</tbody>
+</table>
+<h3>18.4 美妆个护（在投品牌观察）</h3>
+<p>广告库监测：美妆个护 119 家广告主、416 条在投广告。代表品牌 Bareminerals、iHerb、Naturium、SkinCeuticals、Good Molecules、Caudalie；常见触发对话为「成分对比」「平价替代」「肤质流程」。Interparfums（Criteo 代投）广告触发时总可见度 +45.5%。要点：成分/肌肤类型对话是主战场；医疗声明类目仅限美国且逐案审批。</p>
+<h3>18.5 钟表/时尚配饰（在投品牌观察）</h3>
+<p>IWC、The 1916 Company（劳力士二手）、Neiman Marcus、Vaerwatches、GOVX 等在投。触发对话示例：「fossil vs michael kors 哪个耐用」「怎么辨别假劳力士」「apple watch vs 机械表更显职业」——<strong>品牌用广告拦截「选购教育」对话</strong>，而非只守品牌词。</p>
+<h3>18.6 跨案例提炼的四条规律</h3>
+<ol>
+<li><strong>转化优化 &gt; 点击优化</strong>（前提是 Pixel+CAPI 跑顺）：VistaPrint 90% 成本差、官方中位 CPA −44%。</li>
+<li><strong>新客占比异常高</strong>（80–93%）：全渠道最高，定位就是拉新渠道。</li>
+<li><strong>本地/低频服务有对话量天花板</strong>：预算花不完、加价不增量，考核口径要换成「曝光+到店」，或用服务端追踪拉长归因（装修公司 $65K 合同的启示）。</li>
+<li><strong>「常青 + 季节性」双轨</strong>（Newegg 模式）：平时 3x，大促窗口集中放量冲 7x——适合所有有黑五/节日节点的电商。</li>
+</ol>
+<h2 id="ch-第十九章-新广告形态深挖">第十九章 新广告形态深挖：Sponsored Agents、视觉广告与 Feed</h2>
+<h3>19.1 品牌在 ChatGPT 里的五扇门</h3>
+<p>2026 年 9 月 OpenAI「Reimagining advertising with AI」发布后，品牌在 ChatGPT 内的触点已形成五条路径，差别在于「谁打开这扇门」：</p>
+<table>
+<thead>
+<tr><th>触点</th><th>谁触发</th><th>品牌可控内容</th><th>状态</th></tr>
+</thead>
+<tbody>
+<tr><td>自然回答</td><td>ChatGPT 自主判断</td><td>无法直接控制（靠网络内容 + Business Hub 资料声明）</td><td>全量</td></tr>
+<tr><td>免费 Business Agent</td><td>用户（ChatGPT 展示已声明业务时）</td><td>Agent 配置、商品 Feed、业务信息</td><td>2026-11-10 起 Beta</td></tr>
+<tr><td>插件/App</td><td>用户主动调用</td><td>功能与数据</td><td>Custom GPTs 于 2026-12-11 退役，转向插件</td></tr>
+<tr><td>网站工具</td><td>ChatGPT 桌面浏览器访问页面时</td><td>页面暴露的工具</td><td>2026-08-31 公告</td></tr>
+<tr><td>Sponsored Agent</td><td>用户点击广告后选择「Start chat」</td><td>Agent 配置与内容（经广告推广）</td><td>美国限量 alpha → 向合格广告主滚动开放</td></tr>
+</tbody>
+</table>
+<h3>19.2 Sponsored Business Agents 机制详解</h3>
+<p>用户点击广告后可「Start chat」（与品牌 Agent 对话）或「Visit site」（直达网站）。关键细节：</p>
+<ul>
+<li><strong>Agent 由广告主在 Agent builder 里写出来</strong>：两个文本字段——Business info（卖什么、给谁、在哪可用）+ Guidelines（语气、何时追问、无法回答时怎么办）。Ads Manager 插件可从官网/FAQ 自动起草。</li>
+<li><strong>只解释、不交易</strong>：Agent 不能完成购买、预订或查单，这些步骤回到广告主网站完成。</li>
+<li><strong>投放条件</strong>：只能挂在 Conversions（转化优化）campaign 上，并在设置里开启 Enable agent chats；不能自带 Agent、不能跑自家插件；Business Hub 与 Ads Manager 的 Agent 暂不同步。</li>
+<li><strong>数据</strong>：广告主能看到对话模式洞察，但永远看不到单条对话内容。</li>
+<li><strong>零售商加餐</strong>：可关联商品 Feed，Agent 能做目录内推荐。</li>
+</ul>
+<blockquote><p>对这个形态的解读：广告主写下的产品/政策细节成为了广告素材本身——「产品页的工作被搬进了广告 campaign」，保持这些文字更新也成为日常投放工作。</p></blockquote>
+<h3>19.3 更大的图景：广告漏斗正在被重写</h3>
+<p>Sponsored Agents 代表的方向：广告从「点击到网站」走向「直接与品牌 AI 对话」。以旅游保险为例——用户问「去日本五天该买哪种旅游保险？」，看到保险公司广告后不再先进满是条款的落地页，而是直接开品牌 Agent 问：「我 40 岁去大阪五天，要保班机延误和医疗，哪个适合我？」Agent 解答后再引导下一步转换。</p>
+<p>如果这个模式成熟，广告漏斗会从「广告 → 落地页 → 找信息 → 填表/购买」变成「<strong>需求 → 广告 → AI 对话 → 解答 → 转换</strong>」——AI 不只是新的媒体入口，开始进入广告转换流程本身。</p>
+<h3>19.3 商品 Feed 深挖</h3>
+<ul>
+<li><strong>官方定调</strong>：「Feed 广告是我们项目迄今表现最强的广告之一」。</li>
+<li><strong>三种导入方式</strong>：CSV/TXT 手动上传（适合起步）、Hosted URL（稳定 HTTPS 地址，推荐）、SFTP（自动化团队）；<strong>条目 2 周后过期</strong>，所以务必用后两种保持更新。</li>
+<li><strong>产品卡内容</strong>：商品图、标题、星级、价格/促销价、品牌；2026-08 起系统可自动展示<strong>单品卡或同卖家多品轮播</strong>（轮播内单品展示点击有报告但不计费）。</li>
+<li><strong>重要限制</strong>：Beta 期 Feed 商品只出现在广告位、不进自然回答；Feed 定向只能到国家级；被拒条目无法通过客服申诉——先修声明用语再上传。</li>
+<li><strong>一举两得</strong>：自然购物结果走 Shopify Catalog，广告走 Ads Feed——<strong>修一次 Feed 数据质量，两边同时受益</strong>。</li>
+</ul>
+<h3>19.4 其他动态</h3>
+<ul>
+<li><strong>视觉广告</strong>：用户在 ChatGPT 里生成图片时插入带赞助标识的图片广告，2026-10 底美国开测，适合时尚/家居/旅游等视觉品类。</li>
+<li><strong>AI 创意默认开启</strong>：2026-10 底起 creative enhancements 默认打开（系统可改写、翻译、缩放广告），不想要要手动关闭。</li>
+<li><strong>集成扩展</strong>：HubSpot（首个 CRM 合作伙伴）与 Shopify（首个电商合作伙伴）可直连创建和追踪广告。</li>
+</ul>
+<h2 id="ch-第二十章-ai-广告平台格局与市场动态">第二十章 AI 广告平台格局与市场动态</h2>
+<h3>20.1 五大 AI 助手的广告现状（2026-11）</h3>
+<table>
+<thead>
+<tr><th>平台</th><th>状态</th><th>购买方式</th><th>要点</th></tr>
+</thead>
+<tbody>
+<tr><td>ChatGPT</td><td>✅ 89 国自助</td><td>独立 Ads Manager</td><td>唯一需要新建账户的 AI 广告平台；$0.89/Visit（对比 Google 搜索 $2.45）</td></tr>
+<tr><td>Google AI Mode / AIO</td><td>✅ 12+ 国</td><td>现有 Search/PMax/Shopping campaign 自动参与</td><td>无法单独开关 AI 位广告；美国每查询平均 6.0 条广告</td></tr>
+<tr><td>Microsoft Copilot</td><td>✅</td><td>现有 Microsoft Advertising 资产</td><td>B2B/专业服务适配；回答下方广告块</td></tr>
+<tr><td>Perplexity</td><td>❌ 2026-02 起退出</td><td>无</td><td>官方称广告会让用户怀疑答案；只剩自然引用一条路</td></tr>
+<tr><td>Gemini App / Meta AI / Claude</td><td>❌ 无广告</td><td>—</td><td>Claude 公开承诺保持无广告；Meta AI 只用聊天做站外个性化</td></tr>
+</tbody>
+</table>
+<h3>20.2 广告密度与品类开放度（Adthena 2026 Q3 报告）</h3>
+<ul>
+<li>美国带 AI Overview 的搜索中<strong>展示广告的比例从 38% 涨到 60%</strong>（2026-07 → 09）；60% 以上广告落在 1–2 个词的短查询上。</li>
+<li>ChatGPT 每条带广告回答的广告数：7 月 1.8 → 8 月 4.3（多广告格式测试）→ 9 月回落到 2.6；Google AI Mode 为 6.0 条/查询，是 ChatGPT 的 2.6 倍。</li>
+<li>欧洲差异巨大：英国 96% 查询带广告，德国/法国仅 64%/70%——<strong>德国法国是欧洲最后的低竞争窗口</strong>。</li>
+<li>受监管品类在放开：美国 Legal 类查询 94% 带广告；Pharma 从 0 涨到 8.1%；Banking 仍是空白。</li>
+</ul>
+<h3>20.3 对广告主的三个判断</h3>
+<ol>
+<li><strong>先发优势只在 ChatGPT</strong>：Google AI 位广告自动跟随现有 campaign，无从抢跑；Copilot 适合 B2B；ChatGPT 是唯一能靠主动建户赢得早期红利的平台（Windridge 结论：当前「对服务企业来说最被低估的注意力」）。</li>
+<li><strong>付费与自然永远并行</strong>：所有平台都强调广告不改答案——答案里说什么是自然层面（GEO）的事，付费买不到，两者是互补而非替代。</li>
+<li><strong>信任是整个模式的赌注</strong>：Ipsos 调研显示 63% 的美国成年人认为「AI 回答中出现广告会降低他们对结果的信任」——OpenAI 的应对是把广告放在答案下方（而非答案内部）并明确标注。对广告主的启示：<strong>广告内容越「像有帮助的回答」、越不骚扰，越符合这个渠道的生存逻辑</strong>。</li>
+<li><strong>素材策略不能跨平台复用</strong>：离答案越近的平台（Google 新格式），素材越由平台 AI 基于产品数据生成；ChatGPT/Copilot 广告在答案之外，素材控制权在广告主手里——<strong>ChatGPT 上「写好标题 + 写对 context hints」是决定性动作</strong>。</li>
+</ol>
+<h2 id="ch-第二十一章-合规政策与账户审核">第二十一章 合规政策与账户审核</h2>
+<h3>21.1 三级审核体系</h3>
+<p>OpenAI 对广告体验做三层审核，很多商家只预期到了第二层：</p>
+<ol>
+<li><strong>广告主层</strong>：开户时评估业务真实性、所有权与关联关系、欺诈/滥用风险信号——<strong>「有营业执照不等于每个广告类目都合格」</strong>；主业落在受限类目（如医疗、武器）的账户可能整体不可投。</li>
+<li><strong>素材与落地页层</strong>：标题、文案、图片、落地页逐一审；无法被系统抓取评估的落地页不能投放（别屏蔽 OAI 爬虫）。</li>
+<li><strong>展示层</strong>：已过审的广告只出现在符合投放政策的对话旁——敏感话题（心理健康、情绪依赖、政治、自残、赌博烟草等）永不展示；<strong>政治广告完全禁止</strong>。</li>
+</ol>
+<h3>21.2 账户审核的关键事实</h3>
+<ul>
+<li>账户验证、账户批准、广告审核、广告投放是<strong>四项独立检查</strong>——过一项不代表其他项已过。</li>
+<li>部分账户可先投放，<strong>花费达到阈值后才触发商业验证</strong>；验证进行中最长需 7 个工作日。</li>
+<li>新账户初期可能只投注册国本土市场（信任积累后解锁更多国家）。</li>
+<li>账户数量上限：归属 10 个及以上广告账户后不能再自助创建（受邀加入不受限）。</li>
+</ul>
+<h3>21.3 品类红绿灯（高度监管类目示例）</h3>
+<table>
+<thead>
+<tr><th>类目</th><th>美国</th><th>其他国家</th></tr>
+</thead>
+<tbody>
+<tr><td>健康软件与基础设施</td><td>允许</td><td>允许</td></tr>
+<tr><td>膳食补充剂</td><td>允许</td><td>不允许</td></tr>
+<tr><td>疾病认知、轻医美、消费级医疗设备</td><td>允许</td><td>不允许</td></tr>
+<tr><td>远程医疗、处方药、网上药房</td><td>不允许</td><td>不允许</td></tr>
+<tr><td>医保、医院、医疗检测</td><td>仅限批准广告主</td><td>不允许</td></tr>
+</tbody>
+</table>
+<p>Wellness 声明红线：不得宣传无医学/监管框架支撑的健康声明（减肥药、排毒、夸大功效的补剂）；无医疗声明的通用健身、大众渠道营养品可以投。<strong>对洗脸巾类业务的启示</strong>：只写肤质与使用场景，不写治疗功效——与第十五章 context hints 红线一致。</p>
+<h3>21.4 被拒与申诉路径</h3>
+<ol>
+<li>看 Ads Manager 拒登信息 → 修改后用 <strong>Appeal / Request Review</strong>（最快路径）；</li>
+<li>找不到申诉入口或申诉超 7 天无果 → 邮件 ads-support@openai.com（附广告账户 ID + 问题类别）；</li>
+<li>商业验证失败 → 核对账户、广告、落地页与业务实体一致性后重新提交。</li>
+</ol>
+<h2 id="ch-第二十二章-预算节奏与季节性投放">第二十二章 预算节奏与季节性投放</h2>
+<h3>22.1 预算规则（官方机制）</h3>
+<ul>
+<li><strong>日预算是七日均值</strong>：单日最多花 2 倍日预算，一周最多 7 倍——大促当天可能跑得很猛，也可能某天很慢。</li>
+<li><strong>预算周为周日到周六</strong>（按账户时区）：黑五和周日小企业日是一个预算周的最后两天，网络星期一已在下一个预算周——<strong>未花完的预算不跨周结转</strong>。</li>
+<li>campaign 总预算无结束日期时按 60 天匀速——<strong>短促活动必须设结束日期</strong>。</li>
+<li>日预算 vs 总预算的选择在 campaign 创建后<strong>不可更改</strong>；目标、转化事件同样不可逆——大促活动建议新建而非改旧。</li>
+<li>账户级花费上限只是保险丝，不是节奏工具：OpenAI 明确「不在 campaign 之间分配或调控投放节奏」；自助刷卡账户无此功能。</li>
+<li><strong>暂停不是即时的</strong>：暂停后广告可能继续展示最长 24 小时，期间花费照计。</li>
+</ul>
+<h3>22.2 大促（BFCM）时间线打法</h3>
+<table>
+<thead>
+<tr><th>时间</th><th>动作</th></tr>
+</thead>
+<tbody>
+<tr><td>10 月底前</td><td>Pixel+CAPI 跑通并验证测试订单；开户/品牌审核留足时间（新账户还要过品牌审查）</td></tr>
+<tr><td>11 月第一周</td><td>启动 2–3 周热身 campaign；Feed 同步好 Compare-at 价与自动折扣</td></tr>
+<tr><td>11 月第 4–5 周</td><td>提预算（日预算为七日均值，感恩节当天提可能在黑五才生效）；结构冻结在感恩节前约一周</td></tr>
+<tr><td>大促期间</td><td>每天看 ROAS（按折后收入算）；同日决策只依赖展示/点击/CTR（花费延迟 7–8 小时、转化延迟 24–48 小时）</td></tr>
+</tbody>
+</table>
+<h3>22.3 预算怎么定</h3>
+<ul>
+<li>美国最低 $25/天（欧元/英镑区约 15）；黑五测试建议 ≥$50/天——$3–5 CPC 下每天约 10–17 次点击，两周才有判断价值。</li>
+<li>多机构共识：把 ChatGPT 当<strong>搜索预算的 5–10% 测试款</strong>，大促营收主力仍放在 Meta/Google/邮件；设定为「哪怕零 sales 也愿意花掉」的固定测试额。</li>
+<li>换新卡注意：临时预授权可能挂账 8 天以上，不是实际扣费。</li>
+<li>新户福利：ads.openai.com 有「花 $500 送 $500 广告金」活动，注意有效期与适用条件。</li>
+</ul>
+<div class="insight"><div class="insight-title">💡 Part Ⅵ 补充洞察（2026-12 更新）</div>
+<ul>
+<li><strong>品牌层测量</strong>：OpenAI 已接入 Kantar 与 Cint 做品牌共鸣度测试（brand resonance）——预算大的品牌可以把「ChatGPT 是否提升了品牌认知」也纳入考核，而不只看转化。</li>
+<li><strong>创意自动化默认开启</strong>：2026-10 底起 creative enhancements 默认改写/翻译/缩放广告，品牌调性管控严格的企业记得去设置里检查开关。</li>
+<li><strong>增量实验是终局答案</strong>：CPO、ROAS 都回答不了「因果」；Haus / Measured / WorkMagic 的地理实验（geo lift test）是判断「这钱有没有真带来增量」的金标准，预算上量后应尽早安排一轮。</li>
+<li><strong>整体格局一句话</strong>：AI 广告已从「要不要试」进入「怎么系统化运营」阶段——衡量基建（Pixel+CAPI+伙伴）决定你能拿到多便宜的自动化出价，越早接好越早进入正循环。</li>
+</ul>
+</div>
+<h2 id="ch-第二十三章-context-hints-官方写作指南与-api-细节">第二十三章 Context Hints 官方写作指南与 API 细节</h2>
+<h3>23.1 官方三段式公式（What / Who / When）</h3>
+<p>OpenAI 帮助中心的完整写作框架——自问「关于产品、它帮助谁、什么时候有用，还有什么需要系统知道的？」：</p>
+<table>
+<thead>
+<tr><th>维度</th><th>写什么</th></tr>
+</thead>
+<tbody>
+<tr><td>What</td><td>产品特性、服务内容、价格、可售性、服务区域</td></tr>
+<tr><td>Who</td><td>客户需求、偏好、所处状况</td></tr>
+<tr><td>When</td><td>你的产品有用的情境或决策时刻</td></tr>
+</tbody>
+</table>
+<p>核心指令：<strong>「写一条清晰、自然的短语，聚焦一个想法，而不是一堆互不相关的关键词」</strong>——每条 hint 不必覆盖全部三要素。四条好 hint 的标准：<strong>Additional（补充广告/落地页之外的信息）、Specific（具体）、Relevant（真实关联）、Accurate（准确，且随价格/库存/促销变化及时更新）</strong>。官方点睛：落地页已有的细节仍然值得写进 hint，只要它把「功能」和「客户需要」连了起来——如「炎热天气训练用的透气跑鞋」解释了透气为什么重要。</p>
+<h3>23.2 官方示例库</h3>
+<table>
+<thead>
+<tr><th>业务</th><th>示例 context hint</th></tr>
+</thead>
+<tbody>
+<tr><td>跑鞋</td><td>Cushioned everyday running shoes for beginners training for their first 5K（为备战首个 5K 的新手准备的缓震日常跑鞋）</td></tr>
+<tr><td>本地水管工</td><td>After-hours residential plumbing in [城市]，上门服务费 $89（含价格！），适合紧急维修</td></tr>
+<tr><td>会计软件</td><td>Bookkeeping software for growing retailers that need to reconcile online and in-store sales（需要核对线上线下销售的成长型零售商）</td></tr>
+<tr><td>拓展用例</td><td>支撑型运动鞋 → 也可写给「长时间站立工作的人」，前提是产品真的支持该用例</td></tr>
+</tbody>
+</table>
+<p>反例对照（开发者文档版）：`Shoes` → `Lightweight trail running shoes for rocky terrain`；`Outdoors` → `Water-resistant footwear for wet-weather hiking`；<strong>「加州客户」不是 hint——地理位置请用定向控件，hint 只描述用例</strong>。</p>
+<h3>23.3 开发者文档里的四个关键机制</h3>
+<ol>
+<li><strong>上限 2000 条/广告组</strong>——但它是天花板不是 KPI：按「补充、具体、真实、准确」的标准，绝大多数广告主写不满 2000 条诚实的短语。</li>
+<li><strong>更新即整体替换</strong>：API 提交 context_hints 会替换整个列表——加一条要取回现有列表、追加后再提交完整清单；空数组 = 清空；省略字段 = 不变。批量 CSV 同理。</li>
+<li><strong>hint 是范围描述，不是排除器</strong>：可以描述广告组推广哪些产品（澄清产品范围），但不能用来排除特定人群或对话。</li>
+<li><strong>oCPC 的出价字段语义</strong>：转化优化 campaign 的 billing_event_type 填 click，但 max_bid_micros 传的是 <strong>CPA 出价</strong>（如 $100 CPA = 100000000 micros）；$60 CPM 则是 60000。商品 Feed 的 oCPC 广告组自动继承 campaign 的 Feed。</li>
+</ol>
+<h3>23.4 广告组结构的正确拆法</h3>
+<p>拆分逻辑与 Google Ads 同源但换了对象：Google 里拆广告组是为了「关键词-文案-落地页」一致；ChatGPT 里拆是为了「<strong>hints 与创意共同描述同一个连贯的 offer</strong>」。失败模式也一致：一个广告组的 hints 同时横跨跑鞋和登山鞋，两边都描述不准，广告也两边都不合适。紧急维修 vs 预防性维护就是官方给出的分拆范例。</p>
+<h2 id="ch-第二十四章-分市场表现与全球趋势">第二十四章 分市场表现与全球趋势（九国数据）</h2>
+<h3>24.1 九国 CTR 排名（Graphite × Similarweb，2026-09-16 累计）</h3>
+<table>
+<thead>
+<tr><th>市场</th><th>触达率①</th><th>累计 CTR</th><th>相对美国</th></tr>
+</thead>
+<tbody>
+<tr><td>🇧🇷 巴西</td><td>34.9%</td><td><strong>1.91%</strong>（第一）</td><td>2.6×</td></tr>
+<tr><td>🇲🇽 墨西哥</td><td>27.8%（最低）</td><td>1.55%</td><td>2.1×</td></tr>
+<tr><td>🇯🇵 日本</td><td>35.9%</td><td>1.53%</td><td>2.1×</td></tr>
+<tr><td>🇰🇷 韩国</td><td>32.9%</td><td>1.21%</td><td>1.7×</td></tr>
+<tr><td>🇨🇦 加拿大</td><td>42.9%</td><td>0.75%</td><td>1.0×</td></tr>
+<tr><td>🇬🇧 英国</td><td>45.7%（最高）</td><td>0.74%</td><td>1.0×</td></tr>
+<tr><td>🇺🇸 美国</td><td>43.4%</td><td>0.73%</td><td>基准</td></tr>
+<tr><td>🇦🇺 澳大利亚</td><td>43.3%</td><td>0.67%</td><td>0.9×</td></tr>
+<tr><td>🇳🇿 新西兰</td><td>40.9%</td><td>0.60%</td><td>0.8×</td></tr>
+</tbody>
+</table>
+<p>①触达率 = 9 月至少看过一次广告的合格用户占比。注意口径：此 CTR = 点击数 ÷ 含广告回复数，按市场全体广告主汇总，<strong>不是单场 campaign 的基准</strong>。</p>
+<h3>24.2 两个结构性发现</h3>
+<ol>
+<li><strong>触达与点击呈「倒序」</strong>：触达最高的五个英语市场恰恰 CTR 最低（挤在 0.60–0.75% 的窄带内），而巴西/墨西哥/日本/韩国 CTR 是美国的 1.7–2.6 倍。解读：英语市场广告供给多、用户已习惯；非英语市场广告还稀缺、新奇感驱动点击——<strong>非英语市场是点击效率蓝海，但窗口会随广告主涌入收窄</strong>。</li>
+<li><strong>全球 CTR 半年涨 112%</strong>：用户对广告的适应性在上升；且 <strong>51% 的广告展示落在对话的前三轮</strong>——开场就聊需求的人占比最高，context hints 应覆盖「开场提问」的表达方式。</li>
+</ol>
+<h3>24.3 日本市场的本地实测（2026-07 至 11）</h3>
+<p>日本广告公司 Digimarl 汇总国内公开的 8 份实测 + 自有数据：CPC 从 ¥50 到 ¥435 相差约 9 倍，CTR 0.44%–1.7% 相差约 4 倍；<strong>差异主要由出价设定与投放目的解释，而非行业</strong>；凡追到成果的报告，转化目的的单件成本都低于点击目的；但写了点击后行为的报告普遍显示「即看即走」（高跳出）——与第十八章 B2B 流量质量警示相互印证。</p>
+<h3>24.4 对你的启示</h3>
+<ul>
+<li><strong>EN/DE/JA 多语言站的排序</strong>：数据支持把日本市场优先级提前——CTR 1.53% 为美国 2.1 倍，且德/法属欧洲低竞争窗口（第 20.2 节）。</li>
+<li><strong>别照搬他国基准</strong>：市场级汇总 CTR 只作背景参照，自己 campaign 的前两周数据才是判断标准。</li>
+<li><strong>开场三轮定生死</strong>：既然一半展示落在对话前三轮，context hints 要多写「需求刚出现时的第一句问法」，而不是深度追问的变体。</li>
+</ul>
+<h2 id="ch-第二十五章-大白话实操问答手册">第二十五章 大白话实操问答手册</h2>
+<blockquote><p>本章不讲概念，只回答「到底怎么干」。每一条都能直接照做。</p></blockquote>
+<h3>25.1 操作类：手把手怎么点</h3>
+<p><strong>Q：从打开后台到广告上线，到底要点哪几步？</strong></p>
+<ol>
+<li>打开 ads.openai.com，用公司邮箱的 OpenAI 账号登录；</li>
+<li>左侧 Settings 里传品牌 logo（显示在广告上）→ Billing 里填付款方式 → 提交账户验证（最长 7 个工作日）；</li>
+<li>点 Create → Create campaign：先选目标（要曝光选 Views / 要点击选 Clicks / 要订单选 Conversions）→ 填日预算（美国最低 $25）→ 勾国家（要投美国必须明确勾上，光排除别国没用）；</li>
+<li>建广告组：定出价（新手直接用默认的智能出价）+ 写 context hints（大白话描述「什么样的问题该带我家的广告」）；</li>
+<li>建广告：标题 ≤50 字符（建议 16–24）、描述 ≤100 字符（建议 32–48）、传图（方图 1200×1200 最稳）、填落地页链接（后面加 UTM）；</li>
+<li>提交，等审核。状态显示 Not serving 就把鼠标悬上去看原因，多数能改完重交。</li>
+</ol>
+<p><strong>Q：不想一条条建，能不能批量？</strong> 能。Create → Upload bulk 下载 CSV 模板，三个 sheet 分别填 campaign、广告组、广告。三个坑：①三个表里的 campaign 名、广告组名必须<strong>一个字符不差</strong>；②context hints 要写成 JSON 数组格式 ["hint1","hint2"]；③提交的更新是<strong>整体替换</strong>——原来有 20 条 hint，你只传 3 条，就剩 3 条。</p>
+<p><strong>Q：图片用什么尺寸？</strong> 单图广告两种：方图（1:1，1200×1200，显示在文字旁边）或宽图（16:9，1200×675，横在大文字上面）。多图广告 4–6 张全用方图。图要简单、跟标题说的是一回事，别放抽象艺术图。</p>
+<h3>25.2 技巧类：照做就能少踩坑</h3>
+<ul>
+<li><strong>标题写「它能干嘛」，别写「我们很牛」</strong>。「49mm 钛合金表带，即装即用」好过「匠心之选」。</li>
+<li><strong>描述补充标题没说的</strong>：标题讲产品，描述就讲价格/保障/场景。重复标题=浪费一半篇幅。</li>
+<li><strong>一个产品写 5–8 组不同角度的广告</strong>：好处一条、证明一条（规格/服务）、解决什么限制一条（时间/预算）——三角度 × 两变体 = 6 条真正不同的广告。十种说法重复同一个卖点不算覆盖面。</li>
+<li><strong>落地页别放首页</strong>。广告说表带就到表带页，96% 的人用手机点开——先看手机端能不能顺畅下单。</li>
+<li><strong>落地页用现成的好页</strong>：产品页、价格页实测比新做的「专用页」表现更好，别一上来就造页。</li>
+<li><strong>每条广告的链接加 UTM</strong>：不然 ChatGPT 来的流量在 GA4 里全算「直接访问」，你永远算不清账。验证链接时在 iOS 里点「分享」复制完整链接看参数（光看域名看不到）。</li>
+<li><strong>前 14 天忍住别动</strong>。展示/点击 15 分钟刷新一次，但花费延迟 7–8 小时、转化延迟 24–48 小时——今天显示 $0 不代表没花钱，今天的数据是昨天的。</li>
+<li><strong>想改广告先备好「替身」</strong>：改一条 = 重审一条 = 停投几天。提前把新素材交审，过审后直接切，别改在投的那条。</li>
+</ul>
+<h3>25.3 底层逻辑：三句大白话</h3>
+<ol>
+<li><strong>钱买不到答案</strong>。ChatGPT 怎么回答是它自己的事，你的广告固定出现在答案下方的独立格子里。想让 AI 推荐你，靠内容口碑（GEO）；想让品牌出现在答案下面，才轮到花钱。</li>
+<li><strong>你买的不是关键词，是「对话场景」</strong>。没有关键词可竞价，系统读对话在聊什么，再读你的 hints、广告词、落地页，判断「这时候给你看合不合适」。所以你的文案写得越具体，系统越知道把你放到哪些对话里。</li>
+<li><strong>广告接的是「答完之后」</strong>。用户的问题已经被回答了，广告接住的是「哦，那我该买什么/去哪买」。所以对比类、选购类、价格类广告最吃香——它们正好是「答完之后」的下一个动作。</li>
+</ol>
+<h3>25.4 案例：三个白话拆解</h3>
+<p><strong>🟢 赢家怎么赢的（Jotform，表单工具）</strong>：10 个点广告的人 1 个多注册，注册成本比搜索广告低 30%。关键动作就两个——每条广告对应一个明确的「用这个工具的场景」，落地页按场景分好，点进去直接看到怎么用。</p>
+<p><strong>🟢 稳扎稳打型（Newegg，3C 电商）</strong>：平时挂商品 Feed 广告（系统自动从商品目录生成，含价格星级），28 天 3 倍回报；大促单独开一场冲到 7 倍。打的就是「常青 + 节点爆发」两张牌。</p>
+<p><strong>🔴 输家怎么输的（多份公开实测汇总）</strong>：共同点不是平台不行——(1) 把搜索广告那套「堆关键词等转化」直接搬过来；(2) 第一周就猛加预算，效果越加越差（实测预算放大 6 倍、CPC 涨 4 倍）；(3) 只看点击量不看点击后行为，$1 一次的点击也可能全是三秒就走的过客。</p>
+<h3>25.5 一页纸速查</h3>
+<table>
+<thead>
+<tr><th>场景</th><th>怎么做</th></tr>
+</thead>
+<tbody>
+<tr><td>第一次开户</td><td>ads.openai.com → 验证最长 7 天 → 新户有花 $500 送 $500 广告金（14 天内花完）</td></tr>
+<tr><td>第一场广告</td><td>1 个 Conversions 或 Clicks campaign + 3 个广告组 + 每组 5–6 条广告，日预算 $25–50</td></tr>
+<tr><td>写不出 hints</td><td>套公式：产品 + 给谁 + 什么场景，一句大白话一个想法</td></tr>
+<tr><td>不知道效果好不好</td><td>CTR＞1% 正常；看注册/加购等深层转化；每条链接带 UTM 在自己后台核对</td></tr>
+<tr><td>什么时候加预算</td><td>两周数据稳定后，每次加 30–50%，别一天翻倍</td></tr>
+<tr><td>广告被拒</td><td>看原因 → 改 → 后台申诉（最快）；7 天没结果再发邮件 ads-support@openai.com</td></tr>
+</tbody>
+</table>
+<h2 id="ch-第二十六章-单图广告深度专章">第二十六章 单图广告深度专章（基础到进阶）</h2>
+<blockquote><p>这是「广告形式深挖」系列的第一章。多图广告、商品 Feed 广告后续单独成章。</p></blockquote>
+<h3>26.1 基础：单图广告是什么</h3>
+<p>单图广告（Single image）是 ChatGPT Ads 的标准格式，适用于所有 Reach / Clicks / Conversions 目标的 campaign。它在后台选「Single image」后有两种版式，由你上传的图片比例自动决定：</p>
+<table>
+<thead>
+<tr><th>版式</th><th>图片</th><th>显示方式</th><th>适合</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Compact（紧凑型）</strong></td><td>方图 1:1，1200×1200</td><td>图在标题、描述<strong>旁边</strong>，整体矮宽、不打扰对话</td><td>产品清晰可辨的电商、App、工具</td></tr>
+<tr><td><strong>Hero（横幅型）</strong></td><td>宽图 16:9，1200×675</td><td>图在标题、描述、CTA<strong>上方</strong>，视觉冲击大</td><td>场景感强的品类：旅游、家居、服饰</td></tr>
+</tbody>
+</table>
+<h3>26.2 完整规格表（上传前对照）</h3>
+<table>
+<thead>
+<tr><th>元素</th><th>硬性要求</th><th>建议值</th></tr>
+</thead>
+<tbody>
+<tr><td>图片</td><td>方图 PNG/JPG，边长 640–1200px（API 还收 WebP）</td><td>直接导出 1200×1200，自己掌控裁切</td></tr>
+<tr><td>标题</td><td>3–50 字符</td><td>16–24 字符——手机上超过约 30 字符会被截断</td></tr>
+<tr><td>描述</td><td>≤100 字符</td><td>32–48 字符，写出「情境 + 好处」</td></tr>
+<tr><td>价格文字</td><td>可选项，≤100 字符</td><td>仅单图广告可加</td></tr>
+<tr><td>Favicon（品牌图标）</td><td>JPEG/PNG/WebP，≥256×256px</td><td>小尺寸下也能认出来的简单 logo</td></tr>
+<tr><td>落地页 URL</td><td>≤2048 字符，允许 OAI-AdsBot 抓取</td><td>最相关的产品页/合集页 + UTM</td></tr>
+<tr><td>CTA 按钮</td><td>Learn more（唯一选项）</td><td>—</td></tr>
+</tbody>
+</table>
+<p>注意：99.5% 的在投广告都带图——图不是可选项，是这张卡片的视觉主角。</p>
+<h3>26.3 进阶：两种版式的创作分工</h3>
+<p><strong>Compact 版式：一图一物，缩略图思维</strong></p>
+<ul>
+<li>图在卡片里显示得<strong>很小</strong>——优先「单一主体 + 干净背景」，远看也能认出是什么；</li>
+<li>图内尽量不放文字：小字在卡片尺寸下不可读，信息让标题和描述去承载；</li>
+<li>反例：山脊上的徒步者照片里站着一只看不清的水壶——不如白底产品图。</li>
+</ul>
+<p><strong>Hero 版式：用宽度讲「关系」</strong></p>
+<ul>
+<li>16:9 的额外宽度用来交代<strong>场景、用法、产品与环境的关系</strong>；</li>
+<li>重要细节别贴边（不同设备裁切位置不同），交付前先看后台预览；</li>
+<li>裁切要保住产品本体和关键细节——上传什么比例，框就保留什么，别让平台替你裁。</li>
+</ul>
+<h3>26.4 进阶：单图广告的测试矩阵</h3>
+<p>一个 offering 起步建议 6 条广告（三角度 × 两变体，角度来自官方创意指南）：</p>
+<table>
+<thead>
+<tr><th>角度</th><th>标题示例（表带店）</th><th>配图思路</th></tr>
+</thead>
+<tbody>
+<tr><td>利益</td><td>Titanium Band for Apple Watch Ultra</td><td>Compact：白底钛表带产品图</td></tr>
+<tr><td>证明</td><td>IP68 防水实测 · 45 天退换</td><td>Compact：水下/汗水场景特写</td></tr>
+<tr><td>解决限制</td><td>出门 30 秒换好表带</td><td>Hero：单手换表带的动作场景</td></tr>
+</tbody>
+</table>
+<p>进阶技巧：</p>
+<ul>
+<li><strong>同一标题换图测</strong>、<strong>同一图换标题测</strong>——一次只动一个变量才知道是谁在起作用；</li>
+<li><strong>Compact 与 Hero 同题对跑</strong>：哪些对话里横幅赢、哪些场景里紧凑型赢，攒出自己的品类规律；</li>
+<li><strong>文案与落地页承诺一致</strong>：广告说「45 天退换」，落地页必须能找到这行字——不一致会被拒登，即便上线也会流失点击后的人；</li>
+<li><strong>禁用无凭据的最高级</strong>：「最好」「第一」这类比较/结果夸大是政策红线。</li>
+</ul>
+<h3>26.5 交付与协作：让素材包活过审核</h3>
+<p>团队协作时给每个创意概念附一张「素材清单」：文件名、版式、标题、描述、落地页、声明依据、负责人。给每个版本起稳定文件名——否则投放手可能把旧优惠图配上新文案，整个审核周期都耗在排错上。发布前四问（各有负责人签字）：</p>
+<table>
+<thead>
+<tr><th>角色</th><th>要确认的事</th></tr>
+</thead>
+<tbody>
+<tr><td>设计师</td><td>每个版式在真实显示尺寸下是否可读？</td></tr>
+<tr><td>文案负责人</td><td>每条声明准确、有依据吗？</td></tr>
+<tr><td>投放手</td><td>上传的广告与批准的素材包一致吗？</td></tr>
+<tr><td>网站负责人</td><td>访客能完成广告承诺的那个动作吗？</td></tr>
+</tbody>
+</table>
+<h3>26.6 常见错误清单（单图专属）</h3>
+<ol>
+<li>图片链接是「分享页」而不是图片文件本身（批量上传必挂）；</li>
+<li>标题 10 个字符——通过校验但看起来像占位符，浪费唯一的标题位；反之写满 50 字符，手机上必被截断；</li>
+<li>方图不按 1:1 导出，让平台自动裁切把产品切掉一半；</li>
+<li>图里塞满文字当海报用——卡片上根本读不清；</li>
+<li>改了落地页价格但没更新广告里的价格文字——广告与页面不一致，触发拒审；</li>
+<li>换了品牌 logo / favicon 触发新的品牌审核，广告集体暂停——改品牌资产前先想清楚。</li>
+</ol>
+<h3>26.7 单图 vs 多图 vs Feed：什么时候选谁</h3>
+<table>
+<thead>
+<tr><th>场景</th><th>推荐格式</th><th>理由</th></tr>
+</thead>
+<tbody>
+<tr><td>单品爆款、清晰卖点</td><td>单图 Compact</td><td>一图一物最聚焦，测试变量最干净</td></tr>
+<tr><td>场景型消费（旅游/家居/服饰）</td><td>单图 Hero</td><td>宽度讲故事，第一眼给氛围</td></tr>
+<tr><td>多角度展示一个产品</td><td>多图（4–6 张）</td><td>每帧一个职责，但共享同一落地页</td></tr>
+<tr><td>SKU 多的零售目录</td><td>商品 Feed</td><td>一个模板覆盖整个目录，价格星级自动带出</td></tr>
+</tbody>
+</table>
+<h3>26.8 案例拆解：单图广告实战</h3>
+<p><strong>📈 Portland Leather（官方案例）：单图文案测试的教科书</strong></p>
+<ul>
+<li>做法：为自家知名包款各做单图广告，<strong>同一包款写多个版本文案</strong>，横向测试肩包、斜挎、腰包哪类产品和哪种话术更吸引点击；每条广告直链 Shopify 该包款的现成产品页。</li>
+<li>结果：93% 的到访者是<strong>从未访问过网站的新客</strong>（Triple Whale 口径）。</li>
+<li>可抄的点：①单图广告是「测品测话术」的最快工具；②用统一的第三方归因（Triple Whale）跟其他渠道放同一张报表里看；③别做新落地页，直接链到现成产品页。</li>
+</ul>
+<p><strong>📈 Flipsnack（官方案例）：单图广告 + 转化优化的乘数效应</strong></p>
+<ul>
+<li>做法：把 5 场按文档类型拆分的美国 campaign（Magazine / Catalog / Brochure / 销售赋能 / 房产 / 酒店业）从点击目标改成转化目标（事件 = 完成注册），预算不动。</li>
+<li>结果：注册量 +310%，单注册成本降约 75%。</li>
+<li>可抄的点：①单图广告按「用户的具体需求」拆 campaign，而不是按产品线；②跑通点击版后，<strong>原结构升级为转化版</strong>是最快见效的优化动作。</li>
+</ul>
+<p><strong>🔻 反面参考（Excellapp，$40K 实测）</strong>：前期用普通 campaign（非 Feed）+ 过宽的 context hints，烧了预算没拿到可用结果—— hints 太宽，系统把广告匹配到了毫无购买意图的对话。改成 Feed campaign + 收窄 hints 后 30 天 CPA $93、AOV $420、ROAS 约 400%。教训：<strong>格式不是成败关键，「hints 宽窄 × 格式选择」才是</strong>。</p>
+<h2 id="ch-第二十七章-多图广告深度专章">第二十七章 多图广告深度专章（基础到进阶）</h2>
+<blockquote><p>「广告形式深挖」系列第二章。多图广告自 2026-10-26 起在 Ads Manager 开放 Beta。</p></blockquote>
+<h3>27.1 基础：多图广告是什么</h3>
+<p>多图广告（Multiple images）= <strong>4–6 张 1:1 方图</strong> + <strong>1 个标题</strong> + <strong>1 段描述</strong> + <strong>1 个落地页</strong>。用户可滑动浏览，每张图和「Learn more」按钮都打开同一个落地页。关键限制：CTA 目前只有 Learn more 一个选项；整个广告只有一个 URL——<strong>不能给每张图配不同链接</strong>（需要不同链接就该用商品 Feed）。</p>
+<h3>27.2 规格与操作</h3>
+<table>
+<thead>
+<tr><th>元素</th><th>要求</th></tr>
+</thead>
+<tbody>
+<tr><td>图片</td><td>4–6 张，全部 1:1 方图，640–1200px，PNG/JPG（API 支持 WebP），建议统一 1200×1200</td></tr>
+<tr><td>标题/描述</td><td>与单图广告完全相同（50/100 字符上限，16–24 / 32–48 建议）</td></tr>
+<tr><td>落地页</td><td>全组共享一个 URL，可加 UTM</td></tr>
+<tr><td>入口</td><td>Ads Manager 建广告时在 Ad format 选「Multiple images」</td></tr>
+</tbody>
+</table>
+<p>三个操作细节：①单图广告<strong>不能转换</strong>成多图广告，要重建一条新的；②API 上传时多图是一组图片文件 ID，且账户需被 OpenAI 开通该能力；③批量上传时图片链接必须公开直达文件（Google Drive 分享页、需登录的链接都会挂）。</p>
+<h3>27.3 进阶：每帧一个职责</h3>
+<p>多图广告的价值在于「一组图讲完整一个决定」。每张图分配一个明确任务，而不是同一产品的六个机位：</p>
+<table>
+<thead>
+<tr><th>帧位</th><th>职责</th><th>示例（表带店）</th></tr>
+</thead>
+<tbody>
+<tr><td>第 1 帧</td><td>产品主体（远看可辨）</td><td>白底钛表带正面图</td></tr>
+<tr><td>第 2 帧</td><td>关键细节</td><td>卡扣/钛金属纹理特写</td></tr>
+<tr><td>第 3 帧</td><td>使用场景</td><td>腕上佩戴 · 户外光线</td></tr>
+<tr><td>第 4 帧</td><td>兼容/适配信息</td><td>49mm 接口对比图</td></tr>
+<tr><td>第 5–6 帧</td><td>可选：规格、颜色系列、促销信息</td><td>配色全家福 / 黑五价签</td></tr>
+</tbody>
+</table>
+<p>官方要求<strong>每张图都支撑同一个落地页承诺</strong>——图 5 放了促销价，落地页就必须有这个价。图与图之间保持「各自不同、共同完整」：六张近景等于浪费了四张。</p>
+<h3>27.4 进阶：多图 vs 单图的组合策略</h3>
+<ul>
+<li><strong>测什么用多图</strong>：视觉属性强的品类（家居、户外、服饰、3C 外观）、需要展示多卖点或多颜色的产品、想让用户在站内就「逛」起来的场景。</li>
+<li><strong>测什么还用单图</strong>：单一卖点的快速测试、变量控制（单图只动一个变量更干净）、提示语里的价格信息（价格文字仅单图广告可加）。</li>
+<li><strong>预算分配思路</strong>：先用单图跑出 2–3 个赢的标题角度 → 把赢的角度做成多图广告「加深度」→ 多图赢的组合再反哺单图做变体。两者是漏斗上下游，不是二选一。</li>
+<li><strong>注意</strong>：多图与单图是两条独立广告，同主题同时跑时确认互相不抢同一段对话预算过猛（同一 session 一个品牌只出现一次）。</li>
+</ul>
+<h3>27.5 常见错误清单（多图专属）</h3>
+<ol>
+<li>张数不足 4 张或多于 6 张——校验直接拒绝；</li>
+<li>六张图角度雷同（六个机位的同一产品）——失去多图的意义，覆盖面不会增加；</li>
+<li>给不同图片期望不同落地页——技术上做不到，那是 Feed 的工作；</li>
+<li>图片混用不同尺寸/比例——轮播观感割裂，统一 1200×1200；</li>
+<li>图里重复放大标题文字——用户还没读标题就先被图里的小字劝退。</li>
+</ol>
+<h3>27.6 案例与现状：多图广告能参考什么</h3>
+<p><strong>⚠️ 先说实话</strong>：多图格式 2026-10-26 才开放 Beta，<strong>目前没有公开的单场多图广告实测数据</strong>（OpenAI 官方与第三方均未发布）。以下是截至 2026-12 能确认的事实与推断，按「可信度从高到低」排列：</p>
+<ul>
+<li><strong>可确认的事实</strong>：广告库采样显示 99.5% 的在投广告仍是单图——多图是差异化的<strong>早期红利位</strong>，竞争密度远低于单图；API 侧需要账户开通能力，说明开放节奏在平台手里。</li>
+<li><strong>可参考的近亲案例</strong>：视觉型品牌在单图上跑赢的打法（Portland Leather 按包款分广告测试）迁移到多图就是「每个包款一组轮播：主体图 + 细节图 + 上身图」——把单图验证过的赢家直接扩成轮播组是风险最低的起步方式。</li>
+<li><strong>官方设计信号</strong>：OpenAI 把 Learn more 设为唯一 CTA、全组共享一个落地页——说明多图的设计意图是「加深同一产品的理解」，而不是「一次展示多个产品」（后者是 Feed 轮播的工作，两者不要混淆）。</li>
+<li><strong>推断的适配品类</strong>：家居（多角度 + 场景）、服饰（细节 +上身）、旅游（目的地视觉流）——凡是「看图才放心」的决策，多图都有信息量优势。</li>
+</ul>
+<p><strong>起步建议</strong>：用 10–15% 的测试预算跑 2–3 组多图（每组对应一个已验证的单图赢家），同题对跑 3 周再决定是否放量；期间盯 CTR 和深层转化的差值，而不是绝对值。</p>
+<h2 id="ch-第二十八章-商品feed广告深度专章">第二十八章 商品 Feed 广告深度专章（基础到进阶）</h2>
+<blockquote><p>「广告形式深挖」系列第三章。Feed 广告是官方口径里「项目迄今表现最强的广告之一」，也是零售商的必选项。</p></blockquote>
+<h3>28.1 基础：Feed 广告是什么</h3>
+<p>商品 Feed 广告不手动做素材——你上传商品目录（Feed），系统自动生成商品卡：商品图、标题、<strong>星级评分、价格、促销价、品牌</strong>。2026-08 起 Feed 广告还支持<strong>多商品轮播</strong>：一次展示同一卖家的多件商品（系统决定展示单品卡还是轮播，轮播内单卡的展示点击有报告但不计费）。</p>
+<h3>28.2 Feed 制作与上传</h3>
+<table>
+<thead>
+<tr><th>方式</th><th>适用</th><th>注意</th></tr>
+</thead>
+<tbody>
+<tr><td>CSV/TXT 手动上传</td><td>起步、偶发更新</td><td>条目 2 周后过期，需手动刷新</td></tr>
+<tr><td>Hosted URL</td><td>目录有稳定 HTTPS 地址</td><td>推荐——系统定期自动拉取</td></tr>
+<tr><td>SFTP</td><td>技术团队自动化</td><td>服务器对服务器，最稳</td></tr>
+</tbody>
+</table>
+<p>关键机制：</p>
+<ul>
+<li><strong>条目 2 周过期</strong>：一次性上传撑不久，务必用 Hosted URL 或 SFTP 保持更新；</li>
+<li><strong>ads_metadata 自定义标签</strong>：给商品打标签，在广告组里按标签筛选分组——标签只负责组织，不影响定向；</li>
+<li><strong>Beta 期限制</strong>：Feed 商品只出现在广告位、不进自然回答；新 Feed campaign 定向只能到国家级；</li>
+<li><strong>Shopify 商家捷径</strong>：美国商家可用 Shopify App Store 的 ChatGPT Ads App 直连同步目录。</li>
+</ul>
+<h3>28.3 Feed 结构设计（进阶）</h3>
+<p>参照护肤品牌的标准结构，Feed 按商品角色分组：</p>
+<table>
+<thead>
+<tr><th>广告组</th><th>商品范围</th><th>落地页</th><th>转化事件</th></tr>
+</thead>
+<tbody>
+<tr><td>核心单品</td><td>主推 15–25 个 SKU（预算占 70–85%）</td><td>产品详情页</td><td>order_created</td></tr>
+<tr><td>系列/套装</td><td>捆绑组合</td><td>套装页</td><td>order_created</td></tr>
+<tr><td>补货/订阅</td><td>可订阅商品</td><td>订阅页（写清取消条款）</td><td>subscription_created</td></tr>
+</tbody>
+</table>
+<p>两个实操要点：①<strong>大促前一周刷新 Feed</strong>，把促销价、划线价写进 Feed——商品卡上的价格直接来自目录；②不参加促销的商品及时从 Feed 摘除，避免价格打架。</p>
+<h3>28.4 审核陷阱与常见错误（Feed 专属）</h3>
+<ol>
+<li><strong>被拒条目无法申诉</strong>——先自查声明用语（疗效、绝对化用词）再上传，别指望后台救；</li>
+<li>字段名与官方 Feed 规范不一致、数值格式错误——上传报错只给笼统提示，逐行对照规范；</li>
+<li>「上传完成」≠「每行都成功」：重传前核对每行结果，<strong>已成功但 ad_id 为空的行不要重传</strong>（会造出重复广告）；</li>
+<li>图片链接要直达图片文件；免费图床的预览页会被拒；</li>
+<li>Feed 广告只在广告位出现——别指望它帮你的产品进自然回答（那是 GEO 的工作）。</li>
+</ol>
+<h3>28.5 单图 / 多图 / Feed 全景对照（三章合并速查）</h3>
+<table>
+<thead>
+<tr><th>维度</th><th>单图</th><th>多图</th><th>商品 Feed</th></tr>
+</thead>
+<tbody>
+<tr><td>素材来源</td><td>手动上传 1 张</td><td>手动上传 4–6 张</td><td>目录自动生成</td></tr>
+<tr><td>标题/描述</td><td>1 组</td><td>全组共享 1 组</td><td>Feed 模板带出</td></tr>
+<tr><td>落地页</td><td>1 个</td><td>共享 1 个</td><td>Feed 逐商品带出</td></tr>
+<tr><td>价格/星级</td><td>价格文字（可选）</td><td>不支持</td><td>自动显示，含促销价</td></tr>
+<tr><td>CTA</td><td>Learn more</td><td>Learn more</td><td>Learn more</td></tr>
+<tr><td>最省心程度</td><td>中</td><td>中高</td><td>高（一次配置长期跑）</td></tr>
+<tr><td>首选场景</td><td>单品测试、变量控制</td><td>视觉型产品的多角度展示</td><td>多 SKU 零售目录、大促</td></tr>
+</tbody>
+</table>
+<p><strong>组合打法</strong>：Feed 打底（目录覆盖 + 自动价格）→ 单图测标题角度 → 赢的角度做成多图加深 → 大促周全场切促销价刷新 Feed。三种格式是同一条产品线的三副面孔，配合着用才完整。</p>
+<h3>28.6 案例拆解：Feed 广告实战</h3>
+<p><strong>📈 Newegg（官方案例）：Feed + 大促的双轨打法</strong></p>
+<ul>
+<li>做法：常青 Feed campaign 自动生成全部指定商品广告；大促（Fantastech Sale）另开两周标准 CPC campaign 集中放量。</li>
+<li>结果：28 天 3x ROAS，大促两周 <strong>7x</strong>；且 ChatGPT 来的访客比其他渠道更容易下单转化。</li>
+<li>可抄的点：①「常青 Feed + 季节性爆发」是经过验证的最稳结构；②薄利 3C 品类靠「具体性」取胜——PC 装机用户搜的就是具体型号和参数，Feed 广告正好展示规格细节。</li>
+</ul>
+<p><strong>📈 VistaPrint（官方案例）：文本广告与 Feed 的「协同」而非二选一</strong></p>
+<ul>
+<li>做法：标准 campaign 谈「小企业主的开业/活动目标」（广的场景），Feed campaign 即时给出用户正在找的具体商品（窄的品类），<strong>用 Feed 的表现数据反过来指导预算分配</strong>，再扩到英国/加拿大/澳洲。</li>
+<li>结果：转化优化 campaign 5.9x ROAS、单均成本比点击版低约 90%；多数转化为新客。</li>
+<li>可抄的点：①「标准 campaign 谈场景、Feed 接具体品」是官方认证的组合结构；②Feed 数据是选品信号——哪个 SKU 在 ChatGPT 里表现好，就往哪里加预算。</li>
+</ul>
+<p><strong>📈 Excellapp（第三方实测）：$40K 买来的教训</strong></p>
+<ul>
+<li>做法与结果：DTC 家居客户，总花费 $4 万+，最终 30 天 CPA $93（AOV $420，ROAS 约 400%），6 个 Feed 广告组运行中；单广告组 CPA $63–127 不等。</li>
+<li>关键转折：放弃普通 campaign 改用 Feed campaign、把过宽的 hints 收窄后才开始出结果——<strong>试错期约一个月</strong>。</li>
+<li>可抄的点：①Feed > 普通广告在该品类被实测验证；②预算规划按「第一个月是学费」来定；③CPA 广告组间差 2 倍很正常，按组砍掉尾部即可。</li>
+</ul>
+<h3>28.7 Feed 广告的进阶技巧清单</h3>
+<ul>
+<li><strong>Feed 数据一次修好，两处受益</strong>：自然购物结果（Shopify Catalog）与付费商品卡共用高质量数据——干净的标题、准确的价格、清晰的主图是两个入口的公共地基（Quartile 建议）。</li>
+<li><strong>三层 Feed 增强</strong>（Quartile 做法）：基础 Feed → 补全商品属性字段 → 叠加促销与库存实时同步。</li>
+<li><strong>规格型品类特别吃香</strong>：照明品牌（参数驱动 SKU）上线两个月 ROAS +153%、CPC −37%、自然订单 +75%——用户在 ChatGPT 里问的正是参数问题，Feed 卡直接给参数答案。</li>
+<li><strong>先验证事件再切转化优化</strong>：oCPC/印象计费的转化优化已 GA，但前提是 Pixel 已记录到真实购买——没有转化信号的账户切了也没用（Flipsnack、VistaPrint 都是在点击版跑通后升级的）。</li>
+</ul>
+<h2 id="ch-第二十九章-geo实战-让chatgpt自然回答推荐你">第二十九章 GEO 实战：让 ChatGPT 自然回答推荐你</h2>
+<blockquote><p>广告买到的是「答案下方」，答案里被推荐是 GEO（生成式引擎优化）的事。本章讲已被研究验证的 GEO 做法，以及被证伪的伪技巧。</p></blockquote>
+<h3>29.1 为什么 GEO 与广告必须一起做</h3>
+<p>第十八章的双占位逻辑值得再强调：实测中当答案提到某品牌时，答案下方的广告只有 1.7% 概率来自该品牌、5.1% 概率来自竞品——<strong>你不做 GEO，答案推荐的就是竞品，而广告位还在为它抬轿</strong>。付费广告 + GEO 是同一条产品线的两副面孔（VistaPrint 原话：「不是二选一，是协同」）。</p>
+<h3>29.2 有研究背书的 GEO 技巧（按证据强度排序）</h3>
+<table>
+<thead>
+<tr><th>技巧</th><th>证据</th><th>做法</th></tr>
+</thead>
+<tbody>
+<tr><td>结论前置（BLUF）</td><td>120 万条 ChatGPT 回复分析：44.2% 的引用来自页面<strong>前 30%</strong> 的内容，埋得深的内容被引概率低 2.5 倍</td><td>每个问题式标题下第一句就是答案，再展开细节</td></tr>
+<tr><td>加引用与统计数据</td><td>GEO 奠基论文（1 万次查询测试）：加引用提升可见度约 <strong>41%</strong>，加统计数字约 <strong>33%</strong></td><td>写「保修 10 年」而不是「品质卓越」；注明来源与日期</td></tr>
+<tr><td>流畅易读</td><td>同一研究：流畅度优化 +28.7%，易读性 +13.8%</td><td>短句、平实词、一个段落一个意思</td></tr>
+<tr><td>关键词堆砌</td><td>同一研究：<strong>适得其反</strong></td><td>别做</td></tr>
+<tr><td>主题集群</td><td>ChatGPT 每次提示会跑约 2 次搜索、Google AI Mode 5–11 次</td><td>覆盖子话题集群，但别一个查询造一页（Google 视为内容滥用）</td></tr>
+</tbody>
+</table>
+<h3>29.3 被证伪的伪技巧（别浪费时间）</h3>
+<ul>
+<li><strong>llms.txt</strong>：SE Ranking 分析近 30 万个域名，发现有无 llms.txt 与被引用率无显著关系；90 天日志研究里仅 0.1% 的 AI 爬虫请求过它。Google 明确表示搜索不用它——可做但别指望（优先级排最后）。</li>
+<li><strong>AI 专用 Schema</strong>：Ahrefs 对 1885 个页面加 JSON-LD 的对照实验，在 AI Overviews/AI Mode/ChatGPT 里<strong>均无引用提升</strong>。结构化数据照常做好（帮富摘要），但不是引用开关。</li>
+<li><strong>为 AI 拆分内容</strong>：Google 明确说不需要人为拆页——每节一个任务即可。</li>
+</ul>
+<h3>29.4 GEO 实操清单</h3>
+<ol>
+<li><strong>确认爬虫能进来</strong>：robots.txt 里放行 OAI-SearchBot 等搜索/抓取类爬虫（可屏蔽 GPTBot 等训练爬虫——政策选择，不影响被回答引用）；关闭 JS 后检查关键页答案是否在 HTML 里；</li>
+<li><strong>建「问题清单」</strong>：选 10–20 个买家选品前会问的完整句子（这就是 GEO 的关键词表），每页回答一个问题，用买家的话做标题（「多少钱？」而非「我们的定价哲学」）；</li>
+<li><strong>可被摘录的写法</strong>：数字带单位和日期（「$99/月，截至 2026 年 11 月」）、对比用表格、直陈式肯定句（「把上手时间缩短一半」可被引用，「可能有助于精简」会被自己否决掉）；</li>
+<li><strong>站外声誉</strong>：Yext 数据显示 86% 的 AI 引用来自品牌可管理的信息源；推荐类引用则依赖博客、评测、榜单提及（Surfer：博客提及与 AI 推荐强度相关性最高）；</li>
+<li><strong>季度刷新</strong>：AI 偏好新内容——给高引用页面建立季度更新节奏（更新数据、改标题年份、重提交）；</li>
+<li><strong>每周固定提问监测</strong>：同一组问题每周问一遍，记录品牌出现/引用/竞品对比——GEO 的效果要以周为单位追踪。</li>
+</ol>
+<h2 id="ch-第三十章-ads-api-自动化与新beta">第三十章 Ads API、自动化与酒店广告 Beta</h2>
+<h3>30.1 Ads API：把投放接进自己的系统</h3>
+<p>Ads Manager 之外，OpenAI 提供<strong>广告主 API</strong>（api.ads.openai.com，Bearer Key 认证），可程序化管理 campaign、广告组、广告、Feed、转化追踪与报表。要点：</p>
+<ul>
+<li><strong>限流</strong>：1200 请求/分钟；批量作业 10 请求/10 秒/账户；单 job ≤1000 操作、16MiB；</li>
+<li><strong>幂等键</strong>：创建类接口支持 Idempotency-Key，重试用同键防重复、新创建用新键；</li>
+<li><strong>UTM 模板</strong>：campaign 的 landing_page_configuration 支持 query_string_template 自动注入 utm_source/medium/campaign={campaign_id}/content={ad_id}，参数优先级 Feed &lt; 账户 &lt; Campaign &lt; 广告组 &lt; 广告；</li>
+<li><strong>Delta Feeds API</strong>：只更新价格与库存变化，不用重传整个目录——大促调价就是为它设计的。</li>
+</ul>
+<h3>30.2 酒店广告 Beta（旅游品类必读）</h3>
+<p>2026-10-29 起 Ads API 补全了酒店广告全链路文档，现状与限制：</p>
+<ul>
+<li><strong>limited beta</strong>：仅获批试点广告主；仅 Clicks 目标 + 手动 CPC；定向仅美国全国（不支持地理排除与更细定向）；</li>
+<li><strong>Feed 结构不同</strong>：用 hotel_property_v1 格式（一行=一个物业，非房型/日期），不能套用商品 Feed schema；创建时必须显式指定 inventory_type=hotel——<strong>漏掉会默认建成 Product</strong>；</li>
+<li><strong>建议带起价 base_price 和完整客人评分</strong>——显著提升广告信息量；</li>
+<li><strong>上传成功 ≠ 每行可用</strong>：逐行结果在 Upload History 里查；列出 Feed 时也要显式指定 hotel 类型，否则列表默认只显示 Product。</li>
+</ul>
+<h3>30.3 ChatGPT Ads Manager 插件：用对话管理广告</h3>
+<p>在 ChatGPT 或 Codex 里加 Ads Manager 插件后，可以用自然语言完成日常操作：探索账户结构、起草并预览广告、按确认执行修改、分析表现、排查投放问题、获取优先级建议。规则：<strong>每次改动前插件都会展示落地页、图片、文案、预算、定向的完整前后状态，经你确认才执行，执行后读回验证</strong>。限制：只能操作你账号有权限的资源；批量建广告单次 ≤50 条且共享同一张图和落地页。适合中小团队把「日常巡检 + 快速调整」对话化，复杂的结构设计仍应回 Ads Manager 做。</p>
+<h2 id="ch-第三十一章-分品类案例库-第二辑">第三十一章 分品类案例库·第二辑（官方客户页 + 论坛实测）</h2>
+<blockquote><p>本章是第十八章案例库的扩展辑，新增 2026 年 11–12 月披露的官方客户案例与 Reddit 论坛实测，按品类整理。</p></blockquote>
+<h3>31.1 健康与订阅制会员（WeightWatchers，官方）</h3>
+<table>
+<thead><tr><th>指标</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>会员注册成本</td><td>比点击优化基线<strong>低约 30%</strong>（转化优化期）</td></tr>
+<tr><td>日均注册量</td><td>日均花费基本持平（±3%）的情况下持续上升</td></tr>
+<tr><td>外部验证</td><td>DV Rockerbox 多触点归因：ChatGPT 广告 CPA 比混合付费搜索基准<strong>低 15.3%</strong>（2026-08-18–31 建模）</td></tr>
+</tbody>
+</table>
+<p>打法拆解：目标从「优化点击」切到「优化注册」（Maximize results 出价 + 注册事件）；用已在用的归因工具（Rockerbox）把 ChatGPT 放进统一报表建立信心。注意官方脚注的诚实标注：这是观察性对比，不是增量研究。</p>
+<h3>31.2 语言学习 App（Talkpal，官方）——App 品类的标杆</h3>
+<table>
+<thead><tr><th>指标</th><th>结果（2026-07-01 至 09-09）</th></tr></thead>
+<tbody>
+<tr><td>ROAS</td><td>比跑了<strong>一年以上</strong>的原生广告基准渠道高约 26%</td></tr>
+<tr><td>试用激活成本</td><td>比同一渠道低约 <strong>51%</strong></td></tr>
+<tr><td>渠道排名</td><td>两个月内进入「新增试用 Top 3」获客渠道</td></tr>
+</tbody>
+</table>
+<p>打法拆解：campaign 按地理划分、广告组按语言学习意图划分；新市场开放后 <strong>1–2 天内即上新</strong>，提前备好 campaign 等上线；追踪「注册 → 试用激活 → 收入」全链路按市场分配预算。App 品类的启示：ChatGPT 用户本身就是 AI早期采用者，画像天然重叠。</p>
+<h3>31.3 开发者工具（Stream，官方）——点击质量最强证据</h3>
+<ul>
+<li><strong>70%+ 的广告点击变成真实网站会话</strong>，对照组其他渠道不到 10%——单这一条就值得所有 B2B 对照自查；</li>
+<li>测试期（06-05 至 08-05，每组约 $1 万）拿到约 <strong>2x ROAS</strong>，且是测试组里唯一产生稳定回报的渠道；</li>
+<li>打法：把开发者提问的具体技术问题翻译成 context-rich 的 campaign，广告给出「可运行的例子 / 试用 / 销售对话」三条路径。</li>
+</ul>
+<h3>31.4 本地服务（Angi，官方）——从测试到规模化</h3>
+<ul>
+<li>从约 20 个家庭服务类目（屋顶/维修/暖通等）的简单试点起步；</li>
+<li>转化优化 campaign 上线后<strong>单线索成本降 34%</strong>，ROAS 环比（Q3 vs Q2）提升 <strong>38%+</strong>；</li>
+<li>与 Radisson（酒店插件 + 赞助广告，插件预订转化率约为自然搜索 1.5 倍）一起代表「本地/旅游服务」的两个成熟玩法。</li>
+</ul>
+<h3>31.5 论坛实测辑（Reddit r/PPC 等公开贴）</h3>
+<p><strong>✅ ZapDigits（B2B SaaS，约 $4,800 测试）</strong>：31 万曝光、CTR ~2.9%、CPC ~$0.54、620 注册、87 付费、CAC ~$55。核心发现：<strong>「客户报告自动化」这种具体话术远好于「营销报表软件」泛话术</strong>——越具体越便宜的规律再次验证。</p>
+<p><strong>🖼️ 真人头像测试（r/PPC 实测贴）</strong>：公司 logo/服务图的 CTR 约 0.5%，换成专业真人头像/个人品牌风格图后 <strong>CTR 跳到约 5%</strong>（10 倍）。解读：对话环境里，人脸比品牌物料更快建立信任、更显原生。低成本高杠杆的一个测试变量。</p>
+<p><strong>📉 Context hints 过细导致零投放（同帖）</strong>：首版 hints 写了年龄、性别、行业、痛点、问题清单约 1000 词——<strong>几乎零投放</strong>；砍到几百词、去掉人口统计学限制、保留「行业 + 意图 + 用例」后立刻恢复消耗。教训：hints 描述需求情境，别写成人群定向表。</p>
+<p><strong>⏳ 理性声音（r/PPC 高声望用户）</strong>：转化追踪上线仅 6 周、转化优化出价刚发布，<strong>转化表现暂时低于 Google/Microsoft 搜索是预期内的</strong>，建议等算法成熟——适合「现在便宜时学习」不适合「现在就要搜索级 ROI」。另有用户观察：同一查询下 ChatGPT 流量「意图比 Google 更好，用户到站时已经知道产品是干嘛的」。</p>
+<h3>31.6 第二辑的四条新规律</h3>
+<ol>
+<li><strong>「点击 → 真实会话」的转化率是 ChatGPT 的独门指标</strong>：Stream 70%+、其他渠道 <10%——评估渠道时把这个指标拉出来看；</li>
+<li><strong>点击版 → 转化版的升级红利在多个品类反复出现</strong>（Flipsnack 75%、VistaPrint 90%、WeightWatchers 30%）：跑通点击版后应尽快切转化版；</li>
+<li><strong>真人/场景图胜过 logo 图</strong>：对话媒体里「原生感」直接影响 CTR，值得作为第一个 A/B 变量；</li>
+<li><strong>新市场开放 = 48 小时窗口</strong>：Talkpal 的「提前备好、开放即上」打法说明新市场有明确的时间套利，多市场品牌应建立「市场开放监测 → 48 小时内上线」的流程。</li>
+</ol>
+<h3>31.7 Reddit 深挖辑：正反两方的真实声音（2026-12 更新）</h3>
+<p>r/PPC 近期多个长帖（数百条回帖）给出一手实测，正反两面都值得记录：</p>
+<p><strong>💰 大额投入者的正反分化</strong></p>
+<ul>
+<li><strong>正面：欧洲教育垂类</strong>——某广告主投入约 15 万美元，CPL 与 Google Ads 基本持平，两个账户一个<strong>第一周就盈利</strong>、另一个当月开始盈利（但利润已偏薄）；</li>
+<li><strong>正面：法律垂类</strong>——「跑得不错，单价比 Google 略高，但质量是有的，还在学习期」；</li>
+<li><strong>负面：多份小预算实测</strong>——$150 试水零订单、$5,000 零转化、$3,000 AUD「什么也没发生，全部关停」；有广告主遭遇 Feed 被无解释拒登、客服三天回一封且答非所问；</li>
+<li><strong>负面：B2B 的结构性问题</strong>——「用免费 GPT 的人，怎么会为昂贵的后续产品付费」——Free/Go 用户画像与高客单 B2B 目标客群存在天然错位。</li>
+</ul>
+<p><strong>🔬 学术研究敲响警钟（法兰克福金融管理学院 × 维也纳经济大学，11 月 3 日发布）</strong>：对 1,898 家.shop 店铺 2025-06 至 2026-08 的研究显示——ChatGPT 广告访问单次产生 <strong>$0.89</strong>（Google 搜索为 $2.45）；到站转化率仅 <strong>0.37%</strong>；<strong>102 家广告主中 82% 零购买</strong>。社区对此的理性解读：「LLM 对话里的用户处于研究/综合阶段，还没到走出对话去购买的时机——用它评估直接回报，等于假设用户随时准备退出对话去下单」。</p>
+<p><strong>🛠️ 技术派长文：CAPI 对接的底层细节（r/PPC 高赞贴）</strong></p>
+<ul>
+<li>归因全靠 <code>oppref</code> 参数：JS 像素 <code>oaiq</code> 存入第一方 <code>__oppref</code> cookie；服务端回传必须<strong>自己捕获并持久化</strong>——「没有 oppref 就没有点击归因，没有例外」；</li>
+<li>它不是一次性的：SDK 跨事件复用同一 cookie（含复购），新点击会覆盖旧值；OpenAI 未公布硬过期，自持久化建议按约 90 天处理；</li>
+<li>常见死法与早期 gclid 一模一样：参数活过落地页、死在结账前（重定向、跨域、App 剥查询参数）——<strong>首次触点就持久化，否则必丢</strong>；</li>
+<li>金额必须用货币最小单位整数（$49.99 → 4999），否则报表差 100 倍；JS 像素与 CAPI 用同一 event_id 去重（与 Meta 同机制）。</li>
+</ul>
+<p><strong>📏 测试预算的社区公式</strong>：「够买 30–50 次转化的花费，而不是一个固定数字」——目标 CPA $40 → 预备 $1,200–2,000；$200 CPA 的 B2B → $6,000–10,000（这也是多数人提前退场的原因）。设好止损：如 <strong>2.5 倍目标 CPA 零销售即停</strong>。前 2–3 周是学习预算，判断的是「offer 到底能不能转、哪些创意主题有注意力、真实 CPA 对比毛利」。</p>
+<p><strong>🎛️ 一个反直觉出价技巧</strong>：手动 CPC 的「出价强度表（strength-o-meter）」只在出价高于某个阈值时变绿——<strong>忽略它</strong>。有广告主无视该提示按自己的合理价出价后，流量反而更准、结果翻倍、CPC 减半。</p>
+<h3>31.8 第三辑：更多垂类案例（2026-12 更新）</h3>
+<p><strong>🏦 保险/金融——澳大利亚 TAL（官方案例）</strong></p>
+<ul>
+<li>TAL 人寿保险是澳大利亚首批测试 ChatGPT 广告的公司之一；同台 advertiser 还有联邦银行、Woolworths、Xero、Budget Direct、维珍澳洲航空、欧莱雅集团等；</li>
+<li>结果：从最早期间到现在，<strong>单条线索成本下降 70%，近几周降幅达 90%</strong>；</li>
+<li>打法：持续实验 + 创意迭代 + 向绩效优化的转变 + Pixel 追踪到线索与最终客户；</li>
+<li>启示：金融/保险类属于「限量预批准」类目（第 21 章），但一旦获批，竞争密度低、成本改善极快。</li>
+</ul>
+<p><strong>🏠 家装/本地服务——东海岸装修公司（Verity Marketing 实测）</strong></p>
+<ul>
+<li>结构：3 个 campaign（厨房/卫浴/全屋）× 各 5 条不同角度广告，覆盖 58 个邮编；10 月花费 $1,296，185 次点击（CPC $7.01），CTR 1.35%（约为美国均值 0.73% 的两倍）；</li>
+<li>结果：<strong>1 条线索在 19 天内签下付费设计协议，项目估值约 $65,000</strong>——服务端追踪把线索一路跟到了合同；</li>
+<li>四个关键发现：①点击量（而非预算）是天花板——总花费只用了计划的 43%；②加价买不到量——最贵一周 CPC 翻倍但日点击数不变；③ChatGPT 自己会挑赢家广告（展示分布是比 CTR 更稳的信号）；④触达的是「准备签字」的买家。</li>
+<li>预防提醒：单笔交易是可能性证明而非转化率；此类目必须做服务端追踪 + 数月数据积累再下结论。</li>
+</ul>
+<p><strong>🛒 垂类电商对比——10 个 Shopify 客户 90 天（ScaleWise 实测）</strong></p>
+<ul>
+<li><strong>美妆</strong>：成分与肤质导向的商品描述大胜——「for combination skin」「with niacinamide」；泛化定位（「clean beauty for everyone」）表现极差；</li>
+<li><strong>家庭办公</strong>：对比面板位（comparison panel）贡献了大部分流量，直接内联卡片表现差；</li>
+<li>整体盘子：服装、家居、美妆、健身、厨房工具、dropshipping，月订单 $2 万–40 万不等，90 天合计花费约 $18 万。</li>
+</ul>
+<p><strong>📦 Amazon 卖家注意（Quartile Webinar）</strong></p>
+<ul>
+<li>ChatGPT 广告可以把点击引到你的网站<strong>或 Amazon listing</strong>，两者各有利弊：自有网站掌握客户数据；引到 Amazon 可赚 <strong>Amazon Brand Referral Bonus（约 10% 佣金返还）</strong>；有品牌两者都投；</li>
+<li>补充品牌 Dose 的地理增量实验（第 31.7 节）显示：2.3 倍的增量订单中，<strong>一部分出现在 Amazon 上</strong>——只看自家网站数据会低估渠道。</li>
+</ul>
+<p><strong>🇬🇧 冷静样本——英国 4 店对比（Sayu 实测）</strong></p>
+<ul>
+<li>4 家英国网店（运动装备/LED 照明）同时跑 ChatGPT 广告与 Google 广告：ChatGPT 广告访问产生的销售<strong>只是 Google 的零头</strong>（仅记录到 2 笔 ChatGPT 广告销售）；</li>
+<li>但<strong>免费渠道故事相反</strong>：17 家店的 GA4 数据显示，ChatGPT 回答里的免费链接持续带来买家——「更好的奖品可能是答案里的链接本身」；</li>
+<li>提醒：样本短（4–41 天）、未包含黑五周，方向明确但精确比率不确定。</li>
+</ul>
+<p><strong>🗂️ 第三辑四条结论</strong></p>
+<ol>
+<li><strong>「坚持 + 迭代」在受监管类目回报最大</strong>：TAL 的 90% 成本下降来自持续优化而非一次性的设置——获批类目（保险/金融）是低竞争蓝海；</li>
+<li><strong>高客单服务要追踪到合同</strong>：Verity 的 $65K 客户证明「点击报告看起来很惨」的渠道可能正在产出大单——服务端追踪 + 长归因窗口是此类目的生命线；</li>
+<li><strong>垂类文案的具体性定律再次验证</strong>：美妆的成分导向、3C 的参数导向、家装的角度导向——「具体」在每一个品类都是赢家的共同特征；</li>
+<li><strong>Amazon 归因盲区</strong>：如果你的产品同时在 Amazon 销售，ChatGPT 广告的真实贡献可能部分落在 Amazon 上——增量和归因测量（WorkMagic 式地理实验）是看清全貌的唯一方法。</li>
+</ol>
+<h2 id="ch-第三十二章-创意生产与测试体系">第三十二章 创意生产与测试体系（AI 工作流）</h2>
+<blockquote><p>前一章讲「投什么」，本章讲「素材从哪来、怎么测、什么时候换」——这是多数团队最缺的运营系统。</p></blockquote>
+<h3>32.1 创意生产流水线（五步）</h3>
+<ol>
+<li><strong>Brief（最重要的一步，占 30–45 分钟）</strong>：写清产品、核心差异点、价格带、目标人群、购买链接——AI 生成的质量上限由 brief 决定；</li>
+<li><strong>AI 生成角度变体</strong>：让 AI 按「三角度 × 两钩子」生成 6–9 条（利益 / 证明 / 解决限制 × 不同钩子写法），并明确指令「每个角度必须是不同类型的切入点」——否则六条听起来一样等于白测；</li>
+<li><strong>政策预检 + 人工审声明</strong>：逐条过广告政策（无凭据最高级、疗效声明），每条声明要有出处，指名负责人签字；</li>
+<li><strong>组装与配对</strong>：图与文案逻辑配对（别随机组），先让 AI 生成 1 条完整样稿确认方向，再批量产出其余变体（省额度也省返工）；</li>
+<li><strong>入库</strong>：给每个版本稳定命名（版式_角度_编号），建立「素材仓库 + 冷备池」——这是第十二章避坑经验的基础设施。</li>
+</ol>
+<h3>32.2 AirOps 25 条实测中的硬数据（2026-10）</h3>
+<table>
+<thead>
+<tr><th>测试</th><th>结果</th></tr>
+</thead>
+<tbody>
+<tr><td>真人图 vs logo 图</td><td>换真人图后 CTR <strong>+7%</strong>（官方网络研讨会口径，非对照实验）</td></tr>
+<tr><td>AI 生成文案 vs 人工基线</td><td>AI 版 CTR <strong>+2.3%</strong>（尚无统计显著性，继续跑）</td></tr>
+<tr><td>hints 数量</td><td>每广告组约 <strong>30 条</strong>、每条 5–7 个词，够用且好维护</td></tr>
+<tr><td>hints 过细的反例</td><td>详见第 31.5 节：写满人口属性 → 零投放</td></tr>
+<tr><td>B2B 触达现实</td><td>大部分触达是 B2C 移动端用户——B2B 预算控制在最小测试额</td></tr>
+</tbody>
+</table>
+<h3>32.3 测试纪律（六条铁律）</h3>
+<ol>
+<li><strong>一次只动一个变量</strong>：新角度 + 新图的变体无法归因；</li>
+<li><strong>每组测 6–9 条</strong>：三角度 × 两三钩子；再多每条分到的花费太少，结果与随机无异；</li>
+<li><strong>先定「规模规则」再开投</strong>：每组最少多少曝光/转化才下结论，开跑前写下来；</li>
+<li><strong>别在 72 小时内杀广告</strong>：AI 优化需要曝光和转化校准，学习期只看「花钱是否正常、有没有政策标记」；</li>
+<li><strong>第 2–4 周找模式</strong>：赢的不是某条广告，而是「哪类角度/图风/钩子结构在赢」——把模式记下来，作为下一轮生成的输入；</li>
+<li><strong>别忘落地页</strong>：广告与页面承诺不一致时，所有变体表现同样差，测试什么也说明不了。</li>
+</ol>
+<h3>32.4 创意增强（Creative Enhancements）的姿态选择</h3>
+<p>2026-10 底起系统默认开启 creative enhancements（自动改写/翻译/缩放广告），决策规则：</p>
+<ul>
+<li><strong>保持默认开启</strong>：弹性直效型广告——对话匹配与自动翻译带来的收益大于风险；</li>
+<li><strong>手动关闭</strong>：语音、声明、价格、合规披露必须逐字保留的广告；</li>
+<li>注意设置分账户级与 campaign 级，<strong>campaign 级覆盖账户级</strong>——账户级关闭不会关掉已开启的 campaign，要逐个检查；</li>
+<li>无论开关与否：输入的是一组「深度品牌化测试集」而不是单条素材——开着增强时系统会混编你的原始素材，原始素材越强、输出越在调上。</li>
+</ul>
+<h3>32.5 疲劳管理与刷新节奏</h3>
+<ul>
+<li>变体之间必须「概念级不同」（不同视觉方案、不同文案角度）；元素级微调（换个别词）会让拍卖把它们当同一条广告，测试无效；</li>
+<li>性能在第 2 周掉头向下 = 疲劳信号：把元素级变体留给已验证的赢家做二轮生成；</li>
+<li>建立「创意图书馆」：每轮测试的模式结论（赢的钩子结构、图风、角度类型）沉淀下来，成为下一轮 AI 生成的 brief——<strong>系统要自我改进，靠的是这个循环而不是手感</strong>。</li>
+</ul>
+<h3>32.6 新格式的早期信号（Sponsored Agents / 视觉广告）</h3>
+<ul>
+<li><strong>WorkMagic 增量研究（Dose，健康品牌）</strong>：地理保持组实验显示，增量直接下单数是点击归因数的 <strong>2.3 倍</strong>，其中 67% 的增量订单来自新客——<strong>点击归因可能系统性低估了这个渠道</strong>；</li>
+<li><strong>视觉广告（图像生成中插播）</strong>：美国试点中，适合「产品使用灵感」类展示；时尚、家居、旅游品牌优先关注；</li>
+<li><strong>印度市场生态</strong>：上线首周即有 50+ 品牌开投（Tanishq、Mamaearth、Bajaj Life 等），WPP/Omnicom 为首批代理伙伴，日预算低至 ₹725——印度是观察新市场起量的最佳样本；</li>
+<li><strong>DoubleVerify 与 IAS</strong> 的品牌适宜性评估试点进行中——品牌安全体系在完善，大品牌进场的最后障碍正在被移除。</li>
+</ul>
+<h3>32.7 延伸工具链：ChatGPT+Canva 仿图法（社区实战）</h3>
+<p>中文跨境社区 Veryfb 复盘的 AI 素材工作流，解决「AI 生图同质化」瓶颈，可迁移到 ChatGPT Ads 素材生产：</p>
+<ol>
+<li><strong>找参照</strong>：在 Canva 的优质模板库里挑一个与你的广告版式匹配的模板（构图、配色、层级）；</li>
+<li><strong>AI 生图</strong>：让 ChatGPT 调用生图模型（如 GPT Image 系列），附上参照图 + 描述你想要的品牌风格，产出同结构但原创的素材；</li>
+<li><strong>Canva 精修</strong>：把 AI 生成的图放进 Canva 套模板排版，补齐文字层级与品牌元素；</li>
+<li><strong>优势</strong>：学习成本远低于 ComfyUI 等专业工具；有参照图约束，AI 不会「自由发挥」出离谱构图；产出与竞品拉开差异（大家都用同款 AI 提示词时，参照系就是护城河）。</li>
+</ol>
+<p>配合第 32.1 节的流水线使用：Brief → 参照图选择 → AI 生图 → Canva 精修 → 政策预检 → 入库测试。</p>
+<p>一句话总结本章：<strong>让 AI 做量产，让人做判断；让系统跑测试，让规则定生死。</strong></p>
+<h2 id="ch-第三十三章-sponsored-agents-深挖">第三十三章 Sponsored Agents 深挖：Agent 设计全模板</h2>
+<h3>33.1 现状回顾</h3>
+<p>Sponsored Agents 仍处受限阶段（官方一处页面称 limited alpha 不接受申请，另一处称正向合格广告主滚动开放——以后台实际显示为准）。它只在<strong>转化优化 campaign</strong> 上运行（需开启 Enable agent chats），Agent 在 Ads Manager 的 Agent builder 里搭建。本章提前备好设计模板，等权限开放即可直接填。</p>
+<h3>33.2 Agent Builder 两个文本字段的写法模板</h3>
+<p><strong>字段一：Business info（业务信息）——Agent 的知识底座</strong></p>
+<table>
+<thead><tr><th>要素</th><th>要写的内容</th><th>示例（表带店）</th></tr></thead>
+<tbody>
+<tr><td>业务是什么</td><td>一句话说清产品与服务范围</td><td>专为 Apple Watch 设计的钛合金/运动表带与保护壳</td></tr>
+<tr><td>给谁用</td><td>目标人群与使用场景</td><td>户外运动玩家、日常通勤、Apple Watch Ultra 49mm 用户</td></tr>
+<tr><td>哪里可用</td><td>销售区域、发货范围、渠道</td><td>美国境内官网直发，45 天退换</td></tr>
+<tr><td>关键政策</td><td>价格带、保修、退换、兼容性边界</td><td>$26–159；兼容 Series 4 及以上（Ultra 专用款除外）</td></tr>
+</tbody>
+</table>
+<p><strong>字段二：Guidelines（行为准则）——Agent 的性格与边界</strong></p>
+<ul>
+<li><strong>语气</strong>：如「友好、直接、像懂行的店员，不用营销腔」；</li>
+<li><strong>追问逻辑</strong>：如「用户没说手表型号时先问型号；纠结两款时主动给对比表」；</li>
+<li><strong>边界声明</strong>：明确「不能完成购买、不能查订单、不能承诺未写的政策」——遇到这些请求就引导去网站；</li>
+<li><strong>兜底</strong>：不知道答案时说不知道并给官网链接，不编造。</li>
+</ul>
+<p>官方捷径：Ads Manager 插件可以从你的网站、品牌手册和 FAQ 自动起草这两个字段，零售商还能关联商品 Feed 让 Agent 做目录内推荐。发布前务必用测试对话逐条试。</p>
+<h3>33.3 你的品牌适不适合上 Agent</h3>
+<table>
+<thead><tr><th>适合</th><th>不适合</th></tr></thead>
+<tbody>
+<tr><td>购买前需要咨询的产品（保险、旅游、B2B、家装、定制）</td><td>纯价格驱动的冲动型低价品</td></tr>
+<tr><td>兼容性/规格问题多的品类（配件、电子、零件）</td><td>答案显而易见的标准化商品</td></tr>
+<tr><td>售后政策复杂、需要提前说清楚的生意</td><td>没有人力维护 Agent 知识库的小团队</td></tr>
+</tbody>
+</table>
+<h3>33.4 运营要点</h3>
+<ul>
+<li>Agent 的回答全部来自你写的文字——<strong>价格、政策一变就要同步更新 Agent builder</strong>（这与第十二章「冷备素材」逻辑一致）；</li>
+<li>不能自带外部 Agent、不能跑自家插件；Business Hub 与 Ads Manager 的 Agent 暂不同步，两边都用要各建一份；</li>
+<li>广告主只能看到对话模式的汇总洞察，看不到单条对话——优化 Agent 靠「自己反复测试 + 洞察里的对话模式」。</li>
+</ul>
+<h2 id="ch-第三十四章-拒审原因完整对照表">第三十四章 拒审原因完整对照表</h2>
+<p>按「账户 → 素材 → 落地页 → 展示」四层整理。被拒时先定位层级，再按「修复动作」处理——申诉（Appeal/Request Review）是最快路径，7 天无果再发 ads-support@openai.com（附账户 ID + 问题类别）。</p>
+<table>
+<thead><tr><th>层面</th><th>常见拒因</th><th>修复动作</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">账户层</td><td>商业验证失败（身份/所有权/关联无法核实）</td><td>核对账户、广告、落地页与业务实体完全一致后重新提交；进行中最长 7 个工作日</td></tr>
+<tr><td>行业不合格（主业落在受限类目）</td><td>查第 21.3 节红绿灯表；用申诉链接提交证明材料</td></tr>
+<tr><td>品牌审核未过（favicon 缺失/品牌名不符）</td><td>补 ≥256×256 的 logo；确认广告主名称与官网一致</td></tr>
+<tr><td>账户花费达标后触发补充验证</td><td>这是正常流程，及时响应即可；不响应会停投</td></tr>
+<tr><td rowspan="5">素材层</td><td>无凭据的最高级/夸大声明（「最好」「第一」「治愈」）</td><td>改写为可验证的具体声明（「45 天退换」「IP68 防水实测」）</td></tr>
+<tr><td>标题/描述超字符限（50/100）</td><td>写到建议区间（16–24 / 32–48），手机端不截断</td></tr>
+<tr><td>图片不合规（非 1:1、含过多文字、链接非直达文件）</td><td>重导 1200×1200 方图；图内文字最小化；链接直达 PNG/JPG 文件</td></tr>
+<tr><td>广告与落地页承诺不一致（价格、优惠、政策）</td><td>同步更新页面或广告——一致性问题同时伤转化</td></tr>
+<tr><td>健康/Wellness 声明越界</td><td>按第 21.3 节对照；「易痘肌适用」安全，「治疗痤疮」越界</td></tr>
+<tr><td rowspan="3">落地页层</td><td>屏蔽 OAI-AdsBot / OAI-SearchBot</td><td>检查 robots.txt 与防火墙；无法被抓取评估的页面不能投放</td></tr>
+<tr><td>页面无法访问/需要登录</td><td>换公开可访问的 URL；直链页面而非分享页</td></tr>
+<tr><td>页面内容与广告声明矛盾</td><td>价格、库存、退换信息与广告逐字对齐</td></tr>
+<tr><td>展示层</td><td>出现在敏感对话旁的合规担忧</td><td>平台已自动排除敏感话题（心理健康、政治、自残、赌博等）；合格广告主可用否定词组（Negative Phrases）进一步收窄</td></tr>
+</tbody>
+</table>
+<p>预防永远比申诉便宜：素材「冷备池」提前过审（第十二章）、Feed 上传前自查声明（第二十八章）、改品牌资产前想清楚（触发全账户品牌重审）。</p>
+<h2 id="ch-第三十五章-渠道预算组合策略">第三十五章 渠道预算组合策略</h2>
+<h3>35.1 四大渠道的角色分工</h3>
+<table>
+<thead><tr><th>渠道</th><th>抢的是什么</th><th>在组合里的角色</th><th>预算特征</th></tr></thead>
+<tbody>
+<tr><td>Google 搜索</td><td>主动搜索的商业意图</td><td>承接确定性需求，量最大、归因最成熟</td><td>主力盘，占大头</td></tr>
+<tr><td>Meta / TikTok</td><td>受众注意力与兴趣激发</td><td>规模化触达与冲量</td><td>主力盘，大促集中放量</td></tr>
+<tr><td><strong>ChatGPT Ads</strong></td><td><strong>决策当下的对话意图</strong></td><td>新客挖掘 + 需求早期占位</td><td>测试盘：搜索预算的 5–10% 起步</td></tr>
+<tr><td>邮件 / 再营销</td><td>已有触点的转化与复购</td><td>收口与复购</td><td>按流量配套</td></tr>
+</tbody>
+</table>
+<p>定位一句话：<strong>ChatGPT 是增量渠道，不是替代品</strong>（Graphite 建议：作为 addition 预算，而不是从 Google 里 swap 出来）。</p>
+<h3>35.2 三阶段预算框架</h3>
+<table>
+<thead><tr><th>阶段</th><th>时长</th><th>目标与预算动作</th></tr></thead>
+<tbody>
+<tr><td>测试期</td><td>0–30 天</td><td>固定「哪怕零回报也愿意花」的测试额（日预算 $25–50）；目标：跑通归因、攒 CTR 基准、找到 2–3 个赢的角度</td></tr>
+<tr><td>验证期</td><td>30–90 天</td><td>点击版升级转化版；按广告组砍尾部（CPA 差 2 倍属正常）；预算每次 +30–50%</td></tr>
+<tr><td>规模化期</td><td>90 天+</td><td>Feed/多格式全线铺开；新市场开放 48 小时内复制打法；geo 增量实验验证因果后加码</td></tr>
+</tbody>
+</table>
+<h3>35.3 分配决策参考</h3>
+<ul>
+<li><strong>品类研究成本越高，ChatGPT 权重越高</strong>：需要反复对比的品类（3C、旅游、B2B、家居）值得测试盘上浮；即时冲动型消费以 Meta/社交为主；</li>
+<li><strong>看「点击 → 真实会话」质量而非绝对 CPC</strong>：Stream 数据（70%+ 会话转化率）说明 ChatGPT 点击的含金量要单独评估；</li>
+<li><strong>新客占比是加码依据</strong>：80–93% 新客意味着它补的是 Meta/Google 覆盖不到的增量人群——增量验证（geo 实验）通过后可以把测试盘升级为常规盘；</li>
+<li><strong>大促双轨</strong>：平时 Feed 常青低消耗，黑五/节日按 Newegg 模式另开爆发 campaign（第 22 章时间线）；</li>
+<li><strong>别忘免费那条腿</strong>：GEO（第二十九章）不花媒介费但吃内容人力——把「付费测试的赢家角度」同步做成自然内容，双占位。</li>
+</ul>
+<h2 id="ch-第三十六章-术语表与模板附录">第三十六章 术语表与模板附录</h2>
+<h3>36.1 术语速查表</h3>
+<table>
+<thead><tr><th>术语</th><th>大白话解释</th></tr></thead>
+<tbody>
+<tr><td>Context hints</td><td>广告组层级设置的自然语言提示，描述「什么对话适合展示我的广告」；不是关键词，不保证投放</td></tr>
+<tr><td>oCPC / oCPM</td><td>转化优化计费：按有效点击（oCPC）或展示（oCPM）付费，但不按转化付费；转化只是优化方向</td></tr>
+<tr><td>Target CPA / CPC</td><td>平均成本目标（2026-11-09 起取代 Max Bid/Max CPC）；单次成本可高于或低于目标</td></tr>
+<tr><td>二价拍卖</td><td>相关性加权的第二价格竞价——相关性决定一半价格，写得好可以少出钱</td></tr>
+<tr><td>oppref</td><td>OpenAI 自家的点击标识参数（相当于 Google 的 gclid），落地页链路必须保留它</td></tr>
+<tr><td>Pixel / CAPI</td><td>网页像素 + 服务端转化回传；两者同开比单开多测得 57% 转化</td></tr>
+<tr><td>GEO</td><td>生成式引擎优化：让 ChatGPT 的自然回答提到你的品牌（不花钱，靠内容与口碑）</td></tr>
+<tr><td>Delta Feeds</td><td>只同步价格/库存变化的增量 Feed 接口，不用重传整个目录</td></tr>
+<tr><td>Sponsored Agents</td><td>点击广告后与品牌 AI Agent 对话的格式；Agent 由广告主在 Agent builder 用文字定义</td></tr>
+<tr><td>Creative enhancements</td><td>系统自动改写/翻译/缩放广告创意的功能，2026-10 底默认开启</td></tr>
+<tr><td>Negative Phrases</td><td>合格广告主可用的展示排除短语，收窄品牌政策相关的投放位置</td></tr>
+<tr><td>BLUF</td><td>Bottom Line Up Front——结论写第一句，GEO 引用的核心写法</td></tr>
+</tbody>
+</table>
+<h3>36.2 Context Hints 模板库（套公式即用）</h3>
+<p>公式：<strong>[产品/服务] + for + [人群] + who/when + [情境或限制]</strong></p>
+<ul>
+<li>电商：「[防水等级] [品类] for [人群] who [场景限制]」→ <i>Waterproof shell jacket for commuters who bike in the rain</i></li>
+<li>本地服务：「[服务类型] in [城市]，[价格/承诺]，适合 [紧急程度/需求]」→ 官方水管工示例</li>
+<li>SaaS：「[工具类型] for [规模+行业] that need [具体任务]」→ 官方会计软件示例</li>
+<li>App：「[核心功能] app for [人群] who want [具体结果]」</li>
+</ul>
+<h3>36.3 标题公式库（16–24 字符）</h3>
+<ul>
+<li>利益式：[核心好处] + [对象] → 「Titanium Band for Ultra」</li>
+<li>数字式：[数量/规格] + [价格锚] → 「60-Count From $12 · Never Run Out」</li>
+<li>问题式：[用户痛点问句] → 「Towel Bacteria On Your Face?」</li>
+<li>对比式：[X] vs [Y]，[你的差异点] → 「Titanium vs Silicone Bands」</li>
+</ul>
+<h3>36.4 周报模板字段（给老板看的版本）</h3>
+<ol>
+<li>本周花费 / 展示 / 点击 / CTR / CPC（对比上周）</li>
+<li>深层转化：注册/加购/购买（分 campaign 列）</li>
+<li>点击 → GA4 会话比值（校准数据可信度）</li>
+<li>赢的广告组与角度（附创意截图）</li>
+<li>新测试与下周计划（hints/创意/预算调整各一条）</li>
+<li>大盘对照：ChatGPT 自然流量、品牌词搜索变化</li>
+</ol>
+<h2 id="ch-第三十七章-geo深度专章-检索机制与引用科学">第三十七章 GEO 深度专章：检索机制与引用科学</h2>
+<blockquote><p>第 29 章讲了 GEO 的实操清单，本章往下挖一层：ChatGPT 到底<strong>怎么检索、怎么引用</strong>。理解了机制，GEO 的每个动作才有依据。内容基于 2026 年发表的三项关键研究：RESONEO 1200 条答案拆解、Ahrefs 140 万条提示分析、以及一篇 2026 年 10 月的学术论文（含 API 重放实验）。</p></blockquote>
+<h3>37.1 颠覆认知：OpenAI 有自己的索引，Bing 不供应它</h3>
+<p>RESONEO 团队拆解了 1200 条 ChatGPT 回答、88,000 条搜索结果、26,900 个独立页面，发现 ChatGPT 的信息接地分三层：<strong>发现索引（OpenAI 自建，内部代号 labrador）→ 阅读缓存 → 少量实时打开的页面</strong>。三个颠覆性结论：</p>
+<ul>
+<li><strong>Bing 不供应 OpenAI 的索引</strong>：同一组查询下，仅 1.5% 的 labrador 结果出现在 Bing 前 20 位；labrador 的摘要与 Bing 摘要零重合（Bing 标题截断 75 字符，labrador 有 24% 超过此限，最长 289 字符——说明是两套系统）；</li>
+<li><strong>Instant 模式（免费用户的默认）93% 的回答不打开任何页面</strong>——回答完全基于标题 + 约 200 字符的摘要生成；</li>
+<li><strong>摘要构造不看 query</strong>：摘要锚定在你的 H1 上（大写渲染）+ H1 周围的可见文本（分类标签、图片 alt、作者、日期、目录都可能在里面）。实测有案例摘要 100% 是目录、0% 是正文。<strong>meta description 被完全忽略</strong>。</li>
+</ul>
+<p><strong>对广告主的推论</strong>：免费用户（恰是广告受众）看到回答所依据的，主要是「你的 H1 + H1 后紧跟的 200 字符」。把关键声明写在页面开头、把 H1 写成可被摘录的陈述句，是 GEO 的第一杠杆。</p>
+<h3>37.2 检索机制：query fan-out 与「引用的彩票」</h3>
+<ul>
+<li><strong>查询扇出（query fan-out）</strong>：用户的一条提示会被改写成多个针对性搜索；学术研究用 API 重放发现，ChatGPT <strong>每次回答都重新改写查询</strong>——同一天两次运行的查询重叠度仅 2.7%，被引页面重叠也只有 15%；</li>
+<li><strong>检索解释一切</strong>：被引用的页面首先是「被检索到的」页面——检索命中解释了 32% 的引用变异，而页面属性（FAQ 块、结构化数据、摘要框、页面速度）只解释 2.8%，且仅跨站有效；</li>
+<li><strong>按语义而非关键词排序</strong>：排名与页面语义相似度的相关性（ρ=0.20）远高于传统 BM25 关键词匹配（ρ=0.08）；</li>
+<li><strong>付费与免费的搜索池不同</strong>：免费 Instant 主要查自有索引（labrador）；付费 Thinking 模式 75.3% 抓取 Google 结果 + 实时打开页面（每对话约 100 条结果 / 28 个域名 vs Instant 的 11 条）。</li>
+</ul>
+<h3>37.3 引用的分层真相：ref_type 与 Reddit 悖论</h3>
+<p>Ahrefs 分析 140 万条 ChatGPT 提示，发现检索来源分五类（ref_type），引用率天差地别：</p>
+<table>
+<thead><tr><th>来源类型</th><th>引用率</th><th>解读</th></tr></thead>
+<tbody>
+<tr><td>search（搜索索引）</td><td><strong>88.46%</strong></td><td>想被引用，必须进入搜索选择池——内容要能排名</td></tr>
+<tr><td>news（新闻）</td><td>12.01%</td><td>新闻稿与媒体报道是第二杠杆</td></tr>
+<tr><td>reddit</td><td>1.93%</td><td><strong>67.8% 的未引用 URL 来自 Reddit</strong>——ChatGPT 用 Reddit 理解话题、判断共识，但几乎不引用它</td></tr>
+<tr><td>youtube</td><td>0.51%</td><td>大量被抓取，极少被引用</td></tr>
+<tr><td>academia</td><td>0.40%</td><td>同上</td></tr>
+</tbody>
+</table>
+<p><strong>Reddit 悖论</strong>：「从人群学习，然后引用另一个机构」。Reddit 上的真实口碑依然影响答案的措辞与倾向（值得做），但别指望 Reddit 帖子本身被引用——引用会流向机构性来源。</p>
+<h3>37.4 品牌先验：大品牌「被记住」，小品牌「被搜到」</h3>
+<p>论文最有趣的部分：ChatGPT 会把它<strong>认识的品牌写进搜索查询里</strong>，甚至在没有页面证据的情况下直接点名品牌；对照实验显示，仅凭品牌名就会改变模型对同一组事实产品的排序。</p>
+<ul>
+<li><strong>大品牌</strong>：排序主要由模型记忆决定（一个品牌分数可预测 75% 的配对结果），搜索只是微调；</li>
+<li><strong>小品牌/新品牌</strong>：模型不认识你时没有稳定排序——<strong>搜索证据能把稳定性恢复到约 80%</strong>。</li>
+</ul>
+<p>启示：新品牌唯一的路是「可抓取、语义匹配、可被引用」的内容页 + 站外提及积累；这恰好解释了为什么第 31 章的新品牌案例都从内容页起步。</p>
+<h3>37.5 引用源的经营优先级（24,960 条答案的研究）</h3>
+<ul>
+<li><strong>36% 的网站占了 93% 的 AI 引用</strong>——引用高度集中，经营少数关键源胜过广撒网；</li>
+<li><strong>ChatGPT 与 Google AI Mode 的引用源几乎不重叠</strong>：第一方/厂商自有页面占 ChatGPT 引用的 <strong>52.3%</strong>（AI Mode 仅 30.4%）；大型社交/UGC 平台在 ChatGPT 引用中只占 1.1%（AI Mode 是 31.7%）；</li>
+<li><strong>双引擎高频引用源值得重点经营</strong>：Forbes、NerdWallet、Trustpilot、G2、Healthline、Capterra、BBB 等——评测、目录、点评平台的完整档案是跨引擎通用的资产。</li>
+</ul>
+<h3>37.6 GEO 监测工具对比（2026-11 价格）</h3>
+<table>
+<thead><tr><th>工具</th><th>入门价</th><th>覆盖引擎</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td>Otterly.AI</td><td>$29/月（15 条提示）</td><td>7 个（Claude 等加购）</td><td>最低成本起步，适合单人/小团队</td></tr>
+<tr><td>Peec AI</td><td>$95/月（50 条）</td><td>8 选 3（企业版至 26）</td><td>性价比最优的深度测量，含来源差距分析</td></tr>
+<tr><td>Promptwatch</td><td>$95/月</td><td>4 个</td><td>监测 + 内容生产一体</td></tr>
+<tr><td>Semrush AI Visibility</td><td>$99/月/域名</td><td>4 个</td><td>已在用 Semrush 的团队</td></tr>
+<tr><td>Profound</td><td>企业定制</td><td>最多 9 个</td><td>大品牌，含 API 与专属支持</td></tr>
+</tbody>
+</table>
+<p><strong>免费替代方案</strong>：①Google Search Console 与 Bing Webmaster Tools 现已免费报告「你的页面是否被用作 AI 来源」；②GA4 看 AI 引荐流量；③用第 29 章的固定问题集每周手动测——小体量阶段完全够用。</p>
+<h3>37.7 把 GEO 与广告串成一个闭环（30 天启动计划）</h3>
+<table>
+<thead><tr><th>周</th><th>GEO 动作</th><th>广告联动</th></tr></thead>
+<tbody>
+<tr><td>第 1 周</td><td>建 10–20 条「买家问题清单」；检查 robots.txt 放行 OAI-SearchBot；关 JS 验证答案在 HTML 里</td><td>同清单用于 context hints——同一份问题两个渠道共用</td></tr>
+<tr><td>第 2 周</td><td>每问题一页：BLUF 写法、数字带单位日期、对比表格化</td><td>用广告测同一组问题的哪些角度有点击力</td></tr>
+<tr><td>第 3 周</td><td>补齐评测/目录平台档案（G2、Trustpilot 等），确保名称地址电话全网一致</td><td>—</td></tr>
+<tr><td>第 4 周</td><td>开始每周固定提问监测（手动或 Otterly Lite 级工具）</td><td>把 GEO 监测中出现的高频问题加进广告 context hints</td></tr>
+</tbody>
+</table>
+<p>核心心法：<strong>广告告诉你「哪些角度有注意力」，GEO 决定「这些角度能不能被记住」</strong>——两个系统共享同一份问题清单与同一组赢家角度，才是完整的 AI 时代获客引擎。</p>
+<h2 id="ch-第三十八章-视觉广告深度专章">第三十八章 视觉广告深度专章（图像生成中插播）</h2>
+<blockquote><p>「广告形式深挖」系列第四章。视觉广告（Image-generation ads）2026-10-05 发布、月底在美国开测，是目前最新的广告形式。</p></blockquote>
+<h3>38.1 基础：它是什么、何时出现</h3>
+<p>当 Free/Go 用户让 ChatGPT<strong>生成图片</strong>时（如「帮我设计一个客厅布局」），系统会在生成过程中展示带 Ad 标签的图片广告，<strong>图片生成完成后广告消失</strong>。核心特征：</p>
+<ul>
+<li><strong>位置</strong>：出现在用户正在生成的图片旁，与生成内容明确区隔、单独标注；</li>
+<li><strong>受众</strong>：仅美国 Free/Go 用户（与所有广告一致）；</li>
+<li><strong>形态</strong>：官方 mockup 显示两种布局——全宽图片轮播（一帧一图）+ 品牌名左上角 + Ad 标签右上角 + Learn more 按钮；</li>
+<li><strong>未公布细节</strong>：定向方式、定价、素材规格、报告口径、屏幕停留时长均未公布——SEJ 的评价是「目前更像一个值得关注的格式，而不是今天就需要围绕它规划的格式」。</li>
+</ul>
+<h3>38.2 三类官方指定的图像方向</h3>
+<p>OpenAI 在发布帖中明确了视觉广告的三种内容方向（示例为官方 grocery 案例的演绎）：</p>
+<table>
+<thead><tr><th>方向</th><th>含义</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>Product inspiration（产品灵感）</td><td>展示产品能带来什么</td><td>一桌用某品牌食材摆盘的晚餐灵感</td></tr>
+<tr><td>Product usage（产品使用）</td><td>产品在真实生活中的样子</td><td>产品在用户手中、用户家里的样子</td></tr>
+<tr><td>Experiences（体验）</td><td>产品所造就的体验</td><td>某次旅行/某顿大餐的完整体验画面</td></tr>
+</tbody>
+</table>
+<h3>38.3 为什么 OpenAI 先在「生图等待期」插广告</h3>
+<p>这是一个被低估的设计洞察：用户等待图片生成的几秒到几十秒，是 ChatGPT 里<strong>唯一一段「注意力空闲但意图活跃」的窗口</strong>——用户刚表达了明确的视觉意图（画客厅 = 在意家居；画旅行 = 在规划出行），且处于等待状态。对比之下，搜索结果页的注意力在竞争结果之间，信息流里的注意力在内容上。生图等待期的广告注意力是「独占」的。</p>
+<h3>38.4 适用品类与准备建议</h3>
+<p><strong>天然适配</strong>：家居、室内设计、时尚穿搭、旅游、餐饮、活动策划——用户本来就会在这些品类里生成图片；</p>
+<p><strong>现在能做的四件事</strong>：</p>
+<ol>
+<li><strong>按 Feed 广告的方式准备 brief</strong>——官方信号显示视觉广告与商品目录天然衔接；</li>
+<li><strong>筛选已验证的图片资产</strong>：把跑赢过的单图/多图素材按「产品灵感/使用/体验」三类归档，开放时直接提交；</li>
+<li><strong>检查归因路径</strong>：视觉广告的度量细节未公布，先确保 Pixel+CAPI+第三方归因链路健康（第 7 章），避免开放时干等；</li>
+<li><strong>留意申请通道</strong>：首批是受邀广告主，后续滚动开放——保持 Ads Manager 账户活跃与合规记录是被邀请的前提。</li>
+</ol>
+<h2 id="ch-第三十九章-失败案例复盘专章">第三十九章 失败案例复盘专章：六种死因与预防</h2>
+<blockquote><p>成功案例教你怎么做对，失败案例教你为什么会错。本章把散落的失败实测按「死因」归类——每个死因都有真实出处，配预防措施。</p></blockquote>
+<h3>死因一：Context hints 写成人群定向表</h3>
+<p><strong>案例</strong>：r/PPC 实测贴——首版 hints 包含年龄、性别、行业、痛点、问题清单约 1000 词，结果<strong>几乎零投放</strong>（第 31.5 节）。<br><strong>病理</strong>：hints 是「需求情境描述」，不是定向控件；写得越像受众定向表，系统越无法匹配对话。<br><strong>预防</strong>：每条 5–7 词、聚焦一个想法（What/Who/When 公式）；去掉人口统计学限制；每广告组约 30 条。</p>
+<h3>死因二：预算过早放大</h3>
+<p><strong>案例</strong>：巴西代理商——预算放大 6 倍后 CPC 从 R$1.03 涨到 R$4.09、转化率跌 88%；Toxicturkey——$3,000 AUD 一个月「什么也没发生，全部关停」。<br><strong>病理</strong>：系统学习期需要稳定的转化数据，猛加预算会重置学习；且新渠道的前 30 天大概率是「学费期」。<br><strong>预防</strong>：每周最多 +30–50%；开跑前写下止损规则（如 2.5 倍目标 CPA 零销售即停）。</p>
+<h3>死因三：品类与受众天然错配</h3>
+<p><strong>案例</strong>：B2B 软件开发公司「零线索」；ClickUp 官方账号自述「有点击零转化，对比 Google 像往洞里扔钱」；多个 B2B 投手指出——<strong>广告只触达 Free/Go 用户，用免费版的人很少会为昂贵的后续产品付费</strong>。<br><strong>病理</strong>：受众画像与付费能力错位，不是投放技术问题。<br><strong>预防</strong>：B2B 把预算压到最小测试额、把 ChatGPT 定位为「触达新客的占位渠道」；先确认目标客群里 Free/Go 用户占比。</p>
+<h3>死因四：归因口径误判</h3>
+<p><strong>案例</strong>：多位投手在 last-click 下判「垃圾渠道」，但法兰克福学派研究显示 82% 的广告主零购买的同时，Dose 的地理增量实验却测出点击归因 2.3 倍的增量订单——<strong>两拨人看的不是同一个东西</strong>。<br><strong>病理</strong>：ChatGPT 是考虑渠道——用户看到广告，几天后品牌词搜索才购买；last-click 归因天然给不了它功劳；且 OpenAI 默认 30 天点击窗口与 Google 账户缩短后的窗口不可直接对比。<br><strong>预防</strong>：统一归因窗口再对比；看品牌词搜索提升与混合收入，而不是平台内直接购买；预算上量后做 geo 增量实验。</p>
+<h3>死因五：机器人流量与低质点击</h3>
+<p><strong>案例</strong>：有广告主声称「约 50% 的 ChatGPT 流量是机器人」、$0.07 的关键词点击「完全不转化」；LordCalcium：「只有点击、没有转化、页面停留极短」。<br><strong>病理</strong>：部分点击来自爬虫验证或低意图用户；平台侧已有 oppref+UTM 校验机制（爬虫访问不计费，第 7 章），但落地页侧仍可能误判。<br><strong>预防</strong>：核对 oppref 参数是否存活；过滤 GTM/GA4 中的爬虫流量；用深层转化而非 CTR 评估。</p>
+<h3>死因六：服务与流程问题</h3>
+<p><strong>案例</strong>：shaniko28——Feed 被无解释拒登，邮件三次、每次 3–4 天回复且答非所问，最终放弃 Feed 转小预算测试后离开。<br><strong>病理</strong>：早期平台的服务能力跟不上增长，Feed 被拒又「不可申诉」（第 28 章）。<br><strong>预防</strong>：上传前用第 21 章政策自查声明；Feed 数据质量一次修好；给审核留 2–4 周缓冲；把「冷备素材池」当作标配。</p>
+<h3>39.x 失败复盘的共同结论</h3>
+<ol>
+<li>死因高度集中在「把旧渠道的习惯带过来」——关键词思维、搜索级 ROI 预期、第一天就要回报；</li>
+<li>赢家与输家用的可能是同一套工具，差别在<strong>测试设计</strong>：预算规则、止损线、归因口径是否在开跑前写清楚；</li>
+<li>渠道在快速进化（转化追踪 6 周新、转化优化出价刚发布、归因窗口刚扩展）——<strong>今天的结论有效期可能只有三个月</strong>，保持小步测试比一次性下结论更安全。</li>
+</ol>
+<h2 id="ch-第四十章-ai购物代理化与未来趋势">第四十章 AI 购物代理化与未来趋势</h2>
+<h3>40.1 重要拐点：Instant Checkout 的退出与回归</h3>
+<p>2026 年 AI 购物领域最大的剧情反转：OpenAI 曾推出 Instant Checkout（ChatGPT 内直接结账），但 <strong>2026-03-24 官方宣布回撤</strong>——「初版 Instant Checkout 提供的灵活度不及我们的预期，我们改为让商家使用自己的结账体验，把精力聚焦在商品发现上」。此后 Instant Checkout 仅以 Beta 形式留给少数平台型合作伙伴。</p>
+<p>这个决定的含义：<strong>ChatGPT 把「发现」留给自己，把「成交」还给商家</strong>——用户在 ChatGPT 里发现和比较商品，但点击后进入商家自己的网站/App 完成购买，且「在你的网站或 App 上产生的购买不收任何费用」。对独立站卖家而言，客户关系、支付与售后都留在自己手里。</p>
+<h3>40.2 2026 年 AI 购物代理化时间线</h3>
+<table>
+<thead><tr><th>时间</th><th>事件</th></tr></thead>
+<tbody>
+<tr><td>2026-09-08</td><td>Meta 发布 Muse——可浏览零售网站、推荐商品并完成购买的智能代理（美国）</td></tr>
+<tr><td>2026-09-16</td><td>OpenAI 开始测试 Sponsored Agents；HubSpot/Shopify 成首批伙伴</td></tr>
+<tr><td>2026-10-15</td><td>Google 在搜索与 Gemini 中上线 Universal Cart（美国）</td></tr>
+<tr><td>2026-11-10</td><td>OpenAI 开放 Business Hub Beta：验证过的商家可自行上传商品 Feed；Shopify/Etsy 目录已自动接入</td></tr>
+<tr><td>2026-11-13</td><td>OpenAI 发布 <strong>ChatGPT Wallet</strong>：代理可代替用户在商家的结账页付款（美国 Pro 用户起步）</td></tr>
+</tbody>
+</table>
+<h3>40.3 商家准备清单（OpenAI Commerce Partner Playbook 要点）</h3>
+<ol>
+<li><strong>商品信息可发现</strong>：在 ChatGPT 认领你的商家身份（Business Hub），上传含实时价格与库存的商品 Feed；</li>
+<li><strong>确保代理可访问</strong>：配置 CDN/防火墙识别 Web Bot Auth 签名请求——别把 ChatGPT 代理当成攻击者误拦；</li>
+<li><strong>支付风控适配</strong>：代理代付可能被风控系统误杀（拒单/取消）——OpenAI 正与 Forter、Riskified、Sardine、Signifyd 及 Adyen、Checkout.com、Stripe 合作让风控识别「合法的代理购买」；</li>
+<li><strong>构建插件（可选）</strong>：让代理查库存、管理购物车或执行其他操作，网站可加 WebMCP 工具。</li>
+</ol>
+<h3>40.4 对广告主的三层含义</h3>
+<ul>
+<li><strong>近期</strong>：广告（Sponsored 卡片/Agents）+ 商品 Feed + GEO 是三件套——分别买「答案下方」、占「商品卡片」、争「答案正文」，且 Feed 数据一次修好三处受益；</li>
+<li><strong>中期</strong>：ChatGPT Wallet 这类「代理代付」会改变归因结构——购买发生在你的结账页，但「是谁促成的」会更难归因；尽早建立增量实验能力；</li>
+<li><strong>远期</strong>：当代理能替用户完成比价与下单，<strong>品牌先验（第 37.4 节）将成为终极战场</strong>——模型只推荐它「记得住」的品牌。广告与 GEO 都是在喂养这个记忆。</li>
+</ul>
+<h2 id="ch-第四十一章-新手faq速答">第四十一章 新手 FAQ 速答（20 问）</h2>
+<h3>入门与资格</h3>
+<p><strong>Q1：ChatGPT 广告要多少钱起步？</strong> 自助账户日预算 $25 起（美国），无开户费与最低消费；新户有「花 $500 送 $500」活动（14 天内花完）。</p>
+<p><strong>Q2：谁能看到广告？</strong> Free/Go 套餐的登录成年用户；Plus/Pro/Business/Edu 用户完全看不到。</p>
+<p><strong>Q3：中国公司能开户吗？</strong> 自助开户以企业注册地为准，中国大陆主体暂不能自助开户（路径见第十章）。</p>
+<p><strong>Q4：审核要多久？</strong> 账户验证最长 7 个工作日；广告审核通常更快但无 SLA——大促前留足 2–4 周缓冲。</p>
+<h3>投放操作</h3>
+<p><strong>Q5：先投哪种目标？</strong> 没有转化数据先投 Clicks；Pixel+CAPI 跑通且有点击数据后升级 Conversions（升级红利见第 31 章）。</p>
+<p><strong>Q6：context hints 写几条？</strong> 每广告组约 30 条、每条 5–7 词；上限 2000 条但别为了数量凑；更新是整体替换。</p>
+<p><strong>Q7：出价多少合适？</strong> 官方建议 $3–5 起步，但要按自己的单位经济学定；忽略「出价强度表」的绿灯提示（第 31.7 节）。</p>
+<p><strong>Q8：可以只投手机端吗？</strong> 可以按平台细分（iOS/Android/桌面）；欧洲实测 96% 点击来自移动端，落地页必须移动优先。</p>
+<p><strong>Q9：广告审核被拒怎么办？</strong> 看原因 → 改 → 后台申诉（最快）；7 天无果发 ads-support@openai.com。</p>
+<p><strong>Q10：改一条在投广告会怎样？</strong> 触发重审并暂停；提前备好已过审的冷备素材直接切换。</p>
+<h3>效果与衡量</h3>
+<p><strong>Q11：CTR 多少算正常？</strong> 行业中位约 1%（0.35–7.9% 区间）；>1% 正常、>2% 稀缺、<0.5% 换 hints 和创意角度。</p>
+<p><strong>Q12：为什么平台显示花费 $0？</strong> 花费数据延迟 7–8 小时、转化延迟 24–48 小时；同日决策只看展示/点击/CTR。</p>
+<p><strong>Q13：GA4 里看不到 ChatGPT 流量？</strong> 用 oppref 参数 + UTM 自建口径；爬虫访问不计费但对账时可能被误算（第 7 章）。</p>
+<p><strong>Q14：怎么判断该不该加预算？</strong> 每周 +30–50%；看深层转化与「点击→真实会话」比值，而不是平台内直接购买。</p>
+<p><strong>Q15：转化数据要花多少钱才够看？</strong> 够买 30–50 次转化的花费；目标 CPA $40 约 $1,200–2,000。</p>
+<h3>策略与进阶</h3>
+<p><strong>Q16：ChatGPT 广告能替代 Google 吗？</strong> 不能——它是增量测试盘（搜索预算的 5–10%），Google 承接确定性需求的量级仍大得多。</p>
+<p><strong>Q17：投广告能让 ChatGPT 推荐我吗？</strong> 不能。答案里的推荐靠 GEO（第 29、37 章）；两者是互补的双占位。</p>
+<p><strong>Q18：哪种广告格式最好？</strong> Feed 广告被官方称为「迄今最强」，SKU 多必上；单品测试用单图；视觉型品类加多图（第 26–28 章）。</p>
+<p><strong>Q19：日预算怎么定？</strong> 固定「哪怕零回报也愿意花」的测试额；日预算是七日均值，单日最多花 2 倍。</p>
+<p><strong>Q20：现在进场还来得及吗？</strong> 年化收入 10 亿美元、广告主数万，但多数品类竞争密度仍远低于 Google；转化优化出价、Hotel Beta、Sponsored Agents 等基建在快速成熟——低成本学习窗口仍在，但「48 小时上新」式的市场套利窗口会越来越短。</p>
+<p><strong>全书完。</strong>建议每季度回到第 2 章时间线与第 20 章格局章核对平台变化，让这本教程保持「活文档」状态。</p>
+</main>
+<script>
+// TOC follows reading progress: highlight current chapter + its part, auto-scroll sidebar
+const items = [...document.querySelectorAll('.nav-item')];
+const secs = items.map(i => document.getElementById(i.getAttribute('href').slice(1)));
+const partHeads = [...document.querySelectorAll('.nav-part')];
+
+function updateToc() {
+  let cur = 0;
+  secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= 90) cur = i; });
+  items.forEach((i, n) => i.classList.toggle('active', n === cur));
+
+  // highlight the part header that owns the current chapter
+  let activePart = -1;
+  partHeads.forEach((p, idx) => {
+    p.classList.toggle('active', p.compareDocumentPosition(items[cur]) & Node.DOCUMENT_POSITION_FOLLOWING);
+    if (p.classList.contains('active')) activePart = idx;
+  });
+  partHeads.forEach((p, idx) => p.classList.toggle('active', idx === activePart));
+
+  // keep the active item in view inside the sidebar
+  const el = items[cur];
+  if (el) el.scrollIntoView({ block: 'nearest' });
+}
+let tocTick = false;
+window.addEventListener('scroll', () => {
+  if (!tocTick) {
+    tocTick = true;
+    requestAnimationFrame(() => { updateToc(); tocTick = false; });
+  }
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  document.getElementById('progress').style.width = (p * 100) + '%';
+  document.getElementById('backtop').classList.toggle('show', h.scrollTop > 600);
+}, { passive: true });
+updateToc();
+</script>
+</body>
+</html>

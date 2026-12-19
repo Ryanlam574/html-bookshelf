@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FeelCosy — Since 2013. A Fresh Towel, Every Wash.</title>
+<style>
+  :root{
+    --green:#0d6e5e; --green-d:#0b4a3f; --cream:#faf7f0; --sand:#f0ead9;
+    --ink:#22261f; --sub:#5f6358; --line:#e5e2da; --gold:#b8860b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,"SF Pro Text","Helvetica Neue","PingFang SC",sans-serif;
+    color:var(--ink); background:#fff; line-height:1.75; font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:Georgia,"Times New Roman",serif;}
+  .announce{
+    background:var(--green-d); color:#fff; text-align:center;
+    font-size:14px; padding:9px 16px; letter-spacing:.3px;
+  }
+  .announce b{color:#ffd98a;}
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; border-bottom:1px solid var(--line); background:var(--cream);
+    position:sticky; top:0; z-index:10;
+  }
+  .logo{font-family:Georgia,serif; font-size:24px; letter-spacing:2px; color:var(--green-d);}
+  .logo span{color:var(--gold);}
+  nav .links{display:flex; gap:30px; font-size:14.5px; font-weight:600;}
+  nav .links a{color:var(--ink); text-decoration:none;}
+  nav .links a:hover{color:var(--green);}
+  nav .cart{background:var(--green-d); color:#fff; border-radius:0; padding:9px 22px; font-size:14px; font-weight:700; text-decoration:none; letter-spacing:.5px;}
+  /* ===== HERO ===== */
+  .hero{
+    display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center;
+    max-width:1100px; margin:0 auto; padding:72px 32px 64px;
+  }
+  .hero .since{
+    font-family:Georgia,serif; font-size:14px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:Georgia,serif; font-size:52px; line-height:1.15;
+    color:var(--green-d); margin-bottom:18px; letter-spacing:-.5px;
+  }
+  .hero .sub{font-size:18px; color:var(--sub); margin-bottom:26px; max-width:470px;}
+  .hero .price{display:flex; align-items:baseline; gap:12px; margin-bottom:24px;}
+  .hero .price .now{font-family:Georgia,serif; font-size:28px; font-weight:700; color:var(--green-d);}
+  .hero .price .was{font-size:16px; color:var(--sub); text-decoration:line-through;}
+  .btn{
+    display:inline-block; background:var(--green-d); color:#fff; font-weight:600;
+    font-size:16px; padding:16px 38px; border-radius:0; text-decoration:none;
+    letter-spacing:.5px; margin-bottom:14px;
+  }
+  .btn:hover{background:var(--green);}
+  .guarantee{font-size:13.5px; color:var(--sub);}
+  .hero-img{
+    background:linear-gradient(160deg,var(--sand),#e9e2cf); border-radius:0;
+    aspect-ratio:4/4.6; display:flex; align-items:center; justify-content:center;
+    font-size:88px; box-shadow:inset 0 0 0 1px var(--line); position:relative;
+  }
+  .hero-img .flag{
+    position:absolute; bottom:-1px; right:-1px; background:#fff; padding:10px 18px;
+    font-size:13px; color:var(--green-d); font-weight:600; border:1px solid var(--line);
+  }
+  /* ===== Trust bar ===== */
+  .trustbar{
+    display:flex; justify-content:center; flex-wrap:wrap; gap:14px 42px;
+    background:var(--cream); padding:20px 24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .trustbar span{font-size:14px; font-weight:600; color:var(--green-d); letter-spacing:.3px;}
+  /* ===== Sections ===== */
+  .section{max-width:940px; margin:0 auto; padding:76px 32px;}
+  .kicker{
+    text-align:center; font-family:Georgia,serif; font-size:14px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:12px;
+  }
+  .section h2{
+    text-align:center; font-family:Georgia,serif; font-size:36px; line-height:1.25;
+    color:var(--green-d); margin-bottom:16px;
+  }
+  .section .lead{text-align:center; color:var(--sub); max-width:620px; margin:0 auto 44px; font-size:17px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .box{background:var(--cream); padding:30px 26px; font-size:15.5px; border-top:2px solid var(--gold);}
+  .box b{display:block; font-family:Georgia,serif; color:var(--green-d); font-size:18px; margin-bottom:8px;}
+  .proofstrip{
+    background:var(--sand); text-align:center; padding:26px 24px;
+    font-family:Georgia,serif; font-size:17px; color:var(--green-d); letter-spacing:.3px;
+  }
+  .proofstrip b{font-size:20px;}
+  /* ===== Bestsellers ===== */
+  .prodgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .prod{background:var(--cream); border:1px solid var(--line); display:flex; flex-direction:column; position:relative;}
+  .prod .ptag{
+    position:absolute; top:14px; left:14px; background:var(--green-d); color:#fff;
+    font-size:11.5px; font-weight:700; letter-spacing:1.5px; padding:4px 12px; text-transform:uppercase;
+  }
+  .prod .pimg{aspect-ratio:1/0.85; display:flex; align-items:center; justify-content:center; font-size:60px; background:var(--sand);}
+  .prod .pbody{padding:22px 24px 26px; display:flex; flex-direction:column; flex:1;}
+  .prod .pname{font-family:Georgia,serif; font-weight:700; color:var(--green-d); font-size:18px; margin-bottom:5px;}
+  .prod .pdesc{font-size:14px; color:var(--sub); margin-bottom:12px; flex:1;}
+  .prod .pprice{font-family:Georgia,serif; font-size:20px; font-weight:700; color:var(--green-d);}
+  .prod .pprice s{font-size:14px; color:var(--sub); font-weight:400; margin-left:8px;}
+  .prod .btn{align-self:flex-start; margin-top:16px; padding:11px 26px; font-size:14px; text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="announce">✨ <b>Crafted since 2013</b> · 23,000+ orders on TikTok Shop · Subscribe &amp; Save 20%</div>
+
+<nav>
+  <div class="logo">FEEL<span>COSY</span></div>
+  <div class="links">
+    <a href="#shop">Shop</a>
+    <a href="#ritual">The Ritual</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#guarantee">Guarantee</a>
+  </div>
+  <a class="cart" href="#cart">Cart · 0</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="since">Est. 2013 · Skin Hygiene, Refined</div>
+    <h1>The softest pause in your day.</h1>
+    <p class="sub">FeelCosy single-use face towels are sealed fresh until the moment you need them — plant fiber, XL double-sided, and gentle enough for the most sensitive skin.</p>
+    <div class="price"><span class="now">$19.99</span><span class="was">$26.99</span><span style="font-size:14px; color:var(--sub)">· 50 towels</span></div>
+    <a class="btn" href="#shop">Shop the Ritual</a>
+    <p class="guarantee">🌿 Plant fiber · 🤍 Fragrance-free · 🌍 Compostable · 30-day guarantee</p>
+  </div>
+  <div class="hero-img">
+    🧼
+    <div class="flag">23,000+ TikTok orders · ★4.9</div>
+  </div>
+</section>
+
+<div class="trustbar">
+  <span>✅ OEKO-TEX® Certified</span>
+  <span>🌿 Plant-Based Fiber</span>
+  <span>🤍 Fragrance &amp; Dye Free</span>
+  <span>📦 Plastic-Free Packaging</span>
+  <span>💚 30-Day Guarantee</span>
+</div>
+
+<div class="proofstrip">
+  <b>23,000+</b> orders delivered · <b>★4.9</b> average rating · <b>795</b> creator videos on TikTok — and counting.
+</div>
+
+<section class="section" id="shop">
+  <div class="kicker">The Collection</div>
+  <h2>Choose your supply.</h2>
+  <p class="lead">XL 12" × 10" · dual-sided (smooth to dry, textured to exfoliate) · flip-top box · plant fiber</p>
+  <div class="prodgrid">
+    <div class="prod">
+      <div class="ptag">Most Popular</div>
+      <div class="pimg">🧼</div>
+      <div class="pbody">
+        <div class="pname">Clean Towels · 1 Box</div>
+        <div class="pdesc">50 XL towels — about 3–4 weeks of morning &amp; night routines.</div>
+        <div class="pprice">$19.99 <s>$26.99</s></div>
+        <a class="btn" href="#cart">Add to Cart</a>
+      </div>
+    </div>
+    <div class="prod">
+      <div class="ptag">Best Value</div>
+      <div class="pimg">🎁</div>
+      <div class="pbody">
+        <div class="pname">Clean Towels · 4 Boxes</div>
+        <div class="pdesc">200 towels, the TikTok Shop bestseller. Free shipping included.</div>
+        <div class="pprice">$32.99 <s>$46.67</s></div>
+        <a class="btn" href="#cart">Add to Cart</a>
+      </div>
+    </div>
+    <div class="prod">
+      <div class="ptag">New</div>
+      <div class="pimg">🧳</div>
+      <div class="pbody">
+        <div class="pname">Travel Pack · 10 towels</div>
+        <div class="pdesc">First-timer? Start here. Gym, flights, hotels, handbags.</div>
+        <div class="pprice">$6.99 <s>$9.99</s></div>
+        <a class="btn" href="#cart">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top:28px; font-size:15.5px; color:var(--sub); font-family:Georgia,serif; font-style:italic">Less than 40¢ a day for visibly calmer skin — less than a parking meter.</p>
+</section>
+
+<section class="section" style="background:var(--cream); max-width:none" id="ritual">
+  <div class="kicker">The Ritual</div>
+  <h2>A towel shouldn't have a past.</h2>
+  <p class="lead" style="margin-bottom:44px">Every wash starts with a brand-new surface — sealed, plant-based, and gentle enough for sensitive skin. Three steps, three minutes:</p>
+  <div class="grid3">
+    <div class="box"><b>1 · Cleanse as usual</b>Wash your face with your favorite cleanser. No new step to learn — the ritual simply ends better.</div>
+    <div class="box"><b>2 · Pat dry, don't rub</b>Smooth side to press dry. Flip to the textured side for makeup or a gentle exfoliating pass.</div>
+    <div class="box"><b>3 · Toss &amp; compost</b>Wipe the counter on your way out — then compost it. Plant fiber returns to soil.</div>
+  </div>
+</section>
+
+<section class="section" id="reviews" style="padding-top:0">
+  <div class="kicker">Reviews</div>
+  <h2>Loved on TikTok. Trusted in bathrooms.</h2>
+  <p class="lead" style="margin-bottom:44px">★4.9 average across 10,000+ reviews on TikTok Shop — here's what that looks like:</p>
+  <div class="grid3">
+    <div class="box"><b>"Softest thing I've ever dried my face with"</b>The thickened fabric holds up wet, doesn't tear, and leaves nothing behind. My breakouts calmed down within weeks.</div>
+    <div class="box"><b>"No weird smell — I checked"</b>The first thing I do with any towel is wet it and smell. Nothing. Just clean, quiet cotton.</div>
+    <div class="box"><b>"Bought for me, then for the whole family"</b>Gentle enough for my daughter's sensitive skin. We keep a box in every bathroom now.</div>
+  </div>
+  <p style="text-align:center; margin-top:30px"><a class="btn" href="#shop">Join 23,000+ Happy Customers</a></p>
+</section>
+
+<section class="section" style="background:var(--green-d); color:#fff; max-width:none; text-align:center" id="guarantee">
+  <div class="kicker" style="color:#ffd98a">Subscribe &amp; Save 20%</div>
+  <h2 style="color:#fff">50 fresh towels, every 30 days.</h2>
+  <p style="color:rgba(255,255,255,.85); max-width:560px; margin:0 auto 30px">Set it once, forget it forever. Pause, skip or cancel anytime — no calls, no forms, no lock-in.</p>
+  <a class="btn" style="background:#ffd98a; color:var(--green-d)" href="#shop">Start My Subscription</a>
+</section>
+
+<section class="section">
+  <div class="kicker">The FeelCosy Guarantee</div>
+  <h2>Calmer skin, or your money back.</h2>
+  <p class="lead" style="margin-bottom:44px">Try FeelCosy for 30 days. If your skin doesn't feel the difference, we refund your first box in full — even if it's opened. No return shipment needed.</p>
+  <div class="grid3">
+    <div class="box"><b>1 · Try it daily</b>Morning and night for up to 30 days. Give your skin time to show you the difference.</div>
+    <div class="box"><b>2 · Not feeling it?</b>Email us — even if the box is open and half-used. Full refund on your first box.</div>
+    <div class="box"><b>3 · Keep the rest</b>No return shipment, no restocking fee. The towels are yours either way.</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="kicker">Skincare Notes</div>
+  <h2>From the FeelCosy journal</h2>
+  <div class="grid3">
+    <div class="box"><b>Disposable Face Towels: What They Are &amp; Why Use Them</b><p class="muted">The 2-minute primer on the fastest-growing step in skincare.</p></div>
+    <div class="box"><b>How to Choose Disposable Face Towels: 5 Things to Check</b><p class="muted">Fiber, gsm, certifications, size and scent — a buyer's checklist.</p></div>
+    <div class="box"><b>Seasonal Skincare: A Gentle Guide to Cleansing &amp; Drying</b><p class="muted">Adjusting your routine for dry winters and humid summers.</p></div>
+  </div>
+</section>
+
+<footer style="background:var(--green-d); color:rgba(255,255,255,.85); padding:60px 32px 44px; text-align:center">
+  <div style="font-family:Georgia,serif; font-size:24px; letter-spacing:2px; color:#fff; margin-bottom:16px">FEEL<span style="color:#ffd98a">COSY</span></div>
+  <p style="max-width:520px; margin:0 auto 20px; font-family:Georgia,serif; font-style:italic">Since 2013 — one fresh towel, every wash.</p>
+  <p style="font-size:13px; color:rgba(255,255,255,.5)">Privacy Policy · Refund Policy · Shipping Policy · Terms of Service · © 2026 FeelCosy</p>
+</footer>
+
+</body>
+</html>
