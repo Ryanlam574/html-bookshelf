@@ -1,0 +1,13 @@
+{
+  "name": "我的书架 · 个人知识库",
+  "short_name": "我的书架",
+  "description": "个人知识书架:教程、研究与阅读进度管理",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#f7f3ea",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

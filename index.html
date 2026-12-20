@@ -5,37 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>📚 我的书架</title>
 <meta name="theme-color" content="#f7f3ea">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%232c3a4b'/%3E%3Crect x='24' y='28' width='52' height='76' rx='6' fill='%23b0532c'/%3E%3Crect x='80' y='36' width='26' height='68' rx='5' fill='%233d5a5b'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.loli.net">
+<link rel="preconnect" href="https://gstatic.loli.net" crossorigin>
+<link href="https://fonts.loli.net/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     /* 默认:暖白 Warm Paper */
-    --bg:#f7f3ea; --panel:#fffdf8; --card:#ffffff; --ink:#2b2620; --sub:#75705f;
-    --line:#e6e1d4; --accent:#b0532c; --accent-soft:#b0532c14;
+    --bg:#f8f4eb; --panel:#fffdf9; --card:#ffffff; --ink:#2b2620; --sub:#8a8474;
+    --line:#eae4d6; --accent:#b0532c; --accent-soft:#b0532c14;
     --gold:#d9a441;
     --sidebar-w:248px; --header-h:58px;
-    --shadow:0 2px 10px rgba(60,50,30,.06);
-    --shadow-hover:0 16px 38px rgba(60,50,30,.16);
+    --shadow:0 1px 2px rgba(60,50,30,.04),0 4px 14px rgba(60,50,30,.05);
+    --shadow-hover:0 12px 32px rgba(60,50,30,.13);
     --font-brand:"Playfair Display",Georgia,"Noto Serif SC",serif;
     --font-ui:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
     --font-serif:"Noto Serif SC",Georgia,"Songti SC",serif;
+    color-scheme:light;
   }
   /* 纯白 */
   html[data-theme="white"]{
-    --bg:#ffffff; --panel:#ffffff; --card:#ffffff; --ink:#22252b; --sub:#6b7078;
-    --line:#ececee; --accent:#b0532c; --accent-soft:#b0532c10;
+    --bg:#f5f5f7; --panel:#ffffff; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73;
+    --line:#e8e8ec; --accent:#b0532c; --accent-soft:#b0532c10;
     --gold:#c9963c;
     --shadow:0 2px 10px rgba(30,30,40,.05);
     --shadow-hover:0 16px 38px rgba(30,30,40,.12);
+    color-scheme:light;
   }
   /* 深色 */
   html[data-theme="dark"]{
-    --bg:#141318; --panel:#1d1b22; --card:#232129; --ink:#ece7dd; --sub:#9b96a6;
-    --line:#3a3644; --accent:#e08a5c; --accent-soft:#e08a5c1f;
+    --bg:#000000; --panel:#1c1c1e; --card:#1c1c1e; --ink:#e8e5de; --sub:#98989d;
+    --line:#2c2c2e; --accent:#e08a5c; --accent-soft:#e08a5c1f;
     --gold:#e2b563;
-    --shadow:0 2px 10px rgba(0,0,0,.3);
-    --shadow-hover:0 16px 38px rgba(0,0,0,.5);
+    --shadow:0 2px 10px rgba(0,0,0,.4);
+    --shadow-hover:0 12px 32px rgba(0,0,0,.6);
+    color-scheme:dark;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
@@ -48,6 +53,10 @@
   .app{display:flex;min-height:100vh}
   .app.collapsed .sidebar{width:66px}
   .app.collapsed .main-area{margin-left:66px}
+  .app.collapsed .logo{flex-direction:column;gap:8px;padding:14px 6px}
+  .app.collapsed .logo b,.app.collapsed .sb-group,.app.collapsed .tree-cat,.app.collapsed .lb-t,.app.collapsed .sb-progress,.app.collapsed .sb-addcat,.app.collapsed #addCatBtn{display:none}
+  .app.collapsed .sb-item{justify-content:center;padding:9px 0}
+  .app.collapsed .sb-item .ic{width:auto}
   .main-area{flex:1;min-width:0;margin-left:var(--sidebar-w);transition:margin-left .22s;display:flex;flex-direction:column}
 
   /* ═══════════ Sidebar ═══════════ */
@@ -61,7 +70,7 @@
   .sb-item{display:flex;align-items:center;gap:11px;width:100%;border:none;background:transparent;color:var(--sub);font-size:.92rem;padding:9px 10px;border-radius:10px;cursor:pointer;text-align:left;transition:all .13s;white-space:nowrap;text-decoration:none}
   .sb-item .ic{font-size:1.05rem;flex:none;width:22px;text-align:center}
   .sb-item:hover{background:var(--accent-soft);color:var(--ink)}
-  .sb-item.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .sb-item.on{background:transparent;color:var(--accent);font-weight:600}
   .sb-item .cnt{margin-left:auto;font-size:.72rem;opacity:.6}
   /* 树状分类 */
   .tree-cat{margin:2px 0}
@@ -81,12 +90,26 @@
   .sb-progress .lb{display:flex;justify-content:space-between;font-size:.72rem;color:var(--sub);margin-bottom:5px;white-space:nowrap}
   .pbar{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
   .pbar>div{height:100%;border-radius:3px;background:var(--accent);transition:width .4s ease}
+  .col-btn{margin-left:auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer;display:grid;place-items:center;font-size:.85rem;transition:all .15s;flex:none}
+  .col-btn:hover{color:var(--accent);border-color:var(--accent)}
+  .tree-head .del{opacity:0;font-size:.75rem;color:var(--sub);padding:2px 4px;border-radius:5px;transition:all .13s;flex:none}
+  .tree-head:hover .del{opacity:.8}
+  .tree-head .del:hover{color:#c0392b;opacity:1}
+  .sb-addcat{display:flex;gap:5px;padding:4px 8px}
+  .sb-addcat input{flex:1;min-width:0;border:1px solid var(--accent);border-radius:8px;padding:5px 9px;font-size:.82rem;background:var(--bg);color:var(--ink);outline:none}
+  .sb-addcat button{border:none;background:var(--accent);color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.82rem}
 
   /* ═══════════ Header ═══════════ */
   .header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);height:var(--header-h);display:flex;align-items:center;gap:10px;padding:0 18px;transition:background .25s}
   .h-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1rem;display:grid;place-items:center;color:var(--ink);transition:all .15s;flex:none;text-decoration:none}
   .h-btn:hover{border-color:var(--accent);color:var(--accent)}
-  .h-search{flex:1;min-width:0;max-width:520px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:40px;transition:border-color .15s}
+  .h-search{flex:1;min-width:0;max-width:520px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:40px;transition:border-color .15s;position:relative}
+  .s-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-hover);max-height:420px;overflow:auto;display:none;z-index:80;padding:6px}
+  .sr{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;text-decoration:none;color:inherit;font-size:.88rem}
+  .sr:hover,.sr.on{background:var(--accent-soft)}
+  .sr .rc{width:10px;height:10px;border-radius:3px;flex:none}
+  .sr .st{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sr .sc{font-size:.7rem;color:var(--sub);flex:none}
   .h-search:focus-within{border-color:var(--accent)}
   .h-search svg{flex:none;opacity:.45}
   .h-search input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:.95rem;color:var(--ink)}
@@ -97,7 +120,7 @@
   /* ═══════════ 视图容器通用 ═══════════ */
   .page{max-width:1160px;margin:0 auto;padding:26px 26px 80px}
   .page-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
-  .page-head h1{font-family:var(--font-ui);font-weight:600;font-size:1.55rem;letter-spacing:-.01em}
+  .page-head h1{font-family:var(--font-ui);font-weight:700;font-size:1.7rem;letter-spacing:-.02em}
   .page-head .en{font-size:.68rem;color:var(--sub);letter-spacing:.22em;text-transform:uppercase}
   .sec-title{display:flex;align-items:center;gap:10px;margin:30px 0 14px}
   .sec-title h2{font-family:Georgia,"Songti SC",serif;font-size:1.15rem}
@@ -107,12 +130,13 @@
 
   /* ═══════════ Dashboard 统计卡 ═══════════ */
   .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-  .stat-card .v{font-family:Georgia,serif;font-size:1.7rem;line-height:1.2}
-  .stat-card .v small{font-size:.85rem;color:var(--sub)}
-  .stat-card .k{font-size:.78rem;color:var(--sub);margin-top:2px}
-  .stat-card.hl{background:var(--accent);color:#fff;border:none}
-  .stat-card.hl .k,.stat-card.hl .v small{color:rgba(255,255,255,.8)}
+  .stat-card{background:transparent;border:none;border-radius:16px;padding:6px 4px;box-shadow:none}
+  .stat-card .v{font-family:var(--font-serif);font-size:2.05rem;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+  .stat-card .v small{font-size:.85rem;color:var(--sub);font-weight:400}
+  .stat-card .k{font-size:.76rem;color:var(--sub);margin-top:2px}
+  .stat-card.hl{background:transparent;color:inherit;border:none}
+  .stat-card.hl .v{color:var(--accent)}
+  .stat-card.hl .k,.stat-card.hl .v small{color:var(--sub)}
 
   /* ═══════════ Continue Reading 横向卡片 ═══════════ */
   .h-scroll{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -128,24 +152,31 @@
 
   /* ═══════════ Bookshelf 统一封面网格 ═══════════ */
   .shelf-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-  .fchip{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.86rem;color:var(--sub);transition:all .15s}
-  .fchip:hover{border-color:var(--accent);color:var(--accent)}
-  .fchip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-  .fchip.tags{border-style:dashed;font-size:.78rem;padding:5px 12px}
-  .fchip.tags.on{background:var(--accent);border-color:var(--accent);border-style:solid;color:#fff}
+  .fchip{padding:7px 15px;border-radius:999px;border:none;background:transparent;cursor:pointer;font-size:.86rem;color:var(--sub);transition:all .15s}
+  .fchip:hover{background:var(--accent-soft);color:var(--accent)}
+  .fchip.on{background:var(--ink);color:var(--bg)}
+  .fchip.tags{font-size:.78rem;padding:5px 13px;color:var(--sub);background:var(--accent-soft);border-radius:999px}
+  .fchip.tags.on{background:var(--accent);color:#fff;font-weight:500}
   .shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
   .bcard{position:relative;text-decoration:none;color:inherit;display:block}
-  .bcover{position:relative;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 42%,#000 58%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 16px color-mix(in srgb,var(--c) 30%,transparent);display:flex;flex-direction:column;justify-content:space-between;padding:12px 11px;overflow:hidden;transition:transform .18s,box-shadow .18s}
-  .bcard:hover .bcover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 34px color-mix(in srgb,var(--c) 46%,transparent)}
-  .bcover::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.22)}
-  .bcover .btag{position:relative;align-self:flex-start;font-size:.62rem;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.22);border-radius:999px;padding:2px 9px;margin-bottom:8px}
-  .bcover .bt{color:#fff;font-family:var(--font-serif);font-size:.95rem;font-weight:600;line-height:1.5;text-shadow:0 1px 4px rgba(0,0,0,.35);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;position:relative}
+  .bcover{position:relative;aspect-ratio:3/4;border-radius:8px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 72%,#fff),color-mix(in srgb,var(--c) 58%,#000 42%));box-shadow:0 4px 14px color-mix(in srgb,var(--c) 32%,rgba(0,0,0,.12));display:flex;flex-direction:column;justify-content:space-between;padding:13px 12px;overflow:hidden;transition:transform .18s,box-shadow .18s}
+  .bcard:hover .bcover{transform:translateY(-4px);box-shadow:0 18px 34px color-mix(in srgb,var(--c) 45%,rgba(0,0,0,.18))}
+  .bcover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0))}
+  .bcover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .bcover .btag{position:relative;font-size:.6rem;letter-spacing:.16em;color:rgba(255,255,255,.72);font-weight:500}
+  .bcover .bt{flex:1;display:grid;place-items:center;text-align:center;color:#fff;font-family:var(--font-serif);font-size:.98rem;font-weight:600;line-height:1.6;text-shadow:0 1px 3px rgba(0,0,0,.25);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;position:relative;-webkit-line-clamp:4}
   .bcover .bmeta{position:relative;display:flex;justify-content:space-between;align-items:flex-end}
-  .bcover .be{font-size:1.3rem}
+  .bcover .bcat{font-size:.58rem;letter-spacing:.08em;color:rgba(255,255,255,.6)}
   .bcover .foil{font-size:.56rem;letter-spacing:.12em;color:var(--gold);font-family:Georgia,serif}
-  .binfo{padding:9px 3px 0}
-  .binfo h3{font-size:.85rem;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .binfo .m{font-size:.7rem;color:var(--sub);margin-top:2px;display:flex;justify-content:space-between;gap:6px}
+  .binfo{padding:10px 3px 0}
+  .binfo h3{font-size:.88rem;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .binfo .m{font-size:.68rem;color:var(--sub);margin-top:3px;display:flex;justify-content:space-between;gap:6px}
+  .tagline{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .tagline .tag{font-size:.68rem;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 9px;cursor:pointer;transition:all .13s}
+  .tagline .tag:hover{color:var(--accent);border-color:var(--accent)}
+  .cm-taggrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:2px 0 6px}
+  .cm-taggrid button{font-size:.8rem;padding:6px 8px}
+  .cm-taggrid button.sel{color:var(--accent);font-weight:600}
   .bcard .mini-p{margin-top:5px}
   .bcard .read-badge{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:2}
   .bcard.is-read .read-badge{display:grid}
@@ -181,6 +212,15 @@
   .reader-bar .rbar{position:absolute;left:0;bottom:-1px;height:2.5px;background:var(--accent);transition:width .3s;width:0}
   .reader-bar{position:relative}
   .reader iframe{flex:1;width:100%;border:none;background:var(--bg)}
+  /* 深色模式:阅读器内的浅色文档做温和的暗化处理 */
+  html[data-theme="dark"] .reader iframe{filter:invert(.92) hue-rotate(180deg);background:#1c1c1e}
+  .toc-panel{position:absolute;left:0;top:52px;bottom:44px;width:300px;max-width:80vw;background:var(--panel);border-right:1px solid var(--line);z-index:5;overflow-y:auto;padding:10px;display:none}
+  .toc-panel.open{display:block}
+  .toc-panel a{display:block;font-size:.8rem;color:var(--sub);text-decoration:none;padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  .toc-panel a:hover{color:var(--accent);background:var(--accent-soft)}
+  .toc-panel a.h1{font-weight:600}
+  /* 深色模式:阅读器内的浅色文档做温和的暗化处理 */
+  html[data-theme="dark"] .reader iframe{filter:invert(.92) hue-rotate(180deg);background:#1c1c1e}
   .reader .rhint{text-align:center;color:var(--sub);font-size:.78rem;padding:6px 0 2px;flex:none}
 
   /* ═══════════ 排行榜 ═══════════ */
@@ -199,6 +239,13 @@
   .cmenu{position:fixed;z-index:200;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-hover);padding:6px;min-width:190px;display:none}
   .cmenu button{display:flex;align-items:center;gap:9px;width:100%;border:none;background:transparent;color:var(--ink);font-size:.86rem;padding:8px 10px;border-radius:8px;cursor:pointer;text-align:left}
   .cmenu button:hover{background:var(--accent-soft);color:var(--accent)}
+  .cmenu .cm-input{width:calc(100% - 18px);border:1px solid var(--accent);border-radius:8px;padding:7px 9px;font-size:.86rem;background:var(--bg);color:var(--ink);outline:none;margin:2px 0 4px}
+  .cmenu .cm-row{display:flex;gap:6px}
+  .cmenu .cm-row button{flex:1;justify-content:center}
+  .cmenu .cm-back{color:var(--sub);font-size:.8rem}
+  .act.edit{left:38px}
+  .bcard.hidden-bk .bcover{opacity:.35}
+  .bcard.hidden-bk .binfo{opacity:.55}
 
   /* ═══════════ 空态 / 骨架 / 动效 ═══════════ */
   .empty{text-align:center;color:var(--sub);padding:60px 0;display:none}
@@ -214,6 +261,8 @@
   .drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}
   .drawer-open .drawer-mask{opacity:1;pointer-events:auto}
   .mb-btn{display:none}
+  .col-btn{display:none}
+  .bk-btn{display:none}
   @media (max-width:900px){
     .sidebar{transform:translateX(-102%);transition:transform .24s;width:280px!important;box-shadow:0 0 40px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom,0)}
     .drawer-open .sidebar{transform:translateX(0)}
@@ -255,7 +304,9 @@
 <div class="drawer-mask" id="drawerMask"></div>
 <script>
 /* ═══════════ 数据 ═══════════ */
-const CATS = [
+const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } };
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const DEFAULT_CATS = [
   {id:"dtc",  name:"🛒 DTC 独立站", en:"DTC COMMERCE", color:"#b0532c"},
   {id:"amz",  name:"📦 亚马逊运营", en:"AMAZON OPS", color:"#e8862a"},
   {id:"ads",  name:"🎯 广告投放", en:"ADVERTISING", color:"#3d5a5b"},
@@ -263,62 +314,68 @@ const CATS = [
   {id:"stem", name:"🗂️ 理工 · 计算 · 中医", en:"STEM & MORE", color:"#7c3aed"},
   {id:"proj", name:"🧵 项目实战", en:"PROJECT FeelCosy × 洗脸巾", color:"#2e7d5b"}
 ];
+let CATS = store("bs-cats", null) || DEFAULT_CATS.map(c => ({...c}));
 const BOOKS = [
-  {cat:"dtc", file:"dtc-competitor-research.html", title:"DTC 独立站竞品研究合集", desc:"五大部分:24 个品类案例、研究方法论、深度拆解(含失败案例)、榜单与素材打法、运营基准与专属手册", kb:236, tags:["案例","方法论","竞品"]},
-  {cat:"dtc", file:"dtc-social-media-tutorial.html", title:"DTC 社媒运营 0-1 教程", desc:"39 章:平台打法、钩子与 DM、直播与 BFCM、邮件 SMS、联盟、合规、寄样 SOP、年度日历", kb:117, tags:["0-1","社媒"]},
-  {cat:"dtc", file:"dtc-notes.html", title:"DTC 学习笔记", desc:"方法论:研究五步法、单品站公式、灵感库、AI 搜索与 GEO 获客", kb:72, tags:["方法论","AI"]},
-  {cat:"dtc", file:"viral-site-0to1.html", title:"爆品站 0-1 教程", desc:"爆品站从选品、建站到投放的完整路径", kb:84, tags:["0-1","建站"]},
-  {cat:"dtc", file:"brand-site-0to1.html", title:"品牌站 0-1 教程", desc:"品牌站的定位、视觉、内容与长期经营", kb:64, tags:["0-1","品牌"]},
-  {cat:"dtc", file:"ecommerce-product-research.html", title:"跨境电商选品学习指南", desc:"跨境选品的框架、数据来源与验证方法", kb:151, tags:["选品"]},
-  {cat:"dtc", file:"dtc-shopify-structure.html", title:"DTC / Shopify 网站结构拆解", desc:"主流 DTC 站点的页面结构、模块与转化路径拆解", kb:114, tags:["建站","竞品"]},
-  {cat:"amz", file:"amazon-product-selection.html", title:"亚马逊选品 0-1 教程", desc:"60 章 12 篇:认知、市场数据、方法测算、落地执行、16 个单类目、案例实战、自检工具表", kb:164, tags:["0-1","选品"]},
-  {cat:"amz", file:"amazon-ads-playbook.html", title:"亚马逊广告打法教程", desc:"操作 / 进阶 / 学科 / 系统四篇,含 SP 民间九十七式、SBV、差异化捡漏", kb:194, tags:["广告","避坑"]},
-  {cat:"amz", file:"amazon-ads-training.html", title:"亚马逊广告训练台", desc:"SP 模拟器 + 12 道闯关题 + localStorage 沙盘 + AI 教练(需本地代理)", kb:77, tags:["广告","工具"]},
-  {cat:"ads", file:"google-ads-tutorial.html", title:"Google 广告教程", desc:"Google Ads 广告体系与实操打法", kb:449, tags:["广告","0-1"]},
-  {cat:"ads", file:"dtc-google-ads-issues.html", title:"DTC × Google Ads 问题集", desc:"DTC 投放中 Google Ads 的常见问题与解法", kb:203, tags:["广告","避坑"]},
-  {cat:"ads", file:"meta-ads-creative-notes.html", title:"Meta 广告素材学习笔记", desc:"Meta 素材结构、测试与迭代方法", kb:120, tags:["广告","素材"]},
-  {cat:"ads", file:"chatgpt-ads-0to1-tutorial.html", title:"ChatGPT 广告 0-1 教程", desc:"AI 生成广告素材与文案的工作流", kb:188, tags:["AI","0-1"]},
-  {cat:"ads", file:"amazon-ads-study.html", title:"亚马逊广告研究(长文合集)", desc:"广告研究长文合集(约 1.3MB 大文件)", kb:1338, tags:["广告","案例"]},
-  {cat:"econ", file:"investment-basics.html", title:"投资学 0-1 教程", desc:"21 章四篇+附录:资产配置、估值、组合管理与避坑", kb:59, tags:["0-1","投资"]},
-  {cat:"econ", file:"behavioral-economics.html", title:"行为经济学 0-1 教程", desc:"18 章四篇:入门、核心效应、应用实战、进阶防御", kb:108, tags:["0-1","心理"]},
-  {cat:"econ", file:"applied-statistics.html", title:"应用统计学 0-1 教程", desc:"20 章六篇:概率分布、推断统计、关系建模与实战避坑", kb:69, tags:["0-1","统计"]},
-  {cat:"econ", file:"econometrics-tutorial.html", title:"计量经济学 0-1 教程", desc:"回归、识别与因果推断的计量基础", kb:70, tags:["统计"]},
-  {cat:"econ", file:"stock-investing-guide.html", title:"股票从 0 到 1 学习指南", desc:"股票投资的基础知识与决策框架", kb:94, tags:["投资"]},
-  {cat:"econ", file:"decision-science-guide.html", title:"决策科学学习指南", desc:"决策模型、概率思维与常见认知偏差", kb:70, tags:["心理"]},
-  {cat:"econ", file:"causal-inference-guide.html", title:"因果推断与实验科学学习指南", desc:"A/B 测试、因果识别与实验设计", kb:147, tags:["实验","统计"]},
-  {cat:"econ", file:"behavioral-science-notes.html", title:"行为科学学习笔记", desc:"行为科学的核心概念与应用", kb:82, tags:["心理"]},
-  {cat:"stem", file:"university-physics.html", title:"大学物理 0-1 教程", desc:"27 节:力学、振动与波、热学、电磁学、光学、近代物理+公式总表", kb:71, tags:["0-1","物理"]},
-  {cat:"stem", file:"theoretical-mechanics.html", title:"理论力学 0-1 教程", desc:"静力学、运动学与动力学的系统教程", kb:73, tags:["物理"]},
-  {cat:"stem", file:"data-structures.html", title:"数据结构 0-1 教程", desc:"22 章:链表、树、图、排序、动态规划", kb:66, tags:["0-1","编程"]},
-  {cat:"stem", file:"computational-social-science.html", title:"计算社会科学学习笔记", desc:"用计算方法研究社会现象的入门笔记", kb:76, tags:["编程"]},
-  {cat:"stem", file:"systems-science-or.html", title:"系统科学与运筹学知识库", desc:"系统思维与运筹学模型知识库", kb:138, tags:["运筹"]},
-  {cat:"stem", file:"tcm-intro.html", title:"中医学入门 0-1 教程", desc:"18 章:阴阳五行、脏腑经络与养生实操", kb:80, tags:["0-1","中医"]},
-  {cat:"proj", file:"feelcosy-cosmo-audit.html", title:"FeelCosy COSMO 审计报告", desc:"FeelCosy 独立站的 COSMO 审计", kb:175, tags:["审计","案例"]},
-  {cat:"proj", file:"feelcosy-homepage-prototype.html", title:"FeelCosy 首页原型", desc:"首页原型设计", kb:15, tags:["原型"]},
-  {cat:"proj", file:"feelcosy-homepage-v2.html", title:"FeelCosy 首页原型 v2", desc:"首页原型第二版", kb:13, tags:["原型"]},
-  {cat:"proj", file:"feelcosy-pdp.html", title:"FeelCosy PDP 页面", desc:"产品详情页设计", kb:14, tags:["原型"]},
-  {cat:"proj", file:"feelcosy-site-optimization.html", title:"FeelCosy 独立站优化方案", desc:"站点诊断与优化方案", kb:19, tags:["审计"]},
-  {cat:"proj", file:"feelcosy-theme-library.html", title:"FeelCosy 主题样式库", desc:"可复用的主题样式组件库", kb:17, tags:["工具"]},
-  {cat:"proj", file:"feelcosy-renovation-blueprint.html", title:"FeelCosy 装修执行蓝图", desc:"独立站装修的执行蓝图", kb:12, tags:["报告"]},
-  {cat:"proj", file:"feelcosy-meta-ads-script.html", title:"FeelCosy Meta 广告素材脚本", desc:"Meta 广告素材脚本", kb:19, tags:["素材"]},
-  {cat:"proj", file:"face-towels-market-report.html", title:"洗脸巾深度市场报告", desc:"一次性洗脸巾市场调研(2026-10)", kb:48, tags:["报告"]},
-  {cat:"proj", file:"face-towels-competitor-research.html", title:"洗脸巾竞品研究报告", desc:"一次性洗脸巾竞品研究", kb:47, tags:["竞品","报告"]},
-  {cat:"proj", file:"face-towels-gtm-report.html", title:"洗脸巾 4Pack Go-to-Market 报告", desc:"4Pack SKU 的上市打法(2026-10)", kb:50, tags:["报告","案例"]},
-  {cat:"proj", file:"face-towels-dual-sku-ops-plan.html", title:"洗脸巾双 SKU 运营方案", desc:"2Pack $16.97 / 4Pack $27.97 双 SKU 运营计划(2026-10)", kb:87, tags:["报告"]},
-  {cat:"proj", file:"face-towels-90day-ops-plan.html", title:"洗脸巾 90 天运营方案", desc:"新品 90 天三段式运营计划(2026-10)", kb:37, tags:["报告"]}
+  {cat:"dtc", file:"dtc-competitor-research.html", title:"DTC 独立站竞品研究合集", desc:"五大部分:24 个品类案例、研究方法论、深度拆解(含失败案例)、榜单与素材打法、运营基准与专属手册", kb:236, tags:["案例","方法论","竞品"], py:"dtcdulizhanjingpinyanjiuheji"},
+  {cat:"dtc", file:"dtc-social-media-tutorial.html", title:"DTC 社媒运营 0-1 教程", desc:"39 章:平台打法、钩子与 DM、直播与 BFCM、邮件 SMS、联盟、合规、寄样 SOP、年度日历", kb:117, tags:["0-1","社媒"], py:"dtcshemeiyunyingjiaocheng"},
+  {cat:"dtc", file:"dtc-notes.html", title:"DTC 学习笔记", desc:"方法论:研究五步法、单品站公式、灵感库、AI 搜索与 GEO 获客", kb:72, tags:["方法论","AI"], py:"dtcxuexibiji"},
+  {cat:"dtc", file:"viral-site-0to1.html", title:"爆品站 0-1 教程", desc:"爆品站从选品、建站到投放的完整路径", kb:84, tags:["0-1","建站"], py:"baopinzhanjiaocheng"},
+  {cat:"dtc", file:"brand-site-0to1.html", title:"品牌站 0-1 教程", desc:"品牌站的定位、视觉、内容与长期经营", kb:64, tags:["0-1","品牌"], py:"pinpaizhanjiaocheng"},
+  {cat:"dtc", file:"ecommerce-product-research.html", title:"跨境电商选品学习指南", desc:"跨境选品的框架、数据来源与验证方法", kb:151, tags:["选品"], py:"kuajingdianshangxuanpinxuexizhinan"},
+  {cat:"dtc", file:"dtc-shopify-structure.html", title:"DTC / Shopify 网站结构拆解", desc:"主流 DTC 站点的页面结构、模块与转化路径拆解", kb:114, tags:["建站","竞品"], py:"dtcshopifywangzhanjiegouchaijie"},
+  {cat:"amz", file:"amazon-product-selection.html", title:"亚马逊选品 0-1 教程", desc:"60 章 12 篇:认知、市场数据、方法测算、落地执行、16 个单类目、案例实战、自检工具表", kb:164, tags:["0-1","选品"], py:"yamaxunxuanpinjiaocheng"},
+  {cat:"amz", file:"amazon-ads-playbook.html", title:"亚马逊广告打法教程", desc:"操作 / 进阶 / 学科 / 系统四篇,含 SP 民间九十七式、SBV、差异化捡漏", kb:194, tags:["广告","避坑"], py:"yamaxunguanggaodafajiaocheng"},
+  {cat:"amz", file:"amazon-ads-training.html", title:"亚马逊广告训练台", desc:"SP 模拟器 + 12 道闯关题 + localStorage 沙盘 + AI 教练(需本地代理)", kb:77, tags:["广告","工具"], py:"yamaxunguanggaoxunliantai"},
+  {cat:"ads", file:"google-ads-tutorial.html", title:"Google 广告教程", desc:"Google Ads 广告体系与实操打法", kb:449, tags:["广告","0-1"], py:"googleguanggaojiaocheng"},
+  {cat:"ads", file:"dtc-google-ads-issues.html", title:"DTC × Google Ads 问题集", desc:"DTC 投放中 Google Ads 的常见问题与解法", kb:203, tags:["广告","避坑"], py:"dtcgoogleadswentiji"},
+  {cat:"ads", file:"meta-ads-creative-notes.html", title:"Meta 广告素材学习笔记", desc:"Meta 素材结构、测试与迭代方法", kb:120, tags:["广告","素材"], py:"metaguanggaosucaixuexibiji"},
+  {cat:"ads", file:"chatgpt-ads-0to1-tutorial.html", title:"ChatGPT 广告 0-1 教程", desc:"AI 生成广告素材与文案的工作流", kb:188, tags:["AI","0-1"], py:"chatgptguanggaojiaocheng"},
+  {cat:"ads", file:"amazon-ads-study.html", title:"亚马逊广告研究(长文合集)", desc:"广告研究长文合集(约 1.3MB 大文件)", kb:1338, tags:["广告","案例"], py:"yamaxunguanggaoyanjiuchangwenheji"},
+  {cat:"econ", file:"investment-basics.html", title:"投资学 0-1 教程", desc:"21 章四篇+附录:资产配置、估值、组合管理与避坑", kb:59, tags:["0-1","投资"], py:"touzixuejiaocheng"},
+  {cat:"econ", file:"behavioral-economics.html", title:"行为经济学 0-1 教程", desc:"18 章四篇:入门、核心效应、应用实战、进阶防御", kb:108, tags:["0-1","心理"], py:"xingweijingjixuejiaocheng"},
+  {cat:"econ", file:"applied-statistics.html", title:"应用统计学 0-1 教程", desc:"20 章六篇:概率分布、推断统计、关系建模与实战避坑", kb:69, tags:["0-1","统计"], py:"yingyongtongjixuejiaocheng"},
+  {cat:"econ", file:"econometrics-tutorial.html", title:"计量经济学 0-1 教程", desc:"回归、识别与因果推断的计量基础", kb:70, tags:["统计"], py:"jiliangjingjixuejiaocheng"},
+  {cat:"econ", file:"stock-investing-guide.html", title:"股票从 0 到 1 学习指南", desc:"股票投资的基础知识与决策框架", kb:94, tags:["投资"], py:"gupiaocong0dao1xuexizhinan"},
+  {cat:"econ", file:"decision-science-guide.html", title:"决策科学学习指南", desc:"决策模型、概率思维与常见认知偏差", kb:70, tags:["心理"], py:"juecekexuexuexizhinan"},
+  {cat:"econ", file:"causal-inference-guide.html", title:"因果推断与实验科学学习指南", desc:"A/B 测试、因果识别与实验设计", kb:147, tags:["实验","统计"], py:"yinguotuiduanyushiyankexuexuexizhinan"},
+  {cat:"econ", file:"behavioral-science-notes.html", title:"行为科学学习笔记", desc:"行为科学的核心概念与应用", kb:82, tags:["心理"], py:"xingweikexuexuexibiji"},
+  {cat:"stem", file:"university-physics.html", title:"大学物理 0-1 教程", desc:"27 节:力学、振动与波、热学、电磁学、光学、近代物理+公式总表", kb:71, tags:["0-1","物理"], py:"daxuewulijiaocheng"},
+  {cat:"stem", file:"theoretical-mechanics.html", title:"理论力学 0-1 教程", desc:"静力学、运动学与动力学的系统教程", kb:73, tags:["物理"], py:"lilunlixuejiaocheng"},
+  {cat:"stem", file:"data-structures.html", title:"数据结构 0-1 教程", desc:"22 章:链表、树、图、排序、动态规划", kb:66, tags:["0-1","编程"], py:"shujujiegoujiaocheng"},
+  {cat:"stem", file:"computational-social-science.html", title:"计算社会科学学习笔记", desc:"用计算方法研究社会现象的入门笔记", kb:76, tags:["编程"], py:"jisuanshehuikexuexuexibiji"},
+  {cat:"stem", file:"systems-science-or.html", title:"系统科学与运筹学知识库", desc:"系统思维与运筹学模型知识库", kb:138, tags:["运筹"], py:"xitongkexueyuyunchouxuezhishiku"},
+  {cat:"stem", file:"tcm-intro.html", title:"中医学入门 0-1 教程", desc:"18 章:阴阳五行、脏腑经络与养生实操", kb:80, tags:["0-1","中医"], py:"zhongyixuerumenjiaocheng"},
+  {cat:"proj", file:"feelcosy-cosmo-audit.html", title:"FeelCosy COSMO 审计报告", desc:"FeelCosy 独立站的 COSMO 审计", kb:175, tags:["审计","案例"], py:"feelcosycosmoshenjibaogao"},
+  {cat:"proj", file:"feelcosy-homepage-prototype.html", title:"FeelCosy 首页原型", desc:"首页原型设计", kb:15, tags:["原型"], py:"feelcosyshouyeyuanxing"},
+  {cat:"proj", file:"feelcosy-homepage-v2.html", title:"FeelCosy 首页原型 v2", desc:"首页原型第二版", kb:13, tags:["原型"], py:"feelcosyshouyeyuanxingv2"},
+  {cat:"proj", file:"feelcosy-pdp.html", title:"FeelCosy PDP 页面", desc:"产品详情页设计", kb:14, tags:["原型"], py:"feelcosypdpyemian"},
+  {cat:"proj", file:"feelcosy-site-optimization.html", title:"FeelCosy 独立站优化方案", desc:"站点诊断与优化方案", kb:19, tags:["审计"], py:"feelcosydulizhanyouhuafangan"},
+  {cat:"proj", file:"feelcosy-theme-library.html", title:"FeelCosy 主题样式库", desc:"可复用的主题样式组件库", kb:17, tags:["工具"], py:"feelcosyzhutiyangshiku"},
+  {cat:"proj", file:"feelcosy-renovation-blueprint.html", title:"FeelCosy 装修执行蓝图", desc:"独立站装修的执行蓝图", kb:12, tags:["报告"], py:"feelcosyzhuangxiuzhixinglantu"},
+  {cat:"proj", file:"feelcosy-meta-ads-script.html", title:"FeelCosy Meta 广告素材脚本", desc:"Meta 广告素材脚本", kb:19, tags:["素材"], py:"feelcosymetaguanggaosucaijiaoben"},
+  {cat:"proj", file:"face-towels-market-report.html", title:"洗脸巾深度市场报告", desc:"一次性洗脸巾市场调研(2026-10)", kb:48, tags:["报告"], py:"xilianjinshendushichangbaogao"},
+  {cat:"proj", file:"face-towels-competitor-research.html", title:"洗脸巾竞品研究报告", desc:"一次性洗脸巾竞品研究", kb:47, tags:["竞品","报告"], py:"xilianjinjingpinyanjiubaogao"},
+  {cat:"proj", file:"face-towels-gtm-report.html", title:"洗脸巾 4Pack Go-to-Market 报告", desc:"4Pack SKU 的上市打法(2026-10)", kb:50, tags:["报告","案例"], py:"xilianjin4packgotomarketbaogao"},
+  {cat:"proj", file:"face-towels-dual-sku-ops-plan.html", title:"洗脸巾双 SKU 运营方案", desc:"2Pack $16.97 / 4Pack $27.97 双 SKU 运营计划(2026-10)", kb:87, tags:["报告"], py:"xilianjinshuiskuyunyingfangan"},
+  {cat:"proj", file:"face-towels-90day-ops-plan.html", title:"洗脸巾 90 天运营方案", desc:"新品 90 天三段式运营计划(2026-10)", kb:37, tags:["报告"], py:"xilianjin90tianyunyingfangan"}
 ];
 const catOf = id => CATS.find(c => c.id === id);
 const bookOf = f => BOOKS.find(b => b.file === f);
 /* ═══════════ 状态 & 存储 ═══════════ */
-const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } };
-const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 let readMap  = store("bs-read", {});       // 已读 {file:1}
 let histMap  = store("bs-hist", {});       // 打开时间 {file:ts}
 let progMap  = store("bs-progress", {});   // 阅读进度 {file:0-100}
 let countsMap = store("bs-counts", {});    // 打开次数 {file:n}
 let cols     = store("bs-collections", [{id:"fav", name:"⭐ 收藏夹", files:[]}]);
 let collapsed = store("bs-collapsed", false);
-const persist = () => { save("bs-read", readMap); save("bs-hist", histMap); save("bs-progress", progMap); save("bs-collections", cols); save("bs-counts", countsMap); };
+let metaMap  = store("bs-meta", {});       // 重命名/改分类覆盖 {file:{title,cat}}
+let hiddenSet = store("bs-hidden", {});    // 已隐藏 {file:1}
+let showTagRow = false;                    // 标签行默认收起
+let tagOverrides = store("bs-booktags", {}); // 标签覆盖 {file:[tags]}
+let scrollMap  = store("bs-scroll", {});   // 阅读位置 {file:scrollTop}
+const tagsOf = b => tagOverrides[b.file] || b.tags;
+let showHidden = false;
+const persist = () => { save("bs-read", readMap); save("bs-hist", histMap); save("bs-progress", progMap); save("bs-collections", cols); save("bs-counts", countsMap); save("bs-meta", metaMap); save("bs-hidden", hiddenSet); save("bs-booktags", tagOverrides); save("bs-scroll", scrollMap); };
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const hl = (t, q) => { const e = esc(t); return q ? e.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), m=>`<mark>${m}</mark>`) : e; };
 const prog = f => progMap[f] || 0;
@@ -342,17 +399,25 @@ async function importDoc(file) {
     tx.oncomplete = res; tx.onerror = () => rej(tx.error);
   });
   BOOKS.push({cat:"proj", file:"idb:"+file.name, title:file.name.replace(/\.html$/i,""), desc:"导入的本地文档", kb:Math.round(file.size/1024), tags:["导入"], imported:true});
-  render();
+  renderView();
+}
+async function openImported(name, iframe) {
+  const db = await idb();
+  const text = await new Promise((res, rej) => {
+    const rq = db.transaction("docs").objectStore("docs").get(name);
+    rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
+  });
+  iframe.srcdoc = text || "<h1 style='color:#c0392b'>文档内容未找到</h1>";
 }
 /* ═══════════ 视图渲染 ═══════════ */
-const filter = {cat:"all", tag:null, sort:"default"};
+const filter = {cat: "all", tags: new Set(), sort: "smart"};
 
 function coverHTML(b, c) {
-  const y = (b.desc.match(/20\d{2}(?:-\d{2})?/) || ["个" + "人知识库"])[0];
+  const y = (b.desc.match(/20\d{2}(?:-\d{2})?/) || [""])[0];
   return `<div class="bcover" style="--c:${c.color}">
     <div class="btag">${esc(c.name.replace(/^\S+\s/, ""))}</div>
     <div class="bt">${esc(b.title)}</div>
-    <div class="bmeta"><span class="foil">${esc(y)}</span><span class="be">📖</span></div>
+    <div class="bmeta"><span class="bcat">个人知识库</span><span class="foil">${esc(y)}</span></div>
   </div>`;
 }
 
@@ -360,11 +425,13 @@ function bookCard(b, withInfo) {
   const c = catOf(b.cat) || CATS[0];
   const p = prog(b.file);
   const inCol = (cols[0]?.files || []).includes(b.file);
-  return `<a class="bcard${isRead(b.file) ? " is-read" : ""}" href="#/reader/${b.file}">
+  return `<a class="bcard${isRead(b.file) ? " is-read" : ""}${hiddenSet[b.file] ? " hidden-bk" : ""}" href="#/reader/${b.file}">
     <div class="read-badge">✔</div>
+    <button class="act edit" data-act="edit" data-file="${b.file}" title="重命名 / 改分类 / 删除">▦</button>
     <button class="act${inCol ? " on" : ""}" data-act="col" data-file="${b.file}" title="收藏/取消收藏">${inCol ? "⭐" : "☆"}</button>
     ${coverHTML(b, c)}
     ${withInfo ? `<div class="binfo"><h3>${esc(b.title)}</h3><div class="m"><span>${c.name.replace(/^\S+\s/, "")}</span><span>${b.kb} KB</span></div>
+      <div class="tagline">${tagsOf(b).map(t => `<span class="tag" data-tag="${esc(t)}">${esc(t)}</span>`).join("")}</div>
       ${p > 0 && p < 98 ? `<div class="mini-p"><div class="pbar"><div style="width:${p}%"></div></div></div>` : ""}</div>` : ""}
   </a>`;
 }
@@ -377,11 +444,27 @@ function bindCardActs(root) {
     if (i >= 0) fav.files.splice(i, 1); else fav.files.push(f);
     persist(); renderSidebar(); renderView();
   }));
-  root.querySelectorAll(".fchip").forEach(ch => ch.addEventListener("click", () => {
+  root.querySelectorAll(".act[data-act=edit]").forEach(btn => btn.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    const r = btn.getBoundingClientRect();
+    openCmenu(r.left, r.bottom + 6, btn.dataset.file);
+  }));
+  root.querySelectorAll(".fchip").forEach(ch => {
+    if (ch.id === "sortSel") return;   // 排序下拉有自己的 change 处理器,点击重渲染会打断原生下拉
+    ch.addEventListener("click", () => {
     if (ch.dataset.col === "clear") { curColFilter = null; filter.cat = "all"; }
     else if (ch.dataset.rank) { rankTab = ch.dataset.rank; }
-    else if (ch.dataset.cat) filter.cat = filter.cat === ch.dataset.cat ? "all" : ch.dataset.cat;
-    if (ch.dataset.tag) filter.tag = filter.tag === ch.dataset.tag ? null : ch.dataset.tag;
+    else if (ch.dataset.hid) { showHidden = !showHidden; }
+    else if (ch.dataset.tgl) { showTagRow = !showTagRow; }
+    else if (ch.dataset.cat) { filter.cat = filter.cat === ch.dataset.cat ? "all" : ch.dataset.cat; curColFilter = null; }
+    if (ch.dataset.tag) { const t = ch.dataset.tag; filter.tags.has(t) ? filter.tags.delete(t) : filter.tags.add(t); }
+    renderView();
+  });});
+  /* 卡片上的标签:点击即加入过滤 */
+  root.querySelectorAll(".tag[data-tag]").forEach(tg => tg.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    const t = tg.dataset.tag;
+    filter.tags.has(t) ? filter.tags.delete(t) : filter.tags.add(t);
     renderView();
   }));
   const sortSel = root.querySelector("#sortSel");
@@ -392,8 +475,6 @@ function bindCardActs(root) {
 function viewHome() {
   const total = BOOKS.length, totalKb = BOOKS.reduce((s, b) => s + b.kb, 0);
   const readN = BOOKS.filter(b => isRead(b.file)).length;
-  const recent = Object.entries(histMap).sort((a, b) => b[1] - a[1]).slice(0, 8)
-    .map(x => bookOf(x[0])).filter(Boolean).filter(b => prog(b.file) < 98 || isRead(b.file) === false);
   const resume = Object.entries(histMap).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => bookOf(x[0])).filter(Boolean);
   const when = f => { const ts = histMap[f]; return ts ? new Date(ts).toLocaleDateString("zh-CN", {month:"short", day:"numeric"}) : ""; };
   const catBars = CATS.map(c => {
@@ -415,7 +496,7 @@ function viewHome() {
     <div class="sec-title"><h2>🕐 继续阅读</h2><div class="rule"></div><a class="more" href="#/shelf">全部 →</a></div>
     <div class="h-scroll">${resume.map(b => `
       <a class="resume-card" href="#/reader/${b.file}">
-        <div class="resume-top"><div style="flex:none;width:44px">${coverHTML(b, catOf(b.cat) || CATS[0]).replace('class="bcover"', 'class="bcover" style="--c:' + (catOf(b.cat) || CATS[0]).color + '"')}</div>
+        <div class="resume-top"><div style="flex:none;width:56px">${coverHTML(b, catOf(b.cat) || CATS[0])}</div>
         <div><h3>${esc(b.title)}</h3><div class="when">${when(b.file)} · ${b.kb} KB</div></div></div>
         <div class="resume-p"><div class="pbar"><div style="width:${prog(b.file)}%"></div></div><span class="pct">${prog(b.file)}%</span></div>
       </a>`).join("") || '<div style="color:var(--sub);font-size:.88rem">还没有阅读记录，去书架挑一本书吧 →</div>'}</div>
@@ -467,25 +548,44 @@ function viewShelf() {
   const colF = curColFilter;
   let books = BOOKS.filter(b =>
     (filter.cat === "all" || b.cat === filter.cat) &&
-    (!filter.tag || b.tags.includes(filter.tag)) &&
-    (!q || (b.title + b.desc + b.file + b.tags.join()).toLowerCase().includes(q.toLowerCase())));
+    (!filter.tags.size || [...filter.tags].every(t => tagsOf(b).includes(t))) &&
+    (!q || (b.title + (b.py || "") + b.desc + b.file + b.tags.join()).toLowerCase().includes(q.toLowerCase())));
   if (colF) books = books.filter(b => colF.files.includes(b.file));
+  const hiddenN = Object.keys(hiddenSet).length;
+  books = books.filter(b => showHidden || !hiddenSet[b.file]);
+  if (filter.sort === "smart") {
+    const ts = f => histMap[f] || 0;
+    books = [...books].sort((a, b) => {
+      const ra = isRead(a.file) ? 1 : 0, rb = isRead(b.file) ? 1 : 0;
+      if (ra !== rb) return ra - rb;                                    // 未读/在读优先
+      if (ts(a.file) !== ts(b.file)) return ts(b.file) - ts(a.file);    // 最近打开靠前
+      return 0;
+    });
+  }
+  if (filter.sort === "recent") {
+    const ts = f => histMap[f] || 0;
+    books = [...books].sort((a, b) => ts(b.file) - ts(a.file));
+  }
   if (filter.sort === "title") books = [...books].sort((a, b) => a.title.localeCompare(b.title, "zh"));
   if (filter.sort === "size") books = [...books].sort((a, b) => b.kb - a.kb);
   const tagCount = {};
-  BOOKS.forEach(b => b.tags.forEach(t => tagCount[t] = (tagCount[t] || 0) + 1));
+  BOOKS.forEach(b => tagsOf(b).forEach(t => tagCount[t] = (tagCount[t] || 0) + 1));
   const tagChips = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a]).map(t =>
-    `<button class="fchip tags${filter.tag === t ? " on" : ""}" data-tag="${t}">🏷️ ${t} ${tagCount[t]}</button>`).join("");
+    `<button class="fchip tags${filter.tags.has(t) ? " on" : ""}" data-tag="${t}">🏷️ ${t} ${tagCount[t]}</button>`).join("");
+  const tagToggle = `<button class="fchip${showTagRow || filter.tags.size ? " on" : ""}" data-tgl="tags" title="展开/收起标签筛选">🏷️ 标签${filter.tags.size ? " · 已选 " + filter.tags.size : ""} ${showTagRow ? "▴" : "▾"}</button>`;
   const catChips = (colF ? `<button class="fchip on" data-col="clear">🗃️ ${esc(colF.name)} · ⬅ 返回全部</button>` : `<button class="fchip${filter.cat === "all" ? " on" : ""}" data-cat="all">🗂️ 全部 ${BOOKS.length}</button>`) +
+    (hiddenN && !colF ? `<button class="fchip${showHidden ? " on" : ""}" data-hid="1">🙈 已隐藏 ${hiddenN}</button>` : "") +
     CATS.map(c => `<button class="fchip${filter.cat === c.id ? " on" : ""}" data-cat="${c.id}">${c.name} ${BOOKS.filter(b => b.cat === c.id).length}</button>`).join("");
   return `<div class="page">
     <div class="page-head"><h1>📚 书架</h1><span class="en">Bookshelf · ${books.length} 本</span></div>
     <div class="shelf-bar">${catChips}</div>
-    <div class="shelf-bar">${tagChips}
+    <div class="shelf-bar">${tagToggle}
+      ${showTagRow || filter.tags.size ? tagChips : ""}
       <select id="sortSel" class="fchip" style="margin-left:auto;padding:7px 10px;appearance:none">
-        <option value="default">🔀 默认排序</option>
+        <option value="smart">🔀 智能排序</option>
         <option value="title" ${filter.sort === "title" ? "selected" : ""}>🔤 按标题</option>
         <option value="size" ${filter.sort === "size" ? "selected" : ""}>📐 按体量</option>
+        <option value="recent" ${filter.sort === "recent" ? "selected" : ""}>🕘 最近打开</option>
       </select>
     </div>
     ${books.length ? `<div class="shelf-grid">${books.map(b => bookCard(b, true)).join("")}</div>`
@@ -535,7 +635,11 @@ function bindColActs() {
   viewEl.querySelectorAll(".del").forEach(d => d.addEventListener("click", e => {
     e.stopPropagation();
     const idx = +d.dataset.del;
-    if (confirm(`删除收藏夹「${cols[idx].name}」？`)) { cols.splice(idx, 1); persist(); renderView(); renderSidebar(); }
+    if (confirm(`删除收藏夹「${cols[idx].name}」？`)) {
+      if (curColFilter === cols[idx]) curColFilter = null;   // 防幽灵过滤:正在查看的收藏夹被删时弹回全部
+      cols.splice(idx, 1);
+      persist(); renderSidebar(); renderView();
+    }
   }));
 }
 let curColFilter = null;
@@ -554,9 +658,15 @@ const viewEl = document.getElementById("view");
 const headerEl = document.getElementById("header");
 const sidebarEl = document.getElementById("sidebar");
 let q = "";           // 全局搜索词
+let searchTimer = null; // 搜索输入防抖定时器
 let curView = "home";
 const openReader = f => { location.hash = "#/reader/" + f; };
 const go = h => { location.hash = h; };
+function adjacentBook(file, dir) {   // 按书架顺序取相邻书,跳过已隐藏
+  let i = BOOKS.findIndex(x => x.file === file) + dir;
+  while (BOOKS[i] && hiddenSet[BOOKS[i].file]) i += dir;
+  return BOOKS[i] || null;
+}
 
 function route() {
   const parts = location.hash.replace(/^#\//, "").split("/");
@@ -564,6 +674,10 @@ function route() {
   if (v === "reader" && a) return renderReader(decodeURIComponent(a));
   document.body.classList.remove("reader-open");
   document.querySelectorAll(".reader").forEach(r => r.remove());
+  clearInterval(readerTimer);
+  readerEscHandler = null;
+  hideSearchResults();        // 路由切换时收起搜索下拉
+  clearTimeout(searchTimer);
   curView = ["shelf", "collections"].includes(v) ? v : "home";
   if (v === "shelf" && a) filter.cat = a;
   renderView();
@@ -581,12 +695,12 @@ function renderSidebar() {
   const tree = CATS.map(c => {
     const books = BOOKS.filter(b => b.cat === c.id);
     return `<div class="tree-cat${openTree[c.id] ? " open" : ""}" data-cat="${c.id}">
-      <button class="tree-head" data-cat="${c.id}"><span class="tw">▶</span><span class="bar" style="background:${c.color}"></span><span class="nm">${c.name}</span><span class="cnt">${books.length}</span></button>
+      <button class="tree-head" data-cat="${c.id}"><span class="tw">▶</span><span class="bar" style="background:${c.color}"></span><span class="nm">${c.name}</span><span class="cnt">${books.length}</span><span class="del" data-delcat="${c.id}" title="删除分类">✕</span></button>
       <div class="tree-books">${books.map(b => `<a class="tree-book" href="#/reader/${b.file}" title="${esc(b.title)}">${esc(b.title)}</a>`).join("")}</div>
     </div>`;
   }).join("");
   sidebarEl.innerHTML = `
-    <div class="logo"><span class="ic">📚</span><b>我的书架<small>KNOWLEDGE · SHELF</small></b></div>
+    <div class="logo"><span class="ic">📚</span><b>我的书架<small>KNOWLEDGE · SHELF</small></b><button class="col-btn" id="colBtn" title="收起/展开侧边栏">${collapsed ? "»" : "«"}</button></div>
     <div class="sb-scroll">
       <div class="sb-group">导航</div>
       ${item("#/home", "🏠", "首页仪表盘", curView === "home")}
@@ -594,71 +708,180 @@ function renderSidebar() {
       ${item("#/collections", "🗃️", "专题收藏夹", curView === "collections", cols.length)}
       <div class="sb-group">分类</div>
       ${tree}
+      <button class="sb-item" id="addCatBtn" title="新建分类"><span class="ic">➕</span><span class="lb-t">新建分类</span></button>
+      <div class="sb-addcat" id="addCatRow" style="display:none">
+        <input id="newCatName" placeholder="分类名称…" maxlength="12">
+        <button id="newCatOk">✓</button>
+      </div>
     </div>
     <div class="sb-foot">
       <div class="sb-progress">
         <div class="lb"><span>📈 学习进度</span><span>${readN}/${total}</span></div>
         <div class="pbar"><div style="width:${total ? Math.round(readN/total*100) : 0}%"></div></div>
       </div>
-      <button class="sb-item" id="collapseBtn"><span class="ic">${collapsed ? "»" : "«"}</span><span class="lb-t">收起侧边栏</span></button>
     </div>`;
   sidebarEl.querySelectorAll(".tree-head").forEach(h => h.addEventListener("click", () => {
     const cat = h.closest(".tree-cat");
     cat.classList.toggle("open");
     const t = store("bs-tree", {}); t[cat.dataset.cat] = cat.classList.contains("open"); save("bs-tree", t);
   }));
-  document.getElementById("collapseBtn").addEventListener("click", () => {
+  document.getElementById("colBtn").addEventListener("click", () => {
     collapsed = !collapsed;
     app.classList.toggle("collapsed", collapsed);
     save("bs-collapsed", collapsed);
     if (window.innerWidth <= 900) document.body.classList.remove("drawer-open");
   });
+  sidebarEl.querySelectorAll(".tree-head .del").forEach(d => d.addEventListener("click", e => {
+    e.stopPropagation();
+    deleteCat(d.dataset.delcat);
+  }));
+  const addRow = sidebarEl.querySelector("#addCatRow");
+  sidebarEl.querySelector("#addCatBtn").addEventListener("click", () => {
+    addRow.style.display = addRow.style.display === "none" ? "flex" : "none";
+    if (addRow.style.display !== "none") sidebarEl.querySelector("#newCatName").focus();
+  });
+  const submitNewCat = () => {
+    const name = sidebarEl.querySelector("#newCatName").value.trim();
+    if (!name) return;
+    const palette = ["#b0532c", "#e8862a", "#3d5a5b", "#1a5fb4", "#7c3aed", "#2e7d5b", "#c0392b", "#0f766e"];
+    CATS.push({id: "u" + Date.now(), name: "▫️ " + name, en: name, color: palette[CATS.length % palette.length]});
+    save("bs-cats", CATS);
+    renderSidebar(); renderView();
+  };
+  sidebarEl.querySelector("#newCatOk").addEventListener("click", submitNewCat);
+  sidebarEl.querySelector("#newCatName").addEventListener("keydown", e => { if (e.key === "Enter") submitNewCat(); });
   app.classList.toggle("collapsed", collapsed && window.innerWidth > 900);
 }
 
-/* ═══════════ Header ═══════════ */
+function deleteCat(id) {
+  if (CATS.length <= 1) { alert("至少保留一个分类"); return; }
+  const cat = catOf(id);
+  const books = BOOKS.filter(b => b.cat === id);
+  const target = CATS.find(c => c.id !== id);
+  if (books.length && !confirm(`「${cat.name}」下有 ${books.length} 本书，删除后将移至「${target.name}」，确认？`)) return;
+  books.forEach(b => setMeta(b.file, {cat: target.id}));
+  CATS = CATS.filter(c => c.id !== id);
+  save("bs-cats", CATS);
+  if (filter.cat === id) filter.cat = "all";
+  renderSidebar(); renderView();
+}
+
+/* ═══════════ Header(只渲染一次,修复搜索断字/输入法打断) ═══════════ */
+let headerInit = false;
+const META = {warm:"#f7f3ea", white:"#f5f5f7", dark:"#000000"};
+const applyMeta = t => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = META[t] || META.warm; };
+
 function renderHeader() {
   const titles = {home:"🏠 首页", shelf:"📚 书架", collections:"🗃️ 收藏夹"};
+  const title = titles[curView] || "📚 我的书架";
+  if (headerInit) {   // 已渲染:仅更新标题,绝不重建搜索框
+    const t = headerEl.querySelector(".h-title");
+    if (t) t.textContent = title;
+    return;
+  }
+  headerInit = true;
   headerEl.innerHTML = `
-    <button class="h-btn mb-btn" id="menuBtn" title="菜单">☰</button>
-    <div class="h-title">${titles[curView] || "📚 我的书架"}</div>
+    <button class="h-btn mb-btn" id="menuBtn" title="菜单" aria-label="菜单">☰</button>
+    <div class="h-title">${title}</div>
     <div class="h-search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="globalSearch" type="text" placeholder="搜索 ${BOOKS.length} 本教程…" value="${esc(q)}">
+      <input id="globalSearch" type="text" placeholder="搜索 ${BOOKS.length} 本教程…" value="${esc(q)}" aria-label="全局搜索">
       <kbd>/</kbd>
+      <div class="s-results" id="sResults" role="listbox"></div>
     </div>
     <div class="h-right">
-      <button class="h-btn" id="importBtn" title="导入本地 HTML 文档">⤵︎</button>
-      <input type="file" id="importFile" accept=".html,text/html" style="display:none">
-      <a class="h-btn" href="https://github.com/Ryanlam574/html-bookshelf" target="_blank" rel="noopener" title="GitHub 仓库">🐙</a>
-      <button class="h-btn" id="themeBtn" title="切换深浅色">🌗</button>
+      <button class="h-btn" id="importBtn" title="上传本地 HTML 文档" aria-label="上传文档">⤵︎</button>
+      <input type="file" id="importFile" accept=".html,text/html" multiple style="display:none">
+      <button class="h-btn bk-btn" id="backupBtn" title="导出状态备份(JSON)" aria-label="导出备份">💾</button>
+      <button class="h-btn bk-btn" id="restoreBtn" title="导入状态备份" aria-label="导入备份">📥</button>
+      <input type="file" id="restoreFile" accept=".json" style="display:none">
+      <a class="h-btn" href="https://github.com/Ryanlam574/html-bookshelf" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">🐙</a>
+      <button class="h-btn" id="themeBtn" title="切换主题(暖白/纯白/深色)" aria-label="切换主题">📔</button>
     </div>`;
   const inp = document.getElementById("globalSearch");
   inp.addEventListener("input", () => {
     q = inp.value.trim();
     if (curView !== "shelf") { location.hash = "#/shelf"; }
-    else renderView();
+    else { clearTimeout(searchTimer); searchTimer = setTimeout(renderView, 120); }
+    renderSearchResults();
   });
-  inp.addEventListener("keydown", e => { if (e.key === "Escape") { inp.value = ""; q = ""; renderView(); } });
+  inp.addEventListener("keydown", e => {
+    const box = document.getElementById("sResults");
+    const rows = [...box.querySelectorAll(".sr")];
+    const cur = rows.findIndex(r => r.classList.contains("on"));
+    if (e.key === "ArrowDown" && rows.length) { e.preventDefault(); rows[cur]?.classList.remove("on"); rows[Math.min(cur + 1, rows.length - 1)].classList.add("on"); }
+    else if (e.key === "ArrowUp" && rows.length) { e.preventDefault(); rows[cur]?.classList.remove("on"); rows[Math.max(cur - 1, 0)].classList.add("on"); }
+    else if (e.key === "Enter") { (rows[cur] || rows[0])?.click(); }
+    else if (e.key === "Escape") { inp.value = ""; q = ""; hideSearchResults(); renderView(); }
+  });
+  inp.addEventListener("blur", () => setTimeout(hideSearchResults, 180));
   document.getElementById("menuBtn").addEventListener("click", () => document.body.classList.toggle("drawer-open"));
   document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
-  document.getElementById("importFile").addEventListener("change", e => { if (e.target.files[0]) importDoc(e.target.files[0]); });
+  document.getElementById("importFile").addEventListener("change", e => { [...e.target.files].forEach(importDoc); });
+  document.getElementById("backupBtn").addEventListener("click", exportBackup);
+  document.getElementById("restoreBtn").addEventListener("click", () => document.getElementById("restoreFile").click());
+  document.getElementById("restoreFile").addEventListener("change", e => { if (e.target.files[0]) importBackup(e.target.files[0]); });
   const themeBtn = document.getElementById("themeBtn");
   const names = {warm:"📔", white:"📃", dark:"🌙"};
   themeBtn.textContent = names[document.documentElement.dataset.theme || "warm"] || "📔";
+  applyMeta(document.documentElement.dataset.theme || "warm");
   themeBtn.addEventListener("click", () => {
     const order = ["warm", "white", "dark"];
-    const names = {warm:"📔 暖白", white:"📃 纯白", dark:"🌙 深色"};
     const cur = document.documentElement.dataset.theme || "warm";
     const next = order[(order.indexOf(cur) + 1) % 3];
     document.documentElement.dataset.theme = next;
     localStorage.setItem("bs-theme", next);
+    applyMeta(next);
     themeBtn.textContent = names[next];
   });
 }
 
+/* ── 全局搜索下拉 ── */
+function hideSearchResults() { const b = document.getElementById("sResults"); if (b) b.style.display = "none"; }
+function renderSearchResults() {
+  const box = document.getElementById("sResults");
+  if (!box || !q) { if (box) box.style.display = "none"; return; }
+  const hits = BOOKS.filter(b => ((b.py || "") + b.title + b.desc + b.tags.join()).toLowerCase().includes(q.toLowerCase())).slice(0, 8);
+  if (!hits.length) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  box.innerHTML = hits.map(b => {
+    const c = catOf(b.cat) || CATS[0];
+    return `<a class="sr" href="#/reader/${b.file}"><span class="rc" style="background:${c.color}"></span><span class="st">${hl(b.title, q)}</span><span class="sc">${esc(c.name.replace(/^\S+\s/, ""))}</span></a>`;
+  }).join("");
+  box.querySelectorAll(".sr").forEach(a => a.addEventListener("click", hideSearchResults));
+}
+
+/* ── 状态备份导出 / 导入 ── */
+function exportBackup() {
+  const data = {app: "html-bookshelf", exported: new Date().toISOString(),
+    state: {read: readMap, hist: histMap, progress: progMap, counts: countsMap, meta: metaMap, hidden: hiddenSet, booktags: tagOverrides, collections: cols, cats: CATS, theme: document.documentElement.dataset.theme || "warm"}};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "bookshelf-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importBackup(file) {
+  file.text().then(txt => {
+    const d = JSON.parse(txt);
+    if (!d.state) { alert("不是有效的书架备份文件"); return; }
+    const s = d.state;
+    readMap = s.read || {}; histMap = s.hist || {}; progMap = s.progress || {}; countsMap = s.counts || {};
+    metaMap = s.meta || {}; hiddenSet = s.hidden || {}; tagOverrides = s.booktags || {};
+    if (s.collections) cols = s.collections;
+    if (Array.isArray(s.cats) && s.cats.length) CATS = s.cats;
+    if (s.theme) { document.documentElement.dataset.theme = s.theme; localStorage.setItem("bs-theme", s.theme); }
+    persist();
+    headerInit = false;
+    renderView();
+    alert("📚 备份已恢复");
+  }).catch(() => alert("备份文件解析失败"));
+}
+
 /* ═══════════ Reader 沉浸式阅读器 ═══════════ */
 let readerTimer = null;
+let lastTrackSave = 0;   // 阅读状态落盘节流
 function renderReader(file) {
   const b = bookOf(file);
   const title = b ? b.title : file;
@@ -667,13 +890,17 @@ function renderReader(file) {
   bar.className = "reader";
   bar.innerHTML = `
     <div class="reader-bar">
-      <button class="h-btn" id="rBack" title="返回 (Esc)">←</button>
+      <button class="h-btn" id="rBack" title="返回 (Esc)" aria-label="返回">←</button>
+      <button class="h-btn" id="rPrev" title="上一本 (←)" aria-label="上一本">⇦</button>
       <div class="rt">${esc(title)}</div>
-      <button class="h-btn" id="rCol" title="收藏">${inCol ? "⭐" : "☆"}</button>
-      <button class="h-btn" id="rRead" title="标记已读">${isRead(file) ? "🔖" : "📕"}</button>
+      <button class="h-btn" id="rNext" title="下一本 (→)" aria-label="下一本">⇨</button>
+      <button class="h-btn" id="rToc" title="目录" aria-label="目录">🗎</button>
+      <button class="h-btn" id="rCol" title="收藏" aria-label="收藏">${inCol ? "⭐" : "☆"}</button>
+      <button class="h-btn" id="rRead" title="标记已读" aria-label="标记已读">${isRead(file) ? "🔖" : "📕"}</button>
     </div>
-    <div class="rhint">📄 同窗口沉浸阅读 · 滚动自动记录进度 · Esc 返回书架</div>
+    <div class="rhint">📄 同窗口沉浸阅读 · 滚动自动记录进度与位置 · Esc 返回书架</div>
     <iframe id="rFrame" title="${esc(title)}"></iframe>
+    <div class="toc-panel" id="tocPanel"></div>
     <div class="reader-bar" style="height:auto;padding:8px 16px 10px">
       <div class="pbar" style="flex:1"><div id="rProg" style="width:${prog(file)}%"></div></div>
       <span id="rPct" style="font-size:.72rem;color:var(--sub);font-family:ui-monospace,monospace;min-width:42px;text-align:right">${prog(file)}%</span>
@@ -687,6 +914,7 @@ function renderReader(file) {
   /* 阅读历史 + 次数排行 */
   histMap[file] = Date.now();
   countsMap[file] = (countsMap[file] || 0) + 1;
+  save("bs-counts", countsMap);
   const entries = Object.entries(histMap).sort((x, y) => y[1] - x[1]).slice(0, 20);
   histMap = Object.fromEntries(entries);
   save("bs-hist", histMap);
@@ -698,7 +926,11 @@ function renderReader(file) {
       if (!d || !d.documentElement) return;
       const max = d.documentElement.scrollHeight - d.documentElement.clientHeight;
       const pct = max > 0 ? Math.min(100, Math.round(d.documentElement.scrollTop / max * 100)) : 100;
-      if (pct > prog(file)) { progMap[file] = pct; }
+      const st = d.documentElement.scrollTop;
+      if (st > 0) scrollMap[file] = st;
+      if (pct > prog(file)) progMap[file] = pct;
+      const now = Date.now();
+      if (now - lastTrackSave > 2000) { lastTrackSave = now; save("bs-progress", progMap); save("bs-scroll", scrollMap); }
       bar.querySelector("#rProg").style.width = prog(file) + "%";
       bar.querySelector("#rPct").textContent = prog(file) + "%";
     } catch { /* 跨域(file://)时静默 */ }
@@ -706,7 +938,34 @@ function renderReader(file) {
   frame.addEventListener("load", () => {
     clearInterval(readerTimer);
     readerTimer = setInterval(track, 800);
-    try { frame.contentDocument.addEventListener("scroll", track, {passive:true}); } catch {}
+    try {
+      const d = frame.contentDocument;
+      /* 续读回位:恢复上次的滚动位置(按文档实际高度钳制) */
+      const sp = scrollMap[file];
+      if (sp) setTimeout(() => {
+        try {
+          const max = d.documentElement.scrollHeight - d.documentElement.clientHeight;
+          d.documentElement.scrollTop = Math.min(sp, Math.max(0, max));
+        } catch {}
+      }, 120);
+      /* 目录提取 */
+      const heads = [...d.querySelectorAll("h1,h2,h3")].slice(0, 80);
+      const toc = bar.querySelector("#tocPanel");
+      if (heads.length) {
+        toc.innerHTML = heads.map((h, i) => `<a class="${h.tagName.toLowerCase()}" data-i="${i}">${esc(h.textContent.trim()) || " "}</a>`).join("");
+        toc.querySelectorAll("a").forEach((a, i) => a.addEventListener("click", () => {
+          try { heads[i].scrollIntoView({behavior: "smooth"}); } catch {}
+          toc.classList.remove("open");
+        }));
+      } else toc.innerHTML = '<div style="font-size:.78rem;color:var(--sub);padding:4px 8px">此文档未提取到标题</div>';
+      /* 深色模式:图片二次补偿,保持原色 */
+      if (document.documentElement.dataset.theme === "dark" && d && d.head) {
+        const st = d.createElement("style");
+        st.textContent = "img,svg,video{filter:invert(1) hue-rotate(180deg)}";
+        d.head.appendChild(st);
+      }
+      d.addEventListener("scroll", track, {passive:true});
+    } catch { /* 跨域(file://)时静默 */ }
   });
 
   const close = () => {
@@ -726,6 +985,11 @@ function renderReader(file) {
     persist(); renderSidebar();
     bar.querySelector("#rCol").textContent = fav.files.includes(file) ? "⭐" : "☆";
   });
+  const prevB = adjacentBook(file, -1);
+  const nextB = adjacentBook(file, 1);
+  bar.querySelector("#rPrev").addEventListener("click", () => { if (prevB) openReader(prevB.file); });
+  bar.querySelector("#rNext").addEventListener("click", () => { if (nextB) openReader(nextB.file); });
+  bar.querySelector("#rToc").addEventListener("click", () => bar.querySelector("#tocPanel").classList.toggle("open"));
   readerEscHandler = close;
 }
 function renderReaderBtns(bar, file) {
@@ -733,58 +997,182 @@ function renderReaderBtns(bar, file) {
 }
 let readerEscHandler = null;
 
-/* ═══════════ 右键快捷菜单 ═══════════ */
+/* ═══════════ 右键快捷菜单 & 书籍管理 ═══════════ */
 const cmenu = document.createElement("div");
 cmenu.className = "cmenu";
 document.body.appendChild(cmenu);
-document.addEventListener("contextmenu", e => {
-  const card = e.target.closest(".bcard");
-  cmenu.style.display = "none";
-  if (!card || !card.getAttribute("href")?.startsWith("#/reader/")) return;
-  e.preventDefault();
-  const f = card.getAttribute("href").slice("#/reader/".length);
-  const b = bookOf(f); if (!b) return;
+let cmenuFile = null, cmenuMode = "root", cmenuXY = [0, 0];
+const hideCmenu = () => { cmenu.style.display = "none"; cmenuMode = "root"; };
+
+function setMeta(file, patch) {
+  const m = metaMap[file] || (metaMap[file] = {});
+  if (patch.title !== undefined) m.title = patch.title;
+  if (patch.cat !== undefined) m.cat = patch.cat;
+  const b = bookOf(file);
+  if (b) { if (m.title) b.title = m.title; if (m.cat) b.cat = m.cat; }
+  save("bs-meta", metaMap);
+}
+function hideBook(file, hide) {
+  if (hide) hiddenSet[file] = 1; else delete hiddenSet[file];
+  save("bs-hidden", hiddenSet);
+}
+function removeBook(file) {
+  const i = BOOKS.findIndex(b => b.file === file);
+  if (i >= 0) BOOKS.splice(i, 1);
+  delete histMap[file]; delete progMap[file]; delete readMap[file]; delete countsMap[file]; delete metaMap[file];
+  cols.forEach(col => { const j = col.files.indexOf(file); if (j >= 0) col.files.splice(j, 1); });
+  persist();
+  if (file.startsWith("idb:")) {
+    return idb().then(db => new Promise(res => {
+      const tx = db.transaction("docs", "readwrite");
+      tx.objectStore("docs").delete(file.slice(4));
+      tx.oncomplete = res; tx.onerror = res;
+    }));
+  }
+  return Promise.resolve();
+}
+
+function showCmenu() { openCmenu(cmenuXY[0], cmenuXY[1], cmenuFile); }
+function openCmenu(x, y, file) {
+  const b = bookOf(file); if (!b) return;
+  cmenuFile = file; cmenuXY = [x, y];
+  const isHidden = !!hiddenSet[file];
   const fav = cols[0];
-  const items = [
-    ["📖 打开阅读", () => openReader(f)],
-    [fav.files.includes(f) ? "⭐ 取消收藏" : "⭐ 加入收藏", () => {
-      const i = fav.files.indexOf(f);
-      if (i >= 0) fav.files.splice(i, 1); else fav.files.push(f);
-      persist(); renderSidebar(); renderView();
-    }],
-    [isRead(f) ? "🔖 标记为未读" : "🔖 标记为已读", () => {
-      if (readMap[f]) delete readMap[f]; else readMap[f] = 1;
-      persist(); renderSidebar(); renderView();
-    }],
-    ["📋 复制文件名", () => { navigator.clipboard?.writeText(f); }]
-  ];
-  cmenu.innerHTML = items.map(([label], i) => `<button data-i="${i}">${label}</button>`).join("");
-  cmenu.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
-    cmenu.style.display = "none";
-    items[+btn.dataset.i][1]();
-  }));
+  const items = [];
+  let html = "";
+  if (cmenuMode === "rename") {
+    html = `<input class="cm-input" id="cmRename" value="${esc(b.title)}" maxlength="60">
+      <div class="cm-row"><button data-act="save">💾 保存</button><button data-act="cancel">↩ 取消</button></div>`;
+  } else if (cmenuMode === "cat") {
+    html = `<button class="cm-back" data-act="back">↩ 返回</button>` + CATS.map(c =>
+      `<button data-act="setcat" data-cat="${c.id}">${c.name}${b.cat === c.id ? " ✓" : ""}</button>`).join("");
+  } else if (cmenuMode === "tags") {
+    const cur = new Set(tagsOf(b));
+    const all = new Set();
+    BOOKS.forEach(x => tagsOf(x).forEach(t => all.add(t)));
+    html = `<button class="cm-back" data-act="back">↩ 返回</button><div class="cm-taggrid">` +
+      [...all].sort().map(t => `<button data-act="toggletag" data-tag="${esc(t)}" class="${cur.has(t) ? "sel" : ""}">${cur.has(t) ? "✓" : "＋"} ${esc(t)}</button>`).join("") +
+      `</div><input class="cm-input" id="cmNewTag" placeholder="新标签，回车添加">`;
+  } else {
+    if (isHidden) {
+      items.push(["👁️ 取消隐藏", () => { hideBook(file, false); renderSidebar(); renderView(); }]);
+      items.push(["📋 复制文件名", () => { navigator.clipboard?.writeText(file); }]);
+    } else {
+      items.push(["📖 打开阅读", () => openReader(file)]);
+      items.push([fav.files.includes(file) ? "⭐ 取消收藏" : "⭐ 加入收藏", () => {
+        const i = fav.files.indexOf(file);
+        if (i >= 0) fav.files.splice(i, 1); else fav.files.push(file);
+        persist(); renderSidebar(); renderView();
+      }]);
+      items.push([isRead(file) ? "🔖 标记为未读" : "🔖 标记为已读", () => {
+        if (readMap[file]) delete readMap[file]; else readMap[file] = 1;
+        persist(); renderSidebar(); renderView();
+      }]);
+      items.push(["🗝 重命名", () => { cmenuMode = "rename"; showCmenu(); }]);
+      items.push(["🗂 改分类", () => { cmenuMode = "cat"; showCmenu(); }]);
+      items.push(["🏷 标签管理", () => { cmenuMode = "tags"; showCmenu(); }]);
+      if (b.imported) items.push(["🗑️ 删除文档", () => {
+        if (!confirm(`彻底删除「${b.title}」？此操作不可恢复。`)) return;
+        removeBook(file).then(() => { renderSidebar(); renderView(); });
+      }]);
+      else items.push(["🗑️ 从书架移除", () => { hideBook(file, true); renderSidebar(); renderView(); }]);
+      items.push(["📋 复制文件名", () => { navigator.clipboard?.writeText(file); }]);
+    }
+    html = items.map(([label], i) => `<button data-i="${i}">${label}</button>`).join("");
+  }
+  cmenu.innerHTML = html;
   cmenu.style.display = "block";
   const r = cmenu.getBoundingClientRect();
-  cmenu.style.left = Math.min(e.clientX, innerWidth - r.width - 8) + "px";
-  cmenu.style.top = Math.min(e.clientY, innerHeight - r.height - 8) + "px";
+  cmenu.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + "px";
+  cmenu.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + "px";
+  const rin = cmenu.querySelector("#cmRename");
+  if (rin) {
+    rin.focus(); rin.select();
+    rin.addEventListener("keydown", ev => {
+      if (ev.key === "Enter") { setMeta(file, {title: rin.value.trim() || b.title}); cmenuMode = "root"; hideCmenu(); renderSidebar(); renderView(); }
+      if (ev.key === "Escape") { cmenuMode = "root"; hideCmenu(); }
+    });
+  }
+  cmenu.querySelectorAll("button").forEach(btn => btn.addEventListener("click", ev => {
+    ev.stopPropagation();
+    const act = btn.dataset.act;
+    if (act === "save") { setMeta(file, {title: cmenu.querySelector("#cmRename").value.trim() || b.title}); cmenuMode = "root"; hideCmenu(); renderSidebar(); renderView(); return; }
+    if (act === "cancel") { cmenuMode = "root"; hideCmenu(); return; }
+    if (act === "back") { cmenuMode = "root"; showCmenu(); return; }
+    if (act === "setcat") { cmenuMode = "root"; setMeta(file, {cat: btn.dataset.cat}); hideCmenu(); renderSidebar(); renderView(); return; }
+    if (act === "toggletag") {
+      const t = btn.dataset.tag;
+      const cur = new Set(tagsOf(b));
+      cur.has(t) ? cur.delete(t) : cur.add(t);
+      if (cur.size) tagOverrides[file] = [...cur]; else delete tagOverrides[file];
+      save("bs-booktags", tagOverrides);
+      renderSidebar(); renderView(); showCmenu();
+      return;
+    }
+    hideCmenu();
+    items[+btn.dataset.i]?.[1]();
+  }));
+  const ntag = cmenu.querySelector("#cmNewTag");
+  if (ntag) ntag.addEventListener("keydown", ev => {
+    if (ev.key !== "Enter") return;
+    const t = ntag.value.trim();
+    if (!t) return;
+    const cur = new Set(tagsOf(b));
+    if (!cur.has(t)) { cur.add(t); tagOverrides[file] = [...cur]; save("bs-booktags", tagOverrides); }
+    renderSidebar(); renderView(); showCmenu();
+  });
+}
+
+document.addEventListener("contextmenu", e => {
+  const card = e.target.closest(".bcard");
+  hideCmenu();
+  if (!card || !card.getAttribute("href")?.startsWith("#/reader/")) return;
+  e.preventDefault();
+  openCmenu(e.clientX, e.clientY, card.getAttribute("href").slice("#/reader/".length));
 });
-document.addEventListener("click", e => { if (!e.target.closest(".cmenu")) cmenu.style.display = "none"; });
-window.addEventListener("scroll", () => cmenu.style.display = "none", {passive:true});
+document.addEventListener("click", e => { if (!e.target.closest(".cmenu")) hideCmenu(); });
+window.addEventListener("scroll", () => hideCmenu(), {passive:true});
 
 /* ═══════════ 全局事件 & 启动 ═══════════ */
 document.getElementById("drawerMask").addEventListener("click", () => document.body.classList.remove("drawer-open"));
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && readerEscHandler && location.hash.startsWith("#/reader/")) readerEscHandler();
+  if (location.hash.startsWith("#/reader/") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    const f = decodeURIComponent(location.hash.slice("#/reader/".length));
+    const nb = adjacentBook(f, e.key === "ArrowLeft" ? -1 : 1);
+    if (nb) openReader(nb.file);
+  }
   if (e.key === "/" && !location.hash.startsWith("#/reader/")) {
     const inp = document.getElementById("globalSearch");
     if (inp && document.activeElement !== inp) { e.preventDefault(); inp.focus(); }
   }
 });
-(function boot() {
+(async function boot() {
   let t = localStorage.getItem("bs-theme");
   if (!t || t === "light") t = "warm";   // 默认暖白 Warm Paper
   document.documentElement.dataset.theme = t;
+  /* 恢复已导入的本地文档条目(IndexedDB 内容仍在,元数据需重建) */
+  try {
+    const db = await idb();
+    const names = await new Promise(res => {
+      const rq = db.transaction("docs").objectStore("docs").getAllKeys();
+      rq.onsuccess = () => res(rq.result || []); rq.onerror = () => res([]);
+    });
+    names.forEach(n => {
+      const f = "idb:" + n;
+      if (!bookOf(f)) BOOKS.push({cat: "proj", file: f, title: String(n).replace(/\.html$/i, ""), desc: "导入的本地文档", kb: 0, tags: ["导入", "工具"], imported: true});
+    });
+  } catch {}
+  /* 应用重命名/改分类覆盖 */
+  BOOKS.forEach(b => {
+    const m = metaMap[b.file];
+    if (m) { if (m.title) b.title = m.title; if (m.cat && catOf(m.cat)) b.cat = m.cat; }
+  });
+  /* PWA 离线缓存 */
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
   route();
 })();
 
