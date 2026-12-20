@@ -204,6 +204,32 @@
   .bcover .bmeta{position:relative;display:flex;justify-content:space-between;align-items:flex-end}
   .bcover .bcat{font-size:.58rem;letter-spacing:.08em;color:rgba(255,255,255,.6)}
   .bcover .foil{font-size:.56rem;letter-spacing:.12em;color:var(--gold);font-family:Georgia,serif}
+  /* 封面模板变体 */
+  .bcover.ct-academic{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 14%,#f7f3e9),color-mix(in srgb,var(--c) 34%,#f7f3e9))}
+  .bcover.ct-academic::before{display:none}
+  .bcover.ct-academic::after{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 55%,#fdfbf6),inset 0 0 0 4px #fdfbf6,inset 0 0 0 5px color-mix(in srgb,var(--c) 55%,#fdfbf6)}
+  .bcover.ct-academic .bt{color:#2e2a22;text-shadow:none;font-size:.82rem}
+  .bcover.ct-academic .btag{color:color-mix(in srgb,var(--c) 65%,#3a3630);background:transparent;border:1px solid color-mix(in srgb,var(--c) 45%,#fff)}
+  .bcover.ct-academic .bcat{color:color-mix(in srgb,var(--c) 60%,#3a3630)}
+  .bcover.ct-academic .foil{color:color-mix(in srgb,var(--c) 55%,#7a7259)}
+  .bcover.ct-tech{background:linear-gradient(160deg,#141a1e,color-mix(in srgb,var(--c) 28%,#101418))}
+  .bcover.ct-tech .bt{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;text-align:left;text-shadow:none;-webkit-line-clamp:4}
+  .bcover.ct-tech .btag{color:#7ee2a8;background:rgba(126,226,168,.12);border-radius:3px;padding:1px 5px;font-size:.55rem;letter-spacing:.05em}
+  .bcover.ct-tech .bcat{color:#7ee2a8;font-family:ui-monospace,monospace}
+  .bcover.ct-classic{background:linear-gradient(170deg,#f6efe2,color-mix(in srgb,var(--c) 26%,#f6efe2))}
+  .bcover.ct-classic .bt{writing-mode:vertical-rl;font-size:.95rem;line-height:1.55;max-height:100%;text-align:start}
+  .bcover.ct-classic .btag{display:none}
+  .bcover.ct-classic .bmeta{position:absolute;right:7px;bottom:7px;left:auto}
+  .bcover.ct-classic .bcat{display:none}
+  .bcover.ct-classic .foil{color:#b03a2e;font-family:var(--font-serif);letter-spacing:0}
+  .bcover.ct-classic::before{left:auto;right:4px;background:rgba(0,0,0,.1)}
+  .bcover.ct-minimal{background:#fdfcfa}
+  .bcover.ct-minimal::before{display:none}
+  .bcover.ct-minimal::after{box-shadow:inset 0 3px 0 var(--c),inset 0 0 0 1px rgba(0,0,0,.05)}
+  .bcover.ct-minimal .bt{color:#23201c;text-shadow:none;font-family:var(--font-ui);place-self:center;text-align:left;justify-self:start}
+  .bcover.ct-minimal .btag{color:var(--c);background:transparent;border:none;padding:0;font-weight:600}
+  .bcover.ct-minimal .bcat{color:#74716a}
+  .bcover.ct-minimal .foil{color:#74716a;font-family:var(--font-ui)}
   .binfo{padding:10px 3px 0}
   .binfo h3{font-size:.88rem;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .binfo .m{font-size:.68rem;color:var(--sub);margin-top:3px;display:flex;justify-content:space-between;gap:6px}
@@ -333,6 +359,81 @@
   .heat i.l3{background:color-mix(in srgb,var(--accent) 75%,var(--line))}
   .heat i.l4{background:var(--accent)}
 
+  /* ═══════════ 书架多视图:书脊/列表/杂志 + 密度 ═══════════ */
+  .vseg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .vseg button{border:none;background:transparent;padding:6px 11px;cursor:pointer;font-size:.88rem;color:var(--sub);transition:all .13s}
+  .vseg button.on{background:var(--ink);color:var(--bg)}
+  .shelf-grid.d-compact{gap:10px;grid-template-columns:repeat(auto-fill,minmax(126px,1fr))}
+  .shelf-grid.d-spacious{gap:26px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .spine-cat{margin-bottom:26px}
+  .sp-label{font-size:.78rem;color:var(--sub);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .sp-label i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .sp-label span{margin-left:auto}
+  .sp-row{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:0 4px 14px;border-bottom:2px solid var(--line);min-height:216px}
+  .spine{flex:none;height:200px;border-radius:4px 4px 2px 2px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),color-mix(in srgb,var(--c) 50%,#000 50%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),2px 0 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;transition:transform .16s;width:44px;position:relative;text-decoration:none}
+  .spine:hover{transform:translateY(-6px)}
+  .spine::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:rgba(0,0,0,.16)}
+  .spt{writing-mode:vertical-rl;font-size:.78rem;color:#fff;font-weight:600;max-height:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 0}
+  .sp-r{position:absolute;top:6px;right:4px;font-size:.62rem;color:#fff}
+  .list-rows{display:flex;flex-direction:column;gap:6px}
+  .lrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:inherit;font-size:.88rem;transition:all .14s}
+  .lrow:hover{border-color:var(--accent);transform:translateX(3px)}
+  .lrow .lc{width:10px;height:22px;border-radius:3px;flex:none}
+  .lrow .lt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+  .lrow .ltg{font-size:.7rem;color:var(--sub);flex:none;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lrow .lmeta{font-size:.72rem;color:var(--sub);flex:none;font-family:ui-monospace,monospace}
+  .mag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+  .mag-grid .bcard.feat{grid-column:span 2;display:flex;gap:14px}
+  .mag-grid .bcard.feat .bcover{width:150px;height:auto;aspect-ratio:auto;flex:none}
+  .mag-grid .bcard.feat .binfo{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .mag-grid .bcard .bdesc{display:none}
+  .mag-grid .bcard.feat .bdesc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:.8rem;color:var(--sub);margin:6px 0 2px;overflow:hidden}
+
+  /* ═══════════ Command Palette ═══════════ */
+  .cp-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:150;display:none;align-items:flex-start;justify-content:center;padding-top:12vh}
+  .cp-mask.open{display:flex}
+  .cp{width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-hover);overflow:hidden}
+  .cp input{width:100%;border:none;outline:none;background:transparent;padding:16px 18px;font-size:1rem;color:var(--ink)}
+  .cp-list{max-height:46vh;overflow-y:auto;padding:6px}
+  .cp-i{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;font-size:.88rem;color:var(--ink);cursor:pointer}
+  .cp-i:hover,.cp-i.on{background:var(--accent-soft)}
+  .cp-i .ci{flex:none;width:20px;text-align:center}
+  .cp-hint{padding:8px 14px;font-size:.68rem;color:var(--sub);border-top:1px solid var(--line)}
+
+  /* ═══════════ 笔记/研究/图谱 ═══════════ */
+  .note-cap{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:140;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-hover);padding:10px 12px;display:flex;align-items:center;gap:8px;max-width:min(680px,92vw)}
+  .note-cap .nct{font-size:.8rem;color:var(--sub);max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .note-cap button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:6px 12px;cursor:pointer;font-size:.8rem;white-space:nowrap}
+  .note-cap button:hover{border-color:var(--accent);color:var(--accent)}
+  .note-list{display:flex;flex-direction:column;gap:12px}
+  .note-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  .note-card .nh{display:flex;align-items:center;gap:8px;font-size:.8rem;margin-bottom:6px}
+  .note-card .nh a{color:var(--ink);font-weight:600;text-decoration:none}
+  .note-card .nd{color:var(--sub);font-size:.72rem;margin-left:auto}
+  .note-card .ndel{border:none;background:transparent;cursor:pointer;opacity:.6}
+  .note-card blockquote{margin:6px 0;border-left:3px solid var(--accent);padding:4px 10px;color:var(--ink);font-size:.86rem}
+  .note-card .nn{font-size:.82rem;color:var(--sub);margin:4px 0}
+  .rn blockquote{margin:4px 0;border-left:3px solid var(--accent);padding:3px 8px;font-size:.8rem}
+  .rn p{font-size:.76rem;color:var(--sub);margin:2px 0}
+  .rn-acts{display:flex;gap:6px;margin-top:4px}
+  .rn-acts button{border:1px solid var(--line);background:transparent;border-radius:7px;font-size:.7rem;padding:3px 8px;cursor:pointer;color:var(--sub)}
+  #notePanel{max-height:60vh}
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .proj-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:all .15s;display:block}
+  .proj-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+  .proj-card h3{margin:0 0 6px;font-size:1rem}
+  .proj-card p{font-size:.78rem;color:var(--sub);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .proj-card .m{display:flex;justify-content:space-between;font-size:.72rem;color:var(--sub);margin-top:10px}
+  .task-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .task{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.86rem;cursor:pointer}
+  .task.done span{text-decoration:line-through;color:var(--sub)}
+  .task .ndel{margin-left:auto;border:none;background:transparent;cursor:pointer;opacity:.55}
+  #gsvg .gl{stroke:var(--line);stroke-width:1.2}
+  #gsvg .gn{cursor:pointer}
+  #gsvg text{font-size:10px;fill:var(--sub);pointer-events:none}
+  .ft-head{font-size:.7rem;color:var(--sub);padding:6px 10px 2px}
+  .sr .fsn{display:block;font-size:.68rem;color:var(--sub);margin-top:2px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
   /* ═══════════ 移动端:抽屉侧边栏 ═══════════ */
   .drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}
   .drawer-open .drawer-mask{opacity:1;pointer-events:auto}
@@ -461,9 +562,12 @@ let scrollMap  = store("bs-scroll", {});   // 阅读位置 {file:scrollTop}
 let trashMap   = store("bs-trash", {});    // 回收站 {file:{title,date}}
 let readTime   = store("bs-readtime", {}); // 每日阅读秒数 {"YYYY-MM-DD":s}
 let settings   = store("bs-settings", {readFont:"serif", readSize:"m", readWidth:"std", readLine:"loose", followSystem:false, accent:""});
+let notesArr   = store("bs-notes", []);    // 阅读摘录 [{id,file,text,note,date}]
+let projects   = store("bs-projects", []); // 研究项目 [{id,name,desc,docs:[],tasks:[{t,done}],created}]
+let curProj = null, renderLimit = 60;
 const tagsOf = b => tagOverrides[b.file] || b.tags;
 let showHidden = false;
-const persist = () => { save("bs-read", readMap); save("bs-hist", histMap); save("bs-progress", progMap); save("bs-collections", cols); save("bs-counts", countsMap); save("bs-meta", metaMap); save("bs-hidden", hiddenSet); save("bs-booktags", tagOverrides); save("bs-scroll", scrollMap); save("bs-trash", trashMap); save("bs-readtime", readTime); save("bs-settings", settings); };
+const persist = () => { save("bs-read", readMap); save("bs-hist", histMap); save("bs-progress", progMap); save("bs-collections", cols); save("bs-counts", countsMap); save("bs-meta", metaMap); save("bs-hidden", hiddenSet); save("bs-booktags", tagOverrides); save("bs-scroll", scrollMap); save("bs-trash", trashMap); save("bs-readtime", readTime); save("bs-settings", settings); save("bs-notes", notesArr); save("bs-projects", projects); };
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const hl = (t, q) => { const e = esc(t); return q ? e.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), m=>`<mark>${m}</mark>`) : e; };
 const prog = f => progMap[f] || 0;
@@ -489,6 +593,32 @@ async function importDoc(file) {
   BOOKS.push({cat:"proj", file:"idb:"+file.name, title:file.name.replace(/\.html$/i,""), desc:"导入的本地文档", kb:Math.round(file.size/1024), tags:["导入"], imported:true});
   renderView();
 }
+async function importZip(file) {
+  toast("📦 正在解压导入…");
+  if (!window.JSZip) {
+    try {
+      await new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+        s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    } catch {}
+  }
+  if (!window.JSZip) { alert("JSZip 加载失败(需联网),请改用逐个导入"); return; }
+  const zip = await JSZip.loadAsync(file);
+  const entries = Object.values(zip.files).filter(f => !f.dir && f.name.toLowerCase().endsWith(".html"));
+  let ok = 0;
+  for (const e of entries) {
+    try {
+      const blob = await e.async("blob");
+      await importDoc(new File([blob], e.name.split("/").pop(), {type: "text/html"}));
+      ok++;
+    } catch {}
+  }
+  renderSidebar(); renderView();
+  toast(`📦 导入完成:${ok}/${entries.length} 个文档`);
+}
 async function openImported(name, iframe) {
   const db = await idb();
   const text = await new Promise((res, rej) => {
@@ -499,30 +629,49 @@ async function openImported(name, iframe) {
 }
 /* ═══════════ 视图渲染 ═══════════ */
 const filter = {cat: "all", tags: new Set(), sort: "smart"};
+let shelfView = store("bs-viewMode", "cover");    // cover | spine | list | magazine
+let density = store("bs-density", "comfortable"); // compact | comfortable | spacious
+let smartShelf = null;                            // 当前激活的智能书架 id
+const VIEW_LIST = [["cover", "▦", "封面"], ["spine", "▥", "书脊"], ["list", "☰", "列表"], ["magazine", "🗞", "杂志"]];
+
+/* 封面模板引擎:按分类映射确定性模板(同一文档永远同款封面) */
+const COVER_TPL = {dtc: "ct-biz", amz: "ct-biz", ads: "ct-tech", econ: "ct-academic", stem: "ct-academic", proj: "ct-minimal"};
 
 function coverHTML(b, c) {
   const y = (b.desc.match(/20\d{2}(?:-\d{2})?/) || [""])[0];
-  return `<div class="bcover" style="--c:${c.color}">
+  const tpl = b.file.startsWith("tcm-") ? "ct-classic" : (COVER_TPL[b.cat] || "ct-minimal");
+  return `<div class="bcover ${tpl}" style="--c:${c.color}">
     <div class="btag">${esc(c.name.replace(/^\S+\s/, ""))}</div>
     <div class="bt">${esc(b.title)}</div>
-    <div class="bmeta"><span class="bcat">个人知识库</span><span class="foil">${esc(y)}</span></div>
+    <div class="bmeta"><span class="bcat">${tpl === "ct-classic" ? "☵ 传统医学" : "个人知识库"}</span><span class="foil">${esc(y)}</span></div>
   </div>`;
 }
 
-function bookCard(b, withInfo) {
+function bookCard(b, withInfo, feat) {
   const c = catOf(b.cat) || CATS[0];
   const p = prog(b.file);
   const inCol = (cols[0]?.files || []).includes(b.file);
-  return `<a class="bcard${isRead(b.file) ? " is-read" : ""}${hiddenSet[b.file] ? " hidden-bk" : ""}" href="#/reader/${b.file}">
+  return `<a class="bcard${feat ? " feat" : ""}${isRead(b.file) ? " is-read" : ""}${hiddenSet[b.file] ? " hidden-bk" : ""}" href="#/reader/${b.file}">
     <div class="read-badge">✔</div>
     <button class="act edit" data-act="edit" data-file="${b.file}" title="重命名 / 改分类 / 删除">▦</button>
     <button class="act${inCol ? " on" : ""}" data-act="col" data-file="${b.file}" title="收藏/取消收藏">${inCol ? "⭐" : "☆"}</button>
     ${coverHTML(b, c)}
     ${withInfo ? `<div class="binfo"><h3>${esc(b.title)}</h3><div class="m"><span>${c.name.replace(/^\S+\s/, "")}</span><span>${b.kb} KB</span></div>
+      ${feat ? `<p class="bdesc">${esc(b.desc)}</p>` : ""}
       <div class="tagline">${tagsOf(b).map(t => `<span class="tag" data-tag="${esc(t)}">${esc(t)}</span>`).join("")}</div>
       ${p > 0 && p < 98 ? `<div class="mini-p"><div class="pbar"><div style="width:${p}%"></div></div></div>` : ""}</div>` : ""}
   </a>`;
 }
+
+/* ── 智能书架:基于真实阅读数据的动态分类 ── */
+const SMART = [
+  {id: "reading",   icon: "🔨", name: "正在阅读", test: b => prog(b.file) > 0 && !isRead(b.file)},
+  {id: "unread",    icon: "🔸", name: "未读",     test: b => prog(b.file) === 0 && !isRead(b.file)},
+  {id: "completed", icon: "🏁", name: "已完成",   test: b => isRead(b.file)},
+  {id: "favorites", icon: "⭐", name: "我的收藏", test: b => (cols[0]?.files || []).includes(b.file)},
+  {id: "recent",    icon: "🕘", name: "最近阅读", test: b => !!histMap[b.file]},
+  {id: "forgotten", icon: "🌫️", name: "长期未读", test: b => { const t = histMap[b.file]; return !!t && Date.now() - t > 30 * 864e5; }},
+];
 
 function bindCardActs(root) {
   root.querySelectorAll(".act[data-act=col]").forEach(btn => btn.addEventListener("click", e => {
@@ -537,6 +686,13 @@ function bindCardActs(root) {
     const r = btn.getBoundingClientRect();
     openCmenu(r.left, r.bottom + 6, btn.dataset.file);
   }));
+  root.querySelectorAll(".vseg button").forEach(btn => btn.addEventListener("click", () => {
+    shelfView = btn.dataset.view;
+    save("bs-viewMode", shelfView);
+    renderView();
+  }));
+  const lm = root.querySelector("#loadMore");
+  if (lm) new IntersectionObserver(es => { if (es[0].isIntersecting) { renderLimit += 60; renderView(); } }, {rootMargin: "240px"}).observe(lm);
   root.querySelectorAll(".fchip").forEach(ch => {
     if (ch.id === "sortSel") return;   // 排序下拉有自己的 change 处理器,点击重渲染会打断原生下拉
     ch.addEventListener("click", () => {
@@ -544,7 +700,10 @@ function bindCardActs(root) {
     else if (ch.dataset.rank) { rankTab = ch.dataset.rank; }
     else if (ch.dataset.hid) { showHidden = !showHidden; }
     else if (ch.dataset.tgl) { showTagRow = !showTagRow; }
-    else if (ch.dataset.cat) { filter.cat = filter.cat === ch.dataset.cat ? "all" : ch.dataset.cat; curColFilter = null; }
+    else if (ch.dataset.view) { shelfView = ch.dataset.view; save("bs-viewMode", shelfView); }
+    else if (ch.dataset.den) { density = {compact: "comfortable", comfortable: "spacious", spacious: "compact"}[density]; save("bs-density", density); }
+    else if (ch.dataset.smart) { smartShelf = null; renderLimit = 60; }
+    else if (ch.dataset.cat) { filter.cat = filter.cat === ch.dataset.cat ? "all" : ch.dataset.cat; curColFilter = null; smartShelf = null; renderLimit = 60; }
     if (ch.dataset.tag) { const t = ch.dataset.tag; filter.tags.has(t) ? filter.tags.delete(t) : filter.tags.add(t); }
     renderView();
   });});
@@ -646,11 +805,16 @@ function rankList() {
 /* ── 书架 ── */
 function viewShelf() {
   const colF = curColFilter;
-  let books = BOOKS.filter(b =>
-    (filter.cat === "all" || b.cat === filter.cat) &&
-    (!filter.tags.size || [...filter.tags].every(t => tagsOf(b).includes(t))) &&
-    (!q || (b.title + (b.py || "") + b.desc + b.file + b.tags.join()).toLowerCase().includes(q.toLowerCase())));
-  if (colF) books = books.filter(b => colF.files.includes(b.file));
+  const sm = SMART.find(s => s.id === smartShelf) || null;
+  const mQ = q.toLowerCase();
+  let books = BOOKS.filter(b => {
+    if (sm && !sm.test(b)) return false;
+    if (!sm && filter.cat !== "all" && b.cat !== filter.cat) return false;
+    if (!sm && filter.tags.size && ![...filter.tags].every(t => tagsOf(b).includes(t))) return false;
+    if (q && !(b.title + (b.py || "") + b.desc + b.file + b.tags.join()).toLowerCase().includes(mQ)) return false;
+    return true;
+  });
+  if (colF && !sm) books = books.filter(b => colF.files.includes(b.file));
   const hiddenN = Object.keys(hiddenSet).length;
   books = books.filter(b => showHidden || !hiddenSet[b.file]);
   if (filter.sort === "smart") {
@@ -673,14 +837,43 @@ function viewShelf() {
   const tagChips = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a]).map(t =>
     `<button class="fchip tags${filter.tags.has(t) ? " on" : ""}" data-tag="${t}">🏷️ ${t} ${tagCount[t]}</button>`).join("");
   const tagToggle = `<button class="fchip${showTagRow || filter.tags.size ? " on" : ""}" data-tgl="tags" title="展开/收起标签筛选">🏷️ 标签${filter.tags.size ? " · 已选 " + filter.tags.size : ""} ${showTagRow ? "▴" : "▾"}</button>`;
-  const catChips = (colF ? `<button class="fchip on" data-col="clear">🗃️ ${esc(colF.name)} · ⬅ 返回全部</button>` : `<button class="fchip${filter.cat === "all" ? " on" : ""}" data-cat="all">🗂️ 全部 ${BOOKS.length}</button>`) +
+  const vseg = `<div class="vseg">${VIEW_LIST.map(v => `<button class="${shelfView === v[0] ? "on" : ""}" data-view="${v[0]}" title="${v[2]}模式">${v[1]}</button>`).join("")}</div>`;
+  const denChip = shelfView === "cover" ? `<button class="fchip" data-den="1" title="切换封面密度">▦ ${({compact: "紧凑", comfortable: "舒适", spacious: "宽松"})[density]}</button>` : "";
+  const catChips = (sm ? `<button class="fchip on" data-smart="clear">${sm.icon} ${esc(sm.name)} · ⬅ 返回全部</button>` : `<button class="fchip${filter.cat === "all" ? " on" : ""}" data-cat="all">🗂️ 全部 ${BOOKS.length}</button>`) +
     (hiddenN && !colF ? `<button class="fchip${showHidden ? " on" : ""}" data-hid="1">🙈 已隐藏 ${hiddenN}</button>` : "") +
-    CATS.map(c => `<button class="fchip${filter.cat === c.id ? " on" : ""}" data-cat="${c.id}">${c.name} ${BOOKS.filter(b => b.cat === c.id).length}</button>`).join("");
+    (sm ? "" : CATS.map(c => `<button class="fchip${filter.cat === c.id ? " on" : ""}" data-cat="${c.id}">${c.name} ${BOOKS.filter(b => b.cat === c.id).length}</button>`).join(""));
+  let grid;
+  if (shelfView === "spine") {
+    grid = CATS.map(c => ({c, bs: books.filter(b => b.cat === c.id)})).filter(r => r.bs.length).map(({c, bs}) => `
+      <div class="spine-cat"><div class="sp-label"><i style="background:${c.color}"></i>${esc(c.name.replace(/^\S+\s/, ""))}<span>${bs.length} 本</span></div>
+      <div class="sp-row">${bs.map(b => {
+        const w = Math.max(34, Math.min(56, 30 + Math.round(b.kb / 30)));
+        return `<a class="spine${isRead(b.file) ? " read" : ""}" href="#/reader/${b.file}" style="--c:${c.color};width:${w}px" title="${esc(b.title)} · ${b.kb} KB"><span class="spt">${esc(b.title)}</span>${isRead(b.file) ? '<i class="sp-r">✓</i>' : ""}</a>`;
+      }).join("")}</div></div>`).join("");
+  } else if (shelfView === "list") {
+    grid = `<div class="list-rows">` + books.map(b => {
+      const c = catOf(b.cat) || CATS[0];
+      const p = prog(b.file);
+      const lw = histMap[b.file] ? new Date(histMap[b.file]).toLocaleDateString("zh-CN", {month: "short", day: "numeric"}) : "—";
+      return `<a class="lrow" href="#/reader/${b.file}"><i class="lc" style="background:${c.color}"></i><span class="lt">${esc(b.title)}</span><span class="ltg">${tagsOf(b).slice(0, 2).map(esc).join(" · ") || "—"}</span><span class="lmeta">${b.kb} KB</span><span class="lmeta">${p ? p + "%" : "未读"}</span><span class="lmeta">${lw}</span></a>`;
+    }).join("") + `</div>`;
+  } else if (shelfView === "magazine") {
+    grid = `<div class="mag-grid">` + books.map((b, i) => {
+      let a = bookCard(b, true, i < 2);
+      if (i < 2) a = a.replace('class="bcard', 'class="bcard feat');
+      return a;
+    }).join("") + `</div>`;
+  } else {
+    const shown = books.slice(0, renderLimit);
+    grid = `<div class="shelf-grid dv-${density}">` + shown.map(b => bookCard(b, true)).join("") + `</div>` +
+      (books.length > renderLimit ? `<div id="loadMore" class="set-note" style="text-align:center;padding:14px">⤵ 下滑加载更多(${renderLimit}/${books.length})</div>` : "");
+  }
   return `<div class="page">
-    <div class="page-head"><h1>📚 书架</h1><span class="en">Bookshelf · ${books.length} 本</span></div>
+    <div class="page-head"><h1>${sm ? sm.icon + " " + esc(sm.name) : "📚 书架"}</h1><span class="en">${sm ? "Smart Shelf" : "Bookshelf"} · ${books.length} 本</span></div>
     <div class="shelf-bar">${catChips}</div>
-    <div class="shelf-bar">${tagToggle}
+    <div class="shelf-bar">${vseg}${tagToggle}
       ${showTagRow || filter.tags.size ? tagChips : ""}
+      ${denChip}
       <select id="sortSel" class="fchip" style="margin-left:auto;padding:7px 10px;appearance:none">
         <option value="smart">🔀 智能排序</option>
         <option value="title" ${filter.sort === "title" ? "selected" : ""}>🔤 按标题</option>
@@ -688,9 +881,191 @@ function viewShelf() {
         <option value="recent" ${filter.sort === "recent" ? "selected" : ""}>🕘 最近打开</option>
       </select>
     </div>
-    ${books.length ? `<div class="shelf-grid">${books.map(b => bookCard(b, true)).join("")}</div>`
+    ${books.length ? grid
       : `<div class="empty" style="display:block"><div class="big">😶</div>没有匹配的书，换个关键词试试</div>`}
   </div>`;
+}
+
+/* ── 笔记摘录视图 ── */
+function viewNotes() {
+  const qs = (window.__noteQ || "").toLowerCase();
+  const list = notesArr.filter(n => !qs || (n.text + n.note).toLowerCase().includes(qs)).sort((a, b) => b.date - a.date);
+  return `<div class="page">
+    <div class="page-head"><h1>🖍️ 笔记摘录</h1><span class="en">Notes · ${notesArr.length} 条</span></div>
+    <div class="shelf-bar"><input id="noteQ" class="cm-input" style="max-width:320px" placeholder="搜索笔记与摘录…" value="${esc(window.__noteQ || "")}">
+      <span class="set-note" style="margin-left:12px">在阅读器中划选正文文字即可创建摘录或笔记</span></div>
+    ${list.length ? `<div class="note-list">${list.map(n => {
+      const b = bookOf(n.file);
+      return `<div class="note-card">
+        <div class="nh"><span class="rc" style="background:${(catOf(b?.cat) || CATS[0]).color}"></span><a href="#/reader/${n.file}">${esc(b ? b.title : n.file)}</a><span class="nd">${new Date(n.date).toLocaleDateString("zh-CN")}</span><button class="ndel" data-ndel="${n.id}" title="删除">🗑️</button></div>
+        <blockquote class="nq">${esc(n.text)}</blockquote>
+        ${n.note ? `<p class="nn">💬 ${esc(n.note)}</p>` : ""}
+      </div>`;
+    }).join("")}</div>` : `<div class="empty" style="display:block"><div class="big">🖍️</div>还没有笔记。打开任意文档划选文字即可创建摘录</div>`}
+  </div>`;
+}
+function bindNoteQ() {
+  const i = document.getElementById("noteQ");
+  if (i) i.addEventListener("input", () => {
+    window.__noteQ = i.value;
+    const pos = i.selectionStart;
+    renderView();
+    const n = document.getElementById("noteQ");
+    n.focus(); n.setSelectionRange(pos, pos);
+  });
+  viewEl.querySelectorAll("[data-ndel]").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault();
+    const idx = notesArr.findIndex(n => n.id === b.dataset.ndel);
+    if (idx >= 0) { notesArr.splice(idx, 1); persist(); renderView(); toast("🗑️ 笔记已删除"); }
+  }));
+}
+
+/* ── 研究空间视图 ── */
+function projProgress(p) {
+  if (p.tasks.length) return Math.round(p.tasks.filter(t => t.done).length / p.tasks.length * 100);
+  if (p.docs.length) return Math.round(p.docs.filter(f => isRead(f)).length / p.docs.length * 100);
+  return 0;
+}
+function viewResearch() {
+  const detail = projects.find(p => p.id === curProj);
+  if (detail) return `<div class="page">
+    <div class="page-head"><h1>研究空间 · ${esc(detail.name)}</h1><span class="en">Research · ${projProgress(detail)}%</span></div>
+    <div class="shelf-bar"><button class="fchip" data-ract="back">⬅ 返回列表</button><button class="fchip" data-ract="delproj">🗑️ 删除项目</button></div>
+    <div class="stat-card">
+      <p style="margin:0 0 10px">${esc(detail.desc || "暂无描述")}</p>
+      <div class="pbar" style="height:8px"><div style="width:${projProgress(detail)}%"></div></div>
+    </div>
+    <div class="sec-title"><h2>🗒️ 研究任务</h2><div class="rule"></div></div>
+    <div class="task-list">
+      ${detail.tasks.map((t, i) => `<label class="task${t.done ? " done" : ""}"><input type="checkbox" data-task="${i}" ${t.done ? "checked" : ""}><span>${esc(t.t)}</span><button class="ndel" data-tdel="${i}">🗑️</button></label>`).join("")}
+      <div class="set-row"><input class="cm-input" id="taskNew" placeholder="新任务,回车添加" style="max-width:320px"><button class="fchip" data-ract="addtask">➕ 添加</button></div>
+    </div>
+    <div class="sec-title"><h2>📄 研究文档(${detail.docs.length})</h2><div class="rule"></div></div>
+    ${detail.docs.length ? `<div class="shelf-grid">${detail.docs.map(f => bookOf(f) ? bookCard(bookOf(f), true) : "").join("")}</div>`
+      : '<div class="set-note">在书架右键任意文档 → 「加入研究」,即可关联到这里。项目进度 = 任务完成率,无任务时 = 文档已读率。</div>'}
+  </div>`;
+  return `<div class="page">
+    <div class="page-head"><h1>研究空间</h1><span class="en">Projects · ${projects.length}</span></div>
+    <div class="shelf-bar"><input class="cm-input" id="projNew" placeholder="新研究项目名称,回车创建" style="max-width:320px"></div>
+    ${projects.length ? `<div class="proj-grid">${projects.map(p => `
+      <a class="proj-card" href="#/project/${p.id}">
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc || "")}</p>
+        <div class="pbar" style="height:7px"><div style="width:${projProgress(p)}%"></div></div>
+        <div class="m"><span>📄 ${p.docs.length} 文档</span><span>🗒️ ${p.tasks.filter(t => t.done).length}/${p.tasks.length} 任务</span></div>
+      </a>`).join("")}</div>` : '<div class="empty" style="display:block"><div class="big">🗂️</div>创建第一个研究项目,追踪文档、任务与进度</div>'}
+  </div>`;
+}
+function bindResearch() {
+  const detail = projects.find(p => p.id === curProj);
+  viewEl.querySelectorAll("[data-ract]").forEach(b => b.addEventListener("click", () => {
+    const act = b.dataset.ract;
+    if (act === "back") { location.hash = "#/research"; }
+    else if (act === "delproj") {
+      if (!confirm("删除该项目?(文档与笔记不受影响)")) return;
+      const i = projects.findIndex(p => p.id === curProj);
+      if (i >= 0) projects.splice(i, 1);
+      persist(); location.hash = "#/research";
+    } else if (act === "addtask") {
+      const inp = document.getElementById("taskNew");
+      const t = inp.value.trim();
+      if (!t) return;
+      detail.tasks.push({t, done: false});
+      persist(); renderView();
+    }
+  }));
+  viewEl.querySelectorAll(".task input[data-task]").forEach(cb => cb.addEventListener("change", () => {
+    detail.tasks[+cb.dataset.task].done = cb.checked;
+    persist(); renderView();
+  }));
+  viewEl.querySelectorAll("[data-tdel]").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault();
+    detail.tasks.splice(+b.dataset.tdel, 1);
+    persist(); renderView();
+  }));
+  const tn = document.getElementById("taskNew");
+  if (tn) tn.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const t = tn.value.trim();
+    if (!t) return;
+    detail.tasks.push({t, done: false});
+    persist(); renderView();
+  });
+  const pn = document.getElementById("projNew");
+  if (pn) pn.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const name = pn.value.trim();
+    if (!name) return;
+    const p = {id: "p" + Date.now(), name, desc: "", docs: [], tasks: [], created: Date.now()};
+    projects.push(p);
+    persist(); location.hash = "#/project/" + p.id;
+  });
+}
+
+/* ── 知识图谱视图(真实数据:文档-标签关联,确定性力导向布局) ── */
+function viewGraph() {
+  return `<div class="page">
+    <div class="page-head"><h1>🕸️ 知识图谱</h1><span class="en">Graph · 文档 × 标签关联网络</span></div>
+    <div class="stat-card" style="padding:0"><svg id="gsvg" viewBox="0 0 900 620" style="width:100%;height:auto;display:block"></svg></div>
+    <div class="set-note" style="margin-top:8px">🔶 圆节点 = 文档(颜色 = 分类,大小 = 体量) ·方形 = 标签 · 连线 = 标签关联 · 点击节点打开文档或进入对应书架筛选</div>
+  </div>`;
+}
+function drawGraph() {
+  const svg = document.getElementById("gsvg");
+  if (!svg) return;
+  const W = 900, H = 620;
+  const tags = {};
+  BOOKS.forEach(b => tagsOf(b).forEach(t => { (tags[t] = tags[t] || []).push(b.file); }));
+  const nodes = [], edges = [];
+  BOOKS.forEach((b, i) => {
+    const ang = i / BOOKS.length * Math.PI * 2;
+    nodes.push({id: "b:" + b.file, book: b, x: W/2 + Math.cos(ang) * 250, y: H/2 + Math.sin(ang) * 190, r: Math.max(9, Math.min(22, 8 + b.kb / 24))});
+  });
+  Object.entries(tags).forEach(([t, files], i) => {
+    const ang = i / Object.keys(tags).length * Math.PI * 2;
+    nodes.push({id: "t:" + t, tag: t, x: W/2 + Math.cos(ang) * 90, y: H/2 + Math.sin(ang) * 70, r: Math.max(7, 5 + files.length * 2)});
+    files.forEach(f => edges.push({a: "b:" + f, b: "t:" + t}));
+  });
+  const idx = {};
+  nodes.forEach(n => idx[n.id] = n);
+  for (let it = 0; it < 220; it++) {
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const d2 = dx*dx + dy*dy || 1;
+      const f = 1400 / d2;
+      dx *= f; dy *= f;
+      a.fx = (a.fx || 0) - dx; a.fy = (a.fy || 0) - dy;
+      b.fx = (b.fx || 0) + dx; b.fy = (b.fy || 0) + dy;
+    }
+    edges.forEach(e => {
+      const a = idx[e.a], b = idx[e.b];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.sqrt(dx*dx + dy*dy) || 1;
+      const f = (d - 110) * 0.02;
+      dx *= f; dy *= f;
+      a.fx += dx; a.fy += dy; b.fx -= dx; b.fy -= dy;
+    });
+    nodes.forEach(n => {
+      n.fx += (W/2 - n.x) * 0.01; n.fy += (H/2 - n.y) * 0.01;
+      n.x = Math.max(40, Math.min(W - 40, n.x + n.fx));
+      n.y = Math.max(30, Math.min(H - 30, n.y + n.fy));
+    });
+  }
+  const catColor = c => (catOf(c) || CATS[0]).color;
+  svg.innerHTML = edges.map(e => {
+    const a = idx[e.a], b = idx[e.b];
+    return `<line class="gl" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"></line>`;
+  }).join("") + nodes.map(n => n.book
+    ? `<g class="gn" data-file="${esc(n.book.file)}"><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${catColor(n.book.cat)}" stroke="#fff" stroke-width="1.5"><title>${esc(n.book.title)}</title></circle></g>`
+    : `<g class="gn" data-tag="${esc(n.tag)}"><rect x="${n.x - n.r}" y="${n.y - n.r}" width="${n.r * 2}" height="${n.r * 2}" rx="4" fill="var(--accent)" opacity=".85"><title>🏷️ ${esc(n.tag)}</title></rect><text x="${n.x}" y="${n.y + n.r + 11}" text-anchor="middle">${esc(n.tag)}</text></g>`
+  ).join("");
+  svg.querySelectorAll("[data-file]").forEach(g => g.addEventListener("click", () => openReader(g.dataset.file)));
+  svg.querySelectorAll("[data-tag]").forEach(g => g.addEventListener("click", () => {
+    filter.tags.clear(); filter.tags.add(g.dataset.tag);
+    filter.cat = "all"; curColFilter = null; smartShelf = null;
+    location.hash = "#/shelf";
+  }));
 }
 
 /* ── 收藏夹 ── */
@@ -717,6 +1092,9 @@ function renderView() {
   renderHeader();
   if (curView === "shelf") { viewEl.innerHTML = viewShelf(); bindCardActs(viewEl); }
   else if (curView === "collections") { viewEl.innerHTML = viewCollections(); bindColActs(); }
+  else if (curView === "notes") { viewEl.innerHTML = viewNotes(); bindNoteQ(); }
+  else if (curView === "research") { viewEl.innerHTML = viewResearch(); bindResearch(); bindCardActs(viewEl); }
+  else if (curView === "graph") { viewEl.innerHTML = viewGraph(); drawGraph(); }
   else { viewEl.innerHTML = viewHome(); bindCardActs(viewEl); }
   viewEl.classList.remove("fade-in"); void viewEl.offsetWidth; viewEl.classList.add("fade-in");
 }
@@ -780,8 +1158,13 @@ function route() {
   readerEscHandler = null;
   hideSearchResults();        // 路由切换时收起搜索下拉
   clearTimeout(searchTimer);
-  curView = ["shelf", "collections"].includes(v) ? v : "home";
-  if (v === "shelf" && a) filter.cat = a;
+  if (v === "smart" && SMART.some(s => s.id === a)) { smartShelf = a; curView = "shelf"; }
+  else if (v === "project" && projects.some(p => p.id === a)) { curProj = a; curView = "research"; }
+  else {
+    smartShelf = null; curProj = null;
+    curView = ["shelf", "collections", "notes", "research", "graph"].includes(v) ? v : "home";
+    if (v === "shelf" && a) filter.cat = a;
+  }
   renderView();
   document.querySelector(".main-area").scrollTo({top:0});
   window.scrollTo({top:0});
@@ -808,8 +1191,13 @@ function renderSidebar() {
       ${item("#/home", "🏠", "首页仪表盘", curView === "home")}
       ${item("#/shelf", "📚", "书架", curView === "shelf", total)}
       ${item("#/collections", "🗃️", "专题收藏夹", curView === "collections", cols.length)}
+      ${item("#/notes", "🖍️", "笔记摘录", curView === "notes", notesArr.length)}
+      ${item("#/research", "🧪", "研究空间", curView === "research", projects.length)}
+      ${item("#/graph", "🕸️", "知识图谱", curView === "graph")}
       <div class="sb-group">分类</div>
       ${tree}
+      <div class="sb-group">智能书架</div>
+      ${SMART.map(s => item("#/smart/" + s.id, s.icon, s.name, smartShelf === s.id, BOOKS.filter(s.test).length)).join("")}
       <button class="sb-item" id="addCatBtn" title="新建分类"><span class="ic">➕</span><span class="lb-t">新建分类</span></button>
       <div class="sb-addcat" id="addCatRow" style="display:none">
         <input id="newCatName" placeholder="分类名称…" maxlength="12">
@@ -893,7 +1281,7 @@ function renderHeader() {
     </div>
     <div class="h-right">
       <button class="h-btn" id="importBtn" title="上传本地 HTML 文档" aria-label="上传文档">⤵︎</button>
-      <input type="file" id="importFile" accept=".html,text/html" multiple style="display:none">
+      <input type="file" id="importFile" accept=".html,.zip,text/html" multiple style="display:none">
       <button class="h-btn" id="settingsBtn" title="设置" aria-label="设置">⚙</button>
       <a class="h-btn" href="https://github.com/Ryanlam574/html-bookshelf" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">🐙</a>
     </div>`;
@@ -916,7 +1304,7 @@ function renderHeader() {
   inp.addEventListener("blur", () => setTimeout(hideSearchResults, 180));
   document.getElementById("menuBtn").addEventListener("click", () => document.body.classList.toggle("drawer-open"));
   document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
-  document.getElementById("importFile").addEventListener("change", e => { [...e.target.files].forEach(importDoc); });
+  document.getElementById("importFile").addEventListener("change", e => [...e.target.files].forEach(f => f.name.toLowerCase().endsWith(".zip") ? importZip(f) : importDoc(f)));
   document.getElementById("settingsBtn").addEventListener("click", () => openSettings("appearance"));
   applyMeta(document.documentElement.dataset.theme || "warm");
 }
@@ -934,6 +1322,60 @@ function renderSearchResults() {
     return `<a class="sr" href="#/reader/${b.file}"><span class="rc" style="background:${c.color}"></span><span class="st">${hl(b.title, q)}</span><span class="sc">${esc(c.name.replace(/^\S+\s/, ""))}</span></a>`;
   }).join("");
   box.querySelectorAll(".sr").forEach(a => a.addEventListener("click", hideSearchResults));
+  /* 全文命中:懒构建索引后追加 */
+  const qAtCall = q;
+  buildFTIndex().then(() => {
+    if (qAtCall !== q || !box.isConnected) return;
+    const ft = ftSearch(q);
+    if (!ft.length) return;
+    const html2 = ft.map(h => {
+      const b = bookOf(h.file);
+      const c = catOf(b?.cat) || CATS[0];
+      return `<a class="sr" href="#/reader/${h.file}"><span class="rc" style="background:${c.color}">🔎</span><span class="st">${hl(b.title, q)}<small class="fsn">…${esc(h.snippet)}…</small></span><span class="sc">${h.n} 处</span></a>`;
+    }).join("");
+    box.innerHTML += `<div class="ft-head">🔎 正文命中</div>` + html2;
+    box.querySelectorAll(".sr").forEach(a => a.addEventListener("click", hideSearchResults));
+  });
+}
+
+/* ── 全文搜索索引(首次搜索时后台构建,会话内复用) ── */
+let ftIndex = null, ftBuilding = false;
+async function buildFTIndex() {
+  if (ftIndex || ftBuilding) return ftIndex;
+  ftBuilding = true;
+  try {
+    const db = await idb();
+    const docs = {};
+    for (const b of BOOKS) {
+      let html = "";
+      if (b.file.startsWith("idb:")) {
+        html = await new Promise(res => {
+          const rq = db.transaction("docs").objectStore("docs").get(b.file.slice(4));
+          rq.onsuccess = () => res(rq.result || ""); rq.onerror = () => res("");
+        });
+      } else {
+        try { html = await (await fetch(b.file)).text(); } catch { continue; }
+      }
+      docs[b.file] = html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 30000).toLowerCase();
+    }
+    ftIndex = {v: 1, docs};
+    return ftIndex;
+  } catch { ftIndex = {v: 1, docs: {}}; return ftIndex; }
+  finally { ftBuilding = false; }
+}
+function ftSearch(qs) {
+  if (!ftIndex || !qs || qs.length < 2) return [];
+  const ql = qs.toLowerCase();
+  const hits = [];
+  for (const [f, text] of Object.entries(ftIndex.docs)) {
+    const i = text.indexOf(ql);
+    if (i >= 0) {
+      const b = bookOf(f);
+      if (b) hits.push({file: f, n: text.split(ql).length - 1, snippet: text.slice(Math.max(0, i - 24), i + ql.length + 40).trim()});
+    }
+  }
+  return hits.sort((a, b) => b.n - a.n).slice(0, 5);
 }
 
 /* ── 状态备份导出 / 导入 ── */
@@ -1020,6 +1462,52 @@ function closeSettings() {
   const p = document.getElementById("setPanel"); if (p) p.style.display = "none";
   const m = document.getElementById("setMask"); if (m) m.style.display = "none";
   settingsTab = "appearance";
+}
+
+/* ═══════════ Command Palette (Ctrl/Cmd + K) ═══════════ */
+let cpOpen = false, cpItems = [];
+function togglePalette(force) {
+  cpOpen = force !== undefined ? force : !cpOpen;
+  let mask = document.getElementById("cpMask");
+  if (!mask) {
+    mask = document.createElement("div");
+    mask.id = "cpMask"; mask.className = "cp-mask";
+    mask.innerHTML = `<div class="cp"><input id="cpInput" placeholder="搜索文档或输入命令…" aria-label="命令面板"><div class="cp-list" id="cpList"></div><div class="cp-hint">↑↓ 选择 · Enter 执行 · Esc 关闭</div></div>`;
+    document.body.appendChild(mask);
+    mask.addEventListener("click", e => { if (e.target === mask) togglePalette(false); });
+    const ci = mask.querySelector("#cpInput");
+    ci.addEventListener("input", () => cpRender(ci.value));
+    ci.addEventListener("keydown", e => {
+      const rows = [...document.querySelectorAll("#cpList .cp-i")];
+      const cur = rows.findIndex(r => r.classList.contains("on"));
+      if (e.key === "ArrowDown" && rows.length) { e.preventDefault(); rows[cur]?.classList.remove("on"); rows[Math.min(cur + 1, rows.length - 1)]?.classList.add("on"); }
+      else if (e.key === "ArrowUp" && rows.length) { e.preventDefault(); rows[cur]?.classList.remove("on"); rows[Math.max(cur - 1, 0)]?.classList.add("on"); }
+      else if (e.key === "Enter") { const r = rows.find(x => x.classList.contains("on")) || rows[0]; const c = r ? cpItems[+r.dataset.i] : null; if (c) { togglePalette(false); c.run(); } }
+      else if (e.key === "Escape") togglePalette(false);
+    });
+  }
+  mask.style.display = cpOpen ? "flex" : "none";
+  if (cpOpen) { const i = document.getElementById("cpInput"); i.value = ""; cpRender(""); setTimeout(() => i.focus(), 30); }
+}
+function cpCommands() {
+  const cmds = [
+    {icon: "🏠", label: "导航:首页", run: () => location.hash = "#/home"},
+    {icon: "📚", label: "导航:书架", run: () => location.hash = "#/shelf"},
+    {icon: "🗃️", label: "导航:收藏夹", run: () => location.hash = "#/collections"},
+    {icon: "🛠️", label: "打开:设置", run: () => openSettings("appearance")},
+    {icon: "💽", label: "导出状态备份", run: exportBackup},
+    {icon: "🔡", label: "视图:切换侧边栏", run: () => { collapsed = !collapsed; app.classList.toggle("collapsed", collapsed); save("bs-collapsed", collapsed); }}
+  ];
+  VIEW_LIST.forEach(v => cmds.push({icon: "🔂", label: "视图:" + v[2], run: () => { shelfView = v[0]; save("bs-viewMode", shelfView); if (curView !== "shelf") location.hash = "#/shelf"; else renderView(); }}));
+  THEMES.forEach(t => cmds.push({icon: " Writer", label: "主题:" + t.name, run: () => setTheme(t.id)}));
+  BOOKS.forEach(b => cmds.push({icon: "📄", label: "打开:" + b.title, run: () => openReader(b.file)}));
+  return cmds;
+}
+function cpRender(qs) {
+  const list = document.getElementById("cpList");
+  cpItems = cpCommands().filter(c => !qs || c.label.toLowerCase().includes(qs.toLowerCase())).slice(0, 12);
+  list.innerHTML = cpItems.map((c, i) => `<div class="cp-i${i === 0 ? " on" : ""}" data-i="${i}"><span class="ci">${c.icon}</span>${esc(c.label)}</div>`).join("");
+  list.querySelectorAll(".cp-i").forEach(el => el.addEventListener("click", () => { const c = cpItems[+el.dataset.i]; togglePalette(false); c.run(); }));
 }
 function renderSettingsBody() {
   const body = document.getElementById("setBody");
@@ -1129,6 +1617,69 @@ function injectReaderStyle(d) {   // 阅读设置应用到文档
   const width = settings.readWidth === "wide" ? "min(1080px,92%)" : "min(760px,86%)";
   st.textContent = `body{max-width:${width};margin:0 auto;padding:2rem 1rem;font-size:${size};line-height:${line}}${font}`;
 }
+
+/* 笔记摘录:捕获条 / 面板 / 定位 */
+function showNoteCapture(file, text) {
+  const old = document.getElementById("noteCap");
+  if (old) old.remove();
+  const el = document.createElement("div");
+  el.id = "noteCap"; el.className = "note-cap";
+  el.innerHTML = `<div class="nct">${esc(text.slice(0, 80))}${text.length > 80 ? "…" : ""}</div>
+    <button id="ncHl">📎 存为摘录</button><button id="ncNt">💬 记笔记</button><button id="ncX">✕</button>`;
+  document.body.appendChild(el);
+  el.querySelector("#ncHl").addEventListener("click", () => {
+    notesArr.push({id: "n" + Date.now(), file, text, note: "", date: Date.now()});
+    persist(); el.remove(); toast("🖍️ 摘录已保存");
+  });
+  el.querySelector("#ncNt").addEventListener("click", () => {
+    const note = prompt("笔记内容(点评这段摘录):");
+    if (note === null) return;
+    notesArr.push({id: "n" + Date.now(), file, text, note, date: Date.now()});
+    persist(); el.remove(); toast("💬 笔记已保存");
+  });
+  el.querySelector("#ncX").addEventListener("click", () => el.remove());
+}
+function renderReaderNotes(bar, frame, file) {
+  const panel = bar.querySelector("#notePanel");
+  const list = notesArr.filter(n => n.file === file).sort((a, b) => b.date - a.date);
+  panel.innerHTML = list.length ? list.map(n => `
+    <div class="rn"><blockquote>${esc(n.text)}</blockquote>${n.note ? `<p>💬 ${esc(n.note)}</p>` : ""}
+    <div class="rn-acts"><button data-rnloc="${n.id}">📋 定位</button><button data-rndel="${n.id}">🗑️ 删除</button></div></div>`).join("")
+    : '<div style="font-size:.78rem;color:var(--sub);padding:4px 8px">划选正文文字即可创建摘录/笔记</div>';
+  panel.querySelectorAll("[data-rnloc]").forEach(b => b.addEventListener("click", () => {
+    const n = notesArr.find(x => x.id === b.dataset.rnloc);
+    if (n) locateNote(frame, n);
+  }));
+  panel.querySelectorAll("[data-rndel]").forEach(b => b.addEventListener("click", () => {
+    const i = notesArr.findIndex(x => x.id === b.dataset.rndel);
+    if (i >= 0) { notesArr.splice(i, 1); persist(); renderReaderNotes(bar, frame, file); }
+  }));
+}
+function locateNote(frame, n) {
+  try {
+    const d = frame.contentDocument;
+    const key = n.text.slice(0, 40);
+    const walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while (node = walker.nextNode()) {
+      const i = node.textContent.indexOf(key);
+      if (i >= 0) {
+        const range = d.createRange();
+        range.setStart(node, i);
+        range.setEnd(node, Math.min(node.textContent.length, i + n.text.length));
+        let mark;
+        try {
+          mark = d.createElement("mark");
+          mark.style.background = "rgba(255,213,79,.55)";
+          range.surroundContents(mark);
+        } catch { /* 跨节点结构时降级为仅滚动 */ }
+        (mark || d.body).scrollIntoView({behavior: "smooth", block: "center"});
+        return;
+      }
+    }
+    toast("😕 未能定位该摘录,原文可能已更新");
+  } catch { toast("😕 定位失败"); }
+}
 function renderReader(file) {
   const b = bookOf(file);
   const title = b ? b.title : file;
@@ -1142,12 +1693,14 @@ function renderReader(file) {
       <div class="rt">${esc(title)}</div>
       <button class="h-btn" id="rNext" title="下一本 (→)" aria-label="下一本">⇨</button>
       <button class="h-btn" id="rToc" title="目录" aria-label="目录">🗎</button>
+      <button class="h-btn" id="rNote" title="笔记与摘录" aria-label="笔记">🖍️</button>
       <button class="h-btn" id="rCol" title="收藏" aria-label="收藏">${inCol ? "⭐" : "☆"}</button>
       <button class="h-btn" id="rRead" title="标记已读" aria-label="标记已读">${isRead(file) ? "🔖" : "📕"}</button>
     </div>
     <div class="rhint">📄 同窗口沉浸阅读 · 滚动自动记录进度与位置 · Esc 返回书架</div>
     <iframe id="rFrame" title="${esc(title)}"></iframe>
     <div class="toc-panel" id="tocPanel"></div>
+    <div class="toc-panel" id="notePanel"></div>
     <div class="reader-bar" style="height:auto;padding:8px 16px 10px">
       <div class="pbar" style="flex:1"><div id="rProg" style="width:${prog(file)}%"></div></div>
       <span id="rPct" style="font-size:.72rem;color:var(--sub);font-family:ui-monospace,monospace;min-width:42px;text-align:right">${prog(file)}%</span>
@@ -1223,6 +1776,14 @@ function renderReader(file) {
       }
       /* 阅读设置注入(字体/字号/行高/宽度) */
       injectReaderStyle(d);
+      /* 笔记摘录:划选正文文字弹出捕获条 */
+      d.addEventListener("mouseup", () => {
+        try {
+          const sel = frame.contentWindow.getSelection();
+          const txt = sel ? String(sel).trim() : "";
+          if (txt) showNoteCapture(file, txt);
+        } catch {}
+      });
       d.addEventListener("scroll", track, {passive:true});
     } catch { /* 跨域(file://)时静默 */ }
   });
@@ -1251,6 +1812,7 @@ function renderReader(file) {
   bar.querySelector("#rPrev").addEventListener("click", () => { if (prevB) openReader(prevB.file); });
   bar.querySelector("#rNext").addEventListener("click", () => { if (nextB) openReader(nextB.file); });
   bar.querySelector("#rToc").addEventListener("click", () => bar.querySelector("#tocPanel").classList.toggle("open"));
+  bar.querySelector("#rNote").addEventListener("click", () => { renderReaderNotes(bar, frame, file); bar.querySelector("#notePanel").classList.toggle("open"); });
   readerEscHandler = close;
 }
 function renderReaderBtns(bar, file) {
@@ -1333,6 +1895,18 @@ function openCmenu(x, y, file) {
       items.push(["📋 复制文件名", () => { navigator.clipboard?.writeText(file); }]);
     } else {
       items.push(["📖 打开阅读", () => openReader(file)]);
+      items.push(["加入研究项目", () => {
+        if (!projects.length) { if (confirm("还没有研究项目,现在创建一个?")) { location.hash = "#/research"; } return; }
+        const names = projects.map((p, i) => `${i + 1}. ${p.name}`).join("\n") + "\n0. 新建项目";
+        const pick = prompt("加入哪个研究项目?\n" + names);
+        if (pick === null) return;
+        const pi = parseInt(pick) - 1;
+        if (pi >= 0 && pi < projects.length) {
+          const p = projects[pi];
+          if (!p.docs.includes(file)) p.docs.push(file);
+          persist(); toast("已加入「" + p.name + "」");
+        }
+      }]);
       items.push([fav.files.includes(file) ? "⭐ 取消收藏" : "⭐ 加入收藏", () => {
         const i = fav.files.indexOf(file);
         if (i >= 0) fav.files.splice(i, 1); else fav.files.push(file);
@@ -1411,9 +1985,12 @@ window.addEventListener("scroll", () => hideCmenu(), {passive:true});
 document.getElementById("drawerMask").addEventListener("click", () => document.body.classList.remove("drawer-open"));
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); togglePalette(); return; }
   if (e.key === "Escape") {
     const sp = document.getElementById("setPanel");
     if (sp && sp.style.display === "flex") { closeSettings(); return; }
+    const cm = document.getElementById("cpMask");
+    if (cm && cm.style.display === "flex") { togglePalette(false); return; }
   }
   if (e.key === "Escape" && readerEscHandler && location.hash.startsWith("#/reader/")) readerEscHandler();
   if (location.hash.startsWith("#/reader/") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
