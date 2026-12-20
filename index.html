@@ -12,10 +12,10 @@
 <link href="https://fonts.loli.net/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* 默认:暖白 Warm Paper */
-    --bg:#f8f4eb; --panel:#fffdf9; --card:#ffffff; --ink:#2b2620; --sub:#8a8474;
-    --line:#eae4d6; --accent:#b0532c; --accent-soft:#b0532c14;
-    --gold:#d9a441;
+    /* Warm Paper 纸质暖白(默认) */
+    --bg:#f7f5ef; --panel:#fffdf8; --card:#ffffff; --ink:#2b2620; --sub:#7a7466;
+    --line:#e7e2d5; --accent:#526c5c; --accent-soft:#526c5c14;
+    --gold:#c9a86a;
     --sidebar-w:248px; --header-h:58px;
     --shadow:0 1px 2px rgba(60,50,30,.04),0 4px 14px rgba(60,50,30,.05);
     --shadow-hover:0 12px 32px rgba(60,50,30,.13);
@@ -24,23 +24,59 @@
     --font-serif:"Noto Serif SC",Georgia,"Songti SC",serif;
     color-scheme:light;
   }
-  /* 纯白 */
+  /* Minimal White 极简白 */
   html[data-theme="white"]{
-    --bg:#f5f5f7; --panel:#ffffff; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73;
-    --line:#e8e8ec; --accent:#b0532c; --accent-soft:#b0532c10;
-    --gold:#c9963c;
+    --bg:#fafafa; --panel:#ffffff; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73;
+    --line:#e8e8ec; --accent:#64748b; --accent-soft:#64748b14;
+    --gold:#8e9ba8;
     --shadow:0 2px 10px rgba(30,30,40,.05);
     --shadow-hover:0 16px 38px rgba(30,30,40,.12);
     color-scheme:light;
   }
-  /* 深色 */
+  /* Midnight 午夜深色 */
   html[data-theme="dark"]{
-    --bg:#000000; --panel:#1c1c1e; --card:#1c1c1e; --ink:#e8e5de; --sub:#98989d;
-    --line:#2c2c2e; --accent:#e08a5c; --accent-soft:#e08a5c1f;
-    --gold:#e2b563;
+    --bg:#17191f; --panel:#1f2229; --card:#1f2229; --ink:#e6e8ec; --sub:#9aa0ab;
+    --line:#2c303a; --accent:#a8b9a3; --accent-soft:#a8b9a31f;
+    --gold:#c9b458;
     --shadow:0 2px 10px rgba(0,0,0,.4);
     --shadow-hover:0 12px 32px rgba(0,0,0,.6);
     color-scheme:dark;
+  }
+  /* Oxford 古典书房 */
+  html[data-theme="oxford"]{
+    --bg:#eee7d7; --panel:#f7f2e7; --card:#f7f2e7; --ink:#2e2a22; --sub:#7a7259;
+    --line:#dcd3be; --accent:#364b40; --accent-soft:#364b4014;
+    --gold:#b08d3f;
+    --shadow:0 1px 2px rgba(60,50,30,.05),0 4px 14px rgba(60,50,30,.06);
+    --shadow-hover:0 12px 32px rgba(60,50,30,.14);
+    color-scheme:light;
+  }
+  /* Japanese 日式侘寂 */
+  html[data-theme="japanese"]{
+    --bg:#f3f0e9; --panel:#fbf9f4; --card:#fbf9f4; --ink:#3a362e; --sub:#8b8474;
+    --line:#e3ddcf; --accent:#9b8571; --accent-soft:#9b857114;
+    --gold:#b49b6a;
+    --shadow:0 1px 2px rgba(60,50,30,.04),0 4px 14px rgba(60,50,30,.05);
+    --shadow-hover:0 12px 32px rgba(60,50,30,.12);
+    color-scheme:light;
+  }
+  /* Forest 森林阅读室 */
+  html[data-theme="forest"]{
+    --bg:#e9eee7; --panel:#f6f8f5; --card:#f6f8f5; --ink:#2a332c; --sub:#71806f;
+    --line:#d7dfd4; --accent:#486653; --accent-soft:#48665314;
+    --gold:#8fa06a;
+    --shadow:0 1px 2px rgba(40,60,40,.05),0 4px 14px rgba(40,60,40,.06);
+    --shadow-hover:0 12px 32px rgba(40,60,40,.14);
+    color-scheme:light;
+  }
+  /* Editorial 现代出版物 */
+  html[data-theme="editorial"]{
+    --bg:#faf9f5; --panel:#ffffff; --card:#ffffff; --ink:#23201c; --sub:#74716a;
+    --line:#e9e6de; --accent:#b14e3f; --accent-soft:#b14e3f14;
+    --gold:#c9a227;
+    --shadow:0 1px 2px rgba(60,50,30,.04),0 4px 14px rgba(60,50,30,.05);
+    --shadow-hover:0 12px 32px rgba(60,50,30,.13);
+    color-scheme:light;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
@@ -257,6 +293,46 @@
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+  /* ═══════════ Settings 设置中心 ═══════════ */
+  .settings-mask{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:130;display:none}
+  .settings{position:fixed;inset:0;z-index:131;display:none;align-items:center;justify-content:center}
+  .settings-box{width:min(760px,94vw);max-height:88vh;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-hover);display:flex;overflow:hidden}
+  .settings-nav{width:158px;flex:none;border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+  .settings-nav .sn-item{display:flex;align-items:center;gap:9px;width:100%;border:none;background:transparent;color:var(--sub);font-size:.88rem;padding:9px 10px;border-radius:10px;cursor:pointer;text-align:left;transition:all .13s;white-space:nowrap}
+  .settings-nav .sn-item:hover{background:var(--accent-soft);color:var(--ink)}
+  .settings-nav .sn-item.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .settings-nav .sn-hint{margin-top:auto;font-size:.68rem;color:var(--sub);padding:8px;opacity:.7}
+  .settings-body{flex:1;padding:18px 20px;overflow-y:auto;max-height:88vh;min-width:0}
+  .set-t{font-size:.75rem;color:var(--sub);margin:16px 0 8px;letter-spacing:.08em}
+  .set-t:first-child{margin-top:0}
+  .theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .theme-sw{border:1.5px solid var(--line);border-radius:12px;padding:7px;cursor:pointer;background:transparent;text-align:left;transition:all .15s}
+  .theme-sw:hover{transform:translateY(-2px)}
+  .theme-sw.on{border-color:var(--accent)}
+  .theme-sw .sw{height:38px;border-radius:7px;margin-bottom:6px;display:flex;align-items:center;gap:4px;padding:0 6px;border:1px solid rgba(0,0,0,.06)}
+  .theme-sw .sw i{width:8px;height:8px;border-radius:50%}
+  .theme-sw .sn{font-size:.72rem;color:var(--sub)}
+  .theme-sw.on .sn{color:var(--accent);font-weight:600}
+  .set-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .set-lb{font-size:.86rem;color:var(--ink);min-width:64px}
+  .set-note{font-size:.74rem;color:var(--sub);margin-top:4px}
+  .trash-row{display:flex;align-items:center;gap:8px;font-size:.84rem;padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+  .trash-row .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .trash-row button{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.76rem}
+  .trash-row button:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* ═══════════ Toast 通知 ═══════════ */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:.86rem;opacity:0;transition:all .25s;z-index:200;pointer-events:none;box-shadow:var(--shadow-hover)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ═══════════ 阅读活动热力图 ═══════════ */
+  .heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;max-width:420px}
+  .heat i{aspect-ratio:1;border-radius:3px;background:var(--line);display:block}
+  .heat i.l1{background:color-mix(in srgb,var(--accent) 25%,var(--line))}
+  .heat i.l2{background:color-mix(in srgb,var(--accent) 50%,var(--line))}
+  .heat i.l3{background:color-mix(in srgb,var(--accent) 75%,var(--line))}
+  .heat i.l4{background:var(--accent)}
+
   /* ═══════════ 移动端:抽屉侧边栏 ═══════════ */
   .drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}
   .drawer-open .drawer-mask{opacity:1;pointer-events:auto}
@@ -315,6 +391,15 @@ const DEFAULT_CATS = [
   {id:"proj", name:"🧵 项目实战", en:"PROJECT FeelCosy × 洗脸巾", color:"#2e7d5b"}
 ];
 let CATS = store("bs-cats", null) || DEFAULT_CATS.map(c => ({...c}));
+const THEMES = [
+  {id:"warm",      name:"暖白纸感", bg:"#F7F5EF", accent:"#526C5C"},
+  {id:"white",     name:"极简白",   bg:"#FAFAFA", accent:"#64748B"},
+  {id:"oxford",    name:"古典书房", bg:"#EEE7D7", accent:"#364B40"},
+  {id:"japanese",  name:"日式侘寂", bg:"#F3F0E9", accent:"#9B8571"},
+  {id:"forest",    name:"森林阅读室", bg:"#E9EEE7", accent:"#486653"},
+  {id:"editorial", name:"现代出版物", bg:"#FAF9F5", accent:"#B14E3F"},
+  {id:"dark",      name:"午夜深色", bg:"#17191F", accent:"#A8B9A3"}
+];
 const BOOKS = [
   {cat:"dtc", file:"dtc-competitor-research.html", title:"DTC 独立站竞品研究合集", desc:"五大部分:24 个品类案例、研究方法论、深度拆解(含失败案例)、榜单与素材打法、运营基准与专属手册", kb:236, tags:["案例","方法论","竞品"], py:"dtcdulizhanjingpinyanjiuheji"},
   {cat:"dtc", file:"dtc-social-media-tutorial.html", title:"DTC 社媒运营 0-1 教程", desc:"39 章:平台打法、钩子与 DM、直播与 BFCM、邮件 SMS、联盟、合规、寄样 SOP、年度日历", kb:117, tags:["0-1","社媒"], py:"dtcshemeiyunyingjiaocheng"},
@@ -373,9 +458,12 @@ let hiddenSet = store("bs-hidden", {});    // 已隐藏 {file:1}
 let showTagRow = false;                    // 标签行默认收起
 let tagOverrides = store("bs-booktags", {}); // 标签覆盖 {file:[tags]}
 let scrollMap  = store("bs-scroll", {});   // 阅读位置 {file:scrollTop}
+let trashMap   = store("bs-trash", {});    // 回收站 {file:{title,date}}
+let readTime   = store("bs-readtime", {}); // 每日阅读秒数 {"YYYY-MM-DD":s}
+let settings   = store("bs-settings", {readFont:"serif", readSize:"m", readWidth:"std", readLine:"loose", followSystem:false, accent:""});
 const tagsOf = b => tagOverrides[b.file] || b.tags;
 let showHidden = false;
-const persist = () => { save("bs-read", readMap); save("bs-hist", histMap); save("bs-progress", progMap); save("bs-collections", cols); save("bs-counts", countsMap); save("bs-meta", metaMap); save("bs-hidden", hiddenSet); save("bs-booktags", tagOverrides); save("bs-scroll", scrollMap); };
+const persist = () => { save("bs-read", readMap); save("bs-hist", histMap); save("bs-progress", progMap); save("bs-collections", cols); save("bs-counts", countsMap); save("bs-meta", metaMap); save("bs-hidden", hiddenSet); save("bs-booktags", tagOverrides); save("bs-scroll", scrollMap); save("bs-trash", trashMap); save("bs-readtime", readTime); save("bs-settings", settings); };
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const hl = (t, q) => { const e = esc(t); return q ? e.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), m=>`<mark>${m}</mark>`) : e; };
 const prog = f => progMap[f] || 0;
@@ -475,6 +563,15 @@ function bindCardActs(root) {
 function viewHome() {
   const total = BOOKS.length, totalKb = BOOKS.reduce((s, b) => s + b.kb, 0);
   const readN = BOOKS.filter(b => isRead(b.file)).length;
+  const todayMin = Math.round((readTime[dayKey()] || 0) / 60);
+  const heat = [];
+  for (let i = 83; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const k = dayKey(d);
+    const m = readTime[k] || 0;
+    const lv = m === 0 ? 0 : m < 300 ? 1 : m < 900 ? 2 : m < 1800 ? 3 : 4;
+    heat.push(`<i class="l${lv}" title="${k} · ${Math.round(m / 60)} 分钟"></i>`);
+  }
   const resume = Object.entries(histMap).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => bookOf(x[0])).filter(Boolean);
   const when = f => { const ts = histMap[f]; return ts ? new Date(ts).toLocaleDateString("zh-CN", {month:"short", day:"numeric"}) : ""; };
   const catBars = CATS.map(c => {
@@ -492,6 +589,7 @@ function viewHome() {
       <div class="stat-card"><div class="v">${CATS.length}<small> 类</small></div><div class="k">🗂️ 分类专题</div></div>
       <div class="stat-card"><div class="v">${(totalKb / 1024).toFixed(1)}<small> MB</small></div><div class="k">📐 知识体量</div></div>
       <div class="stat-card"><div class="v">${Math.round(readN / total * 100)}<small> %</small></div><div class="k">📈 已读 ${readN}/${total}</div></div>
+      <div class="stat-card"><div class="v">⏱<small> ${todayMin} 分</small></div><div class="k">📕 今日阅读</div></div>
     </div>
     <div class="sec-title"><h2>🕐 继续阅读</h2><div class="rule"></div><a class="more" href="#/shelf">全部 →</a></div>
     <div class="h-scroll">${resume.map(b => `
@@ -502,6 +600,8 @@ function viewHome() {
       </a>`).join("") || '<div style="color:var(--sub);font-size:.88rem">还没有阅读记录，去书架挑一本书吧 →</div>'}</div>
     <div class="sec-title"><h2>🗂️ 分类学习进度</h2><div class="rule"></div></div>
     <div class="stat-card">${catBars}</div>
+    <div class="sec-title"><h2>🔥 阅读活动</h2><div class="rule"></div><span class="en">近 12 周 · 每格一天</span></div>
+    <div class="stat-card"><div class="heat">${heat.join("")}</div><div class="set-note" style="margin-top:10px">格色越深当日阅读越久 · 数据来自真实阅读行为(仅页面可见时计时)</div></div>
     <div class="sec-title"><h2>🏆 阅读排行榜</h2><div class="rule"></div></div>
     <div class="rank-tabs">
       <button class="fchip tags${rankTab === "opens" ? " on" : ""}" data-rank="opens">📖 最常打开</button>
@@ -675,6 +775,8 @@ function route() {
   document.body.classList.remove("reader-open");
   document.querySelectorAll(".reader").forEach(r => r.remove());
   clearInterval(readerTimer);
+  clearInterval(timeTimer);
+  curReaderFile = null;
   readerEscHandler = null;
   hideSearchResults();        // 路由切换时收起搜索下拉
   clearTimeout(searchTimer);
@@ -768,7 +870,7 @@ function deleteCat(id) {
 
 /* ═══════════ Header(只渲染一次,修复搜索断字/输入法打断) ═══════════ */
 let headerInit = false;
-const META = {warm:"#f7f3ea", white:"#f5f5f7", dark:"#000000"};
+const META = {warm:"#F7F5EF", white:"#FAFAFA", oxford:"#EEE7D7", japanese:"#F3F0E9", forest:"#E9EEE7", editorial:"#FAF9F5", dark:"#17191F"};
 const applyMeta = t => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = META[t] || META.warm; };
 
 function renderHeader() {
@@ -792,11 +894,8 @@ function renderHeader() {
     <div class="h-right">
       <button class="h-btn" id="importBtn" title="上传本地 HTML 文档" aria-label="上传文档">⤵︎</button>
       <input type="file" id="importFile" accept=".html,text/html" multiple style="display:none">
-      <button class="h-btn bk-btn" id="backupBtn" title="导出状态备份(JSON)" aria-label="导出备份">💾</button>
-      <button class="h-btn bk-btn" id="restoreBtn" title="导入状态备份" aria-label="导入备份">📥</button>
-      <input type="file" id="restoreFile" accept=".json" style="display:none">
+      <button class="h-btn" id="settingsBtn" title="设置" aria-label="设置">⚙</button>
       <a class="h-btn" href="https://github.com/Ryanlam574/html-bookshelf" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">🐙</a>
-      <button class="h-btn" id="themeBtn" title="切换主题(暖白/纯白/深色)" aria-label="切换主题">📔</button>
     </div>`;
   const inp = document.getElementById("globalSearch");
   inp.addEventListener("input", () => {
@@ -818,22 +917,8 @@ function renderHeader() {
   document.getElementById("menuBtn").addEventListener("click", () => document.body.classList.toggle("drawer-open"));
   document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
   document.getElementById("importFile").addEventListener("change", e => { [...e.target.files].forEach(importDoc); });
-  document.getElementById("backupBtn").addEventListener("click", exportBackup);
-  document.getElementById("restoreBtn").addEventListener("click", () => document.getElementById("restoreFile").click());
-  document.getElementById("restoreFile").addEventListener("change", e => { if (e.target.files[0]) importBackup(e.target.files[0]); });
-  const themeBtn = document.getElementById("themeBtn");
-  const names = {warm:"📔", white:"📃", dark:"🌙"};
-  themeBtn.textContent = names[document.documentElement.dataset.theme || "warm"] || "📔";
+  document.getElementById("settingsBtn").addEventListener("click", () => openSettings("appearance"));
   applyMeta(document.documentElement.dataset.theme || "warm");
-  themeBtn.addEventListener("click", () => {
-    const order = ["warm", "white", "dark"];
-    const cur = document.documentElement.dataset.theme || "warm";
-    const next = order[(order.indexOf(cur) + 1) % 3];
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("bs-theme", next);
-    applyMeta(next);
-    themeBtn.textContent = names[next];
-  });
 }
 
 /* ── 全局搜索下拉 ── */
@@ -871,17 +956,179 @@ function importBackup(file) {
     metaMap = s.meta || {}; hiddenSet = s.hidden || {}; tagOverrides = s.booktags || {};
     if (s.collections) cols = s.collections;
     if (Array.isArray(s.cats) && s.cats.length) CATS = s.cats;
+    if (s.trash) trashMap = s.trash;
+    if (s.readtime) readTime = s.readtime;
+    if (s.settings) { settings = {...settings, ...s.settings}; applySettings(); }
     if (s.theme) { document.documentElement.dataset.theme = s.theme; localStorage.setItem("bs-theme", s.theme); }
     persist();
     headerInit = false;
     renderView();
-    alert("📚 备份已恢复");
+    toast("📚 备份已恢复");
   }).catch(() => alert("备份文件解析失败"));
+}
+
+/* ═══════════ Toast 通知 ═══════════ */
+function toast(msg) {
+  const t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add("show"));
+  setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 300); }, 2400);
+}
+const dayKey = (d = new Date()) => { const x = new Date(d); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+
+/* ═══════════ 设置中心 ═══════════ */
+let settingsTab = "appearance";
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem("bs-theme", t);
+  applyMeta(t);
+}
+function setSetting(key, value) {
+  settings[key] = value;
+  save("bs-settings", settings);
+  applySettings();
+  if (curReaderFile) { const f = document.querySelector("#rFrame"); if (f) injectReaderStyle(f.contentDocument); }
+}
+function applySettings() {
+  const rs = document.documentElement.style;
+  if (settings.accent) rs.setProperty("--accent", settings.accent);
+  else rs.removeProperty("--accent");
+}
+function openSettings(tab) {
+  if (typeof tab === "string") settingsTab = tab;
+  let mask = document.getElementById("setMask");
+  if (!mask) {
+    mask = document.createElement("div");
+    mask.id = "setMask"; mask.className = "settings-mask";
+    mask.addEventListener("click", closeSettings);
+    document.body.appendChild(mask);
+    const panel = document.createElement("div");
+    panel.id = "setPanel"; panel.className = "settings"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "设置");
+    panel.addEventListener("click", e => e.stopPropagation());
+    document.body.appendChild(panel);
+  }
+  document.getElementById("setMask").style.display = "block";
+  const panel = document.getElementById("setPanel");
+  panel.style.display = "flex";
+  const tabs = [["appearance", "🎨 外观"], ["reading", "☍ 阅读"], ["data", "🖱 数据"], ["about", "ⓘ 关于"]];
+  panel.innerHTML = `<div class="settings-box"><div class="settings-nav">${tabs.map(t => `<button class="sn-item${settingsTab === t[0] ? " on" : ""}" data-tab="${t[0]}">${t[1]}</button>`).join("")}<div class="sn-hint">Esc 关闭</div></div><div class="settings-body" id="setBody"></div></div>`;
+  panel.querySelectorAll(".sn-item").forEach(b => b.addEventListener("click", () => { settingsTab = b.dataset.tab; openSettings(); }));
+  renderSettingsBody();
+}
+function closeSettings() {
+  const p = document.getElementById("setPanel"); if (p) p.style.display = "none";
+  const m = document.getElementById("setMask"); if (m) m.style.display = "none";
+  settingsTab = "appearance";
+}
+function renderSettingsBody() {
+  const body = document.getElementById("setBody");
+  if (!body) return;
+  if (settingsTab === "appearance") {
+    body.innerHTML = `
+      <div class="set-t">主题预览</div>
+      <div class="theme-grid">${THEMES.map(t => `
+        <button class="theme-sw${(document.documentElement.dataset.theme || "warm") === t.id ? " on" : ""}" data-theme="${t.id}">
+          <span class="sw" style="background:${t.bg}"><i style="background:${t.accent}"></i></span>
+          <span class="sn">${t.name}</span>
+        </button>`).join("")}</div>
+      <div class="set-t">系统跟随</div>
+      <div class="set-row">
+        <button class="fchip${settings.followSystem ? " on" : ""}" data-setsys="1">🌗 跟随系统深浅 ${settings.followSystem ? "· 开" : "· 关"}</button>
+        <span class="set-note">开启后按系统深浅色自动切换(暖白 / 午夜)</span>
+      </div>
+      <div class="set-t">自定义强调色</div>
+      <div class="set-row">
+        <input type="color" id="accentPick" value="${settings.accent || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#526C5C"}" aria-label="强调色">
+        <button class="fchip" id="accentReset">↺ 重置为主题默认</button>
+      </div>`;
+    body.querySelectorAll(".theme-sw").forEach(sw => sw.addEventListener("click", () => {
+      setTheme(sw.dataset.theme);
+      if (settings.followSystem) { settings.followSystem = false; save("bs-settings", settings); }
+      renderSettingsBody();
+    }));
+    body.querySelector('[data-setsys]').addEventListener("click", () => {
+      settings.followSystem = !settings.followSystem;
+      save("bs-settings", settings);
+      if (settings.followSystem) setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "warm");
+      renderSettingsBody();
+    });
+    body.querySelector("#accentPick").addEventListener("input", e => { settings.accent = e.target.value; save("bs-settings", settings); applySettings(); });
+    body.querySelector("#accentReset").addEventListener("click", () => { settings.accent = ""; save("bs-settings", settings); applySettings(); renderSettingsBody(); });
+  } else if (settingsTab === "reading") {
+    const opt = (key, val, label, cur) => `<button class="fchip${cur === val ? " on" : ""}" data-set="${key}" data-val="${val}">${label}</button>`;
+    body.innerHTML = `
+      <div class="set-t">正文字体(应用于阅读器)</div>
+      <div class="set-row">${opt("readFont", "serif", "🎗 衬线", settings.readFont)}${opt("readFont", "sans", "🔡 无衬线", settings.readFont)}</div>
+      <div class="set-t">字号</div>
+      <div class="set-row">${opt("readSize", "s", "小", settings.readSize)}${opt("readSize", "m", "中", settings.readSize)}${opt("readSize", "l", "大", settings.readSize)}</div>
+      <div class="set-t">行高</div>
+      <div class="set-row">${opt("readLine", "std", "标准", settings.readLine)}${opt("readLine", "loose", "宽松", settings.readLine)}</div>
+      <div class="set-t">正文宽度</div>
+      <div class="set-row">${opt("readWidth", "std", "标准", settings.readWidth)}${opt("readWidth", "wide", "宽", settings.readWidth)}</div>
+      <div class="set-note">设置实时应用:正在阅读的文档立即生效,下次打开自动恢复。</div>`;
+    body.querySelectorAll('[data-set]').forEach(b => b.addEventListener("click", () => setSetting(b.dataset.set, b.dataset.val)));
+  } else if (settingsTab === "data") {
+    const trashItems = Object.entries(trashMap);
+    navigator.storage?.estimate?.().then(est => {
+      const el = document.getElementById("storeInfo");
+      if (el && est) el.textContent = `已用 ${(est.usage / 1024 / 1024).toFixed(1)} MB / 配额约 ${(est.quota / 1024 / 1024 / 1024).toFixed(1)} GB`;
+    }).catch(() => {});
+    body.innerHTML = `
+      <div class="set-t">数据备份与恢复</div>
+      <div class="set-row">
+        <button class="fchip" id="bkBtn">💾 导出备份(JSON)</button>
+        <button class="fchip" id="rsBtn">📥 导入备份</button>
+        <input type="file" id="rsFile" accept=".json" style="display:none">
+      </div>
+      <div class="set-note">包含:阅读进度、位置、收藏夹、标签、分类、回收站、阅读时长与全部设置。建议定期导出留档。</div>
+      <div class="set-t">存储用量</div>
+      <div class="set-note" id="storeInfo">估算中…</div>
+      <div class="set-t">♻️ 回收站(${trashItems.length})</div>
+      ${trashItems.length ? trashItems.map(([f, t]) => `
+        <div class="trash-row"><span class="tt">${esc(t.title)}</span>
+          <button data-restore="${f}">♻ 恢复</button>
+          <button data-purge="${f}">🗑 彻底删除</button></div>`).join("")
+      : '<div class="set-note">回收站是空的。删除上传文档会先移入这里,可随时恢复。</div>'}`;
+    body.querySelector("#bkBtn").addEventListener("click", () => { exportBackup(); toast("📦 备份已导出"); });
+    body.querySelector("#rsBtn").addEventListener("click", () => body.querySelector("#rsFile").click());
+    body.querySelector("#rsFile").addEventListener("change", e => { if (e.target.files[0]) importBackup(e.target.files[0]); });
+    body.querySelectorAll("[data-restore]").forEach(b => b.addEventListener("click", () => { restoreBook(b.dataset.restore); renderSettingsBody(); toast("♻️ 文档已恢复到书架"); }));
+    body.querySelectorAll("[data-purge]").forEach(b => b.addEventListener("click", () => {
+      if (!confirm("彻底删除该文档内容?此操作不可恢复。")) return;
+      purgeBook(b.dataset.purge).then(renderSettingsBody);
+    }));
+  } else {
+    const totalKb = BOOKS.reduce((s, b) => s + b.kb, 0);
+    const readN = BOOKS.filter(b => isRead(b.file)).length;
+    body.innerHTML = `
+      <div class="set-t">关于</div>
+      <div class="set-note" style="line-height:2">
+        📚 <b>Personal Knowledge Library</b> · v0.3.0<br>
+        单文件纯前端应用 · 无服务端 · 数据完全本地<br>
+        藏书 ${BOOKS.length} 本 · 分类 ${CATS.length} 个 · 体量 ${(totalKb / 1024).toFixed(1)} MB<br>
+        已读 ${readN}/${BOOKS.length} · 回收站 ${Object.keys(trashMap).length} 件<br>
+        部署:Cloudflare Pages · PWA 离线可用
+      </div>`;
+  }
 }
 
 /* ═══════════ Reader 沉浸式阅读器 ═══════════ */
 let readerTimer = null;
 let lastTrackSave = 0;   // 阅读状态落盘节流
+let timeTimer = null;    // 阅读时长计时
+let curReaderFile = null;
+
+function injectReaderStyle(d) {   // 阅读设置应用到文档
+  if (!d || !d.head) return;
+  let st = d.getElementById("bsReaderStyle");
+  if (!st) { st = d.createElement("style"); st.id = "bsReaderStyle"; d.head.appendChild(st); }
+  const font = settings.readFont === "sans" ? `body{font-family:var(--font-ui,system-ui)}` : "";
+  const size = {s: ".95rem", m: "1rem", l: "1.12rem"}[settings.readSize] || "1rem";
+  const line = settings.readLine === "std" ? 1.7 : 2.0;
+  const width = settings.readWidth === "wide" ? "min(1080px,92%)" : "min(760px,86%)";
+  st.textContent = `body{max-width:${width};margin:0 auto;padding:2rem 1rem;font-size:${size};line-height:${line}}${font}`;
+}
 function renderReader(file) {
   const b = bookOf(file);
   const title = b ? b.title : file;
@@ -907,9 +1154,19 @@ function renderReader(file) {
     </div>`;
   document.body.appendChild(bar);
   document.body.classList.add("reader-open");
+  curReaderFile = file;
   const frame = bar.querySelector("#rFrame");
   if (file.startsWith("idb:")) openImported(file.slice(4), frame);
   else frame.src = file;
+
+  /* 阅读时长:仅页面可见时累计(每秒 +1,每 5 秒落盘) */
+  clearInterval(timeTimer);
+  timeTimer = setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    const k = dayKey();
+    readTime[k] = (readTime[k] || 0) + 1;
+    if (readTime[k] % 5 === 0) save("bs-readtime", readTime);
+  }, 1000);
 
   /* 阅读历史 + 次数排行 */
   histMap[file] = Date.now();
@@ -964,12 +1221,16 @@ function renderReader(file) {
         st.textContent = "img,svg,video{filter:invert(1) hue-rotate(180deg)}";
         d.head.appendChild(st);
       }
+      /* 阅读设置注入(字体/字号/行高/宽度) */
+      injectReaderStyle(d);
       d.addEventListener("scroll", track, {passive:true});
     } catch { /* 跨域(file://)时静默 */ }
   });
 
   const close = () => {
     clearInterval(readerTimer);
+    clearInterval(timeTimer);
+    curReaderFile = null;
     persist();
     const back = curView === "collections" ? "#/collections" : "#/shelf";
     if (location.hash.startsWith("#/reader/")) location.hash = back; else route();
@@ -1016,20 +1277,33 @@ function hideBook(file, hide) {
   if (hide) hiddenSet[file] = 1; else delete hiddenSet[file];
   save("bs-hidden", hiddenSet);
 }
-function removeBook(file) {
+function removeBook(file) {   // 移入回收站(上传文档内容保留于 IndexedDB,可恢复)
   const i = BOOKS.findIndex(b => b.file === file);
+  const b = bookOf(file);
   if (i >= 0) BOOKS.splice(i, 1);
   delete histMap[file]; delete progMap[file]; delete readMap[file]; delete countsMap[file]; delete metaMap[file];
   cols.forEach(col => { const j = col.files.indexOf(file); if (j >= 0) col.files.splice(j, 1); });
+  trashMap[file] = {title: b ? b.title : file, date: Date.now()};
   persist();
+}
+function purgeBook(file) {    // 彻底删除(含 IndexedDB 内容)
+  delete trashMap[file]; save("bs-trash", trashMap);
+  if (!file.startsWith("idb:")) return Promise.resolve();
+  return idb().then(db => new Promise(res => {
+    const tx = db.transaction("docs", "readwrite");
+    tx.objectStore("docs").delete(file.slice(4));
+    tx.oncomplete = res; tx.onerror = res;
+  }));
+}
+function restoreBook(file) {  // 从回收站恢复到书架
+  const t = trashMap[file];
+  if (!t) return;
   if (file.startsWith("idb:")) {
-    return idb().then(db => new Promise(res => {
-      const tx = db.transaction("docs", "readwrite");
-      tx.objectStore("docs").delete(file.slice(4));
-      tx.oncomplete = res; tx.onerror = res;
-    }));
+    BOOKS.push({cat: "proj", file, title: t.title, desc: "导入的本地文档(恢复)", kb: 0, tags: ["导入", "工具"], imported: true});
+  } else {
+    delete hiddenSet[file];   // 内置书误入回收站时直接取消隐藏
   }
-  return Promise.resolve();
+  delete trashMap[file]; save("bs-trash", trashMap);
 }
 
 function showCmenu() { openCmenu(cmenuXY[0], cmenuXY[1], cmenuFile); }
@@ -1071,9 +1345,9 @@ function openCmenu(x, y, file) {
       items.push(["🗝 重命名", () => { cmenuMode = "rename"; showCmenu(); }]);
       items.push(["🗂 改分类", () => { cmenuMode = "cat"; showCmenu(); }]);
       items.push(["🏷 标签管理", () => { cmenuMode = "tags"; showCmenu(); }]);
-      if (b.imported) items.push(["🗑️ 删除文档", () => {
-        if (!confirm(`彻底删除「${b.title}」？此操作不可恢复。`)) return;
-        removeBook(file).then(() => { renderSidebar(); renderView(); });
+      if (b.imported) items.push(["🗑️ 移入回收站", () => {
+        if (!confirm(`将「${b.title}」移入回收站？可在 设置 → 数据 中恢复。`)) return;
+        removeBook(file); hideCmenu(); renderSidebar(); renderView(); toast("🗑️ 已移入回收站");
       }]);
       else items.push(["🗑️ 从书架移除", () => { hideBook(file, true); renderSidebar(); renderView(); }]);
       items.push(["📋 复制文件名", () => { navigator.clipboard?.writeText(file); }]);
@@ -1137,6 +1411,10 @@ window.addEventListener("scroll", () => hideCmenu(), {passive:true});
 document.getElementById("drawerMask").addEventListener("click", () => document.body.classList.remove("drawer-open"));
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    const sp = document.getElementById("setPanel");
+    if (sp && sp.style.display === "flex") { closeSettings(); return; }
+  }
   if (e.key === "Escape" && readerEscHandler && location.hash.startsWith("#/reader/")) readerEscHandler();
   if (location.hash.startsWith("#/reader/") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
     const f = decodeURIComponent(location.hash.slice("#/reader/".length));
@@ -1150,8 +1428,15 @@ document.addEventListener("keydown", e => {
 });
 (async function boot() {
   let t = localStorage.getItem("bs-theme");
-  if (!t || t === "light") t = "warm";   // 默认暖白 Warm Paper
+  if (!t || t === "light" || !THEMES.some(x => x.id === t)) t = "warm";   // 默认暖白纸感
+  if (settings.followSystem) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "warm";
   document.documentElement.dataset.theme = t;
+  applySettings();
+  if (settings.followSystem) {
+    const applySys = () => setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "warm");
+    matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applySys);
+  }
+  /* 跟随系统深浅 */
   /* 恢复已导入的本地文档条目(IndexedDB 内容仍在,元数据需重建) */
   try {
     const db = await idb();
