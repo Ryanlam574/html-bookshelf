@@ -308,6 +308,9 @@
   .toc-panel a{display:block;font-size:.8rem;color:var(--sub);text-decoration:none;padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
   .toc-panel a:hover{color:var(--accent);background:var(--accent-soft)}
   .toc-panel a.h1{font-weight:600}
+  .toc-panel a.h2{padding-left:22px}
+  .toc-panel a.h3{padding-left:36px;font-size:.74rem}
+  .toc-panel a.cur{color:var(--accent);background:var(--accent-soft);font-weight:600}
   /* 深色模式:阅读器内的浅色文档做温和的暗化处理 */
   html[data-theme="dark"] .reader iframe{filter:invert(.92) hue-rotate(180deg);background:#1c1c1e}
   .reader .rhint{text-align:center;color:var(--sub);font-size:.78rem;padding:6px 0 2px;flex:none}
@@ -1779,7 +1782,7 @@ function renderReaderNotes(bar, frame, file) {
   panel.innerHTML = list.length ? list.map(n => `
     <div class="rn"><blockquote>${esc(n.text)}</blockquote>${n.note ? `<p>💬 ${esc(n.note)}</p>` : ""}
     <div class="rn-acts"><button data-rnloc="${n.id}">📋 定位</button><button data-rndel="${n.id}">🗑️ 删除</button></div></div>`).join("")
-    : '<div style="font-size:.78rem;color:var(--sub);padding:4px 8px">划选正文文字即可创建摘录/笔记</div>';
+    : '<div style="font-size:.78rem;color:var(--sub);padding:10px 8px;line-height:1.8">🖍️ 在书页中<b>划选一段文字</b>，即可创建摘录或笔记<br>创建后在此处统一管理与回跳</div>';
   panel.querySelectorAll("[data-rnloc]").forEach(b => b.addEventListener("click", () => {
     const n = notesArr.find(x => x.id === b.dataset.rnloc);
     if (n) locateNote(frame, n);
@@ -1901,6 +1904,14 @@ function renderReader(file) {
           try { heads[i].scrollIntoView({behavior: "smooth"}); } catch {}
           toc.classList.remove("open");
         }));
+        /* 滚动定位:高亮当前视口所在章节 */
+        const mark = () => {
+          let cur = 0;
+          heads.forEach((h, i) => { try { if (h.getBoundingClientRect().top < 120) cur = i; } catch {} });
+          toc.querySelectorAll("a").forEach((a, i) => a.classList.toggle("cur", i === cur));
+        };
+        d.addEventListener("scroll", () => { if (toc.classList.contains("open")) mark(); }, {passive:true});
+        mark();
       } else toc.innerHTML = '<div style="font-size:.78rem;color:var(--sub);padding:4px 8px">此文档未提取到标题</div>';
       /* 深色模式:图片二次补偿,保持原色 */
       if (document.documentElement.dataset.theme === "dark" && d && d.head) {
@@ -1910,12 +1921,13 @@ function renderReader(file) {
       }
       /* 阅读设置注入(字体/字号/行高/宽度) */
       injectReaderStyle(d);
-      /* 笔记摘录:划选正文文字弹出捕获条 */
+      /* 笔记摘录:划选正文文字弹出捕获条(短选区可能是复制操作,不弹) */
       d.addEventListener("mouseup", () => {
         try {
           const sel = frame.contentWindow.getSelection();
           const txt = sel ? String(sel).trim() : "";
-          if (txt) showNoteCapture(file, txt);
+          if (!txt) { const cap = document.getElementById("noteCap"); if (cap) cap.remove(); return; }
+          if (txt.length >= 10) showNoteCapture(file, txt);
         } catch {}
       });
       d.addEventListener("scroll", track, {passive:true});
