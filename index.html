@@ -1706,8 +1706,15 @@ function injectReaderStyle(d) {   // 阅读设置应用到文档
   const font = settings.readFont === "sans" ? `body{font-family:var(--font-ui,system-ui)}` : "";
   const size = {s: ".95rem", m: "1rem", l: "1.12rem"}[settings.readSize] || "1rem";
   const line = settings.readLine === "std" ? 1.7 : 2.0;
-  const width = settings.readWidth === "wide" ? "min(1080px,92%)" : "min(760px,86%)";
-  st.textContent = `body{max-width:${width};margin:0 auto;padding:2rem 1rem;font-size:${size};line-height:${line}}${font}`;
+  /* 文档自带布局约束(body 或直接子元素已有 max-width)时不强制收窄,避免挤压多栏/侧边栏布局 */
+  const selfLaid = d.body && [d.body, ...d.body.children].some(el => {
+    const mw = getComputedStyle(el).maxWidth;
+    return mw !== "none" && parseFloat(mw) > 0;
+  });
+  const width = selfLaid ? "" : (settings.readWidth === "wide" ? "max-width:min(1080px,92%);" : "max-width:min(760px,86%);");
+  st.textContent = selfLaid
+    ? `body{font-size:${size};line-height:${line}}${font}`
+    : `body{${width}margin:0 auto;padding:2rem 1rem;font-size:${size};line-height:${line}}${font}`;
 }
 
 /* 笔记摘录:捕获条 / 面板 / 定位 */
