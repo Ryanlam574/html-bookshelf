@@ -513,9 +513,11 @@ const DEFAULT_CATS = [
   {id:"ads",  name:"🎯 广告投放", en:"ADVERTISING", color:"#3d5a5b"},
   {id:"econ", name:"💰 经济与数据", en:"ECONOMICS & DATA", color:"#1a5fb4"},
   {id:"stem", name:"🗂️ 理工 · 计算 · 中医", en:"STEM & MORE", color:"#7c3aed"},
-  {id:"proj", name:"🧵 项目实战", en:"PROJECT FeelCosy × 洗脸巾", color:"#2e7d5b"}
+  {id:"proj", name:"🧵 项目实战", en:"PROJECT FeelCosy × 洗脸巾", color:"#2e7d5b"},
+  {id:"tools", name:"🔧 工具", en:"TOOLS", color:"#607d8b"}
 ];
 let CATS = store("bs-cats", null) || DEFAULT_CATS.map(c => ({...c}));
+if (!CATS.find(c => c.id === "tools")) CATS.push({id:"tools", name:"🔧 工具", en:"TOOLS", color:"#607d8b"});
 const THEMES = [
   {id:"warm",      name:"暖白纸感", bg:"#F7F5EF", accent:"#526C5C"},
   {id:"white",     name:"极简白",   bg:"#FAFAFA", accent:"#64748B"},
@@ -535,7 +537,6 @@ const BOOKS = [
   {cat:"dtc", file:"dtc-shopify-structure.html", title:"DTC / Shopify 网站结构拆解", desc:"主流 DTC 站点的页面结构、模块与转化路径拆解", kb:114, tags:["建站","竞品"], py:"dtcshopifywangzhanjiegouchaijie"},
   {cat:"amz", file:"amazon-product-selection.html", title:"亚马逊选品 0-1 教程", desc:"60 章 12 篇:认知、市场数据、方法测算、落地执行、16 个单类目、案例实战、自检工具表", kb:164, tags:["0-1","选品"], py:"yamaxunxuanpinjiaocheng"},
   {cat:"amz", file:"amazon-ads-playbook.html", title:"亚马逊广告打法教程", desc:"操作 / 进阶 / 学科 / 系统四篇,含 SP 民间九十七式、SBV、差异化捡漏", kb:194, tags:["广告","避坑"], py:"yamaxunguanggaodafajiaocheng"},
-  {cat:"amz", file:"amazon-ads-training.html", title:"亚马逊广告训练台", desc:"SP 模拟器 + 12 道闯关题 + localStorage 沙盘 + AI 教练(需本地代理)", kb:77, tags:["广告","工具"], py:"yamaxunguanggaoxunliantai"},
   {cat:"ads", file:"google-ads-tutorial.html", title:"Google 广告教程", desc:"Google Ads 广告体系与实操打法", kb:449, tags:["广告","0-1"], py:"googleguanggaojiaocheng"},
   {cat:"ads", file:"dtc-google-ads-issues.html", title:"DTC × Google Ads 问题集", desc:"DTC 投放中 Google Ads 的常见问题与解法", kb:203, tags:["广告","避坑"], py:"dtcgoogleadswentiji"},
   {cat:"ads", file:"meta-ads-creative-notes.html", title:"Meta 广告素材学习笔记", desc:"Meta 素材结构、测试与迭代方法", kb:120, tags:["广告","素材"], py:"metaguanggaosucaixuexibiji"},
@@ -593,8 +594,8 @@ const BOOKS = [
   {cat:"ads", file:"阿波罗词库精细化处理报告.html", title:"阿波罗词库精细化处理报告", desc:"阿波罗词库的精细化处理", kb:19, tags:["广告","阿波罗"], py:"aboluocikujingxihuachulibaogao"},
   /* ── 02_亚马逊运营与产品 ── */
   {cat:"amz", file:"Amazon-COSMO-Alexa-卖家学习手册.html", title:"Amazon COSMO + Alexa 卖家手册", desc:"COSMO 与 Alexa for Shopping 卖家学习", kb:150, tags:["COSMO"], py:"AmazonCOSMOAlexamaijiashouce"},
-  {cat:"amz", file:"FBA清货最优解测算器_v6.html", title:"FBA 清货最优解测算器", desc:"卖多少/清多少/弃多少测算(含仓储广告退货)", kb:97, tags:["FBA","工具"], py:"FBAqinghuozuiyoujicesuanqi"},
-  {cat:"amz", file:"FBA继续卖vs现在清_对比测算器_v4.html", title:"FBA 继续卖 vs 现在清测算器", desc:"两方案损益对比(含广告费与仓储费)", kb:97, tags:["FBA","工具"], py:"FBAjixumaiduixianzaiqing"},
+  {cat:"tools", file:"FBA清货最优解测算器_v6.html", title:"FBA 清货最优解测算器", desc:"卖多少/清多少/弃多少测算(含仓储广告退货)", kb:97, tags:["FBA","工具"], py:"FBAqinghuozuiyoujicesuanqi"},
+  {cat:"tools", file:"FBA继续卖vs现在清_对比测算器_v4.html", title:"FBA 继续卖 vs 现在清测算器", desc:"两方案损益对比(含广告费与仓储费)", kb:97, tags:["FBA","工具"], py:"FBAjixumaiduixianzaiqing"},
   {cat:"amz", file:"FBA费用计算器.html", title:"FBA / MCF 配送费计算器", desc:"2026 美国站 FBA/MCF 费用计算", kb:19, tags:["FBA","工具"], py:"FBAfeiyongjisuanqi"},
   {cat:"amz", file:"一次性洗脸巾品类-亚马逊运营合集.html", title:"一次性洗脸巾品类运营合集", desc:"洗脸巾品类亚马逊运营合集", kb:317, tags:["选品","合集"], py:"yicixingxilianjinpinyunyingheji"},
   {cat:"amz", file:"亚马逊划线价参考价逻辑整理.html", title:"亚马逊划线价参考价逻辑", desc:"最新参考价恢复逻辑整理", kb:23, tags:["定价"], py:"yamaxunhuaxianjiacankaojialuoji"},
