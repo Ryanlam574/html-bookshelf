@@ -738,15 +738,13 @@ let smartShelf = null;                            // 当前激活的智能书架
 const VIEW_LIST = [["cover", "▦", "封面"], ["spine", "▥", "书脊"], ["list", "☰", "列表"], ["magazine", "🗞", "杂志"]];
 
 /* 封面模板引擎:按分类映射确定性模板(同一文档永远同款封面) */
-const COVER_TPL = {dtc: "ct-biz", amz: "ct-biz", ads: "ct-tech", econ: "ct-academic", stem: "ct-academic", proj: "ct-minimal"};
 
 function coverHTML(b, c) {
   const y = (b.desc.match(/20\d{2}(?:-\d{2})?/) || [""])[0];
-  const tpl = b.file.startsWith("tcm-") ? "ct-classic" : (COVER_TPL[b.cat] || "ct-minimal");
-  return `<div class="bcover ${tpl}" style="--c:${c.color}">
+  return `<div class="bcover ct-biz" style="--c:${c.color}">
     <div class="btag">${esc(c.name.replace(/^\S+\s/, ""))}</div>
     <div class="bt">${esc(b.title)}</div>
-    <div class="bmeta"><span class="bcat">${tpl === "ct-classic" ? "☵ 传统医学" : "个人知识库"}</span><span class="foil">${esc(y)}</span></div>
+    <div class="bmeta"><span class="bcat">个人知识库</span><span class="foil">${esc(y)}</span></div>
   </div>`;
 }
 
