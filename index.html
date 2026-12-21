@@ -200,7 +200,6 @@
   .bcover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0))}
   .bcover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
   .bcover .btag{position:relative;font-size:.6rem;letter-spacing:.16em;color:rgba(255,255,255,.72);font-weight:500}
-  .bcover .bt{flex:1;display:grid;place-items:center;text-align:center;color:#fff;font-family:var(--font-serif);font-size:.98rem;font-weight:600;line-height:1.6;text-shadow:0 1px 3px rgba(0,0,0,.25);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;position:relative;-webkit-line-clamp:4}
   .bcover .bmeta{position:relative;display:flex;justify-content:space-between;align-items:flex-end}
   .bcover .bcat{font-size:.58rem;letter-spacing:.08em;color:rgba(255,255,255,.6)}
   .bcover .foil{font-size:.56rem;letter-spacing:.12em;color:var(--gold);font-family:Georgia,serif}
@@ -230,6 +229,16 @@
   .bcover.ct-minimal .btag{color:var(--c);background:transparent;border:none;padding:0;font-weight:600}
   .bcover.ct-minimal .bcat{color:#74716a}
   .bcover.ct-minimal .foil{color:#74716a;font-family:var(--font-ui)}
+  /* ct-biz 商务风(DTC/亚马逊运营):米白纸面 + 左侧色带 + 角部装饰 */
+  .bcover.ct-biz{background:linear-gradient(170deg,#fdfcf8,color-mix(in srgb,var(--c) 8%,#fdfcf8))}
+  .bcover.ct-biz::before{display:none}
+  .bcover.ct-biz::after{box-shadow:inset 4px 0 0 var(--c),inset 0 0 0 1px rgba(0,0,0,.06)}
+  .bcover.ct-biz .bt{color:#26221c;text-shadow:none;font-family:var(--font-serif);text-align:left;justify-self:start;place-self:center;font-size:.92rem;line-height:1.55;padding-left:2px}
+  .bcover.ct-biz .btag{color:#fff;background:var(--c);border:none;border-radius:4px;padding:2px 8px;font-size:.58rem;letter-spacing:.1em;align-self:flex-start;margin-left:2px}
+  .bcover.ct-biz .bcat{color:color-mix(in srgb,var(--c) 60%,#5a544a)}
+  .bcover.ct-biz .foil{color:color-mix(in srgb,var(--c) 55%,#8a8276)}
+  .bcover.ct-biz .bmeta{border-top:1px solid color-mix(in srgb,var(--c) 25%,transparent);padding-top:7px}
+  .bcover .bt{flex:1;display:grid;place-items:center;text-align:center;color:#fff;font-family:var(--font-serif);font-size:.95rem;font-weight:600;line-height:1.6;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.25);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;position:relative;-webkit-line-clamp:4}
   .binfo{padding:10px 3px 0}
   .binfo h3{font-size:.88rem;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .binfo .m{font-size:.68rem;color:var(--sub);margin-top:3px;display:flex;justify-content:space-between;gap:6px}
