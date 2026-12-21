@@ -303,14 +303,7 @@
   .reader iframe{flex:1;width:100%;border:none;background:var(--bg)}
   /* 深色模式:阅读器内的浅色文档做温和的暗化处理 */
   html[data-theme="dark"] .reader iframe{filter:invert(.92) hue-rotate(180deg);background:#1c1c1e}
-  .toc-panel{position:absolute;left:0;top:52px;bottom:44px;width:300px;max-width:80vw;background:var(--panel);border-right:1px solid var(--line);z-index:5;overflow-y:auto;padding:10px;display:none}
-  .toc-panel.open{display:block}
-  .toc-panel a{display:block;font-size:.8rem;color:var(--sub);text-decoration:none;padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-  .toc-panel a:hover{color:var(--accent);background:var(--accent-soft)}
-  .toc-panel a.h1{font-weight:600}
-  .toc-panel a.h2{padding-left:22px}
-  .toc-panel a.h3{padding-left:36px;font-size:.74rem}
-  .toc-panel a.cur{color:var(--accent);background:var(--accent-soft);font-weight:600}
+  .reader .rhint{text-align:center;color:var(--sub);font-size:.78rem;padding:6px 0 2px;flex:none}
   /* 深色模式:阅读器内的浅色文档做温和的暗化处理 */
   html[data-theme="dark"] .reader iframe{filter:invert(.92) hue-rotate(180deg);background:#1c1c1e}
   .reader .rhint{text-align:center;color:var(--sub);font-size:.78rem;padding:6px 0 2px;flex:none}
@@ -432,10 +425,6 @@
   .cp-hint{padding:8px 14px;font-size:.68rem;color:var(--sub);border-top:1px solid var(--line)}
 
   /* ═══════════ 笔记/研究/图谱 ═══════════ */
-  .note-cap{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:140;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-hover);padding:10px 12px;display:flex;align-items:center;gap:8px;max-width:min(680px,92vw)}
-  .note-cap .nct{font-size:.8rem;color:var(--sub);max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .note-cap button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:6px 12px;cursor:pointer;font-size:.8rem;white-space:nowrap}
-  .note-cap button:hover{border-color:var(--accent);color:var(--accent)}
   .note-list{display:flex;flex-direction:column;gap:12px}
   .note-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
   .note-card .nh{display:flex;align-items:center;gap:8px;font-size:.8rem;margin-bottom:6px}
@@ -448,7 +437,6 @@
   .rn p{font-size:.76rem;color:var(--sub);margin:2px 0}
   .rn-acts{display:flex;gap:6px;margin-top:4px}
   .rn-acts button{border:1px solid var(--line);background:transparent;border-radius:7px;font-size:.7rem;padding:3px 8px;cursor:pointer;color:var(--sub)}
-  #notePanel{max-height:60vh}
   .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
   .proj-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:all .15s;display:block}
   .proj-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
@@ -1755,68 +1743,6 @@ function injectReaderStyle(d) {   // 阅读设置应用到文档
     : `body{${width}margin:0 auto;padding:2rem 1rem;font-size:${size};line-height:${line}}${font}`;
 }
 
-/* 笔记摘录:捕获条 / 面板 / 定位 */
-function showNoteCapture(file, text) {
-  const old = document.getElementById("noteCap");
-  if (old) old.remove();
-  const el = document.createElement("div");
-  el.id = "noteCap"; el.className = "note-cap";
-  el.innerHTML = `<div class="nct">${esc(text.slice(0, 80))}${text.length > 80 ? "…" : ""}</div>
-    <button id="ncHl">📎 存为摘录</button><button id="ncNt">💬 记笔记</button><button id="ncX">✕</button>`;
-  document.body.appendChild(el);
-  el.querySelector("#ncHl").addEventListener("click", () => {
-    notesArr.push({id: "n" + Date.now(), file, text, note: "", date: Date.now()});
-    persist(); el.remove(); toast("🖍️ 摘录已保存");
-  });
-  el.querySelector("#ncNt").addEventListener("click", () => {
-    const note = prompt("笔记内容(点评这段摘录):");
-    if (note === null) return;
-    notesArr.push({id: "n" + Date.now(), file, text, note, date: Date.now()});
-    persist(); el.remove(); toast("💬 笔记已保存");
-  });
-  el.querySelector("#ncX").addEventListener("click", () => el.remove());
-}
-function renderReaderNotes(bar, frame, file) {
-  const panel = bar.querySelector("#notePanel");
-  const list = notesArr.filter(n => n.file === file).sort((a, b) => b.date - a.date);
-  panel.innerHTML = list.length ? list.map(n => `
-    <div class="rn"><blockquote>${esc(n.text)}</blockquote>${n.note ? `<p>💬 ${esc(n.note)}</p>` : ""}
-    <div class="rn-acts"><button data-rnloc="${n.id}">📋 定位</button><button data-rndel="${n.id}">🗑️ 删除</button></div></div>`).join("")
-    : '<div style="font-size:.78rem;color:var(--sub);padding:10px 8px;line-height:1.8">🖍️ 在书页中<b>划选一段文字</b>，即可创建摘录或笔记<br>创建后在此处统一管理与回跳</div>';
-  panel.querySelectorAll("[data-rnloc]").forEach(b => b.addEventListener("click", () => {
-    const n = notesArr.find(x => x.id === b.dataset.rnloc);
-    if (n) locateNote(frame, n);
-  }));
-  panel.querySelectorAll("[data-rndel]").forEach(b => b.addEventListener("click", () => {
-    const i = notesArr.findIndex(x => x.id === b.dataset.rndel);
-    if (i >= 0) { notesArr.splice(i, 1); persist(); renderReaderNotes(bar, frame, file); }
-  }));
-}
-function locateNote(frame, n) {
-  try {
-    const d = frame.contentDocument;
-    const key = n.text.slice(0, 40);
-    const walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while (node = walker.nextNode()) {
-      const i = node.textContent.indexOf(key);
-      if (i >= 0) {
-        const range = d.createRange();
-        range.setStart(node, i);
-        range.setEnd(node, Math.min(node.textContent.length, i + n.text.length));
-        let mark;
-        try {
-          mark = d.createElement("mark");
-          mark.style.background = "rgba(255,213,79,.55)";
-          range.surroundContents(mark);
-        } catch { /* 跨节点结构时降级为仅滚动 */ }
-        (mark || d.body).scrollIntoView({behavior: "smooth", block: "center"});
-        return;
-      }
-    }
-    toast("😕 未能定位该摘录,原文可能已更新");
-  } catch { toast("😕 定位失败"); }
-}
 function renderReader(file) {
   const b = bookOf(file);
   const title = b ? b.title : file;
@@ -1829,15 +1755,11 @@ function renderReader(file) {
       <button class="h-btn" id="rPrev" title="上一本 (←)" aria-label="上一本">⇦</button>
       <div class="rt">${esc(title)}</div>
       <button class="h-btn" id="rNext" title="下一本 (→)" aria-label="下一本">⇨</button>
-      <button class="h-btn" id="rToc" title="目录" aria-label="目录">🗎</button>
-      <button class="h-btn" id="rNote" title="笔记与摘录" aria-label="笔记">🖍️</button>
       <button class="h-btn" id="rCol" title="收藏" aria-label="收藏">${inCol ? "⭐" : "☆"}</button>
       <button class="h-btn" id="rRead" title="标记已读" aria-label="标记已读">${isRead(file) ? "🔖" : "📕"}</button>
     </div>
     <div class="rhint">📄 同窗口沉浸阅读 · 滚动自动记录进度与位置 · Esc 返回书架</div>
     <iframe id="rFrame" title="${esc(title)}"></iframe>
-    <div class="toc-panel" id="tocPanel"></div>
-    <div class="toc-panel" id="notePanel"></div>
     <div class="reader-bar" style="height:auto;padding:8px 16px 10px">
       <div class="pbar" style="flex:1"><div id="rProg" style="width:${prog(file)}%"></div></div>
       <span id="rPct" style="font-size:.72rem;color:var(--sub);font-family:ui-monospace,monospace;min-width:42px;text-align:right">${prog(file)}%</span>
@@ -1895,24 +1817,6 @@ function renderReader(file) {
           d.documentElement.scrollTop = Math.min(sp, Math.max(0, max));
         } catch {}
       }, 120);
-      /* 目录提取 */
-      const heads = [...d.querySelectorAll("h1,h2,h3")].slice(0, 80);
-      const toc = bar.querySelector("#tocPanel");
-      if (heads.length) {
-        toc.innerHTML = heads.map((h, i) => `<a class="${h.tagName.toLowerCase()}" data-i="${i}">${esc(h.textContent.trim()) || " "}</a>`).join("");
-        toc.querySelectorAll("a").forEach((a, i) => a.addEventListener("click", () => {
-          try { heads[i].scrollIntoView({behavior: "smooth"}); } catch {}
-          toc.classList.remove("open");
-        }));
-        /* 滚动定位:高亮当前视口所在章节 */
-        const mark = () => {
-          let cur = 0;
-          heads.forEach((h, i) => { try { if (h.getBoundingClientRect().top < 120) cur = i; } catch {} });
-          toc.querySelectorAll("a").forEach((a, i) => a.classList.toggle("cur", i === cur));
-        };
-        d.addEventListener("scroll", () => { if (toc.classList.contains("open")) mark(); }, {passive:true});
-        mark();
-      } else toc.innerHTML = '<div style="font-size:.78rem;color:var(--sub);padding:4px 8px">此文档未提取到标题</div>';
       /* 深色模式:图片二次补偿,保持原色 */
       if (document.documentElement.dataset.theme === "dark" && d && d.head) {
         const st = d.createElement("style");
@@ -1921,15 +1825,6 @@ function renderReader(file) {
       }
       /* 阅读设置注入(字体/字号/行高/宽度) */
       injectReaderStyle(d);
-      /* 笔记摘录:划选正文文字弹出捕获条(短选区可能是复制操作,不弹) */
-      d.addEventListener("mouseup", () => {
-        try {
-          const sel = frame.contentWindow.getSelection();
-          const txt = sel ? String(sel).trim() : "";
-          if (!txt) { const cap = document.getElementById("noteCap"); if (cap) cap.remove(); return; }
-          if (txt.length >= 10) showNoteCapture(file, txt);
-        } catch {}
-      });
       d.addEventListener("scroll", track, {passive:true});
     } catch { /* 跨域(file://)时静默 */ }
   });
@@ -1957,8 +1852,6 @@ function renderReader(file) {
   const nextB = adjacentBook(file, 1);
   bar.querySelector("#rPrev").addEventListener("click", () => { if (prevB) openReader(prevB.file); });
   bar.querySelector("#rNext").addEventListener("click", () => { if (nextB) openReader(nextB.file); });
-  bar.querySelector("#rToc").addEventListener("click", () => bar.querySelector("#tocPanel").classList.toggle("open"));
-  bar.querySelector("#rNote").addEventListener("click", () => { renderReaderNotes(bar, frame, file); bar.querySelector("#notePanel").classList.toggle("open"); });
   readerEscHandler = close;
 }
 function renderReaderBtns(bar, file) {
