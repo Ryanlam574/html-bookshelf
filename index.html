@@ -1002,9 +1002,9 @@ function viewResearch() {
   const detail = projects.find(p => p.id === curProj);
   if (detail) return `<div class="page">
     <div class="page-head"><h1>研究空间 · ${esc(detail.name)}</h1><span class="en">Research · ${projProgress(detail)}%</span></div>
-    <div class="shelf-bar"><button class="fchip" data-ract="back">⬅ 返回列表</button><button class="fchip" data-ract="delproj">🗑️ 删除项目</button></div>
+    <div class="shelf-bar"><button class="fchip" data-ract="back">⬅ 返回列表</button><button class="fchip" data-ract="editdesc">📝 编辑描述</button><button class="fchip" data-ract="delproj">🗑️ 删除项目</button></div>
     <div class="stat-card">
-      <p style="margin:0 0 10px">${esc(detail.desc || "暂无描述")}</p>
+      <p style="margin:0 0 10px">${esc(detail.desc || "暂无描述 · 点上方「📝 编辑描述」补充研究目标")}</p>
       <div class="pbar" style="height:8px"><div style="width:${projProgress(detail)}%"></div></div>
     </div>
     <div class="sec-title"><h2>🗒️ 研究任务</h2><div class="rule"></div></div>
@@ -1013,18 +1013,19 @@ function viewResearch() {
       <div class="set-row"><input class="cm-input" id="taskNew" placeholder="新任务,回车添加" style="max-width:320px"><button class="fchip" data-ract="addtask">➕ 添加</button></div>
     </div>
     <div class="sec-title"><h2>📄 研究文档(${detail.docs.length})</h2><div class="rule"></div></div>
+    <div class="shelf-bar">${(() => { const cands = BOOKS.filter(b => !detail.docs.includes(b.file)); return cands.length ? `<select class="cm-input" id="docAdd" style="max-width:320px"><option value="">📄 选择文档加入本项目…</option>${cands.map(b => `<option value="${esc(b.file)}">${esc(b.title)}</option>`).join("")}</select>` : ""; })()}</div>
     ${detail.docs.length ? `<div class="shelf-grid">${detail.docs.map(f => bookOf(f) ? bookCard(bookOf(f), true) : "").join("")}</div>`
       : '<div class="set-note">在书架右键任意文档 → 「加入研究」,即可关联到这里。项目进度 = 任务完成率,无任务时 = 文档已读率。</div>'}
   </div>`;
   return `<div class="page">
     <div class="page-head"><h1>研究空间</h1><span class="en">Projects · ${projects.length}</span></div>
     <div class="shelf-bar"><input class="cm-input" id="projNew" placeholder="新研究项目名称,回车创建" style="max-width:320px"></div>
-    ${projects.length ? `<div class="proj-grid">${projects.map(p => `
+    ${projects.length ? `<div class="proj-grid">${[...projects].sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0)).map(p => `
       <a class="proj-card" href="#/project/${p.id}">
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.desc || "")}</p>
         <div class="pbar" style="height:7px"><div style="width:${projProgress(p)}%"></div></div>
-        <div class="m"><span>📄 ${p.docs.length} 文档</span><span>🗒️ ${p.tasks.filter(t => t.done).length}/${p.tasks.length} 任务</span></div>
+        <div class="m"><span>📄 ${p.docs.length} 文档</span><span>🗒️ ${p.tasks.filter(t => t.done).length}/${p.tasks.length} 任务</span><span>🗓️ ${new Date(p.created).toLocaleDateString("zh-CN")}</span><span>${projProgress(p)}%</span></div>
       </a>`).join("")}</div>` : '<div class="empty" style="display:block"><div class="big">🗂️</div>创建第一个研究项目,追踪文档、任务与进度</div>'}
   </div>`;
 }
@@ -1043,16 +1044,33 @@ function bindResearch() {
       const t = inp.value.trim();
       if (!t) return;
       detail.tasks.push({t, done: false});
+      detail.updated = Date.now();
+      persist(); renderView();
+    } else if (act === "editdesc") {
+      const d = prompt("项目描述(研究目标/备注):", detail.desc || "");
+      if (d === null) return;
+      detail.desc = d.trim();
+      detail.updated = Date.now();
       persist(); renderView();
     }
   }));
+  const da = document.getElementById("docAdd");
+  if (da) da.addEventListener("change", () => {
+    if (!da.value) return;
+    detail.docs.push(da.value);
+    detail.updated = Date.now();
+    persist(); renderView();
+    toast("📄 已加入项目");
+  });
   viewEl.querySelectorAll(".task input[data-task]").forEach(cb => cb.addEventListener("change", () => {
     detail.tasks[+cb.dataset.task].done = cb.checked;
+    detail.updated = Date.now();
     persist(); renderView();
   }));
   viewEl.querySelectorAll("[data-tdel]").forEach(b => b.addEventListener("click", e => {
     e.preventDefault();
     detail.tasks.splice(+b.dataset.tdel, 1);
+    detail.updated = Date.now();
     persist(); renderView();
   }));
   const tn = document.getElementById("taskNew");
@@ -1068,7 +1086,7 @@ function bindResearch() {
     if (e.key !== "Enter") return;
     const name = pn.value.trim();
     if (!name) return;
-    const p = {id: "p" + Date.now(), name, desc: "", docs: [], tasks: [], created: Date.now()};
+    const p = {id: "p" + Date.now(), name, desc: "", docs: [], tasks: [], created: Date.now(), updated: Date.now()};
     projects.push(p);
     persist(); location.hash = "#/project/" + p.id;
   });
