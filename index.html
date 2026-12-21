@@ -1963,6 +1963,10 @@ function openCmenu(x, y, file) {
   } else if (cmenuMode === "cat") {
     html = `<button class="cm-back" data-act="back">↩ 返回</button>` + CATS.map(c =>
       `<button data-act="setcat" data-cat="${c.id}">${c.name}${b.cat === c.id ? " ✓" : ""}</button>`).join("");
+  } else if (cmenuMode === "addproj") {
+    html = `<button class="cm-back" data-act="back">↩ 返回</button>` + projects.map(p =>
+      `<button data-act="addtoproj" data-pid="${p.id}">${p.docs.includes(file) ? "📎 " : "➕ "}${esc(p.name)}${p.docs.includes(file) ? " ✓" : ""}</button>`).join("") +
+      `<button data-act="newproj">🆕 新建项目</button>`;
   } else if (cmenuMode === "tags") {
     const cur = new Set(tagsOf(b));
     const all = new Set();
@@ -1976,17 +1980,9 @@ function openCmenu(x, y, file) {
       items.push(["📋 复制文件名", () => { navigator.clipboard?.writeText(file); }]);
     } else {
       items.push(["📖 打开阅读", () => openReader(file)]);
-      items.push(["加入研究项目", () => {
+      items.push(["🗂 加入研究项目", () => {
         if (!projects.length) { if (confirm("还没有研究项目,现在创建一个?")) { location.hash = "#/research"; } return; }
-        const names = projects.map((p, i) => `${i + 1}. ${p.name}`).join("\n") + "\n0. 新建项目";
-        const pick = prompt("加入哪个研究项目?\n" + names);
-        if (pick === null) return;
-        const pi = parseInt(pick) - 1;
-        if (pi >= 0 && pi < projects.length) {
-          const p = projects[pi];
-          if (!p.docs.includes(file)) p.docs.push(file);
-          persist(); toast("已加入「" + p.name + "」");
-        }
+        cmenuMode = "addproj"; showCmenu();
       }]);
       items.push([fav.files.includes(file) ? "⭐ 取消收藏" : "⭐ 加入收藏", () => {
         const i = fav.files.indexOf(file);
@@ -2029,6 +2025,25 @@ function openCmenu(x, y, file) {
     if (act === "cancel") { cmenuMode = "root"; hideCmenu(); return; }
     if (act === "back") { cmenuMode = "root"; showCmenu(); return; }
     if (act === "setcat") { cmenuMode = "root"; setMeta(file, {cat: btn.dataset.cat}); hideCmenu(); renderSidebar(); renderView(); return; }
+    if (act === "addtoproj") {
+      const p = projects.find(x => x.id === btn.dataset.pid);
+      if (!p) return;
+      if (p.docs.includes(file)) { toast("📎 该文档已在此项目中"); cmenuMode = "root"; hideCmenu(); return; }
+      p.docs.push(file);
+      p.updated = Date.now();
+      persist(); renderSidebar(); renderView();
+      toast("📄 已加入「" + p.name + "」");
+      cmenuMode = "root"; hideCmenu(); return;
+    }
+    if (act === "newproj") {
+      const name = prompt("新研究项目名称:");
+      if (name === null || !name.trim()) return;
+      const p = {id: "p" + Date.now(), name: name.trim(), desc: "", docs: [file], tasks: [], created: Date.now(), updated: Date.now()};
+      projects.push(p);
+      persist(); renderSidebar(); renderView();
+      toast("📄 已创建并加入「" + p.name + "」");
+      cmenuMode = "root"; hideCmenu(); return;
+    }
     if (act === "toggletag") {
       const t = btn.dataset.tag;
       const cur = new Set(tagsOf(b));
