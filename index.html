@@ -429,7 +429,10 @@
   /* ═══════════ 笔记/研究/图谱 ═══════════ */
   /* ═══════════ 项目研究 ═══════════ */
   .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-  .proj-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 14px;text-decoration:none;color:inherit;transition:all .15s;display:block;overflow:hidden}
+  .proj-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 14px;text-decoration:none;color:inherit;transition:all .15s;display:block;overflow:hidden;cursor:pointer}
+  .pacts{display:flex;gap:6px;margin-top:10px}
+  .pacts button{border:1px solid var(--line);background:transparent;border-radius:7px;font-size:.7rem;padding:3px 9px;cursor:pointer;color:var(--sub);transition:all .13s}
+  .pacts button:hover{border-color:var(--accent);color:var(--accent)}
   .proj-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent)}
   .proj-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
   .proj-card:hover h3{color:var(--accent)}
@@ -1031,16 +1034,24 @@ function viewResearch() {
     ${detail.docs.length ? `<div class="shelf-grid">${detail.docs.map(f => { const b = bookOf(f); return b ? `<div class="proj-doc">${bookCard(b, true)}<button class="proj-doc-x" data-rmdel="${esc(f)}" title="移出项目">✕</button></div>` : ""; }).join("")}</div>`
       : '<div class="set-note">通过上方下拉选择器添加文档,或在书架右键任意文档 → 「加入研究」。项目进度 = 任务完成率,无任务时 = 文档已读率。</div>'}
   </div>`;
+  const pq = (window.__projQ || "").toLowerCase();
+  const shown = [...projects].sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0)).filter(p => !pq || (p.name + (p.desc || "")).toLowerCase().includes(pq));
   return `<div class="page">
     <div class="page-head"><h1>研究空间</h1><span class="en">Projects · ${projects.length}</span></div>
-    <div class="shelf-bar"><input class="cm-input" id="projNew" placeholder="新研究项目名称,回车创建" style="max-width:320px"><span class="set-note">回车创建 · 项目内可编辑描述、管理任务与文档</span></div>
-    ${projects.length ? `<div class="proj-grid">${[...projects].sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0)).map(p => `
-      <a class="proj-card" href="#/project/${p.id}">
+    <div class="shelf-bar">
+      <input class="cm-input" id="projQ" placeholder="🔍 搜索项目…" style="max-width:220px" value="${esc(window.__projQ || "")}">
+      <input class="cm-input" id="projNew" placeholder="新研究项目名称,回车创建" style="max-width:260px">
+      <span class="set-note">回车创建 · 项目内可编辑描述、管理任务与文档</span>
+    </div>
+    ${shown.length ? `<div class="proj-grid">${shown.map(p => `
+      <div class="proj-card" data-open="${p.id}">
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.desc || "暂无描述")}</p>
         <div class="pm"><div class="pbar"><div style="width:${projProgress(p)}%"></div></div><span class="pp">${projProgress(p)}%</span></div>
         <div class="m"><span>📄 ${p.docs.length} 文档</span><span>🗒️ ${p.tasks.filter(t => t.done).length}/${p.tasks.length} 任务</span><span>🗓️ ${new Date(p.created).toLocaleDateString("zh-CN")}</span></div>
-      </a>`).join("")}</div>` : '<div class="empty" style="display:block"><div class="big">🗂️</div>创建第一个研究项目,追踪文档、任务与进度</div>'}
+        <div class="pacts"><button data-ren="${p.id}">🖫 重命名</button><button data-del="${p.id}">🗑️ 删除</button></div>
+      </div>`).join("")}</div>`
+      : (projects.length ? '<div class="empty" style="display:block"><div class="big">😶</div>没有匹配的项目,换个关键词试试</div>' : '<div class="empty" style="display:block"><div class="big">🗂️</div>创建第一个研究项目,追踪文档、任务与进度</div>')}
   </div>`;
 }
 function bindResearch() {
@@ -1082,6 +1093,38 @@ function bindResearch() {
     persist(); renderView();
     toast("📄 已加入项目");
   });
+  const pqi = document.getElementById("projQ");
+  if (pqi) pqi.addEventListener("input", () => {
+    window.__projQ = pqi.value;
+    const pos = pqi.selectionStart;
+    renderView();
+    const n = document.getElementById("projQ");
+    if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+  });
+  viewEl.querySelectorAll(".proj-card[data-open]").forEach(card => card.addEventListener("click", e => {
+    if (e.target.closest("button")) return;
+    location.hash = "#/project/" + card.dataset.open;
+  }));
+  viewEl.querySelectorAll("[data-ren]").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    const p = projects.find(x => x.id === b.dataset.ren);
+    if (!p) return;
+    const n = prompt("新的项目名称:", p.name);
+    if (n === null || !n.trim()) return;
+    p.name = n.trim();
+    p.updated = Date.now();
+    persist(); renderView();
+  }));
+  viewEl.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    const p = projects.find(x => x.id === b.dataset.del);
+    if (!p) return;
+    if (!confirm(`删除项目「${p.name}」?(文档与笔记不受影响)`)) return;
+    const i = projects.indexOf(p);
+    if (i >= 0) projects.splice(i, 1);
+    persist(); renderView();
+    toast("🗑️ 项目已删除");
+  }));
   viewEl.querySelectorAll("[data-rmdel]").forEach(b => b.addEventListener("click", e => {
     e.preventDefault();
     const i = detail.docs.indexOf(b.dataset.rmdel);
