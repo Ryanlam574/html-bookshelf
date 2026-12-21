@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FBA / MCF 配送费计算器（2026 美国站）</title>
+<style>
+  body{font-family:"Microsoft YaHei",sans-serif;max-width:960px;margin:0 auto;padding:20px;line-height:1.6;color:#2c3e50;background:#f7f9fb}
+  h1{color:#232f3e;border-bottom:3px solid #ff9900;padding-bottom:8px;font-size:24px}
+  .card{background:#fff;border:1px solid #d5dbdb;border-radius:8px;padding:18px;margin:16px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  label{display:block;font-size:13px;color:#555;margin-bottom:4px}
+  input,select{width:100%;box-sizing:border-box;padding:8px;border:1px solid #bbb;border-radius:5px;font-size:14px}
+  button{background:#ff9900;color:#232f3e;border:none;padding:10px 22px;border-radius:5px;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px}
+  button:hover{background:#e88b00}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+  th,td{border:1px solid #d5dbdb;padding:8px;text-align:center}
+  th{background:#232f3e;color:#fff}
+  tr:nth-child(even){background:#f2f6f8}
+  .hl{background:#fff8e6 !important;font-weight:700}
+  .small{font-size:12px;color:#666}
+  .result{font-size:18px;font-weight:700;color:#1e8e3e}
+  .err{color:#d13212;font-weight:600}
+  /* 费用构成卡片 */
+  .bd-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px}
+  .bd-card{background:#fff;border:1px solid #e0e6ea;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(35,47,62,.08)}
+  .bd-head{padding:10px 14px;color:#fff;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+  .bd-head small{font-weight:400;opacity:.85;font-size:12px}
+  .bd-card.fba .bd-head{background:#232f3e}
+  .bd-card.mcf .bd-head{background:#c45500}
+  .bd-rows{padding:4px 0}
+  .bd-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 14px;font-size:13px;border-bottom:1px dashed #e6ebee}
+  .bd-row span{color:#444}
+  .bd-row b{white-space:nowrap;color:#232f3e}
+  .bd-row.adj span{color:#8a6d3b}
+  .bd-total{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff8e6}
+  .bd-total span{font-weight:700;color:#232f3e}
+  .bd-total b{font-size:18px;color:#1e8e3e;white-space:nowrap}
+  .bd-none{padding:14px;font-size:13px;color:#999;text-align:center}
+</style>
+</head>
+<body>
+
+<h1>🧮 FBA / MCF 配送费计算器</h1>
+<p class="small">2026 美国站 ｜ 非服装、非危险品 ｜ 当前旺季（10/15–1/14）峰值费率 ｜ 计算结果为估算，以 Seller Central 费率计算器为准</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label>长 (in)</label><input type="number" id="L" step="0.01" value="11.69"></div>
+    <div><label>宽 (in)</label><input type="number" id="W" step="0.01" value="10.63"></div>
+    <div><label>高 (in)</label><input type="number" id="H" step="0.01" value="6.73"></div>
+    <div><label>实重 (lb)</label><input type="number" id="WT" step="0.01" value="3.53"></div>
+    <div><label>售价 ($)</label><input type="number" id="PRICE" step="0.01" value="27.17"></div>
+    <div><label>FBA/MCF 分档</label><select id="SPEED"><option value="peak">FBA 旺季 · MCF 标准3日</option><option value="nonpeak">FBA 非旺季 · MCF 标准3日</option></select></div>
+    <div><label>每单件数 UPO（MCF）</label><select id="UPO"><option value="0">1 件</option><option value="1">2 件</option><option value="2">3 件</option><option value="3">4+ 件</option></select></div>
+    <div><label>附加</label><select id="EXTRA"><option value="none">无附加</option><option value="li">锂电池 +$0.11</option><option value="remote">偏远地区</option><option value="both">两者都有</option></select></div>
+  </div>
+  <div id="OUT"></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">📐 判定过程</h3>
+  <div id="STEPS" class="small">输入参数后点击计算。</div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">📗 计费规则速查</h3>
+  <ul class="small">
+    <li><b>尺寸级别</b>：小标准 ≤15×12×0.75in 且 ≤16oz；大标准 ≤18×14×8in 且 ≤20lb；小超规 ≤37×28×20in、长+围 ≤130in 且 ≤50lb；大超规 ≤59×33×33in、长+围 ≤130in 且 ≤50lb；否则超大。</li>
+    <li><b>计费重量</b> = max(实重, 体积重)；体积重 = 长×宽×高 ÷ 139。小标准件只按实重。</li>
+    <li><b>FBA</b>：按价格带分列（&lt;$10 / $10–50 / &gt;$50），3+ lb 段每超 4 oz 加 $0.08（不足 4 oz 进一档）。</li>
+    <li><b>MCF</b>：按 UPO 分列，3+ lb 段每超 1 lb 加价；燃油附加费 3.5% 另加。</li>
+    <li><b>偏远地区</b>：标准尺寸附加 100%，超规/超大附加 200%。</li>
+  </ul>
+  <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #d5dbdb">
+    <span style="font-size:13px;color:#555">📎 官方费用介绍：</span>
+    <a href="https://supplychain.amazon.com/docs/rate-card" target="_blank">MCF 官方费率卡</a> ｜
+    <a href="https://supplychain.amazon.com/mcf/pricing" target="_blank">MCF 费用说明与官方计算器</a> ｜
+    <a href="https://sell.amazon.com/pricing" target="_blank">亚马逊官方费用总览（FBA）</a> ｜
+    <a href="https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW" target="_blank">FBA 配送费帮助页（需登录 Seller Central）</a>
+  </div>
+</div>
+
+<script>
+// ---------- FBA 非旺季卡面费（$10-50 基准） ----------
+// 小标准: [2,4,6,8,10,12,14,16 oz]
+const FBA_SS = [3.32,3.42,3.45,3.54,3.68,3.78,3.91,3.96];
+// 大标准 3-20lb 基准 6.97 + 0.08/4oz
+function fbaSmallStd(oz, band){ // band: 0=<10, 1=10-50, 2=>50
+  let i = Math.min(3, Math.ceil(oz/2)-1); i=Math.max(0,i);
+  const base = FBA_SS[i] + (band===0?-0.89:band===2?0.26:0);
+  return band===0? base+0.00 : base;
+}
+// 修正小标准低价带差值: <$10 列 = 10-50 列 - 0.89（2oz:3.32-2.43）
+const FBA_SS_LOW_DIFF = 0.89;
+
+function sizeTier(L,W,H,wt){
+  const s=[L,W,H].sort((a,b)=>b-a); // [最长,中,最短]
+  const lg=s[0],md=s[1],sh=s[2], girth=lg+2*md+2*sh;
+  const dim=L*W*H/139;
+  const sw=Math.max(wt,dim); // 大标准及以上：级别与计费均按实重/体积重较大者
+  if(lg<=15&&md<=12&&sh<=0.75&&wt<=1+1e-9) return {tier:'SmallStandard',s,sw:wt};
+  if(lg<=18&&md<=14&&sh<=8&&sw<=20+1e-9) return {tier:'LargeStandard',s,sw};
+  if(lg<=37&&md<=28&&sh<=20&&girth<=130&&sw<=50+1e-9) return {tier:'SmallBulky',s,sw};
+  if(lg<=59&&md<=33&&sh<=33&&girth<=130&&sw<=50+1e-9) return {tier:'LargeBulky',s,sw};
+  return {tier:'ExtraLarge',s,sw};
+}
+
+function calc(){
+  const L=+document.getElementById('L').value, W=+document.getElementById('W').value, H=+document.getElementById('H').value;
+  const wt=+document.getElementById('WT').value, price=+document.getElementById('PRICE').value;
+  const speed=document.getElementById('SPEED').value, upo=+document.getElementById('UPO').value, extra=document.getElementById('EXTRA').value;
+  const out=document.getElementById('OUT'), steps=document.getElementById('STEPS');
+  if(!(L>0&&W>0&&H>0&&wt>0&&price>0)){out.innerHTML='<p class="err">请输入完整有效的参数。</p>';return;}
+
+  const {tier,s,sw}=sizeTier(L,W,H,wt);
+  const dimwt=L*W*H/139;
+  let shipWt=sw;
+
+  const band = price<10?0:(price<=50?1:2);
+  const fuel=1.035;
+  let stepsHtml=`<p>三边排序：最长 ${s[0].toFixed(2)} / 中 ${s[1].toFixed(2)} / 最短 ${s[2].toFixed(2)} in ｜ 长+围 = ${(s[0]+2*s[1]+2*s[2]).toFixed(1)} in</p>
+  <p>体积重 = ${L}×${W}×${H} ÷ 139 = <b>${dimwt.toFixed(2)} lb</b> ｜ 计费重量 = <b>${shipWt.toFixed(2)} lb</b> ｜ 尺寸级别 = <b>${({SmallStandard:'小标准',LargeStandard:'大标准',SmallBulky:'小超规',LargeBulky:'大超规',ExtraLarge:'超大'})[tier]}</b> ｜ 价格带 = <b>${['<$10','$10–50','>$50'][band]}</b></p>
+  <p class="small">FBA 峰值行数据官方未全部公开，按已核实行推算（约 +5~7%），标注 ≈；MCF 超重按连续磅数计算，若亚马逊按"进一磅"取整，1 件单可能略高。</p>`;
+  steps.innerHTML=stepsHtml;
+
+  let html='<table><tr><th>项目</th><th>FBA 配送费</th><th>MCF 配送费（标准3日）</th></tr>';
+
+  function fbaFee(){
+    if(tier==='SmallStandard'){
+      const oz=shipWt*16;
+      if(oz>16) return null;
+      let i=Math.min(3,Math.ceil(oz/2)-1); i=Math.max(0,i);
+      let base=FBA_SS[i];
+      if(band===0) base-=FBA_SS_LOW_DIFF;
+      if(band===2) base+=0.26;
+      let peak = speed==='peak';
+      let fee = peak? base*1.063 : base; // 峰值行未全公开，按 +6.3% 估算
+      return {card:fee, est:true, lines:[['费率行：小标准 '+(i===0?'≤2':(i*2))+'–'+((i+1)*2)+' oz 段 · '+['<$10','$10–50','>$50'][band]+' 价格带', fee]]};
+    }
+    if(tier==='LargeStandard'){
+      const lb=shipWt;
+      const tables={ // band0, band1, band2 非旺季
+        rows:[[3.73,3.95,4.20,4.60,5.04,5.42,5.57,5.82,5.92,6.10,6.26,6.67],[3.73,3.95,4.20,4.60,5.04,5.42,5.57,5.82,5.92,6.10,6.26,6.67],[3.73,3.95,4.20,4.60,5.04,5.42,5.57,5.82,5.92,6.10,6.26,6.67]]
+      };
+      if(lb<=3){
+        const bounds=[4/16,8/16,12/16,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3];
+        let i=bounds.findIndex(b=>lb<=b); if(i<0)i=11;
+        let base=tables.rows[1][i];
+        if(band===0) base-=0.82; if(band===2) base+=0.26;
+        let fee = speed==='peak'? base*1.057 : base;
+        const lo = i===0? '≤' : bounds[i-1]+'–';
+        return {card:fee, est:speed==='peak', lines:[['费率行：大标准 '+lo+bounds[i]+' lb 段 · '+['<$10','$10–50','>$50'][band]+' 价格带', fee]]};
+      }else{
+        const base0 = band===0?6.15:band===2?7.23:6.97;
+        const basePeak = band===0?6.69:band===2?7.77:7.51;
+        const intervals=Math.ceil((lb-3)*4/0.08/16); // 每4oz一档
+        const n=Math.ceil(((lb-3)*16)/4);
+        let fee = speed==='peak'? (basePeak+n*0.08) : (base0+n*0.08);
+        return {card:fee, est:false, lines:[
+          ['基础费（大标准 3–20 lb 段 · '+(speed==='peak'?'旺季':'非旺季')+' · '+['<$10','$10–50','>$50'][band]+' 价格带）', speed==='peak'?basePeak:base0],
+          ['超重加收：超出 3 lb ' + ((lb-3)*16).toFixed(1) + ' oz → ' + n + ' 档（每 4 oz）× $0.08', n*0.08]
+        ]};
+      }
+    }
+    // 小超规 / 大超规 / 超大（费率：2026 非旺季卡 + 已核实峰值行；未核实峰值按 +5% 估算）
+    if(tier==='SmallBulky'||tier==='LargeBulky'||tier==='ExtraLarge'){
+      const isSB=tier==='SmallBulky', isXL=tier==='ExtraLarge';
+      const lb=shipWt;
+      let b0,bp,r,ow; // 非旺季基础费 / 旺季基础费 / 每磅加价 / 超出基准
+      if(!isXL){
+        const under=[isSB?6.78:8.58, isSB?7.55:9.35, isSB?7.55:9.35];
+        b0=under[band];
+        bp=band===0?(isSB?7.82:9.62):(isSB?8.59:10.39);
+        r=0.38; ow=1;
+      }else{
+        if(lb<=50){ b0=[25.56,26.33,26.33][band]; bp=[28.29,29.06,29.06][band===1||band===2?1:0]; r=0.38; ow=1; }
+        else if(lb<=70){ b0=[36.55,37.32,37.32][band]; bp=b0*1.05; r=0.75; ow=51; }
+        else if(lb<=150){ b0=[50.55,51.32,51.32][band]; bp=b0*1.05; r=0.75; ow=71; }
+        else { b0=[194.18,194.95,194.95][band]; bp=b0*1.05; r=0.19; ow=151; }
+      }
+      const n=Math.max(0, Math.ceil(lb-ow));
+      const fee=(speed==='peak'?bp:b0)+n*r;
+      const tierName={SmallBulky:'小超规',LargeBulky:'大超规',ExtraLarge:'超大'}[tier];
+      const bandTxt=isXL?((lb<=50?'0–50':lb<=70?'50–70':lb<=150?'70–150':'150+')+' lb 段'):'0–50 lb 段';
+      return {card:fee, est:true, lines:[
+        ['基础费（FBA '+tierName+' '+bandTxt+' · '+(speed==='peak'?'旺季':'非旺季')+' · '+['<$10','$10–50','>$50'][band]+'）', speed==='peak'?bp:b0],
+        ['超重加收：超出 '+ow+' lb '+(lb-ow>0?(lb-ow).toFixed(0)+' lb':'0 lb')+' × $'+r.toFixed(2)+'/lb', n*r]
+      ]};
+    }
+    return null;
+  }
+
+  function mcfFee(){
+    const upoIdx=[0,1,2,3].includes(upo)?upo:0;
+    if(tier==='SmallStandard'){
+      const oz=shipWt*16; if(oz>16)return null;
+      const T = speed==='peak'? {
+        ss:[[7.53,7.71,8.38,8.88],[5.17,5.29,5.89,6.12],[4.29,4.39,4.93,5.10],[3.83,3.92,4.44,4.60]],
+        ssE:[[10.89,11.03,11.66,13.34],[6.50,6.75,7.12,7.72],[4.97,5.23,5.65,6.22],[4.15,4.63,5.10,5.32]]
+      }:{ss:[[6.99,7.15,7.80,8.25],[4.81,4.92,5.49,5.70],[4.10,4.19,4.72,4.88],[3.64,3.72,4.23,4.38]],
+         ssE:[[9.70,9.82,10.40,11.90],[5.81,6.03,6.36,6.90],[4.55,4.79,5.18,5.71],[3.93,4.22,4.66,4.86]]};
+      const Tb = speed==='peak'? T.ss : T.ss;
+      const bounds=[4,8,12,16];
+      let i=bounds.findIndex(b=>oz<=b); if(i<0)i=3;
+      return {card:Tb[upoIdx][i], est:false, lines:[['费率行：MCF 小标准 '+ (i===0?'≤4':(i*4)) +'–'+((i+1)*4)+' oz 段 · UPO='+['1件','2件','3件','4+件'][upoIdx]+' 档', Tb[upoIdx][i]]]};
+    }
+    if(tier==='LargeStandard'){
+      const lb=shipWt;
+      const T = speed==='peak'? {
+        ls:[[7.80,7.98,8.89,9.22,10.97,12.16,12.29],[5.36,5.49,6.28,6.55,7.52,8.54,8.67],[4.64,4.75,5.18,5.44,6.23,7.20,7.33],[4.24,4.34,4.78,4.99,5.58,6.36,6.49]],
+        perLb:[0.70,0.65,0.63,0.63]
+      }:{
+        ls:[[7.20,7.35,8.20,8.50,9.78,10.81,10.81],[4.95,5.05,5.80,6.05,6.65,7.49,7.49],[4.40,4.49,4.90,5.15,5.90,6.79,6.79],[4.00,4.08,4.50,4.70,5.22,5.80,5.80]],
+        perLb:[0.65,0.60,0.60,0.60]
+      };
+      const bounds=[4/16,8/16,12/16,1,2,3,20];
+      if(lb>20)return null;
+      let i=bounds.findIndex(b=>lb<=b); if(i<0)i=6;
+      let fee=T.ls[upoIdx][i];
+      let lines;
+      if(i===6){
+        lines=[
+          ['基础费（MCF 大标准 3–20 lb 段 · UPO='+['1件','2件','3件','4+件'][upoIdx]+' 档'+(speed==='peak'?' · 旺季':'')+'）', T.ls[upoIdx][i]],
+          ['超重加收：超出 3 lb '+(lb-3).toFixed(2)+' lb × $'+T.perLb[upoIdx].toFixed(2)+'/lb', (lb-3)*T.perLb[upoIdx]]
+        ];
+      }else{
+        const bandNames=['≤4 oz','4–8 oz','8–12 oz','12–16 oz','1–2 lb','2–3 lb'];
+        lines=[['费率行：MCF 大标准 '+bandNames[i]+' 段 · UPO='+['1件','2件','3件','4+件'][upoIdx]+' 档', fee]];
+      }
+      if(i===6) fee += (lb-3)*T.perLb[upoIdx]; // 超重加收必须计入总额
+      return {card:fee, est:false, lines};
+    }
+    if(tier==='SmallBulky'||tier==='LargeBulky'){
+      if(shipWt>50)return null;
+      const isSB=tier==='SmallBulky';
+      // 卡面费：[1件单基础费, 超重$/lb(超2磅部分), 2件基础费, 2件费率, 3件基础费, 4+件基础费]
+      const T = speed==='peak'
+        ? (isSB? {b:[19.12,0.75,14.36,0.70,12.53,10.77]} : {b:[19.47,0.77,14.62,0.71,12.76,10.96]})
+        : (isSB? {b:[16.32,0.68,12.03,0.63,10.38,8.79]}  : {b:[16.32,0.68,12.03,0.63,10.38,8.79]});
+      if(upo===0) return {card:T.b[0]+Math.max(0,shipWt-2)*T.b[1], est:speed==='nonpeak', lines:[
+        ['基础费（'+(isSB?'小超规':'大超规')+' ≤30 lb 段'+(speed==='peak'?' · 旺季':'')+'）', T.b[0]],
+        ['超重加收：超出 2 lb '+(shipWt-2).toFixed(2)+' lb × $'+T.b[1].toFixed(2)+'/lb', Math.max(0,shipWt-2)*T.b[1]]]};
+      if(upo===1) return {card:T.b[2]+Math.max(0,shipWt-2)*T.b[3], est:true, lines:[['费率行：MCF 超规 2件档（UPO=2）', T.b[2]+Math.max(0,shipWt-2)*T.b[3]]]};
+      if(upo===2) return {card:T.b[4]+Math.max(0,shipWt-2)*T.b[3], est:true, lines:[['费率行：MCF 超规 3件档（UPO=3）', T.b[4]+Math.max(0,shipWt-2)*T.b[3]]]};
+      if(upo===3) return {card:T.b[5]+Math.max(0,shipWt-2)*T.b[3], est:true, lines:[['费率行：MCF 超规 4+件档（UPO=4+）', T.b[5]+Math.max(0,shipWt-2)*T.b[3]]]};
+      return {card:null, est:true, note:'超规多件档请查官方费率卡'};
+    }
+    if(tier==='ExtraLarge'){
+      const w=shipWt;
+      let b,r,ow,bandTxt;
+      if(w<=50){ b=34.90; r=0.62; ow=1; bandTxt='0–50 lb'; }
+      else if(w<=70){ b=65.45; r=1.01; ow=51; bandTxt='50–70 lb'; }
+      else if(w<=150){ b=89.08; r=1.41; ow=71; bandTxt='70–150 lb'; }
+      else { b=262.48; r=1.69; ow=151; bandTxt='150+ lb'; }
+      if(upo!==0) return {card:null, est:true, note:'超大件 MCF 官方仅公布 1 件单费率'};
+      if(speed==='nonpeak'){ b=28.50; r=0.55; } // 非旺季卡较旧，标注估算
+      const fee=b+Math.max(0,w-ow)*r;
+      return {card:fee, est:true, lines:[
+        ['基础费（MCF 超大 '+bandTxt+' 段'+(speed==='peak'?' · 旺季':'')+'）', b],
+        ['超重加收：超出 '+ow+' lb '+(w-ow>0?(w-ow).toFixed(0)+' lb':'0 lb')+' × $'+r.toFixed(2)+'/lb', Math.max(0,w-ow)*r]
+      ]};
+    }
+    return null;
+  }
+
+  const fba=fbaFee(), mcf=mcfFee();
+  function fmt(v){return v==null?'<span class="err">超出自动计算范围</span>':'$'+v.toFixed(2);}
+  function breakdown(f){
+    if(!f||f.card==null) return null;
+    const li=extra==='li'||extra==='both', remote=extra==='remote'||extra==='both';
+    let rows=[...f.lines], v=f.card;
+    if(li){rows.push(['锂电池附加（每件 +$0.11）', 0.11]); v+=0.11;}
+    const fuelAmt=v*fuel - v; rows.push(['燃油物流附加费 3.5%', fuelAmt]); v+=fuelAmt;
+    if(remote){const pct=(tier==='SmallStandard'||tier==='LargeStandard')?1:2; rows.push(['偏远地区附加 +'+(pct*100)+'%', v*pct]); v*=1+pct;}
+    return {rows, total:v, estTotal:f.est};
+  }
+  const fr=breakdown(fba), mr=breakdown(mcf);
+
+  html+=`<tr><td>卡面费</td><td>${fba==null?'<span class="err">超规/超大请查 FBA 费率卡</span>':fmt(fba.card)+(fba.est?' ≈':'')}</td>
+  <td>${mcf==null?'<span class="err">超出范围</span>':(mcf.card==null?('<span class="err">'+(mcf.note||'请查费率卡')+'</span>'):fmt(mcf.card))}</td></tr>`;
+  html+=`<tr><td>+3.5% 燃油及附加后</td><td class="hl">${fr&&fr.total!=null?'<span class="result">$'+fr.total.toFixed(2)+'</span>':'—'}</td>
+  <td class="hl">${mr&&mr.total!=null?'<span class="result">$'+mr.total.toFixed(2)+'</span>':'—'}</td></tr>`;
+  html+='</table>';
+
+  // 费用构成明细
+  function breakdownCard(title, cls, r){
+    if(!r) return '<div class="bd-card '+cls+'"><div class="bd-head">'+title+'</div><div class="bd-none">超出自动计算范围，请查官方费率卡</div></div>';
+    const estMark = r.rows.some(x=>x[2]) ? ' <small>（≈ 估算）</small>' : '';
+    let t = '<div class="bd-card '+cls+'">';
+    t += '<div class="bd-head"><span>'+title+'</span><small>每件</small></div>';
+    t += '<div class="bd-rows">';
+    r.rows.forEach(row=>{
+      t += '<div class="bd-row'+(row[0].indexOf('附加')>-1||row[0].indexOf('加收')>-1?' adj':'')+'"><span>'+row[0]+'</span><b>'+(row[2]?'≈ ':'')+'$'+row[1].toFixed(2)+'</b></div>';
+    });
+    t += '</div>';
+    t += '<div class="bd-total"><span>合计</span><b>'+(r.estTotal?'≈ ':'')+'$'+r.total.toFixed(2)+'</b></div>';
+    t += '</div>';
+    return t;
+  }
+  html += '<div class="card"><h3 style="margin-top:0">💰 费用构成（为什么是这么多钱）</h3>';
+  html += '<div class="bd-wrap">';
+  html += breakdownCard('FBA 配送费', 'fba', fr);
+  html += breakdownCard('MCF 配送费', 'mcf', mr);
+  html += '</div></div>';
+
+  if(fr&&mr){
+    html+=`<p>💡 MCF 比 FBA 贵 <b>$${(mr.total-fr.total).toFixed(2)}</b>/件（含燃油）。若 MCF 订单为多件合单，差额会显著缩小（见 UPO 下拉框）。</p>`;
+  }
+  out.innerHTML=html;
+}
+// 实时计算：任何输入变化立即重算
+document.querySelectorAll('input, select').forEach(el=>{
+  el.addEventListener('input', calc);
+  el.addEventListener('change', calc);
+});
+window.onload=calc;
+</script>
+</body>
+</html>

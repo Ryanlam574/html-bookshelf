@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊站外推广三波流打法 · 学习报告</title>
+<style>
+  :root{--ink:#1f2933;--muted:#6b7688;--line:#e4e8ef;--bg:#f5f7fa;--card:#fff;
+    --accent:#7c3aed;--accent-dark:#5b21b6;--accent-soft:#f5f3ff;--warn-bg:#fff7ed;--warn:#ea580c;--case-bg:#f0fdf4;--green:#067a55;
+    --th-bg:#f5f3ff;--zebra:#fcfbff;--note-bg:#f8fafc;
+    --shadow:0 1px 3px rgba(76,29,149,.06),0 4px 14px rgba(76,29,149,.05);
+    --shadow-hover:0 4px 10px rgba(76,29,149,.09),0 10px 28px rgba(76,29,149,.08);}
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#dbe4ef;--muted:#8b98ab;--line:#322a4d;--bg:#12101c;--card:#1a1726;
+      --accent:#a78bfa;--accent-dark:#c4b5fd;--accent-soft:#2a2150;--warn-bg:#2a1c10;--warn:#fb923c;--case-bg:#0e241a;--green:#34d399;
+      --th-bg:#2a2150;--zebra:#1f1b30;--note-bg:#211d33;
+      --shadow:0 1px 3px rgba(0,0,0,.35);--shadow-hover:0 4px 14px rgba(0,0,0,.5);}}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px;
+    -webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-wrap:break-word;}
+  ::selection{background:var(--accent);color:#fff;}
+  .wrap{max-width:1440px;margin:0 auto;padding:32px 32px 80px;}
+  /* 目录布局 */
+  .cols{display:flex;gap:24px;align-items:flex-start;}
+  nav#toc{position:sticky;top:16px;align-self:flex-start;width:232px;flex-shrink:0;
+    max-height:calc(100vh - 32px);overflow-y:auto;font-size:13.5px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;
+    box-shadow:var(--shadow);}
+  nav#toc h3{margin:0 0 8px;font-size:13px;color:var(--muted);letter-spacing:2px;padding-left:8px;}
+  nav#toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:8px;
+    border-left:3px solid transparent;transition:all .15s;}
+  nav#toc a:hover{background:var(--accent-soft);color:var(--accent);transform:translateX(2px);}
+  nav#toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:bold;border-left-color:var(--accent);}
+  main{flex:1;min-width:0;}
+  details#mtoc{display:none;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:10px 16px;margin-bottom:18px;font-size:14px;box-shadow:var(--shadow);}
+  details#mtoc a{display:block;color:var(--ink);text-decoration:none;padding:6px 4px;border-bottom:1px solid var(--line);}
+  details#mtoc a:last-child{border-bottom:none;}
+  details#mtoc summary{cursor:pointer;font-weight:bold;color:var(--accent-dark);}
+  @media (max-width:900px){
+    nav#toc{display:none;}
+    details#mtoc{display:block;position:sticky;top:0;z-index:60;
+      margin:-16px -14px 18px;border-radius:0;border-top:none;border-left:none;border-right:none;
+      padding:2px 16px 10px;}
+    section,h2,h3{scroll-margin-top:64px;}
+  }
+  header.hero{background:linear-gradient(135deg,#4c1d95,#7c3aed 60%,#a78bfa);
+    color:#fff;border-radius:18px;padding:36px 40px;margin-bottom:26px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  header.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+    border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none;}
+  header.hero::before{content:"";position:absolute;right:40px;bottom:-80px;width:180px;height:180px;
+    border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none;}
+  header.hero h1{margin:0 0 10px;font-size:28px;letter-spacing:.5px;}
+  header.hero p{margin:4px 0;opacity:.92;font-size:14.5px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px 32px;margin-bottom:24px;box-shadow:var(--shadow);
+    scroll-margin-top:16px;transition:box-shadow .25s;}
+  section:hover{box-shadow:var(--shadow-hover);}
+  h2{font-size:21px;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);
+    color:var(--accent-dark);scroll-margin-top:16px;}
+  h3{font-size:16.5px;margin:24px 0 10px;color:var(--accent);
+    padding:7px 14px;background:var(--accent-soft);border-left:4px solid var(--accent);
+    border-radius:0 8px 8px 0;scroll-margin-top:16px;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+  th{background:var(--th-bg);color:var(--accent-dark);text-align:left;}
+  th,td{border:1px solid var(--line);padding:8px 12px;vertical-align:top;}
+  tr:nth-child(even) td{background:var(--zebra);}
+  .note{background:var(--note-bg);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;}
+  .warn{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;
+    padding:10px 16px;margin:10px 0;font-size:14.5px;}
+  .warn::before{content:"避坑";display:inline-block;font-size:12px;color:#fff;background:var(--warn);
+    border-radius:4px;padding:1px 8px;margin-right:8px;vertical-align:middle;}
+  .case{background:var(--case-bg);border-left:4px solid var(--green);border-radius:0 10px 10px 0;
+    padding:10px 16px;margin:10px 0;font-size:14.5px;}
+  .case::before{content:"案例/数据";display:inline-block;font-size:12px;color:#fff;background:var(--green);
+    border-radius:4px;padding:1px 8px;margin-right:8px;vertical-align:middle;}
+  code{background:var(--accent-soft);color:var(--accent-dark);border-radius:4px;padding:1px 6px;font-size:13.5px;}
+  strong{font-weight:600;}
+  ul li,ol li{margin:6px 0;}
+  p{margin:10px 0;}
+  #backtop{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border:none;cursor:pointer;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:18px;box-shadow:var(--shadow-hover);
+    opacity:0;pointer-events:none;transition:all .25s;z-index:98;}
+  #backtop.show{opacity:.9;pointer-events:auto;}
+  #backtop:hover{opacity:1;transform:translateY(-3px);}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px;}
+  /* 移动端适配 */
+  @media (max-width:900px){
+    .wrap{padding:16px 14px 60px;}
+    header.hero{padding:26px 20px;}
+    header.hero h1{font-size:22px;}
+    section{padding:20px 16px;}
+    h2{font-size:18.5px;}
+    h3{font-size:15.5px;}
+  }
+  @media (max-width:700px){
+    body{font-size:15px;line-height:1.75;}
+    table{display:block;overflow-x:auto;white-space:normal;-webkit-overflow-scrolling:touch;}
+    th,td{padding:7px 9px;font-size:13.5px;}
+    .warn,.case,.note{font-size:13.5px;padding:9px 13px;}
+    #backtop{right:14px;bottom:18px;width:40px;height:40px;}
+  }
+  @media print{
+    #backtop{display:none!important;}
+    .wrap{max-width:100%;padding:0;}
+    section{box-shadow:none;border:none;break-inside:avoid-page;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<details id="mtoc">
+  <summary>📑 目录（点击展开/收起）</summary>
+  <a href="#s1">一、三波流的定义与原理</a>
+  <a href="#s2">二、新品结合站外推广的四个条件</a>
+  <a href="#s3">三、站外如何"喂"到关键词排名</a>
+  <a href="#s4">四、折扣策略与实操细节</a>
+  <a href="#s5">五、不同阶段的站外策略速查</a>
+  <a href="#s6">六、案例、渠道明细与执行数据</a>
+  <a href="#s7">七、红人体系 · 官方工具 · 渠道组合</a>
+  <a href="#s8">八、TikTok 送样测评 × 品牌引流奖励</a>
+  <a href="#s9">九、Attribution 渠道全景与联盟营销</a>
+  <a href="#s10">十、站内外协同推广三阶段闭环</a>
+  <a href="#s11">十一、Deals 放量实战资源库（48 渠道）</a>
+  <a href="#s12">十二、站外推广玩法全指南</a>
+  <a href="#s13">十三、Eva Lee 站外引流笔记</a>
+  <a href="#s14">十四、客单价 × 品类 × 人群分流体系</a>
+</details>
+
+<div class="cols">
+<nav id="toc">
+  <h3>📑 目 录</h3>
+  <a href="#s1">一、三波流的定义与原理</a>
+  <a href="#s2">二、新品结合站外的四个条件</a>
+  <a href="#s3">三、站外"喂"关键词排名</a>
+  <a href="#s4">四、折扣策略与实操细节</a>
+  <a href="#s5">五、不同阶段策略速查</a>
+  <a href="#s6">六、案例、渠道与执行数据</a>
+  <a href="#s7">七、红人体系 · 官方工具</a>
+  <a href="#s8">八、TikTok 送样 × 引流奖励</a>
+  <a href="#s9">九、Attribution 全景与联盟</a>
+  <a href="#s10">十、站内外协同三阶段闭环</a>
+  <a href="#s11">十一、Deals 资源库（48 渠道）</a>
+  <a href="#s12">十二、站外推广玩法全指南</a>
+  <a href="#s13">十三、Eva Lee 引流笔记</a>
+  <a href="#s14">十四、客单价×品类×人群分流</a>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>📣 亚马逊站外推广三波流打法 · 学习报告</h1>
+  <p>来源：《亚马逊站外推广三波流打法.pdf》+ Web Search 补充（xezh 站外×站内联动 / 知无不言站外百科 / 一味君三个排名 / 100个坑）· 2026-12-01</p>
+  <p>核心问题：为什么你的产品做站外提升不了关键词排名？为什么站外推广后排名稳不住？——答案在<strong>投放节奏</strong></p>
+</header>
+
+<section id="s1">
+  <h2>一、三波流的定义与原理（原文核心）</h2>
+  <p>站外推广有三种常见的投放节奏，效果天差地别：</p>
+  <table>
+    <tr><th>流型</th><th>操作方式</th><th>效果</th></tr>
+    <tr><td><strong>一波流</strong></td><td>找服务商或直接找站外资源发帖，一次性发完</td><td>当天可能出几十甚至几百单，链接快速冲上 BSR 排名甚至新品榜第一，但<strong>第二天排名就掉得很快</strong>，且容易被恶搞。99% 没办法提升关键词自然排名</td></tr>
+    <tr><td><strong>间断流</strong></td><td>隔天投放站外（隔天测评 10 单的模式），新品 BSR 排名下降了就隔天投站外维持，通过调整折扣力度提升 CR</td><td>排名一降一升，把 BSR 相对稳定在一个位置。对关键词排名有帮助，效果次之</td></tr>
+    <tr><td><strong>持续流</strong></td><td>每天平均投放（如每天 10 单投 10 天，或每天 5 单投 20 天）</td><td><strong>效果最好</strong>：关键词排名提升很快，关键词自然排名很快上前三页，部分关键词大概率可以上首页</td></tr>
+  </table>
+  <div class="warn">一波流只适合老品清库存，不适合推新品——新品结合站外推广，99% 无法通过一波流提升关键词自然排名。</div>
+
+  <h3>测款案例：100 单的四种安排方式</h3>
+  <p>新品开售拿到 100 单测款数量，四种安排对应不同结果：</p>
+  <table>
+    <tr><th>方式</th><th>对应流型</th><th>结果</th></tr>
+    <tr><td>直接当天测 100 单</td><td>一波流</td><td>BSR 冲得很快但掉得也快，风险非常大</td></tr>
+    <tr><td>隔天隔天测（每天 10 单）</td><td>间断流</td><td>排名一降一升，曲线稳定在一个幅度</td></tr>
+    <tr><td>每天平均测（每天 10 单 × 10 天，或 5 单 × 20 天）</td><td>持续流</td><td>关键词自然排名很快上前三页，部分可上首页</td></tr>
+    <tr><td>每天递增测（1→2→3…15 单/15 天）</td><td>递增式持续流</td><td>访问量和转化率循环渐进，自然排名提升最快</td></tr>
+  </table>
+  <div class="case">原文金句：有一万元，直接吃一顿高级西餐厅，还不如拿一万元来做一个月有营养的伙食费，对促进身体更加有帮助。——这里面其实相当于一个<strong>权重</strong>。</div>
+
+  <h3>底层逻辑：访问量 × 转化率的循环渐进</h3>
+  <p>做链接一定要从<strong>访问量</strong>和<strong>转化率</strong>两个角度出发，要循环渐进地提升访问量和转化率，才可以提升关键词的自然排名。三个排名的传导顺序：</p>
+  <div class="note">
+    <strong>站外出单 → 最先影响 BSR 排名（当天可见）→ BSR 稳步提升 + 转化率 CR 逐渐提升 → 关键词自然排名提升（约 3 天后体现）→ 自然排名与广告排名相互促进</strong><br><br>
+    三个排名的中间是<strong>转化率 CR</strong>——如果转化率不稳定、忽高忽低，链接是推不起来的。站外进来的流量很杂（转化率某天 15%+、某天 5%），所以<strong>新品做站外期间不能开广告</strong>，否则杂乱流量会打乱站内广告的数据。
+  </div>
+</section>
+
+<section id="s2">
+  <h2>二、新品结合站外推广的四个条件与操作细节</h2>
+  <p>通过站外推新品，必须同时满足四个条件（原文）：</p>
+  <ol>
+    <li>新品做站外的期间，<strong>不能开广告</strong>（避免转化率波动打乱广告数据）</li>
+    <li>间断或持续投放站外，大概 <strong>2 周时间、投放约 6 次</strong>（即间断流/持续流节奏）</li>
+    <li>调整站外的折扣力度，把新品的综合转化率提升到 <strong>10% 以上</strong></li>
+    <li>通过站外控单，让新品的<strong>新品排行榜（New Release）排名不能掉出前 50 名</strong></li>
+  </ol>
+  <div class="case">满足这四点，大部分关键词可以上到前三页，甚至首页。新品的自然关键词排名出现之后，记得在前台暂时挂一个 50% 的普通折扣，等到开广告时再关闭。</div>
+  <h3>三种流型的操作参数（原文）</h3>
+  <table>
+    <tr><th>流型</th><th>操作参数</th><th>预期效果</th></tr>
+    <tr><td>间断流</td><td>隔天投放站外，共 6–8 次左右；每次预算约 300 元以内；准备 10 个左右站外服务商资源轮流投放</td><td>BSR 相对稳定在一个位置，用折扣力度调控 CR</td></tr>
+    <tr><td>持续流</td><td>每天投放站外，需要<strong>足够多的站外资源</strong>（储备 200 元/天 × 多个渠道）；控制单量让 BSR 每天缓慢上升</td><td>关键词自然排名上前三页，部分上首页；出单越多 BSR 越高、自然流量带动越明显</td></tr>
+    <tr><td>一波流</td><td>一次性发完所有站外资源</td><td>仅清库存用</td></tr>
+  </table>
+  <h3>效果监控：Keepa 三看</h3>
+  <ul>
+    <li><strong>看 BSR 曲线是否平稳</strong>：Keepa 上 BSR 波动小于 3 位以内的，说明单量节奏控制得好</li>
+    <li><strong>看单量趋势是否循序渐进</strong>：递增的出单节奏最符合算法偏好</li>
+    <li><strong>看 CR 转化率</strong>：站外期间综合转化率要稳定在 10% 以上并逐步提升——CR 与 BSR 双升，链接被推起来的概率极高</li>
+  </ul>
+</section>
+
+<section id="s3">
+  <h2>三、Web Search 补充：站外如何真正"喂"到关键词排名</h2>
+  <p>xezh 专访资深卖家的一篇分析，和三波流高度互补——它回答了"为什么站外不是关键词排名器"：</p>
+  <ul>
+    <li><strong>站外 ≠ 关键词排名器</strong>：纯站外流量直接进商品详情页，绕过站内搜索，主要强化<strong>链接层级信号 + BSR 类目信号</strong>；不会直接把某个词的自然位顶上去</li>
+    <li><strong>想让站外喂到关键词</strong>，必须把站外增量成交转接为站内搜索下的"可归因成交"——即配合站内广告精准承接 3–5 个强相关词</li>
+    <li><strong>最有效模型</strong>：站外造势拉量 → 站内精准承接 3–5 个强相关词 → 逐步扩词 + 保持稳定日销曲线。站外是"放大器"，站内是"定向器 + 保温箱"</li>
+  </ul>
+  <h3>站外 × 站内联动的三阶段落地（对应三波流的进阶版）</h3>
+  <table>
+    <tr><th>阶段</th><th>时间</th><th>动作</th></tr>
+    <tr><td>预热</td><td>T-14 ~ T-1</td><td>KOC 种草积累 10–20 条 UGC；Listing 对齐 3–5 个核心卖点；筛出相关度 >80% 的 3–5 个可打穿关键词</td></tr>
+    <tr><td>点火 + 承接</td><td>D1 ~ D10</td><td>站外脉冲：7–10 天 3 次（每次 48–72h），折扣 15–30%；<strong>站内同步</strong>开 SP 精确/词组只投那 3–5 个词（TOS 加价 80–150%）+ SD 定向头部竞品；保证每词日转化 3–5 单起步；立即否杂词保护学习期</td></tr>
+    <tr><td>爬坡 + 稳态</td><td>D11 ~ D30</td><td>核心词自然位稳定在 1–2 页后扩到 15–20 个长尾词；<strong>站外降频 30–50%</strong>（对应间断流收尾），看自然位能否托住；日销曲线波动控制在 ±20% 内，库存 DOH > 25 天</td></tr>
+  </table>
+  <div class="warn">纯站外打法"火一阵就凉"的四个原因：入口错配（没有站内搜索点击→转化，吃不到词级信号）、流量太杂（自动广告学歪拉低 CTR/CR）、曲线不连续（站外一停销量断崖）、只做折扣不做承接。</div>
+
+  <h3>站外渠道质量分（优先级从高到低）</h3>
+  <table>
+    <tr><th>档位</th><th>渠道</th><th>用途</th></tr>
+    <tr><td>A 档（强意图）</td><td>私域社群（老客/邮件/WhatsApp/Telegram）、垂直测评媒体、垂直达人</td><td>打排名阶段的主力</td></tr>
+    <tr><td>B 档（中等意图）</td><td>品牌旗舰店落地页 + Amazon Attribution 追踪、搜索型站外广告</td><td>合规追踪会话与 CVR</td></tr>
+    <tr><td>C 档（泛流量）</td><td>低质 Coupon 群、羊毛群、泛娱乐流量</td><td>只用于清库存，<strong>不打排名</strong></td></tr>
+  </table>
+</section>
+
+<section id="s4">
+  <h2>四、折扣策略与实操细节（站外百科 + 100 个坑）</h2>
+  <h3>1. 折扣力度</h3>
+  <ul>
+    <li>主流投放折扣为 <strong>40–60% off</strong>；站外买家核心诉求是"贪便宜"，仅 10–30% off 往往无效，还会引入低转化流量拉低链接整体转化率</li>
+    <li>折扣要在原价基础上设置——<strong>先提价再大折扣</strong>（提价超 20% 再打 80% off）会被红人视为 tricky 链接拒绝转发，消费者也不买账</li>
+    <li>亚马逊对超过 80% off 的促销敏感，可能判定"操纵销量排名"；新店铺新品不要一上来就 90% off——从 60% off 起步逐步测试</li>
+  </ul>
+  <h3>2. 渠道筛选（Facebook 群组为例）</h3>
+  <table>
+    <tr><th>维度</th><th>标准</th></tr>
+    <tr><td>粉丝数量</td><td>至少 3000+；低于 3000 的群每帖阅读量一般不超 500</td></tr>
+    <tr><td>互动量</td><td>1 万粉的群，最近一周 deal 帖互动应超 30 次；<strong>高互动小群往往比低互动大群性价比高</strong></td></tr>
+    <tr><td>每天发帖量</td><td>20–50 帖/天最合适；超 80 帖或低于 5 帖、或允许成员随意发帖的群不建议合作</td></tr>
+    <tr><td>精准度</td><td>按母婴/美妆/宠物等人群分群精准投放；近期已投放过同类产品的群要换</td></tr>
+  </table>
+  <h3>3. 执行细节</h3>
+  <ul>
+    <li>同一产品连续投放要间隔约一周，<strong>连续做站外容易越做越差</strong>（与三波流的"隔天"节奏一致）</li>
+    <li>每个红人/渠道单独给独立折扣码，便于监测各自出单情况；code 生效时间要覆盖完整投放周期</li>
+    <li>设置社媒折扣码前<strong>关闭站内 Coupon</strong>，防止折扣叠加（50% code + 10% coupon = 60% off）导致亏损甚至 0 元购</li>
+    <li>停止投放后及时关闭折扣码，避免自然流量买家继续用码造成持续亏损</li>
+    <li>只用官方合规跳转（PDP/品牌店）+ Amazon Attribution；<strong>禁用</strong>二步链接/Super URL/寻宝链接等违规形式</li>
+    <li>站外爆发期通常只有 3–5 天，停止后须用站内广告（低预算高竞价）+ Coupon（10–20%）做 5–7 天承接维稳</li>
+  </ul>
+  <div class="case">某服务商"连续两晚推送法"：第一晚用选贴渠道 + 付费渠道，效果不好第二晚把预算转投更多付费渠道——比当天一次性推完的效果更好，本质上就是把"一波流"改成了小型"间断流"。</div>
+</section>
+
+<section id="s5">
+  <h2>五、不同阶段的站外策略速查</h2>
+  <table>
+    <tr><th>阶段</th><th>站外策略</th><th>目标</th></tr>
+    <tr><td>新品冷启动</td><td>5–7 天间断流（隔天 1 次，共 4–6 次），配合邀评稀释留评率</td><td>激活链接、加速收录、积累首批评论</td></tr>
+    <tr><td>成长期</td><td>持续流 15–20 天匀速出单 + 站内精准词承接</td><td>稳步提升 BSR，扩大自然流量优势</td></tr>
+    <tr><td>旺季卡位</td><td>大促前 3–4 周开始放量，提前拉高 BSR 锁定权重</td><td>旺季优先承接免费流量，规避大促流量截胡</td></tr>
+    <tr><td>瓶颈期老品</td><td>站外拉 BSR（前提：Listing 质量分优于竞品）</td><td>突破站内广告打不动的排名瓶颈</td></tr>
+    <tr><td>清库存/断货重推</td><td>一波流大折扣即可</td><td>快速回笼资金；断货重推时配合站内广告恢复排名</td></tr>
+  </table>
+  <div class="warn">上升期链接（BSR 快速上升、自然单占比增加中）不要做站外——站外流量不精准 + 大折扣会拉低整体转化率，打断上升趋势。站外期间守住红线：总体转化率必须高于做站外之前。</div>
+</section>
+
+<section id="s6">
+  <h2>六、补充证据：案例、渠道明细与执行数据（Web Search）</h2>
+
+  <h3>1. 真实新品案例：站外 20 天从 0 到 187 单（一味君）</h3>
+  <div class="case">美国站新品链接 7 月 14 日上架，截至 8 月 2 日（20 天）共出单 <strong>187 单</strong>（含 30 单测评）。8 月 2 日当天出 15 单，其中站外 11 单、自然 4 单。此时用关键词工具监测：很多长尾词已在第二页/第一页，产品精准出单的大词中词基本在第三页/第二页。随即执行调整：<strong>把 code 70% 改成 code 50% + coupon 20%</strong>，继续投放 10 天站外——用"折扣结构调整"维持转化率，同时降低单位亏损。</div>
+
+  <h3>2. Deal 站逐个拆解（含价格与门槛）</h3>
+  <table>
+    <tr><th>Deal 站</th><th>门槛/价格</th><th>特点与适用</th></tr>
+    <tr><td>Slickdeals</td><td>店铺 Feedback 需 1000+</td><td>美国最大 Deal 站，上帖爆单概率大，门槛极高</td></tr>
+    <tr><td>Dealnews</td><td>服务商报价 $170–200，自联约 $150/个</td><td>全类目通用、给钱就能上帖、效果稳定，<strong>大部分卖家的首选</strong></td></tr>
+    <tr><td>Techbargains</td><td>$100–110</td><td>3C/居家类目受众对口</td></tr>
+    <tr><td>Bensbargains</td><td>$130–140</td><td>男性用户占 9 成，产品对口效果不错</td></tr>
+    <tr><td>Kinja / CNET</td><td>极难上帖</td><td>"Deal 站之王"，上帖即爆单、库存清空级别，几十个提交仅侥幸上一个</td></tr>
+    <tr><td>Woot</td><td>亚马逊官方 Deal 站</td><td>上帖后购物车被拿走（类似站内 BD）；可白帽报<strong>超长多轮 BD</strong>，会员日/黑五提前占位；头部大卖用"Woot BD + 高权重广告账户"推链接权重</td></tr>
+  </table>
+  <p>European 站更便宜：德国 mydealz / mein-deal、英国 hotukdeals / latestdeals、法国 Dealabs、西班牙 chollometro 等，可直接联系网站编辑（参考 dealshuo.com 博客），不必找中介。</p>
+
+  <h3>3. FB 群组的受众画像与性价比群组</h3>
+  <div class="note">👥 FB Deal 群组粉丝构成：<strong>约 95% 女性 + 5% 男性</strong>，年龄 22–55 岁的家庭女性。易爆单品类：家居常用（厨具/装饰/床品）、女性用品（女装/美妆/饰品）、儿童类（玩具/母婴）、家庭工具、节日品、新奇特产品。不好出单：配件类、FBM、成人用品、过季品、站外泛滥品（假发/筋膜枪/蓝牙手表）。</div>
+  <div class="case">性价比群组实例（2022 年数据，仅供参考逻辑）：Ama-zing（341K 粉，¥9.99）、Dealcatcher（121K 粉，¥45，可同步发其自有 Deal 站）、Crazy 1+2（合计 831K 粉，¥19）、Kidscrap（3 群共 150K 粉，¥25，适合玩具儿童品，对评星要求低）。</div>
+
+  <h3>4. 折扣码与链接的执行细节（100 个坑精选）</h3>
+  <ul>
+    <li><strong>折扣叠加 0 元购</strong>：社媒折扣 + 站内 Coupon + 会员折扣 + 秒杀可能叠加成 0 元清空库存——创建社媒 code 前先关闭站内 Coupon，并设置"不叠加"；已出事可联系付费经理 24 小时内取消</li>
+    <li><strong>锁库存 + 限购</strong>：code 未设每买家兑换上限、未提前锁库存，会被脚本一次撸走上百单且无法取消</li>
+    <li><strong>买家号测试</strong>：code 后台设置成功 ≠ 前台可用——正式发放前用买家路径完整测试一次（链接/折扣/变体/叠加）</li>
+    <li><strong>变体单独规划折扣</strong>：选成本低的变体做站外引流款单独设高折扣码，其余变体正常价，避免全线亏损</li>
+    <li><strong>提价超 30% 会被拒帖</strong>：群主和 Deal 编辑会查 Keepa 历史价格，历史高价链接拒发；即使发出，买家查到历史低价也会觉得不真诚</li>
+    <li><strong>链接类型三选一</strong>：①品牌引流计划归因链接（带 maas=maas，返约 10% 佣金）②普通 ASIN 链接（会被红人转成联盟链接，只能靠折扣码看出单）③社媒促销链接（/promocode/，品牌备案商品可用，后台直接看出单量）</li>
+    <li><strong>订单分账</strong>：后台查看订单时要区分"站外折扣订单"和"站内自然订单"，否则算不清站外 ROI</li>
+  </ul>
+
+  <h3>5. 大卖案例与进阶渠道</h3>
+  <div class="case"><strong>Anker 站外引流策略</strong>（雨果网拆解 Anker Nano 充电插头 2019–2020 推广）：保守估计整个营销流程花费约 <strong>100 万美元</strong>——站外 Deal（北美 SD/DN、欧洲 Pepper）、FB 群组、Telegram、VK 社群多渠道组合，配合关键词搜索下单冲排名。结论：头部大卖的"自然排名"背后是巨额站外预算，不是躺赢。</div>
+  <div class="case"><strong>2026 假睫毛旺季案例</strong>（AMZ123/BYKOL）：美妆个护类目美区站，50% OFF 合规折扣 + 7 天站外矩阵放量 → 超额完成 300+ 单（完成率 150%），BSR 冲进小类 <strong>Top 50</strong>，自然流量环比上涨 <strong>87%</strong>。原理：亚马逊算法核心考核的不是单日总单量，而是<strong>短期销售增速与订单增长斜率</strong>——站外能在 5–15 天形成密集增量，触发算法加权。</div>
+  <ul>
+    <li><strong>TikTok 引流（2026）</strong>：#amazonfinds 标签浏览量已达 271 亿；用 Creator Connections + 垂直达人矩阵（20–50 个中腰部比赌一个大号稳），给达人"转换素材 + 关键词话术"，内容场景与站内要打的 3–5 个核心词一致</li>
+    <li><strong>WOOT 连续 BD</strong>（与预算报告 J3 呼应）：办公类目老品大类 1700 → 200，87% 广告预算集中在验证过的强子体，广告占比从 40–50% 降到 10–20%</li>
+    <li><strong>品牌引流奖励</strong>：配置 Amazon Attribution 标签后达标站外订单返约 10%——等于站外流量打折，与联盟佣金二选一</li>
+  </ul>
+
+  <h3>6. 补充决策清单（投放前自查）</h3>
+  <div class="warn">
+    <ul>
+      <li>□ 算清保本价（FBA+佣金+成本+头程+仓储+广告+发帖费全计入），利润率 &lt;10% 基本白干</li>
+      <li>□ 评分 ≥4.3（低于 3.5 群主拒发）、首页无差评、有购物车</li>
+      <li>□ 折扣 50%+ 起步（黄金区间 50–70% off），提价不超过原价 20–30%</li>
+      <li>□ 先用 1–2 个小群测试出单反应，再放大预算</li>
+      <li>□ 折扣码：设兑换上限、锁库存、覆盖完整投放周期、买家号实测、区分订单类型</li>
+      <li>□ 站外期间不打广告（新品）；结束后 5–7 天用广告 + Coupon 承接维稳</li>
+      <li>□ 选持续流/间断流节奏，拒绝一波流（清库存除外）；同步用 Keepa 盯 BSR 波动与 CR</li>
+    </ul>
+  </div>
+</section>
+
+<section id="s7">
+  <h2>七、第二轮补充：红人体系 · 官方工具 · 渠道组合</h2>
+
+  <h3>1. Creator Connections（CC）：官方红人平台的实操规则</h3>
+  <ul>
+    <li><strong>基础规则</strong>：佣金比例 ≥10%、活动预算 ≥$5000；CPS 模式（红人带来实际成交才付费），试错成本极低</li>
+    <li><strong>活动命名技巧</strong>：包含"品牌+产品核心词+佣金比例"（如 <code>Travelambo Wallet 15%</code>），让红人一眼看到收益点</li>
+    <li><strong>限制</strong>：活动提交后 24 小时内可编辑/取消，超时只能延长时间或加预算——<strong>先存草稿检查 3 遍再提交</strong>；不能主动建联创作者，靠有吸引力的活动详情等红人报名</li>
+    <li><strong>红线</strong>：CC 合作的红人不可要求在产品详情页留评；佣金不能与 Amazon Tag/Attribution 混用重复</li>
+    <li><strong>数据工具</strong>：CC 后台可看每个创作者的点击量、订单量和收入——把高潜力红人沉淀为长期合作伙伴</li>
+  </ul>
+
+  <h3>2. 红人矩阵"三层爆破法"（比单找大 V 更稳）</h3>
+  <table>
+    <tr><th>层级</th><th>红人类型</th><th>作用</th></tr>
+    <tr><td>认知层</td><td>中腰部红人（5–50 万粉）</td><td>围绕核心卖点制造话题，触达泛目标人群</td></tr>
+    <tr><td>信任层</td><td>垂类 KOC（5000–5 万粉）</td><td>深度测评内容（如"30 天实测"），建立专业信任</td></tr>
+    <tr><td>转化层</td><td>素人 UGC（&lt;500 粉）</td><td>铺量测评攻占评论区和社媒话题页，制造"全网都在推荐"的热销氛围</td></tr>
+  </table>
+  <div class="case">官方月度红人计划示例（330 人/月）：第一阶段 40 人预热（预算 33%）、持续推广 60 人（50%）、二次传播 30 人（14%）、背书爆点 200 个纳米红人（2%）——总曝光预估 658~895 万。筛选标准：点赞/粉丝比 &lt;2% 直接淘汰；评论区有真实提问（"在哪买？"）比刷出来的空泛赞美更有价值。</div>
+
+  <h3>3. 红人合作的谈判与 Brief 要点</h3>
+  <ul>
+    <li><strong>筛选五维度</strong>：受众匹配度（第三方工具查粉丝画像）、互动质量＞粉丝量、内容调性契合、过往带货全链路数据（点击率-加购率-转化率）、合规记录（会标 #Ad、不用绝对化用语）</li>
+    <li><strong>报价谈判</strong>：预算不足可改合作形式（1 视频加 2 图文 → 1 视频 + 1 直播切片）或用"基础费 + 佣金"模式；预算充足锁定高转化达人时约定效果保障条款（播放量下限、转化目标）</li>
+    <li><strong>长期诱因</strong>：新品首发权、粉丝专属折扣码、年度合作计划递增资源——让优质达人愿意降单次报价</li>
+    <li><strong>Brief 三要素</strong>：我是谁（品牌故事）→ 我能做什么（差异化卖点+获奖）→ 我需要什么（内容形式/频次/话题标签）；邮件主题直接写明佣金比例</li>
+    <li><strong>UGC 授权必须书面确认</strong>：使用渠道、期限、能否二次剪辑，未写明默认不可商用</li>
+  </ul>
+
+  <h3>4. 四种红人合作路径对比（怎么选）</h3>
+  <table>
+    <tr><th>路径</th><th>适合谁</th><th>风险</th></tr>
+    <tr><td>自己邮件开发</td><td>有运营人力、品类垂直</td><td>回复率不稳定，筛选耗时；群发模板不带品类信息回复率极低</td></tr>
+    <tr><td>亚马逊官方机制（CC/Influencer）</td><td>首次尝试、预算有限</td><td>可选红人范围有限</td></tr>
+    <tr><td>第三方平台</td><td>需要规模筛选与批量管理</td><td>平台质量参差，需自行复核</td></tr>
+    <tr><td>服务商代运营</td><td>无专职人力</td><td>费用结构复杂，效果归因不清</td></tr>
+  </table>
+  <div class="warn">判断红人/服务商可信的三条底线：①能提供可验证的受众画像；②接受按效果分段付费（"包出单"承诺大概率是骗子或用刷单达成）；③历史内容与你的品类真实相关（要求提供带日期和链接的案例，给不出即无效背书）。单次测试预算不超过整体推广预算的两成。</div>
+
+  <h3>5. 八大站外渠道效果对比矩阵</h3>
+  <table>
+    <tr><th>渠道</th><th>流量规模</th><th>转化率</th><th>成本</th><th>最佳适用</th></tr>
+    <tr><td>Deal 折扣站</td><td>★★★★★</td><td>3–6%</td><td>中（需折扣让利）</td><td>全品类，尤其低客单价/清仓</td></tr>
+    <tr><td>Facebook 群组</td><td>★★★</td><td>2–5%</td><td>低（$5–50/帖）</td><td>母婴/家居/日用</td></tr>
+    <tr><td>IG/TikTok 红人</td><td>★★★★</td><td>1–4%</td><td>中高（$50–500/帖）</td><td>美妆/服饰/家居/3C</td></tr>
+    <tr><td>YouTube 测评</td><td>★★★</td><td>5–8%</td><td>高（$200–2000）</td><td>3C/工具/户外/高客单</td></tr>
+    <tr><td>亚马逊联盟</td><td>★★★★</td><td>3–6%</td><td>低（佣金制）</td><td>全品类</td></tr>
+    <tr><td>Google Ads</td><td>★★★</td><td>3–8%</td><td>高（CPC 制）</td><td>高客单价/品牌词</td></tr>
+    <tr><td>邮件营销 EDM</td><td>★★</td><td>4–8%</td><td>极低</td><td>复购型/耗材类</td></tr>
+    <tr><td>博客/SEO</td><td>★★</td><td>5–10%</td><td>低（时间成本高）</td><td>常青品类/信息型产品</td></tr>
+  </table>
+  <p><strong>快速决策</strong>：想快速起量 → Deal 站 + FB 群组；想品牌沉淀 → 红人 + YouTube 测评；想低成本长尾 → SEO + 联盟 + EDM；想精准获客 → Google Ads + YouTube。背最重要的一条：站内 CPC 三年涨 42%、ROAS 跌 18%，站外已从可选项变成必修课。</p>
+
+  <h3>6. 分生命周期的渠道组合</h3>
+  <table>
+    <tr><th>阶段</th><th>推荐组合</th><th>目标</th></tr>
+    <tr><td>新品期（0–3 月）</td><td>Deal 站 + FB 群组 + 小红人种草（三波流：间断/持续流）</td><td>破零、积累 Review、卡初期关键词排名</td></tr>
+    <tr><td>成长期</td><td>YouTube 测评 + 联盟营销 + 媒体 PR（每月 5–6 篇，提前 3–6 个月锁定旺季档期）</td><td>放大曝光、冲刺排名</td></tr>
+    <tr><td>成熟期</td><td>SEO 内容 + 联盟 + EDM + 品牌词防御</td><td>构建长期资产、降广告依赖</td></tr>
+    <tr><td>清库存</td><td>一波流大折扣 Deal 站</td><td>快速回笼资金</td></tr>
+  </table>
+  <div class="warn">平时 60%–70% 流量依然来自站内——站外的定位是旺季大促、冲排名等关键时期的放大器（那时站外占比可到 50%+）。PR 内容是厚积薄发：靠 1–2 个网红 1–2 个月看不到效果，要提前 3–6 个月布局。</div>
+
+  <h3>7. 效果追踪四件套（补充 J3/AMC 之外的站外归因）</h3>
+  <ol>
+    <li><strong>Code 使用情况</strong>：每个红人/渠道独立折扣码，分开核算</li>
+    <li><strong>Amazon Attribution</strong>：官方归因工具，追踪站外点击→加购→转化；配合 Brand Referral Bonus 达标订单返约 10%</li>
+    <li><strong>联盟订单数据</strong>：联盟客提供（注意 24 小时 Cookie + 90 天购物车规则）</li>
+    <li><strong>品牌分析</strong>：红人帖子上线后站内流量变化、产品排名变化、品牌词搜索量变化</li>
+  </ol>
+</section>
+
+<section id="s8">
+  <h2>🔧 八、专题：TikTok 送样测评 × 品牌引流奖励计划（BRB）</h2>
+
+  <h3>1. 为什么这两件事必须组合着做（我的思考）</h3>
+  <p>TikTok 送样测评和品牌引流奖励计划（Brand Referral Bonus，BRB）单独看各缺一环：<strong>送样解决内容和信任，但效果不可见；BRB 解决归因和返佣，但前提是流量必须带标签。</strong>组合起来的完整逻辑：</p>
+  <table>
+    <tr><th>环节</th><th>TikTok 送样测评</th><th>品牌引流奖励计划（BRB）</th></tr>
+    <tr><td>解决什么</td><td>内容生产 + 达人背书 + 触达精准人群</td><td>流量归因 + 平均 10% 佣金返还</td></tr>
+    <tr><td>短板</td><td>转化大多发生在亚马逊而非 TikTok，纯看播放量算不清 ROI</td><td>必须用 Attribution 标签追踪，否则拿不到奖励</td></tr>
+    <tr><td>组合后</td><td colspan="2">寄样时给每个达人<strong>独立的 Attribution 标签链接</strong> → 视频挂链 → 14 天归因窗口内追踪每条视频的真实亚马逊成交 → 月度按标签复盘达人 ROI → 达标销售拿回平均 10% 奖励</td></tr>
+  </table>
+  <div class="case"><strong>关键认知：TikTok 的真实贡献被严重低估。</strong>Nordic Naturals 官方案例——TikTok 引流后大部分增量购买发生在亚马逊（而非跳转的 DTC 站），Geo Lift 测试显示标准归因模型<strong>低估了 98%</strong> 的真实贡献，iROAS 达 1.94×，34.7% 增量订单来自品牌新客。结论：不挂 Attribution 标签的达人投放，等于放弃了对一半以上效果的可视化。</div>
+
+  <h3>2. BRB 规则速查（2026 版）</h3>
+  <table>
+    <tr><th>项目</th><th>规则</th></tr>
+    <tr><td>奖励比例</td><td>平均 <strong>10%</strong>（多数类目 10%；服装 11%；消费电子仅 5%）；上限不超过该笔交易的推荐佣金</td></tr>
+    <tr><td>形式</td><td><strong>不是现金</strong>——是抵扣未来推荐佣金的 credit；销售发生约 <strong>2 个月后</strong>全额到账（7 月的销售 9 月入账）</td></tr>
+    <tr><td>归因范围</td><td>点击标签后 <strong>14 天内</strong>购买该品牌<strong>任何商品</strong>都算（不只广告里的那个 ASIN）；取消/退货扣除</td></tr>
+    <tr><td>资格</td><td>美国站专业卖家 + 品牌备案（品牌代表身份）+ 注册 BRB + Ads 账户创建 Attribution 标签；站内广告（SP/SB/SD）的流量<strong>不算</strong></td></tr>
+    <tr><td>互斥</td><td>同一流量不能同时拿 BRB 和亚马逊联盟佣金——给达人送样用 Attribution 链接 + 固定费；纯联盟分成合作则归达人拿佣金</td></tr>
+  </table>
+  <div class="warn">常见错误：以为 10% 是每个产品的固定值（实为平均值）；把奖励当现金记账；一个标签用在多个广告上（每个广告/链接/按钮都应独立建标签，否则无法分辨哪条视频带货）；忽略退货会扣减奖励。</div>
+
+  <h3>3. 送样测评的执行模型与测算</h3>
+  <ul>
+    <li><strong>规模是硬道理</strong>：Intentwise 观点——TikTok 打法要的是<strong>几十个创作者</strong>而不是几个；经验数据是寄出的样品中约 <strong>1/300</strong> 可能产生一条爆款视频，而一条爆款就足以覆盖全部样品成本</li>
+    <li><strong>经济账</strong>：Levanta 研究显示，<strong>$9 的联盟佣金花费对应 $150 的客户 LTV</strong>——达人转化的客户生命周期价值和复购率都更高，所以样品支出要按 LTV 而不是单笔订单衡量</li>
+    <li><strong>平台路径</strong>：优先用官方机制（Creator Connections / TikTok Creator Marketplace）送样，可拿到平台内部报告（每个达人带来的购买和 ROAS）；再对表现好的达人追加固定费合作</li>
+    <li><strong>执行节奏</strong>：每条视频独立 Attribution 标签 → 应用标签 2 天后确认引流效果 → 每周检查优化 → 对"高播放高点击低转化"的视频回看主图/价格/评价</li>
+  </ul>
+
+  <h3>4. 实证案例</h3>
+  <div class="case"><strong>Nordic Naturals（美国站，保健品类）</strong>：TikTok Web Traffic 广告 + Geo Lift 增量测试——iROAS 1.94×、标准归因低估 98% 贡献、34.7% 增量订单来自品牌新客。证明了"发现发生在 TikTok、购买发生在亚马逊"的跨平台链路真实存在且可量化。</div>
+  <div class="case"><strong>Baseus（Prime Day 期间）</strong>：不走站内秒杀内卷，用 TikTok 广告 + Instant Pages 引流 Amazon Listing——转化率 <strong>+60%</strong>、ROAS <strong>5×</strong>。验证了旺季用站外提前卡位、避开站内流量溢价的思路。</div>
+  <div class="case"><strong>TikTok 网红单日 1 万单案例</strong>：网红账号主页挂 Linktree 集合页 → 视频引导"link in my bio" → 联盟分佣页面 → 亚马逊详情页。卖家的做法：寄样品 + 平台建联红人，让红人自主转发——"种草视频让他们平时每小时多卖 5000–10000 美金，周末共 20 万美金"。</div>
+
+  <h3>5. 组合打法落地 SOP</h3>
+  <div class="note">
+    <ol>
+      <li><strong>注册前置</strong>：确认品牌备案 + 品牌代表身份，Seller Central 注册 BRB，Ads 账户开通 Attribution</li>
+      <li><strong>建标签矩阵</strong>：每个达人/每条视频独立 Attribution 标签，指向商品详情页（单品转化）或品牌旗舰店（多品连带）</li>
+      <li><strong>批量送样</strong>：优先垂类 KOC（5000–5 万粉），寄样时附卖点手册 + 带标签的专属链接 + 佣金安排（CC 或固定费）</li>
+      <li><strong>追踪复盘</strong>：2 天确认标签生效 → 每周看各标签的点击/加购/转化 → 区分"高播放低转化"与"低播放高转化"内容，调整寄样方向</li>
+      <li><strong>收割放大</strong>：把跑出效果的达人沉淀为长期合作（递增佣金/年度计划）；优质 UGC 取得授权后复用到 Listing 和 SP 广告</li>
+      <li><strong>财务口径</strong>：BRB 是 2 个月后到账的 credit——做 ROI 测算时把"预计奖励"单列，别和当月现金流混算</li>
+    </ol>
+  </div>
+  <div class="warn">两个边界提醒：①BRB 目前仅美国站（欧洲站可用 Attribution 衡量但无奖励）；②达人若同时是亚马逊联盟成员，同一笔流量的联盟佣金与 BRB 互斥——谈合作时提前约定归因方式，别事后打架。</div>
+</section>
+
+<section id="s9">
+  <h2>🌐 九、基于 Attribution 的站外渠道全景与联盟营销 3.0</h2>
+
+  <h3>1. 六类可归因的站外渠道全景（都能挂 Attribution 标签）</h3>
+  <table>
+    <tr><th>类别</th><th>特点</th><th>代表</th></tr>
+    <tr><td>Deal 类</td><td>强导购性，适合促销、清库存</td><td>Slickdeals、Dealnews、Dealmoon、Reddit deal subreddit、FB Deal 群组</td></tr>
+    <tr><td>网红评测类</td><td>带货同时提升品牌力</td><td>YouTube、Instagram、TikTok 红人</td></tr>
+    <tr><td>媒体评测类</td><td>品牌背书、信任度强，挑产品</td><td>CNET、The Verge、TechRadar、PCMag（月流量 2100 万）；top 媒体的 Deal 板块带货能力极强但要求高</td></tr>
+    <tr><td>亚马逊联盟</td><td>佣金由亚马逊支付，24h Cookie</td><td>博客主、网红、Deal 站多已加入联盟</td></tr>
+    <tr><td>Google/FB 买量</td><td>直接投放引流</td><td>Google 投品牌词和产品词，FB 按兴趣定向</td></tr>
+    <tr><td>私域流量</td><td>品牌自有种子用户</td><td>FB Page/Group 粉丝、EDM 订阅者、WhatsApp/Telegram</td></tr>
+  </table>
+
+  <h3>2. 联盟营销进化史：从薅羊毛到 3.0 平台化</h3>
+  <table>
+    <tr><th>版本</th><th>形态</th><th>说明</th></tr>
+    <tr><td>1.0</td><td>自投 Attribution 链接</td><td>直接开 Google/FB 广告投归因链接，ROI 算得过来就"薅 BRB 羊毛"</td></tr>
+    <tr><td>2.0</td><td>Creator Connections</td><td>亚马逊把部分联盟权限下放给卖家（CPS 结算），但被动等红人报名、无法主动建联</td></tr>
+    <tr><td>3.0</td><td><strong>第三方联盟平台</strong>（Levanta、Archer、Partnerboost）</td><td>撮合联盟媒体与亚马逊卖家，以 BRB 高佣金为基础让流量向主动做站外的卖家集中；整合寄样、归因、佣金自动结算</td></tr>
+  </table>
+  <div class="case"><strong>Hisense 案例</strong>：用 Levanta 5 个月建立数百个直接联盟关系（80%+ 合作方产生点击），联盟收入增长 <strong>166%</strong>、整体 ROAS <strong>12×</strong>、85% 订单来自品牌新客。原话："从有限的媒体伙伴扩展到产品评测站、媒体买手、Deal 站和社交红人的多元网络——对电视这类高客单产品，多元可信的媒体网络帮消费者建立信心、促成最终转化。"</div>
+  <div class="case"><strong>JLab 案例</strong>：12 个月联盟销售 3 倍年增长；36.4 万点击、64% 的亚马逊归因销售来自联盟渠道；<strong>BRB 收入达到平台费的 3 倍</strong>——用 BRB 的稳定收益激励创作者持续发帖、测试更多 SKU、覆盖 Prime Day/返校季等节点。</div>
+  <div class="case"><strong>REVO 案例</strong>：数月内 $100 万+销售，<strong>96% 创作者驱动销售来自品牌新客</strong>——把寄样自动化、创作者入驻、效果追踪全部集中在一个系统，用 New-to-Brand 报告衡量真实的获客增量。</div>
+
+  <h3>3. 联盟媒体资源类型与出单主力</h3>
+  <table>
+    <tr><th>类型</th><th>出单能力</th><th>说明</th></tr>
+    <tr><td>Deal 网站</td><td>★★★★★ 出单主力</td><td>单品促销逻辑天然匹配亚马逊；SD 编辑贴基础费 $200，成 POP 加 $500，上首页 $800</td></tr>
+    <tr><td>编辑推荐/Gift Guide</td><td>★★★★</td><td>Listing 排名靠前 + 评论数据充足的成熟品牌易被植入 "best of/gift guide" 导购文</td></tr>
+    <tr><td>返利网（Cashback）</td><td>欧美主力但难起量</td><td>整站维度推广，单店铺拆单归因复杂</td></tr>
+    <tr><td>Coupon 站/比价网</td><td>占比小</td><td>需要 Product Feed 和丰富 SKU</td></tr>
+  </table>
+  <p>联盟客最看重的指标是 <strong>EPC</strong>（每点击收益）——品牌力、佣金、客单价、转化率决定他们推不推你。产品 Listing 排名、评论数、评分不够时，联盟开发难度大。</p>
+
+  <h3>4. Attribution 的进阶用法（官方数据）</h3>
+  <ul>
+    <li><strong>品牌光环（Brand Halo）指标</strong>：每个转化指标分两版——"推广商品转化量"和"总转化量"（含同品牌其他商品）。站外广告为一个 ASIN 引流，14 天内该品牌其他 ASIN 的购买同样计入——这就是 BRB 也能返佣的原因</li>
+    <li><strong>官方数据</strong>：使用 Attribution 优化站外媒体的广告主，品牌新客销售额平均增长 <strong>18%</strong>（93 位广告主调研）</li>
+    <li><strong>批量建标签</strong>：Google 搜索广告支持 10 万关键词、FB/IG 支持单文件 8500 个广告的批量上传</li>
+    <li><strong>再营销联动</strong>：可对"最近 30 天从站外广告引流到亚马逊的受众"在 DSP 中再营销——站外拉新 + 站内收尾的组合拳</li>
+    <li><strong>数据差异预期</strong>：Attribution 与出版商流量数据有 10–20% 差异（计数方法不同）；品牌名搜索后购买的转化它也看不见——把它当"下限"而非全貌</li>
+  </ul>
+
+  <h3>5. 补充思路：评论飞轮与素材复用</h3>
+  <div class="case"><strong>评论数据</strong>：Northwestern 大学 Spiegel 研究中心——展示评论后转化率迅速上升，"有 5 条评论"的购买概率比"无评论"高 270%，高价品受评论影响更大（+380%）；99.75% 的线上购物者会看评论。站外红人内容不止种草，还带来真实评论这一长期转化资产。</div>
+  <ul>
+    <li><strong>素材复用闭环</strong>：红人长评/短视频 → A+、Brand Story、店铺首页、广告素材；每条内容都上 Attribution 链接统计 Sessions/加购/订单</li>
+    <li><strong>90 天放大节奏</strong>：61–90 天复投头部 20% 红人，上多平台组合包（TikTok+YT+IG/短+长/图文），Deal 站打 1–2 次节日波次，"站外低价 + 站内广告再营销"冲关键词排名与评论量双增长</li>
+    <li><strong>扩张门槛</strong>：ROI（归因 GMV ÷ 投入）+ BRB 返利都达标才扩量——把返利计入真实毛利，避免"表面亏"</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2>🔗 十、第三轮补充：新品站内外协同推广三阶段闭环</h2>
+  <p>来源：《亚马逊新品站内外协同推广实战手册》（头部大卖站外操盘思路 + Amazon 官方公开案例）。核心认知转变：成熟团队不把站外当"单独放单渠道"，而是放进新品上市的完整经营闭环——<strong>先验证，再放大，再收拢</strong>。</p>
+
+  <h3>1. 常见误区：为什么站外做不起来</h3>
+  <div class="warn">
+    <ul>
+      <li>把站外理解成"找几个 Deals 群组 → 发折扣 → 看出了多少单"</li>
+      <li>新品一上架就同时开广告、降价、做站外，最后不知道哪一环出了问题</li>
+      <li>只盯订单，不看站内转化、关键词收录、关联流量和价格带是否被验证</li>
+      <li>第一周效果不好就直接停，或反过来持续烧资源却没有阶段复盘</li>
+    </ul>
+  </div>
+  <p>新品最难的不是"有没有曝光"，而是前期缺数据判断：用户是否愿意点、愿意买、什么价格带最好。三重目标：①快速获得真实订单验证价格/页面/渠道 ②积累关联流量、加快关键词与页面信号沉淀 ③把有效组合沉淀下来，为大促和补量储备资源。</p>
+
+  <h3>2. 上线前：先准备"站外资源包"</h3>
+  <div class="note">
+    <p style="margin:4px 0;"><strong>先统一产品信息</strong>：目标用户与核心购买场景；核心卖点 1–3 个（哪些适合 Deals、哪些适合达人/内容）；常定价、可接受促销价、最低毛利底线；同类产品出单词/否定词/竞品 ASIN；首批库存能承接多少额外订单。</p>
+    <table style="margin:8px 0;">
+      <tr><th>资源类型</th><th>提前准备什么</th><th>主要用途</th></tr>
+      <tr><td>Deals / FB 群组</td><td>渠道名单、门槛、费用、折扣要求</td><td>短期订单测试</td></tr>
+      <tr><td>KOL / KOC</td><td>达人池、类目匹配、佣金区间</td><td>内容 + 佣金转化</td></tr>
+      <tr><td>PR / 媒体</td><td>媒体名单、Pitch 角度、样品计划</td><td>品牌搜索与信任</td></tr>
+      <tr><td>社媒</td><td>UGC 素材、首发帖、Giveaway 方案</td><td>种草与预热</td></tr>
+      <tr><td>联盟</td><td>佣金比例、归因链接、合作名单</td><td>持续转化</td></tr>
+      <tr><td>数据</td><td>UTM/归因、订单、转化、资源成本</td><td>复盘与迭代</td></tr>
+    </table>
+  </div>
+
+  <h3>3. 三阶段执行节奏</h3>
+  <table>
+    <tr><th>阶段</th><th>站内</th><th>站外</th></tr>
+    <tr><td>0–7 天<br>（跑明白，不是"爆"）</td><td>FBA 首批入库 + Vine 合规攒评；页面转化未稳前不用大广告流量放大低转化；<strong>提前定义"首周成功线"</strong>（订单量、页面 CVR、站外单均成本、关键词收录数）</td><td>连续 5–7 天安排短期出单型资源，同产品至少测 2–3 类渠道（Deals/FB/佣金达人），每天记录折扣、费用、点击、订单、单均成本——核心任务是找出<strong>有效价格带 + 有效资源组合</strong></td></tr>
+    <tr><td>7–21 天<br>（优化 + 放大）</td><td>拆广告搜索词、查 Listing 是否拖累 CVR，调整后而不是只加预算；销量低于目标可用 Prime 专享折扣/Coupon 重测价格敏感度</td><td>预算只加到已验证资源：保留有效价格带、复投低 CPO 的 Deals/FB；增设社媒专属促销码区分渠道来源；试佣金达人合作 1 周看订单质量</td></tr>
+    <tr><td>21 天+<br>（收拢，回稳态）</td><td>竞品 ASIN 商品投放 + 类目定投扩流量入口；按销量/利润/库存动态调广告与价格；逐步取消短期放量 Code，价格回归正常区间</td><td>停短期出单型资源，预算转向内容、联盟、达人等可持续渠道；三阶段数据沉淀成"专属资源池"，旺季/补量优先调用</td></tr>
+  </table>
+  <div class="case">某中客单家居新品第一周不开大广告：先 3 类站外资源测一周 + 站内只保基础广告 → 发现某价格带下 FB 群组和 Deals 订单成本明显更优 → 调整主图/卖点顺序后再放大（保留 2 类最优资源 + 佣金达人）→ 最后停低效 Deals、价格回归、用商品投放和自然流量接住销量。值得学的不是"用了哪个群"，而是<strong>每一阶段都有明确目标，每次调整都来自上一阶段的数据</strong>。</div>
+
+  <h3>4. 折扣怎么调：三段式价格实验</h3>
+  <table>
+    <tr><th>阶段</th><th>促销思路</th><th>观察指标</th><th>下一步</th></tr>
+    <tr><td>0–7 天</td><td>有竞争力的首发优惠</td><td>订单 / CVR / 单均成本</td><td>找有效价格带</td></tr>
+    <tr><td>7–21 天</td><td>根据首周结果微调</td><td>广告转化 / 站外转化</td><td>放大有效组合</td></tr>
+    <tr><td>21 天+</td><td>逐步减少折扣</td><td>自然订单 / 利润 / 排名稳定性</td><td>回归常规价盘</td></tr>
+  </table>
+  <div class="warn">30%、40%、50% 不是标准答案。要结合类目折扣习惯、毛利、竞品价格、Review 基础和渠道门槛确定可测试区间。合规提醒：评价积累只用 Vine 等平台允许方式，站外订单应基于真实购买意愿，不用返现/补偿/诱导换取 Review。</div>
+
+  <h3>5. 官方公开案例：站外导流的结构价值</h3>
+  <table>
+    <tr><th>品牌</th><th>做法</th><th>数据</th></tr>
+    <tr><td>Honest Paws</td><td>把 75–80% 外部营销流量导向 Amazon，用 Attribution 持续 A/B 测试</td><td>部分外部链接转化率约 12%，单链接 $1.2–1.5 万销售额；新客占比 97%；S&S 订阅量提升约 3 倍</td></tr>
+    <tr><td>Lumineux</td><td>Attribution + Brand Referral Bonus 把社媒/邮件/SMS/播客导向 Amazon</td><td>CTA 指向 Amazon 的点击率是官网的 4 倍，Amazon 页面转化率是官网 4–5 倍；搜索排名提升约 3 万位次；一次 DOTD 约 $210 万（$100 万可追踪）</td></tr>
+    <tr><td>MCoBeauty</td><td>英国新品：开放互联网流量 + Attribution + SP 站内承接协同</td><td>9 个月约 £50 万收入；7 个细分 BSR Top50（3 个 Top10）；品牌搜索零基线 +185%；新客达成原计划 213%</td></tr>
+  </table>
+  <p>值得学的结构：外部多渠道导流 → Amazon 高转化承接 → Attribution 追踪 → 根据结果继续分配预算。归因口径：<strong>Amazon Attribution 当前为 14 天 Last-touch</strong>——不同渠道必须建独立标签/链接。</p>
+
+  <h3>6. 放大还是停止：判断模型与执行表</h3>
+  <table>
+    <tr><th>可以继续放大</th><th>应该减量或暂停</th></tr>
+    <tr><td>站外订单稳定、单均成本可接受；Listing CVR 没有因流量增加而下降；关键词收录/自然流量/关联流量改善；库存利润履约可承接；站外结束后仍留下自然订单</td><td>订单必须依赖越来越深的折扣才能维持；站外流量增加但 CVR 持续偏低；订单成本明显高于可接受区间；资源投出去关键词/自然流量没变化；库存或利润无法承受</td></tr>
+  </table>
+  <div class="note"><strong>5 步数据追踪</strong>：①建基线（上线前记录 CVR/BSR/自然单/核心词）→ ②分渠道独立归因（点击/DPV/加购/订单）→ ③看承接（CVR/退货/Review 反馈）→ ④再放大（预算只加到有效来源，看 CPO/ROAS/新客）→ ⑤看留存（停短期折扣后观察自然单/BSR/搜索）。<strong>8 个核心数据</strong>：站外订单、单均获客成本、Listing CVR、广告 CTR/CVR、关键词收录、关联流量、BSR 趋势、自然订单占比。</div>
+  <div class="note"><strong>执行表</strong>：上线前（资源齐备率，T-7）→ 0–7 天（验证页面与价格，D3/D7 复盘）→ 7–21 天（保留有效资源，D14/D21 复盘）→ 21 天+（退出短期依赖，每周复盘）。投放记录字段：日期/渠道/ASIN/常规价/活动价/折扣/费用/曝光/点击/订单/单均成本/ROI/BSR 前后/Listing CVR 变化/是否值得复投。</div>
+</section>
+
+<section id="s11">
+  <h2>🗂️ 十一、Deals 放量实战资源库：48 渠道 + 提报 SOP + 复盘框架</h2>
+  <p>来源：《亚马逊站外 Deals 放量实战资源库》（头部大卖站外负责人整理）。核心结论：<strong>Deals 不是"发个折扣帖"，而是一套站内外协同的放量工具</strong>——真正有价值的不是名单，而是知道什么产品、什么阶段、用什么渠道、以什么节奏打出去。</p>
+
+  <h3>1. 渠道角色四分法（资源地图）</h3>
+  <table>
+    <tr><th>角色</th><th>代表渠道</th><th>适用</th></tr>
+    <tr><td>A 大流量爆发型</td><td>Slickdeals / Kinja / Hip2Save</td><td>成熟 Listing、大促集中放量、库存充足</td></tr>
+    <tr><td>B 垂直品类型</td><td>TechBargains / FreeStuffFinder / ShopSale</td><td>流量未必最大，人群匹配时转化更值得测</td></tr>
+    <tr><td>C 低门槛测试型</td><td>Vipon / 1Sale / 部分 FB 群组</td><td>新品先测 Deal Price、页面 CVR 和用户反馈</td></tr>
+    <tr><td>D PR/信任资产型</td><td>CNET / Yahoo News / TheFreebieGuy</td><td>不只当天订单，还有品牌搜索、第三方背书、长期内容资产</td></tr>
+  </table>
+
+  <h3>2. 第一梯队头部渠道（选品严格但放量强）</h3>
+  <table>
+    <tr><th>渠道</th><th>定位</th><th>经验备注</th></tr>
+    <tr><td>Slickdeals（SD）</td><td>头部综合 Deals</td><td>成熟 Listing / 大促 / 库存足；历史 Amazon、Walmart 均出现明显爆单；效果与价格、竞争力、帖子质量强相关</td></tr>
+    <tr><td>Kinja Deals</td><td>编辑选品型</td><td>差异化明显、有传播感的产品；部分情况不依赖深折扣，被编辑选中时性价比很高——重点是"产品值得写"</td></tr>
+    <tr><td>Hip2Save</td><td>头部 Deals</td><td>全品类、成熟 Listing；可送样选品；部分合作看评价基础</td></tr>
+    <tr><td>TheFreebieGuy</td><td>Deals + 评测 + 社媒</td><td>家庭消费、生活方式、可演示产品；站点曝光 + 社媒同步传播，选品严格</td></tr>
+  </table>
+
+  <h3>3. 按品类选渠道（垂直匹配 &gt; 追流量）</h3>
+  <table>
+    <tr><th>品类</th><th>优先关注</th></tr>
+    <tr><td>电子 / 电竞</td><td>TechBargains、Ben's Bargains、Slickdeals、Kinja、Hip2Save（科技人群集中）</td></tr>
+    <tr><td>家居 / 家具</td><td>FreeStuffFinder、ShopSale、Fabulessly Frugal、iHotOffers、I Love to Decorate</td></tr>
+    <tr><td>厨房 / 家庭消费</td><td>FreeStuffFinder、Hip2Save、Deals for Mamas、Heather Rose Blog</td></tr>
+    <tr><td>女性 / 母婴 / Lifestyle</td><td>Deals for Mamas、Fabulessly Frugal、The Mommy Markdown、PEACHY KEEN</td></tr>
+    <tr><td>全品类基础池</td><td>Slickdeals、Kinja、Hip2Save、1Sale、Vipon + 综合 FB 群组</td></tr>
+  </table>
+  <div class="tip">实操：投放前先去渠道里搜 3–5 个近期同类产品，看价格、互动、评论、发布时间和 Deal 深度。没有同品类历史时，不要因为"群大/站大"就下结论。</div>
+
+  <h3>4. 三种场景的渠道组合与节奏</h3>
+  <ul>
+    <li><strong>新品冷启动｜先验证再放大</strong>：先选 3–5 个低门槛、接受新品的 FB 群组或 Deals 网站验证 Deal Price、点击、CVR → 跑得动再进中型和头部 Deals → 同步沉淀 UGC、达人内容和初期评价</li>
+    <li><strong>成熟品冲量｜集中提高销售速度</strong>：前提是星级/Review/转化/库存已稳 → 头部 Deals + 高互动 FB + 站内广告 + Coupon 组合 → 在集中时间窗口拿订单增量，而非零散发帖</li>
+    <li><strong>大促节点｜至少提前两周倒排</strong>：T-14~T-7 确认渠道/价格/库存/Code → T-7~T-3 完成提报、编辑沟通、FB 排期和素材 → T-1~T0 检查优惠叠加、库存、Listing、广告预算 → 上线后按小时盯订单、Session、CVR、BSR 和库存</li>
+  </ul>
+
+  <h3>5. 渠道评分模型：一个 Deal 值不值得投</h3>
+  <table>
+    <tr><th>维度</th><th>观察重点</th><th>建议记录</th></tr>
+    <tr><td>用户规模</td><td>网站流量 / 群组人数</td><td>规模级别</td></tr>
+    <tr><td>活跃度</td><td>点赞、评论、发帖频率</td><td>近 10 帖互动中位数</td></tr>
+    <tr><td>品类匹配</td><td>近期是否有同品类 Deal</td><td>同类数量</td></tr>
+    <tr><td>竞品表现</td><td>同类产品互动及价格带</td><td>竞品样本</td></tr>
+    <tr><td>准入门槛</td><td>FBA / Review / 星级 / 选品</td><td>是否满足</td></tr>
+    <tr><td>折扣要求</td><td>30% / 40% / 50% 或更高</td><td>最低可承受价</td></tr>
+    <tr><td>合作成本</td><td>免费 / 送样 / 固定费用</td><td>预算</td></tr>
+    <tr><td>历史效果</td><td>订单、CPO、后续自然单</td><td>自有历史数据库</td></tr>
+  </table>
+
+  <h3>6. 提报 SOP 与上线前检查</h3>
+  <div class="note">
+    <p style="margin:4px 0;"><strong>标准提报卡（Deal Submission Card）</strong>：产品名称、ASIN/SKU、链接、品类、原价、Deal Price、折扣比例、Coupon/Code、起止时间、Rating、Review 数、FBA/FBM、库存、核心卖点 1–3、主图/场景图、是否新品、历史 Deal 效果。</p>
+    <p style="margin:4px 0;"><strong>提报八步</strong>：筛选渠道 → 检查门槛 → 核算 Deal Price 与毛利 → 准备资料卡 → 提交/沟通 → 上线前 QA → 实时监控 → 24H/7 天复盘。</p>
+  </div>
+  <div class="warn"><strong>上线前 7 项检查</strong>：①Deal 价格与提报一致 ②Coupon 正常展示未过期 ③Promotion Code 可用未超限 ④<strong>优惠叠加测试——用真实购物流程验证最终 Checkout 价，避免 Coupon+Code+Prime 折扣叠加导致成交价异常</strong> ⑤FBA 可售库存能承接放量 ⑥Listing 正常、Buy Box 稳定 ⑦广告预算竞价与站内同步。Deals 放量不是站外部门的独立动作——提前明确"站外 Owner + 运营 + 广告 + 库存"联动，异常时分钟级响应。</div>
+
+  <h3>7. 数据复盘：沉淀自己的"产品×渠道×折扣×效果"数据库</h3>
+  <table>
+    <tr><th>指标</th><th>活动前</th><th>活动中/后</th><th>怎么判断</th></tr>
+    <tr><td>订单量</td><td>基线</td><td>24H 订单</td><td>是否达到放量目标</td></tr>
+    <tr><td>BSR</td><td>活动前排名</td><td>峰值 / 24H / 7 天</td><td>是否仅短期改善</td></tr>
+    <tr><td>CVR</td><td>基线 CVR</td><td>活动期间 CVR</td><td>折扣是否真正提升转化</td></tr>
+    <tr><td>自然流量</td><td>基线</td><td>24H / 7 天</td><td>是否有后续承接</td></tr>
+    <tr><td>CPO</td><td>—</td><td>渠道成本 ÷ 订单</td><td>比"发帖费用"更重要</td></tr>
+  </table>
+  <div class="case">四个实战观察：①某产品在 Slickdeals 历史合作 Amazon/Walmart 均爆单——头部 Deals 只适合"能转化 + 库存接得住"的产品；②电竞品在 TechBargains 有出单、家居品却一般——同一渠道对不同品类是两套结果，先看受众再看流量；③家居品在 I Love to Decorate 出过十几单——高垂直高互动的小群可能比"大而泛"更有效；④新品在 PEACHY KEEN 十单以内——中小 Deals 的定位是测试工具，验证价格、转化和人群，不期待一次性爆量。</div>
+  <div class="note"><strong>FB 群组三层管理</strong>：高优先级（Deals for Mamas、Easy Couponing With Theresa、Just Posted、I Love to Decorate——选品严格但历史效果好）/ 中型测试（PEACHY KEEN、Heather Rose Blog、Save and Share——接受新品或 FBA 门槛）/ 低门槛验证（KB's Deals、Amazing Online Deals 等——门槛低先测折扣）。原则：先用低门槛渠道测产品和折扣，再把"跑得动"的产品提交给更严格的高互动群组——<strong>对选品严格的群，能被选中本身就是一种产品/价格信号</strong>。</div>
+  <div class="tip">成熟团队的壁垒不是"我认识 100 个群主"，而是"我知道哪类产品、在什么阶段、用哪个渠道、多少折扣、什么时间打，历史 CPO 和后续自然单大概如何"。</div>
+</section>
+
+<section id="s12">
+  <h2>🧭 十二、站外推广玩法全指南：概念、场景与资源开发体系</h2>
+  <p>来源：《亚马逊站外推广玩法全指南》。定位：站外推广的<strong>系统性入门到实操全流程</strong>——与前文"三波流节奏"互补，本章补齐"渠道怎么找、资源怎么筛、效果怎么救"。</p>
+
+  <h3>1. 两大推广类型与联盟底座</h3>
+  <table>
+    <tr><th>类型</th><th>定位</th><th>优势</th><th>劣势</th></tr>
+    <tr><td>内容营销</td><td>长期种草：KOL 测评、测评网站解析、EDM、垂直论坛</td><td>内容长期保存、红人背书、提升谷歌搜索权重、折扣低利润空间大</td><td>周期长、出单慢，偏品牌建设</td></tr>
+    <tr><td>折扣营销</td><td>短期爆单：折扣码发布到 FB/IG/Deal 网站</td><td>几天内见效，适合快速起量、清库存、新品破零</td><td>依赖折扣，利润薄</td></tr>
+  </table>
+  <div class="case">联盟是站外流量的"核心发动机"：Amazon Associates 以 46.05% 市场份额居全球联盟网络榜首、合作域名 85,367 个、累计超 100 万成员；59% 的消费者购买决策会参考影响者建议——这是红人愿意主动推广的核心动力（佣金）。</div>
+
+  <h3>2. 站外推广的六大应用场景（全生命周期）</h3>
+  <ul>
+    <li><strong>新品上架期</strong>：站内广告 1–2 周仍无单 → 站外折扣获取竞品未覆盖的"差异化流量"，快速卡小类目排名；高折扣买家好评概率更高，配合官方邀评攒初始评价</li>
+    <li><strong>站内活动预热期</strong>：大促前 1–2 周做一轮站外，短期爆单把核心词推上首页 → 活动期间吃高自然排名流量 → 结束后"站外+站内广告+优惠券"稳排名防断崖</li>
+    <li><strong>运营瓶颈期</strong>：Listing 卡排名、广告亏损但质量优于竞品 → 站外"强行拉新"提升链接权重</li>
+    <li><strong>账号安全维护</strong>：站外增加总订单量，<strong>稀释差评率、退货率、投诉率</strong>，降低账号风险</li>
+    <li><strong>生命周期末期</strong>：过季品低价清货回收成本，腾库存和现金流</li>
+    <li><strong>断货补货后</strong>：补货后排名被降 → 站外快速拉单 + 站内广告恢复原有排名</li>
+  </ul>
+
+  <h3>3. 主流 Deal 网站明细（含门槛与价格）</h3>
+  <table>
+    <tr><th>网站</th><th>特点</th><th>适配</th><th>价格与门槛</th></tr>
+    <tr><td>Slickdeals</td><td>美国最大，爆单概率极高</td><td>全品类刚需品</td><td>门槛高（店铺 Feedback ≥1000），上贴难，单次价适中</td></tr>
+    <tr><td>Dealnews</td><td>全类目、无严格折扣要求</td><td>全品类</td><td>价格贵但上贴容易；周五发帖可占周末首页，<strong>支持批量采购（单帖 250，10+ 帖单价 150）</strong></td></tr>
+    <tr><td>Techbargains</td><td>电子垂直、男性受众</td><td>3C、户外、高客单男性品</td><td>价格不贵性价比高，3C 投放最优</td></tr>
+    <tr><td>Bensbargains</td><td>定位类似 Techbargains，流量略逊</td><td>3C、电子配件</td><td>价格较贵，先测 Techbargains 好再加投</td></tr>
+    <tr><td>Hip2Save</td><td>女性受众占 70%（25–44 岁超 50%），月访问 400 万</td><td>女装、美妆、母婴、家居</td><td>女性产品转化率高</td></tr>
+    <tr><td>Woot</td><td><strong>亚马逊官方 Deal 站</strong>，合规性强</td><td>全品类</td><td>价格较高，可报"长期合规 BD"，适合黑五/Prime Day 提前占位</td></tr>
+    <tr><td>1sale / Vipon</td><td>大主图展示 / 测评平台转型、买家精准</td><td>全品类 / 亚马逊专属</td><td>价格适中 / 门槛低，适合中小卖家试水</td></tr>
+  </table>
+  <div class="note"><strong>欧洲站分国渠道</strong>：德国 mydealz（最大）、mein-deal；英国 hotukdeals、latestdeals；法国 Dealabs；西班牙 chollometro；意大利 scontista——价格普遍低于美国。选渠道前用 Similarweb 查流量规模与受众画像（年龄/性别/地域）做匹配。</div>
+
+  <h3>4. 资源开发：FB 群组五步法与渠道拓展</h3>
+  <ol>
+    <li><strong>模糊搜索</strong>：FB 搜"US Code / US Discount / US Deal / AMZ"，申请加入（备注"亚马逊买家"通过率更高）</li>
+    <li><strong>精准筛选</strong>：看近 1 周帖子互动，保留单帖互动超 30 次的群，淘汰零互动和广告刷屏群</li>
+    <li><strong>热帖反查</strong>：发现竞品高互动 Deal 帖 → 复制其折扣码到 FB 搜索 → 找到该帖投放的其他公开群组</li>
+    <li><strong>系统推荐</strong>：加入一定量优质群后 FB 会自动推荐同类群，质量通常更高</li>
+    <li><strong>竞品借鉴</strong>：用竞品品牌名/产品词搜群，产品类目和价格带相似即可直接复用</li>
+  </ol>
+  <div class="note"><strong>Deal 网站编辑直连</strong>：网站底部 Contact Us 找编辑邮箱，找不到用 Email Hunter 插件自动抓取；邮件说明产品、站点、折扣力度、Listing 链接，询价并问审核要求。<strong>Telegram</strong>：telegramchannels.me 搜目标市场关键词（如"Germany Amazon Deal"），筛 #shop/#marketing 标签、成员 ≥1 万、单帖评论 ≥5、近 3 天有更新的频道，联系管理员谈价。</div>
+
+  <h3>5. 优质资源筛选五维标准（FB 群组为例）</h3>
+  <table>
+    <tr><th>维度</th><th>标准</th></tr>
+    <tr><td>粉丝数量</td><td>≥3000（低于此单帖阅读通常 &lt;500）；大量"随机字母+数字"头像、假粉地区集中的是刷粉群，直接淘汰</td></tr>
+    <tr><td>互动量</td><td>1 万粉以上群组，近 1 周单帖互动需超 30 次——高互动帖子才会被 FB 推送规则优先展示；<strong>5 万粉的低互动群常不如 1 万粉的高互动群</strong></td></tr>
+    <tr><td>日发帖量</td><td>20–50 个最优；&gt;80 信息过载、&lt;5 活跃度低；允许群员自由发帖的群垃圾广告多</td></tr>
+    <tr><td>同类历史数据</td><td>群内搜产品关键词看过往 Deal：30% OFF 就高互动说明接受度高；评论大量"价格太高/质量差"需谨慎</td></tr>
+    <tr><td>管理员要求</td><td><strong>要求越严格群质量越高</strong>（评分≥4.0、仅 FBA、折扣≥40% 说明重视口碑）；"给钱就发"的警惕是垃圾群</td></tr>
+  </table>
+  <div class="note"><strong>高回复率开发信模板（通用）</strong>："Hi [名字]! My name is [X], an Amazon US seller. My product is [产品名] (FBA/FBM). I want to post my deal in your group. Could you please share your posting criteria (e.g., listing rating, discount rate) and price list? Thank you!" 垂直类模板加一句个性化赞美（"I love the way you share [具体内容点]"）。核心是言简意赅。</div>
+
+  <h3>6. 效果优化：出单最大化的四个控制点</h3>
+  <ul>
+    <li><strong>选对适配产品</strong>：高适配——家居常用品、女性用品、儿童用品、家庭工具、节假日产品、新奇特；<strong>慎投</strong>——FBM（物流慢）、成人/政治品（禁投）、过季品、站外泛滥品（假发/筋膜枪/蓝牙耳机）、高客单小众品（决策周期长）</li>
+    <li><strong>折扣与价格</strong>：主流 40%–60% OFF，参考竞品加 5% 竞争力；折后 &lt;$9.99 买家冲动下单、$10–20 需 Listing 亮点、&gt;$50 需高评分+品牌背书</li>
+    <li><strong>投放节奏</strong>：美国站晚 7–11 点活跃时段发帖；同渠道间隔至少 1 周；<strong>"两晚投放法"</strong>——第一晚投选贴渠道+少量付费渠道，选贴通过（免费或低价高曝光）就重点推，未通过则第二晚转投付费渠道</li>
+    <li><strong>风险控制</strong>：限折扣码使用次数控单量防断货；<strong>防零元购</strong>——站内 Coupon 与站外折扣叠加可能出现 0 元成交，提前关站内券或让付费经理 24 小时内取消</li>
+  </ul>
+  <div class="warn"><strong>"70–80% OFF 仍不出单"的根因是"先提价再打折"</strong>：红人会用工具查历史价格，发现"原价 $10 提到 $25 再打 8 折卖 $5"会认为是套路拒绝推广；买家横向对比后也不觉得划算。解法：折扣基于日常原价设置；必须提价时幅度不超过 20%。</div>
+
+  <h3>7. 竞品站外监控：抄作业方法论</h3>
+  <table>
+    <tr><th>方法</th><th>操作</th></tr>
+    <tr><td>平台搜索</td><td>FB/IG/TikTok 搜"品牌名+deals / 品牌名+review / 品类名+code / 直接搜 ASIN"；Deal 帖复制折扣码反查投放群组</td></tr>
+    <tr><td>Google 指令</td><td>[品牌名/ASIN] + site:[Deal 网站域名]（如 Anker site:dealnews.com）；也可搜"品牌名+Coupon/Bargain"</td></tr>
+    <tr><td>红人查询</td><td>竞品社媒账号的 Tag 集合（如 #AnkerOfficial）找全部合作红人；YouTube/TikTok 搜"品牌名+review"</td></tr>
+    <tr><td>工具</td><td>web.archive.org（查竞品历史定价与页面，免费）、站外智汇 trafficwiser.com（ASIN 查站外折扣与外链，免费版 50 条）、SEMRUSH（流量来源/红人合作）、Amazon Shopping Assistant 插件（Listing 页直接看 YouTube 推广）</td></tr>
+  </table>
+  <div class="case">10 个高效果"选贴渠道"（审核严、上贴率低但效果好，部分免费）：Peachy Keen Deals and Steals（9.3 万成员，女性品）、Just Posted、Save with Chelsea（家居母婴）、Redtag Ricky（全品类审核严）、Cuponeando PR、Leave it on the Porch（家居工具）、Never Pay Retail With Lisa 2.0（折扣要求高出单稳）、Kim's Cart（女性儿童）、Deals for Mamas（母婴垂直精准）、Simply Savings（免费上贴概率高）。</div>
+</section>
+
+<section id="s13">
+  <h2>💭 十三、Eva Lee 站外引流笔记：流量原则、联盟冷启动与 Reddit 实操</h2>
+  <p>来源：《站外引流笔记——Eva Lee 0816》（思维导图式笔记，偏战略框架）。与前文互补点：流量哲学层的两大原则 + 联盟营销"0→1→10"冷启动路径 + Reddit 站外实操。</p>
+
+  <h3>1. 海外流量两大原则与竞争策略</h3>
+  <ul>
+    <li><strong>原则 1：流量入口越多，流量的价格就越便宜</strong>——精准定义客户画像，多入口摊薄成本</li>
+    <li><strong>原则 2：通过内容筛选的流量最精准</strong>——<strong>社交 ＞ 搜索 ＞ 平台</strong></li>
+    <li>亚马逊站外流量体系四层：搜索流量、社交流量、渠道流量、其他（联盟/广告/重复流量）</li>
+    <li><strong>竞争策略总纲</strong>：明确核心竞争点 → 找到独特卖点 → 判断其传播性与社交话题性；落地路径是"方案化产品 + 专业内容 + 行业权威背书"——主动拉升广告价格、脉冲式广告塑造品牌认知、客服升级为业务专家、赞助行业权威</li>
+    <li>站外渠道推广五种形式：News、Reviews、Deal 折扣、Event 活动、榜单推广（节日礼物推荐/专题汇总/how-to 购物指南）</li>
+  </ul>
+
+  <h3>2. 站外 Deal 的分类框架（媒体视角）</h3>
+  <table>
+    <tr><th>类型</th><th>代表</th><th>特点</th></tr>
+    <tr><td>媒体型</td><td>CNET、ZDNet、TechRadar、Tom's Guide</td><td>品牌信任与基础背书</td></tr>
+    <tr><td>社区型</td><td>Slickdeals（美国）；欧洲 Pepper 集团旗下 mydealz、Dealabs、Chollometro</td><td>用户社区互动</td></tr>
+    <tr><td>纯折扣型</td><td>Dealnews、TechBargains、BensBargains</td><td>产品标题+折扣信息+链接+简要卖点，时效快</td></tr>
+    <tr><td>Deal 群组</td><td>FB 群组等</td><td>时效性最快</td></tr>
+  </table>
+  <p>为什么要做站外 Deal：<strong>冲排名、清库存、下单前临门一脚</strong>。折扣类流量还可借助 CamelCamelCamel 等比价插件被"薅羊毛"人群捕获。</p>
+
+  <h3>3. 联盟营销 0→1→10：从零滚雪球</h3>
+  <div class="note">
+    <p style="margin:4px 0;">核心心态："与其等品牌做大才找达人，不如用达人帮你做大品牌"——从互动率高的小博主、测评类内容入手滚雪球，从真实内容和小规模信任开始积累"被发现力"。<strong>企业邮箱发联盟合作邮件常不回复，改用 Gmail/Hotmail。</strong></p>
+    <p style="margin:4px 0;"><strong>冷启动三步</strong>：①搭基础资料包（品牌介绍页、产品文案、高质量图片/测评视频素材、联盟合作说明页）②从低门槛小博主入手（微型博主、测评博客、Reddit 作者、兴趣论坛作者、小型 SEO 内容站）③冷启动邮件言简意赅 + 个性化 + 留回应空间。</p>
+    <p style="margin:4px 0;"><strong>Google 关键词组合找联盟资源</strong>：Best [产品关键词] review、top [类目] blogs、gift guide for [人群/节日]、Amazon finds [产品名]——配 YouTube/Reddit/Pinterest 平台挖掘；工具矩阵：Hunter.io（找邮箱）、SimilarWeb（流量画像）、SparkToro / BuzzSumo（内容与红人洞察）、卖家精灵。筛选维度：流量、互动率、内容质量、过往合作、用户评论。</p>
+  </div>
+  <div class="warn"><strong>防联盟客作弊五条</strong>：设置明确合作规则、使用可靠追踪系统、监控数据异常、分阶段结算佣金、建立黑名单与预警机制。<strong>合作后维护</strong>：定期沟通更新、认可激励（专属小礼物、刻联盟客专属 slogan）、内容共建（二次剪辑）+ 资源共享。联盟成本分三类管理：固定成本、可控成本、运营成本。</div>
+
+  <h3>4. Reddit 站外实操要点</h3>
+  <ul>
+    <li>Reddit 对发帖附链接管控越来越严——需要<strong>静态 IP + 住宅 IP 发帖与评论的 SOP</strong>，避免账号被标记</li>
+    <li>把握 Subreddit 最活跃时段发帖；<strong>new 区前 10 个赞</strong>是进入热度的关键窗口</li>
+    <li>形成内容和文案模板，提炼高赞帖的行文逻辑（可参考马斯克系博客的文风模仿 Reddit 行文）</li>
+    <li> AMA（Ask Me Anything）形式适合专业人设涨粉；Reddit 用户本科率高、被称为"互联网上最后一个说真话的平台"——内容必须真实，硬广必死</li>
+  </ul>
+</section>
+
+<section id="s14">
+  <h2>🎯 十四、第四轮补充：客单价 × 品类 × 人群的站外渠道分流体系</h2>
+  <p>核心认知：站外渠道没有"万能盘"，只有"匹配盘"——和广告打法一样，站外也要按产品维度分流。<strong>选渠道不看"哪个好"，看"哪个配"</strong>：配合客单价、品类特性、人群画像和产品阶段做组合。</p>
+
+  <h3>1. 按客单价分流（最常见的错误就是不看客单价选渠道）</h3>
+  <table>
+    <tr><th>客单价</th><th>买家决策特征</th><th>适配渠道</th><th>错位后果</th></tr>
+    <tr><td>低（$10–20）</td><td>冲动消费，不需太多思考；折后 &lt;$9.99 效果最佳</td><td>FB 群组、Telegram 群组（折扣普遍 50%+）</td><td>硬投 Slickdeals 等硬核 Deal 站，因评分评论门槛高过不了审</td></tr>
+    <tr><td>中（$30–50）</td><td>会简单对比，需要一定信息量</td><td>Deal 站（Slickdeals/Techbargains）、编辑推荐型渠道</td><td>投泛折扣群组转化差、拉低链接质量分</td></tr>
+    <tr><td>高（$100+）</td><td>仔细看评论、品牌、深度测评</td><td>YouTube 测评、专业测评网站、行业论坛、Google Ads（$30+ 才易回本）</td><td>投 FB 群组（宝妈为主偏好低价）支付意愿低，几乎不出单</td></tr>
+    <tr><td>冷门极高（$500+）</td><td>目标用户极精准、市场容量小</td><td>行业论坛、YouTube 专业测评、PR 媒体等精准渠道</td><td>硬做 FB/Deal 大众渠道，泛流量几乎无法转化</td></tr>
+  </table>
+  <div class="tip">配套差异：折扣深度也随客单价变化——FB 群组主流 50%+（别人都 50%，你搞特殊连点击都没有）；Deal 站 30–50%；Kinja 这类垂类科技 Deal 站只需 15–30%；红人渠道 30% 就可能爆单（信任背书降低折扣依赖）。</div>
+
+  <h3>2. 按渠道角色分流：Deal 站解决"转化"，红人解决"信任"</h3>
+  <table>
+    <tr><th></th><th>Deal 站 / FB 放量</th><th>红人营销</th></tr>
+    <tr><td>本质</td><td>低价折扣硬广，短期转化</td><td>内容信任软广，影响消费决策</td></tr>
+    <tr><td>适合任务</td><td>新品破零、清库存、短期冲量、大促放量</td><td>品牌种草、高客单价、功能型、需要解释的类目（美妆/宠物/母婴/户外/保健品）</td></tr>
+    <tr><td>见效与持续</td><td>24 小时内集中爆发；效果 1–2 天即逝</td><td>1–7 天见效；内容长期保存、提升谷歌权重、长尾强</td></tr>
+    <tr><td>复盘指标（不能混用）</td><td>折扣力度、点击、订单、领码、库存消耗、活动后自然变化</td><td>受众匹配、评论质量、视频完播、素材授权、延迟转化、品牌搜索</td></tr>
+  </table>
+  <div class="tip"><strong>组合节奏"先红人后 Deal"</strong>：先用红人内容解释产品为什么值得买，再用 Deal 承接促销转化——用户不是只看到低价，活动当天的点击质量更高。新品冷启动可小型 Deal + 精准红人同时测试；大促则 Deal 负责当天转化、红人负责活动前建立兴趣。</div>
+
+  <h3>3. 按人群画像分流：平台与渠道的"人格"</h3>
+  <table>
+    <tr><th>平台/渠道</th><th>核心人群</th><th>适配品类</th></tr>
+    <tr><td>Facebook 群组</td><td>22–55 岁家庭女性（宝妈/大妈为主）</td><td>家居常用品（厨具/床上用品）、女性用品（女装/美妆/饰品）、儿童类（玩具/母婴）、家庭工具——刚需日常消耗品最好出单</td></tr>
+    <tr><td>Instagram</td><td>年轻女性</td><td>时尚、美妆、家居装饰——颜值型产品图文种草</td></tr>
+    <tr><td>TikTok</td><td>Z 世代</td><td>高性价比、创意新奇特产品——短视频场景展示</td></tr>
+    <tr><td>Pinterest</td><td>女性消费者</td><td>手工、家居、婚礼类</td></tr>
+    <tr><td>YouTube</td><td>深度研究型买家</td><td>3C、工具、户外、家电——长测评转化率 5–8% 且长尾最强</td></tr>
+    <tr><td>Reddit/Quora</td><td>专业社群用户（美国本科率高）</td><td>摄影器材、户外装备等需深度教育的品类——测评潜入兴趣板块</td></tr>
+  </table>
+  <div class="warn">人群错位典型坑：①男性产品（电动工具/户外装备）投女性为主的 FB 群组——流量不精准转化极低还拉低质量分；②$300 吸尘器投"捡便宜"群组；③配件类（手机壳/充电线）误投 FB 群组——附属品难产生冲动购买，更适合关联/捆绑销售；④个体产品（糖尿病专用鞋/孕妇靠枕）投"美国 Deal"泛流量群——应找垂直人群群（病友群/孕妇群）；⑤服装类不做红人穿搭视频只发 Deal——转化率很低，服装必须先有视觉内容。</div>
+
+  <h3>4. 按站点分流：各国头部 Deal 渠道不同</h3>
+  <table>
+    <tr><th>站点</th><th>头部渠道</th></tr>
+    <tr><td>美国</td><td>Slickdeals、Dealnews、Techbargains、Hip2Save</td></tr>
+    <tr><td>德国</td><td><strong>Mydealz</strong>（不是 Slickdeals！很多卖家习惯性投 SD 效果极差）</td></tr>
+    <tr><td>法国</td><td>Dealabs</td></tr>
+    <tr><td>英国</td><td>HotUKDeals</td></tr>
+    <tr><td>西班牙</td><td>Chollometro</td></tr>
+    <tr><td>日本</td><td>Kakaku.com 等</td></tr>
+  </table>
+
+  <h3>5. 8 大渠道效果对比矩阵（2026）</h3>
+  <table>
+    <tr><th>渠道</th><th>转化率</th><th>成本</th><th>见效</th><th>长尾</th><th>最适用品类</th></tr>
+    <tr><td>Deal 折扣站</td><td>3–6%</td><td>中（让利 30–50%）</td><td>极快（24h 内）</td><td>弱</td><td>全品类，尤其低客单/清仓</td></tr>
+    <tr><td>Facebook 群组</td><td>2–5%</td><td>低（$5–50/帖）</td><td>快（2–6h）</td><td>弱</td><td>母婴/家居/日用</td></tr>
+    <tr><td>TikTok/IG 红人</td><td>1–4%</td><td>中高（$50–500/帖）</td><td>中（1–7 天）</td><td>中</td><td>美妆/服饰/家居/3C</td></tr>
+    <tr><td>YouTube 测评</td><td>5–8%</td><td>高（$200–2000）</td><td>慢（2–6 周）</td><td>极强</td><td>3C/工具/户外/家电</td></tr>
+    <tr><td>亚马逊联盟</td><td>3–6%</td><td>低（佣金 4–10%）</td><td>慢（持续累积）</td><td>强</td><td>全品类</td></tr>
+    <tr><td>Google Ads</td><td>3–8%</td><td>高（CPC $0.5–5+）</td><td>极快（数小时）</td><td>弱</td><td>高客单价 $30+/品牌词</td></tr>
+    <tr><td>邮件 EDM</td><td>4–8%</td><td>极低</td><td>中</td><td>中</td><td>复购型/耗材类</td></tr>
+    <tr><td>博客/SEO</td><td>5–10%</td><td>低（时间成本高）</td><td>慢</td><td>极强</td><td>常青品类/信息型产品</td></tr>
+  </table>
+  <div class="case">真实案例锚点：深圳 3C 卖家 Slickdeals 50% off 推蓝牙耳机，24 小时出 527 单、BSR 从 #3200 到小类 Top50；家居品牌与 2 万粉 TikTok 博主合作，30 秒视频播放 180 万，两周内亚马逊搜索量增长 340%。</div>
+
+  <h3>6. 按产品生命周期的渠道预算组合</h3>
+  <table>
+    <tr><th>阶段</th><th>渠道与预算占比</th><th>核心逻辑</th></tr>
+    <tr><td>新品期（0–3 月）</td><td>Deal 站 50% + FB 群组 20% + 小红人寄样 30%</td><td>用利润换排名和 Review；第 1 周 Deal 集中出单推 BSR，2–3 周 FB 折扣 + 寄样 5–10 位小博主承接第二波</td></tr>
+    <tr><td>成长期（3–12 月）</td><td>红人 35% + 联盟 20% + Google Ads 25% + Deal 20%</td><td>从"低价换量"转向"品牌种草 + 精准获客"；Deal 退居大促冲量工具</td></tr>
+    <tr><td>成熟期（12 月+）</td><td>YouTube 30% + EDM 25% + 联盟/SEO 30% + Deal 15%</td><td>构建免费流量飞轮：YouTube 长尾引流、EDM 复购（ROI 可达 36:1）、SEO 自然流量</td></tr>
+    <tr><td>清仓期</td><td>Deal 站深度折扣 + FB 群组</td><td>50%+ off 快速出货——库存资金成本和仓储费往往更高，不要心疼折扣</td></tr>
+  </table>
+
+  <h3>7. 三条分流红线（不分维度都会踩）</h3>
+  <div class="warn">
+    <ul>
+      <li><strong>转化率红线</strong>：站外流量占总流量不超过 30–40%——低价吸引来的大量价格敏感买家会稀释整体转化率，A9 算法看到转化率下降反而降自然排名；站外期间总转化率必须高于站外前；促销结束后立即加大站内广告承接 5–7 天</li>
+      <li><strong>折扣码红线</strong>：用一次性折扣码（Single-use）防外泄滥用，限购 1–2 件，窗口缩到 24–48 小时；提价再打折会被红人和比价插件识破</li>
+      <li><strong>测试红线</strong>：大预算前先用社媒折扣码小规模测试（发 1–2 个 FB 群组），验证三件事——产品在站外有没有受众、折扣力度够不够、哪个渠道转化最高；一次只主攻 2–3 个核心渠道打透，比 8 个渠道各投一点好 10 倍</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  来源：《亚马逊站外推广三波流打法.pdf》· 补充：xezh 站外×站内联动分析、知无不言《站外推广百科全书》《做了5年站外推广100个坑》、一味君"三个排名"理论、AMZ123 2026 旺季站外 Deals 案例、《新品站内外协同推广实战手册》《站外 Deals 放量实战资源库》《亚马逊站外推广玩法全指南》、Eva Lee 站外引流笔记、VIPON《8大渠道对比与选择》 · 整理：AtomCode · 2026-12-02
+</footer>
+</main>
+</div>
+
+<button id="backtop" title="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  var backtop=document.getElementById('backtop');
+  window.addEventListener('scroll',function(){
+    backtop.classList.toggle('show',document.documentElement.scrollTop>600);
+  });
+  // 目录滚动高亮
+  var links=[].slice.call(document.querySelectorAll('nav#toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  window.addEventListener('scroll',function(){
+    var cur=0;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=120)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  });
+</script>
+</div>
+</body>
+</html>

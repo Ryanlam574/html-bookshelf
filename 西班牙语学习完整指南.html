@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西班牙语学习完整指南：单词、语法、技巧与资源</title>
+<style>
+  :root {
+    --bg: #faf9f6; --card: #ffffff; --text: #333333; --muted: #7f8c8d;
+    --primary: #c0392b; --accent: #f1c40f; --purple: #8e44ad;
+    --border: #e5e0d5; --row-alt: #fdf6e3; --th-bg: #f1c40f;
+    --note-bg: #eaf2f8; --note-bar: #3498db;
+    --warn-bg: #fdedec; --warn-bar: #c0392b;
+    --ok-bg: #eafaf1; --ok-bar: #27ae60;
+  }
+  html.dark {
+    --bg: #1e2126; --card: #262a31; --text: #e8e6e3; --muted: #9aa0a6;
+    --border: #3a3f46; --row-alt: #2c313a; --th-bg: #d4ac0d; --accent: #f1c40f;
+    --note-bg: #1f2d3d; --warn-bg: #3a2320; --ok-bg: #1e3328;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    max-width: 1200px; margin: 0 auto; padding: 20px;
+    line-height: 1.75; color: var(--text); background: var(--bg);
+    transition: background .3s, color .3s;
+  }
+  /* ===== 布局：桌面端左侧目录 ===== */
+  .layout { display: flex; gap: 28px; align-items: flex-start; }
+  nav#sidebar {
+    position: sticky; top: 20px; flex: 0 0 230px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 14px; font-size: .95em;
+  }
+  nav#sidebar strong { color: var(--purple); }
+  nav#sidebar ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  nav#sidebar li { margin: 4px 0; }
+  nav#sidebar a { color: var(--text); text-decoration: none; display: block; padding: 5px 10px; border-radius: 8px; }
+  nav#sidebar a:hover { background: var(--row-alt); color: var(--primary); }
+  main { flex: 1; min-width: 0; }
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    nav#sidebar { position: static; width: 100%; flex: none; }
+  }
+
+  h1 { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 8px; }
+  h2 { color: var(--purple); margin-top: 2em; border-left: 5px solid var(--accent); padding-left: 10px; scroll-margin-top: 16px; }
+  h3 { color: var(--text); }
+
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; background: var(--card); border-radius: 8px; overflow: hidden; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: var(--th-bg); color: #333; }
+  tr:nth-child(even) { background: var(--row-alt); }
+  tbody tr:hover { background: #fff3c4; }
+  html.dark tbody tr:hover { background: #3a3222; }
+
+  .es { font-weight: bold; color: var(--primary); }
+  .ipa { color: var(--muted); font-size: 0.9em; }
+  code { background: var(--row-alt); padding: 2px 6px; border-radius: 3px; }
+  a { color: #2980b9; }
+  html.dark a { color: #6db3f2; }
+
+  .note { background: var(--note-bg); border-left: 4px solid var(--note-bar); padding: 10px 14px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+  .warn { background: var(--warn-bg); border-left: 4px solid var(--warn-bar); padding: 10px 14px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+  .ok   { background: var(--ok-bg);   border-left: 4px solid var(--ok-bar);   padding: 10px 14px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+  .tag { display: inline-block; background: var(--purple); color: #fff; font-size: .75em; padding: 1px 8px; border-radius: 10px; margin-right: 4px; }
+  .free { background: var(--ok-bar); }
+
+  /* ===== 工具栏 ===== */
+  .toolbar { display: flex; gap: 10px; margin: 16px 0; flex-wrap: wrap; }
+  #search {
+    flex: 1; min-width: 220px; padding: 9px 14px; font-size: 1em;
+    border: 1px solid var(--border); border-radius: 24px; outline: none;
+    background: var(--card); color: var(--text);
+  }
+  #search:focus { border-color: var(--purple); }
+  #themeBtn, #topBtn {
+    padding: 9px 16px; border: 1px solid var(--border); border-radius: 24px;
+    background: var(--card); color: var(--text); cursor: pointer; font-size: 1em;
+  }
+  #themeBtn:hover, #topBtn:hover { border-color: var(--purple); }
+  #topBtn {
+    position: fixed; right: 24px; bottom: 24px; display: none;
+    width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 1.2em;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2); z-index: 9;
+  }
+  .hidden { display: none !important; }
+
+  /* ===== 打印样式 ===== */
+  @media print {
+    body { max-width: 100%; background: #fff; color: #000; }
+    nav#sidebar, .toolbar, #topBtn { display: none; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <input type="search" id="search" placeholder="在全篇表格中搜索（如：hola、谢谢、ser）…" aria-label="搜索表格内容">
+  <button id="themeBtn" onclick="toggleTheme()">🌗 暗色</button>
+</div>
+
+<div class="layout">
+<nav id="sidebar">
+  <strong>📑 目录</strong>
+  <ul>
+    <li><a href="#fayin">一 · 发音基础</a></li>
+    <li><a href="#danzi">二 · 常用单词</a></li>
+    <li><a href="#yufa">三 · 基础语法</a></li>
+    <li><a href="#yuanli">四 · 学习三大支柱</a></li>
+    <li><a href="#jiqiao">五 · 学习技巧</a></li>
+    <li><a href="#licheng">六 · 进度里程碑</a></li>
+    <li><a href="#ziyuan">七 · 资源与网站</a></li>
+    <li><a href="#jihua">八 · 每周执行计划</a></li>
+  </ul>
+</nav>
+
+<main>
+<h1>🇪�� 西班牙语学习完整指南</h1>
+<p>单词、语法、学习技巧与资源一站式的中文学习者参考手册。💡 点击右上角可切换暗色模式；搜索框可实时筛选全篇表格内容。</p>
+
+<h2 id="fayin">第一部分 · 发音基础</h2>
+<p>西班牙语共 <strong>29 个字母</strong>，拼读规则固定，会读字母即可读出单词，无需音标。</p>
+<ul>
+  <li><strong>5 个元音</strong>：<span class="es">a, e, i, o, u</span> <span class="ipa">发音类似"阿、诶、伊、欧、乌"，口型始终保持不变</span></li>
+  <li><span class="es">ñ</span>：发"尼亚"音，如 <span class="es">año</span>（年）</li>
+  <li><span class="es">r / rr</span>：大舌音（颤音），需每天练习；<span class="es">perro</span>（狗）比 <span class="es">pero</span>（但是）颤音更强</li>
+  <li><span class="es">h</span> 不发音：<span class="es">hola</span> 读作"欧拉"</li>
+  <li><span class="es">j / ge / gi</span> 发类似"喝"的音：<span class="es">jugar</span>（玩）</li>
+  <li><span class="es">c</span> 在 a/o/u 前读"k"，在 e/i 前读"s"（拉美）或"th"（西班牙）</li>
+</ul>
+<h2 id="danzi">第二部分 · 常用单词</h2>
+
+<h3>1. 问候与礼貌用语</h3>
+<table>
+  <tr><th>西班牙语</th><th>中文</th><th>读音提示</th></tr>
+  <tr><td class="es">Hola</td><td>你好</td><td class="ipa">欧拉</td></tr>
+  <tr><td class="es">Buenos días</td><td>早上好</td><td class="ipa">布埃诺斯 迪亚斯</td></tr>
+  <tr><td class="es">Buenas tardes</td><td>下午好</td><td class="ipa">布埃纳斯 塔尔德斯</td></tr>
+  <tr><td class="es">Buenas noches</td><td>晚上好 / 晚安</td><td class="ipa">布埃纳斯 诺切斯</td></tr>
+  <tr><td class="es">Adiós</td><td>再见</td><td class="ipa">阿迪奥斯</td></tr>
+  <tr><td class="es">Por favor</td><td>请</td><td class="ipa">波尔 法沃尔</td></tr>
+  <tr><td class="es">Gracias</td><td>谢谢</td><td class="ipa">格拉西亚斯</td></tr>
+  <tr><td class="es">De nada</td><td>不客气</td><td class="ipa">德 纳达</td></tr>
+  <tr><td class="es">Perdón</td><td>对不起 / 打扰一下</td><td class="ipa">佩尔多恩</td></tr>
+</table>
+
+<h3>2. 常用疑问词与回答</h3>
+<table>
+  <tr><th>西班牙语</th><th>中文</th></tr>
+  <tr><td class="es">¿Qué?</td><td>什么？</td></tr>
+  <tr><td class="es">¿Quién?</td><td>谁？</td></tr>
+  <tr><td class="es">¿Dónde?</td><td>哪里？</td></tr>
+  <tr><td class="es">¿Cuándo?</td><td>什么时候？</td></tr>
+  <tr><td class="es">¿Por qué?</td><td>为什么？</td></tr>
+  <tr><td class="es">¿Cómo?</td><td>怎么样？</td></tr>
+  <tr><td class="es">Sí / No</td><td>是 / 不是</td></tr>
+  <tr><td class="es">No entiendo</td><td>我不明白</td></tr>
+</table>
+
+<h3>3. 数字</h3>
+<table>
+  <tr><th>数字</th><th>西班牙语</th><th>数字</th><th>西班牙语</th></tr>
+  <tr><td>1</td><td class="es">uno</td><td>6</td><td class="es">seis</td></tr>
+  <tr><td>2</td><td class="es">dos</td><td>7</td><td class="es">siete</td></tr>
+  <tr><td>3</td><td class="es">tres</td><td>8</td><td class="es">ocho</td></tr>
+  <tr><td>4</td><td class="es">cuatro</td><td>9</td><td class="es">nueve</td></tr>
+  <tr><td>5</td><td class="es">cinco</td><td>10</td><td class="es">diez</td></tr>
+</table>
+
+<h3>4. 家庭与人</h3>
+<table>
+  <tr><th>西班牙语</th><th>中文</th><th>西班牙语</th><th>中文</th></tr>
+  <tr><td class="es">la familia</td><td>家庭</td><td class="es">el padre</td><td>父亲</td></tr>
+  <tr><td class="es">la madre</td><td>母亲</td><td class="es">el hermano</td><td>兄弟</td></tr>
+  <tr><td class="es">la hermana</td><td>姐妹</td><td class="es">el hijo / la hija</td><td>儿子 / 女儿</td></tr>
+  <tr><td class="es">el amigo / la amiga</td><td>朋友</td><td class="es">el niño / la niña</td><td>男孩 / 女孩</td></tr>
+</table>
+
+<h3>5. 日常生活</h3>
+<table>
+  <tr><th>西班牙语</th><th>中文</th><th>西班牙语</th><th>中文</th></tr>
+  <tr><td class="es">la casa</td><td>房子</td><td class="es">el trabajo</td><td>工作</td></tr>
+  <tr><td class="es">el agua</td><td>水</td><td class="es">el pan</td><td>面包</td></tr>
+  <tr><td class="es">el café</td><td>咖啡</td><td class="es">el libro</td><td>书</td></tr>
+  <tr><td class="es">el tiempo</td><td>时间 / 天气</td><td class="es">la mesa</td><td>桌子</td></tr>
+  <tr><td class="es">el coche</td><td>汽车</td><td class="es">la ciudad</td><td>城市</td></tr>
+</table>
+
+<h3>6. 高频动词</h3>
+<table>
+  <tr><th>西班牙语</th><th>中文</th><th>西班牙语</th><th>中文</th></tr>
+  <tr><td class="es">ser</td><td>是（本质属性）</td><td class="es">estar</td><td>是 / 在（状态、位置）</td></tr>
+  <tr><td class="es">tener</td><td>有</td><td class="es">hacer</td><td>做</td></tr>
+  <tr><td class="es">ir</td><td>去</td><td class="es">hablar</td><td>说</td></tr>
+  <tr><td class="es">comer</td><td>吃</td><td class="es">beber</td><td>喝</td></tr>
+  <tr><td class="es">querer</td><td>想要</td><td class="es">poder</td><td>能够</td></tr>
+  <tr><td class="es">gustar</td><td>喜欢</td><td class="es">estudiar</td><td>学习</td></tr>
+</table>
+
+<h3>7. 数字 11–100</h3>
+<table>
+  <tr><th>数字</th><th>西班牙语</th><th>数字</th><th>西班牙语</th></tr>
+  <tr><td>11</td><td class="es">once</td><td>16</td><td class="es">dieciséis</td></tr>
+  <tr><td>12</td><td class="es">doce</td><td>17</td><td class="es">diecisiete</td></tr>
+  <tr><td>13</td><td class="es">trece</td><td>18</td><td class="es">dieciocho</td></tr>
+  <tr><td>14</td><td class="es">catorce</td><td>19</td><td class="es">diecinueve</td></tr>
+  <tr><td>15</td><td class="es">quince</td><td>20</td><td class="es">veinte</td></tr>
+</table>
+<table>
+  <tr><th>整十数</th><th>西班牙语</th></tr>
+  <tr><td>30</td><td class="es">treinta</td></tr>
+  <tr><td>40</td><td class="es">cuarenta</td></tr>
+  <tr><td>50</td><td class="es">cincuenta</td></tr>
+  <tr><td>60</td><td class="es">sesenta</td></tr>
+  <tr><td>70</td><td class="es">setenta</td></tr>
+  <tr><td>80</td><td class="es">ochenta</td></tr>
+  <tr><td>90</td><td class="es">noventa</td></tr>
+  <tr><td>100</td><td class="es">cien</td></tr>
+</table>
+<div class="note"><strong>构词规律：</strong>16–29 可写作一个词（dieciséis, veintiuno）；31–99 用 "整十数 + y + 个位"，如 <span class="es">treinta y cinco</span>（35）、<span class="es">noventa y dos</span>（92）。</div>
+
+<h3>8. 旅行与点餐专题词汇</h3>
+<table>
+  <tr><th>场景</th><th>西班牙语</th><th>中文</th></tr>
+  <tr><td rowspan="4">🍽️ 点餐</td><td class="es">el menú / la carta</td><td>菜单</td></tr>
+  <tr><td class="es">la cuenta</td><td>账单</td></tr>
+  <tr><td class="es">Quisiera...</td><td>我想要……（点餐礼貌句式）</td></tr>
+  <tr><td class="es">La cuenta, por favor.</td><td>请结账。</td></tr>
+  <tr><td rowspan="4">✈️ 交通</td><td class="es">el billete</td><td>车票 / 机票</td></tr>
+  <tr><td class="es">la estación</td><td>车站</td></tr>
+  <tr><td class="es">el aeropuerto</td><td>机场</td></tr>
+  <tr><td class="es">¿Dónde está el baño?</td><td>洗手间在哪里？</td></tr>
+  <tr><td rowspan="4">🛍️ 购物</td><td class="es">¿Cuánto cuesta?</td><td>多少钱？</td></tr>
+  <tr><td class="es"> demasiado caro</td><td>太贵了</td></tr>
+  <tr><td class="es">Me lo llevo.</td><td>我买了。</td></tr>
+  <tr><td class="es">la tienda</td><td>商店</td></tr>
+  <tr><td rowspan="4">🏥 应急</td><td class="es">¡Socorro! / ¡Ayuda!</td><td>救命！/ 帮忙！</td></tr>
+  <tr><td class="es">el médico</td><td>医生</td></tr>
+  <tr><td class="es">la farmacia</td><td>药店</td></tr>
+  <tr><td class="es">Me duele...</td><td>我的……疼</td></tr>
+</table>
+
+<h2 id="yufa">第三部分 · 基础语法</h2>
+
+<h3>1. 名词的阴阳性</h3>
+<p>西班牙语名词分<strong>阳性（el）</strong>和<strong>阴性（la）</strong>，通常 <code>-o</code> 结尾为阳性，<code>-a</code> 结尾为阴性：</p>
+<table>
+  <tr><th>性别</th><th>定冠词</th><th>例词</th></tr>
+  <tr><td>阳性</td><td>el</td><td><span class="es">el libro</span>（书）、<span class="es">el gato</span>（猫）</td></tr>
+  <tr><td>阴性</td><td>la</td><td><span class="es">la mesa</span>（桌子）、<span class="es">la casa</span>（房子）</td></tr>
+</table>
+<div class="note">例外：<span class="es">el día</span>（天，阳性）、<span class="es">la mano</span>（手，阴性）。<code>-ma</code> 结尾多为阳性：el problema, el idioma。</div>
+
+<h3>2. 复数形式</h3>
+<p>规则和英语类似：元音结尾 + <code>-s</code>；辅音结尾 + <code>-es</code>。</p>
+<ul>
+  <li class="es">casa → casas（房子们）</li>
+  <li class="es">libro → libros（书们）</li>
+  <li class="es">ciudad → ciudades（城市们）</li>
+</ul>
+
+<h3>3. 主格人称代词与动词现在时变位</h3>
+<p>动词分三类：<code>-ar</code>、<code>-er</code>、<code>-ir</code> 结尾。以规则动词 <span class="es">hablar</span>（说）、<span class="es">comer</span>（吃）、<span class="es">vivir</span>（住）为例：</p>
+<table>
+  <tr><th>人称</th><th>-ar 型（hablar）</th><th>-er 型（comer）</th><th>-ir 型（vivir）</th></tr>
+  <tr><td>yo（我）</td><td class="es">hablo</td><td class="es">como</td><td class="es">vivo</td></tr>
+  <tr><td>tú（你）</td><td class="es">hablas</td><td class="es">comes</td><td class="es">vives</td></tr>
+  <tr><td>él/ella/usted（他/她/您）</td><td class="es">habla</td><td class="es">come</td><td class="es">vive</td></tr>
+  <tr><td>nosotros（我们）</td><td class="es">hablamos</td><td class="es">comemos</td><td class="es">vivimos</td></tr>
+  <tr><td>vosotros（你们）</td><td class="es">habláis</td><td class="es">coméis</td><td class="es">vivís</td></tr>
+  <tr><td>ellos/ellas/ustedes（他们/她们/各位）</td><td class="es">hablan</td><td class="es">comen</td><td class="es">viven</td></tr>
+</table>
+
+<h3>4. 常用不规则动词</h3>
+<table>
+  <tr><th>人称</th><th>ser（是）</th><th>estar（在/状态）</th><th>tener（有）</th><th>ir（去）</th></tr>
+  <tr><td>yo</td><td class="es">soy</td><td class="es">estoy</td><td class="es">tengo</td><td class="es">voy</td></tr>
+  <tr><td>tú</td><td class="es">eres</td><td class="es">estás</td><td class="es">tienes</td><td class="es">vas</td></tr>
+  <tr><td>él/ella/usted</td><td class="es">es</td><td class="es">está</td><td class="es">tiene</td><td class="es">va</td></tr>
+  <tr><td>nosotros</td><td class="es">somos</td><td class="es">estamos</td><td class="es">tenemos</td><td class="es">vamos</td></tr>
+  <tr><td>vosotros</td><td class="es">sois</td><td class="es">estáis</td><td class="es">tenéis</td><td class="es">vais</td></tr>
+  <tr><td>ellos/ellas/ustedes</td><td class="es">son</td><td class="es">están</td><td class="es">tienen</td><td class="es">van</td></tr>
+</table>
+
+<h3>5. ser 与 estar 的区别</h3>
+<table>
+  <tr><th></th><th>ser（本质属性）</th><th>estar（临时状态 / 位置）</th></tr>
+  <tr><td>用途</td><td>身份、职业、国籍、性格</td><td>情绪、状态、所在地点</td></tr>
+  <tr><td>例句</td><td class="es">Soy china.（我是中国人。）</td><td class="es">Estoy cansada.（我累了。）</td></tr>
+  <tr><td></td><td class="es">Es profesor.（他是老师。）</td><td class="es">Está en casa.（他在家。）</td></tr>
+</table>
+<div class="warn">常见错误：表达"我很热"要说 <span class="es">Tengo calor</span>（字面：我拥有热），不能直译成 Estoy caliente（此表达另有不当含义）。</div>
+
+<h3>6. 句子结构</h3>
+<ul>
+  <li>基本语序：<strong>主语 + 动词 + 宾语</strong> → <span class="es">Yo como una manzana.</span>（我吃一个苹果。）</li>
+  <li>形容词放在名词<strong>后面</strong>，且随名词变性变数：<span class="es">casa grande</span>（大房子）、<span class="es">casas grandes</span>（大房子们）</li>
+  <li>主语常可省略：动词变位已包含人称信息 → <span class="es">Soy de China.</span>（我来自中国。）</li>
+  <li>疑问句开头倒加 <code>¿</code>，感叹句开头倒加 <code>¡</code>：<span class="es">¿Cómo estás? ¡Hola!</span></li>
+</ul>
+
+<h3>7. 常用句型</h3>
+<table>
+  <tr><th>西班牙语</th><th>中文</th></tr>
+  <tr><td class="es">Me llamo...</td><td>我叫……</td></tr>
+  <tr><td class="es">¿De dónde eres?</td><td>你来自哪里？</td></tr>
+  <tr><td class="es">Me gusta el café.</td><td>我喜欢咖啡。</td></tr>
+  <tr><td class="es">Tengo dos amigos.</td><td>我有两个朋友。</td></tr>
+  <tr><td class="es">¿Hablas inglés?</td><td>你会说英语吗？</td></tr>
+  <tr><td class="es">¿Puedes ayudarme?</td><td>你能帮我吗？</td></tr>
+  <tr><td class="es">Estoy bien, gracias.</td><td>我很好，谢谢。</td></tr>
+  <tr><td class="es">Hoy estudio español.</td><td>今天我学西班牙语。</td></tr>
+</table>
+
+<h3>8. 过去时（简单过去时 pretérito indefinido）</h3>
+<p>表示<strong>已经完成的过去动作</strong>（相当于英语 "I ate / I went"）。规则动词变位：</p>
+<table>
+  <tr><th>人称</th><th>-ar 型（hablar）</th><th>-er 型（comer）</th><th>-ir 型（vivir）</th></tr>
+  <tr><td>yo（我）</td><td class="es">hablé</td><td class="es">comí</td><td class="es">viví</td></tr>
+  <tr><td>tú（你）</td><td class="es">hablaste</td><td class="es">comiste</td><td class="es">viviste</td></tr>
+  <tr><td>él/ella/usted</td><td class="es">habló</td><td class="es">comió</td><td class="es">vivió</td></tr>
+  <tr><td>nosotros</td><td class="es">hablamos</td><td class="es">comimos</td><td class="es">vivimos</td></tr>
+  <tr><td>vosotros</td><td class="es">hablasteis</td><td class="es">comisteis</td><td class="es">vivisteis</td></tr>
+  <tr><td>ellos/ellas/ustedes</td><td class="es">hablaron</td><td class="es">comieron</td><td class="es">vivieron</td></tr>
+</table>
+<div class="note">注意：-er / -ir 型变位完全相同（comí/viví）；第一人称重音符号（hablé）不能省略。</div>
+
+<p><strong>常用不规则动词（重点记忆）：</strong></p>
+<table>
+  <tr><th>人称</th><th>ser / ir（是 / 去）</th><th>estar（在）</th><th>tener（有）</th><th>hacer（做）</th></tr>
+  <tr><td>yo</td><td class="es">fui</td><td class="es">estuve</td><td class="es">tuve</td><td class="es">hice</td></tr>
+  <tr><td>tú</td><td class="es">fuiste</td><td class="es">estuviste</td><td class="es">tuviste</td><td class="es">hiciste</td></tr>
+  <tr><td>él/ella/usted</td><td class="es">fue</td><td class="es">estuvo</td><td class="es">tuvo</td><td class="es">hizo</td></tr>
+  <tr><td>nosotros</td><td class="es">fuimos</td><td class="es">estuvimos</td><td class="es">tuvimos</td><td class="es">hicimos</td></tr>
+  <tr><td>vosotros</td><td class="es">fuisteis</td><td class="es">estuvisteis</td><td class="es">tuvisteis</td><td class="es">hicisteis</td></tr>
+  <tr><td>ellos/ellas/ustedes</td><td class="es">fueron</td><td class="es">estuvieron</td><td class="es">tuvieron</td><td class="es">hicieron</td></tr>
+</table>
+
+<p><strong>例句：</strong></p>
+<ul>
+  <li class="es">Ayer fui al cine.（昨天我去了电影院。）</li>
+  <li class="es">Comí paella el domingo.（周日我吃了海鲜饭。）</li>
+  <li class="es">¿Qué hiciste el fin de semana?（你周末做了什么？）</li>
+  <li class="es">Estuve en Madrid dos días.（我在马德里待了两天。）</li>
+</ul>
+<div class="warn">易混提醒：过去时的未完成时（imperfecto，如 comía，表过去持续/习惯性的动作）与本节的简单过去时（comí，表一次性完成）是初学者最常混淆的一对，建议先掌握简单过去时，再对比学习未完成时。</div>
+
+<h2 id="yuanli">第四部分 · 语言学习的三大支柱</h2>
+<p>第二语言习得研究（SLA）表明，学好一门语言需要同时抓好三件事：</p>
+<div class="ok">
+  <strong>1. 可理解输入（Input）</strong>：大量听和读，接触略高于自己水平的内容<br>
+  <strong>2. 可理解输出（Output）</strong>：开口说、动手写，主动造句<br>
+  <strong>3. 复习与反馈（Review &amp; Feedback）</strong>：发现错误、纠正错误
+</div>
+<p>只刷 App 属于"输入偏科"：能认读却开不了口。高效的学习计划应让三者互相配合。</p>
+
+<h2 id="jiqiao">第五部分 · 经研究验证的学习技巧</h2>
+
+<h3>1. 间隔重复（Spaced Repetition）📑</h3>
+<p>认知心理学的元分析（48 项实验、3411 名被试）证实：把学习时间拆成多个短时段并拉开间隔，长期记忆效果远高于集中突击（延迟测试效应量 g=0.80）。</p>
+<ul>
+  <li>同样 30 分钟，"隔天 10 分钟 × 3 次" 胜过 "考前一次学 30 分钟"</li>
+  <li>工具自带算法：Anki、Quizlet、Memrise、Drops</li>
+  <li>每天新卡数量建议不超过 10–15 张，避免积压</li>
+</ul>
+
+<h3>2. 影子跟读（Shadowing）🗣️</h3>
+<p>边听音频边几乎同步地复述内容（滞后约半秒）。系统性综述（44 项研究）表明它能显著改善发音可懂度、流利度和韵律感。</p>
+<ul>
+  <li>选 30–60 秒、难度略低于阅读水平的音频</li>
+  <li>步骤：先盲听理解 → 看文稿 → 脱稿跟读 → 同步跟读</li>
+  <li>每天 5–10 分钟即可；素材推荐 Dreaming Spanish、Easy Spanish</li>
+</ul>
+
+<h3>3. 沉浸式使用</h3>
+<ul>
+  <li>手机、电脑系统语言切换为西班牙语</li>
+  <li>看剧三遍法：中文字幕（懂剧情）→ 西语字幕（连音形）→ 无字幕（练听力）</li>
+  <li>把一个爱好"绑定"到西语上：喜欢播客故事就听 <span class="es">Radio Ambulante</span></li>
+</ul>
+
+<h3>4. 输出倒逼学习</h3>
+<ul>
+  <li>每天录 3 分钟西语独白，回听找卡壳点</li>
+  <li>写西语日记（每天 1–3 句即可），用 LangCorrect 或 HiNative 获得母语者批改</li>
+  <li>先自己猜着写，再查证——不要先写好中文再翻译</li>
+</ul>
+
+<div class="warn">
+<strong>常见误区：</strong>下载一堆资源却不坚持任何一个（"收藏 = 学过"）；只做选择题式输入不开口；孤立背单词表而不放进短语和场景。
+</div>
+
+<h2 id="licheng">第六部分 · 学习进度里程碑（自查表）</h2>
+<table>
+  <tr><th>时间</th><th>应该能做到</th></tr>
+  <tr><td>1 个月</td><td>准确朗读任何西语文本；自信自我介绍；认读 100+ 单词</td></tr>
+  <tr><td>3 个月</td><td>进行 5 分钟基础对话；听懂慢速清晰的语音（理解度 70%+）</td></tr>
+  <tr><td>6 个月</td><td>抓住母语播客大意；独立应对旅行场景；开西语字幕看剧</td></tr>
+  <tr><td>12 个月</td><td>就各种话题对话 15–20 分钟；读懂新闻（理解度 70%+）</td></tr>
+</table>
+<div class="note">进度参考：每天学 1–2 小时，约 3–6 个月达 A2，6–12 个月达 B1，12–18 个月达 B2。西班牙语是 FSI 分级中较易的语言。</div>
+
+<h2 id="ziyuan">第七部分 · 精选资源与网站</h2>
+
+<h3>📐 免费课程与体系</h3>
+<table>
+  <tr><th>资源</th><th>类型</th><th>说明</th></tr>
+  <tr><td><a href="https://www.languagetransfer.org" target="_blank" rel="noopener">Language Transfer</a></td><td><span class="tag free">免费</span>音频课</td><td>Complete Spanish 共 90 集，理解式教学法，入门首选</td></tr>
+  <tr><td><a href="https://studyspanish.com" target="_blank" rel="noopener">StudySpanish.com</a></td><td><span class="tag free">免费</span>网站</td><td>语法覆盖最全的免费网站</td></tr>
+  <tr><td><a href="https://www.lawlessspanish.com" target="_blank" rel="noopener">Lawless Spanish</a></td><td><span class="tag free">免费</span>课程</td><td>30 单元入门自学课，含分级测试</td></tr>
+  <tr><td><a href="https://cvc.cervantes.es" target="_blank" rel="noopener">Centro Virtual Cervantes</a></td><td><span class="tag free">免费</span>官方</td><td>塞万提斯学院官方材料，含文化板块</td></tr>
+  <tr><td><a href="https://www.dreamingspanish.com" target="_blank" rel="noopener">Dreaming Spanish</a></td><td><span class="tag free">免费</span>视频</td><td>沉浸式可理解输入，按级别分级</td></tr>
+</table>
+
+<h3>📱 App</h3>
+<table>
+  <tr><th>App</th><th>适合</th><th>费用</th></tr>
+  <tr><td>Duolingo（多邻国）</td><td>游戏化习惯养成（辅助）</td><td>免费</td></tr>
+  <tr><td>Anki / Quizlet</td><td>间隔重复背单词</td><td>免费</td></tr>
+  <tr><td>Memrise / Drops</td><td>配图记词</td><td>免费+订阅</td></tr>
+  <tr><td>Busuu</td><td>母语者批改与社区互动</td><td>免费+订阅</td></tr>
+  <tr><td>Babbel</td><td>结构化课程</td><td>订阅</td></tr>
+</table>
+
+<h3>🎧 听力与播客</h3>
+<table>
+  <tr><th>资源</th><th>水平</th><th>特点</th></tr>
+  <tr><td>Coffee Break Spanish</td><td>A1–B1</td><td>从零开始的结构化短课</td></tr>
+  <tr><td>Notes in Spanish</td><td>A2–C1</td><td>真实语速对话，分级清晰</td></tr>
+  <tr><td>Easy Spanish（YouTube）</td><td>A2+</td><td>街头采访，双语字幕</td></tr>
+  <tr><td>Radio Ambulante</td><td>B2+</td><td>拉美叙事类播客，配西语字幕</td></tr>
+  <tr><td>每日西语听力（App）</td><td>全级别</td><td>中文界面，海量分级素材</td></tr>
+</table>
+
+<h3>🗣️ 口语与写作反馈</h3>
+<table>
+  <tr><th>资源</th><th>形式</th><th>费用</th></tr>
+  <tr><td>Tandem / HelloTalk</td><td>语言交换</td><td>免费</td></tr>
+  <tr><td>italki / Preply</td><td>付费一对一外教</td><td>约 $10–25/节</td></tr>
+  <tr><td>LangCorrect</td><td>母语者批改写作</td><td>免费</td></tr>
+  <tr><td>HiNative</td><td>提问式答疑</td><td>免费</td></tr>
+  <tr><td>Conjuguemos</td><td>动词变位专项训练</td><td>免费</td></tr>
+</table>
+
+<h3>📙 中文学习者专用</h3>
+<table>
+  <tr><th>资源</th><th>说明</th></tr>
+  <tr><td>西班牙语助手</td><td>词典+变位+例句，国内西语学习者标配</td></tr>
+  <tr><td>《现代西班牙语》</td><td>国内经典教材"蓝宝书"，语法体系完整</td></tr>
+  <tr><td>AULA 国际版</td><td>全球广泛使用的交际式教材</td></tr>
+</table>
+
+<h3>📚 阅读与考试</h3>
+<ul>
+  <li><strong>BBC Mundo / El País</strong>：西语新闻，中高级阅读素材</li>
+  <li><strong>Beelinguapp / LingQ</strong>：双语对照阅读工具</li>
+  <li><strong>Olly Richards 短篇故事集</strong>：面向学习者的双语读物</li>
+  <li><strong>DELE</strong>：塞万提斯学院官方认证，证书永久有效；B1/B2 是常见目标</li>
+  <li><strong>RAE 词典</strong>（dle.rae.es）：西班牙皇家学院官方词典，权威最终解释</li>
+</ul>
+
+<h2 id="jihua">第八部分 · 每周执行计划</h2>
+<div class="ok">
+<strong>每天</strong>：10 分钟闪卡复习 + 15–20 分钟听力（播客或 Dreaming Spanish）<br>
+<strong>每周 2–3 次</strong>：语法专项 + 动词变位练习（30 分钟）<br>
+<strong>每周 1–2 次</strong>：读一篇西语文章并摘抄生词 + 写 3 句日记<br>
+<strong>每周至少 1 次</strong>：与真人开口（语伴或外教 30 分钟）<br>
+<strong>随时</strong>：跟读 5 分钟影子练习，或录 3 分钟独白
+</div>
+
+<div class="note">
+<strong>核心原则：坚持 &gt; 强度。</strong>每天 15 分钟远胜周末突击 3 小时；一个月后录一段自己的口语，三个月后再录一次对比——进步会看得见。
+</div>
+</main>
+</div>
+
+<button id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})" title="返回顶部">⬆</button>
+
+<script>
+  // 暗色模式切换（记忆偏好）
+  function toggleTheme() {
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('es-guide-dark', dark ? '1' : '0');
+    document.getElementById('themeBtn').textContent = dark ? '☀️ 亮色' : '🌗 暗色';
+  }
+  if (localStorage.getItem('es-guide-dark') === '1') {
+    document.documentElement.classList.add('dark');
+    document.getElementById('themeBtn').textContent = '☀️ 亮色';
+  }
+
+  // 全篇表格搜索过滤
+  document.getElementById('search').addEventListener('input', function () {
+    const q = this.value.trim().toLowerCase();
+    document.querySelectorAll('table').forEach(t => {
+      t.closest('table').style.display = '';
+      t.querySelectorAll('tr').forEach((tr, i) => {
+        if (i === 0) return; // 保留表头
+        tr.style.display = (!q || tr.textContent.toLowerCase().includes(q)) ? '' : 'none';
+      });
+    });
+  });
+
+  // 返回顶部按钮
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => {
+    topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>亚马逊运营学习手册 · 合规、站外与运营体系</title>
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --ink:#22303f; --line:#e6eaf1; --brand:#2a6e5f; --brand2:#43b8a5; --accent:#e8a13a; --sidebar-w:280px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; margin:0; background:var(--bg); color:var(--ink); line-height:1.9; font-size:15.5px; }
+  aside.sidebar { position:fixed; inset:0 auto 0 0; z-index:30; width:var(--sidebar-w); background:var(--card); border-right:1px solid var(--line); display:flex; flex-direction:column; }
+  .sidebar .head { padding:20px 22px 16px; border-bottom:1px solid var(--line); flex-shrink:0; }
+  .sidebar .head .t { font-weight:800; font-size:16px; color:var(--brand); }
+  .sidebar .head .s { color:#9aa8ba; font-size:12px; margin-top:2px; }
+  .sidebar nav { flex:1; overflow-y:auto; padding:12px 14px 28px; font-size:13px; }
+  .sidebar .part { font-weight:800; color:#9aa8ba; font-size:12px; margin:14px 0 4px; padding:0 10px; }
+  .sidebar a { display:block; padding:6px 10px; margin:2px 0; border-radius:8px; color:#4a6f65; text-decoration:none; line-height:1.5; border-left:3px solid transparent; }
+  .sidebar a:hover { background:#eaf5f2; color:var(--brand); }
+  .sidebar a.active { background:#eaf5f2; color:var(--brand); font-weight:700; border-left-color:var(--accent); }
+  main { margin-left:var(--sidebar-w); }
+  main .inner { max-width:1560px; margin:0 auto; padding:0 56px 90px; width:100%; }
+  header.hero { background:linear-gradient(120deg,#1d5c50 0%,#2a6e5f 50%,#43b8a5 100%); color:#fff; padding:42px 56px 34px; margin-bottom:28px; }
+  header.hero h1 { font-size:28px; margin:0 0 8px; letter-spacing:1px; }
+  header.hero .sub { color:rgba(255,255,255,.85); font-size:14px; margin:0; }
+  .note { background:#fff9ec; border:1px solid #f3ddad; border-left:6px solid var(--accent); border-radius:10px; padding:12px 18px; font-size:14px; color:#7a5a16; margin-bottom:24px; }
+  .chapter { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:30px 38px 24px; margin:26px 0; box-shadow:0 2px 10px rgba(30,60,90,.06); }
+  .chapter h2 { font-size:21px; color:var(--brand); margin:0 0 18px; padding-bottom:12px; border-bottom:2px solid var(--line); display:flex; align-items:center; gap:10px; }
+  .chapter h2 .chnum { background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; border-radius:9px; padding:2px 14px; font-size:15px; flex-shrink:0; }
+  .chapter h3 { font-size:17px; color:#1f2d3d; margin:24px 0 10px; border-left:5px solid var(--accent); padding-left:12px; }
+  .chapter p { margin:9px 0; }
+  .chapter li { margin:6px 0; }
+  .chapter table { border-collapse:separate; border-spacing:0; width:100%; font-size:14px; margin:12px 0 18px; border-radius:10px; overflow:hidden; box-shadow:0 0 0 1px var(--line); }
+  .chapter th, .chapter td { border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:9px 14px; text-align:left; vertical-align:top; }
+  .chapter th:last-child, .chapter td:last-child { border-right:none; }
+  .chapter tr:last-child td { border-bottom:none; }
+  .chapter th { background:#eaf3fb; color:var(--brand); font-weight:700; white-space:nowrap; }
+  .chapter tr:nth-child(even) td { background:#fafcfe; }
+  .formula { background:linear-gradient(90deg,#eaf3fb,#eefaf6); border:1.5px dashed #8fb8dd; border-radius:10px; padding:12px 18px; font-weight:800; color:var(--brand); font-size:16px; margin:14px 0; }
+  .top { position:fixed; right:26px; bottom:26px; z-index:40; background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; padding:10px 18px; border-radius:24px; text-decoration:none; font-size:13px; font-weight:700; box-shadow:0 4px 14px rgba(42,110,95,.35); }
+  @media (max-width:1100px) {
+    body { font-size:15px; }
+    main { margin-left:0; }
+    main .inner { padding:0 16px 60px; }
+    header.hero { padding:24px 20px 22px; } header.hero h1 { font-size:21px; }
+    .chapter { padding:20px 18px 18px; }
+    .chapter table { display:block; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .chapter th, .chapter td { padding:8px 11px; font-size:13px; }
+    aside.sidebar { transform:translateX(-102%); transition:transform .28s cubic-bezier(.2,.8,.3,1); box-shadow:0 0 28px rgba(0,0,0,.2); width:min(84vw,360px); }
+    body.drawer-open aside.sidebar { transform:translateX(0); }
+    body.drawer-open { overflow:hidden; }
+    .mask { display:block; position:fixed; inset:0; z-index:25; background:rgba(15,35,60,.5); opacity:0; pointer-events:none; transition:opacity .28s; }
+    body.drawer-open .mask { opacity:1; pointer-events:auto; }
+    .menu-btn { display:block; position:fixed; left:16px; bottom:24px; z-index:41; background:linear-gradient(135deg,#e8a13a,#f0b95c); color:#fff; border:none; cursor:pointer; padding:13px 22px; border-radius:30px; font-size:14.5px; font-weight:800; box-shadow:0 4px 14px rgba(232,161,58,.45); }
+  }
+  .menu-btn, .mask { display:none; }
+  .menu-btn { display:none; }
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="head">
+    <div><div class="t">📗 运营学习手册</div><div class="s">合规 · 站外 · 运营体系（配套主文档）</div></div>
+    <button class="close" id="closeBtn">✕</button>
+  </div>
+  <nav><div class="part">第一部分 · 合规与账号安全</div><a href="#ch0" data-sec="ch0"><span class="no">01</span>2026 亚马逊风控白皮书：合规是唯一的长期路线</a><a href="#ch1" data-sec="ch1"><span class="no">02</span>账号安全岗每日 SOP（2026 风控升级版）</a><a href="#ch2" data-sec="ch2"><span class="no">03</span>关联流量矩阵：占比 20% 的第二流量池</a><div class="part">第二部分 · 流量与站外推广</div><a href="#ch3" data-sec="ch3"><span class="no">04</span>站外推广三波流打法：一波流 / 间断流 / 持续流</a><a href="#ch4" data-sec="ch4"><span class="no">05</span>站外渠道实操：群组、Deal 站与红人</a><div class="part">第三部分 · 运营体系与 SOP</div><a href="#ch5" data-sec="ch5"><span class="no">06</span>新品 30 天爆款打造工作清单</a><a href="#ch6" data-sec="ch6"><span class="no">07</span>资料库地图：AmazonFolderAnything 全景索引</a></nav>
+</aside>
+<div class="mask" id="mask"></div>
+<main>
+  <header class="hero">
+    <h1>📗 亚马逊运营学习手册</h1>
+    <p class="sub">合规与账号安全 · 关联流量与站外推广 · 运营体系 SOP ｜ 提炼自本地资料库</p>
+  </header>
+  <div class="inner">
+    <p class="note"><b>使用说明：</b>本手册是《亚马逊站内广告高阶培训全课程》的姊妹篇，内容提炼自本地资料库（合规与申诉、站外与出海、表格模板与财务等文件夹）。主文档管"怎么打广告"，本手册管"怎么安全地运营与补量"。左侧目录跟随滚动；移动端点左下角「📗 目录」。</p>
+    <section class="chapter" id="ch0"><h2><span class="chnum">01</span>2026 亚马逊风控白皮书：合规是唯一的长期路线</h2>
+<h3>1.1 平台底层转型：从野蛮增长到 AI 科技监管</h3>
+<p>亚马逊已完成本质转型：野蛮增长平台 → 强监管合规平台 → <b>AI 驱动的科技监管平台</b>。2026 年的风控逻辑是"AI 风控逻辑，不是人工逻辑"——<b>谁受益，扫谁</b>，不再是"谁操作扫谁"。</p>
+<h3>1.2 品牌滥用：品牌已是信用主体</h3>
+<table><tr><th>风控点</th><th>内容</th></tr>
+<tr><td>违规合并</td><td>合并种子、合并僵尸变体，纳入扫品牌范畴</td></tr>
+<tr><td>授权权限</td><td>管理员/权利所有者/注册代理三个角色均不建议授权；安全模式是给"销售权益"或单店铺单品牌</td></tr>
+<tr><td>刷单+侵权绩效</td><td>连带牵扯品牌，纳入扫品牌范畴</td></tr></table>
+<p><b>核心变化：封的可能不是店铺，而是品牌+店铺一起穿</b>。品牌是信用主体，一个品牌连坐多个店铺的案例（年销 4000 万美金的大麦 5 店全灭）已经发生。</p>
+<h3>1.3 视频验证：常态化</h3>
+<ul><li>2025 下半年至今，视频验证（供应链、虚拟视频、店铺违规冻结申诉资金需法人配合）从未间断，白帽黑帽都扫。</li>
+<li>法人规划：能联系、配合度高、谈吐清晰，尽量控制 25-45 岁区间。</li>
+<li>趋势：视频验证常态化，冻结资金、二审、供应链审核都会绑定视频。</li></ul>
+<h3>1.4 2026-02-12 变体评论新规</h3>
+<p>禁止<b>功能差异显著</b>的商品变体共享用户评价；仅允许颜色、尺寸、包装数量等<b>不影响核心功能</b>的变体共享评论（如同款不同色、同功能不同尺寸的床品）。功能差异大的变体（不同型号手机壳）不再共享评论。</p>
+<h3>1.5 购物车 AI 扫雷</h3>
+<p>亚马逊 AI 模型每天在平台外"扫雷"：扫独立站、TEMU、SHEIN、eBay、Walmart 是否"雷同、相似、价格低于亚马逊"，目标是保护平台价格体系——所以会经常掉购物车、掉权重。两条应对路线：<b>激进方案</b>是各平台同步上量对冲；<b>稳妥方案</b>是换图换描述，与其它平台做差异。</p>
+<h3>1.6 一句话总结</h3>
+<p class="formula">真实卖家 + 合规运营 = 长期路线。固定电脑、固定网络、固定浏览器；不频繁改店铺资料（公司名/地址/法人/收款/信用卡），不频繁切换 IP。</p>
+</section>
+<section class="chapter" id="ch1"><h2><span class="chnum">02</span>账号安全岗每日 SOP（2026 风控升级版）</h2>
+<h3>2.1 每日必做（紧急优先级，当天闭环）</h3>
+<ol><li><b>邮箱全量排查</b>（含垃圾邮件）：盯高危关键词——P-4、INFORM、KYC、二审、关联、下架、冻结、绩效警告；异常邮件立即截图存档 → 开 Case 跟进 → 同步负责人，全程留痕。</li>
+<li><b>业绩通知逐条核查</b>：政策警告、版权/商标侵权投诉（易触发封号优先处理）、Listing 下架与召回通知；未读新增标注红标，当日闭环。</li>
+<li><b>账号状态深度核查</b>：账户健康（Policy Warning / Suspension / Listing Removal）+ 绩效指标红线：<b>ODR&gt;1%、发货前取消率&gt;2%、迟发率&gt;4%</b> → 立即截图预警并整改。</li>
+<li><b>P-4/视频验证专项筛查（2026 新增）</b>：老号、休眠号、信息变更号单独标注，提前整理营业执照与地址证明等资质。</li></ol>
+<h3>2.2 定期必做：A/B/C 三板块防关联</h3>
+<table><tr><th>板块</th><th>核心动作</th></tr>
+<tr><td>A 软硬件端</td><td>一账号一 IP 一指纹；登录日志查异地/陌生设备；子账号"权限最小化"（只开销售、广告权限），离职当日删除；品牌授权链审核，不与高风险品牌合作</td></tr>
+<tr><td>B 产品端</td><td>Listing 抽检侵权词/敏感词/违规宣称；图片查水印、对比图、名人肖像；类目节点防错放；Review/Feedback 风控</td></tr>
+<tr><td>C 资金端</td><td>收款账户稳定性、结算与预留金跟踪</td></tr></table>
+<h3>2.3 配套申诉工具（本地资料库索引）</h3>
+<ul><li>商品状况投诉 POA 模板 / 货不对板申诉 / 存在缺陷解决办法</li><li>杀虫剂敏感词申诉 POA / 敏感词词库（VAE）</li><li>恶意差评删除模板与成功经验、feedback 100% 删除办法</li><li>品牌备案详细流程（新版）、2026 美国备案步骤、店铺关联 18 种因素</li></ul>
+</section>
+<section class="chapter" id="ch2"><h2><span class="chnum">03</span>关联流量矩阵：占比 20% 的第二流量池</h2>
+<h3>3.1 什么是关联流量</h3>
+<p>通过不同产品、渠道、关键词的相互连接，把消费者引导到你的产品页面。站内流量中关键词搜索占约 70%，而<b>关联流量占站内流量至少 20%</b>，且随运营深化潜力巨大。</p>
+<h3>3.2 关联流量的六大作用</h3>
+<ol><li>免费薅竞品羊毛——在竞品页面旁展示自家产品</li><li>形成流量矩阵，多品串联提高整体转化</li><li>老带新，快速获取排名</li><li>提高产品曝光概率</li><li>给买家多样化选择，避免客户流失</li><li>增加店铺订单量与销售额</li></ol>
+<h3>3.3 买家行为的九个阶段（关联流量的切入点）</h3>
+<p>搜索关键词 → 浏览 → 点击 → 加购/心愿单 → 跳出 → …每个阶段都有对应的关联策略：搜索阶段靠关键词优化；浏览/点击靠主图价格评论；加购后靠定向广告与促销促转化；跳出后靠再营销召回。</p>
+<h3>3.4 与广告体系的衔接</h3>
+<ul><li>关联流量矩阵 = SD 商品定位（自身 ASIN 互投）+ 虚拟捆绑 + 品牌旗舰店关联 + New Model 挂载的组合。</li>
+<li>广告负责"启动"关联（SD 防御、SP 定位），关联位负责"放大"（一起购买、compare 矩阵）。</li>
+<li>关联布局的考核指标：关联位订单占比、详情页流量中"glance views 来自关联"的比例。</li></ul>
+</section>
+<section class="chapter" id="ch3"><h2><span class="chnum">04</span>站外推广三波流打法：一波流 / 间断流 / 持续流</h2>
+<h3>4.1 核心问题：为什么站外推不动关键词排名？</h3>
+<p>答案在投放节奏。以 100 单测款为例的四种安排：当天 100 单（一波流）、隔天 10 单（间断流）、每天 10 单（持续流）、每天递增。<b>一波流冲 BSR 快掉得也快；持续流对关键词排名帮助最大</b>——用"一万元吃一顿西餐，不如一个月营养伙食"来理解权重的累积。</p>
+<h3>4.2 三波流对比</h3>
+<table><tr><th>模式</th><th>做法</th><th>效果</th><th>适用</th></tr>
+<tr><td>一波流</td><td>服务商一次性发完，当天几十到几百单</td><td>BSR 冲得快掉得快，易被恶搞</td><td><b>只适合老品清库存</b>，99% 提升不了关键词自然排名</td></tr>
+<tr><td>间断流</td><td>隔天投放，约两周 6-8 次，调折扣稳 CR</td><td>排名稳定在区间，部分词进前 3 页</td><td>有一定站外资源、能亏一部分钱的卖家（约 $300+ 套餐，备 10 个服务商）</td></tr>
+<tr><td>持续流</td><td>每天投放，配合不同服务商</td><td>BSR 卡在目标位（如小类前 200、新品榜前 50），大部分关键词进前 3 页</td><td>资源充足、舍得亏钱冲排名；推新品最快</li></tr></table>
+<h3>4.3 Keepa 验证标准</h3>
+<p>看 Keepa 排名曲线：<b>波动越小、循序渐进下走的链接，被推起来的概率越大。</b>曲线锯齿剧烈 = 一波流痕迹，权重积累差。</p>
+</section>
+<section class="chapter" id="ch4"><h2><span class="chnum">05</span>站外渠道实操：群组、Deal 站与红人</h2>
+<h3>5.1 Facebook 群组发帖</h3>
+<ul><li>折扣力度与库存挂钩：库存多折扣大。</li>
+<li>选群标准：发帖频率、评价数、点赞数、产品匹配度、群主配合度。</li>
+<li>用订单日期范围报告找"黄金发帖时间段"（周几+几点转化最高）。</li>
+<li>找群方法：搜索 "Amazon + Deals/discount/coupons/codes/Savings/Glitches"；系统推荐相关群；竞对品牌名+产品词搜索。</li></ul>
+<h3>5.2 Deal 站与 WOOT</h3>
+<ul><li>Deal 站分编辑帖与红人帖，预算够选编辑帖；Dealnews 可直接联系平台。</li>
+<li><b>WOOT（亚马逊子公司，合规渠道）</b>：共享 FBA 库存。提报条件：单价 ≥$20、日均 10 单、Review ≥10 条且 ≥4.1 星；BD 库存价值 ≥$1 万（DOTD ≥$19 万）；子体参与率 BD≥65%/DOTD≥75%、变体 ≤20 个；折扣基于 30 天最低价约 10-15%（DOTD 20% off）。价值：新品提量、老品激活、FBM 推广、冗余库存消化、链接权重。</li>
+<li><b>风控警告：</b>WOOT 刷单已被严打——某年销 $4000 万的大麦 5 店因小号上 WOOT 刷单被品牌连坐全灭。</li></ul>
+<h3>5.3 YouTube / Instagram 红人</h3>
+<ol><li>用产品词搜索（如 "bed sheets"），用过滤器锁定发布时间/时长/语言；长尾词工具拓词缩范围。</li>
+<li>评估红人：内容质量、粉丝画像、历史推广效果。</li>
+<li>多渠道布局分散风险：群组+Deal+红人组合，不以单一渠道押注。</li></ol>
+</section>
+<section class="chapter" id="ch5"><h2><span class="chnum">06</span>新品 30 天爆款打造工作清单</h2>
+<h3>6.1 FBA 到货前 15 天（准备期）</h3>
+<ul><li>类目选择：选沾边的小类目（容易抢 BS）</li><li>图片设计：提炼卖点、强调竞对差评痛点、品牌备案做 A+（后台审核需 7 天）与视频</li><li>文案：关键词搜集 → 标题/五点/详描/Search Term；定价参考竞对并做利润表；QA 备 2-10 条</li><li>站外测评资源提前联系</li></ul>
+<h3>6.2 第一周（快速出单）</h3>
+<table><tr><th>动作</th><th>细节</th></tr>
+<tr><td>高价高折扣</td><td>Coupons 或 Coupons+Prime 专享结合；设置关联促销</td></tr>
+<tr><td>早期评论人计划</td><td>若要与老品绑变体，绑之前先开启（否则无法参加）</li></tr>
+<tr><td>测评 1-2 单/天</td><td>权威链接或超链接，保证每天 3-5 单稳定出单</td></tr>
+<tr><td>QA 每周 2-3 个 Post</td><td>提高 listing 活跃度</td></tr>
+<tr><td>自动广告 $5-10/天</td><td>打开流量入口并检验收录；另开一个中低竞价精准广告</td></tr>
+<tr><td>挂 New Model</td><td>挂在类似老品下，老带新省付费流量</td></tr>
+<tr><td>站外放量第一次</td><td>关站内 coupon、设五折 code、带关键词超链接；控制节奏防"操纵销量"警告（提前写 POA）</td></tr></table>
+<h3>6.3 第二周（稳定与扩入口）</h3>
+<ul><li>开手动广告：词根广泛/词组+精否；ASIN 定投（自身+类似产品）；长尾精准组（词源自搜索词报告+工具筛选）。</li><li>QA 继续 3-5 条，Q 与 A 都埋词。</li><li>站外第二次放量；每日数据记录与备注，"有据可循，对症下药"。</li><li>出单目标爬坡：8-10 单/天，放量节奏 = 目标排名日销 ×1.2-1.3。</li></ul>
+</section>
+<section class="chapter" id="ch6"><h2><span class="chnum">07</span>资料库地图：AmazonFolderAnything 全景索引</h2>
+<h3>7.1 文件夹全景</h3>
+<table><tr><th>文件夹</th><th>核心内容</th><th>学习优先级</th></tr>
+<tr><td>亚马逊广告资料（含子目录）</td><td>词海系列、阿波罗、渐进式、压CPC、SD/SB/SPV、AMC、30天新品打法</td><td>★★★（已并入《站内广告》文档第九、十部分）</td></tr>
+<tr><td>合规与申诉</td><td>风控白皮书、账号安全 SOP、品牌备案、申诉 POA 模板、敏感词库、关联流量矩阵</td><td>★★★（本手册第一部分）</td></tr>
+<tr><td>站外与出海</td><td>站外三波流、手把手站外推广、红人实操、Reddit 测评、全流域白皮书</td><td>★★（本手册第二部分）</td></tr>
+<tr><td>表格模板与财务</td><td>打造爆款 30 天清单、FBA 配送费计算表、利润核价表、销量下降 SOP、ABA 关键词模板</td><td>★★（本手册第三部分）</td></tr>
+<tr><td>亚马逊运营资料</td><td>亿级内训教程、FBA 实战手册、WOOT 流程、品牌旗舰店 13 步、划线价 10 种方法、恶搞反击 18 种</td><td>★★</td></tr>
+<tr><td>TiktokFolderAnything</td><td>TK 美区经营方法论、广告投放全攻略、节点大促 Checklist、销量 TOP1000 榜单</td><td>★（站外拓展方向）</td></tr>
+<tr><td>VC账号基础操作笔记</td><td>VC 开类目、AMS 广告、A+ 上传、BD/LD 报名、发票与发货</td><td>★（有 VC 账号时再学）</td></tr>
+<tr><td>工具与skill包</td><td>广告自动化 SOP、关键词语义层级、竞品监控、QA 生成、视频认证题库</td><td>★（工具化时再学）</td></tr></table>
+<h3>7.2 学习路径建议</h3>
+<ol><li>《站内广告高阶培训》主文档（57 章正文 + 三层拓展）——打法主干。</li>
+<li>本手册合规部分（第一部分）——先保命再增长。</li><li>本手册流量与推广（第二部分）——站外补量与新品冲排名。</li><li>本手册运营体系（第三部分）——30 天 SOP 落地执行。</li><li>其余专项（TikTok/VC/工具包）按业务需要再展开。</li></ol>
+</section>
+  </div>
+</main>
+<button class="menu-btn" id="menuBtn">📗 目录</button>
+<a class="top" href="#top">⬆ 顶部</a>
+<script>
+  var sidebar=document.getElementById('sidebar'),mask=document.getElementById('mask'),
+  menuBtn=document.getElementById('menuBtn'),closeBtn=document.getElementById('closeBtn');
+  function toggleDrawer(on){document.body.classList.toggle('drawer-open',on);}
+  menuBtn.addEventListener('click',function(){toggleDrawer(true);});
+  mask.addEventListener('click',function(){toggleDrawer(false);});
+  closeBtn.addEventListener('click',function(){toggleDrawer(false);});
+  document.querySelectorAll('.sidebar nav a').forEach(function(a){a.addEventListener('click',function(){toggleDrawer(false);});});
+  var secs=Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  var links=Array.prototype.slice.call(document.querySelectorAll('.sidebar nav a'));
+  function onScroll(){
+    var cur=secs[0];
+    secs.forEach(function(s){if(s.getBoundingClientRect().top<=140)cur=s;});
+    if(!cur)return;
+    links.forEach(function(a){
+      var on=a.getAttribute('data-sec')===cur.id;
+      a.classList.toggle('active',on);
+      if(on){var nav=document.querySelector('.sidebar nav');nav.scrollTop=Math.max(a.offsetTop-nav.clientHeight/2+a.clientHeight,0);}
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>

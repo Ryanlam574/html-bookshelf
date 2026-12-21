@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>哲学 0→1 学习教程</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:none;margin:18px 18px 26px;padding:38px 72px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🧪例题（思想实验） 💡提示 */
+.def .lb::before{content:"📘 "}
+.ex .lb::before{content:"例 "}
+.tip .lb::before{content:"💡 "}
+details.sol{background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:10px 18px;margin:10px 0 20px}
+details.sol summary{cursor:pointer;font-weight:700;color:var(--acc)}
+::selection{background:#bfe0f5}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">哲学 · 目录</p>
+<div class="toc-body"></div>
+</nav>
+<main>
+<header class="banner">
+<h1>哲学 0→1 学习教程 <small style="font-size:13px;background:#e66100;border-radius:10px;padding:2px 10px;vertical-align:middle">v2026-12-07</small></h1>
+<p class="sub">从零开始理解人类如何思考"想不通的问题"：第 0 课傻瓜式入门 + 15 章完整体系（逻辑 → 形而上学 → 认识论 → 伦理学 → 政治哲学 → 心灵与语言 → 东方哲学）</p>
+<p class="use"><b>颜色约定：</b><b>蓝色📘</b>=定义，<b>绿色例</b>=思想实验，<b>黄色💡</b>=要点提醒，<b>灰色💭</b>=名言/命题。扫一眼图标就知道这块要不要精读。</p>
+</header>
+
+<div class="tip" style="margin-top:14px"><span class="lb">三步学习法（照做就能学会）</span><b>第 1 步 · 建立直觉</b>：每章先读正文引入段和💡要点框，用生活例子把直觉建立起来，不必先记哲学家名字。<b>第 2 步 · 抓住问题</b>：哲学的单元不是"知识点"而是"问题"——读📘定义时问"它在替哪个人回答哪个问题"，把问题列表背下来比背答案重要。<b>第 3 步 · 动手论证</b>：把每个思想实验讲给朋友听，然后替相反的一方辩护一次。<b>节奏</b>：一次学一节，卡壳超过 10 分钟就先标记跳过，哲学的问题两千年没解决，你慢一节课不算失败。</div>
+
+<section>
+<h2 class="chapter" id="ch0">第0课 傻瓜式入门<small>一杯奶茶的时间看懂哲学——不背人名、不堆术语，只靠大白话和思想实验</small></h2>
+
+<h3>0.1 先记住一句话</h3>
+<div class="def"><span class="lb">定义</span><b>科学 = 回答"世界是怎样"的问题；哲学 = 专门处理科学也答不上来的那些"怎样"背后的"凭什么"。</b></div>
+<ul>
+  <li>物理学家说：苹果会下落。哲学问：凭什么说"下落"是它自己的性质，而不是我们的观察方式？</li>
+  <li>经济学家说：加薪能刺激消费。哲学问：凭什么这样"刺激"就是好的？</li>
+  <li>你说：我肯定存在，不然谁在问这个问题。哲学说：恭喜，你已经开始思考了。</li>
+</ul>
+<p>就这么多。哲学不玄乎，它就是<b>给思想做体检</b>。</p>
+
+<h3>0.2 哲学的五大分支：五个"凭什么"</h3>
+<table class="t-txt">
+  <tr><th>分支</th><th>核心问题</th><th>生活版说法</th></tr>
+  <tr><td>形而上学</td><td>世界到底是由什么构成的？</td><td>桌子是原子还是"桌子"？我有灵魂吗？</td></tr>
+  <tr><td>认识论</td><td>我们怎么知道自己知道？</td><td>眼见一定为实吗？AI 说的算知识吗？</td></tr>
+  <tr><td>伦理学</td><td>什么是对、什么是好？</td><td>撒小谎救人行不行？电车要不要扳道岔？</td></tr>
+  <tr><td>逻辑学</td><td>什么样的推理算有效？</td><td>"大家都这么说"凭什么就是对的？</td></tr>
+  <tr><td>美学 / 政治哲学 / 心灵哲学…</td><td>美是什么？正义是什么？意识是什么？</td><td>丑的东西能是艺术吗？税收凭什么正当？</td></tr>
+</table>
+
+<h3>0.3 三个思想实验，三分钟入门</h3>
+<div class="ex"><span class="lb">思想实验</span><b>电车难题</b>：一辆失控电车即将撞死 5 个人，你可以扳道岔让它转向另一条轨道——只撞死 1 个人。扳吗？几乎所有人说扳。变体：把那 1 个人换成"把一个胖子推下天桥挡住电车"，多数人就不肯了。同样是"1 换 5"，为什么结果不同？——这就是伦理学的入口：结果对了还不够，<b>手段本身也有对错</b>。</div>
+<div class="ex"><span class="lb">思想实验</span><b>缸中之脑</b>：假设你的大脑泡在营养液里，一切感觉都由计算机喂给你——你怎么证明自己<b>不是</b>这颗缸中之脑？《黑客帝国》《盗梦空间》都是这个问题的电影版。它逼出认识论的核心：你能 100% 确定的东西，到底有几样？</div>
+<div class="ex"><span class="lb">思想实验</span><b>忒修斯之船</b>：一艘船的木板被逐块换新，全部换完之后，它还是原来那艘船吗？如果是，你换掉的零件一件没剩；如果不是，它从第几块木板开始变成了"另一艘船"？——这就是形而上学的入口：<b>同一性</b>问题。顺带一问：连续换完零件的你，还是十年前的你吗？</div>
+
+<h3>0.4 哲学与科学的分工</h3>
+<div class="def"><span class="lb">定义</span>历史上牛顿的书叫《自然哲学的数学原理》——今天的物理、心理、经济、逻辑，很多都曾是"哲学"的分支，长大成人后就搬出去单过了。所以哲学的领地有个朴素定义：<b>还没被实验接管、但人类一定要想清楚的问题</b>。</div>
+<div class="tip"><span class="lb">要点</span>判断一个问题归谁管，只看一点：<b>能不能靠测量解决？</b>能，交给科学；暂时不能、但又绕不开的（什么算正当、什么算知道、什么算自我），就还在哲学手里。哲学不是科学的对手，是科学的守夜人。</div>
+
+<h3>0.5 第 0 课小测（先自己想，再点开答案）</h3>
+<ol>
+  <li>"人生的意义是什么"这个问题，适合用显微镜、望远镜或大数据来回答吗？为什么？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>不适合。测量只能告诉我们事实（世界是怎样），回答不了价值（该怎样活）。前者是"实然"，后者是"应然"，从"是怎样"推不出"该怎样"——这个鸿沟叫<b>是与应当的鸿沟</b>（休谟提出），是伦理学的第一课。</p></details>
+<ol start="2">
+  <li>朋友说："哲学无用，不能当饭吃。"你怎么用一句哲学式反问回应？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>可以反问："你说'无用'，是用什么标准衡量'有用'的？这个标准本身谁规定的？"——他必须先回答一个哲学问题，才能为"哲学无用"辩护。顺便一提：他用来讲理的方式（讲理为什么好）也是哲学问题。哲学不是没被用上，而是<b>用得不知不觉</b>。</p></details>
+<ol start="3">
+  <li>你十年前的身体细胞几乎换过一遍，记忆也在淡忘。凭什么是"同一个你"在读这句话？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>没有任何标准答案——这正是哲学的魅力。可能的回答：靠身体的连续性（忒修斯之船式）、靠心理的连续性（记忆与性格的接力）、靠"没有一个叫做'你'的东西，只有连续的故事"（佛教与休谟倾向）。第 4、6 章会正式处理它。</p></details>
+
+<div class="sum"><span class="lb">本课要点</span>① 哲学=处理科学答不上的"凭什么"；② 五大分支对应五个"凭什么"；③ 三个入门思想实验：电车难题（伦理）、缸中之脑（认识论）、忒修斯之船（形而上学）；④ 是与应当之间有道鸿沟。带着这三个实验进入第 1 章。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch1">第1章 哲学是什么：问题、方法与分支<small>先建立整本书的地图——哲学不是一堆观点，而是一套"把问题问清楚"的手艺</small></h2>
+
+<h3>1.1 哲学的字面意思</h3>
+<div class="def"><span class="lb">定义</span><b>Philosophy（哲学）= philo（爱）+ sophia（智慧）</b>，直译"爱智慧"。注意：它不叫"拥有智慧"，而叫"追求智慧"。柏拉图笔下，苏格拉底反复强调自己唯一知道的是自己无知——<b>承认无知，是哲学的起点</b>。"哲学"这个中文词由日本学者西周翻译自 Greek philosophy，取"哲"（明智）之义。</div>
+
+<h3>1.2 哲学的三件工具</h3>
+<p>哲学没有实验室，但有三件人人可用的工具：</p>
+<ul>
+  <li><b>概念分析</b>：把一个模糊的词拆清楚。比如"公平"至少包含：按劳分配？按需分配？人人相同？先搞清在谈哪一种，争论才会减少一半。</li>
+  <li><b>论证</b>：哲学的定理不是测出来的，是<b>论证</b>出来的。给结论配理由，理由连成阶梯。</li>
+  <li><b>思想实验</b>：实验物理学家用对撞机，哲学家用假想情境。把变量单独拎出来逼问直觉（电车、缸中之脑、洞穴）。</li>
+</ul>
+
+<h3>1.3 论证：哲学的"单位运算"</h3>
+<div class="def"><span class="lb">定义</span><b>论证 = 前提 + 推理 + 结论</b>。一个论证可以失败在两处：前提为假（事实问题），或推理无效（逻辑问题）。评价别人观点时，先分清你反对的是哪个前提，还是那条推理。</div>
+<div class="ex"><span class="lb">思想实验</span>分析这句话："德性好的人配得上更多财富；所以我该多赚钱。"拆开看有三个前提：①存在'配得上'的道德秩序；②财富是德性的报酬；③我比较"好"。每一条都可以单独质疑——<b>日常争论往往是三个前提各说各话</b>。</div>
+<div class="tip"><span class="lb">要点</span>哲学讨论的礼貌：不要问"你同意吗"，要问"你的理由是哪几条、哪一条我最可能反驳"。能不能说出对方观点让<b>对方本人</b>点头（强人梯原则），是理解是否发生的硬指标。</div>
+
+<h3>1.4 本书的地图</h3>
+<table>
+  <tr><th>板块</th><th>章节</th><th>一句话概括</th></tr>
+  <tr><td>工具</td><td>第 3 章 逻辑学</td><td>怎么推不出错</td></tr>
+  <tr><td>世界观</td><td>第 4 章 形而上学</td><td>世界由什么构成</td></tr>
+  <tr><td>根据</td><td>第 5 章 认识论</td><td>凭什么说知道</td></tr>
+  <tr><td>人与价值</td><td>第 7、8、9 章</td><td>对、正义、美</td></tr>
+  <tr><td>边界与反思</td><td>第 10–13 章</td><td>信仰、科学、语言、生命意义</td></tr>
+  <tr><td>另一半传统</td><td>第 14 章 东方哲学</td><td>中国与印度的回答</td></tr>
+</table>
+<div class="sum"><span class="lb">本章要点</span>① 哲学=爱智慧：从承认无知开始；② 三件工具：概念分析、论证、思想实验；③ 论证=前提+推理+结论，反驳先定位失败点；④ 全书地图：工具 → 世界 → 知识 → 价值 → 边界 → 东方。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch2">第2章 哲学史总览：一条时间线读懂两千年<small>不记年代，只记"问题接力棒"如何传递——每个时代都有它最焦虑的问题</small></h2>
+
+<h3>2.1 四个时代，四种焦虑</h3>
+<table class="t-txt">
+  <tr><th>时代</th><th>中心问题</th><th>代表人物</th><th>标志性口号</th></tr>
+  <tr><td>古希腊（前 600–前 300）</td><td>世界的本原与人的德性</td><td>苏格拉底、柏拉图、亚里士多德</td><td>"未经省察的人生不值得过"</td></tr>
+  <tr><td>中世纪（400–1400）</td><td>信仰与理性如何调和</td><td>奥古斯丁、阿奎那</td><td>"基督教真哲学，即天学与哲学的和解"</td></tr>
+  <tr><td>近代（1600–1800）</td><td>知识的来源与界限</td><td>笛卡尔、休谟、康德</td><td>"我思故我在"</td></tr>
+  <tr><td>现当代（1800–今）</td><td>意识、语言、生存与正义</td><td>尼采、维特根斯坦、罗尔斯</td><td>"上帝死后，人当如何"</td></tr>
+</table>
+
+<h3>2.2 接力赛：三棒跑完西方哲学主线</h3>
+<div class="def"><span class="lb">定义</span><b>第一棒·柏拉图 vs 亚里士多德</b>：柏拉图说，真正真实的是"理念"（完美圆形只存在于思想中，地上所有圆都是它的拙劣摹本）；亚里士多德说，本质就在事物之中，离开具体事物谈"理念"是空的。<b>此后两千年的西方哲学，怀特海说不过是"给柏拉图做注脚"</b>——每个立场都离这两位不远。</div>
+<div class="def"><span class="lb">定义</span><b>第二棒·理性主义 vs 经验主义</b>：知识从哪来？理性派（笛卡尔、莱布尼茨）说：靠纯推理，如几何学；经验派（洛克、休谟）说：一切知识来自感官经验，推理只是重组材料。休谟走到极端：连"因果"都只是习惯性联想——科学大厦的地基被他抽掉了。</div>
+<div class="def"><span class="lb">定义</span><b>第三棒·康德的"哥白尼式革命"</b>：康德调和两派——不是心灵绕着世界转（被动反映世界），而是世界绕着心灵转：时间、空间、因果是心灵的"出厂设置"，经验必须经由它才能成为经验。既解释了科学何以可能，也划出了"物自体"这个永远够不着的区域。<b>康德之后，哲学分头走向德国观念论、现象学与分析哲学。</b></div>
+
+<h3>2.3 现当代的两条岔路</h3>
+<ul>
+  <li><b>大陆传统</b>（现象学—存在主义—解构）：关心意识、生存、权力与语言的生命经验，代表：胡塞尔、海德格尔、萨特、福柯；</li>
+  <li><b>分析传统</b>（逻辑—语言—心灵）：关心概念澄清与严格论证，代表：弗雷格、罗素、维特根斯坦、蒯因。</li>
+</ul>
+<div class="tip"><span class="lb">要点</span>两条岔路不是楚河汉界，读第 12、13 章时会发现它们常问同一个问题、只是工具不同。第 14 章补上东方：中国哲学几乎与古希腊同期（孔子早于苏格拉底半个世纪），印度哲学与佛教关心的问题，恰好是西方"心灵与自我"章节的镜像。</div>
+<div class="sum"><span class="lb">本章要点</span>① 四个时代的中心问题：本原与德性 → 信仰与理性 → 知识来源 → 意识与生存；② 主线三棒：柏拉图/亚里士多德 → 理性派/经验派 → 康德综合；③ 现当代分成大陆与分析两条路；④ 东方哲学是并行的另一条大河。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch3">第3章 逻辑学：怎样推不出错<small>批判性思维的操作手册——学会识别 12 种常见谬误，你就超过 90% 的网络争论</small></h2>
+
+<h3>3.1 有效 ≠ 真</h3>
+<div class="def"><span class="lb">定义</span><b>有效论证</b>：如果前提为真，结论<b>必然</b>为真——注意"有效"说的是形式，不管内容真假。"所有猫都有翅膀；会飞的都是猫；所以猫会飞"——形式上无懈可击（若前提真结论必真），但前提假。<b>真 + 有效 = 健全（sound）论证</b>，这才是我们追求的。</div>
+<div class="f">三段论经典形式：所有人都会死（大前提）；苏格拉底是人（小前提）；⇒ 苏格拉底会死（结论）。</div>
+
+<h3>3.2 十二种常见谬误（实战清单）</h3>
+<table class="t-txt">
+  <tr><th>谬误</th><th>形式</th><th>例子</th></tr>
+  <tr><td>人身攻击</td><td>反驳人而非反驳理由</td><td>"他学历低，说的经济观点不足为信"</td></tr>
+  <tr><td>诉诸权威</td><td>把权威当证明</td><td>"诺奖得主推荐的保健品必然有效"</td></tr>
+  <tr><td>诉诸大众</td><td>人多 = 对</td><td>"千万人转发过，还能是假的？"</td></tr>
+  <tr><td>稻草人</td><td>歪曲对方再反驳</td><td>"你反对加班文化？就是想躺平呗"</td></tr>
+  <tr><td>滑坡</td><td>断言连锁反应必然发生</td><td>"今天迟到一分钟，明天就敢旷工"</td></tr>
+  <tr><td>假两难</td><td>只给两个选项</td><td>"不支持就是反对"</td></tr>
+  <tr><td>循环论证</td><td>结论偷偷当地前提</td><td>"《圣经》为真，因为它说自己是真理"</td></tr>
+  <tr><td>后此谬误</td><td>先后 = 因果</td><td>"我吃了药第二天就好了，是药有效"（也许本来就会好）</td></tr>
+  <tr><td>合成谬误</td><td>部分有性质 ⇒ 整体有</td><td>"每个球员都强，所以球队必然强"</td></tr>
+  <tr><td>诉诸同情</td><td>用情绪替代理由</td><td>"看在他家困难的份上，判决就……"</td></tr>
+  <tr><td>偷换概念</td><td>同一个词换含义</td><td>"好产品值得买；他是好人；所以他做的东西值得买"</td></tr>
+  <tr><td>以偏概全</td><td>样本小却下全称结论</td><td>"我认识的 X 地人都精明"</td></tr>
+</table>
+
+<h3>3.3 归纳与最佳解释</h3>
+<div class="def"><span class="lb">定义</span><b>演绎</b>从一般推个别，结论必然；<b>归纳</b>从多个个别推一般，结论只有概率支持——"每个观察到的乌鸦是黑的"推不出"所有乌鸦都是黑的"。科学本质上是归纳的，休谟指出这永远有缺口（明天太阳会不会升起，逻辑上并不保证）。实践中我们依赖<b>最佳解释推理</b>：谁对现象的解释既覆盖事实、又最少奇迹，就先信谁。</div>
+<div class="ex"><span class="lb">思想实验</span><b>乌鸦悖论</b>（亨佩尔）："所有乌鸦都是黑的"逻辑上等价于"所有非黑的东西都不是乌鸦"。那一只绿色的苹果、一张白纸，也算这条定律的证据吗？形式上算，直觉上荒谬——它提示：归纳证据的支持力，不只看逻辑形式，还看"信息量"。</div>
+<div class="tip"><span class="lb">要点</span>日常思辨三问：①结论之前有哪些前提？②哪条前提我最怀疑？③有没有也能解释这些事实的别的理由？三问之后仍未崩溃的观点，才值得你暂时相信。</div>
+<div class="sum"><span class="lb">本章要点</span>① 有效（形式对）≠ 真（内容对），健全=真+有效；② 十二谬误是日常推理的体检清单；③ 演绎必然、归纳有缺口，科学靠最佳解释推理过日子；④ 强人梯原则：能替对方把话说得更好，才算听懂。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch4">第4章 形而上学：存在与实在<small>世界到底是由什么构成的——唯名论与实在论、自由意志与决定论、时空中"你"的位置</small></h2>
+
+<h3>4.1 共相问题：椅子是"真实存在"的东西吗</h3>
+<div class="def"><span class="lb">定义</span><b>共相（Universal）</b>：多个个体共享的性质，如"红""圆形""正义"。它们是真实存在的东西，还是只是我们起的标签？<b>实在论</b>（柏拉图、亚里士多德）：共相真实存在，否则凭什么说两朵不同的花"都"是红的？<b>唯名论</b>（奥卡姆、休谟）：世界上只有一个个体的东西，"共相"只是词，奥卡姆剃刀曰"如无必要，勿增实体"。</div>
+<div class="ex"><span class="lb">思想实验</span>数一数这个房间里的"家具"：桌子 1 张、椅子 4 把——可"家具"这个类本身在房间里吗？你无法用镜头拍到"家具"，只能拍到一件件具体物品。但若"家具"纯属虚构，为什么"桌子"就不虚构？任何划分标准都绕不开"分类"这个动作——这正是问题的锋利处。</div>
+
+<h3>4.2 同一性：什么使你成为你</h3>
+<p>第 0 课的忒修斯之船在这里正式展开。两种经典回答：</p>
+<ul>
+  <li><b>空间连续性</b>：物体在时空上连续变化即同一。但"逐块换木板"恰恰是连续的——所以仍是同一艘船？直觉抗议。</li>
+  <li><b>本质标准</b>：找到不变的本质。船的本质也许是设计与结构，人的本质也许是心理连续性（洛克：记忆使你为你）。</li>
+</ul>
+<div class="ex"><span class="lb">思想实验</span><b>transporter 悲剧</b>（《星际迷航》传送机）：机器在地球扫描并摧毁你的身体，同时在火星以原子级精度重建一个记忆完整的你。你敢坐吗？走进去的那个"你"死了还是活着？如果重建出两个副本呢？——它同时拷问同一性（谁是你）与死亡（什么算死）。</div>
+
+<h3>4.3 自由意志与决定论</h3>
+<div class="def"><span class="lb">定义</span><b>决定论</b>：给定此刻的全部状态，未来唯一确定（拉普拉斯妖）。若物理是决定的，"你本可以选择另一条路"是否只是错觉？三种立场：<b>硬决定论</b>（无自由，责任是幻觉）；<b>相容论</b>（康德、休谟及多数当代哲学家：自由 = 不受强迫地按自己的意愿行动，意愿从哪来不重要）；<b>自由意志论</b>（人确有不服从物理的自由，如休谟所讥"辩护自由"的信仰）。</div>
+<div class="ex"><span class="lb">思想实验</span><b> Newcomb 悖论</b>：一个从不失误的预言家桌上放两盒钱，透明盒 1000 元，不透明盒 100 万元。规则：你可以全拿，也可以只拿不透明盒；而预言家若预见到你全拿，就在不透明盒里放空。理性上"全拿"支配（钱已在那），实践上"只拿不透明盒"的人统计上更富。自由意志、理性和预知之间的纠缠，全在这个盒子里。</div>
+<div class="tip"><span class="lb">要点</span>自由意志不纯是学术题：法律上的"责任"预设了"本可不这么做"。若完全决定论为真，惩罚制度要重新奠基——这是当代法哲学最活跃的接口之一。</div>
+<div class="sum"><span class="lb">本章要点</span>① 共相：实在论 vs 唯名论，奥卡姆剃刀站队；② 同一性的两种标准：时空连续 vs 本质（心理连续）；③ 自由意志三立场：硬决定论、相容论、自由意志论；④ 形而上学问题没有实验裁判，靠概念工程与思想实验推进。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch5">第5章 认识论：我们如何知道<small>知识=得到辩护的真信念？盖梯尔说：不一定——然后一切开始变得有趣</small></h2>
+
+<h3>5.1 知识的经典定义与一次崩塌</h3>
+<div class="def"><span class="lb">定义</span>柏拉图《泰阿泰德篇》以来的经典定义：<b>知识 = 得到辩护的真信念</b>（Justified True Belief）。三个条件缺一不可：你相信它、它为真、你有好的理由。看似无懈可击，直到 1963 年——</div>
+<div class="ex"><span class="lb">思想实验</span><b>盖梯尔反例</b>：你看到办公室里张三在办公，于是相信"张三在办公室"。信念真、有充分知觉辩护。但你看错的其实是张三的外套（人已离开）；碰巧张三真的在——只是躲在最里侧睡觉。三个条件全满足，你却很难说"知道"。结论：真+辩护仍可能"碰巧为真"——<b>知识需要一个排除运气的成分</b>。此后哲学界花了六十年修补定义（增加第四条件、否认运气、因果理论……），至今没有公认答案。</div>
+
+<h3>5.2 理性主义 vs 经验主义（知识从哪来）</h3>
+<table class="t-txt">
+  <tr><th>阵营</th><th>主张</th><th>代表与口号</th></tr>
+  <tr><td>理性主义</td><td>最根本的知识独立于感官，靠理性演绎</td><td>笛卡尔《第一哲学沉思集》："我思故我在"是无可怀疑的第一块基石</td></tr>
+  <tr><td>经验主义</td><td>一切知识源自经验，心灵如白板</td><td>洛克、贝克莱、休谟："倒空它（白板），再让感官来写"</td></tr>
+  <tr><td>康德综合</td><td>经验提供材料，心灵提供结构（时空、因果）</td><td>"没有内容的思维是空的，没有概念的直观是盲的"</td></tr>
+</table>
+<div class="ex"><span class="lb">思想实验</span><b>笛卡尔的恶魔与缸中之脑</b>：笛卡尔设想一个恶魔把一切知觉喂给你（就是第 0 课缸中之脑的祖师爷）。为了筑基，他把一切可疑信念逐一拆毁，只剩"我在怀疑"这件事本身无法再怀疑——怀疑即思考，思考必有个思考者：<b>我思故我在</b>。这块基石是否救得了整座大楼，就是此后五讲的事。</div>
+
+<h3>5.3 怀疑的等级与日常立场</h3>
+<div class="def"><span class="lb">定义</span><b>笛卡尔式怀疑</b>要求 100% 确定才接受；<b>休谟式怀疑</b>指出归纳无逻辑保证；<b>皮尔士与当代的回应</b>：怀疑也须有理由——你不能只在纸上怀疑就否认世界（"纸面怀疑 vs 现实怀疑"）。当代主流是<b>知识的语境主义</b>：'知道'的标准随语境升降，在法庭上要求高，在饭桌上要求低，两者并不矛盾。</div>
+<div class="tip"><span class="lb">要点</span>实践守则：①区分"我没被反驳"与"我被证明了"——多数观点两者都不是；②对高成本决定（手术、投资）提高辩护门槛；③别把"可以怀疑"当"应该否定"——怀疑是筛子不是锤子。</div>
+<div class="sum"><span class="lb">本章要点</span>① 知识=得到辩护的真信念，盖梯尔案例证明"运气"必须被排除，新定义至今悬案；② 理性派求诸推理、经验派求诸感官、康德说心灵自带框架；③ 笛卡尔恶魔引出"我思"，休谟瓦解归纳的必然性；④ 语境主义给出日常出路：辩护标准随语境升降。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch6">第6章 心灵哲学：意识与自我<small>"脑壳里有感觉"这件事，为什么科学至今无法解释</small></h2>
+
+<h3>6.1 心身问题：意识在哪里</h3>
+<div class="def"><span class="lb">定义</span><b>心身问题</b>：心灵与身体是什么关系？<b>二元论</b>（笛卡尔）：心灵与身体是两种不同的实体，在松果腺互动；<b>物理主义</b>（当代主流）：心灵就是大脑过程，别无神秘实体；<b>功能主义</b>：心灵 = 功能组织，与载体无关——硅基芯片原则上也能有心灵（这正是"AI 能不能思考"的哲学接口）。</div>
+<div class="ex"><span class="lb">思想实验</span><b>哲学僵尸</b>（查尔莫斯）：想象一个与你在物理上完全相同的生物——每个神经元、每句话都一样——但内部<b>毫无体验</b>，喊"疼"时只是表现，里面黑着。这个僵尸在概念上似乎无矛盾；若如此，物理描述就漏掉了某种东西——<b>意识的感受质（qualia）</b>。物理主义者则回应：僵尸只是"看着像矛盾"的想象力的幻觉。</div>
+<div class="ex"><span class="lb">思想实验</span><b>玛丽的房间</b>（杰克逊）：玛丽是顶级科学家，从小被关在黑白房间里，通过黑白屏幕学尽关于颜色的一切物理知识。放她出来看见红色那一刻——她学到了新东西吗？若是，"红色看起来怎样"就不是物理知识。这就是"解释鸿沟"：物理事实与主观体验之间，隔着一道尚未搭桥的沟。</div>
+
+<h3>6.2 他心问题与中文屋</h3>
+<div class="def"><span class="lb">定义</span><b>他心问题</b>：你只能直接观察自己的心，别人是否有意识只能推断。实际做法是类比推理：你与我不差上下，你有意识，所以我也应有。<b>中文屋</b>（塞尔）：屋里的我按规则手册处理中文符号，回答天衣无缝，但我一个汉字也不懂。符号操作 ≠ 理解——塞尔用它反驳"强 AI"：跑对了程序不等于有了心智。批评者则说：不懂的是零件，<b>系统整体</b>懂（系统回应）。</div>
+<div class="tip"><span class="lb">要点</span>判断一个动物、婴儿或 AI 有没有心智，我们只有间接证据——这与认识论的处境一模一样。当代争论"大语言模型是否理解"，本质就是 1980 年中文屋之争的重演：分清"行为上会"与"体验上有"，争论就已过半。</div>
+
+<h3>6.3 自我：谁在读这一行</h3>
+<p>洛克说自我=记忆的连续；休谟往内寻找，却只发现一束知觉，找不到"自我"这个独立的东西；佛教"无我"（anattā）同样主张：所谓自我只是五蕴的流转，没有一个固定的主人。当代神经科学与这种"束理论"（bundle theory）意外合拍：自我更像大脑生成的一个<b>模型</b>，而非灵魂座位。</p>
+<div class="sum"><span class="lb">本章要点</span>① 心身问题的三大答案：二元论、物理主义、功能主义；② 哲学僵尸与玛丽的房间揭示解释鸿沟；③ 中文屋：符号操作是否等于理解——AI 争论的老祖宗；④ 自我也许是模型而非实体，休谟与佛教在此会师。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch7">第7章 伦理学：什么是对与错<small>三大理论各举一手牌——后果、义务、德性；外加电车难题的正式解法</small></h2>
+
+<h3>7.1 三大规范伦理理论</h3>
+<table class="t-txt">
+  <tr><th>理论</th><th>判断标准</th><th>代表</th><th>强项 / 弱项</th></tr>
+  <tr><td>后果主义（功利主义）</td><td>行为对错的唯一标准是结果的好坏（最大多数人的最大幸福）</td><td>边沁、密尔</td><td>清晰可算 / 可为"牺牲少数"开门</td></tr>
+  <tr><td>义务论</td><td>有些行为本身就对或就错，不看后果</td><td>康德</td><td>守住底线 / 规则冲突时难裁决</td></tr>
+  <tr><td>德性论</td><td>问"有德者会怎么做"，聚焦品格而非行为</td><td>亚里士多德、儒家</td><td>贴近生活 / 指引偏模糊</td></tr>
+</table>
+
+<h3>7.2 功利主义的两副面孔与三大反例</h3>
+<div class="def"><span class="lb">定义</span><b>行为功利主义</b>：每次都算最大化幸福；<b>规则功利主义</b>：遵守通常产生最大幸福的规则（如"不许撒谎"）。康德的<b>定言命令</b>：①只按你愿意其成为普遍法则的准则行动（撒谎若普遍化，谎言本身将失效）；②永远把人当目的，不纯当手段。</div>
+<div class="ex"><span class="lb">思想实验</span><b>器官移植手术</b>：五个病人各需一个器官，一个健康路人五种全配型。纯"数量算法"支持杀一救五，可几乎无人接受——后果主义需要解释为什么不许杀无辜。<b>告密者困境</b>：救十个人须构陷一个无辜者并秘密处决——规则功利主义以"不可杀无辜"的规则拒绝了它，义务论天生就禁止它，德性论则问：一个会这么干的人，还配称公正吗？</div>
+
+<h3>7.3 元伦理学：对错是"发现了"还是"发明了"</h3>
+<div class="def"><span class="lb">定义</span>规范伦理问"什么是对的"，元伦理学问"'对'是什么意思"。<b>实在论</b>：道德事实客观存在（如数轴上的点）；<b>反实在论/表达主义</b>：道德句子表达态度而非陈述事实——"残忍是错的"更像"呸，残忍！"；<b>相对主义</b>：对错依赖文化框架——但相对主义难以解释"批判本文化的不义"为何可能。</div>
+<div class="ex"><span class="lb">思想实验</span><b>经验的回力镖</b>（雷尔顿）：想体验 maximal 幸福的功利主义者发现，刻意每件事都算计幸福反而得不到幸福（直接追求把幸福弄丢了）。这提示：<b>好可能不是被直接瞄准的东西</b>——德性论者说这正是亚里士多德两千年前的洞见。</div>
+<div class="tip"><span class="lb">要点</span>三理论不是敌人，更像三盏照向不同角落的灯：功利主义管公共政策（如何分配医疗预算），义务论管底线（不许刑讯逼供，无论后果），德性论管日常人格（我想成为什么样的人）。成熟的做法是知道何时用哪一盏。</div>
+<div class="sum"><span class="lb">本章要点</span>① 三大理论：后果、义务、德性，各有标准与死角；② 功利主义经典反例（器官移植）逼出规则与底线；③ 康德：可普遍化 + 人是目的；④ 元伦理学之争：道德是发现、发明还是表态。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch8">第8章 政治哲学：国家与正义<small>凭什么该有人管你——从社会契约到罗尔斯的无知之幕</small></h2>
+
+<h3>8.1 国家凭什么正当</h3>
+<div class="def"><span class="lb">定义</span><b>社会契约论</b>：国家的正当性来自被治理者的（假想）同意。霍布斯：无政府是"一切人对一切人的战争"，故需利维坦（强政府）；洛克：政府的目的在保护生命、自由、财产，越界可被推翻；卢梭：主权在民，公意高于私利。三人递进：<b>从"怕死需要政府"到"政府须有边界"再到"权力属于人民"</b>。</div>
+
+<h3>8.2 自由、平等与正义的分配</h3>
+<div class="ex"><span class="lb">思想实验</span><b>无知之幕</b>（罗尔斯《正义论》1971）：让你在不知道自己将生为何种性别、阶级、天赋、国籍的条件下，为社会选规则——你会怎么选？罗尔斯断言：理性人会先保底（差别原则：不平等只有在对最弱势者有利时才被允许），再保自由。这是当代左翼自由主义的哲学地基。</div>
+<div class="def"><span class="lb">定义</span><b>诺齐克的回应</b>（右翼自由主义）：任何再分配都侵犯个人权利——"自由即不干涉"。他把正义分为获取正义与转让正义：只要每次交易都干净，结果不管多不平等都是正义的。罗尔斯答：起点（天赋、出身）本身就是无人在道德上"应得"的彩票。<b>这场争论就是今天各国政治光谱的哲学底图。</b></div>
+<div class="def"><span class="lb">定义</span><b>积极自由 vs 消极自由</b>（以赛亚·伯林）：消极自由=没人拦你（免于强制的自由）；积极自由=有资源有能力做成（去……的自由）。福利国家偏后一种，古典自由主义偏前一种——两种自由都珍贵，但被滥用时都会走向自己的反面（"为了你的自由"而强制你，是积极自由的滑坡；放任垄断托拉斯是消极自由的滑坡）。</div>
+
+<h3>8.3 惩罚与战争：正义的边界</h3>
+<ul>
+  <li><b>惩罚的根据</b>：报应论（应得，康德）vs 功利论（威慑与改造，贝卡里亚）——为什么死刑问题两派意见常相反？</li>
+  <li><b>正义战争</b>：开战正义（有正当理由：自卫、救援）与战内正义（不杀平民、不虐待战俘）——国际法的哲学骨架。</li>
+  <li><b>全球正义</b>：罗尔斯式方案可否推到全球？国界是不是也该在无知之幕后面？</li>
+</ul>
+<div class="tip"><span class="lb">要点</span>评价政治新闻的操作：任何政策争论背后都藏着"自由/平等谁优先""程序/结果谁说了算"的哲学分歧。把对立双方的哲学前提各说清楚，讨论质量立刻升级。</div>
+<div class="sum"><span class="lb">本章要点</span>① 契约论三代：霍布斯（安全）、洛克（限权）、卢梭（人民主权）；② 罗尔斯的无知之幕 vs 诺齐克的权利壁垒；③ 消极/积极自由各有一体两面；④ 惩罚、战争、全球正义是正义论的三块试金石。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch9">第9章 美学：美与艺术<small>品味是主观的吗——从康德的"无利害的愉悦"到杜尚的小便池</small></h2>
+
+<h3>9.1 美是主观还是客观</h3>
+<div class="def"><span class="lb">定义</span><b>审美判断的悖论</b>：说"这画美"，你不是在报告"我觉得美"（主观），也不像在报告"它有 7 个红点"那样陈述事实（客观）——你在期待别人<b>同意</b>（康德《判断力批判》：无利害的愉悦 + 普遍性的要求）。休谟的折中：美在心中，但心中有高下——训练有素、经验丰富的判断者（真正的行家）共识更值得参考。</div>
+
+<h3>9.2 艺术是什么：三个回合</h3>
+<div class="ex"><span class="lb">思想实验</span><b>杜尚的《泉》</b>（1917）：一只签名"R. Mutt"的小便池送去展览——它是艺术吗？<b>回合 1</b>（模仿论/形式论）：按"美与形式的和谐"衡量，答案似乎是否定的；<b>回合 2</b>（制度论，丹托/迪基）：艺术=艺术界授予地位的东西——策展、语境、评论共同把一只小便池"册封"为艺术；<b>回合 3</b>（丹托的更深回答）：它成了艺术，是因为它<b>提出并回答了一个问题</b>——"艺术必须漂亮吗？"艺术品可以是哲学的道具。</div>
+<div class="ex"><span class="lb">思想实验</span><b>完美赝品</b>：一位造假大师的画与真迹在物理上不可区分——为什么我们仍不肯称它为伟大的艺术？因为艺术价值不只长在画布上，还连着<b>历史与成就</b>：它是否第一个做到、是否开创了看世界的新方式。这也正是"AI 生成作品算不算艺术"争论的前奏：物理层面无懈可击，历史层面刚刚起步。</div>
+<div class="tip"><span class="lb">要点</span>"品味无争辩"（de gustibus）只对了一半：争不出"谁必须喜欢"，但争得出"这个作品解决过什么问题、在艺术史里站在哪"——后者正是美术馆导览词的哲学依据，也是看展比看图更丰富的理由。</div>
+<div class="sum"><span class="lb">本章要点</span>① 审美判断：既非纯主观也非纯客观，而是"期待同意"；② 艺术定义三回合：模仿/形式 → 制度 → 提问式成就；③ 完美赝品说明艺术价值连着历史成就；④ 丑的艺术品可以是好艺术——形式与成就要分开打分。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch10">第10章 宗教哲学：信仰与理性<small>不站队的工具箱——上帝存在的五个经典论证与最有力的反驳</small></h2>
+
+<h3>10.1 上帝存在的经典论证</h3>
+<table class="t-txt">
+  <tr><th>论证</th><th>思路</th><th>经典反驳</th></tr>
+  <tr><td>宇宙论论证</td><td>万物皆有因，因果链不能无限回溯，终点是第一因（阿奎那）</td><td>为何第一因不能再有因？"因果"或只适用于宇宙之内</td></tr>
+  <tr><td>设计论论证</td><td>世界如钟表般精密，钟表有制表匠（佩利）</td><td>达尔文：无需设计者的渐进选择可产生精密；休谟：精密不推出全能至善</td></tr>
+  <tr><td>本体论论证</td><td>上帝=无法设想更伟大者；存在比不存在更伟大，故上帝存在（安瑟伦）</td><td>康德：存在不是一种"属性"，不能从概念推出实在</td></tr>
+  <tr><td>道德论论证</td><td>客观道德需要根基</td><td>道德实在论可以不设神学地基（第 7 章元伦理学）</td></tr>
+  <tr><td>奇迹论证</td><td>奇迹见证支持启示</td><td>休谟：假见证的概率永远小于"见证出错"的概率</td></tr>
+</table>
+
+<h3>10.2 恶的问题：最强的一张反牌</h3>
+<div class="ex"><span class="lb">思想实验</span><b>伊壁鸠鲁悖论</b>：若神全能、全善，恶从何来？<b>逻辑版本</b>已被"自由意志辩护"（普兰丁格）化解：自由高于无恶，神允许恶以保留真自由。<b>证据版本</b>更难缠：为何恶的<b>总量与分布</b>如此不均——儿童癌症、自然灾害？神的"更高理由"若是必要的，何必造得如此之"必要"？这是当代宗教哲学最活跃的战场。</div>
+<div class="def"><span class="lb">定义</span><b>信仰与理性的分工</b>：德尔图良"因其荒谬我才信"（信仰不待证明）；帕斯卡赌注（理性上，信的期望值占优）；克里普肯/克里斯坦曼：宗教信念可有"恰当基本"的资格（如你对世界的觉知不必先论证）。当代结论：无神论与有神论各有严谨版本，<b>分歧的根源常在哲学之前——对"什么算充分理由"的分歧</b>。</div>
+<div class="tip"><span class="lb">要点</span>讨论宗教话题的哲学纪律：①先请对方明确"神"的定义（人格神？第一因？至善本身？）——五个论证里的"神"并不相同；②区分"证明"与"辩护"：证明失败不等于毫无理由；③恶的问题攻击的是全能全善+恶的相容性，不直接攻击"是否存在某种超越者"。</div>
+<div class="sum"><span class="lb">本章要点</span>① 五大论证各有思路与反驳，没有一条是终局；② 恶的问题：逻辑版可解、证据版难缠；③ 信仰与理性的关系至少有四种活法；④ 哲学对宗教的贡献不是判决，而是把争论问到根上。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch11">第11章 科学哲学：科学为什么可靠<small>波普尔的证伪、库恩的范式、以及"科学何时不再科学"</small></h2>
+
+<h3>11.1 归纳的漏洞与波普尔的药方</h3>
+<div class="def"><span class="lb">定义</span>第 5 章留下的问题：归纳无逻辑保证，那科学的地位凭什么特殊？<b>维也纳学派</b>：可验证（可证实）才有意义——但"所有乌鸦都是黑的"永远验不完。<b>波普尔的证伪主义</b>：科学理论的可贵不在于被证实，而在于<b>敢于冒被证伪的风险</b>——"所有天鹅都是白的"只需一只黑天鹅就完蛋；爱因斯坦的广义相对论敢预测"若测不到星光偏折，我就错了"。科学的标志是<b>可证伪性</b>。</div>
+<div class="ex"><span class="lb">思想实验</span><b>精神分析 vs 相对论</b>（波普尔的原型对比）：精神分析与占星术对任何结果都能解释——病人反对说明压抑，认同说明治愈；物理理论却常常把自己"置于死地"（可被一个实验推翻）。<b>什么都能解释的理论，恰恰什么都没解释</b>——这句话也是日常评价"万能话术"的利器。</div>
+
+<h3>11.2 库恩：科学不是滚雪球</h3>
+<div class="def"><span class="lb">定义</span><b>范式</b>（库恩《科学革命的结构》1962）：常规科学在某个范式（牛顿力学、燃素说）内解题；反常积累 → 危机 → <b>范式转换</b>（相对论革命、化学革命）。范式之间不可通约：双方对"什么算证据"都谈不拢。科学因此不是纯粹线性积累，而夹杂着历史与社会学——这是对"科学客观性"最深的当代挑战（费耶阿本德走到极端："怎么都行"）。</div>
+<div class="tip"><span class="lb">要点</span>用科学哲学审视日常信息的三把尺：①这个说法<b>可证伪吗</b>——什么证据出现它就承认失败？（占星、营销话术答不上）②反常怎么处理——修补假设无限增加，就是特设性辩护；③谁在收益——利益相关方的"自证"要打折。</div>
+
+<h3>11.3 社会科学的特殊困难</h3>
+<p>心理学、经济学算不算科学？证伪主义说：有可检验预测就算；贝叶斯派说：证据更新幅度决定可信度增量。社会现象的困难在于<b>反身性</b>——预测本身改变被预测物（预言经济衰退的报道可能促成衰退）。这是自然科学不必面对、社会科学的日常处境。</p>
+<div class="sum"><span class="lb">本章要点</span>① 证实困难、证伪一刀切：科学的标志是冒被证伪之险；② 什么都能解释的理论最可疑；③ 库恩：科学革命是范式转换，不是滚雪球；④ 社会科学自带反身性难题。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch12">第12章 语言哲学与分析哲学<small>"意义的意义"——二十世纪哲学的"语言转向"</small></h2>
+
+<h3>12.1 语言转向</h3>
+<div class="def"><span class="lb">定义</span>二十世纪初，英美哲学主流发现：许多千年哲学难题其实是<b>语言误用</b>的病症。罗素的名例："当今法国国王是秃头"——法国没有国王，这句话真还是假？罗素用逻辑分析化解：它其实是"存在一个当今法国国王，且他秃"——存在部分为假，整句便不真也不假地"空转"。分析哲学的雄心：用逻辑这把梳子，把语言的毛发理顺。</div>
+
+<h3>12.2 意义的三种活法</h3>
+<table class="t-txt">
+  <tr><th>理论</th><th>意义是什么</th><th>代表与难题</th></tr>
+  <tr><td>指称论</td><td>词的意义=它指的东西</td><td>弗雷格难题：启明星=长庚星，为何"金星是金星"是废话而"启明星是长庚星"是发现？→ 区分<b>含义</b>与<b>指称</b></td></tr>
+  <tr><td>使用论</td><td>意义=用法，语言是游戏</td><td>维特根斯坦："一个词的意义是它在语言中的用法"；"私人语言"不可能</td></tr>
+  <tr><td>言语行为论</td><td>说话即做事</td><td>奥斯汀/塞尔："我宣布散会""我承诺"——不是描述，是行动</td></tr>
+</table>
+
+<h3>12.3 维特根斯坦：一生两次革命</h3>
+<div class="def"><span class="lb">定义</span>前期（《逻辑哲学论》）：语言是世界的图画，"凡可说的都可清楚说；凡不可说的，必须保持沉默"。后期（《哲学研究》）推翻前期：语言没有唯一本质，只有无数互相重叠的"语言游戏"；哲学的任务不是建理论，而是<b>治疗</b>——"给困在瓶子里的苍蝇指出出去的路"。</div>
+<div class="ex"><span class="lb">思想实验</span><b>兔鸭图</b>（维特根斯坦）：同一张图，先看成兔再看成鸭。视网膜成像没变，<b>"看见"变了</b>——语言与概念参与知觉本身。这把语言哲学接回了心灵哲学：说"理解"时，我们常常既说一种能力，也说一种经验。</div>
+<div class="tip"><span class="lb">要点</span>分析哲学留下的日常武器：①分清词的用法（"自由"在合同里和在诗里不是一个词）；②警惕语法像陈述句、实则无所陈述的句子（"国家有意志吗"）；③追问语境——意义不是藏在词里的，是用出来的。</div>
+<div class="sum"><span class="lb">本章要点</span>① 语言转向：不少哲学问题源于语言误用；② 含义≠指称（弗雷格），意义即用法（后期维特根斯坦），说话即做事（奥斯汀）；③ 维特根斯坦两阶段：图画说 → 治疗说；④ 兔鸭图：概念参与知觉。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch13">第13章 存在主义与生命的意义<small>从"人生没有预装意义"开始——尼采、萨特、加缪与一份活的答案清单</small></h2>
+
+<h3>13.1 大陆传统的三个节点</h3>
+<div class="def"><span class="lb">定义</span><b>尼采</b>：上帝死后，传统价值的地基塌了——要么躲在"末人"的舒适里，要么成为"超人"，自己创造价值（"成为你自己"）。<b>胡塞尔的现象学</b>：悬置一切预设，回到事物如何在意识中显现——给哲学一台"意识显微镜"。<b>萨特的存在主义</b>：存在先于本质——没有出厂说明书，你就是你的选择的总和；"人被判定为自由"，逃避选择的"自欺"才是唯一错误。</div>
+<div class="ex"><span class="lb">思想实验</span><b>加缪的西西弗</b>：西西弗被罚永远推石上山、石头滚落、再推。加缪说他是幸福的——因为"攀登山顶的奋斗本身，足以充实一颗人心"。<b>荒诞</b>不是终点而是起点：世界本无意义 ≠ 人生无价值，而是说价值必须由我们自己签发。</div>
+
+<h3>13.2 生命意义的当代答案</h3>
+<div class="def"><span class="lb">定义</span>分析哲学家苏珊·沃尔夫的方案：<b>意义 = 主动的爱遇上客观的价值</b>——只爱自己觉得重要的事会盲，只追求客观价值会空；意义发生在两者重合处（热爱的事恰有分量）。这与亚里士多德的"幸福（eudaimonia）= 发挥德性的卓越活动"遥相呼应。</div>
+<ul>
+  <li><b>回答 1（价值论）</b>：意义在于投入有客观价值的事——创造、知识、爱、正义；</li>
+  <li><b>回答 2（叙事论）</b>：意义在于把一生编成连贯且可认同的故事（麦金泰尔）；</li>
+  <li><b>回答 3（体验论）</b>：意义在于意识体验的丰富与临在——但诺齐克的"体验机"提醒我们它的边界。</li>
+</ul>
+<div class="ex"><span class="lb">思想实验</span><b>诺齐克的体验机</b>：一台机器能给你任何你想要的完美体验（你不会知道那是虚拟）。你愿意终身接入吗？多数人不愿意——说明我们要的不只是"感觉良好"，还有<b>真实地做成某事、真实地成为某人</b>。这是对"意义"最干净的一次清洗。</div>
+<div class="tip"><span class="lb">要点</span>存在主义最实用的一条：把"我的人生有什么意义"改写成"我这周愿意为什么花时间"——宏观意义的争论没有裁判，微观的投入才是唯一可操作的入口。先有具体的爱，再谈抽象的意义。</div>
+<div class="sum"><span class="lb">本章要点</span>① 尼采拆地基、胡塞尔造工具、萨特立宣言：存在先于本质；② 荒诞不是判决，加缪的西西弗是幸福论；③ 当代意义公式：主观热爱 × 客观价值；④ 体验机告诉我们：我们要的不只是快乐，还有真实。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch14">第14章 东方哲学：中国与印度<small>另一半人类的思想答卷——诸子百家与印度三路</small></h2>
+
+<h3>14.1 中国：诸子百家速览</h3>
+<table class="t-txt">
+  <tr><th>家派</th><th>核心关切</th><th>代表与金句</th></tr>
+  <tr><td>儒家</td><td>如何成人：仁、礼、君子</td><td>孔子"己所不欲，勿施于人"；孟子性善、荀子性恶之争</td></tr>
+  <tr><td>道家</td><td>如何自然：道法自然、无为</td><td>老子"道可道，非常道"；庄子"庄周梦蝶"（第 4、6 章的中国版）</td></tr>
+  <tr><td>墨家</td><td>兼爱与功利：爱无差等</td><td>墨子"兴天下之利"——古代版的功利主义</td></tr>
+  <tr><td>法家</td><td>制度与权力：法、术、势</td><td>韩非子：不恃人之为善，而恃其不得为非</td></tr>
+  <tr><td>名家</td><td>逻辑与语言</td><td>惠施、公孙龙"白马非马"——与第 12 章遥相呼应</td></tr>
+  <tr><td>兵家/杂家</td><td>策略与综合</td><td>孙子"知彼知己"——策略哲学的源头之一</td></tr>
+</table>
+<div class="tip"><span class="lb">要点</span>中西对读最有趣的几对：孔子重德性 ↔ 亚里士多德德性论；庄子齐物 ↔ 休谟怀疑论；墨子兼爱 ↔ 功利主义；名家"白马非马" ↔ 罗素摹状词。中国哲学的特点是不把"逻辑学"独立成科，而把问题落在<b>修身与治国</b>的实践上——这不是缺憾，是分工。</div>
+
+<h3>14.2 印度：解脱的哲学</h3>
+<div class="def"><span class="lb">定义</span>印度哲学的出发点常是"<b>苦</b>"与"<b>解脱</b>"。<b>佛教</b>：四圣谛（苦、集、灭、道）、缘起（万物相依而生）、无我（没有一个恒常的自我——第 6 章里休谟的同盟）；<b>奥义书与吠檀多</b>：梵我合一——终极实在与你的深层自我无二；<b>数论与瑜伽</b>：通过修习分离"能观之觉"与"所观之物"。因明（印度逻辑）则发展出与亚里士多德三段论并行的推理体系。</div>
+<div class="ex"><span class="lb">思想实验</span><b>庄周梦蝶</b>：庄子梦为蝴蝶，醒后发问：是我梦见蝴蝶，还是蝴蝶正梦见我？——笛卡尔恶魔的中国先声（早两千年），但落点不同：笛卡尔要找不可动摇的确定，庄子甘愿留在<b>物化的流动</b>里，怀疑不是痛苦，是逍遥的入口。</div>
+
+<h3>14.3 为什么两套传统都值得读</h3>
+<p>西方传统的强项：概念工程精密、论证纪律严明；东方传统的强项：工夫论（如何把洞见变成日常）、实践智慧的颗粒度。当代心灵哲学关于"自我是否是模型"的争论，正在大量引用佛教哲学——两千年前的对话者，恰好被二十世纪的科学请回了现场。</p>
+<div class="sum"><span class="lb">本章要点</span>① 中国六家各自回答"如何成人、如何自然、如何分配爱、如何设制度"；② 印度传统围绕苦与解脱：缘起、无我、梵我；③ 庄周梦蝶是缸中之脑的远祖；④ 对读清单：孔子/亚里士多德、庄子/休谟、墨子/边沁、白马非马/罗素。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch15">第15章 如何学哲学：书单与下一步<small>把整本书的地图换成你自己的路线——按目的选书的清单</small></h2>
+
+<h3>15.1 三个自检问题（毕业考）</h3>
+<ol>
+  <li>用你自己的话，向朋友讲清<b>盖梯尔问题</b>为什么危险？</li>
+  <li>同时替<b>功利主义</b>和<b>康德</b>各辩护一次电车难题的两个答案。</li>
+  <li>说清罗尔斯与诺齐克<b>在哪一个前提上分歧</b>，而不是只复述结论。</li>
+</ol>
+<div class="tip"><span class="lb">要点</span>三条全过，你就完成了 0→1：不是记住了答案，而是<b>能替双方摆好棋盘</b>。哲学的熟练度以"能重构对方论证"计量，不以站队数量计量。</div>
+
+<h3>15.2 入门层（先建立全景）</h3>
+<ul>
+  <li><b>《大问题：简明哲学导论》</b>（罗伯特·所罗门）——以问题而非人物组织的最佳入门；</li>
+  <li><b>《你的第一本哲学书》</b>（托马斯·内格尔）——一百页讲透九个核心问题，最薄的一块敲门砖；</li>
+  <li><b>《苏菲的世界》</b>（乔斯坦·贾德）——小说体哲学史，适合完全零基础预热。</li>
+</ul>
+
+<h3>15.3 进阶层（原著按问题选读）</h3>
+<table class="t-txt">
+  <tr><th>领域</th><th>书名</th><th>特点</th></tr>
+  <tr><td>伦理学</td><td>康德《道德形而上学奠基》；密尔《功利主义》</td><td>两座高峰对读，篇幅都不长</td></tr>
+  <tr><td>政治哲学</td><td>罗尔斯《正义论》第 1、3 章；诺齐克《无政府、国家与乌托邦》选读</td><td>当代政治光谱的哲学底图</td></tr>
+  <tr><td>心灵与意识</td><td>查尔莫斯《有意识的心灵》导论部分</td><td>哲学僵尸与解释鸿沟的正式出处</td></tr>
+  <tr><td>存在主义</td><td>加缪《西西弗神话》；萨特《存在主义是一种人道主义》</td><td>薄、有力，直接面对"意义"问题</td></tr>
+  <tr><td>中国哲学</td><td>冯友兰《中国哲学简史》</td><td>中文世界最通行的全景入门</td></tr>
+  <tr><td>科学哲学</td><td>库恩《科学革命的结构》</td><td>范式转换的原文，配本教程第 11 章食用</td></tr>
+</table>
+
+<h3>15.4 日常训练（不读书也能练）</h3>
+<ul>
+  <li><b>每周一个思想实验</b>：把本书例题框里的实验讲给朋友，然后替反面辩护；</li>
+  <li><b>强人梯习惯</b>：争论时先复述对方观点直到对方点头，再发言；</li>
+  <li><b>谬误狩猎</b>：用第 3 章的十二谬误清单审计自己的发言（先审自己，效果翻倍）；</li>
+  <li><b>问题日志</b>：记下你自己"想不通的问题"——那才是你私人版的哲学史起点。</li>
+</ul>
+<div class="tip"><span class="lb">要点</span>推荐路径：《苏菲的世界》或内格尔预热 → 本教程建立体系 → 所罗门《大问题》深化 → 按兴趣选一本原著对读（伦理选康德/密尔，意义选加缪，中国选冯友兰）→ 保持问题日志。哲学的学习没有毕业，只有<b>持续省察的人生</b>——苏格拉底在两千四百年前已把话说完。</div>
+<div class="sum"><span class="lb">本章要点</span>① 毕业考三条：讲清盖梯尔、双方辩护电车难题、定位罗尔斯/诺齐克的分歧前提；② 入门三本：所罗门、内格尔、苏菲的世界；③ 原著按问题选读，不必按年代通读；④ 哲学没有毕业，只有持续省察的人生。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch16">第16章 哲学的更多分支：从实用主义到 AI 伦理<small>补全家族地图——实用主义、应用伦理学、法哲学、时间与数学哲学、环境与女性主义</small></h2>
+
+<h3>16.1 实用主义：第三大传统</h3>
+<div class="def"><span class="lb">定义</span>与分析哲学、大陆传统并称当代三大传统的<b>实用主义</b>（皮尔士、詹姆斯、杜威）：观念的价值在于其实践后果。皮尔士的"实用主义准则"：一个概念的全部意义，就是它可以带来的实际差别；詹姆斯：一个信念为真，指"相信它行得通、与经验对接顺畅"；杜威：思想是解决问题的工具，知识在"做"中检验。<b>真理之争的第三条路</b>：既非符合论（心灵照镜子），也非融贯论（体系内部自洽），而是"未来经验是否兑现"。</div>
+<div class="ex"><span class="lb">思想实验</span><b>松林里的两条路</b>（杜威式）：旅行者困在松林，向导 A 背出林中所有小径的精确地图但从不出发，向导 B 只有粗略草图却随身带罗盘、边走边修正。实用主义问：哪张"知识"更有价值？答案不是草图对地图，而是<b>知识 = 持续修正中的探究，而非一次成像的照片</b>。</div>
+
+<h3>16.2 应用伦理学：哲学的"能当饭吃"部分</h3>
+<p>规范伦理学（第 7 章）提供理论，应用伦理学把它们开进具体领域：</p>
+<table class="t-txt">
+  <tr><th>分支</th><th>典型问题</th><th>主要工具</th></tr>
+  <tr><td>生命伦理学</td><td>安乐死、堕胎、器官分配、基因编辑婴儿</td><td>四原则：自主、不伤害、行善、公正</td></tr>
+  <tr><td>商业伦理</td><td>公司只对股东负责吗？虚假广告的边界</td><td>弗里德曼股东论 vs 利益相关者论</td></tr>
+  <tr><td>工程与 AI 伦理</td><td>自动驾驶的"电车难题"如何写进代码？算法歧视谁担责？大模型对齐到谁的价值？</td><td>价值敏感设计、责任鸿沟（responsibility gap）</td></tr>
+  <tr><td>媒体伦理</td><td>隐私、知情同意、平台算法推荐的责任</td><td>功利计算 + 权利底线 + 德性视角三层过滤</td></tr>
+</table>
+<div class="ex"><span class="lb">思想实验</span><b>隧道难题的代码版</b>（博斯特罗姆、古德尔的"伦理刹车"）：自动驾驶必须二选一——撞墙（伤乘客）或变道（伤行人）。工程师必须<b>事先</b>替无数陌生人做第 7 章里哲学家只在课堂上辩论的选择。电车难题在这里不再是思想实验，而是产品需求文档——这正是应用伦理学的处境：<b>不给答案也要付出选择，哲学是唯一能替选择做辩护的学科</b>。</div>
+
+<h3>16.3 法哲学：法律与道德是什么关系</h3>
+<div class="def"><span class="lb">定义</span><b>自然法学派</b>：法律之上还有更高的道德法，"恶法非法"（阿奎那：不义的法则不成其为法）；<b>法律实证主义</b>：法律的效力与道德优劣是两回事，哈特：法律是规则体系，认定什么算法不必先认定它好不好。<b>哈特–富勒之争</b>（战后对纳粹"告密者案件"的审理）是这个分歧的经典现场：依据当时的恶法告发丈夫的妻子，该不该被追责？<b>守法义务</b>：苏格拉底拒绝越狱，是契约论的雏形；德沃金则说，对恶法的忠诚义务要打折扣，"对抗性解释"本身就是法律的一部分。</div>
+
+<h3>16.4 时间与历史哲学</h3>
+<div class="def"><span class="lb">定义</span><b>麦克塔加特的 A/B 序列</b>：时间像河流（事件从未来流向过去，A 序列），还是像地图（事件只有"早于/晚于"的固定关系，B 序列）？麦克塔加特论证：A 序列自相矛盾（过去、现在、未来不能同时成立），故时间不实在；B 理论者则说，"现在"只是视角，如"这里"——<b>时间与空间在形而上学上是对称的</b>。这与物理学的块状宇宙（block universe，相对论倾向的图景）遥相呼应。</div>
+<div class="def"><span class="lb">定义</span><b>历史哲学</b>：历史有方向或规律吗？维柯与黑格尔相信进步与目的（"世界精神"的台阶），马克思把规律落在生产力与生产关系上，波普尔（呼应第 11 章）则反驳：<b>历史无必然规律</b>——我们无法用过去的数据演绎出未来的单一路径。历史哲学因此连接了认识论（预测的根据）与政治哲学（改造社会的许可）。</div>
+
+<h3>16.5 数学哲学：柏拉图主义的大本营</h3>
+<div class="def"><span class="lb">定义</span>数字"2"和素数无穷多这样的真理，是<b>被发现</b>还是<b>被发明</b>？<b>柏拉图主义</b>（弗雷格、哥德尔）：数学对象客观存在，数学家像天文学家；<b>形式主义</b>（希尔伯特）：数学只是符号游戏，规则之内皆合法；<b>直觉主义</b>（布劳威尔）：数学是心灵的构造，排中律（"非真即假"）在无限集合上不适用。哥德尔不完备定理的哲学余波至今未散：<b>任何足够强的形式系统里，都有为真却不可证明的命题</b>——"证明"与"真理"从此被永久分开。</div>
+
+<h3>16.6 环境与动物伦理</h3>
+<div class="def"><span class="lb">定义</span>道德圈子的扩展史：从部落 → 同族 → 全人类（康德式）→ 有感受能力的动物（边沁：问题不是"它们能否说话"，而是"它们能否痛苦"）→ 生态系统整体（利奥波德的土地伦理）。分歧点：<b>自然有无不依赖人类偏好的内在价值</b>？人类中心论说没有，非人类中心论说有。彼得·辛格的"物种歧视"概念把这一争论推到动物实验与工业化养殖的前线。</div>
+
+<h3>16.7 女性主义哲学与批判理论</h3>
+<div class="def"><span class="lb">定义</span><b>女性主义哲学</b>不只是主张平等（那是政治结论），更是一种方法论检查：伦理学的"理性人"假设是否暗含男性经验？知识论发现"证言不公"（弗蕾克）——弱势者的话被系统性打折，正是第 5 章认识论的盲区补丁。<b>批判理论</b>（法兰克福学派）与<b>福柯</b>则追问：谁的知识被当作真理？权力如何把自己伪装成中性的"常识"？它们把第 5、8 章的问题合成了一问：<b>知识与权力如何互相制造</b>。</div>
+
+<h3>16.8 分支总地图（全书回顾）</h3>
+<table>
+  <tr><th>层面</th><th>分支</th><th>对应章节</th></tr>
+  <tr><td>工具层</td><td>逻辑学、语言哲学、数学哲学</td><td>第 3、12、16.5</td></tr>
+  <tr><td>实在层</td><td>形而上学、时间哲学、科学哲学</td><td>第 4、16.4、11</td></tr>
+  <tr><td>知识层</td><td>认识论、历史哲学</td><td>第 5、16.4</td></tr>
+  <tr><td>心灵层</td><td>心灵哲学、认知科学接口</td><td>第 6</td></tr>
+  <tr><td>价值层</td><td>伦理学、元伦理学、美学</td><td>第 7、9</td></tr>
+  <tr><td>应用层</td><td>政治、法、环境、生命与 AI 伦理</td><td>第 8、16.2、16.3、16.6</td></tr>
+  <tr><td>反思层</td><td>宗教哲学、实用主义、批判理论、存在主义</td><td>第 10、16.1、16.7、13</td></tr>
+  <tr><td>传统层</td><td>中国与印度哲学</td><td>第 14</td></tr>
+</table>
+<div class="tip"><span class="lb">要点</span>用这张表自检：任意挑两个格子，问"它们会怎么打起来"——例如用第 16.1 的实用主义重审第 5 章的真理观，或用第 16.7 的"证言不公"重审第 3 章的谬误清单。哲学的进阶不是背更多答案，而是<b>让分支之间互相提问</b>。</div>
+<div class="sum"><span class="lb">本章要点</span>① 实用主义是第三大传统：真理=被经验兑现的探究；② 应用伦理学把电车难题变成产品文档，AI 伦理是它最前线；③ 自然法与实证主义之争 = "恶法是不是法"；④ 时间是河还是地图，决定论与相对论在此相遇；⑤ 道德圈子一直在扩展：从部落到动物到生态；⑥ 女性主义与批判理论给认识论和政治哲学打补丁。</div>
+</section>
+
+<div class="foot">哲学 0→1 学习教程 · 与《经济学教程》《心理学教程》《逻辑学教程》同一套自学体系<br>学完的毕业考：用无知之幕 + 功利主义 + 德性论，向朋友完整讲清一个社会热点里"三方各站在哪个前提上"。</div>
+</main>
+</div>
+<button id="top">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 自动构建分组目录：h2.chapter 为章，其后 h3 为小节
+const tocBody=document.querySelector('#toc .toc-body');
+let curGrp=null,sec=0;
+document.querySelectorAll('main h2.chapter, main h3').forEach(el=>{
+  if(el.tagName==='H2'){
+    if(!el.id)el.id='grp'+(document.querySelectorAll('#toc .ch').length+1);
+    const d=document.createElement('div');d.className='ch';
+    const a=document.createElement('a');a.href='#'+el.id;
+    a.textContent=(el.childNodes[0]&&el.childNodes[0].nodeType===3)?el.childNodes[0].textContent.trim():el.textContent;
+    d.appendChild(a);tocBody.appendChild(d);
+    curGrp=document.createElement('div');curGrp.className='grp open';tocBody.appendChild(curGrp);
+    sec=0;
+  }else if(curGrp){
+    if(!el.id)el.id='sec'+(++sec)+'_'+document.querySelectorAll('#toc .ch').length;
+    const a=document.createElement('a');a.href='#'+el.id;a.textContent=el.textContent;
+    curGrp.appendChild(a);
+  }
+});
+// 分组折叠：点击章标题栏展开/收起小节
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=ch.nextElementSibling;
+  const cnt=document.createElement('span');cnt.className='cnt';
+  cnt.textContent=(grp?grp.children.length:0)+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return;
+    if(grp&&grp.classList.contains('grp'))grp.classList.toggle('open'); });
+});
+// 移动端：目录为顶部细条，点按标题展开/收起
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>
+
+

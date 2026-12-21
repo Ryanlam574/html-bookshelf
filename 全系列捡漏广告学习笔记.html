@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全系列捡漏广告的逻辑与操作 - 学习笔记</title>
+<style>
+  :root {
+    --primary: #1a5fb4;
+    --accent: #e66100;
+    --bg: #f8f9fb;
+    --card: #ffffff;
+    --border: #e3e6ec;
+    --text: #2b3138;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.hero {
+    background: linear-gradient(135deg, #7a1f1f, #1a5fb4);
+    color: #fff; border-radius: 14px; padding: 32px 28px; margin-bottom: 28px;
+  }
+  header.hero h1 { font-size: 26px; margin-bottom: 8px; }
+  header.hero p { opacity: .92; font-size: 14px; }
+  header.hero a { color: #ffd9a0; text-decoration: none; }
+  nav.toc {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+  nav.toc ol { padding-left: 22px; }
+  nav.toc li { margin: 4px 0; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  section.card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 26px; margin-bottom: 24px;
+  }
+  section.card h2 {
+    font-size: 20px; color: var(--primary);
+    border-left: 5px solid var(--accent); padding-left: 12px; margin-bottom: 16px;
+  }
+  section.card h3 { font-size: 17px; color: var(--text); margin: 18px 0 8px; }
+  p, li { font-size: 15px; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  .tag { display: inline-block; background: #eef4fc; color: var(--primary);
+         border-radius: 6px; padding: 2px 10px; font-size: 13px; margin-right: 6px; }
+  .tip {
+    background: #fff8ec; border-left: 4px solid var(--accent);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .warn {
+    background: #fdeaea; border-left: 4px solid #d64545;
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .formula {
+    background: #f0f6ff; border: 1px dashed var(--primary);
+    padding: 10px 16px; border-radius: 8px; margin: 10px 0; font-size: 15px; font-weight: bold;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: #eef4fc; color: var(--primary); }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: #f4f7fb; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .mini-card b { color: var(--primary); }
+  .step {
+    background: #f4f7fb; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px; margin: 12px 0;
+  }
+  .step h3 { margin-top: 0; color: var(--accent); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>全系列捡漏广告的基础逻辑与操作</h1>
+  <p>来源：<a href="https://mp.weixin.qq.com/s/P8mj3LOHWgu4etvZXgz13A" target="_blank">微信公众号原文《全系列捡漏广告的基础逻辑与操作》</a>（原创：Vae · VAE运营乐享圈）</p>
+</header>
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#s1">捡漏广告逻辑要点（11 条）</a></li>
+    <li><a href="#s2">捡漏广告架构：SP 广告</a></li>
+    <li><a href="#s3">捡漏广告架构：SB / SBV / SD 广告</a></li>
+    <li><a href="#s4">延伸补充（5 条）</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s0">
+  <h2>💡 核心思想</h2>
+  <p>广告投入产出低可以补充捡漏广告，广告投入产出高你也可以补充捡漏广告，<b>不管怎么样你都可以补充捡漏广告</b>。先指明逻辑，再具体落地实操。</p>
+</section>
+
+<section class="card" id="s1">
+  <h2>一、捡漏广告逻辑要点</h2>
+  <ol>
+    <li><b>CPC 要求极低。</b></li>
+    <li>广告要求是盈利的，投入产出 / ACOS 要良好。</li>
+    <li>相关性 / 转化可以不高，但是可以依靠较低的 CPC 获得很好的投入产出。</li>
+    <li>因为 CPC 低，所以流量会很低，所以通常会出现每天花费很少的情况。</li>
+    <li>因为 CPC 低、流量会很低，所以一般要求打<b>泛匹配</b>类型的广告（因为精准匹配流量低）。分类所属大词也可以投放测试，比如「女性衣服」，相关性不高，但可以尝试用极低的 CPC 获得很好的投入产出。</li>
+    <li>可以否词，但是<b>数据基数要积累足够</b>。</li>
+    <li>多变体 / 同一类型的产品可以放在<b>同一个捡漏广告活动</b>一起投放；如果产品差异比较大、词差异也很大，尽可能用不同的广告活动投放。</li>
+    <li>捡漏最极致的是<b>所有广告类型都投放、所有关键词都打</b>，这样才可以获得最大的流量（因为本身 CPC 低，获取流量很重要）。注：为方便管理，关键词捡漏广告中大流量词可以放一组，中低流量关键词放一组或不打。</li>
+    <li>通常是<b>产品比较稳定的时候才开捡漏广告</b>。比如出 1 美金才有曝光，捡漏出 0.1 基本没什么效果，而且前期的泛流量进来可能还会影响链接的权重。</li>
+    <li>不奢望可以提高关键词排名，以<b>投入产出 / ACOS 作为衡量捡漏广告的核心标准</b>。</li>
+    <li><b>竞价预算：</b>预算可以设置低一点，一般 10-20 美金；竞价可以「低开高走」设置，比如设置 0.1 没曝光（要持续观察几天，特别是浮动竞价——有可能侧重只降低，导致曝光很低），那么可以调高一点，比如 0.2 美金出价。注：捡漏广告不宜设置太高竞价，<b>本质还是捡漏</b>。</li>
+  </ol>
+</section>
+
+<section class="card" id="s2">
+  <h2>二、捡漏广告架构（执行层面）：SP 广告</h2>
+
+  <div class="step">
+    <h3>A. 固定竞价模式 + 按位置设置 Bid</h3>
+    <p><b>1. 手动关键词：</b></p>
+    <ul>
+      <li>（1）<b>大词组：</b>流量比较大的关键词，广泛匹配，按位置设置 bid。</li>
+      <li>（2）<b>中小流量的关键词组：</b>广泛匹配，按位置设置 bid。</li>
+      <li>（3）<b>叠词关键词：</b>叠大词流量，排列组合关键词，广泛匹配。以 power bank 为例，叠词可以有 power bank power bank；power power bank，power bank bank。</li>
+    </ul>
+    <div class="tip">💡 按流量划分组除了方便管理，另一个目的是为了方便调价——比如流量不够时要增加竞价，大词可以小幅度增加，中小流量词可以增加幅度大一点。</div>
+    <p><b>2. 类目投放：</b></p>
+    <ul>
+      <li>（1）打对应类目 + 类似的类目（可打可不打，不相关的类目竞价不要出太高）。</li>
+      <li>（2）类目投放，打对应的 ASIN（可以利用竞品向导复制 ASIN）。</li>
+    </ul>
+    <p><b>3. 自动广告：</b>四个匹配类型都可以打开。</p>
+    <div class="formula">位置竞价的浮动比例，建议以目标 CPC 作为参考。比如目标 CPC 低于 0.5 美金，出价是 0.1 美金，那么位置 bid+ 的比例可以设置 400%，后面再根据实际情况调整。</div>
+  </div>
+
+  <div class="step">
+    <h3>B. 浮动竞价模式：提高或降低</h3>
+    <p><b>1. 手动关键词：</b></p>
+    <ul>
+      <li>（1）大词组：流量比较大的关键词，广泛匹配。</li>
+      <li>（2）中小流量的关键词组：广泛匹配。</li>
+      <li>（3）叠词关键词：叠大词流量，排列组合关键词，广泛匹配。以 power bank 为例，叠词可以有 power bank power bank；power power bank，power bank bank。</li>
+    </ul>
+    <p><b>2. 类目投放：</b></p>
+    <ul>
+      <li>（1）打对应类目 + 类似的类目（可打可不打，不相关的类目竞价不要出太高）。</li>
+      <li>（2）类目投放，打对应的 ASIN（可以利用竞品向导复制 ASIN）。</li>
+    </ul>
+    <p><b>3. 自动广告：</b>四个匹配类型都可以打开。</p>
+    <div class="warn"><b>竞价：</b>① 0.05-0.1 的初始竞价，一般实际 CPC 不要超过 0.3 美金（理论上说低于你的目标 CPC 和 ACOS 都可以考虑保留）；② 关于浮动竞价：最终 CPC 不要超过 0.3 美金（当然越低越好）。比如出价 0.1 美金，按位置的浮动竞价就设置 200%（这样最高 CPC 就不会超过 0.4 美金）。</div>
+  </div>
+</section>
+
+<section class="card" id="s3">
+  <h2>三、捡漏广告架构：SB / SBV / SD 广告</h2>
+
+  <div class="step">
+    <h3>SB 广告——商品集捡漏</h3>
+    <p><b>1. 亚马逊品牌旗舰店（包括子页面）：</b></p>
+    <ul>
+      <li>（1）大词组：流量比较大的关键词，广泛匹配，按位置设置 bid。</li>
+      <li>（2）中小流量的关键词组：广泛匹配，按位置设置 bid。</li>
+      <li>（3）叠词关键词：叠大词流量，排列组合关键词，广泛匹配。</li>
+      <li>（4）类目投放：打对应类目 + 类似的类目（可打可不打，不相关的类目竞价不要出太高）。</li>
+      <li>（5）类目投放，打对应的 ASIN。</li>
+    </ul>
+    <div class="warn">这个流量是引入旗舰店的，转化可能相对比较低，<b>竞价要更低一点</b>。</div>
+    <p><b>2. 新着陆页：</b></p>
+    <ul>
+      <li>（1）大词组：流量比较大的关键词，广泛匹配，按位置设置 bid。</li>
+      <li>（2）中小流量的关键词组：广泛匹配，按位置设置 bid。</li>
+      <li>（3）叠词关键词：叠大词流量，排列组合关键词，广泛匹配。</li>
+      <li>（4）类目投放：打对应类目 + 类似的类目（可打可不打，不相关的类目竞价不要出太高）。</li>
+      <li>（5）类目投放，打对应的 ASIN。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>SBV 视频广告</h3>
+    <p>SBV 就是视频广告，弊端是<b>只能打一个 ASIN</b>，所以选取主要的 2-3 个 ASIN 去投放：</p>
+    <ul>
+      <li>（1）大词组：流量比较大的关键词，广泛匹配，按位置设置 bid。</li>
+      <li>（2）中小流量的关键词组：广泛匹配，按位置设置 bid。</li>
+      <li>（3）叠词关键词：叠大词流量，排列组合关键词，广泛匹配。</li>
+      <li>（4）类目投放：打对应类目 + 类似的类目（可打可不打，不相关的类目竞价不要出太高）。</li>
+      <li>（5）类目投放，打对应的 ASIN。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>SD 广告</h3>
+    <p><span class="tag">竞价选择：针对转化量进行优化</span><span class="tag">广告格式：图片&amp;视频</span></p>
+    <p><b>内容相关投放：</b></p>
+    <ul>
+      <li>（1）类目投放：打对应类目 + 类似的类目（可打可不打，不相关的类目竞价不要出太高）。</li>
+      <li>（2）类目投放，打对应的 ASIN。</li>
+      <li>（3）类似于推广的商品。</li>
+    </ul>
+    <p><b>受众——再营销浏览定向：</b></p>
+    <ul>
+      <li>（1）与您推广商品类似的商品</li>
+      <li>（2）您推广的商品</li>
+      <li>（3）类目投放：打对应类目 + 类似的类目（可打可不打，不相关的类目竞价不要出太高）</li>
+    </ul>
+    <p><b>受众——购买再营销：</b></p>
+    <ul>
+      <li>（4）与您推广商品类似的商品</li>
+      <li>您推广的商品</li>
+      <li>（5）类目投放：打对应类目 + 类似的类目（可打可不打，不相关的类目竞价不要出太高）</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card" id="s4">
+  <h2>四、延伸补充</h2>
+  <ol>
+    <li>上述竞价、浮动竞价比例一定程度上也要结合自己类目的情况来判断，但<b>本质不会变：实现较好的投入产出（低于自己的目标 ACOS）</b>。</li>
+    <li>为了方便管理，要做一个<b>广告组合归类</b>，以及做好广告活动的（命名/管理）。</li>
+    <li>作者个人主张<b>全系列捡漏广告都开启</b>，以获取最大程度的流量。</li>
+    <li>多变体产品，可以特别关注<b>大卖的小众 ASIN</b>——流量较大，但注意的人少（也就是竞争可能会低一点），可以用变体向导导出这些 ASIN 做捡漏。</li>
+    <li><b>竞价低是一个相对概念。</b>这个思路也可以延伸到日常的广告运营：比如 CPC 是 1.5 美金，你也可以设置 0.5 美金的 CPC / 浮动竞价（位置 BID 也可以）——在 0.5 美金的时候可以匹配竞争小的流量，在浮动竞价 / 位置 bid 发动的时候很容易卡首页，这样 CR 和 CTR 一般都会不错。</li>
+  </ol>
+</section>
+
+<footer>整理自微信公众号文章《全系列捡漏广告的基础逻辑与操作》 · 仅供个人学习使用</footer>
+
+</div>
+</body>
+</html>
+
+</div>
+</body>
+</html>

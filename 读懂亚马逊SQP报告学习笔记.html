@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>读懂亚马逊 SQP 报告 - 学习笔记</title>
+<style>
+  :root {
+    --primary: #1a5fb4;
+    --accent: #e66100;
+    --bg: #f8f9fb;
+    --card: #ffffff;
+    --border: #e3e6ec;
+    --text: #2b3138;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.hero {
+    background: linear-gradient(135deg, #5b3fa8, #1a5fb4);
+    color: #fff; border-radius: 14px; padding: 32px 28px; margin-bottom: 28px;
+  }
+  header.hero h1 { font-size: 26px; margin-bottom: 8px; }
+  header.hero p { opacity: .92; font-size: 14px; }
+  header.hero a { color: #ffd9a0; text-decoration: none; }
+  nav.toc {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+  nav.toc ol { padding-left: 22px; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  section.card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 26px; margin-bottom: 24px;
+  }
+  section.card h2 {
+    font-size: 20px; color: var(--primary);
+    border-left: 5px solid var(--accent); padding-left: 12px; margin-bottom: 16px;
+  }
+  section.card h3 { font-size: 17px; color: var(--text); margin: 18px 0 8px; }
+  p, li { font-size: 15px; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  .tag { display: inline-block; background: #eef4fc; color: var(--primary);
+         border-radius: 6px; padding: 2px 10px; font-size: 13px; margin-right: 6px; }
+  .tip {
+    background: #fff8ec; border-left: 4px solid var(--accent);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .warn {
+    background: #fdeaea; border-left: 4px solid #d64545;
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .formula {
+    background: #f0f6ff; border: 1px dashed var(--primary);
+    padding: 10px 16px; border-radius: 8px; margin: 10px 0; font-size: 15px; font-weight: bold;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: #eef4fc; color: var(--primary); }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: #f4f7fb; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .mini-card b { color: var(--primary); }
+  .scene {
+    background: #f4f7fb; border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px; margin: 14px 0;
+  }
+  .scene h3 { margin-top: 0; color: var(--accent); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>读懂亚马逊 SQP 报告：告别凭感觉运营</h1>
+  <p>来源：<a href="https://mp.weixin.qq.com/s/XY9zRgJikpjMv1D4Qt2i-w" target="_blank">微信公众号原文《读懂亚马逊SQP报告，告别凭感觉运营的指南》</a>（原创：必胜哥666 · 必胜哥的三板斧）</p>
+</header>
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#s1">为什么你必须看 SQP 报告</a></li>
+    <li><a href="#s2">读懂两组核心指标：漏斗与份额</a></li>
+    <li><a href="#s3">利用市场均值精准诊断</a></li>
+    <li><a href="#s4">三步诊断法——精准定位问题</a></li>
+    <li><a href="#s5">总结</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s0">
+  <h2>开篇：你的判断基于数据还是感觉？</h2>
+  <p>很多亚马逊卖家都有这样的疑惑：</p>
+  <ul>
+    <li>我的点击率有 0.5%，这到底算好还是坏？</li>
+    <li>转化率都 10% 了，为什么关键词排名上不去？</li>
+    <li>销量上不去，但根本不知道 Listing 的问题出在哪里……</li>
+  </ul>
+  <div class="warn">如果你有这些困惑，请先停下手里的广告调整。真相是：很多卖家的判断往往基于模糊的经验，而不是客观的数据。</div>
+  <p>本文解锁亚马逊后台强大的报告——<b>搜索查询绩效报告 Search Query Performance Report，简称 SQP</b>（亚马逊后台 → 品牌分析 → 搜索分析 → 搜索查询绩效，建议按 <span class="tag">ASIN 视图维度</span> 下载报告）。</p>
+</section>
+
+<section class="card" id="s1">
+  <h2>一、为什么你必须看 SQP 报告？</h2>
+  <h3>1.1 什么是 SQP？</h3>
+  <p>很多卖家只盯着广告报表看，但广告报表有一个致命缺陷：<b>它只显示你花钱买来的流量</b>。而 SQP 报告能告诉你：</p>
+  <ul>
+    <li>用户到底搜了什么词？</li>
+    <li>在这些词下，整个市场的表现如何？</li>
+    <li>你的产品在其中抢到了多少蛋糕？</li>
+  </ul>
+  <div class="tip">💡 备注：SQP 报告针对的是<b>搜索流量</b>，包含自然搜索和搜索后的广告曝光，但<b>不包含关联、类目流量等其他渠道流量</b>，所有分析都要建立在这个维度下！</div>
+  <h3>1.2 SQP vs 广告报表</h3>
+  <table>
+    <tr><th>对比项</th><th>广告报表</th><th>SQP 报告</th></tr>
+    <tr><td>流量范围</td><td>只显示花钱买来的广告流量</td><td>搜索维度的全貌：自然搜索 + 搜索后广告曝光</td></tr>
+    <tr><td>市场视角</td><td>只有自己的数据</td><td>能看到该词下整个市场的表现</td></tr>
+  </table>
+  <div class="warn">原文此处配有一张对比图（公众号图片，文字版未展开），核心结论同上：广告报表只覆盖付费流量，SQP 覆盖搜索维度全貌。</div>
+</section>
+
+<section class="card" id="s2">
+  <h2>二、读懂两组核心指标</h2>
+  <p>打开 SQP 报告，密密麻麻的数字其实只讲了两件事：<span class="tag">漏斗</span><span class="tag">份额</span></p>
+
+  <h3>2.1 漏斗指标：消费者是怎么买单的？</h3>
+  <p>亚马逊的购物流程是一个标准的漏斗，SQP 完整记录了四个关键动作：</p>
+  <div class="formula">搜索 → 看到产品（曝光）→ 点进去看（点击）→ 加入购物车（加购）→ 付款购买（购买）</div>
+  <div class="warn">误区：不要盯着绝对值（例如 100 个点击）问好坏。单看数字无法判断优劣，一定要看<b>趋势</b>——跟上周比如何？跟市场比如何？这才是关键。</div>
+
+  <h3>2.2 份额指标：你抢到了多少蛋糕？</h3>
+  <p>这是 SQP 最值钱的地方！份额直接告诉你，你在市场中的统治力。</p>
+  <div class="formula">你的点击份额 = 你的点击量 ÷ 该词下全市场的总点击量</div>
+  <div class="mini-card">举例：在搜索词 <b>yoga mat</b> 下，全市场产生了 10,000 次点击，而你获得了 500 次点击。<br>
+  你的点击份额 = 500 ÷ 10,000 = <b>5%</b>。<br>
+  这意味着每 100 个搜索这个词并产生点击的顾客中，有 5 个人选择了你。这个数字越高，你的市场竞争力越强。</div>
+</section>
+
+<section class="card" id="s3">
+  <h2>三、利用市场均值精准诊断</h2>
+  <p>很多卖家问：我的点击率 0.5% 好不好？标准答案是：<b>必须和市场平均水平比！</b>虽然 SQP 没有直接列出市场平均 CTR，但可以通过报告倒推出来。</p>
+
+  <h3>步骤 1：找到 SQP 报告中的数据</h3>
+  <div class="grid-2">
+    <div class="mini-card"><b>市场数据（以 Total 开头）</b><br>• Total Impressions（总展示量）<br>• Total Clicks（总点击量）<br>• Total Cart Adds（总加购量）<br>• Total Purchases（总购买量）</div>
+    <div class="mini-card"><b>你的数据（以 ASIN 开头）</b><br>• ASIN Impressions（你的展示量）<br>• ASIN Clicks（你的点击量）<br>• ASIN Cart Adds（你的加购量）<br>• ASIN Purchases（你的购买量）</div>
+  </div>
+
+  <h3>步骤 2：计算市场平均指标</h3>
+  <div class="formula">市场平均 CTR = 市场总点击量 ÷ 市场总展示量</div>
+  <ul>
+    <li>市场总展示量 = 100,000 次</li>
+    <li>市场总点击量 = 3,000 次</li>
+    <li>市场平均 CTR = 3,000 ÷ 100,000 = <b>3%</b></li>
+  </ul>
+  <div class="formula">市场平均 CVR = 市场总购买量 ÷ 市场总点击量</div>
+  <ul>
+    <li>市场总点击量 = 3,000 次</li>
+    <li>市场总购买量 = 300 单</li>
+    <li>市场平均 CVR = 300 ÷ 3,000 = <b>10%</b></li>
+  </ul>
+
+  <h3>步骤 3：计算你自己的指标</h3>
+  <div class="formula">你的 CTR = 你的点击量 ÷ 你的展示量　　你的 CVR = 你的购买量 ÷ 你的点击量</div>
+
+  <h3>步骤 4：对比判断</h3>
+  <div class="warn">注意：确保你分析的是<b>通用大词或长尾词</b>，避开竞品的品牌词，否则市场均值没有参考意义。</div>
+</section>
+
+<section class="card" id="s4">
+  <h2>四、三步诊断法——精准定位问题</h2>
+  <p>通过对比你的表现与市场均值，可以精准定位问题。</p>
+
+  <div class="scene">
+    <h3>场景 A：曝光正常，但点击率跑输大盘</h3>
+    <p><b>表现：</b>展示份额不错，但你的 CTR 是 0.4%，市场平均是 0.8%。</p>
+    <p><b>初步判断：</b>搜索结果页面展示的第一眼吸引力不足。客户看到了你，但不想点你。</p>
+    <p><b>可以考虑优化的点：</b></p>
+    <ul>
+      <li><b>主图：</b>差异化不够。去搜你的核心词，看 Top5 竞品的主图，做一个比他们更吸睛的 A/B 测试。</li>
+      <li><b>价格：</b>是不是比周围竞品贵太多？</li>
+      <li><b>标题：</b>前 50 个字符有没有把核心卖点说清楚？</li>
+      <li><b>评分：</b>是不是比别人少？星级够不够？</li>
+      <li><b>排名过低：</b>如果主图没问题但 CTR 依然低，可能是广告位或自然位太靠后，消费者刷到后面时点击欲望降低。这时需要提高竞价（Bid）来测试顶部位置的 CTR 表现。</li>
+    </ul>
+  </div>
+
+  <div class="scene">
+    <h3>场景 B：点击率不错，但转化率跑输大盘</h3>
+    <p><b>表现：</b>CTR 高于市场均值说明引流能力强，但 CVR 只有 5%，市场平均是 15%。</p>
+    <p><b>初步诊断：</b>流量承接力弱。客户进来了，但发现产品不行，走了。</p>
+    <p><b>可以考虑优化的点：</b></p>
+    <ul>
+      <li><b>五点描述：</b>有没有击中痛点？试着按「痛点 → 利益 → 证据」的结构重写。</li>
+      <li><b>A+ 页面：</b>有没有场景图？有没有解决痛点图？能不能讲好品牌故事？</li>
+      <li><b>评论：</b>首页有没有那条致命的差评？</li>
+      <li><b>优惠券：</b>竞品是不是有大额 Coupon 而你没有？</li>
+      <li><b>竞争对手：</b>详情页是否有强力竞争对手抢走流量？</li>
+    </ul>
+  </div>
+
+  <div class="scene">
+    <h3>场景 C：各项指标都赢了大盘，但销量就是上不去</h3>
+    <p><b>表现：</b>CTR、CVR 都不错，但单量到了瓶颈。</p>
+    <p><b>初步诊断：</b>Listing 很完美，但流量到了天花板。</p>
+    <p><b>可以考虑优化的点：</b></p>
+    <ul>
+      <li><b>拓词：</b>你可能只占住了几个词。去挖掘更多长尾词、场景词。<b>注意：</b>决定拓词之前需要看在这个词下的展示份额——如果展示份额只有 1%，说明在这个词上你还有巨大的增长空间，不需要急着拓新词，而是应该在这个词上把广告预算打满，把排名推得更高。</li>
+      <li><b>加预算：</b>在保证 ROI 的前提下，大胆提高广告预算，抢占更多展示份额。</li>
+      <li><b>站外引流：</b>站内吃透了，考虑引入站外流量。</li>
+      <li><b>拓展更多类型广告：</b>除了搜索流量还有很多流量，比如关联流量、专栏流量。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card" id="s5">
+  <h2>五、总结</h2>
+  <p>读懂 SQP 报告，本质上是从<b>自我视角向市场视角的转变</b>。</p>
+  <p>很多卖家习惯盯着自己的几百个点击沾沾自喜，却不知道这点流量在庞大的市场面前可能连千分之一都不到。SQP 报告强迫我们跳出「我以为」的陷阱，用全市场的漏斗数据来审视每一个运营动作的有效性。</p>
+  <div class="tip">📎 原文附带信息：作者 VAE 运营免费亚马逊运营交流群（服务商、货代、培训机构勿扰），群内不定期分享运营资料包、时事政策分析、资源对接等；感兴趣可添加 V：shuangV2026，备注「VAE免费群」。</div>
+</section>
+
+<footer>整理自微信公众号文章《读懂亚马逊SQP报告，告别凭感觉运营的指南》 · 仅供个人学习使用</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="DTC品牌EDM、Klaviyo、CRM与Lifecycle Marketing系统化实战教程"><title>DTC品牌 EDM & CRM 从0到1实战教程</title>
+<style>
+:root{--bg:#f1f5f9;--paper:#fff;--ink:#1e293b;--muted:#64748b;--acc:#1e3a8a;--acc2:#2563eb;--line:#e2e8f0;--def:#eff6ff;--defb:#bfdbfe;--fml:#f8fafc;--amber:#fffbeb;--amberb:#fcd34d;--red:#fff1f2;--redb:#fecdd3;--side:270px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.8 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--acc2);text-underline-offset:3px}a:hover{text-decoration:underline}:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}::selection{background:#dbeafe}
+.top{position:fixed;left:0;top:0;bottom:auto;width:var(--side);z-index:25;padding:26px 22px 18px;background:#0f172a;color:#fff;display:flex;gap:10px;flex-wrap:wrap}.logo{width:32px;height:32px;display:grid;place-items:center;background:#2563eb;border-radius:8px;font-weight:800}.top b{font-size:14px}.top small{display:block;color:#94a3b8;font-size:11px}.spacer{display:none}.search{width:100%;border:1px solid #334155;border-radius:7px;background:#1e293b;color:#fff;padding:9px 11px;font:inherit;font-size:12px}.search::placeholder{color:#94a3b8}.print{background:none;border:1px solid #475569;border-radius:6px;color:#cbd5e1;padding:5px 10px;cursor:pointer;font:inherit;font-size:11px}#searchStatus{color:#cbd5e1;font-size:11px;flex:1}.menu{display:none}.layout{display:block;margin:0 0 0 var(--side)}.side{position:fixed;left:0;top:194px;bottom:0;width:var(--side);overflow:auto;background:#0f172a;color:#cbd5e1;padding:0 18px 30px;scrollbar-width:thin;scrollbar-color:#334155 #0f172a}.sidehead{font-size:11px;letter-spacing:.12em;color:#94a3b8;margin:20px 8px 10px}.navgrp{font-size:10px;letter-spacing:.1em;color:#94a3b8;margin:20px 8px 7px}.nav a{display:block;color:#cbd5e1;text-decoration:none;font-size:12px;line-height:1.6;padding:6px 10px;border-radius:6px}.nav a:hover{background:#1e293b;color:#fff}.nav a.active{background:#2563eb;color:#fff}.nav .sub{padding-left:24px;font-size:11px}.progress{padding:12px;border:1px solid #334155;border-radius:8px;font-size:11px;color:#cbd5e1;background:#172236}.progress small{font-size:10px;color:#94a3b8}.bar{height:5px;margin:9px 0;background:#334155;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:#60a5fa;transition:width .2s}
+main{max-width:1180px;margin:0 auto;padding:36px 40px 70px;min-width:0}.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:16px;padding:42px 40px;margin-bottom:24px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;color:#bfdbfe}.hero h1{font-size:clamp(28px,3vw,40px);line-height:1.35;margin:15px 0;letter-spacing:-.02em}.hero p{color:#dbeafe;font-size:14px;max-width:720px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:22px}.tags span{border:1px solid #ffffff40;border-radius:30px;padding:2px 10px;font-size:10px;background:#ffffff10}.stats{display:flex;gap:34px;padding-top:22px;margin-top:22px;border-top:1px solid #ffffff33}.stats b{display:block;font-size:16px}.stats small{font-size:11px;color:#bfdbfe}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 34px;margin:0 0 24px;scroll-margin-top:24px;overflow-wrap:anywhere}.partbanner{font-size:12px;letter-spacing:.1em;color:#64748b;font-weight:700;padding:17px 4px 12px}.kicker{color:#64748b;font-size:10px;letter-spacing:.13em;font-weight:700;margin-bottom:8px}h2{font-size:23px;line-height:1.5;margin:0 0 22px;border-left:5px solid #2563eb;padding-left:12px;color:#1e293b}h3{font-size:17px;line-height:1.6;margin:28px 0 10px;color:#1e293b}h4{font-size:15px;color:#1e293b}p{margin:10px 0 14px}.lead{font-size:16px;color:#475569}ul,ol{padding-left:23px}li{margin:5px 0}.grid,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:18px;margin:10px 0}.card h3:first-child{margin-top:0}.badge{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:20px;padding:2px 9px;font-size:10px}.blue{background:#dbeafe}.amber{background:#fef3c7;color:#92400e}.note{margin:18px 0;padding:14px 18px;background:#eff6ff;color:#334155;border-left:4px solid #2563eb;border-radius:0 8px 8px 0}.warn{background:#fffbeb;border-color:#eab308}.danger{background:#fff1f2;border-color:#fb7185}.source{font-size:12px;color:#64748b}.table-scroll{overflow:auto;max-width:100%;margin:16px 0;border:1px solid #e2e8f0;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:13px;margin:0;line-height:1.8}th,td{border:1px solid #e2e8f0;padding:10px 13px;text-align:left;vertical-align:top}th{background:#eff6ff;color:#1e3a8a;font-weight:650}tr:nth-child(even) td{background:#fafcff}td{min-width:100px}code{background:#eef2ff;padding:2px 5px;border-radius:4px;font: .9em Consolas,monospace}pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.9 Consolas,monospace;overflow:auto}pre code{background:none;padding:0;color:inherit}.formula{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 18px;margin:16px 0;font:13px/2 Consolas,"Microsoft YaHei",monospace;color:#334155;overflow-wrap:anywhere}.flow{padding:20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;display:flex;flex-direction:column;gap:7px;align-items:center}.flowbox{border:1px solid #bfdbfe;background:#fff;color:#1e40af;padding:9px 15px;border-radius:7px;text-align:center;width:min(520px,100%);font-size:13px}.arrow{color:#2563eb}.branch{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.branch div{padding:12px;border:1px solid #bfdbfe;border-radius:6px;text-align:center}.checklist{list-style:none;padding:0}.checklist li{border-bottom:1px dashed #e2e8f0;padding:7px 0}input[type=checkbox]{accent-color:#2563eb;width:15px;height:15px;margin-right:9px}details{border:1px solid #e2e8f0;border-radius:8px;margin:10px 0;padding:0 17px}summary{cursor:pointer;font-weight:600;padding:14px 0}.inside{padding-bottom:16px}.footer{border-top:1px solid #e2e8f0;padding-top:22px;text-align:center;font-size:12px;color:#64748b}.up{position:fixed;bottom:24px;right:24px;width:42px;height:42px;background:#2563eb;color:#fff;border:0;border-radius:10px;cursor:pointer;opacity:0;pointer-events:none}.up.show{opacity:1;pointer-events:auto}.hide{display:none!important}.skip{position:fixed;left:290px;top:-100px;z-index:100;background:#fff;padding:10px}.skip:focus{top:10px}
+@media(min-width:1600px){main{padding-left:54px;padding-right:54px}}@media(max-width:1000px){:root{--side:245px}main{padding:28px 24px}.hero{padding:32px 28px}section{padding:25px}.grid3{grid-template-columns:1fr}.top{padding-left:18px;padding-right:18px}}@media(max-width:760px){html{scroll-padding-top:86px}.top{width:100%;height:72px;bottom:auto;align-items:center;padding:10px 14px;flex-wrap:nowrap}.top small,.top .logo,.top .print,#searchStatus{display:none}.top b{font-size:11px}.menu{display:block;border:1px solid #475569;background:#1e293b;color:white;border-radius:6px;padding:8px}.search{width:45%;margin-left:auto;font-size:11px}.side{z-index:22;top:72px;width:min(310px,86vw);transform:translateX(-105%);transition:transform .2s;padding-top:16px;box-shadow:12px 0 35px #0f172a33}.side.open{transform:translateX(0)}.layout{margin:72px 0 0}main{padding:18px 14px 45px}.hero{padding:28px 22px;border-radius:12px}.hero h1{font-size:29px}.stats{gap:18px;flex-wrap:wrap}.stats b{font-size:14px}section{padding:24px 20px;scroll-margin-top:88px}h2{font-size:21px}h3{font-size:16px}.grid,.grid3{grid-template-columns:1fr}body{font-size:14px}.table-scroll table{min-width:520px}pre{font-size:11px}.skip{left:10px}.partbanner{font-size:10px}.tags{gap:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}@media print{.top,.side,.up,.skip{display:none!important}.layout{margin:0}main{max-width:none;padding:0}.hero{background:#fff;color:#111;border:1px solid #ccc}.hero p,.eyebrow,.stats small{color:#444}.tags span{color:#111;border-color:#aaa}.stats{border-color:#ccc}section{border:0;border-radius:0;padding:15px 0;break-inside:auto}.table-scroll{overflow:visible;border:0}table{font-size:10px}.card,.note{break-inside:avoid}.hide{display:block!important}a{color:#111}.partbanner{color:#111}}
+.nav .toc-group{border:0;border-radius:0;margin:15px 0 0;padding:0;background:none}.nav .toc-group summary{font-size:11px;color:#94a3b8;padding:8px 4px;font-weight:600;letter-spacing:.02em;list-style:none;display:flex;gap:6px;align-items:center}.nav .toc-group summary::before{content:"▸";font-size:9px;color:#64748b}.nav .toc-group[open] summary::before{content:"▾"}.nav .toc-group summary:hover{color:#fff}.toc-count{margin-left:auto;font-size:10px;color:#94a3b8;background:#1e293b;padding:0 6px;border-radius:4px}.nav .toc-items>a:not(.sub){display:flex;align-items:baseline;gap:9px}.toc-num{font-size:10px;color:#94a3b8;min-width:16px;font-variant-numeric:tabular-nums}.nav a.active .toc-num{color:#dbeafe}.nav .sub{margin-left:24px;padding-left:12px;border-left:1px solid #334155;border-radius:0;font-size:10.5px}.nav .sub.active{border-radius:4px}.toc-group:focus-within summary{color:#e2e8f0}
+[hidden]{display:none!important}</style></head><body>
+<a class="skip" href="#intro">跳到正文</a><header class="top"><button class="menu" id="menu" aria-label="打开课程目录" aria-expanded="false">☰</button><div class="logo">E</div><div><b>EDM & CRM Playbook</b><small>DTC 品牌从 0 到 1 实战教程</small></div><div class="spacer"></div><input class="search" id="search" type="search" aria-label="搜索教程全文" placeholder="搜索规则、Flow、案例…"><span id="searchStatus" role="status" aria-live="polite"></span><button class="print" onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside class="side" id="side"><div class="progress"><b>学习检查进度</b><span id="pct" style="float:right">0%</span><div class="bar"><span id="bar"></span></div><small>勾选验收项，进度自动保存在本机。</small></div><div class="sidehead">课程目录 · 按学习顺序阅读</div><nav class="nav" id="nav" aria-label="课程章节目录">
+<a href="#start">教程首页</a><a href="#map">导读与学习地图</a>
+<details class="toc-group" open><summary>01 · 入门与全局认识<span class="toc-count">3</span></summary><div class="toc-items">
+<a href="#intro"><span class="toc-num">01</span><span>新手入门：认识EDM</span></a>
+<a href="#typedetail"><span class="toc-num">02</span><span>十类邮件业务场景</span></a>
+<a href="#strategy"><span class="toc-num">03</span><span>生命周期营销战略</span></a>
+</div></details>
+<details class="toc-group" open><summary>02 · 送达、许可与数据地基<span class="toc-count">5</span></summary><div class="toc-items">
+<a href="#deliverability"><span class="toc-num">04</span><span>邮件送达与发件信誉</span></a>
+<a href="#compliance"><span class="toc-num">05</span><span>营销许可与全球合规</span></a>
+<a href="#data"><span class="toc-num">06</span><span>Shopify与Klaviyo数据架构</span></a>
+<a href="#identity"><span class="toc-num">07</span><span>身份识别、事件追踪与API</span></a>
+<a href="#governance"><span class="toc-num">08</span><span>数据权利、安全与许可治理</span></a>
+</div></details>
+<details class="toc-group" open><summary>03 · 名单、分层与邮件内容<span class="toc-count">3</span></summary><div class="toc-items">
+<a href="#growth"><span class="toc-num">09</span><span>名单增长与订阅表单</span></a>
+<a href="#segments"><span class="toc-num">10</span><span>用户分层与偏好中心</span></a>
+<a href="#creative"><span class="toc-num">11</span><span>邮件创意、文案与设计</span></a>
+</div></details>
+<details class="toc-group" open><summary>04 · 自动化与活动运营<span class="toc-count">6</span></summary><div class="toc-items">
+<a href="#flows"><span class="toc-num">12</span><span>Flow自动化系统</span></a>
+<a class="sub" href="#flowlibrary">12类核心Flow配置</a>
+<a class="sub" href="#advancedflow">高级Flow扩展</a>
+<a class="sub" href="#flowconflicts">流程冲突与接管</a>
+<a class="sub" href="#frequency">Smart Sending与控频</a>
+<a class="sub" href="#transactional">交易通知边界</a>
+<a class="sub" href="#birthday">生日与周年礼遇</a>
+<a href="#flowqa"><span class="toc-num">13</span><span>Flow配置、优惠与发送QA</span></a>
+<a href="#campaign"><span class="toc-num">14</span><span>Campaign策划与操盘</span></a>
+<a href="#calendar"><span class="toc-num">15</span><span>营销日历与促销策略</span></a>
+<a href="#subscription"><span class="toc-num">16</span><span>订阅制生命周期</span></a>
+<a href="#omni"><span class="toc-num">17</span><span>Email与全渠道协同</span></a>
+</div></details>
+<details class="toc-group" open><summary>05 · 度量、留存与客户经营<span class="toc-count">4</span></summary><div class="toc-items">
+<a href="#measurement"><span class="toc-num">18</span><span>指标、归因与增量利润</span></a>
+<a href="#testing"><span class="toc-num">19</span><span>A/B测试与实验设计</span></a>
+<a href="#crmservice"><span class="toc-num">20</span><span>服务闭环、留存与LTV</span></a>
+<a href="#ai"><span class="toc-num">21</span><span>AI与预测型营销</span></a>
+</div></details>
+<details class="toc-group" open><summary>06 · 运维、迁移与上线<span class="toc-count">4</span></summary><div class="toc-items">
+<a href="#ops"><span class="toc-num">22</span><span>日常监控与故障排查</span></a>
+<a href="#migration"><span class="toc-num">23</span><span>ESP迁移、发布与回滚</span></a>
+<a href="#sop"><span class="toc-num">24</span><span>30天实施路线与后续扩展</span></a>
+<a href="#acceptance"><span class="toc-num">25</span><span>系统上线验收清单</span></a>
+</div></details>
+<details class="toc-group" open><summary>07 · 案例、速查与工作模板<span class="toc-count">4</span></summary><div class="toc-items">
+<a href="#cases"><span class="toc-num">26</span><span>品牌案例与教学演练</span></a>
+<a class="sub" href="#zerotone">三个可复算的教学案例</a>
+<a href="#mistakes"><span class="toc-num">27</span><span>新手常见误区</span></a>
+<a href="#faq"><span class="toc-num">28</span><span>问题排查FAQ</span></a>
+<a href="#templates"><span class="toc-num">29</span><span>工作模板与版本记录</span></a>
+</div></details>
+<details class="toc-group" open><summary>08 · 工具与学习资源<span class="toc-count">3</span></summary><div class="toc-items">
+<a href="#tools"><span class="toc-num">30</span><span>工具选型与实操速览</span></a>
+<a href="#resources"><span class="toc-num">31</span><span>学习资源与书单</span></a>
+<a href="#glossary"><span class="toc-num">32</span><span>术语表与官方资料</span></a>
+</div></details>
+</nav></aside>
+<main id="maincontent">
+<div class="hero" id="start"><div class="eyebrow">DTC LIFECYCLE MARKETING · FIELD GUIDE</div><h1>DTC 品牌 EDM & CRM<br>从 0 到 1 实战教程</h1><p>从邮件送达、数据架构、Klaviyo 自动化，到 Campaign、客户生命周期、全渠道协同和增量利润。建立一套可以配置、测试、衡量和持续优化的 CRM 系统。</p><div class="tags"><span>EDM</span><span>Klaviyo</span><span>Shopify</span><span>CRM</span><span>Lifecycle Marketing</span><span>Retention</span></div><div class="stats"><div><b>32章 · 8个单元</b><small>从基础到高级</small></div><div><b>12类核心Flow</b><small>配置与退出逻辑</small></div><div><b>14 个品牌案例</b><small>跨行业学习</small></div></div></div>
+<div class="note"><b>阅读说明：</b>本文整合此前讨论的规则、策略、配置方法和案例。文中时间间隔、阈值、发送频率和模型参数，除明确标注为官方要求外，均是需要通过品牌数据验证的初始假设，不是平台强制标准。Klaviyo 功能、默认值、API 版本可能变化，上线前请复核官方文档。</div>
+
+<section id="map"><div class="kicker">HOW TO USE THIS GUIDE</div><h2>导读：学习目标与知识地图</h2><p class="lead">不要把 EDM 的学习终点设定为“会使用 Klaviyo”。目标是能独立设计 DTC 品牌 CRM 与 Lifecycle Marketing 系统，并判断它创造了多少增量贡献利润。</p><div class="grid3"><div class="card"><span class="badge">Level 1</span><h3>EDM Specialist</h3><p>邮件发送、Campaign、Flow、名单、文案、设计和送达。</p></div><div class="card"><span class="badge blue">Level 2</span><h3>CRM & Lifecycle</h3><p>用户分层、RFM、Cohort、LTV、复购、流失和订阅。</p></div><div class="card"><span class="badge amber">Level 3</span><h3>Retention & Growth</h3><p>增量测量、预测模型、贡献利润、数据基础设施和增长资源分配。</p></div></div><h3>核心经营逻辑</h3><div class="formula">EDM 的商业价值 ≠ 邮件归因收入<br>可触达用户 × 有效触达 × 增量转化 × 单客贡献利润</div><p>Campaign 负责持续创造营销触点；Flow 根据用户实时行为承接需求；CRM 数据层维护身份、许可、购买历史和偏好；分析层判断触达是否真正改变购买行为。</p></section>
+<div class="partbanner">01 · 入门与全局认识</div>
+<section id="intro"><div class="kicker">CHAPTER 01</div><h2>01 · 新手入门：认识EDM</h2>
+<h3>1. EDM 的定义</h3>
+<p><b>EDM（Email Direct Marketing，电子邮件直复营销）</b>：品牌在<b>获得用户许可</b>的前提下，通过电子邮件与订阅者沟通，实现转化、复购和客户关系管理的营销方式。注意它和"群发垃圾邮件"的区别：垃圾邮件是买名单、无许可、强行推销——这正是第04章送达机制和第05章合规要防的事。</p>
+<p>对 DTC 品牌来说，EDM 是最重要的<b>自有渠道（Owned Channel）</b>：不依赖广告平台的竞价和算法，名单可由品牌在许可及平台规则范围内持续经营，触达仍受邮箱服务商和隐私选择影响。付费投放暂停会减少对应流量，而订阅名单是可复用的资产；这也是 email ROI 长期居所有营销渠道前列的原因。</p>
+<h3>2. 一封邮件的旅程（10 秒版原理）</h3>
+<div class="flow"><div class="flowbox">用户在网站订阅（获得许可）</div><div class="arrow">↓</div><div class="flowbox">ESP（如 Klaviyo）按触发条件或排期发送</div><div class="arrow">↓</div><div class="flowbox">邮箱服务商验证发件身份（SPF / DKIM / DMARC）</div><div class="arrow">↓</div><div class="flowbox">决定放进收件箱、推广栏还是垃圾箱</div><div class="arrow">↓</div><div class="flowbox">用户打开 → 点击 → 下单，数据回流用于分层</div></div>
+<p>这条链路上的每个环节，就是本教程各章要解决的问题：许可是第05章，身份与事件是第07章，触发与内容是第12章，收件箱位置是第04章，数据回流是第18章。</p>
+<h3>3. 两种发送机制，十类业务场景</h3><p><b>Flow</b>按事件、名单变化或日期自动触发；<b>Campaign</b>由运营选择人群和时间发送。业务场景与机制不是一一对应：生日和缺货通知常自动触发，也可策划适用的手动活动。<a href="#typedetail">十类场景</a>讲目的与内容，<a href="#flows">第12章</a>维护实际配置。</p><h3>4. 新手学习路径建议</h3>
+<ol><li>先搞懂本节的两大分类和"许可"这个前提（本节 +第05章）。</li><li>把送达基础（第04章）当地基，别一上来就堆内容。</li><li>按第24章的 30 天路线走：第 1 周打通数据，第 2 周做 最小可用的3个核心Flow，再按数据补充浏览/加购，第3周验证首批流程并制作Campaign，第4周建立基线和实验计划。</li><li>每学完一个模块，用第25章的验收清单勾选自查。</li></ol>
+<h3>5. 新手必懂 10 个指标（速成卡）</h3>
+<p>看第04、14章之前，先认识后面反复出现的指标。公式集中在第18章，这里只给"是什么 + 大概多正常"：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>指标</th><th>一句话含义</th><th>常见参考区间（方向感，不是标准）</th></tr>
+<tr><td>送达率 Delivery Rate</td><td>成功投递的比例</td><td>97%+ 低于此先查认证和名单来源</td></tr>
+<tr><td>退信率 Bounce Rate</td><td>投递失败的比例</td><td>2% 以下；Hard Bounce 要立即移除</td></tr>
+<tr><td>投诉率 Spam Complaint</td><td>用户点了"举报垃圾邮件"</td><td>0.1% 以下（Gmail 硬线 0.3%）</td></tr>
+<tr><td>退订率 Unsubscribe</td><td>收到后选择退订</td><td>单封 0.3% 以下常见，骤升=内容或频率出问题</td></tr>
+<tr><td>打开率 Open Rate</td><td>打开邮件的比例</td><td>受 Apple MPP 虚高，只看趋势不作决策（见第04章第 8 节）</td></tr>
+<tr><td>点击率 CTR</td><td>点开链接的比例</td><td>Campaign 约 1–2%，Flow 约 5%+（第12章基准）</td></tr>
+<tr><td>CTOR</td><td>打开者中的点击率</td><td>点击相对打开的比例；分母受MPP影响，不能替代真实点击率</td></tr>
+<tr><td>转化率 CVR</td><td>点击后下单的比例</td><td>1–3% 起步常见；低看落地页与优惠匹配</td></tr>
+<tr><td>RPR</td><td>每收件人平均收入</td><td>对比 Flow 基准表（第12章基准表）定高低</td></tr>
+<tr><td>Flow 收入占比</td><td>自动化贡献的邮件收入比例</td><td>按业务模式与流量结构判断；占比低不自动意味着Flow缺失</td></tr></table></div>
+<div class="note warn">参考区间只是方向感：品类、客单价、名单年龄差异巨大。优先对照自身同口径基线；判断因果效果还需同期对照（第18章）。</div>
+<h3>6. 第一次动手：30 分钟发出第一封测试邮件</h3>
+<p>看懂原理不如亲手发一封。下面是最小上手流程，第一次做只求"发出去、收到、看着不难看"：</p>
+<ol><li><b>注册 ESP（5 分钟）：</b>用品牌邮箱注册 Klaviyo（或 Shopify 店铺直接启用 Shopify Email）。先免费账户即可，不用急着想收费方案。</li>
+<li><b>连接店铺（5 分钟）：</b>在 ESP 里连接 Shopify，确认订单和订阅者开始同步（对应第06、07章的数据架构）。</li>
+<li><b>写一封草稿（10 分钟）：</b>一个主题 + 一句价值主张 + 一个主 CTA + Footer 的退订链接。模板先用平台自带的，别从零画。</li>
+<li><b>发给自己（5 分钟）：</b>发到自己的 Gmail、Outlook 和手机邮箱各看一遍：标题在手机上是否被截断？CTA 按钮点不点得中？退订链接在不在？</li>
+<li><b>做一次体检（5 分钟）：</b>用 mail-tester 给测试邮件打分（见第04章第 9 节），SPF/DKIM 没配好先别管，记下问题即可——这些是第04章的内容。</li></ol>
+<div class="note warn">这封测试邮件<b>不要</b>发给你收集来的真实名单——正式群发前必须先完成第05章的许可与合规设置。第一步的目标只有：跑通"写 → 发 → 收"的完整链路。</div>
+</section>
+<section id="typedetail"><div class="kicker">CHAPTER 02</div><h2>02 · 十类邮件业务场景</h2>
+<p class="lead">第01章把 EDM 分成了自动触发邮件（Flow）和手动活动邮件（Campaign）两大类型。这一章把两类下的十种典型邮件逐一拆开讲：每一类都回答四个问题——<b>它解决什么问题、什么时候发、内容怎么设计、新手最容易踩什么坑</b>。配置层面的技术细节（Trigger、Filter、Re-entry）见第12章，这里先建立运营直觉。</p>
+
+<h3>一、六类常见生命周期场景</h3>
+
+<h3>1. Welcome Series（欢迎系列）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>新订阅者对品牌最陌生的头几天，是建立第一印象、交付订阅承诺（如 10% off）、完成首单转化的黄金窗口。订阅者主动留下邮箱，是全生命周期里意图最高的时刻之一。</td></tr>
+
+<tr><td><b>内容设计</b></td><td>第 1 封：兑现承诺的优惠 + 3 个"为什么选我们"理由 + 1 个主 CTA。第 2 封：创始人故事、工艺/成分差异，纯内容不放促销。第 3 封：Top 3 畅销品 + 真实评价摘录 + 新客专属价兜底。系列期间一旦用户下单，立即退出促销分支，转入 Post-Purchase。</td></tr>
+<tr><td><b>新手要点</b></td><td>① 新品牌第一个该搭的 Flow，没有之一；② 别在 3 封里塞满折扣，越到后面越内容化；③ 历史导入的老名单不触发订阅事件，Welcome 只对真正的新订阅者生效（见第12章）。</td></tr>
+</table></div>
+
+<h3>2. 弃购挽回（Cart / Checkout Abandonment）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>平均约七成的购物车会被遗弃，原因从运费意外、比价、支付失败到单纯分心。弃购挽回是所有邮件里单封价值最高的一类，也是最不该漏发的收入兜底。</td></tr>
+
+<tr><td><b>内容设计</b></td><td>必须带商品缩略图、名称、价格和直达购物车的恢复链接；Checkout 版本要带一键回到结账的链接。第 2 封回答真实购买疑虑：尺码、成分、物流时效、退换。可以用"商品还剩库存"制造紧迫，但必须真实。</td></tr>
+<tr><td><b>新手要点</b></td><td>① 发送前必须检查是否已下单，买了还发是体验灾难（第12章 Filter）；② Checkout 和 Cart 二选一优先 Checkout（意图更高），别同时发造成轰炸；③ 打开 Shopify 自带弃购通知的话，关闭一处避免双重打扰。</td></tr>
+</table></div>
+
+<h3>3. 浏览召回（Browse Abandonment）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>用户看了某商品但没加购——比加购意图低一档，可能只是比价或种草阶段。它不是催单邮件，而是"趁热做种草"的机会。</td></tr>
+
+<tr><td><b>内容设计</b></td><td>以商品为主角：大图 + 核心卖点 + 1–2 条评价 + 使用场景；语气是"这款你可能感兴趣"，不是"你还没买"。可以补充同价位替代款或搭配建议，降低选择压力。</td></tr>
+<tr><td><b>新手要点</b></td><td>① 优先级排在弃购和 Welcome 之后，别第一个做它；② RPR 天然低于弃购（约 $2 区间），预期放平，内容以种草教育为主而非催促；③ 动态商品变量要与事件来源匹配，发前实测商品图和价格是否正确显示。</td></tr>
+</table></div>
+
+<h3>4. 购买后与物流通知（Post-Purchase）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>下单不是结束而是关系的开始。购买后 1–14 天是建立信任、教育使用、铺垫复购的最佳窗口——刚买的用户对品牌关注度最高。</td></tr>
+
+<tr><td><b>内容设计</b></td><td>订单确认/发货以清晰信息为主，可软性带使用小贴士；送达后转为教育："怎么用效果最好""常见 3 个误区"；推荐类内容要和所购商品强相关（买电动牙刷推替换刷头，而不是随机推别的）。通知类邮件与营销优惠要泾渭分明（第05章合规线）。</td></tr>
+<tr><td><b>新手要点</b></td><td>① 短期 RPR 不高，但它是复购率和 LTV 的杠杆，别因为头一个月数据平淡就砍掉；② 退款/取消的用户要走售后分支而不是继续收促销；③ 首次购买是否计入"第几次购买"要在 Filter 里定义清楚。</td></tr>
+</table></div>
+
+<h3>5. 催评与补货提醒（Review / Replenishment）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>评价是社会证明的燃料，补货提醒是消耗品类复购的第一杠杆——两者都发生在"用户用了一段时间"这个天然节点上。</td></tr>
+
+<tr><td><b>内容设计</b></td><td>催评：感谢 + 一键评价按钮 + "你的真实体验帮到其他买家"；奖励只能送给所有人、不能与好评挂钩。补货：直接给出上次购买的商品 + 一键复购 + 恰当的续购优惠（小额免邮优于大折扣）。</td></tr>
+<tr><td><b>新手要点</b></td><td>① 催评千万别只邀满意客户或用好评返现——平台红线加合规风险；② 补货期间若用户已复购同 SKU，必须过滤掉；③ 评价邀请与补货提醒错开 3–5 天，别挤在同一周。</td></tr>
+</table></div>
+
+<h3>6. 流失唤醒（Winback / Sunset）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>沉默用户占名单的大头，继续给他们全量发送只会拉低互动、伤害送达。Winback 争取唤回，Sunset 妥善送别不再互动的人，保护整体信誉。</td></tr>
+
+<tr><td><b>内容设计</b></td><td>Winback 先教育后激励：新品/内容回顾优先于直接砸折扣，回归券力度要小（老客其实更认品牌）。Sunset 语气轻松："还想收到我们的邮件吗？"给出确认或退出两个出口。</td></tr>
+<tr><td><b>新手要点</b></td><td>① 活跃判定用"点击"而不是"打开"（MPP 虚高，第04、12章）；② Suppress 不等于删除或退订，只是不再营销触达；③ Winback RPR 全部 Flow 里最低，激励投入要克制，别为唤回一个人赔掉利润。</td></tr>
+</table></div>
+
+<h3>二、四类活动与关系场景（可用Flow或Campaign承载）</h3>
+
+<h3>7. 大促与节日营销（黑五网一 / 圣诞 / 母亲节）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>节日是用户主动消费意愿的高峰，也是全年收入最集中的窗口；但同时全行业都在轰炸，送达健康和频率控制不好会得不偿失。</td></tr>
+
+<tr><td><b>内容设计</b></td><td>主题行直给折扣与截止时间；正文一屏内讲清"优惠是什么、买什么、截止何时"；分批发送：活跃客发全套、中期客发精简版、已购客户排除或转发货通知。</td></tr>
+<tr><td><b>新手要点</b></td><td>① 大促前 8 周不迁移 ESP、先做送达体检；② 所有"截止时间"必须真实——虚假紧迫透支信任；③ 大促是弃购 Flow 最忙的时候，发送窗口要给 Flow 留余地（第12章频率）。</td></tr>
+</table></div>
+
+<h3>8. 新品发布与补货通知（Launch / Back-in-Stock）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>新品上线需要集中引爆流量和口碑；断码/售罄商品的"补货通知"则是把等待名单变成订单的高意图触达——这两类邮件的收件人都处于明确兴趣状态。</td></tr>
+
+<tr><td><b>内容设计</b></td><td>Launch 邮件讲"为什么做这款、和上一代/竞品差在哪"，早鸟权益给 VIP 而不是全网折扣；BIS 邮件只推订阅过的那款商品，写清库存有限、恢复的是哪个尺码/颜色。</td></tr>
+<tr><td><b>新手要点</b></td><td>① BIS 的通知目的 ≠ 营销许可，收到通知不等于可以顺势推销别的（第05、09章）；② Launch 序列期间向"已购用户"停止后续催购；③ BIS 是 Smart Sending 要单独豁免的高意图邮件（第12章第 8 节）。</td></tr>
+</table></div>
+
+<h3>9. 品牌与干货内容（品牌故事 / 教程 / Newsletter）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>一个只有折扣的品牌会让用户"只在打折时想起你"。内容型邮件持续提供价值、稀释推销感，是复购品牌和阅牌（Blog-able Brand）的分水岭。</td></tr>
+
+<tr><td>内容设计</td><td>围绕一个问题提供教育、UGC或品牌内容；栏目、选题与节奏统一见<a href="#campaign">第14章</a>。</td></tr>
+<tr><td><b>新手要点</b></td><td>① 别追求每周发，稳定比频次重要，可在 Preference Center 让用户选频率（第10章）；② 教育内容可以在弃购/浏览 Flow 里复用；③ 这类邮件的 KPI 是长期互动与复购，别用大促的 RPR 标准去评它。</td></tr>
+</table></div>
+
+<h3>10. VIP / 社群专属活动（提前购 / 生日礼遇）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th style="width:18%">要素</th><th>说明</th></tr>
+<tr><td><b>解决什么</b></td><td>高价值客户值得差异化的对待与沟通节奏。专属感本身就是权益：提前 24–48 小时购买、生日当月的仪式感，比一张通用折扣券更能留住 VIP。</td></tr>
+
+<tr><td><b>内容设计</b></td><td>强调"因为你是我们的 VIP"的身份感，语言对等、不硬销；生日邮件一个礼遇一个 CTA，到期时间给足（14–30 天）；预告下月专属活动制造期待。</td></tr>
+<tr><td><b>新手要点</b></td><td>① VIP 定义用数据说话（如 lifetime_orders ≥ 3 且近 90 天有购买，第10章有 Segment 写法）；② 生日数据采集时说明用途并单独取得许可（第05章）；③ 生日月撞上大促时错开 3–5 天，别一天多重触达（第12章生日配置）。</td></tr>
+</table></div>
+
+<div class="note"><b>把十类串起来：</b>新手先搭 Welcome + 弃购（高意图、高 RPR）→ 再加 Post-Purchase 和催评补货（留住已购用户）→ Campaign 从一次大促或一期 Newsletter 起步 → 最后用 Winback/Sunset 清理名单。每上一类，就用第25章验收清单检查一遍触发、退出和冲突抑制。技术配置的完整说明都在第12章。</div>
+</section>
+<section id="strategy"><div class="kicker">CHAPTER 03</div><h2>03 · 生命周期营销战略</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>概念</th><th>主要工作</th><th>关注结果</th></tr><tr><td>EDM / Email Marketing</td><td>邮件内容、名单、发送、自动化</td><td>送达、点击、转化</td></tr><tr><td>CRM</td><td>统一用户资料、交易记录、偏好</td><td>客户价值与关系管理</td></tr><tr><td>Lifecycle Marketing</td><td>按生命周期设计触达和体验</td><td>转化、留存、复购、流失挽回</td></tr><tr><td>Marketing Automation</td><td>按事件、条件、时间和属性自动执行</td><td>规模化、及时性、一致性</td></tr></table></div><h3>以经营目标分配Campaign与Flow资源</h3><p>先确认需要首购、使用教育、复购还是服务恢复，再选择发送机制。预算优先修复许可、数据及高意图承接；不以Flow归因占比决定资源。定义与类型见<a href="#intro">入门地图</a>。</p><div class="formula">每用户增量收入 = 实验组净收入 / 实验组人数 − 对照组净收入 / 对照组人数<br>每用户增量贡献 = 实验组人均贡献 − 对照组人均贡献 − 未包含的人均增量营销成本（避免重复扣成本）</div><div class="note">平台归因回答“订单被记给哪个渠道”；Holdout 实验回答“没有这次营销时结果会怎样”。二者不是同一个问题。</div></section>
+<div class="partbanner">02 · 送达、许可与数据地基</div>
+<section id="deliverability"><div class="kicker">CHAPTER 04</div><h2>04 · 邮件送达与发件信誉</h2><h3>1. 四个概念</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>概念</th><th>含义</th><th>判断</th></tr><tr><td>Accepted</td><td>接收服务器接受邮件</td><td>不代表进入收件箱</td></tr><tr><td>Delivered</td><td>ESP 统计成功投递</td><td>通常不能确认最终文件夹</td></tr><tr><td>Inbox Placement</td><td>实际进入主收件箱、推广分类或垃圾箱</td><td>需要种子邮箱或专项测试辅助</td></tr><tr><td>Engagement</td><td>点击、回复、购买等互动</td><td>用于判断名单质量</td></tr></table></div><h3>2. SPF / DKIM / DMARC / BIMI</h3><div class="grid"><div class="card"><h3>SPF</h3><p>声明哪些服务器被授权代表域名发送邮件；关注 DNS 查询限制和 SPF 记录冲突。</p></div><div class="card"><h3>DKIM</h3><p>通过域名签名验证邮件完整性和发送身份；检查 selector、DNS 公钥和对齐。</p></div><div class="card"><h3>DMARC</h3><p>基于 SPF / DKIM 对齐结果制定处理策略，并通过报告观察冒用和认证失败。</p></div><div class="card"><h3>BIMI</h3><p>符合条件时在支持的邮箱展示品牌 Logo；不是送达率保证，也不能替代 DMARC。</p></div></div><h3>3. Gmail / Yahoo 发件人要求</h3><ul><li>使用真实发件人身份和非欺骗性主题。</li><li>配置 SPF、DKIM、DMARC，满足适用的域名对齐要求。</li><li>批量营销邮件提供清晰退订入口，并按要求支持 One-Click Unsubscribe。</li><li>及时处理退订和投诉，不购买来源不明的名单。</li><li>Google 建议将 Postmaster Tools 用户举报垃圾邮件率控制在 0.1% 以下，并避免达到 0.3% 或更高；不要用 Klaviyo 投诉数除以发送量冒充 Google 指标。</li><li>Yahoo 建议批量发件人监控投诉反馈并维护发件人身份。</li></ul><h3>4. IP 与域名策略</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>类型</th><th>特点</th><th>适用判断</th></tr><tr><td>Shared IP</td><td>与其他发件人共享 IP 信誉</td><td>中小品牌、发送量波动时通常更容易管理</td></tr><tr><td>Dedicated IP</td><td>独立管理信誉，需要稳定发送量和预热</td><td>大规模稳定发送并具备专业运营能力时评估</td></tr><tr><td>Marketing Subdomain</td><td>如 send.brand.com</td><td>区分营销发送身份</td></tr><tr><td>Transactional Subdomain</td><td>如 notify.brand.com</td><td>订单、物流等通知；不能规避营销许可</td></tr></table></div><p>子域名隔离是架构选择，不代表信誉完全隔离。Dedicated IP 不是新品牌的必需品。</p><h3>5. Domain / IP Warming</h3><ol><li>确认认证、退订、名单来源和模板无误。</li><li>先向近期有真实互动的用户发送。</li><li>根据退信、投诉和互动逐步扩大。</li><li>不要突然向大量旧名单发送。</li><li>异常时暂停扩量，定位后再恢复。</li></ol><h3>6. 监控指标</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>指标</th><th>排查方向</th></tr><tr><td>Hard Bounce</td><td>无效邮箱、名单来源、域名错误</td></tr><tr><td>Soft Bounce / Deferral</td><td>发送速率、服务商限制、临时信誉问题</td></tr><tr><td>Spam Complaint</td><td>订阅预期、发送频率、内容相关性</td></tr><tr><td>Unsubscribe</td><td>价值不匹配、过度发送、促销疲劳</td></tr><tr><td>Inbox Placement</td><td>域名/IP 信誉、认证、内容和互动</td></tr></table></div><h3>7. 送达故障应急 SOP</h3><div class="flow"><div class="flowbox">发现送达率、投诉或退信异常</div><div class="arrow">↓</div><div class="flowbox">暂停扩量，按 Gmail / Yahoo / Outlook 拆分</div><div class="arrow">↓</div><div class="flowbox">检查 SPF、DKIM、DMARC、DNS、发送域和近期变更</div><div class="arrow">↓</div><div class="flowbox">检查名单来源、退信、投诉、退订及最近 Campaign / Flow</div><div class="arrow">↓</div><div class="flowbox">暂停高风险人群和低互动流程，优先活跃用户</div><div class="arrow">↓</div><div class="flowbox">小批量验证，稳定后恢复并记录复盘</div></div><h3>8. 其他技术点</h3><ul><li><b>Complaint Feedback Loop：</b>收集投诉反馈，追踪来源并抑制投诉用户。</li><li><b>BIMI：</b>可能需要 DMARC 达到相应策略、符合要求的 SVG Logo 和 VMC / CMC 证书。</li><li><b>Apple MPP：</b>可能自动加载远程内容，使 Open Rate 虚高；不要只靠 Open 判断活跃。</li><li><b>Gmail HTML 截断：</b>约 102KB HTML 体积可能触发截断；压缩冗余代码，把关键 CTA 放前面并用 Gmail 实测。</li></ul><div class="note warn">邮件服务器接受不等于进入主收件箱。Open Rate 会受到 Apple MPP 和邮箱预加载影响，必须结合点击、网站行为、订单和投诉。</div><h3>10. 发件要求如何验收</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>检查</th><th>验收方式</th></tr><tr><td>Gmail批量发送适用范围</td><td>面向个人Gmail账户；按主域汇总相关子域发送量，接近或超过每日5,000封时核对批量发件要求；不通过拆子域规避。</td></tr><tr><td>认证与对齐</td><td>检查真实收到邮件的Authentication-Results、SPF/DKIM结果与From域DMARC对齐；DNS有记录不等于已通过。</td></tr><tr><td>一键退订</td><td>验证RFC8058的List-Unsubscribe与List-Unsubscribe-Post邮件头；正文退订链接不能替代邮件头实现。</td></tr><tr><td>退订处理</td><td>真实订阅测试地址退订后核实营销状态与排队消息抑制；按Google要求在48小时内处理，并执行更严格的适用法律/平台规则。</td></tr><tr><td>机器互动</td><td>检查MPP与机器人点击过滤设置；点击也可能来自安全扫描。以有效点击、网站及购买综合判断，不把扫描当活跃。</td></tr><tr><td>恢复</td><td>按服务商拆分异常；暂停扩量、修复、用许可内活跃人群验证并记录恢复条件，不按固定天数硬爬量。</td></tr></table></div><p class="source">核验2026-12-11：<a href="https://support.google.com/mail/answer/14229414?hl=en">Google发件要求FAQ</a> · <a href="https://help.klaviyo.com/hc/en-us/articles/22981852783899">Klaviyo机器人点击说明</a>。Yahoo等服务商另核对各自要求。</p><h3>9. 送达自测工具</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>工具</th><th>用途</th><th>使用注意</th></tr>
+<tr><td>mail-tester</td><td>发送一封测试邮件，输出 SPF / DKIM / DMARC、内容与黑名单的综合评分</td><td>单次快照，不代表批量发送的真实表现</td></tr>
+<tr><td>Google Postmaster Tools</td><td>监控 Gmail 域名信誉与用户举报率趋势</td><td>需要较大发送量才有有效数据；举报率参考线见本章第 3 节</td></tr>
+<tr><td>GlockApps / Inbox Insight 类种子测试</td><td>用种子邮箱估算各主要邮箱服务商的收件箱位置</td><td>种子面板是估算，不是各平台的真实放置率</td></tr>
+<tr><td>Litmus / Email on Acid</td><td>多客户端渲染预览、暗黑模式与可访问性检查</td><td>渲染测试不验证送达率</td></tr>
+<tr><td>MXToolbox / DNS 检查</td><td>检查 SPF / DKIM / DMARC 记录、黑名单和 DNS 配置</td><td>变更 DNS 后需等待生效再复核</td></tr>
+</table></div>
+<p>建议把自测纳入 Warming 和大促前的例行检查：先小批量实测，再放量。</p></section>
+<section id="compliance"><div class="kicker">CHAPTER 05</div><h2>05 · 营销许可与全球合规</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>市场</th><th>法规 / 框架</th><th>重点</th></tr><tr><td>美国</td><td>CAN-SPAM</td><td>真实发件信息、非欺骗性主题、邮寄地址、退订机制和及时处理</td></tr><tr><td>英国</td><td>UK GDPR + PECR</td><td>个人营销许可、适用 Soft Opt-in、隐私告知</td></tr><tr><td>欧盟</td><td>GDPR + ePrivacy 及成员国实施规则</td><td>个人数据处理基础与电子营销许可分别评估</td></tr><tr><td>加拿大</td><td>CASL</td><td>Consent、身份信息、退订和证据保存</td></tr><tr><td>加州</td><td>CCPA / CPRA</td><td>个人信息访问、删除及出售或共享相关权利</td></tr></table></div><p>法律适用取决于发送者、收件人所在地、数据处理方式、邮件类型和具体场景；本表是学习索引，不是法律意见。</p><h3>Consent 状态</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>状态</th><th>含义</th><th>处理</th></tr><tr><td>Subscribed</td><td>取得相应营销订阅许可</td><td>按许可范围和市场法规发送</td></tr><tr><td>Unsubscribed</td><td>用户已退订</td><td>停止对应营销发送</td></tr><tr><td>Never Subscribed</td><td>没有明确营销订阅状态</td><td>不能把留下邮箱自动当作营销授权</td></tr><tr><td>Suppressed</td><td>系统或管理员限制发送</td><td>排查原因，不得绕过抑制</td></tr></table></div><h3>Consent Ledger 字段</h3><pre>customer_id
+email
+country / region
+consent_status
+consent_type
+consent_timestamp
+consent_source
+consent_method
+form_version
+consent_wording
+policy_version
+unsubscribe_timestamp
+suppression_reason</pre><h3>Double Opt-in 与 Single Opt-in</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>方式</th><th>流程</th><th>权衡</th></tr><tr><td>Double Opt-in</td><td>填写邮箱 → 确认邮件 → 点击确认</td><td>名单质量与证据更清晰，但确认人数可能下降</td></tr><tr><td>Single Opt-in</td><td>提交后直接加入</td><td>流程短，但需要更严格的反垃圾和证据管理</td></tr></table></div><p>按目标市场法律、品牌风险和业务场景选择；不要把平台默认建议当成全球统一法律要求。</p><h3>Transactional vs Promotional</h3><p>交易邮件包括订单确认、付款、物流、退款、密码重置和账户验证；营销邮件包括新品、折扣、Newsletter、Cross-Sell 和会员活动。交易邮件应围绕具体交易或服务事项，不要把 Welcome 或弃购邮件简单标记为 Transactional。</p><h3>退订与偏好管理</h3><ul><li>提供清晰、可用的全部退订入口。</li><li>按法律和平台要求及时处理退订。</li><li>区分减少频率、修改主题偏好和全部退订。</li><li>SMS 与 Email 许可分别管理。</li><li>退订用户不得通过其他 Flow、Campaign 或名单导入重新营销。</li></ul><h3>跨市场与国际化运营</h3>
+<p>一个店铺覆盖多个市场时，语言、时区、法规和购物习惯都会放大运营误差，建议按市场建立独立的发送与分层口径。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>维度</th><th>建议做法</th><th>注意</th></tr>
+<tr><td>市场字段</td><td>用 Country / Market Profile Property 区分受众，Market 而不是语言作为分层主维度</td><td>一个市场可能多语言（如加拿大），一种语言可能跨市场</td></tr>
+<tr><td>发送时间</td><td>按收件人所在时区安排本地时间发送</td><td>促销截止时间要说清时区，避免虚假紧迫争议</td></tr>
+<tr><td>语言与文案</td><td>高价值市场用母语文案，不要机翻品牌内容</td><td>主题行、单位、日期格式本地化</td></tr>
+<tr><td>货币与优惠</td><td>Offer 与价格展示按市场核算利润后再定</td><td>同一折扣在不同毛利市场对利润影响差异极大</td></tr>
+<tr><td>许可与法规</td><td>按市场分别评估许可与退订要求（见本章法规表）</td><td>不要把 A 市场的默认做法当成全球标准</td></tr>
+<tr><td>数据拆分</td><td>Campaign、Flow 与指标报表按市场拆分对比</td><td>混合报表会掩盖小市场的送达与互动异常</td></tr>
+</table></div>
+<div class="note warn">扩张新市场前，先把该市场的合规、时区和语言三件事确认完，再复制现有 Flow；否则等于把旧问题批量放大。</div></section>
+<section id="data"><div class="kicker">CHAPTER 06</div><h2>06 · Shopify与Klaviyo数据架构</h2><h3>1. 四层数据</h3><div class="grid"><div class="card"><h3>Identity</h3><p>Email、Phone、Shopify Customer ID、Klaviyo Profile ID。</p></div><div class="card"><h3>Behavioral</h3><p>Viewed Product、Added to Cart、Started Checkout、搜索和问卷行为。</p></div><div class="card"><h3>Commerce</h3><p>Order ID、SKU、Variant、Price、Quantity、Discount、Refund。</p></div><div class="card"><h3>Consent & Preference</h3><p>Email Consent、SMS Consent、Unsubscribe、Preferred Category、Frequency。</p></div></div><h3>2. Profile Properties 示例</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>字段</th><th>类型</th><th>示例</th><th>用途</th></tr><tr><td>customer_type</td><td>String</td><td>Returning</td><td>新客 / 老客</td></tr><tr><td>acquisition_source</td><td>String</td><td>Meta</td><td>获客来源</td></tr><tr><td>preferred_category</td><td>String</td><td>Skincare</td><td>兴趣偏好</td></tr><tr><td>customer_tier</td><td>String</td><td>VIP</td><td>会员层级</td></tr><tr><td>first_order_date</td><td>Date</td><td>2026-09-01</td><td>首次购买</td></tr><tr><td>last_order_date</td><td>Date</td><td>2026-11-01</td><td>最近购买</td></tr><tr><td>lifetime_orders</td><td>Integer</td><td>5</td><td>累计订单数</td></tr><tr><td>lifetime_revenue</td><td>Number</td><td>320.50</td><td>累计收入</td></tr><tr><td>replenishment_interval_days</td><td>Integer</td><td>30</td><td>补货周期</td></tr><tr><td>predicted_next_order_date</td><td>Date</td><td>2026-12-01</td><td>预测日期</td></tr></table></div><p>累计字段要定义取消、退款、重复事件和币种口径。不要把事件计数直接等同于财务确认的净订单数。</p><h3>3. Event Properties 示例</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>字段</th><th>类型</th><th>示例</th></tr><tr><td>event_id</td><td>String</td><td>evt_10001</td></tr><tr><td>event_timestamp</td><td>Datetime</td><td>2026-11-30T10:00:00Z</td></tr><tr><td>customer_id</td><td>String</td><td>123456</td></tr><tr><td>product_id / variant_id</td><td>String</td><td>789 / 888</td></tr><tr><td>sku</td><td>String</td><td>FT-100</td></tr><tr><td>quantity</td><td>Integer</td><td>2</td></tr><tr><td>unit_price</td><td>Number</td><td>16.99</td></tr><tr><td>currency</td><td>String</td><td>USD</td></tr><tr><td>order_id</td><td>String</td><td>10086</td></tr><tr><td>source</td><td>String</td><td>Shopify</td></tr></table></div><h3>4. 标准事件与自定义事件</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>业务</th><th>建议</th></tr><tr><td>浏览、加购、结账、完成订单</td><td>优先使用 Shopify / Klaviyo 标准集成事件</td></tr><tr><td>产品测评、问卷完成、产品注册</td><td>需要时建立 Custom Event</td></tr><tr><td>VIP 等级变化</td><td>按业务语义选择 Profile Property 或事件</td></tr><tr><td>补货阈值达成</td><td>自定义事件或维护日期属性</td></tr></table></div><div class="note warn">避免多个自定义事件重复记录同一订单。已有标准事件时优先复用，并治理事件来源、去重和财务口径。</div></section>
+<section id="identity"><div class="kicker">CHAPTER 07</div><h2>07 · 身份识别、事件追踪与API</h2><h3>1. Identity Resolution</h3><p>用户匿名访问时，系统未必知道其身份。用户后来订阅、登录或结账时提供邮箱，平台可能把符合条件的历史行为关联到已识别 Profile。跨设备、跨邮箱和跨账户仍可能形成多个 Profile；用户拒绝 Cookie 或追踪时不能绕过隐私选择。</p><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>识别信号</th><th>说明</th></tr><tr><td>Email Signup</td><td>用户填写并提交邮箱</td></tr><tr><td>Email Click</td><td>点击带有识别信息的邮件链接</td></tr><tr><td>Account Login</td><td>登录账户</td></tr><tr><td>Checkout</td><td>结账时提供联系信息</td></tr><tr><td>Shopify Customer ID</td><td>关联客户记录</td></tr><tr><td>Phone</td><td>提供并关联手机号</td></tr></table></div><h3>2. Shopify 常见事件</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>事件</th><th>关键属性</th><th>用途</th></tr><tr><td>Viewed Product</td><td>ProductID、Product、ImageURL、Price</td><td>浏览挽回</td></tr><tr><td>Added to Cart</td><td>ProductID、VariantID、SKU、Quantity</td><td>加购挽回</td></tr><tr><td>Checkout Started</td><td>Items、Value、Checkout URL、Discount Codes</td><td>结账挽回</td></tr><tr><td>Placed Order</td><td>Items、Value、Order ID</td><td>购买后流程</td></tr><tr><td>Ordered Product</td><td>SKU、Variant、Quantity</td><td>商品级分层</td></tr><tr><td>Fulfilled Order</td><td>订单标记为已履约，不等于送达</td><td>履约通知；收货教育需另核实送达</td></tr><tr><td>Refunded / Cancelled</td><td>退款、取消信息</td><td>售后与收入校正</td></tr></table></div><h3>3. 三个数据陷阱</h3><ul><li>App Embed 与 Shopify Pixel 产生的同名事件可能具有不同属性名称，动态变量不能假设通用。</li><li>Item Count 可能表示订单行项目数量，不等于商品总件数；总件数应使用 Quantity 汇总。</li><li>Klaviyo Placed Order Value 与 Shopify 净销售额可能不同；需要统一运费、税费、折扣、取消和退款口径。</li></ul><h3>4. Custom Event 概念示例</h3><pre>Event: Completed Skin Quiz
+Profile: customer@example.com
+Properties:
+  SkinType: Dry
+  SkinConcern: Hydration
+  RecommendedProduct: Moisturizer
+  QuizVersion: V2</pre><p>API 请求结构示意（字段和 revision 必须按当前 Klaviyo API 文档复核）：</p><pre>POST https://a.klaviyo.com/api/events
+Authorization: Klaviyo-API-Key YOUR_PRIVATE_API_KEY
+revision: CURRENT_SUPPORTED_REVISION
+Content-Type: application/json
+
+{
+  "data": {
+    "type": "event",
+    "attributes": {
+      "properties": {
+        "SkinType": "Dry",
+        "SkinConcern": "Hydration",
+        "QuizVersion": "V2"
+      },
+      "metric": {
+        "data": {
+          "type": "metric",
+          "attributes": {"name": "Completed Skin Quiz"}
+        }
+      },
+      "profile": {
+        "data": {
+          "type": "profile",
+          "attributes": {"email": "customer@example.com"}
+        }
+      },
+      "unique_id": "quiz-event-uuid-001"
+    }
+  }
+}</pre><h3>5. 去重、重试与回填</h3><ul><li>每个真实业务事件生成唯一标识；网络超时重试时复用同一标识。</li><li>不同真实事件不要复用同一标识。</li><li>历史回填使用平台支持的 backfill 机制，避免误触发旧 Flow。</li><li>HTTP 202 表示请求已接受处理，不等于事件已完成入库；应异步验证。</li><li>Private API Key 只能放在服务端环境变量或密钥管理系统，不能写入 Shopify 前端。</li></ul><h3>6. Shopify + Klaviyo 接入 SOP</h3><ol><li>安装并连接 Shopify App。</li><li>确认双向同步设置。</li><li>明确 Subscriber List 与 Consent 同步规则。</li><li>检查 App Embed 和 Behavioral Events。</li><li>按市场检查 Shopify Customer Privacy / Cookie Consent。</li><li>测试浏览、加购、结账、购买、退款。</li><li>检查事件属性、Profile、Catalog、SKU 和 Variant。</li><li>检查重复事件、旧代码和新 Pixel 重叠。</li><li>测试 Flow 触发、退出和动态内容。</li></ol><div class="note">物流语义：Fulfilled Order ≠ Delivered。送达相关事件仅在店铺/承运商提供时同步；部分履约与最终履约可能并存，需要按订单和包裹去重。收货后教育/催评优先用有效送达事件，没有时采用履约后估计配送期并设置异常包裹排除。<a href="https://help.klaviyo.com/hc/en-us/articles/115005080447">官方Shopify数据参考</a>（2026-12-11核验）。</div></section>
+<section id="governance"><div class="kicker">CHAPTER 08</div><h2>08 · 数据权利、安全与许可治理</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>场景</th><th>操作闭环</th></tr><tr><td>访问/删除请求</td><td>验证请求身份与范围→查Shopify/ESP/客服/仓库等系统→按适用要求处理和记录结果；法定保存与最小退订防重导记录分别评估。</td></tr><tr><td>退订/抑制/删除</td><td>退订是营销选择；抑制是发送限制；删除是数据操作。不能为了降账单直接删除证据或让后续导入绕过退订。</td></tr><tr><td>保留期限</td><td>逐类定义许可证据、事件、订单及导出文件的用途/保留期限/删除责任；不设全球统一天数。</td></tr><tr><td>权限与密钥</td><td>最小权限、独立账号、多因素验证、密钥服务端保存和轮换；离职撤权及异常导出审计。</td></tr><tr><td>合并身份</td><td>邮箱变更、共享邮箱、手机号复用时验证身份；不得因Profile合并把一个渠道许可授给另一人。</td></tr><tr><td>偏好同步</td><td>许可、主题与频率分别存储；记录双向同步的权威系统、更新顺序、延迟和失败重试。</td></tr><tr><td>数据处理与供应商</td><td>按目标市场核对处理者协议、跨境安排、子处理者及敏感数据限制；个性化不绕过Cookie选择。</td></tr></table></div><h3>导入前必须回答</h3><p>来源是什么、许可覆盖哪个品牌/渠道/用途、何时获得、措辞版本在哪里、退订和抑制如何排除、导入是否触发Flow、谁批准？历史名单先抽样验证，不把“有邮箱”当许可。</p></section>
+<div class="partbanner">03 · 名单、分层与邮件内容</div>
+<section id="growth"><div class="kicker">CHAPTER 09</div><h2>09 · 名单增长与订阅表单</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>渠道</th><th>玩法</th><th>注意</th></tr><tr><td>Website Popup</td><td>首次访问订阅</td><td>频率控制和清晰价值</td></tr><tr><td>Exit Intent</td><td>离站挽留</td><td>不要反复骚扰</td></tr><tr><td>Embedded / Footer</td><td>内容页、页脚订阅</td><td>说明订阅内容</td></tr><tr><td>Checkout Opt-in</td><td>结账时选择订阅</td><td>不得默认勾选或混淆交易信息</td></tr><tr><td>Landing Page</td><td>活动专属订阅页</td><td>活动后维护预期</td></tr><tr><td>Quiz</td><td>产品测评问卷</td><td>收集偏好</td></tr><tr><td>Lead Magnet</td><td>指南、教程、资料</td><td>告知后续营销用途</td></tr><tr><td>Giveaway</td><td>抽奖</td><td>警惕低质量名单</td></tr><tr><td>Referral</td><td>用户推荐</td><td>推荐人和被推荐人许可分别处理</td></tr><tr><td>Influencer</td><td>达人合作</td><td>达人不能代替用户授权</td></tr><tr><td>Waitlist / Back-in-Stock</td><td>新品或缺货等待名单</td><td>通知目的与营销许可分开</td></tr></table></div><h3>六种弹窗</h3><div class="grid"><div class="card"><h3>Welcome Popup</h3><p>首次访问说明订阅价值。</p></div><div class="card"><h3>Exit Intent</h3><p>离站时提供一次挽留机会。</p></div><div class="card"><h3>Scroll-Based</h3><p>达到浏览深度后触发。</p></div><div class="card"><h3>Time-Based</h3><p>停留一定时间后触发。</p></div><div class="card"><h3>Product-Specific</h3><p>按商品或类别展示相关权益。</p></div><div class="card"><h3>Multi-Step</h3><p>先收集兴趣，再收联系方式和许可。</p></div></div><h3>弹窗 A/B 测试</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>变量</th><th>A</th><th>B</th></tr><tr><td>Incentive</td><td>10% Discount</td><td>Free Shipping</td></tr><tr><td>Headline</td><td>Get 10% Off</td><td>Join Our Community</td></tr><tr><td>Trigger</td><td>5 秒</td><td>15 秒</td></tr><tr><td>Display</td><td>Popup</td><td>Slide-in</td></tr><tr><td>Fields</td><td>Email</td><td>Email + Interest</td></tr><tr><td>Creative</td><td>图片型</td><td>文字型</td></tr></table></div><div class="formula">Form Submit Rate = Successful Submissions ÷ Eligible Form Views<br>Cost per Subscriber = Acquisition Cost ÷ New Valid Subscribers</div><p>还要观察订阅后购买率、退订、投诉、30 天收入和长期 LTV。订阅者数量大不等于名单质量高。</p></section>
+<section id="segments"><div class="kicker">CHAPTER 10</div><h2>10 · 用户分层与偏好中心</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>数据类型</th><th>来源</th><th>示例</th></tr><tr><td>Zero-Party Data</td><td>用户主动提供</td><td>肤质、兴趣、偏好频率</td></tr><tr><td>First-Party Behavioral</td><td>用户与品牌互动</td><td>浏览、点击、加购</td></tr><tr><td>Transactional</td><td>交易记录</td><td>订单、SKU、金额、退款</td></tr><tr><td>Third-Party</td><td>外部来源</td><td>外部画像，需审查来源与许可</td></tr></table></div><h3>Preference Center</h3><ul><li>频率：每周、每月、仅重要通知。</li><li>内容：新品、优惠、教育内容、活动。</li><li>类别：Beauty、Skincare、Hair Care 等。</li><li>兴趣：产品、场景和价格带。</li><li>始终保留清晰的全部退订选项。</li></ul><h3>RFM 分层</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>维度</th><th>含义</th><th>计算</th></tr><tr><td>Recency</td><td>最近一次购买距今天数</td><td>Today − Last Order Date</td></tr><tr><td>Frequency</td><td>一定周期内购买频次</td><td>订单数</td></tr><tr><td>Monetary</td><td>一定周期内消费或贡献</td><td>净销售额或贡献利润</td></tr></table></div><p>可建立 Champions、Loyal、Potential Loyalists、New Customers、At Risk、Hibernating 等分群；分数边界按品类和复购周期校准。</p><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>用户群体</th><th>营销动作</th></tr><tr><td>New Subscriber</td><td>Welcome、品牌教育</td></tr><tr><td>First-time Buyer</td><td>使用指导、售后、评价邀请</td></tr><tr><td>Repeat Buyer</td><td>补货、关联产品、忠诚权益</td></tr><tr><td>VIP</td><td>提前购、专属体验、客服优先</td></tr><tr><td>At Risk</td><td>了解不活跃原因、适度挽回</td></tr><tr><td>Discount Sensitive</td><td>在利润允许时定向优惠</td></tr><tr><td>High Potential</td><td>产品教育、试用、升级推荐</td></tr></table></div><h3>Segment 定义示例（Klaviyo 后台写法示意）</h3>
+<p>以下为常用分群的条件写法示意，阈值需按品类复购周期校准，实际以当前后台的条件选项为准。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>Segment</th><th>定义条件（示意）</th><th>用途</th></tr>
+<tr><td>Winback 候选</td><td>Placed Order 至少 1 次，且近 N 天（平均复购间隔 + 宽限期）Placed Order 0 次</td><td>Winback Flow 受众</td></tr>
+<tr><td>VIP</td><td>lifetime_orders ≥ 3，且近 90 天内有 Placed Order</td><td>提前购、专属权益</td></tr>
+<tr><td>Sunset 候选</td><td>近 90 天 Email Unique Clicks 0 次，且近 180 天 Placed Order 0 次，订阅时间超过 180 天</td><td>进入重新确认与抑制流程</td></tr>
+<tr><td>折扣敏感</td><td>近 180 天所有订单均使用 Discount Code</td><td>定向优惠（评估利润后使用）</td></tr>
+<tr><td>高潜消耗品复购</td><td>购买过补货型 SKU，且 predicted_next_order_date 在未来 7 天内</td><td>Replenishment 精准触发</td></tr>
+</table></div>
+<div class="note">Segment 是实时人群，Flow 触发建议优先用事件 + 触发过滤器；Segment 更适合 Campaign 受众和人群治理。不要把同一套条件重复建多个 Segment 造成口径混乱。</div></section>
+<section id="creative"><div class="kicker">CHAPTER 11</div><h2>11 · 邮件创意、文案与设计</h2>
+<h3>0. 新手版：一封 EDM 的结构解剖</h3>
+<p>看懂一封邮件由什么组成，再谈创意和代码：</p>
+<div class="flow"><div class="flowbox">From Name + 主题行 + 预览文本：收件箱里的"三件套"，决定用户点不点开</div><div class="arrow">↓</div><div class="flowbox">首屏（第一屏可见）：一句价值主张 + 主 CTA，手机上必须一眼看到</div><div class="arrow">↓</div><div class="flowbox">正文区：产品图、利益点、社会证明（评价/销量）</div><div class="arrow">↓</div><div class="flowbox">临门一脚：FAQ、风险解除（退换保证）、紧迫感（真实截止）</div><div class="arrow">↓</div><div class="flowbox">Footer：品牌名、实际邮寄地址（合规必需）、退订与偏好入口</div></div>
+<p>新手三条铁律：① 主题行说人话、不夸张（与正文一致）；② 一封邮件优先明确一个目标和主CTA；③ 关键信息用真实文字而不是整图（图片加载失败也不影响阅读）。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>元素</th><th>作用</th><th>常见错误</th></tr><tr><td>From Name</td><td>识别发件人</td><td>频繁变化、身份不清</td></tr><tr><td>Subject Line</td><td>建立打开动机</td><td>夸张、与正文不符</td></tr><tr><td>Preview Text</td><td>补充标题信息</td><td>重复标题或默认代码</td></tr></table></div><h3>心理机制</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>机制</th><th>应用</th><th>风险</th></tr><tr><td>Social Proof</td><td>真实评价、UGC</td><td>不得伪造评价</td></tr><tr><td>Authority</td><td>专业知识、测试、认证</td><td>不得夸大资质</td></tr><tr><td>Loss Aversion</td><td>真实截止时间、权益</td><td>不得虚假稀缺</td></tr><tr><td>Reciprocity</td><td>先提供指南和服务</td><td>不要隐藏订阅条件</td></tr><tr><td>Choice Architecture</td><td>清晰展示规格和套餐</td><td>避免误导默认选项</td></tr><tr><td>Risk Reversal</td><td>解释退换、保修、客服</td><td>政策必须真实可兑现</td></tr></table></div><h3>Mobile First</h3><ul><li>Responsive Layout，手机端优先。</li><li>正文通常至少 14px，保证舒适阅读。</li><li>多行文字优先左对齐，行距充足。</li><li>CTA 点击区域足够大。</li><li>重要图片添加 Alt Text。</li><li>检查颜色对比、屏幕阅读器和暗黑模式。</li><li>图片加载失败时，核心信息仍可读。</li></ul><h3>不要整封邮件只做成一张图片</h3><p>推荐 HTML + 图片混合：标题、正文、价格、CTA 使用真实 HTML；产品图和品牌视觉使用图片。这样可兼顾品牌视觉、可访问性和图片加载失败后的阅读体验。</p><div class="flow"><div class="flowbox">Header / Brand Logo</div><div class="arrow">↓</div><div class="flowbox">Hero Headline：一句话讲清价值</div><div class="arrow">↓</div><div class="flowbox">产品图 / 核心利益点 / 使用场景</div><div class="arrow">↓</div><div class="flowbox">Social Proof / FAQ / 风险解除</div><div class="arrow">↓</div><div class="flowbox">清晰 CTA</div><div class="arrow">↓</div><div class="flowbox">Footer：品牌信息、偏好中心、退订</div></div><h3>创意角度</h3><ul><li>Benefit：强调用户得到什么。</li><li>Problem-Solution：描述问题并提供解决方案。</li><li>Comparison：解释产品差异。</li><li>UGC：真实使用场景。</li><li>Founder Story：创始人动机。</li><li>How-to：使用方法和教育。</li><li>Bundle：组合方案和价值比较。</li></ul><div class="note">Klaviyo标签：HTML的href使用 <code>{% unsubscribe_link %}</code> 与 <code>{% manage_preferences_link %}</code>；文本块要生成完整链接可用 <code>{% unsubscribe %}</code> 与 <code>{% manage_preferences %}</code>。预览可能跳到占位页，需用许可内测试地址正式发送后验证。<a href="https://help.klaviyo.com/hc/en-us/articles/4408802648731">官方标签参考</a>（2026-12-11核验）。Gmail约102KB限制针对邮件HTML代码，不等于远程图片文件总大小；本例不是完整生产模板。</div><h3>响应式邮件 HTML 骨架（简化示例）</h3>
+<p>核心要点：600px 表格布局、内联样式、顶部预置 preheader、关键信息用真实 HTML 而非图片。以下骨架省略了兼容性 hack，仅作结构参考。</p>
+<pre>&lt;!-- Preheader：紧跟 body，隐藏但邮箱会读取 --&gt;
+&lt;div style="display:none;max-height:0;overflow:hidden"&gt;
+  一句话补充主题行信息
+&lt;/div&gt;
+
+&lt;table width="100%" cellpadding="0" cellspacing="0" role="presentation"&gt;
+  &lt;tr&gt;&lt;td align="center" style="padding:20px 10px"&gt;
+
+    &lt;table width="600" cellpadding="0" cellspacing="0"
+           style="max-width:600px;font-family:Arial,sans-serif"&gt;
+
+      &lt;!-- Header：Logo 用真实文本 + img alt --&gt;
+      &lt;tr&gt;&lt;td style="padding:16px;text-align:center"&gt;
+        &lt;img src="logo.png" alt="品牌名" width="120"&gt;
+      &lt;/td&gt;&lt;/tr&gt;
+
+      &lt;!-- Hero：标题与 CTA 必须是 HTML 文本 --&gt;
+      &lt;tr&gt;&lt;td style="padding:0 24px;text-align:center;font-size:22px"&gt;
+        一句话讲清价值
+      &lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td align="center" style="padding:16px"&gt;
+        &lt;a href="https://brand.com" style="background:#049f98;color:#fff;
+           padding:12px 28px;border-radius:6px;text-decoration:none"&gt;Shop Now&lt;/a&gt;
+      &lt;/td&gt;&lt;/tr&gt;
+
+      &lt;!-- 产品图区 --&gt;
+      &lt;tr&gt;&lt;td&gt;
+        &lt;img src="hero.jpg" alt="产品名与核心卖点" width="600"
+             style="display:block;width:100%;max-width:600px"&gt;
+      &lt;/td&gt;&lt;/tr&gt;
+
+      &lt;!-- Footer：真实邮寄地址 + 退订（合规必需） --&gt;
+      &lt;tr&gt;&lt;td style="padding:20px;font-size:12px;color:#66777d"&gt;
+        品牌名 · 实际邮寄地址 · 2026
+        &lt;a href="{% unsubscribe_link %}" style="color:#66777d"&gt;Unsubscribe&lt;/a&gt;
+        &lt;a href="{% manage_preferences_link %}" style="color:#66777d"&gt;Preferences&lt;/a&gt;
+      &lt;/td&gt;&lt;/tr&gt;
+
+    &lt;/table&gt;
+  &lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+<div class="note">发送前用 Litmus 类工具或在 Gmail / Outlook / Apple Mail 实测渲染；整封 HTML 控制在 102KB 以内避免 Gmail 截断。</div></section>
+<div class="partbanner">04 · 自动化与活动运营</div>
+<section id="flows"><div class="kicker">CHAPTER 12</div><h2>12 · Flow自动化系统</h2><h3>1. 五个核心组件</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>组件</th><th>解决的问题</th><th>注意</th></tr><tr><td>Trigger</td><td>什么行为使用户进入</td><td>事件、名单、Segment、日期</td></tr><tr><td>Trigger Filter</td><td>本次触发事件是否符合</td><td>通常针对触发事件本身</td></tr><tr><td>Profile Filter</td><td>用户是否符合流程条件</td><td>后续节点前可能重新检查；不等于自动退出全流程</td></tr><tr><td>Conditional Split</td><td>进入哪条分支</td><td>检查 AND / OR</td></tr><tr><td>Additional Filter</td><td>某封邮件是否发送</td><td>可跳过当前邮件，不一定终止后续</td></tr></table></div><h3>2. AND / OR 陷阱</h3><p>Browse Abandonment 要求未加购、未结账、未购买，通常应使用 AND：</p><pre>Placed Order = 0
+AND Added to Cart = 0
+AND Checkout Started = 0</pre><p>误用 OR 时，只要其中一个条件为真就可能通过，已购买但没加购的用户也可能被放行。</p><h3>3. Re-entry</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>设置</th><th>含义</th><th>典型用途</th></tr><tr><td>No re-entry</td><td>只能进入一次</td><td>Welcome</td></tr><tr><td>Allow re-entry</td><td>每次符合条件可再次进入</td><td>订单、行为事件</td></tr><tr><td>Allow after time period</td><td>达到冷却期后再进入</td><td>Winback、补货</td></tr></table></div><p>Metric、List、Segment、Date Property 等触发器的默认行为可能随平台版本和 Flow 类型不同而变化，必须检查账户实际设置。</p><h3>4. 时间延迟与发送窗口</h3><ul><li>Delay 根据决策周期、产品属性和真实事件设定。</li><li>限时活动、订单通知和缺货通知有不同时间要求。</li><li>Delay 后重新检查购买、退订、库存和商品状态。</li><li>购买后停止同一订单的弃购邮件。</li></ul><h3 id="flowlibrary">5. 十二种核心 Flow 配置</h3>
+<details open><summary>01 · Welcome Series <span class="badge">P0</span></summary><div class="inside"><p><b>Trigger：</b>Subscribed to List；Re-entry：No re-entry。</p><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>节点</th><th>内容</th></tr><tr><td>立即</td><td>欢迎、品牌价值、订阅权益</td></tr><tr><td>3 天后</td><td>品牌故事、核心产品教育</td></tr><tr><td>再过 4 天</td><td>FAQ、用户评价、产品推荐</td></tr></table></div><p>购买后停止未购买潜客优惠培育；Double Opt-in 用户完成确认后再进入；历史名单同步不一定触发新订阅事件。</p></div></details>
+<details><summary>02 · Browse Abandonment <span class="badge">P0</span></summary><div class="inside"><p><b>Trigger：</b>Viewed Product。可从 1 小时左右延迟开始测试；重复进入冷却期可把 30 天作为初始实验值。</p><p><b>过滤：</b>检查是否加购、结账或购买；与 Cart / Checkout Flow 协调抑制条件。</p><p><b>内容：</b>最近浏览商品图片、名称、价格、链接；后续加入产品优势、评价和 FAQ。动态变量必须与事件来源匹配。</p></div></details>
+<details><summary>03 · Added to Cart Abandonment <span class="badge">P0</span></summary><div class="inside"><p><b>Trigger：</b>Shopify Added to Cart；可测试 2–4 小时延迟。</p><p><b>过滤：</b>Checkout Started 或 Placed Order 后不再发送加购挽回。</p><p><b>内容：</b>商品、变体、数量、购买疑虑、FAQ、评价。检查 App Embed、Behavioral Events、Network Intelligence 和旧追踪代码。</p></div></details>
+<details><summary>04 · Checkout Abandonment <span class="badge">P0</span></summary><div class="inside"><p><b>Trigger：</b>Checkout Started；可测试 2–4 小时首封、20–48 小时后续提醒。</p><p><b>过滤：</b>Placed Order zero times since starting this flow。检查 Checkout URL、商品、价格、折扣和恢复结账链接。</p><p>Checkout Started 不等于真正放弃结账；必须在发送前检查是否购买。若 Klaviyo 接管弃购提醒，检查 Shopify 原生弃购通知避免重复。</p></div></details>
+<details><summary>05 · Post-Purchase <span class="badge">P0</span></summary><div class="inside"><p><b>Trigger：</b>Placed Order。每笔新订单可以重新进入，但要按订单和商品判断内容。</p><p><b>分支：</b>首次购买 / 复购、商品类别、订单金额、地区。</p><p>首次购买次数要考虑触发订单本身是否计数。内容包括感谢、使用指南、售后、产品教育和配件推荐。</p></div></details>
+<details><summary>06 · Review Request <span class="badge blue">P1</span></summary><div class="inside"><p><b>Trigger：</b>Ready to Review 或第三方评价工具同步事件；按送达和产品使用周期延迟。</p><p>邀请真实、诚实评价；不能只邀请满意客户，也不能把奖励与好评挂钩。第三方工具需先验证事件同步。</p></div></details>
+<details><summary>07 · Cross-Sell <span class="badge blue">P1</span></summary><div class="inside"><p><b>Trigger：</b>Fulfilled Order 或 Placed Order，通常在收货体验后推荐。</p><p>电动牙刷 → 替换刷头、旅行盒；洗脸巾 → 护肤品、收纳用品。排除已购买推荐商品的人群。</p></div></details>
+<details><summary>08 · Upsell <span class="badge blue">P1</span></summary><div class="inside"><p>购买前：浏览基础款时展示升级款。购买后：根据使用场景和历史购买推荐高价值产品或套装。衡量升级后的增量贡献利润，而不只看 AOV。</p></div></details>
+<details><summary>09 · Replenishment <span class="badge">消耗品重点</span></summary><div class="inside"><p><b>Trigger：</b>Placed Order，并按 SKU / 产品筛选。补货提醒时间：</p><div class="formula">T_send = α × T_repurchase；α 可从 0.75–0.85 作为实验起点，不是通用最佳值。</div><p>100 Count 和 200 Count 应有不同消耗周期。过滤针对同一商品，不要因为用户购买任何无关商品就排除补货提醒。</p></div></details>
+<details><summary>10 · Back-in-Stock <span class="badge blue">P1</span></summary><div class="inside"><p>用户提交缺货通知 → Back-in-Stock Delay → 商品达到库存条件 → 分批发送。检查库存来源、Minimum Inventory、通知批次、变体库存和 POS 库存。Smart Sending 是否关闭应按官方建议与业务重要性评估。</p></div></details>
+<details><summary>11 · Winback <span class="badge blue">P1</span></summary><div class="inside"><p>先计算历史复购间隔，再设置略长于正常购买周期的宽限期。购买 → 等待平均周期 + 宽限期 → 检查是否再次购买 → 未复购则发送教育、品牌提醒或适度激励。明确补货周期的 SKU 应优先考虑 Replenishment。</p></div></details>
+<details><summary>12 · Sunset <span class="badge blue">P1</span></summary><div class="inside"><p>识别长期不活跃用户，减少对发件人信誉的影响。可考虑订阅时间、已发送邮件数量、点击、网站互动和购买。不要只依赖 Open；结合 Click、Active on Site、Placed Order。最后尝试重新确认，仍无互动则按策略 Suppress。Suppress 不等于 Delete 或 Unsubscribe。</p></div></details>
+<h3 id="advancedflow">6. 高级 Flow 扩展</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>Flow</th><th>触发 / 数据</th><th>应用</th></tr><tr><td>Abandoned Collection</td><td>Viewed Collection</td><td>浏览分类未购买</td></tr><tr><td>Abandoned Search</td><td>Submitted Search</td><td>搜索后未购买</td></tr><tr><td>Price Drop</td><td>价格变化</td><td>价格敏感用户</td></tr><tr><td>Low Inventory</td><td>库存阈值</td><td>真实低库存提醒</td></tr><tr><td>Subscription Renewal</td><td>续费日期</td><td>订阅续费</td></tr><tr><td>Birthday / Anniversary</td><td>日期属性</td><td>会员关系</td></tr><tr><td>Loyalty Milestone</td><td>积分或等级变化</td><td>忠诚度</td></tr><tr><td>Product Registration</td><td>注册事件</td><td>智能硬件售后</td></tr><tr><td>Product Education</td><td>购买或注册</td><td>使用指导</td></tr><tr><td>Reorder Reminder</td><td>预测耗尽日期</td><td>消耗品复购</td></tr></table></div>
+<h3 id="flowconflicts">7. Flow 冲突管理</h3><p>Checkout、Cart、Browse 的优先级是运营设计，不是 Klaviyo 自动调度器。通过过滤、退出条件、分支、频率和事件状态共同实现。</p><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>新行为</th><th>应抑制</th><th>接管流程</th></tr><tr><td>浏览后加购</td><td>Browse 后续邮件</td><td>Cart</td></tr><tr><td>加购后结账</td><td>Cart 后续邮件</td><td>Checkout</td></tr><tr><td>结账后购买</td><td>Checkout 后续邮件</td><td>Post-Purchase</td></tr><tr><td>Welcome 中购买</td><td>未购买潜客促销</td><td>客户培育</td></tr><tr><td>补货中复购同一 SKU</td><td>该 SKU 补货提醒</td><td>新订单生命周期</td></tr></table></div>
+<h3 id="frequency">8. Smart Sending 与频率</h3><ul><li>此前研究记录的默认窗口：Email 16 小时、SMS 24 小时、Push 24 小时；实际默认值和适用消息类型应在后台复核。</li><li>Smart Sending 限制消息发送，不等于阻止用户进入 Flow。</li><li>被跳过的消息通常不会自动重新排队。</li><li>交易邮件与营销邮件适用不同处理规则。</li><li>Back-in-Stock 等高意图通知需单独评估。</li><li>全局频率还要考虑 Campaign、Flow、SMS 和 Push 叠加。</li></ul><h3>9. 频率起步基准（实验起点）</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>场景</th><th>起步参考</th><th>说明</th></tr><tr><td>中小站 Campaign</td><td>每周 1–2 次，大促周最多 3–4 次</td><td>先按此起步，再按退订率、投诉率和点击衰减调整</td></tr><tr><td>Flow 触发</td><td>与Campaign合并检查单用户营销触达；另设高意图例外</td><td>Smart Sending不是全渠道统一调度器；交易通知另行管理</td></tr><tr><td>单用户总触达</td><td>每周合计不超过 5 封（Campaign + Flow）</td><td>含 SMS/Push 时相应下调；超出即查重叠 Flow</td></tr><tr><td>沉默/低互动人群</td><td>降频至每两周 1 次或仅重要通知</td><td>配合 Sunset 流程，而不是继续全量轰炸</td></tr></table></div><p>以上是起步假设，不是平台或行业硬性标准；真实上限由名单质量、互动趋势和贡献利润决定（见第10、18章）。</p><h3 id="transactional">交易通知：与营销分开发送</h3><p>订单、发货、送达、退款通知围绕具体服务事项。需要的服务通知与营销许可分别判断，但不能据此无条件向所有记录发送。签收后的配件推荐、退款后的替代商品和交叉销售应放入具备相应许可的营销流程，不以“促销占比低”证明它仍是交易邮件。</p><p>同一业务通知明确由Shopify或ESP一处负责；使用实际事件与订单/包裹ID去重。设置为平台Transactional前检查资格与审批要求，按消息逐条验证。Fulfilled Order只表示履约，不等于客户收到货。独立子域名有助于管理身份，但不保证信誉隔离或优先送达。</p><p class="source">依据：<a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">FTC商业与交易混合邮件主要目的判断</a>；核验2026-12-11。</p><h3 id="birthday">10. Birthday / Anniversary 礼遇：专属配置</h3><p>生日、周年和续费提醒等都是可提前确定日期的 Flow，打开率通常高于普通 Campaign，但配置链路长、容易漏：</p><ol><li><b>数据采集：</b>Signup Form 或 Quiz 收集生日（只需月/日即可），收集页说明用途与礼遇预期；不要在结账等场景偷偷收集。</li><li><b>字段与触发：</b>写入 Date Property（如 birthday），用 Date Property Trigger + 提前 N 天（常见 3–7 天）触发；周年礼遇用首次下单日期（anniversary）同理。</li><li><b>Re-entry：</b>按日期触发器的年度重复机制配置，并检查闰年、时区和跨年；不把固定365天当作日历年度；上线前自测跨年场景。</li><li><b>内容与礼遇：</b>先祝福、后权益；礼遇优先用积分、免邮、限定礼盒或 VIP 双倍积分，不必深折扣（见第15章 Offer Ladder）。</li><li><b>防撞车：</b>生日月适逢 BFCM 等大促时，把礼遇与大促邮件错开 3–5 天，避免同一天多重触达。</li><li><b>衡量：</b>单独统计打开、核销率与 RPR；核销率长期偏低时先查优惠吸引力与到期时长（常见 14–30 天）。</li></ol><p>缺生日数据的存量名单，用一次 Quiz/抽奖活动补齐时必须明示"将收到生日礼遇"，且许可按第05章 Consent 规则单独取得。</p><div class="note">配置维护入口：本章定义Flow机制；<a href="#flowqa">第13章</a>提供可填写配置表和发送验收。已购过滤必须写明“自进入流程后”或关联订单/SKU范围，不使用无时间范围的历史零次条件。先保持Draft/Manual状态验证，再启用Live。历史回填与名单导入前确认是否触发旧流程。</div><h3>9. 核心邮件文案示例（可替换模板）</h3>
+<p>主题行与首句预览是影响打开和点击的最大文案杠杆。以下为起步模板，A/B 测试后按品牌语气替换。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>Flow</th><th>主题行示例</th><th>Preview / 首句示例</th><th>说明</th></tr>
+<tr><td>Welcome 01</td><td>Welcome in — here's 10% off</td><td>Your code is inside, plus what makes us different.</td><td>优惠前置；首次进件场景</td></tr>
+<tr><td>Welcome 02</td><td>The story behind every towel</td><td>Three things we obsess over before anything ships.</td><td>品牌教育，不放促销</td></tr>
+<tr><td>Welcome 03</td><td>New here? Start with these</td><td>Our 3 best-sellers, picked for first-timers.</td><td>推荐核心品，降低选择成本</td></tr>
+<tr><td>Cart 01</td><td>Your cart is holding a spot</td><td>Still thinking it over? Here's what buyers ask us most.</td><td>不打折，先解决疑虑</td></tr>
+<tr><td>Cart 02</td><td>Last look — your items are still available</td><td>Stock moves fast in your size.</td><td>谨慎使用库存话术，必须真实</td></tr>
+<tr><td>Checkout 01</td><td>Your checkout is still open</td><td>Pick up where you left off — your cart is saved.</td><td>直给，附恢复链接</td></tr>
+<tr><td>Post-Purchase</td><td>How to get the most from your order</td><td>Step one: this. Tips from our care team inside.</td><td>使用指导，建立复购信任</td></tr>
+<tr><td>Replenishment</td><td>Running low yet?</td><td>Based on your last order, now's a good time to restock.</td><td>按 SKU 消耗周期触发</td></tr>
+<tr><td>Winback</td><td>It's been a while — want to see what's new?</td><td>We've added a few things since your last visit.</td><td>先教育再激励，避免一上来就折扣</td></tr>
+</table></div>
+<div class="note warn">主题行避免全大写、夸张符号和虚假稀缺；Preview Text 不要重复主题行。所有承诺（库存、优惠、权益）必须可兑现。</div>
+
+<h3>10. 2026 自动化基准与深挖打法</h3>
+<p>以下基准来自 Klaviyo 2026 年发布的行业数据，用于给自己账户的指标定位：先看自己处在什么水平，再决定优化哪里。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>基准</th><th>数值</th><th>解读</th></tr>
+<tr><td>Flow 收入占比</td><td>占发送量 5.3%，贡献约 41% 邮件收入</td><td>自动化的复利远高于 Campaign，优先补齐 Flow</td></tr>
+<tr><td>点击率（Campaign）</td><td>平均 1.69%；头部 10% 达 3.38%</td><td>低于 1.7% 先查内容与受众分层</td></tr>
+<tr><td>点击率（Flow）</td><td>平均 5.58%；头部 10% 达 10.48%</td><td>Flow 点击天然更高（行为触发、高意图）</td></tr>
+<tr><td>弃购恢复 RPR</td><td>约 $6.77</td><td>所有 Flow 中单封价值最高</td></tr>
+<tr><td>Welcome RPR</td><td>约 $5.75</td><td>名单质量的变现起点</td></tr>
+<tr><td>Browse Abandonment RPR</td><td>约 $2.08</td><td>低意图场景，内容以教育为主</td></tr>
+<tr><td>Post-Purchase RPR</td><td>约 $1.80</td><td>短期看低，复购与 LTV 的杠杆</td></tr>
+<tr><td>Winback RPR</td><td>约 $0.82</td><td>期望值最低，别过度投入激励</td></tr>
+</table></div>
+<h3>11. 高阶打法与常见反模式</h3>
+<ul>
+<li><b>首封弃购邮件的激励需验证：</b>过早给优惠会"训练"用户养成弃购换券的习惯；先解决疑虑，激励留给后续邮件。</li>
+<li><b>激励时点和金额以实验与贡献利润决定：</b>给不给、给多少要用贡献利润测算（见第15章折扣模型），并接受"普通买家也学会等券"的代价。</li>
+<li><b>按意图密度排序搭建：</b>先做弃购与 Welcome（高意图、高 RPR），再做 Browse、Post-Purchase，Winback 最后——把工程时间花在 RPR 高的地方。</li>
+<li><b>用过滤机器互动后的点击、站内行为及订单综合定义活跃：</b>MPP 环境下，把"活跃"定义为"近 60–90 天有点击"，Sunset与分群结合有效点击、网站互动、购买及发送历史判断（见 12 种核心 Flow 第 12 条）。</li>
+<li><b>Flow 优化看瓶颈位置：</b>进入量低查上游（订阅、事件），发送后点击低查内容与动态变量，点击后不买查落地页与优惠匹配。</li>
+</ul>
+<div class="note warn">基准数字是行业分布，不是目标值。自己的基线（本周期的 Flow RPR 与点击率）才是优先使用的历史参照，机制测试每次只改一个变量；整套创意方案可整体比较，但不能归因到单一元素（见第19章）。</div></section>
+<section id="flowqa"><div class="kicker">CHAPTER 13</div><h2>13 · Flow配置、优惠与发送QA</h2><div class="note">每条Flow只维护一份配置记录。业务讲解见第04章，平台机制见第12章，本章用于上线验收。</div><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>配置项</th><th>填写要求</th></tr><tr><td>名称/责任人/版本</td><td>Flow ID、市场、语言、业务目标、负责人、修改日期。</td></tr><tr><td>触发</td><td>事件及来源、订单/包裹/SKU ID、触发属性及同名事件选择。</td></tr><tr><td>进入过滤</td><td>许可、抑制、地区、商品和订单状态；写清条件时间范围。</td></tr><tr><td>再进入</td><td>平台触发器实际支持的方式、冷却期、并行订单/SKU处理，不仅写Allow。</td></tr><tr><td>发送前复核</td><td>自进入后是否下单、同品复购、退订、取消退款、库存和服务异常；不把跳过一封当退出全流程。</td></tr><tr><td>延迟与窗口</td><td>延迟起点、本地时区、静默时段、有效期和跨年情形。</td></tr><tr><td>冲突与控频</td><td>优先级、Campaign及其他渠道重叠；高意图例外必须记录理由。</td></tr><tr><td>发布</td><td>Draft→Manual/测试→小批量Live；记录旧版本及回滚开关。</td></tr></table></div><h3>优惠码与动态内容验收</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>测试</th><th>预期结果</th></tr><tr><td>唯一优惠码/通用码</td><td>有效期、最低消费、适用市场、币种、商品、一次性使用与叠加规则一致；失效码不展示。</td></tr><tr><td>商品缺变量</td><td>无图/无价格/缺SKU时显示安全回退或跳过，不发送空白链接。</td></tr><tr><td>缺货/下架/价格变更</td><td>发送时核对可购状态；恢复链接、变体、数量及市场正确。</td></tr><tr><td>链接与追踪</td><td>CTA、UTM、退订、偏好页用许可内地址实际发送验证；预览占位页不算验收。</td></tr><tr><td>多客户端</td><td>Gmail/Outlook/Apple Mail及手机测试；暗黑、禁图、可访问性和HTML体积。</td></tr><tr><td>负向流程</td><td>确认退订、购买、取消、重复事件、部分履约、退货、测试/历史订单不会误发。</td></tr></table></div><h3>验收记录</h3><p>测试ID｜Flow/消息ID｜测试用户｜输入事件和时间｜预期发送/跳过｜实际结果与截图｜缺陷｜责任人｜复测结果｜批准版本。每个关键分支至少覆盖一次正向与负向场景。</p></section>
+<section id="campaign"><div class="kicker">CHAPTER 14</div><h2>14 · Campaign策划与操盘</h2><h3>1. 五类 Campaign</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>类型</th><th>目标</th><th>内容</th></tr><tr><td>Revenue</td><td>直接销售</td><td>折扣、新品、限时优惠</td></tr><tr><td>Educational</td><td>产品教育</td><td>教程、使用方法、知识</td></tr><tr><td>Brand</td><td>品牌建设</td><td>创始故事、价值观、文化</td></tr><tr><td>Community</td><td>用户关系</td><td>UGC、客户故事、活动</td></tr><tr><td>Retention</td><td>留存复购</td><td>会员、补货、关联推荐</td></tr></table></div><h3>2. 分层发送</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>受众</th><th>内容策略</th></tr><tr><td>近期活跃</td><td>新品、促销、常规内容</td></tr><tr><td>中期活跃</td><td>教育、品牌内容、精选促销</td></tr><tr><td>长期不活跃</td><td>低频触达、重新激活测试</td></tr><tr><td>VIP</td><td>提前购、专属权益</td></tr><tr><td>首次购买</td><td>产品教育，避免重复新客优惠</td></tr><tr><td>折扣敏感</td><td>利润允许时定向优惠</td></tr></table></div><p>不要机械套用固定 70% / 20% / 10% 发送比例。受众规模、互动、品类和发送历史不同，应由数据决定。</p><h3>3. 七种 Campaign 玩法</h3><ol><li>Segmented Campaign：按购买、兴趣、浏览和地区分群。</li><li>Resend to Non-Clickers：向未点击者发送不同主题或创意，不要只依据 Open 判定未互动。</li><li>VIP Early Access：给忠诚客户提前购买资格。</li><li>Product Launch：新品节奏统一见<a href="#calendar">第15章</a>，本章负责受众与Brief。</li><li>Back-in-Stock：针对主动订阅缺货通知者发送。</li><li>Content-to-Commerce：先教育、解决疑虑，再推荐产品。</li><li>Post-Purchase Campaign：针对购买客户做教育、配件、评价和复购。</li></ol><h3>4. Campaign Brief</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>模块</th><th>需要明确</th></tr><tr><td>Objective</td><td>活动目标与成功定义</td></tr><tr><td>Audience / Exclusion</td><td>目标人群与排除人群</td></tr><tr><td>Offer</td><td>优惠机制、适用范围和成本</td></tr><tr><td>Creative Angle</td><td>核心卖点与创意切入</td></tr><tr><td>Subject / Preview</td><td>主题与预览文本</td></tr><tr><td>CTA / Landing Page</td><td>行动按钮和落地页</td></tr><tr><td>Send Time</td><td>时区、时间、分批</td></tr><tr><td>Holdout</td><td>对照组</td></tr><tr><td>Guardrails</td><td>投诉、退订、利润底线</td></tr><tr><td>Result / Learning</td><td>结果、原因和后续实验</td></tr></table></div><h3>5. Newsletter 选题框架示例</h3><p>品牌干货内容（Educational / Brand / Community）最容易"想不出写什么"。用固定栏目结构把选题变成排班，而不是每期从零开始：</p><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>固定栏目</th><th>内容来源</th><th>示例</th></tr><tr><td>本期主角（1 个主题）</td><td>新品、场景、季节</td><td>晨间护肤三步法</td></tr><tr><td>怎么用 / How-to</td><td>客服高频问题、评价关键词</td><td>洗脸巾的 5 个非 obvious 用法</td></tr><tr><td>用户说（UGC）</td><td>真实评价、晒单、社群内容</td><td>本月最佳晒单 + 使用场景</td></tr><tr><td>幕后（Brand）</td><td>创始人、工厂、选材</td><td>为什么我们换了棉花产地</td></tr><tr><td>预告 / 权益</td><td>上新、补货、会员活动</td><td>下月新品 Early Access 名额</td></tr></table></div><ul><li>每期"一个主题 + 1 个主 CTA"，栏目可轮换但不叠加；营销内容占比按订阅预期测试，不设统一20%标准。</li><li>频率双周或每月一次即可，重点是稳定预期（可在 Preference Center 让用户选择）。</li><li>按 Content-to-Commerce 逻辑：先教育与解决疑虑，产品推荐作为自然收尾；选题库来源=客服记录、评价关键词、搜索词、Quiz 答案（见第10章 Zero-Party Data）。</li></ul></section>
+<section id="calendar"><div class="kicker">CHAPTER 15</div><h2>15 · 营销日历与促销策略</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>月份</th><th>节点</th><th>邮件主题</th></tr><tr><td>January</td><td>New Year</td><td>New Year Resolution</td></tr><tr><td>February</td><td>Valentine's Day</td><td>Gift Guide</td></tr><tr><td>March</td><td>Spring</td><td>春季系列</td></tr><tr><td>April</td><td>Easter / Spring</td><td>季节活动</td></tr><tr><td>May</td><td>Mother's Day</td><td>礼品指南</td></tr><tr><td>June</td><td>Father's Day</td><td>礼品指南</td></tr><tr><td>July</td><td>Independence Day</td><td>夏季活动</td></tr><tr><td>August</td><td>Back to School</td><td>返校季</td></tr><tr><td>September</td><td>Labor Day</td><td>季末活动</td></tr><tr><td>October</td><td>Halloween</td><td>季节内容与促销</td></tr><tr><td>November</td><td>Thanksgiving / BFCM</td><td>全年重要促销窗口</td></tr><tr><td>December</td><td>Christmas / New Year</td><td>礼品、最后发货日期、年终感谢</td></tr></table></div><p>还应加入新品发布、补货、周年庆、会员日、限量系列和客户感谢活动，不要让品牌全年只剩折扣节点。</p><h3>Product Launch Sequence</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>阶段</th><th>时间参考</th><th>内容</th><th>目标</th></tr><tr><td>Teaser</td><td>提前 7–10 天</td><td>新品局部、研发故事</td><td>建立期待</td></tr><tr><td>Education</td><td>提前 3–5 天</td><td>功能、场景、差异化</td><td>建立理解</td></tr><tr><td>Early Access</td><td>提前 1 天</td><td>VIP 提前购买</td><td>奖励忠诚客户</td></tr><tr><td>Launch</td><td>正式发布</td><td>详情、价格、CTA</td><td>转化</td></tr><tr><td>Social Proof</td><td>发布后 2–3 天</td><td>真实反馈、UGC</td><td>建立信任</td></tr><tr><td>Last Reminder</td><td>真实截止前</td><td>剩余时间、权益</td><td>推动决策</td></tr></table></div><h3>Offer Ladder</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>优惠</th><th>成本结构</th><th>适用场景</th></tr><tr><td>Percentage Discount</td><td>降低商品收入</td><td>新客、活动</td></tr><tr><td>Fixed Amount Off</td><td>固定优惠金额</td><td>指定订单金额</td></tr><tr><td>Free Shipping</td><td>承担物流成本</td><td>提高转化或 AOV</td></tr><tr><td>Free Gift</td><td>商品与履约成本</td><td>新客、套装</td></tr><tr><td>Bundle Deal</td><td>组合毛利和库存结构</td><td>提高件数与 AOV</td></tr><tr><td>Loyalty Points</td><td>未来奖励成本</td><td>复购</td></tr><tr><td>Early Access</td><td>权益和库存分配</td><td>VIP</td></tr><tr><td>Subscription Discount</td><td>降低单次价格、提高续费概率</td><td>消耗品</td></tr></table></div><h3>折扣对利润的影响</h3><p>假设售价 $50、产品成本 $15、物流 $5、其他可变成本 $5，折扣前单件贡献利润 $25。</p><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>折扣</th><th>折后售价</th><th>简化贡献利润</th></tr><tr><td>0%</td><td>$50.00</td><td>$25.00</td></tr><tr><td>5%</td><td>$47.50</td><td>$22.50</td></tr><tr><td>10%</td><td>$45.00</td><td>$20.00</td></tr><tr><td>15%</td><td>$42.50</td><td>$17.50</td></tr><tr><td>20%</td><td>$40.00</td><td>$15.00</td></tr></table></div><p>简化模型未计获客成本、退款、固定费用和税费。折扣越深，维持同等贡献利润所需订单量越高。</p><h3>BFCM发送节奏示例（美国市场参考）</h3>
+<p>黑五网一是全年最重要的促销窗口，建议提前 2–3 周规划，并预设频率与利润护栏。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>阶段</th><th>时间参考</th><th>动作</th><th>受众</th></tr>
+<tr><td>预热</td><td>提前 2 周</td><td>预告活动、征集心愿清单，不做折扣</td><td>全量活跃用户</td></tr>
+<tr><td>VIP Early Access</td><td>提前 3–5 天</td><td>VIP 提前购链接</td><td>VIP / 高价值分群</td></tr>
+<tr><td>活动开启</td><td>Thanksgiving 前后</td><td>主推 Campaign，明确折扣与截止时间</td><td>活跃 + 中期活跃分层发送</td></tr>
+<tr><td>Black Friday</td><td>当天</td><td>主推 + 库存/销量真实更新，Flow 照常承接弃购</td><td>未购买者；已购者排除</td></tr>
+<tr><td>Cyber Monday</td><td>周一</td><td>向未购买者发送不同主题的 Last Chance</td><td>活动期内未转化人群</td></tr>
+<tr><td>结束与感谢</td><td>结束后 1–3 天</td><td>结束后不再发过期Last Call；发送感谢及发货说明</td><td>已购买者进入 Post-Purchase</td></tr>
+</table></div>
+<div class="note warn">BFCM 期间发送密度是全年最高，务必提前检查送达健康度、确认 Smart Sending 与全局频率策略，并为弃购与补货 Flow 预留发送窗口。所有"截止时间"必须真实。</div></section>
+<section id="subscription"><div class="kicker">CHAPTER 16</div><h2>16 · 订阅制生命周期</h2><p>普通 Replenishment 是提醒用户重新购买；Subscription 是持续扣款、续费、跳过、暂停、修改频率和取消管理。</p><div class="flow"><div class="flowbox">用户创建订阅</div><div class="arrow">↓</div><div class="flowbox">首次扣款 / 订阅确认</div><div class="arrow">↓</div><div class="flowbox">续费前通知 / 订单生成</div><div class="arrow">↓</div><div class="branch"><div>续费成功<br>继续履约</div><div>支付失败<br>Payment Recovery</div></div><div class="arrow">↓</div><div class="flowbox">Skip / Pause / Change Frequency / Cancel</div><div class="arrow">↓</div><div class="flowbox">Winback / Re-subscribe</div></div><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>Flow</th><th>目的</th></tr><tr><td>Subscription Welcome</td><td>解释权益、管理方式和配送节奏</td></tr><tr><td>Upcoming Renewal</td><td>续费前提醒，提供清晰管理入口</td></tr><tr><td>Failed Payment</td><td>支付失败恢复</td></tr><tr><td>Pause / Skip</td><td>调整订阅而非直接取消</td></tr><tr><td>Cancellation Survey</td><td>收集取消原因</td></tr><tr><td>Cancellation Save</td><td>根据原因提供合适选项</td></tr><tr><td>Subscription Winback</td><td>重新订阅</td></tr><tr><td>Subscription Cross-Sell</td><td>关联推荐</td></tr></table></div><p>取消原因包括产品消耗慢、库存过多、价格高、暂时不需要、体验不满意、配送频率不合适和支付问题。不要对所有取消用户统一发送折扣；先识别原因，再提供暂停、跳过、调整频率或客服帮助。</p></section>
+<section id="omni"><div class="kicker">CHAPTER 17</div><h2>17 · Email与全渠道协同</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>渠道</th><th>适合内容</th><th>约束</th></tr><tr><td>Email</td><td>深度内容、教育、复杂推荐</td><td>邮件许可、信誉、频率</td></tr><tr><td>SMS</td><td>高紧迫性、短提醒</td><td>独立许可、发送时间、成本</td></tr><tr><td>WhatsApp</td><td>对话、客服、通知和适用营销模板</td><td>Opt-in、模板类别、会话窗口、平台政策</td></tr><tr><td>Push</td><td>App 实时消息</td><td>设备许可、频率</td></tr><tr><td>Direct Mail</td><td>高价值客户、实体体验</td><td>地址质量、印刷和邮寄成本</td></tr><tr><td>Meta / Google Ads</td><td>受众再营销、获客、召回</td><td>数据匹配、隐私、平台政策</td></tr></table></div><h3>编排规则</h3><ul><li>建立统一 Customer Profile，但每个渠道独立保存 Consent。</li><li>Email 与 SMS 同时触发时，按紧迫性和用户偏好选择渠道。</li><li>购买后及时抑制同一订单的弃购广告和邮件。</li><li>邮件点击不代表购买，是否抑制其他渠道应看真实状态。</li><li>广告平台受众同步不能替代直接营销许可。</li><li>统一 UTM、订单和实验口径，避免重复计算收入。</li></ul><h3>场景编排</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>场景</th><th>策略</th></tr><tr><td>新订阅</td><td>Email Welcome；如有独立 SMS 许可，再按偏好触达</td></tr><tr><td>高意图结账</td><td>用用户许可的渠道挽回，控制重复触达</td></tr><tr><td>已购买</td><td>停止同一订单弃购触达，进入交易通知和 Post-Purchase</td></tr><tr><td>VIP 新品</td><td>Email 深度介绍 + 许可范围内短消息提醒</td></tr><tr><td>长期流失</td><td>低频 Email、受控再营销、偏好更新</td></tr></table></div><h3>SMS 合规要点（以美国市场为主要参考）</h3>
+<ul>
+<li><b>明确书面许可：</b>营销短信需获得明确的 Opt-in，不得默认勾选或与交易条款混在一起；收集页面需披露品牌名、消息类型、频率和费率说明（如 Msg &amp; data rates may apply）。</li>
+<li><b>退订关键词即时生效：</b>STOP / UNSUBSCRIBE 立即生效并确认回复，HELP 提供帮助入口；退订后不得再以其他名义发送营销短信。</li>
+<li><b>发送时段限制：</b>遵守收件人本地时间的静默时段（美国 TCPA 常见参考为早 8 点至晚 9 点），以最新法规和运营商政策为准。</li>
+<li><b>频率与预期：</b>在 Opt-in 时说明大致频率并遵守；高频促销是 SMS 投诉的主要来源。</li>
+<li><b>渠道许可独立：</b>Email 许可不能推导出 SMS 许可，反之亦然；两套 Consent 分别保存台账。</li>
+<li><b>跨市场差异：</b>欧盟 / 英国适用 PECR 类规则，其他市场要求不同；进入新市场前逐案复核。</li>
+</ul>
+<div class="note warn">SMS 合规风险以真金白银的罚款计，本节仅为运营参考，不构成法律意见；上线前请依据最新官方要求和专业意见复核。</div></section>
+<div class="partbanner">05 · 度量、留存与客户经营</div>
+<section id="measurement"><div class="kicker">CHAPTER 18</div><h2>18 · 指标、归因与增量利润</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>层级</th><th>指标</th><th>用途</th></tr><tr><td>名单增长</td><td>Net List Growth、Valid Subscriber Rate</td><td>名单净增长和质量</td></tr><tr><td>送达</td><td>Delivery、Bounce、Deferral</td><td>技术投递</td></tr><tr><td>信誉</td><td>Spam Complaint、Unsubscribe</td><td>用户负反馈</td></tr><tr><td>互动</td><td>Unique Click Rate、CTOR</td><td>内容互动</td></tr><tr><td>转化</td><td>Placed Order Rate、CVR</td><td>订单转化</td></tr><tr><td>收入</td><td>Revenue、RPR</td><td>平台归因收入和收件人效率</td></tr><tr><td>留存</td><td>Repeat Purchase、Retention</td><td>复购和留存</td></tr><tr><td>价值</td><td>LTV、Contribution Profit</td><td>客户价值与利润</td></tr><tr><td>增量</td><td>Incremental Revenue / Profit</td><td>因果增量</td></tr></table></div><h3>常用公式</h3><div class="formula">CTR = Unique Clicks ÷ Delivered Emails<br>CTOR = Unique Clicks ÷ Unique Opens（受 MPP 影响）<br>RPR = Attributed Revenue ÷ Recipients<br>Net List Growth = New Valid Subscribers − Unsubscribes − Suppressions（按企业定义口径）</div><div class="formula">Contribution Profit = Net Revenue − COGS − Fulfillment − Payment Fees − Other Variable Costs</div><div class="formula">每用户增量收入 = 实验组净收入 / 实验组人数 − 对照组净收入 / 对照组人数<br>总增量贡献估计 = 每用户增量贡献 × 对应目标人群规模；记录置信区间及外推限制</div><h3>Cohort Analysis</h3><p>按首次购买月份、首次订阅月份、获客渠道或首购产品分组，观察 30 / 60 / 90 / 180 天复购、收入和贡献利润。</p><h3>Holdout 实验</h3><ol><li>从符合条件的营销人群随机抽取 Treatment 与 Control。</li><li>Treatment 接收指定营销；Control 不接收该项干预。</li><li>确保其他渠道干预尽可能一致，或记录并控制干扰。</li><li>比较每位用户的收入、订单、退款和贡献利润。</li><li>评估样本量、实验周期和置信区间。</li></ol><div class="note">归因回答“平台把订单记给谁”；增量实验回答“如果没有这次营销，结果会怎样”。</div><h3>统一指标字典与归因快照</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>指标</th><th>本手册分析口径</th><th>必须记录</th></tr><tr><td>Unique Click Rate</td><td>有有效点击的唯一收件人数 / 成功投递数</td><td>平台机器人过滤是否开启；总点击次数不能当人数。</td></tr><tr><td>CTOR</td><td>唯一点击人数 / 唯一打开人数</td><td>分母受MPP污染，不能当“更纯”的点击指标。</td></tr><tr><td>点击后CVR</td><td>同观察窗口购买者人数 / 有效点击者人数</td><td>不是平台Placed Order Rate；写清订单数还是购买人数。</td></tr><tr><td>Placed Order Rate</td><td>按当前平台定义记录分子分母</td><td>与点击后CVR分开；对比基准前核对是否订单/收件人。</td></tr><tr><td>RPR</td><td>同范围归因收入 / 收件人数</td><td>以邮件投递人次还是跨系列去重人数为分母；窗口、币种、退款口径。</td></tr><tr><td>名单净增长</td><td>期末有效可营销唯一人数 − 期初人数</td><td>来源交集去重；退订与抑制可能重合，不能机械相减两次。</td></tr><tr><td>贡献利润</td><td>净收入 − 商品/履约/支付等变动成本</td><td>折扣和退款已从净收入扣除时不重复扣；营销成本明确是否包含。</td></tr><tr><td>增量贡献</td><td>实验与对照组同窗口人均贡献差</td><td>随机化单位、样本量、其他触达、置信区间及退款滞后。</td></tr></table></div><p>每次复盘保存归因快照：点击/打开窗口、机器打开/点击排除、转化事件、币种、时区与修改日期。平台归因、UTM会话归因和财务收入分别列示，不把Email/SMS/广告归因收入直接相加。改归因设置前后不能不加说明地比较。</p><p>例如实验组800人收入$4,800，对照组200人收入$1,000：人均分别$6与$5，差额$1，而非总收入差$3,800。如果外推到1,000名同类用户，增量收入点估计$1,000；仍需报告不确定性与成本。</p></section>
+<section id="testing"><div class="kicker">CHAPTER 19</div><h2>19 · A/B测试与实验设计</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>实验类型</th><th>变量</th><th>主要结果</th></tr><tr><td>Subject Test</td><td>标题</td><td>Open 需考虑 MPP，并结合点击与订单</td></tr><tr><td>Creative Test</td><td>图片、布局、视觉</td><td>CTR、订单率</td></tr><tr><td>Copy Test</td><td>文案表达</td><td>点击、转化</td></tr><tr><td>Offer Test</td><td>优惠形式与金额</td><td>贡献利润 / 收件人</td></tr><tr><td>Timing Test</td><td>发送时间</td><td>点击、订单、收入</td></tr><tr><td>Personalization Test</td><td>动态内容</td><td>RPR、订单率、利润</td></tr></table></div><h3>洗脸巾邮件创意测试示例</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>项目</th><th>A 组</th><th>B 组</th></tr><tr><td>角度</td><td>柔软与舒适</td><td>XL 尺寸与便利</td></tr><tr><td>Subject</td><td>A Softer Daily Routine</td><td>More Room for Your Routine</td></tr><tr><td>Hero</td><td>材质和触感</td><td>尺寸和场景</td></tr><tr><td>CTA</td><td>Explore Softness</td><td>Shop XL Towels</td></tr><tr><td>受众 / 优惠</td><td>随机样本池、相同优惠</td><td>随机样本池、相同优惠</td></tr></table></div><h3>实验原则</h3><ul><li>预先写清假设、主要指标、护栏指标和最小可检测效果。</li><li>随机分组，确保历史购买、活跃程度和地区等方面可比。</li><li>避免同时向同一用户发送冲突 Campaign。</li><li>样本量不足时不要过度解释波动。</li><li>平台的胜出概率不等于所有研究中的统计显著性。</li><li>优惠测试主要看贡献利润，而不是只有 CTR 或收入。</li></ul></section>
+<section id="crmservice"><div class="kicker">CHAPTER 20</div><h2>20 · 服务闭环、留存与LTV</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>客户状态</th><th>服务与营销编排</th></tr><tr><td>物流异常/未收货</td><td>服务优先；暂停催评和催复购，按包裹状态恢复。</td></tr><tr><td>投诉/退货处理中</td><td>暂停不合时宜促销；客服标签包含问题类型、开放/解决状态及时间，不保存无关敏感信息。</td></tr><tr><td>问题已解决</td><td>按客户意愿做服务恢复；不以删差评换权益，也不立即强推折扣。</td></tr><tr><td>VIP/积分/推荐</td><td>明确等级获取、降级、积分到期、兑换成本和推荐双方权益；触发变更可回流Flow。</td></tr><tr><td>高退货/低贡献</td><td>看净贡献及服务需求，不因收入高自动划VIP；不凭模型自动剥夺消费者权利。</td></tr></table></div><h3>从真实cohort计算</h3><p>合成示例：1月100名首购客户，在每人首购后完整90天内，30名再次购买，总计产生140单、净收入$7,000、营销前贡献$2,800。90天二购率=30/100=30%；90天人均净收入=$70；人均营销前贡献=$28。140单不意味着40%客户复购，同一客户可能多次购买。</p><p>90天人均营销后贡献要扣同范围获客及留存成本并避免重复扣除；这仍是90天观察价值，不是完整终身LTV。观察期不足的cohort单列或按同龄窗口比较；预测LTV披露未来期限、模型假设和时间外验证。复购间隔仅对已复购人群计算会有选择偏差。</p><h3>团队与成本</h3><p>运营负责策略/受众，设计负责模板，技术负责事件/权限，客服负责服务状态，分析或经营负责人负责归因和利润。小团队可一人兼任但发布仍需检查记录。成本表列平台、短信/消息、设计、开发、优惠、人工及实施；优先完善三个核心Flow，再扩展渠道。</p></section>
+<section id="ai"><div class="kicker">CHAPTER 21</div><h2>21 · AI与预测型营销</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>模型</th><th>预测目标</th><th>用途</th></tr><tr><td>Repurchase Prediction</td><td>未来复购概率 / 时间</td><td>补货提醒</td></tr><tr><td>Churn Prediction</td><td>流失概率</td><td>挽回资源分配</td></tr><tr><td>CLV Prediction</td><td>客户未来价值</td><td>VIP 和服务资源</td></tr><tr><td>Discount Sensitivity</td><td>折扣对购买概率影响</td><td>控制优惠成本</td></tr><tr><td>Product Affinity</td><td>产品偏好</td><td>交叉销售</td></tr><tr><td>Next Best Offer</td><td>下一项合适优惠</td><td>个性化促销</td></tr><tr><td>Next Best Channel</td><td>合适触达渠道</td><td>全渠道编排</td></tr></table></div><h3>SKU 级补货预测</h3><div class="formula">T_next = f(Q, U, F, H)<br>Q：购买数量；U：平均使用量；F：使用人数；H：历史购买间隔</div><p>100 Count 和 200 Count 洗脸巾不能共用固定补货周期。平台整体下一单预测也未必能区分每个 SKU 的耗尽时间。</p><h3>AI 应用边界</h3><ul><li>辅助生成主题、文案、创意变体和分群假设。</li><li>推荐模型必须使用准确的商品、价格、库存和兼容性数据。</li><li>预测模型要做时间外验证，避免数据泄漏。</li><li>个性化遵守隐私、透明度和数据最小化原则。</li><li>最终优化目标是增量贡献利润，而非预测准确率本身。</li></ul></section>
+<div class="partbanner">06 · 运维、迁移与上线</div>
+<section id="ops"><div class="kicker">CHAPTER 22</div><h2>22 · 日常监控与故障排查</h2><h3>Flow 监控指标</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>指标</th><th>要回答的问题</th></tr><tr><td>Trigger Count</td><td>有多少触发事件</td></tr><tr><td>Entered Flow</td><td>有多少人进入</td></tr><tr><td>Skipped</td><td>多少人被跳过、为什么</td></tr><tr><td>Delivered</td><td>实际成功投递多少</td></tr><tr><td>Unique Clicks</td><td>多少用户点击</td></tr><tr><td>Placed Order</td><td>产生多少订单</td></tr><tr><td>Revenue / RPR</td><td>平台归因收入和单收件人收入</td></tr><tr><td>Unsubscribe / Complaint</td><td>负反馈是否异常</td></tr></table></div><h3>故障排查表</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>现象</th><th>可能原因</th><th>排查</th></tr><tr><td>Welcome 不触发</td><td>历史名单同步不等于新订阅事件</td><td>检查订阅事件、Double Opt-in 和 List Trigger</td></tr><tr><td>Viewed Product 不触发</td><td>身份追踪或 App Embed 异常</td><td>检查 Pixel、Consent 和 Profile</td></tr><tr><td>Added to Cart 不触发</td><td>新旧追踪代码、事件同步异常</td><td>检查 App Embed、Network Intelligence、事件来源</td></tr><tr><td>Checkout 不触发</td><td>没有有效 Checkout Started</td><td>检查结账事件和邮箱关联</td></tr><tr><td>购买后仍收到弃购邮件</td><td>事件延迟或 Filter 错误</td><td>检查时间戳、发送前过滤、同步延迟</td></tr><tr><td>动态商品错误</td><td>变量与事件来源不一致</td><td>检查 Event Properties 和模板</td></tr><tr><td>重复邮件</td><td>Re-entry、并发 Flow、Campaign 冲突</td><td>检查冷却期和全局频率</td></tr><tr><td>Revenue 不一致</td><td>退款、取消、税费、归因口径</td><td>按 Order ID 与财务对账</td></tr></table></div><h3>测试用例</h3><ul class="checklist"><li><label><input type="checkbox">新邮箱订阅后进入 Welcome</label></li><li><label><input type="checkbox">历史订阅用户不会重复收到 Welcome</label></li><li><label><input type="checkbox">浏览后离开进入 Browse</label></li><li><label><input type="checkbox">浏览后加购，Browse 后续邮件被抑制</label></li><li><label><input type="checkbox">加购后结账，Cart 后续邮件被抑制</label></li><li><label><input type="checkbox">结账后购买，Checkout 后续邮件被抑制</label></li><li><label><input type="checkbox">首次购买和复购进入正确分支</label></li><li><label><input type="checkbox">退款、取消进入正确售后处理</label></li><li><label><input type="checkbox">Back-in-Stock 按库存条件发送</label></li><li><label><input type="checkbox">同一 SKU 复购后跳过补货提醒</label></li><li><label><input type="checkbox">退订后不再接收营销邮件</label></li><li><label><input type="checkbox">重复事件按去重与 Re-entry 规则处理</label></li></ul></section>
+<section id="migration"><div class="kicker">CHAPTER 23</div><h2>23 · ESP迁移、发布与回滚</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>阶段</th><th>交付与通过条件</th></tr><tr><td>盘点</td><td>旧平台名单、许可证据、退订/抑制、历史事件、模板、域名、Flow及交易发送责任。</td></tr><tr><td>映射</td><td>统一ID、字段类型、币种/时区、事件语义与历史订单范围；抽样对账。</td></tr><tr><td>导入</td><td>先安全导入退订/抑制与许可，再迁其他数据；按平台支持机制控制历史回填和Flow触发。</td></tr><tr><td>并行验证</td><td>同一人同类消息只由一处发送；新平台先测试/小批量，不同时放开两套弃购。</td></tr><tr><td>切换</td><td>在非关键活动窗口完成认证及发送验证，记录切换时刻、队列和责任人。</td></tr><tr><td>回滚</td><td>预留原配置与开关，定义触发条件；恢复前排除迁移期间已发送对象，避免补发重复邮件。</td></tr><tr><td>验收与退役</td><td>数据/许可/事件/动态内容/退订通过；按服务商反馈逐步扩量，保留必要记录后再停用旧系统。</td></tr></table></div><h3>常见发布故障</h3><p>新规则前先复制/记录旧版本；付款失败、事件停更、重复发送、投诉飙升时设停止开关。更改规则后检查已经排队的人是否采用新条件，不假定只影响新入组用户。禁止以固定“预热两周”替代实际送达验证。</p></section>
+<section id="sop"><div class="kicker">CHAPTER 24</div><h2>24 · 30天实施路线与后续扩展</h2><p>30天目标是数据、许可和首批流程可靠运行，不是把所有Flow勾齐。没有充分购买历史时，不上线依赖复购/流失预测的流程。</p><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>阶段</th><th>工作</th><th>验收交付</th></tr><tr><td>第1周 · 地基</td><td>品牌发件身份、许可、Shopify接入、测试订单、事件及退款核验</td><td>数据字典、认证截图、许可测试记录；故障可定位。</td></tr><tr><td>第2周 · 三个核心流程</td><td>Welcome、Checkout、Post-Purchase；服务通知明确发送责任</td><td>用Draft/Manual测试，再小批量Live；购买/退订/取消排除通过。</td></tr><tr><td>第3周 · 真实运行与Campaign</td><td>检查进入/跳过/交付，修动态商品和优惠；准备一封有明确受众的Campaign</td><td>带ID的发送样本、QA记录、成本与风险上限。</td></tr><tr><td>第4周 · 基线与实验计划</td><td>按相同口径复盘；合适时小规模A/B，否则继续收集数据</td><td>经营看板、实验方案和优先级清单；样本不足写未能判断。</td></tr><tr><td>30–90天 · 有条件扩展</td><td>有可识别行为再加Browse/Cart；有送达和使用数据再催评；有复购历史再补货/Winback</td><td>每条扩展Flow单独配置、退出、控频及验收，不以日历强行上线。</td></tr></table></div><h3>品类优先级</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>业务</th><th>后续重点</th></tr><tr><td>消耗品/洗脸巾</td><td>规格、数量、同品补货；区分订阅与一次性订单。</td></tr><tr><td>护肤/宠物/食品</td><td>使用教育、偏好、复购周期及真实客诉回流。</td></tr><tr><td>配件/硬件</td><td>型号兼容、注册、安装、保修及配件推荐。</td></tr><tr><td>高客单产品</td><td>选购咨询、配送安装与服务，避免过早判断流失。</td></tr></table></div><h3>每周工作闭环</h3><p>先看异常与名单健康 → 分析受众及利润 → 写Brief → 创意和技术QA → 许可内发送 → 复盘并留痕。按团队产能安排，不强制每周发五天或搭新Flow。</p></section>
+<section id="acceptance"><div class="kicker">CHAPTER 25</div><h2>25 · 系统上线验收清单</h2><p>勾选进度保存在当前浏览器；浏览器限制本地存储时退回本次会话。可使用右上方打印导出留档。</p><div class="grid"><div class="card"><h3>A. 邮件送达</h3><ul class="checklist"><li><label><input type="checkbox">Branded Sending Domain 已配置</label></li><li><label><input type="checkbox">SPF认证及DNS查询限制已验证</label></li><li><label><input type="checkbox">DKIM 验证通过</label></li><li><label><input type="checkbox">DMARC 已发布并监控</label></li><li><label><input type="checkbox">From 域名对齐已检查</label></li><li><label><input type="checkbox">Postmaster Tools 已建立</label></li><li><label><input type="checkbox">退订和 One-Click Unsubscribe 正常</label></li></ul></div><div class="card"><h3>B. 数据架构</h3><ul class="checklist"><li><label><input type="checkbox">Shopify 与 Klaviyo 集成成功</label></li><li><label><input type="checkbox">Email Consent 同步正确</label></li><li><label><input type="checkbox">Double Opt-in 设置已确认</label></li><li><label><input type="checkbox">App Embed 已检查</label></li><li><label><input type="checkbox">行为事件追踪正常</label></li><li><label><input type="checkbox">Viewed Product 测试成功</label></li><li><label><input type="checkbox">Added to Cart 测试成功</label></li><li><label><input type="checkbox">Checkout Started 测试成功</label></li><li><label><input type="checkbox">Placed Order 测试成功</label></li><li><label><input type="checkbox">SKU / Variant / Quantity 正确</label></li><li><label><input type="checkbox">重复事件和来源已检查</label></li></ul></div><div class="card"><h3>C. Flow 自动化</h3><ul class="checklist"><li><label><input type="checkbox">Welcome Series</label></li><li><label><input type="checkbox">Browse Abandonment</label></li><li><label><input type="checkbox">Added to Cart</label></li><li><label><input type="checkbox">Checkout Abandonment</label></li><li><label><input type="checkbox">Post-Purchase</label></li><li><label><input type="checkbox">Review Request</label></li><li><label><input type="checkbox">Cross-Sell / Upsell</label></li><li><label><input type="checkbox">Replenishment</label></li><li><label><input type="checkbox">Back-in-Stock</label></li><li><label><input type="checkbox">Winback / Sunset</label></li><li><label><input type="checkbox">购买后退出机制已测试</label></li><li><label><input type="checkbox">Flow 冲突和 Re-entry 已测试</label></li><li><label><input type="checkbox">Smart Sending 已检查</label></li></ul></div><div class="card"><h3>D. 数据分析</h3><ul class="checklist"><li><label><input type="checkbox">Campaign 与 Flow 分开统计</label></li><li><label><input type="checkbox">UTM Tracking 已配置</label></li><li><label><input type="checkbox">订单收入与 Shopify 对账</label></li><li><label><input type="checkbox">CTR / CVR / RPR 已建立</label></li><li><label><input type="checkbox">投诉率与退信率已监控</label></li><li><label><input type="checkbox">A/B Test 计划已建立</label></li><li><label><input type="checkbox">Holdout / 增量实验已规划</label></li><li><label><input type="checkbox">贡献利润口径已定义</label></li></ul></div></div><h3>季度健康审计清单</h3>
+<p>上线验收只保证起点正确，系统健康需要每季度复查。建议每季度对照一次：</p>
+<ul class="checklist">
+<li><label><input type="checkbox">送达健康：Bounce、Complaint、退订趋势与上季度对比</label></li>
+<li><label><input type="checkbox">Sunset 流程按策略执行，抑制名单规模在合理范围</label></li>
+<li><label><input type="checkbox">核心 Flow 转化率对比上季度，识别衰减并排查</label></li>
+<li><label><input type="checkbox">模板体积（Gmail 102KB 截断）、暗黑模式渲染复查</label></li>
+<li><label><input type="checkbox">Consent 台账抽查：来源、时间戳、措辞版本可追溯</label></li>
+<li><label><input type="checkbox">归因收入与 Shopify / 财务对账，口径一致</label></li>
+<li><label><input type="checkbox">Offer 复盘：折扣深度与贡献利润、新客占比</label></li>
+<li><label><input type="checkbox">名单增长来源质量：各渠道订阅者 90 天购买率对比</label></li>
+<li><label><input type="checkbox">Profile Properties 与事件字典更新，清理废弃字段</label></li>
+<li><label><input type="checkbox">A/B 测试沉淀：把有效结论写入 Playbook</label></li>
+</ul></section>
+<div class="partbanner">07 · 案例、速查与工作模板</div>
+<section id="cases"><div class="kicker">CHAPTER 26</div><h2>26 · 品牌案例与教学演练</h2><div class="note">证据状态：下列14个历史案例的数字沿用原稿，本次未逐条核实原始链接、时间范围和统计定义。先作为策略线索，不用于设定KPI或对外业绩引用；补齐原始来源和证据字段后再转为可引用案例。来源登记模板见<a href="#templates">第29章</a>。</div><div class="note warn">案例数字来自品牌、Klaviyo 或服务商公开披露，归因窗口、时间范围和基准期可能不同。平台归因收入不等于因果增量；案例用于学习策略，不应用作未经验证的行业 KPI。</div>
+<details open><summary>01 · Particle for Men｜男性护肤：细分与发送策略</summary><div class="inside"><p><b>公开披露：</b>案例报告 Klaviyo 归因收入同比增长约 58%，最近 12 个月电商收入中约 54% 归因于 Klaviyo；提及 14 组核心受众及每周多组 Campaign。</p><p><b>打法：</b>兴趣、购买记录、产品偏好和互动分层；根据商品数量和历史购买时间调整补货；Email 与 SMS 协同。</p><p><b>启示：</b>发送频率不是越高或越低越好，核心是相关性、体验和每位用户贡献。</p></div></details>
+<details><summary>02 · Jenni Kayne｜高端服饰与家居：减少群发</summary><div class="inside"><p><b>公开披露：</b>某阶段发送量同比下降约 43.8%，邮件收入增长约 14.5%，Campaign 点击率增长约 35%。</p><p><b>打法：</b>减少无差别发送；按服装和家居兴趣分群；减少单纯优惠券，增加会员权益；高价值购物车结合门店服务跟进。</p><p><b>启示：</b>高端品牌邮件体验应与品牌定位一致。</p></div></details>
+<details><summary>03 · Catbird｜珠宝：把线下咨询体验搬到邮件</summary><div class="inside"><p><b>公开披露：</b>案例报告 Owned Email Revenue 增长约 60%，线上新客户增长约 34%，线上转化率增长约 20%。</p><p><b>打法：</b>浏览行为、Styling Tips、UGC、系列教育、线上造型咨询。</p><p><b>启示：</b>高客单价商品可通过知识、咨询和信任建设转化，而不只靠优惠券。</p></div></details>
+<details><summary>04 · Heist Studios｜内衣与塑身衣：个性化与视觉测试</summary><div class="inside"><p><b>公开披露：</b>案例报告邮件收入占比约 66%、个性化策略带来的复购率提升约 50%，某次图片 A/B 测试每封邮件收入提升约 6 倍。</p><p><b>打法：</b>按浏览、购买品类和系列偏好推荐产品；针对视觉素材做测试。</p><p><b>启示：</b>邮件图片、模特呈现和产品场景可能是关键转化变量。</p></div></details>
+<details><summary>05 · Tatcha｜高端护肤：Campaign + Flow + 社媒</summary><div class="inside"><p><b>公开披露：</b>Fukubukuro 活动电商收入同比增长约 20%；Flow 收入同比增长约 70%；案例报告 Klaviyo 归因收入占电商收入约 47%。</p><p><b>打法：</b>节日预热、活跃订阅者定向、社媒开箱内容进入邮件、排除近期购买者。</p><p><b>启示：</b>Email 与社媒内容和受众数据可以形成双向协同。</p></div></details>
+<details><summary>06 · Case-Mate｜3C 配件：型号与兼容性推荐</summary><div class="inside"><p><b>公开披露：</b>案例披露邮件收入增长约 50%、Revenue per Recipient 增长约 22%。</p><p><b>打法：</b>按浏览、购买历史、机型、颜色和兼容性推荐配件。</p><p><b>启示：</b>适合智能硬件出海品牌，商品兼容性数据可成为个性化推荐基础。</p></div></details>
+<details><summary>07 · Cool Hog｜食品：名单与自动化建设</summary><div class="inside"><p><b>公开披露：</b>服务商案例披露两年邮件归因收入超过 £536K、占店铺收入约 28.5%、订阅用户超过 90,000。</p><p><b>打法：</b>平台迁移、重建 Welcome / Browse / Cart / Checkout、增加 Replenishment 与 Winback。</p><p><b>启示：</b>消费品可以围绕真实消耗周期建立复购体系。</p></div></details>
+<details><summary>08 · Taylor Stitch｜男装：按兴趣决定发给谁</summary><div class="inside"><p><b>公开披露：</b>案例报告兴趣用户相对无兴趣用户的打开、点击和购买表现存在明显差异，并披露分群带来的 RPR 提升。</p><p><b>打法：</b>按产品兴趣、互动和购买历史建立细分受众。</p><p><b>启示：</b>先判断哪些用户对产品感兴趣，再决定发送什么内容。</p></div></details>
+<details><summary>09 · Grind｜咖啡：订阅与补货</summary><div class="inside"><p><b>打法：</b>区分一次性购买和订阅购物车；按消耗周期补货；按取消原因进行订阅挽留。</p><p><b>启示：</b>订阅生命周期需要专门的续费、失败支付、暂停和取消流程。</p></div></details>
+<details><summary>10 · LifeStraw｜户外净水：平台迁移与域名预热</summary><div class="inside"><p><b>公开披露：</b>案例报告邮件归因收入占 DTC 收入比例从较低水平提升至约三成。</p><p><b>打法：</b>邮件平台迁移、Domain Warming、自动化和交易通知整合。</p><p><b>启示：</b>迁移 ESP 时，送达信誉和数据连续性必须纳入项目计划。</p></div></details>
+<details><summary>11 · Twinings｜茶饮：传统品牌 DTC 转型</summary><div class="inside"><p><b>公开披露：</b>案例报告 Klaviyo 归因收入约占 DTC 收入 30%，Back-in-Stock Flow 订单表现较高。</p><p><b>打法：</b>Welcome、Back-in-Stock、产品兴趣分层和关联推荐。</p><p><b>启示：</b>传统品牌可利用 DTC 数据建立直接客户关系。</p></div></details>
+<details><summary>12 · Tushy｜卫浴：品牌表达与内容</summary><div class="inside"><p><b>公开披露：</b>案例报告重新使用 Klaviyo 后首月邮件归因收入环比增长约 58.6%。</p><p><b>打法：</b>独特品牌表达、产品教育和自动化承接行为。</p><p><b>启示：</b>邮件内容应具有品牌辨识度，而不是只有产品图和折扣。</p></div></details>
+<details><summary>13 · Coffee Beanery｜咖啡：Email + SMS 整合</summary><div class="inside"><p><b>公开披露：</b>案例披露某季度 Klaviyo ROI 达到 65 倍。</p><p><b>打法：</b>整合分散的 Email 与 SMS，减少重复触达，结合订阅业务管理生命周期。</p><p><b>启示：</b>全渠道协同必须统一用户状态和许可。</p></div></details>
+<details><summary>14 · Smile Brilliant｜口腔护理：丰富 Profile Properties</summary><div class="inside"><p><b>公开披露：</b>案例提及 150 多个自定义 Profile Properties，并披露 Email + SMS 的平台 ROI 和自动化收入占比。</p><p><b>打法：</b>围绕用户情况进行深度分层，结合网站体验和个性化内容。</p><p><b>启示：</b>字段的价值在于支持营销决策，不是字段越多越好。</p></div></details>
+<h3>案例复盘统一模板</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>复盘项</th><th>要回答的问题</th></tr><tr><td>Business Model</td><td>品牌卖什么？客单价、复购周期和毛利如何？</td></tr><tr><td>Initial Problem</td><td>原先增长或留存问题是什么？</td></tr><tr><td>Data</td><td>使用了哪些 Profile、Event、Consent 数据？</td></tr><tr><td>Strategy</td><td>采用哪些 Flow、Campaign 和分层？</td></tr><tr><td>Execution</td><td>触发、延迟、分支、内容和频率是什么？</td></tr><tr><td>Results</td><td>时间窗口、基准和归因定义是什么？</td></tr><tr><td>Evidence Limit</td><td>是否有对照组？是否只是平台归因？</td></tr><tr><td>Transferability</td><td>哪些策略能迁移到其他品类？</td></tr></table></div><h3 id="zerotone">从0到1：三个可复算的教学案例</h3><p>以下为合成教学数据，不是品牌真实披露，不证明因果效果。</p>
+<div class="card"><h3>A · 去重后再算名单与Welcome转化</h3><p>弹窗产生1,000个唯一邮箱、结账360个，其中100个两处重复，去重后1,260个；再排除60个原有订阅者，得到1,200名新候选。假设其中1,000人完成适用确认且有效可营销，则本期有效新增1,000人，而不是1,360人。</p><p>1,000名完成确认的新用户收到Welcome首封，120人有效点击、30名购买者各下1单。收件人点击率12%，收件人购买率3%，点击后购买率25%；这些分母不同。订单金额$45，假设每单营销前贡献率55%，则30×45×55%=$742.50营销前贡献，不是增量利润；还需扣本次未包含的营销成本，因果判断另设对照。</p></div>
+<div class="card"><h3>B · 分SKU补货并设计同期对照</h3><p>对具有足够复购历史的100抽与200抽产品，观察复购间隔中位数分别45与90天，α=0.8时可从第36与72天作为实验起点。仅用已复购者估计周期有幸存者偏差；记录未复购者及观察期，成熟后用生存分析等方法评估。</p><p>按SKU/规格筛选，检查自该次订单后同品是否复购、是否有未发货订单和库存。符合条件的人随机分组，实验组收提醒，对照不收该提醒；两组其他触达尽量一致。比较完整90天窗口的同品复购、退款和人均贡献，不仅对比上线前后。</p></div>
+<div class="card"><h3>C · 确认漏斗：直接统计人数</h3><p>每天80名唯一新用户提交表单；去重后80名符合确认条件，其中30名完成确认，30名进入Welcome：确认完成率37.5%，确认后入组率100%。主要缺口在确认，而非Flow。优化确认页面与邮件后，新的可比批次80人中52人确认且入组，完成率65%。不要用40%打开×60%点击来推导30人。</p><p>先检查确认送达、文案、按钮和页面；不假定平台支持向未确认用户自动重发。任何补发先核对平台能力、用户预期和适用规则。前后变化只作为观察，实验才能更可靠地判断改善来源。</p></div>
+</section>
+<section id="mistakes"><div class="kicker">CHAPTER 27</div><h2>27 · 新手常见误区</h2>
+<p>FAQ 解决"出了问题怎么查"，这一页是"别掉进去"的预防清单。每条都指向对应章节的完整说明。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>#</th><th>踩坑</th><th>后果</th><th>怎么做才对</th></tr>
+<tr><td>1</td><td>买名单 / 导入来路不明的邮箱</td><td>投诉飙升、域名进黑名单，信誉难恢复</td><td>只用许可内名单（第04、05章）</td></tr>
+<tr><td>2</td><td>Welcome 没配好就砸广告拉流量</td><td>白花预算，订阅者进来收不到任何邮件</td><td>先上线 Welcome 再放量（第24章 Week 1–2）</td></tr>
+<tr><td>3</td><td>未经实验便固定给首封弃购优惠</td><td>训练用户"弃购等券"</td><td>先解决疑虑，优惠时点和力度按利润与实验决定（第12章策略说明）</td></tr>
+<tr><td>4</td><td>只看打开率做决策</td><td>MPP 虚高，误判内容好坏</td><td>用过滤机器点击后的点击率、站内行为与订单判断；CTOR仍受MPP影响（第04、18章）</td></tr>
+<tr><td>5</td><td>整封邮件做成一张大图</td><td>图片被拦时信息不可读；截断风险应按HTML代码体积另行检查</td><td>HTML 文字 + 图片混合（第11章）</td></tr>
+<tr><td>6</td><td>全员群发同一套内容</td><td>老客收到新客优惠，VIP 感觉被当路人</td><td>至少按生命周期分层（第10章）</td></tr>
+<tr><td>7</td><td>折扣越打越深，只看收入不看利润</td><td>单量涨了利润反而降</td><td>用贡献利润评估 Offer（第15章折扣模型）</td></tr>
+<tr><td>8</td><td>退订入口藏得深 / 忽略退订请求</td><td>用户去点"举报"而不是退订，投诉率飙升</td><td>一键退订、即时生效（第05章）</td></tr>
+<tr><td>9</td><td>大促前不检查送达健康</td><td>BFCM 最贵的一批邮件进了垃圾箱</td><td>大促前 8 周做体检（第04章第 9 节）</td></tr>
+<tr><td>10</td><td>频繁换 From Name、每次都大改模板</td><td>用户认不出发件人，打开率持续下滑</td><td>固定发件身份，模板只做增量优化（第11章）</td></tr></table></div>
+</section>
+<section id="faq"><div class="kicker">CHAPTER 28</div><h2>28 · 问题排查FAQ</h2>
+<p>把散落在各章的坑位集中成一页问答；每条都指向对应章节的完整说明。</p>
+<details open><summary>打开率突然暴跌，是被"封"了吗？</summary><div class="inside">先排除三个常见原因：Apple MPP 改变了打开统计口径（见第04章）、发送时长拉长导致统计窗口不同、发送对象变为更冷的人群。不要只看 Open，用点击和订单判断。</div></details>
+<details><summary>Flow 收入怎么突然变低了？</summary><div class="inside">依次检查：Smart Sending 是否拦了大量消息、进入量是否下降（上游订阅/事件）、内容或优惠是否变化、季节因素。Smart Sending 拦截不进入 Flow 失效，但会压低当期收入。</div></details>
+<details><summary>新品牌要不要买 Dedicated IP？</summary><div class="inside">通常不要。独立 IP 需要稳定发送量、预热和专业运维；中小品牌用共享 IP + 品牌子域（第04章第 4 节）通常更容易管理。</div></details>
+<details><summary>订阅量在涨，收入却没涨？</summary><div class="inside">看来源结构：Giveaway、抽奖来的名单质量通常低于结账 Opt-in 和 Quiz（第09章）。对比各来源订阅者的 90 天购买率，而不是只看人数。</div></details>
+<details><summary>弃购邮件发几封合适？</summary><div class="inside">常见起点是 2–3 封（如 2 小时 / 20 小时 / 44 小时），可从首封解决疑虑、后封再评估激励起步；间隔需按客单价和决策周期实验，不是固定值（第12章案例 04）。</div></details>
+<details><summary>折扣越深转化越高，为什么不多打折？</summary><div class="inside">折扣直接吃掉贡献利润：$50 商品打 20% 折后单件利润从 $25 降到 $15（第15章），需要多得多的订单才能补回缺口。优惠测试看贡献利润，不只看 CTR 和收入。</div></details>
+<details><summary>整封邮件做成一张大图，设计好看又省事？</summary><div class="inside">不要。图片加载失败时收件人只剩空白，可访问性差，且 Gmail 体积限制仍需压缩（第11章）。推荐 HTML 文本 + 图片混合。</div></details>
+<details><summary>需要每天发邮件才"养"得活名单吗？</summary><div class="inside">不需要。频率由用户预期、名单质量和业务节奏决定；减少无差别发送反而可能提升收入（见 Jenni Kayne 案例，第26章）。</div></details>
+<details><summary>邮件进了垃圾箱怎么办？</summary><div class="inside">按第04章第 7 节的应急 SOP：暂停扩量、按服务商拆分排查、检查认证与名单来源、暂停高风险人群、小批量验证后恢复。</div></details>
+<details><summary>Campaign 和 Flow 的收入要分开设吗？</summary><div class="inside">必须分开统计（第25章 D 组），两者的受众、成本和评估方式不同；混在一起会高估 Campaign 或低估自动化的复利。</div></details>
+</section>
+<section id="templates"><div class="kicker">CHAPTER 29</div><h2>29 · 工作模板与版本记录</h2><p>以下字段可直接复制到团队表格；不需要另建工具才能执行。</p><h3>模板A · Campaign Brief</h3><div class="formula">活动ID｜负责人｜目标｜市场/时区｜受众及排除｜许可依据｜优惠与成本｜主题/预览｜主CTA/落地页｜频率冲突｜发送前QA｜支出/投诉/利润护栏｜结果与复盘</div><h3>模板B · 实验登记</h3><div class="formula">实验ID｜假设｜随机化单位｜实验/对照人数｜唯一变量或整体方案｜主指标｜最小可检测效果｜样本量依据｜开始/结束/退款成熟日｜其他触达控制｜停止条件｜置信区间｜结论与局限</div><h3>模板C · 数据与归因快照</h3><div class="formula">报告日期｜时区/币种｜发送范围｜唯一人数/投递人次｜转化事件｜打开/点击窗口｜MPP与机器人过滤｜退款/税运口径｜成本包含项｜财务对账差额及解释</div><h3>模板D · 来源登记</h3><div class="formula">案例/规则ID｜原始URL｜来源类型｜发生/发布/核验日期｜国家/行业｜样本与基准期｜指标分母/归因窗口｜是否有对照｜同时修改项｜可迁移条件｜待核验项</div><h3>维护分工与本次变更</h3><p>第04章维护送达规则，第05、08章维护许可与数据治理，第12、13章维护Flow机制和验收，第18章维护统计口径，第26章维护案例，第24章维护实施路线。速查只引用这些入口，不另建规则版本。</p><p>2026-12-11：修复分类/编号、Klaviyo标签、物流语义、交易与营销边界、教学算例和增量公式；精简重复节奏；补充配置QA、数据治理、服务闭环、LTV、迁移和模板。平台功能与案例仍有未逐项核验部分，文中已标注。本次界面参考同目录《DTC社媒运营0-1教程.html》，未修改参考文件。</p></section>
+<div class="partbanner">08 · 工具与学习资源</div>
+<section id="tools"><div class="kicker">CHAPTER 30</div><h2>30 · 工具选型与实操速览</h2>
+<div class="note warn">以下工具信息与价格基于 2026 年公开资料的收集整理，价格与功能随版本、地区和时间变化，采购前请在各官网复核；技巧部分为本教程各章结论的浓缩，均指向对应章节。</div>
+<h3>1. 核心技巧速览（按优先级）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>优先级</th><th>技巧</th><th>详解</th></tr>
+<tr><td>P0</td><td>SPF + DKIM + DMARC 三项认证缺一不可，DMARC 策略逐步推进到 enforcement</td><td>第04章</td></tr>
+<tr><td>P0</td><td>投诉率每周监控：Gmail 建议 0.1% 以下，0.3% 是硬顶</td><td>第04章</td></tr>
+<tr><td>P0</td><td>发送量保持平稳，扩量按名单质量、发送量与服务商反馈逐步预热，不固定为2–4周</td><td>第04章</td></tr>
+<tr><td>P0</td><td>定期清洗名单：90–180 天无互动先再激活后抑制；Hard Bounce 立即移除</td><td>第12、10章</td></tr>
+<tr><td>P1</td><td>主题行 30–50 字符、清楚优于炫技；Preview Text 补充而非重复</td><td>第11章</td></tr>
+<tr><td>P1</td><td>一封邮件一个目标、一个主 CTA；正文 ≥14px，按钮 ≥44×44px</td><td>第11章</td></tr>
+<tr><td>P1</td><td>Open Rate 只作方向参考；决策依据改为 CTR、转化率、RPE</td><td>第18章</td></tr>
+<tr><td>P1</td><td>A/B 测试一次只测一个变量，样本不足不下结论</td><td>第19章</td></tr>
+<tr><td>P2</td><td>分群从"生命周期 + 互动近因"两层起步，跑顺再加维度</td><td>第10章</td></tr>
+<tr><td>P2</td><td>Flow 是收入主力：占发送量约 5%，贡献约 41% 邮件收入（Klaviyo 基准）</td><td>第12章</td></tr>
+<tr><td>P2</td><td>退订一键、即时、不要求登录；Double Opt-in 是保护不是摩擦</td><td>第05章</td></tr>
+<tr><td>P2</td><td>先修账户再考虑换平台；避免在关键大促前无充分验收便迁移；迁移按第23章计划执行</td><td>第24章</td></tr>
+</table></div>
+<h3>2. 按需求选型，不以固定旧报价决策</h3><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>候选</th><th>评估重点</th></tr><tr><td>Klaviyo</td><td>Shopify事件、分层、Flow与多渠道需求；核对可计费Profile、发送额度、SMS及附加产品。</td></tr><tr><td>Shopify原生邮件工具</td><td>小规模基础营销；核对当前自动化、额度和报表是否满足需求。</td></tr><tr><td>Omnisend / Brevo / Sendlane / Flodesk等</td><td>逐一核对当前计费模型、发送额度、触点和集成，不把它们统称为同一种收费方式。</td></tr><tr><td>Attentive / Postscript等</td><td>短信地区覆盖、许可和运营能力；结合现有邮件系统看总成本。</td></tr></table></div><p>比较成本需记录：报价日期/地区/币种、名单规模、月发送量、超额费、短信费用、实施和人工。原稿静态价格已移除，采购时以正式报价核对。</p><h3>3. 测试与送达工具</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>工具</th><th>用途</th><th>成本</th></tr>
+<tr><td>Google Postmaster Tools / Yahoo Sender Hub</td><td>域名信誉、投诉率监控</td><td>按可用数据和需求配置</td></tr>
+<tr><td>mail-tester</td><td>单封邮件综合评分，快速体检</td><td>核对当前免费额度</td></tr>
+<tr><td>Litmus / Inbox Monster</td><td>100+ 客户端渲染预览、垃圾测试，适合大团队</td><td>付费较高</td></tr>
+<tr><td>Unspam</td><td>Litmus 平替：真实种子收件箱测试，有免费档</td><td>免费 + 付费档</td></tr>
+<tr><td>Mailgun Optimize</td><td>收件箱位置测试</td><td>报价按当前官网与套餐核对</td></tr>
+</table></div>
+<h3>4. 名单验证与 AI 辅助</h3>
+<ul>
+<li><b>名单验证：</b>ZeroBounce、NeverBounce、MillionVerifier、Kickbox 等，用于发送前清洗硬退信、一次性邮箱和投诉地址；大促前与平台迁移后建议必跑。</li>
+<li><b>AI 辅助：</b>各大 ESP 内置主题行评分器；通用 LLM 可批量生成主题行与文案变体，但发布前必须人工把关；Automizy 提供 AI 主题行分析。</li>
+<li><b>选型判断标准：</b>平台账单占邮件收入的比例，比起步价更值得比较；换工具前先对照本章技巧表检查自己的账户运营。</li>
+</ul>
+</section>
+<section id="resources"><div class="kicker">CHAPTER 31</div><h2>31 · 学习资源与书单</h2>
+<div class="note">以下资源基于 2026 年公开信息收集整理；课程内容、频道活跃度与书籍版本会更新，使用前请以官方渠道最新版本为准。</div>
+<h3>1. 官方教程与认证</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>资源</th><th>内容</th><th>适合谁</th></tr>
+<tr><td><a href="https://academy.klaviyo.com/en-us" target="_blank" rel="noopener">Klaviyo Academy</a></td><td>免费课程、学习路径与官方认证（如 Klaviyo Practitioner Certificate），覆盖 Flow、Campaign、分段与度量</td><td>所有 Klaviyo 用户；认证适合求职背书</td></tr>
+<tr><td><a href="https://www.youtube.com/@Klaviyo" target="_blank" rel="noopener">Klaviyo 官方 YouTube</a></td><td>产品功能速教、基准解读、Shopify Markets 等场景化教程</td><td>偏好视频学习的初学者</td></tr>
+<tr><td><a href="https://help.klaviyo.com/" target="_blank" rel="noopener">Klaviyo Help Center</a></td><td>最权威的功能与排错文档；API 有独立教程区</td><td>配置卡住时第一优先查阅</td></tr>
+<tr><td>Shopify Help Center（Email & Marketing 部分）</td><td>商店侧隐私、结账订阅、Customer Privacy 设置</td><td>Shopify + Klaviyo 集成排错</td></tr>
+<tr><td><a href="https://senders.yahooinc.com/" target="_blank" rel="noopener">Google / Yahoo Sender Hub</a></td><td>批量发件人官方要求（见第04章）</td><td>送达健康维护</td></tr>
+</table></div>
+<h3>2. 社区与论坛</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>社区</th><th>特点</th></tr>
+<tr><td>Email Geeks（Slack 社区）</td><td>全球邮件从业者最活跃的社区之一，送达、可访问性、编码问题都能得到同行即时反馈</td></tr>
+<tr><td>Reddit（r/emailmarketing、r/shopify）</td><td>一线运营者实战讨论与吐槽，能看到各平台真实使用体验</td></tr>
+<tr><td>VeryFB 等跨境运营论坛</td><td>中文跨境电商圈子的广告与 EDM 经验交流，偏投放与出海实操视角；注意甄别帖子中的未经证实数字</td></tr>
+<tr><td>Litmus Community / 博客</td><td>邮件设计与渲染兼容性的深度内容</td></tr>
+</table></div>
+<h3>3. 推荐书单</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<tr><th>书名</th><th>作者</th><th>推荐理由</th></tr>
+<tr><td>Email Marketing Rules（第 4 版）</td><td>Chad S. White</td><td>公认最系统的邮件营销教材：清单、框架与 150+ 条最佳实践，配套官方站点持续更新</td></tr>
+<tr><td>Permission Marketing</td><td>Seth Godin</td><td>许可营销的奠基之作，理解"为什么必须先取得许可"的思想源头</td></tr>
+<tr><td>The Cold Email Manifesto</td><td>Jack Reenders 等</td><td>冷启动邮件（B2B/外联）方法论，与 DTC 营销邮件互补</td></tr>
+<tr><td>E-mail Marketing for Dummies（第 2 版）</td><td>John Arnold</td><td>入门友好，适合零基础快速建立全貌</td></tr>
+<tr><td>Crafting HTML Email</td><td>Rémi Parmentier</td><td>邮件 HTML 编码深水区：客户端兼容与响应式写法（见第11章骨架示例）</td></tr>
+</table></div>
+<p>阅读建议：先读 <b>Email Marketing Rules</b> 建立完整框架，配合本教程第04、12、18章的实操与官方认证课程；思想层面补 <b>Permission Marketing</b>；需要亲手写邮件模板时再读 <b>Crafting HTML Email</b>。</p>
+</section>
+<section id="glossary"><div class="kicker">CHAPTER 32</div><h2>32 · 术语表与官方资料</h2><div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table><tr><th>术语</th><th>解释</th></tr><tr><td>EDM</td><td>电子邮件营销</td></tr><tr><td>ESP</td><td>Email Service Provider，邮件发送服务平台</td></tr><tr><td>CRM</td><td>客户关系管理</td></tr><tr><td>Lifecycle Marketing</td><td>客户生命周期营销</td></tr><tr><td>Flow</td><td>基于事件或条件的自动化流程</td></tr><tr><td>Campaign</td><td>定向或批量营销活动</td></tr><tr><td>Deliverability</td><td>邮件送达能力与收件箱表现</td></tr><tr><td>Inbox Placement</td><td>邮件实际进入的收件箱位置</td></tr><tr><td>SPF / DKIM / DMARC</td><td>邮件域名身份认证与策略机制</td></tr><tr><td>BIMI</td><td>Brand Indicators for Message Identification</td></tr><tr><td>MPP</td><td>Apple Mail Privacy Protection</td></tr><tr><td>RFM</td><td>Recency、Frequency、Monetary 用户价值分层</td></tr><tr><td>Cohort</td><td>按共同特征或时间划分的用户群组</td></tr><tr><td>LTV / CLV</td><td>客户生命周期价值</td></tr><tr><td>RPR</td><td>Revenue Per Recipient，每位收件人收入</td></tr><tr><td>Holdout</td><td>不接受某项营销干预的对照组</td></tr><tr><td>Incrementality</td><td>营销活动带来的因果增量</td></tr><tr><td>Zero-Party Data</td><td>用户主动提供的数据</td></tr><tr><td>Suppression</td><td>抑制向特定用户发送</td></tr></table></div><h3>优先阅读的官方资料入口</h3><ul><li><a href="https://www.klaviyo.com/" target="_blank" rel="noopener">Klaviyo 官网</a>：产品、案例和功能。</li><li><a href="https://help.klaviyo.com/" target="_blank" rel="noopener">Klaviyo Help Center</a>：Flow、Shopify 集成、事件、API、Deliverability、Consent。</li><li><a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">Google Email Sender Guidelines</a>：Gmail 发件人要求。</li><li><a href="https://postmaster.google.com/" target="_blank" rel="noopener">Google Postmaster Tools</a>：Gmail 发件人信誉监控。</li><li><a href="https://senders.yahooinc.com/" target="_blank" rel="noopener">Yahoo Sender Hub</a>：Yahoo 发件人要求。</li><li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" target="_blank" rel="noopener">FTC CAN-SPAM Compliance Guide</a>：美国商业邮件合规。</li><li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/" target="_blank" rel="noopener">ICO Direct Marketing Guidance</a>：英国直接营销与 PECR。</li><li><a href="https://crtc.gc.ca/eng/com500/faq500.htm" target="_blank" rel="noopener">CRTC CASL FAQ</a>：加拿大反垃圾邮件法规。</li><li><a href="https://support.apple.com/en-us/102229" target="_blank" rel="noopener">Apple Mail Privacy Protection</a>：Apple 邮件隐私保护。</li><li><a href="https://www.litmus.com/" target="_blank" rel="noopener">Litmus</a>：邮件设计、测试与可访问性。</li></ul><div class="note warn"><b>资料核验提醒：</b>案例数字来自品牌、平台或服务商公开披露，可能存在归因窗口、统计期间和计算口径差异。用于商业决策、作品集或对外报告前，应核对原始案例页面、日期、市场、基准期和方法限制。法规及平台政策以最新官方版本为准。</div></section>
+<div class="footer"><b>DTC 品牌 EDM & CRM 从 0 到 1 实战教程</b><br>学习整合版 · 2026-12-08<br>学习与运营参考材料，不构成法律、隐私合规或邮件送达服务的专业意见。上线前请根据实际账户、市场和当前官方文档复核配置。</div>
+</main></div><button class="up" id="up" title="返回顶部">↑</button>
+<script>
+const side=document.getElementById('side'), menu=document.getElementById('menu');
+function closeMenu(){side.classList.remove('open');menu.setAttribute('aria-expanded','false');}
+menu.addEventListener('click',()=>{const v=side.classList.toggle('open');menu.setAttribute('aria-expanded',String(v));});
+const links=[...document.querySelectorAll('.nav a')], secs=[...document.querySelectorAll('main section')],search=document.getElementById('search');
+links.forEach(a=>a.addEventListener('click',()=>{if(search.value){search.value='';filter();}const target=document.getElementById(a.hash.slice(1));if(target){for(let d=target.closest('details');d;d=d.parentElement.closest('details'))d.open=true;}closeMenu();}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const active=a.hash==='#'+e.target.id;a.classList.toggle('active',active);if(active&&a.closest('.toc-group'))a.closest('.toc-group').open=true;});}});},{rootMargin:'-8% 0px -75% 0px'});secs.forEach(s=>io.observe(s));
+function filter(){const q=search.value.trim().toLowerCase();let count=0;secs.forEach(s=>{const yes=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle('hide',!yes);if(yes)count++;s.querySelectorAll('details').forEach(d=>{if(q){if(!d.hasAttribute('data-before-search'))d.dataset.beforeSearch=d.open?'1':'0';if(d.textContent.toLowerCase().includes(q))d.open=true;}else if(d.hasAttribute('data-before-search')){d.open=d.dataset.beforeSearch==='1';delete d.dataset.beforeSearch;}});});document.querySelectorAll('.partbanner').forEach(b=>b.classList.toggle('hide',!!q));document.getElementById('searchStatus').textContent=q?count+' 个章节匹配':'';document.querySelectorAll('.toc-group').forEach(g=>{let visible=0;g.querySelectorAll('a').forEach(a=>{const target=document.getElementById(a.hash.slice(1)),chapter=target?.closest('section');const show=!q||!chapter?.classList.contains('hide');a.hidden=!show;if(show)visible++;});g.hidden=!!q&&!visible;if(q&&visible)g.open=true;});let empty=document.getElementById('emptyResults');if(!empty){empty=document.createElement('div');empty.id='emptyResults';empty.className='note';empty.setAttribute('role','status');document.querySelector('main').append(empty);}empty.hidden=!q||count>0;empty.textContent='未找到匹配内容，请尝试 Flow、退订、利润等关键词。';}
+search.addEventListener('input',filter);
+const checks=[...document.querySelectorAll('input[type=checkbox]')],key='dtc-edm-crm-checklist-v2';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch{}
+checks.forEach((x,i)=>{const stable=(x.closest('section')?.id||'global')+'-'+i;x.dataset.saveKey=stable;if(saved[stable])x.checked=true;if(!x.getAttribute('aria-label'))x.setAttribute('aria-label',x.parentElement.textContent.trim());x.addEventListener('change',progress);});
+function progress(){const values={};checks.forEach(x=>values[x.dataset.saveKey]=x.checked);try{localStorage.setItem(key,JSON.stringify(values));}catch{}const p=checks.length?Math.round(checks.filter(x=>x.checked).length/checks.length*100):0;document.getElementById('pct').textContent=p+'%';document.getElementById('bar').style.width=p+'%';}progress();
+const up=document.getElementById('up');up.setAttribute('aria-label','返回顶部');up.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));window.addEventListener('scroll',()=>up.classList.toggle('show',window.scrollY>600),{passive:true});
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(d=>{d.dataset.printOpen=d.open?'1':'0';d.open=true;});});window.addEventListener('afterprint',()=>{document.querySelectorAll('details[data-print-open]').forEach(d=>{d.open=d.dataset.printOpen==='1';delete d.dataset.printOpen;});});
+</script></body></html>

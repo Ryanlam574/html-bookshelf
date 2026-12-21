@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>经济学 完整教程（第1章–第12章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 手绘风核心图形 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">经济学 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：经济学怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 经济学思维：稀缺与选择</a></div>
+<a href="#c1s1">1.1 稀缺、选择与机会成本</a>
+<a href="#c1s2">1.2 边际思维：经济学的决策方式</a>
+<a href="#c1s3">1.3 实证与规范：经济学说理的分寸</a>
+<a href="#c1s4">1.4 生产可能边界与经济循环</a>
+<div class="ch"><a href="#ch2">第二章 供给与需求</a></div>
+<a href="#c2s1">2.1 需求：买方的行为规律</a>
+<a href="#c2s2">2.2 供给：卖方的行为规律</a>
+<a href="#c2s3">2.3 市场均衡与价格的作用</a>
+<a href="#c2s4">2.4 移动 vs 滑动（最易错点）</a>
+<a href="#c2s5">2.5 价格管制与税收归宿</a>
+<div class="ch"><a href="#ch3">第三章 弹性</a></div>
+<a href="#c3s1">3.1 需求价格弹性</a>
+<a href="#c3s2">3.2 弹性的决定因素与总收益</a>
+<a href="#c3s3">3.3 供给弹性</a>
+<a href="#c3s4">3.4 交叉弹性与收入弹性</a>
+<div class="ch"><a href="#ch4">第四章 消费者选择</a></div>
+<a href="#c4s1">4.1 效用与边际效用</a>
+<a href="#c4s2">4.2 预算约束</a>
+<a href="#c4s3">4.3 消费者均衡</a>
+<a href="#c4s4">4.4 消费者剩余与两效应</a>
+<div class="ch"><a href="#ch5">第五章 生产与成本</a></div>
+<a href="#c5s1">5.1 生产函数与三大产量</a>
+<a href="#c5s2">5.2 短期成本全家族</a>
+<a href="#c5s3">5.3 长期成本与规模经济</a>
+<a href="#c5s4">5.4 停产与退出的分界线</a>
+<div class="ch"><a href="#ch6">第六章 完全竞争</a></div>
+<a href="#c6s1">6.1 完全竞争的市场特征</a>
+<a href="#c6s2">6.2 利润最大化：P = MC</a>
+<a href="#c6s3">6.3 短期均衡与供给曲线</a>
+<a href="#c6s4">6.4 长期均衡：零经济利润</a>
+<div class="ch"><a href="#ch7">第七章 垄断</a></div>
+<a href="#c7s1">7.1 垄断从哪里来</a>
+<a href="#c7s2">7.2 垄断定价四步法</a>
+<a href="#c7s3">7.3 垄断的福利损失</a>
+<a href="#c7s4">7.4 价格歧视</a>
+<a href="#c7s5">7.5 自然垄断与管制</a>
+<div class="ch"><a href="#ch8">第八章 垄断竞争与寡头</a></div>
+<a href="#c8s1">8.1 垄断竞争：差异化的世界</a>
+<a href="#c8s2">8.2 博弈论入门</a>
+<a href="#c8s3">8.3 囚徒困境与卡特尔</a>
+<a href="#c8s4">8.4 四种市场结构对比</a>
+<div class="ch"><a href="#ch9">第九章 要素市场与收入分配</a></div>
+<a href="#c9s1">9.1 派生需求与 MRP</a>
+<a href="#c9s2">9.2 四大要素的报酬</a>
+<a href="#c9s3">9.3 洛伦兹曲线与基尼系数</a>
+<a href="#c9s4">9.4 再分配：平等与效率</a>
+<div class="ch"><a href="#ch10">第十章 市场失灵与政府</a></div>
+<a href="#c10s1">10.1 外部性</a>
+<a href="#c10s2">10.2 公共品</a>
+<a href="#c10s3">10.3 信息不对称</a>
+<a href="#c10s4">10.4 政府的角色与边界</a>
+<div class="ch"><a href="#ch11">第十一章 宏观经济测度</a></div>
+<a href="#c11s1">11.1 GDP 与三种核算</a>
+<a href="#c11s2">11.2 名义、实际与平减指数</a>
+<a href="#c11s3">11.3 CPI 与通货膨胀</a>
+<a href="#c11s4">11.4 失业与自然率</a>
+<div class="ch"><a href="#ch12">第十二章 总需求、总供给与政策</a></div>
+<a href="#c12s1">12.1 总需求与乘数</a>
+<a href="#c12s2">12.2 AD–AS 模型</a>
+<a href="#c12s3">12.3 财政政策与挤出效应</a>
+<a href="#c12s4">12.4 货币政策三大工具</a>
+<a href="#c12s5">12.5 菲利普斯曲线</a>
+<div class="ch"><a href="#appA">附录A 大白话手册</a></div>
+<a href="#appA1">A.1 一句话本质速查表</a>
+<a href="#appA2">A.2 生活中的经济学案例</a>
+<div class="ch"><a href="#appB">附录B 防坑指南与口诀</a></div>
+<a href="#appB1">B.1 常见错误 TOP 12</a>
+<a href="#appB2">B.2 记忆口诀总表</a>
+<div class="ch"><a href="#appC">附录C 全书公式与图形速查</a></div>
+<div class="ch"><a href="#appD">附录D 术语中英对照表</a></div>
+<div class="ch"><a href="#appE">附录E 学习资源指南</a></div>
+</div>
+</nav>
+<main>
+<header class="banner">
+<h1>经济学 完整教程</h1>
+<p class="sub">从「稀缺与选择」到「宏观政策」，共 12 章 + 3 个附录，零基础循序渐进的自学教材</p>
+<p class="use"><b>如何使用本教程：</b>每章按「直觉引入 → 定义 → 核心公式/图形 → 例题（含完整解题步骤）→ 本章要点」组织。颜色约定：<b>蓝色</b>=定义，<b>紫色</b>=原理/定理，<b>绿色</b>=例题，<b>黄色</b>=易错提醒，<b>红色</b>=章节总结。每类框都有固定图标：<span style="white-space:nowrap">📘定义 · 🏛原理 · 🧪例题 · 👉大白话 · 🎯要点</span>，扫一眼图标就知道这块要不要精读。</p>
+<div style="margin-top:10px"><button class="qbtn" id="btnOpen">🔓 展开全部解答</button><button class="qbtn" id="btnClose">🙈 收起全部解答（自测模式）</button><span style="font-size:12.5px;opacity:.85;margin-left:6px">自测时点开前先自己写答案</span></div>
+</header>
+
+<div class="tip" style="margin-top:14px"><span class="lb">三步学习法（照做就能学会）</span><b>第 1 步 · 只看黄色</b>：每章开头读「大白话」框，用生活例子把直觉建立起来，不懂术语也能看懂。<b>第 2 步 · 蓝紫配对</b>：读📘定义问「它到底在定义什么」，读🏛原理问「为什么这条规则成立」——书里都给了背后的直觉，跟着问下去即可。<b>第 3 步 · 绿框动手</b>：例题先遮住「🔓 解」自己动笔写，再逐行对照步骤；卡住就回第 1 步重读大白话。<b>节奏</b>：一次学一节，学完一节看一眼🎯要点自测；卡壳超过 10 分钟就先标记跳过，读完下一节常会豁然开朗。</div>
+
+<h2 class="chapter" id="map" style="margin-top:34px">知识地图：经济学怎么串起来<small>先学什么、谁和谁关联、为什么这样安排、学完之后通向哪里——建议先读这一节再开始正文</small></h2>
+
+<h3 style="border:0;padding:0">① 全课程主线：一条「稀缺与协调」的线</h3>
+<p>12 章看起来话题分散，其实是 <b>三条主线 + 两个衔接</b>：</p>
+<ul>
+<li><b>主线一：市场如何运行（第1–4章）</b>——稀缺给出经济学的基本问题「选择」，市场用价格协调千百万人的选择：供求定方向（第2章）、弹性定幅度（第3章）、消费者理论给供求曲线补上微观地基（第4章）。这是全课程的「语言层」。</li>
+<li><b>主线二：厂商与市场结构（第5–8章）</b>——成本是厂商的「底牌」（第5章），市场结构决定底牌怎么打：完全竞争是有效率的基准（第6章），垄断是它的反面（第7章），现实中的垄断竞争与寡头用博弈论出场（第8章）。</li>
+<li><b>主线三：宏观运行与政策（第11–12章）</b>——先把 GDP、物价、失业测准（第11章），再看短期波动如何被财政与货币政策管理（第12章）。</li>
+<li><b>衔接一：要素市场（第9章）</b>——回答经济学三大问题中的「为谁生产」：工资、地租、利息、利润从哪来，贫富差距怎么衡量。</li>
+<li><b>衔接二：市场失灵（第10章）</b>——微观的「收官考」：市场何时失效、政府何时该出手，是从微观通向宏观与公共政策的桥。</li>
+</ul>
+<p>一句话总结主线关系：<b>稀缺 → 选择 → 价格协调（市场） → 厂商博弈（结构） → 政府纠偏（失灵） → 总量管理（宏观）</b>。全书反复出现的一个母题是「<b>均衡</b>」：市场均衡、消费者均衡、厂商均衡、宏观均衡——换的只是场景，思想是同一套。</p>
+
+<h3>② 各章先修表（学这一章之前需要什么）</h3>
+<table>
+<tr><th>章节</th><th>本书内先修</th><th>生活先修</th><th>为什么必须先学</th></tr>
+<tr><td>第1章 经济学思维</td><td>—</td><td>会算术即可</td><td>机会成本与边际思维是后面所有模型背后的「决策逻辑」</td></tr>
+<tr><td>第2章 供给与需求</td><td>第1章</td><td>买卖经验</td><td>供求图是全书的「通用画布」，此后每章都在它上面画</td></tr>
+<tr><td>第3章 弹性</td><td>第2章</td><td>百分比</td><td>税收、定价、政策效果全靠弹性定「幅度」</td></tr>
+<tr><td>第4章 消费者选择</td><td>第2章</td><td>—</td><td>需求曲线为什么向下倾斜，在这里给出微观解释</td></tr>
+<tr><td>第5章 生产与成本</td><td>第1章（边际思维）</td><td>—</td><td>成本曲线是第6–8章所有厂商决策的地基</td></tr>
+<tr><td>第6–8章 市场结构</td><td>第2、3、5章</td><td>—</td><td>三类市场共用「MR=MC」引擎，只换需求曲线的形状</td></tr>
+<tr><td>第9章 要素市场</td><td>第2、6章</td><td>工资常识</td><td>雇用规则 MRP=W 是产品市场规则的镜像</td></tr>
+<tr><td>第10章 市场失灵</td><td>第2、6章（有效基准）</td><td>新闻常识</td><td>「失灵」必须对照第6章的「有效基准」才有意义</td></tr>
+<tr><td>第11–12章 宏观</td><td>第1章；第11→12章链式依赖</td><td>新闻里的 GDP、通胀</td><td>先会测度才能谈政策；乘数/挤出沿用第2–3章的弹性直觉</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>横着读 = 学某章前该准备什么；竖着读 = 某块知识会「卡」住后面哪些章节。最关键的两条链：<b>第2章供求图</b>被 9 个章节约用；<b>第5章成本曲线</b>托起全部厂商理论——这两块务必练到「闭眼能画」。</div>
+
+<h3>③ 为什么课程这样安排（设计逻辑）</h3>
+<p><b>1. 为什么从「稀缺」讲起？</b>因为一切经济问题的根源是稀缺：资源有限、欲望无限 → 必须选择 → 选择有代价（机会成本）→ 代价催生权衡。第1章是「思维课」，它不给你公式，给你此后每一章共用的那副眼镜。</p>
+<p><b>2. 为什么供求排在弹性前面？</b>供求先回答「价格往哪边动」（方向），弹性再回答「动多少」（幅度）。先有方向感，幅度才有意义。</p>
+<p><b>3. 为什么消费者理论与厂商理论分开放？</b>市场的两条腿：需求来自消费者（第4章），供给来自厂商（第5章）。分开学透，第2章那张供求图才从「背下来」变成「推出来」。</p>
+<p><b>4. 为什么完全竞争先于垄断？</b>完全竞争是<b>效率的基准线</b>（P=MC、无谓损失为零）。先立基准，垄断的定价扭曲、市场失灵的损失，才有「对照物」。</p>
+<p><b>5. 为什么第10章是微观收官？</b>它把前九章攒下的工具（供求、剩余、成本、均衡）全部用一遍：外部性=供求曲线没算全社会、公共品=供给曲线缺失、信息不对称=需求曲线被扭曲。学它等于把微观总复习一遍。</p>
+<p><b>6. 为什么宏观放最后？</b>宏观指标由亿万个微观选择加总而来。有了第1–10章的底子，你会明白「总需求」里的 C、I 各是什么行为加出来的，政策分析就不是背结论，而是推结论。</p>
+
+<h3>④ 衍生地图：每章学完通向哪里</h3>
+<table>
+<tr><th>本章</th><th>延伸去向</th><th>怎么延伸</th></tr>
+<tr><td>供求与弹性</td><td>产业组织、国际贸易</td><td>关税/汇率分析=供求+弹性；税收归宿是财政学起点</td></tr>
+<tr><td>消费者/生产者理论</td><td>中级微观、行为经济学</td><td>无差异曲线/等产量线=本教程两章的进阶版；行为经济学修正「理性人」假设</td></tr>
+<tr><td>市场结构</td><td>反垄断、规制经济学</td><td>平台经济、并购审查=垄断分析的现代战场</td></tr>
+<tr><td>博弈论</td><td>信息经济学、机制设计</td><td>拍卖设计、合约理论都是博弈论的下游</td></tr>
+<tr><td>市场失灵</td><td>环境经济学、公共经济学</td><td>碳税=庇古税；社保设计=信息不对称+再分配</td></tr>
+<tr><td>宏观测度与政策</td><td>货币银行学、国际金融</td><td>央行利率决策=AD-AS+菲利普斯曲线；汇率危机=开放版宏观</td></tr>
+</table>
+<div class="tip"><span class="lb">能不能直接跳到后面？</span>一般<b>不行</b>——本书依赖是链式的。唯一例外：<b>第11章（宏观测度）</b>相对独立，可与第9、10章平行学习；但它必须先于第12章。其余请按顺序学。</div>
+
+<h3>⑤ 学习路径图（推荐顺序）</h3>
+<div class="flow">
+<span class="fnode hi">零基础<br><small>生活常识即可</small></span><span class="farr">→</span>
+<span class="fnode">第1章 思维</span><span class="farr">→</span>
+<span class="fnode">第2章 供求</span><span class="farr">→</span>
+<span class="fnode">第3章 弹性</span><span class="farr">→</span>
+<span class="fnode">第4章 消费者</span><span class="farr">→</span>
+<span class="fnode">第5章 成本</span><span class="farr">→</span>
+<span class="fnode">第6章 完全竞争</span><span class="farr">→</span>
+<span class="fnode">第7章 垄断</span><span class="farr">→</span>
+<span class="fnode">第8章 博弈</span><span class="farr">→</span>
+<span class="fnode">第9章 分配</span><span class="farr">→</span>
+<span class="fnode">第10章 失灵</span><span class="farr">→</span>
+<span class="fnode">第11章 测度</span><span class="farr">→</span>
+<span class="fnode last">第12章 政策</span>
+</div>
+<p>配套节奏建议：第1–3章是「黄金三章」，第2章供求图全书复用率最高，值得最慢的速度；第6、7、12章各有全书最重要的三个图形（完全竞争均衡、垄断 DWL、AD-AS），例题务必亲手画一遍再进入下一章。<b>例题的思路比记住答案重要得多</b>。卡壳时与考前：看 <a href="#appA">附录A 大白话手册</a>找直觉、用 <a href="#appB">附录B 防坑指南</a>自查、靠 <a href="#appC">附录C 公式速查表</a>临考抱佛脚。</p>
+
+<h2 class="chapter" id="ch1">第一章　经济学思维：稀缺与选择<small>全课程的「思维地基」：不背公式，只换一副看世界的眼镜</small></h2>
+<p>经济学的所有模型都长在一条逻辑链上：<b>资源稀缺 → 必须选择 → 选择有代价</b>。这一章不引入任何复杂工具，但此后每一章的每一个图形、每一次计算，背后都是本章的三个观念：<b>机会成本、边际思维、均衡取舍</b>。概念题看着送分，但「机会成本算什么」「沉没成本为什么不该管」这些辨析一旦含糊，后面厂商决策、政策评价全会跑偏——请把这一章当「内功心法」学。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：零门槛——会加减乘除、看得懂坐标图（横轴数量、纵轴价格/产量）即可，无需任何经济学基础，这是全课程起点。<b>为什么排第一</b>：此后每一章的每个图形、每次计算都长在「稀缺 → 选择 → 边际」这条逻辑链上；机会成本与边际思维一旦含糊，后面的厂商决策、政策评价全会跑偏。<b>支撑后续</b>：机会成本 → 第9章要素收入（工资的机会成本观）；边际思维 → 第6–8章全部决策规则（MR = MC）；PPF → 第12章长期增长的来源。</div>
+<div class="tip"><span class="lb">大白话</span><b>经济学 =研究「怎么把有限的东西用到最好」的学问。</b>机会成本是「为了做这件事，你放手的第二好的那件事值多少」——读大学的真正成本不只是学费，还有这四年本来能挣的工资。边际思维是「再多吃一个/再多做一件，划算吗」——决策看的是<b>最后一单位</b>，不是平均值。别把沉没成本当机会成本：已花的钱泼出去的水，不该影响下一步怎么走。</div>
+
+<section id="c1s1">
+<h3>1.1　稀缺、选择与机会成本</h3>
+<div class="def"><span class="lb">定义</span><b>稀缺性（Scarcity）</b>：相对于人的<b>欲望</b>而言，资源（时间、钱、土地、劳动、注意力）总是有限的。稀缺不是「绝对匮乏」—— billionaire 的时间依然稀缺。经济学研究的就是：社会与个人如何<b>在稀缺条件下做出选择</b>，以及这些选择如何相互影响。</div>
+<p>正因为稀缺，「选择」必然伴随放弃。给放弃的代价起个名字：</p>
+<div class="def"><span class="lb">定义</span><b>机会成本（Opportunity Cost）</b>：为获得某物而放弃的<b>次优替代选择</b>的价值。三个要点：① 只算<b>次优</b>那一个，不是所有被放弃选项之和；② 用<b>价值</b>衡量，不只看钞票；③ <b>沉没成本不是机会成本</b>——已经花掉、收不回的钱不因当前选择而变化。</div>
+<div class="thm"><span class="lb">原理</span><b>理性人假设</b>：经济学假设人在约束下追求目标（效用/利润）最大化。这不要求人永远「正确」或「无私」，只要求其行为<b>系统地对激励作出反应</b>——激励变了，行为跟着变。这句话是后面所有「政策改变行为」分析的种子。</div>
+<div class="ex"><span class="lb">例1</span>读大学四年的机会成本：学费+书本费每年 2 万，生活费每年 4 万；若不上大学，四年工作可挣 20 万（假设未来工资不受影响）。求读大学的机会成本。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+<b>第一步</b>：直接成本中，只有「因上大学而额外花的钱」才算——学费与书本费 2×4 = 8 万是；<b>生活费不算</b>（不上学也要吃饭穿衣，不因选择而变化）。<br>
+<b>第二步</b>：放弃的收入 = 次优替代（直接工作）的价值 = 20 万。<br>
+<b>第三步</b>：机会成本 = 8 + 20 = <b>28 万元</b>。<br>
+<b>易错点</b>：把 4×4=16 万生活费算进去（✗，属两类情形都要花的不变支出）；把「学位带来的未来加薪」漏掉（若考虑长期，未来收益会抵减机会成本——这正是教育的投资逻辑）。</details></div>
+</section>
+
+<section id="c1s2">
+<h3>1.2　边际思维：经济学的决策方式</h3>
+<div class="def"><span class="lb">定义</span><b>边际（Marginal）</b>：「再增加一单位」的增量。边际收益（MB）= 多做一单位得到的额外好处；边际成本（MC）= 多做一单位付出的额外代价。<b>平均量</b>回答「整体上合算吗」，<b>边际量</b>回答「下一步该不该继续」。</div>
+<div class="thm"><span class="lb">原理</span><b>边际决策规则</b>：只要 <b>MB ≥ MC</b>，这一单位就该做；在 MB = MC 处，决策达到最优。整个厂商理论（第6–8章）就是把这句话写成 <b>MR = MC</b>；雇用决策（第9章）写成 <b>MRP = W</b>——同一个思想换了三身衣服。</div>
+<div class="ex"><span class="lb">例2</span>航班剩余 3 个空座，重飞成本固定。一位乘客只愿付 300 元，单个乘客的边际服务成本（餐食+燃油分摊）约 50 元。该不该卖给他？平均每个座位成本高达 800 元。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+按<b>平均</b>成本 800 元看：300 &lt; 800，似乎亏本。<br>
+按<b>边际</b>看：这一座的 MC ≈ 50，MB = 300 &gt; 50 → <b>该卖</b>。平均成本（含飞机折旧、机组工资等<b>已定</b>的固定成本分摊）不因多载一人而变，与本次决策无关。<br>
+结论：理性决策看<b>边际</b>，不看平均——「沉没的固定成本」骗不倒懂边际的人。航空超售赔付、淡季票价跳水，全是这套逻辑。</details></div>
+</section>
+
+<section id="c1s3">
+<h3>1.3　实证与规范：经济学说理的分寸</h3>
+<div class="def"><span class="lb">定义</span><b>实证陈述</b>：描述世界「是什么/会怎样」，<b>可以用事实检验</b>真伪（如「提高最低工资会减少低技能岗位」）。<b>规范陈述</b>：主张世界「应该怎样」，含价值判断，<b>无法用数据证伪</b>（如「政府应该提高最低工资」）。</div>
+<p>区分二者的意义：经济学家的专业优势在实证——预测政策后果；但「后果好不好」是价值观问题，专家与常人一样只有一票。读新闻、写论述时，先问自己：这句话是<b>可检验的预测</b>，还是<b>不可检验的主张</b>？</p>
+<div class="ex"><span class="lb">例3</span>判断实证/规范：①「提高烟草税使青少年吸烟率下降」②「为了公共健康，烟草税应该再提高」③「通胀在 2023 年达到 5%」④「5% 的通胀对社会不可接受」。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+① 实证：给出可检验的因果预测。② 规范：「应该」+ 价值目标。<br>
+③ 实证：纯事实陈述。④ 规范：「不可接受」是价值标准，无客观门槛。<br>
+<b>信号词口诀</b>：出现「应该、必须、好/坏、公平、不能接受」→ 规范；给出可验证数字与因果 → 实证。</details></div>
+</section>
+
+<section id="c1s4">
+<h3>1.4　生产可能边界与经济循环</h3>
+<div class="def"><span class="lb">定义</span><b>生产可能边界（PPF）</b>：在现有资源与技术下，两种产品<b>最大</b>产出组合的轨迹。边界上的点 = <b>有效率</b>（多产一种必减另一种）；边界内的点 = 可行但无效率（存在闲置/失业）；边界外的点 = 当前资源技术下达不到。</div>
+<div class="f">PPF 的两个性质：① <b>向下倾斜</b>——资源有限，此消彼长（机会成本为正）；<br>② <b>凹向原点</b>——机会成本递增：每多产一单位大炮，放弃的黄油越来越多（要素越转越「不合手」，边际收益递减）。</div>
+<div class="thm"><span class="lb">原理</span><b>增长的唯一来源</b>：PPF 向外移动只有两条路——<b>要素增加</b>（劳动、资本积累）或<b>技术进步</b>。「在边界上滑动」（调整两种产品的比例）不叫增长，只是结构调整。</div>
+
+<div class="fig">
+<svg viewBox="0 0 360 280" role="img" aria-label="生产可能边界">
+  <line class="ax" x1="42" y1="242" x2="336" y2="242"/>
+  <line class="ax" x1="42" y1="242" x2="42" y2="18"/>
+  <text class="sub2" x="322" y="258">黄油</text>
+  <text class="sub2" x="14" y="26">大炮</text>
+  <path class="cur" d="M 62 40 Q 112 192 302 226" stroke="#2e86c1"/>
+  <text class="lbl" x="150" y="120">PPF（边界）</text>
+  <circle cx="108" cy="127" r="4.5" fill="#2e86c1"/>
+  <text class="sub2" x="118" y="122">A 有效</text>
+  <circle cx="150" cy="185" r="4.5" fill="#c99a2e"/>
+  <text class="sub2" x="160" y="192">B 有闲置</text>
+  <path class="cur" d="M 78 24 Q 126 172 318 214" stroke="#9db9d4" stroke-dasharray="5 5" stroke-width="1.6"/>
+  <text class="sub2" x="200" y="60">边界外移 = 增长</text>
+  <text class="sub2" x="66" y="252">多产黄油，就要少产大炮 → 曲线向下倾斜</text>
+</svg>
+<p class="cap"><b>图 1-1　生产可能边界</b>：曲线<b>凹</b>是因为机会成本递增——越往后转产，放弃得越多。</p>
+</div>
+<div class="def"><span class="lb">定义</span><b>经济循环流</b>：家庭与厂商在两个市场上互动——<b>产品市场</b>（家庭购买、厂商出售）与<b>要素市场</b>（家庭供给劳动/土地/资本、厂商购买），货币沿反方向环流。这张图是第11章 GDP 三种核算方法（支出/收入/生产法）的骨架：同一笔环流，三个观察面。</div>
+<div class="ex"><span class="lb">例4</span>判断：① 失业率上升使经济位于 PPF 内部；② 边界上从 A 点移到 B 点不涉及机会成本；③ 技术进步只使黄油轴截距外移。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+① <b>对</b>：劳动闲置 → 现有资源未用满 → 点在边界内。<br>
+② <b>错</b>：边界上多产一种必减另一种，机会成本恰是「放弃的那部分」；点在<b>内部</b>移动才可能两样同增（无需取舍）。<br>
+③ <b>对</b>（若技术只进步在黄油产业）：黄油轴截距外推、大炮轴不动，边界呈<b>非对称外移</b>——这正是「技术偏科」的图形表达。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 稀缺是经济学的出发点：资源有限、欲望无限 → 一切问题都是选择问题。<br>
+② 机会成本 = 放弃的<b>次优</b>替代的价值；生活费类「不变支出」与沉没成本都不算。<br>
+③ 决策看边际不看平均：MB ≥ MC 就继续，最优在 MB = MC。<br>
+④ 实证可检验（是什么），规范是主张（应该怎样）；信号词是「应该/好/坏」。<br>
+⑤ PPF：曲上=有效取舍、曲内=可双增、曲外=不可达；增长=要素增加或技术进步使边界外移。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）小王辞职读研两年，学费共 6 万，原年薪 12 万，读研期间兼职挣 4 万。读研两年的机会成本是多少？</li>
+<li>「政府应该提高最低工资」属于？A. 实证陈述　B. 规范陈述　C. 两者都是　D. 两者都不是</li>
+<li>正确的边际决策规则是？A. 平均收益 &gt; 平均成本就做　B. 下一单位边际收益 ≥ 边际成本就做　C. 总收益 &gt; 总成本就做　D. 看平均收益</li>
+<li>PPF 曲内的点表示？A. 最有效率　B. 不可达　C. 资源闲置，两种产品可同时增加　D. 发生了经济增长</li>
+<li>PPF 向下倾斜的根本原因？A. 技术有限　B. 稀缺：多产一种必少产另一种　C. 偏好固定　D. 存在税收</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① 26 万：直接成本 6 + 放弃收入 (12×2 − 4) = 20；兼职收入是「读研期间的成本抵减」，不是放弃的收入。② <b>B</b>：「应该」是价值判断，无法用数据证伪。③ <b>B</b>：决策只看「下一单位」，平均量是后视镜。④ <b>C</b>：曲内 = 有闲置（如失业），无需取舍就能双增。⑤ <b>B</b>：稀缺是根源——资源总量固定，此消彼长。</details></div>
+
+<h2 class="chapter" id="ch2">第二章　供给与需求<small>全书通用画布：一张图协调千百万陌生人</small></h2>
+<p>没有任何人统一指挥，超市货架总是差不多满的，鸡蛋涨价会自己回落——市场用<b>价格</b>协调了千百万互不相识的买卖者。供求模型回答三个问题：买方怎么行为（需求）、卖方怎么行为（供给）、两股力量把价格推向哪里（均衡）。此后每一章几乎都要在这张图上作画，务必把「曲线什么时候动、怎么动」练成本能。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1章（机会成本、边际思维）+ 日常买卖生活经验，无计算门槛。<b>为什么排第二</b>：供求图是全微观经济的「通用画布」——弹性、市场结构、市场失灵，甚至宏观的总供求，都在这张图上作画，所以它是全书复用率最高的一章。<b>支撑后续</b>：均衡框架 → 本章税收归宿、第3章弹性、第7章垄断对照、第10章外部性；供求思维 → 第11–12章总供给总需求（把整个市场加总）。</div>
+
+<div class="tip"><span class="lb">大白话</span><b>需求曲线</b>是「价格牌越贵，买的人越少」的排序表；<b>供给曲线</b>是「价格越香，卖家越愿意多上货」的排序表。两表交叉的那一点就是<b>成交的常态</b>：高了卖不掉就降价，低了抢不到就涨价——市场像一台自动恒温器。判卷最爱的陷阱是「量变 vs 线移」：自己商品<b>价格</b>变了，是在曲线上滑动；<b>别的东西</b>（收入、成本、技术…）变了，整条曲线搬家。</div>
+
+<section id="c2s1">
+<h3>2.1　需求：买方的行为规律</h3>
+<div class="def"><span class="lb">定义</span><b>需求量（Quantity Demanded）</b>：给定价格下，买方<b>愿意且能够</b>购买的数量。<b>需求曲线/需求表</b>：其他条件不变时，需求量与价格的<b>全部</b>对应关系。整条曲线叫「需求」，曲线上的一个点叫「需求量」。</div>
+<div class="thm"><span class="lb">原理</span><b>需求定律（Law of Demand）</b>：其他条件不变，价格上升 → 需求量下降。需求曲线向右下方倾斜。背后两股力量：① <b>替代效应</b>——这东西贵了，转买替代品；② <b>收入效应</b>——购买力被动缩水，整体少买。</div>
+<p>让<b>整条需求曲线</b>移动的因素（口诀「收相关偏预数」）：<b>收</b>入（正常品右移、劣等品左移）；<b>相</b>关品价格（替代品涨价→右移；互补品涨价→左移）；<b>偏</b>好；<b>预</b>期（预期涨价→现在抢购）；买者<b>数</b>量。</p>
+</section>
+
+<section id="c2s2">
+<h3>2.2　供给：卖方的行为规律</h3>
+<div class="def"><span class="lb">定义</span><b>供给量（Quantity Supplied）</b>：给定价格下，卖方愿意且能够出售的数量。<b>供给曲线</b>：价格与供给量的全部对应关系，向右上方倾斜。</div>
+<div class="thm"><span class="lb">原理</span><b>供给定律（Law of Supply）</b>：其他条件不变，价格上升 → 供给量上升。逻辑：多卖一单位要多付边际成本（第5章会展开），价格必须高到能覆盖「最难生产的那一单位」，卖家才肯多上货。</div>
+<p>让<b>整条供给曲线</b>移动的因素：投入品价格（成本↑→左移）；<b>技术</b>（进步→右移）；<b>预</b>期；卖者数量；政府政策（税收左移、补贴右移）。</p>
+</section>
+
+<section id="c2s3">
+<h3>2.3　市场均衡与价格的作用</h3>
+<div class="def"><span class="lb">定义</span><b>市场均衡（Equilibrium）</b>：需求量 = 供给量（Qd = Qs）时的价格与数量，记为 P* 与 Q*。此时既无过剩也无短缺，价格没有变动的内在压力。</div>
+<div class="f">均衡条件：Q<sub>d</sub>(P*) = Q<sub>s</sub>(P*)<br>过剩（surplus）：P &gt; P* 时 Q<sub>s</sub> &gt; Q<sub>d</sub> → 存货积压 → 价格下跌<br>短缺（shortage）：P &lt; P* 时 Q<sub>d</sub> &gt; Q<sub>s</sub> → 排队抢购 → 价格上涨</div>
+<div class="thm"><span class="lb">原理</span><b>看不见的手</b>：价格的自由升降自动把市场推回均衡。价格不只是标签，而是<b>信息与激励的载体</b>——短缺时涨价同时提示买方少买、卖方多产，一石二鸟。</div>
+
+<div class="fig">
+<svg viewBox="0 0 360 280" role="img" aria-label="供求均衡图">
+  <line class="ax" x1="42" y1="242" x2="336" y2="242"/>
+  <line class="ax" x1="42" y1="242" x2="42" y2="18"/>
+  <text class="sub2" x="322" y="258">数量</text>
+  <text class="sub2" x="14" y="26">价格</text>
+  <line class="cur" x1="60" y1="40" x2="320" y2="220" stroke="#c0392b"/>
+  <text class="lbl" x="288" y="212" fill="#c0392b">D 需求</text>
+  <line class="cur" x1="60" y1="220" x2="320" y2="40" stroke="#2e9e5b"/>
+  <text class="lbl" x="292" y="52" fill="#2e9e5b">S 供给</text>
+  <line x1="42" y1="130" x2="190" y2="130" stroke="#6a7480" stroke-dasharray="4 4"/>
+  <line x1="190" y1="130" x2="190" y2="242" stroke="#6a7480" stroke-dasharray="4 4"/>
+  <circle cx="190" cy="130" r="5" fill="#2e86c1"/>
+  <text class="lbl" x="196" y="124">均衡</text>
+  <text class="lbl" x="18" y="128">P*</text>
+  <text class="lbl" x="184" y="258">Q*</text>
+  <text class="sub2" x="66" y="70">价格高于 P*：过剩 → 降价</text>
+  <text class="sub2" x="150" y="176">价格低于 P*：短缺 → 涨价</text>
+</svg>
+<p class="cap"><b>图 2-1　供求均衡</b>：两线交点即「家」——价格永远被一股力量往交点推。</p>
+</div>
+<div class="ex"><span class="lb">例1</span>某小城鸡蛋市场：Q<sub>d</sub> = 30 − 2P，Q<sub>s</sub> = 3P（单位：万枚/周）。求均衡价格与数量；若市价被定在 7，市场出现什么状况？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+<b>均衡</b>：30 − 2P = 3P → 30 = 5P → P* = <b>6</b>；代回 Q* = 3×6 = <b>18 万枚</b>。<br>
+<b>P = 7 时</b>：Q<sub>d</sub> = 30−14 = 16，Q<sub>s</sub> = 21 → 过剩 = 21−16 = <b>5 万枚</b>（积压），价格有向下压力，自动向 6 回落。<br>
+<b>验证习惯</b>：解出的 P*、Q* 必须代回两条曲线各验一次——这是所有计算题的通用质检。</details></div>
+</section>
+
+<section id="c2s4">
+<h3>2.4　移动 vs 滑动（最易错点）</h3>
+<div class="tip"><span class="lb">核心辨析</span><b>商品自身价格变化 → 沿本曲线滑动</b>（只有「需求量/供给量」变）；<b>其他任何因素变化 → 整条曲线移动</b>（「需求/供给」变了）。术语红线：收入增加使「<b>需求</b>」增加（线移），价格下降使「<b>需求量</b>」增加（滑动）。一字之差，选择题直接定生死。</div>
+<div class="f">分析任何市场事件的标准四步：<br>① 事件影响买方还是卖方？→ 定需求曲线还是供给曲线<br>② 哪个方向？→ 左移（减少）还是右移（增加）<br>③ 新旧均衡对比 → P* 与 Q* 各怎么变<br>④ 术语核对：写清「需求增加」还是「需求量增加」</div>
+<div class="ex"><span class="lb">例2</span>「寒冬使羽绒服价格上涨」与「收入普遍提高使羽绒服价格上涨」——两个「上涨」的机制一样吗？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+不一样。<br>
+<b>寒冬</b>（偏好/季节因素）→ <b>需求右移</b>：每一价位想买的人都更多 → 沿供给曲线上滑 → P↑、Q↑。<br>
+<b>收入提高</b>：若羽绒服是正常品，同样是<b>需求右移</b>；但若问的是「羽绒服涨价导致销量减少」，那是<b>沿需求曲线滑动</b>。<br>
+判断次序永远是：先找「谁动了」（需求线/供给线/都不是），再读「怎么动」，最后才谈价格与数量的方向。</details></div>
+</section>
+
+<section id="c2s5">
+<h3>2.5　价格管制与税收归宿</h3>
+<div class="def"><span class="lb">定义</span><b>价格上限（价格天花板）</b>：法定最高价。只有定在均衡价<b>之下</b>才有效 → 短缺（排队、黑市、质量下降）。<b>价格下限（地板）</b>：法定最低价，定在均衡价<b>之上</b>才有效 → 过剩（最低工资与失业之辩）。</div>
+<div class="thm"><span class="lb">原理</span><b>税收归宿与弹性</b>：对商品征税，无论法律上向谁征收，<b>经济负担都由弹性低（更「逃不掉」）的一方承担更多</b>。极端情形：需求完全无弹性 → 消费者全担；供给完全无弹性 → 生产者全担。法定归宿 ≠ 经济归宿，这是管制与税收分析中最漂亮的结论。</div>
+<div class="ex"><span class="lb">例3</span>接例1（均衡 P=6, Q=18）。政府向卖方每枚征税 2 元（弹性假设：供给曲线斜率不变、需求不变，简化为卖方每收 P 只留 P−2）。求新均衡与买卖双方各担多少税。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+征税后卖方的要求价被抬高 2 元 → 新供给（含税）Q<sub>s</sub>′ = 3(P−2)。<br>
+均衡：30 − 2P = 3(P−2) → 30 − 2P = 3P − 6 → 36 = 5P → P*′ = <b>7.2</b>，Q*′ = 30 − 14.4 = <b>15.6 万枚</b>。<br>
+<b>分担</b>：消费者支付 7.2（比原 6 多担 <b>1.2</b>）；生产者实收 7.2−2 = 5.2（比原 6 少收 <b>0.8</b>）。政府每枚收 2 = 1.2 + 0.8 ✓。<br>
+结论：交易量缩至 15.6，税负双方各担一部分——<b>谁更缺弹性谁多担</b>（本例需求方多担，因为这里供给弹性相对更大）。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 需求定律/供给定律：自身价格 → 沿线滑动；需求右下倾、供给右上倾。<br>
+② 线移因素口诀：需求「收相偏预数」；供给「成本技术预期税收卖家数」。<br>
+③ 均衡 = Q<sub>d</sub> = Q<sub>s</sub>；过剩 → 降价，短缺 → 涨价；价格是信息+激励。<br>
+④ 价格上限（低于均衡）→ 短缺；价格下限（高于均衡）→ 过剩；定错一侧=无效管制。<br>
+⑤ 税收归宿：法定归宿无关紧要，<b>弹性小者多担</b>。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）Q<sub>d</sub> = 50 − P，Q<sub>s</sub> = 2P − 10。求均衡价格与数量；若政府定价格下限 P = 25，过剩多少？</li>
+<li>「居民收入普遍提高，羽绒服需求增加」描述的是？A. 沿需求曲线滑动　B. 需求曲线右移　C. 供给曲线右移　D. 需求量增加</li>
+<li>Q<sub>d</sub> = 50 − 2P，Q<sub>s</sub> = 3P − 5，均衡价格是？A. 8　B. 11　C. 15　D. 25</li>
+<li>价格上限定在均衡价<b>之下</b>，会导致？A. 过剩　B. 短缺　C. 无影响　D. 供给左移</li>
+<li>需求比供给更缺乏弹性时，征税的经济负担？A. 生产者多担　B. 消费者多担　C. 平均分担　D. 由政府承担</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① P* = 20，Q* = 30；下限 25 &gt; 20 有效：Q<sub>d</sub> = 25，Q<sub>s</sub> = 40 → 过剩 <b>15</b>。② <b>B</b>：收入是外因 → 整条线移动，不是「需求量」。③ <b>B</b>：50 − 2P = 3P − 5 → 55 = 5P → P = 11。④ <b>B</b>：上限卡住价格 → 想买的多、愿卖的少 → 短缺（排队/黑市）。⑤ <b>B</b>：「弹性的逃，刚性的扛」——消费者更逃不掉就多担。</details></div>
+
+<h2 class="chapter" id="ch3">第三章　弹性<small>供求模型告诉你方向，弹性告诉你幅度</small></h2>
+<p>第2章能回答「涨价销量会降」，但回答不了「降多少」——降价 10% 销量涨 3% 和涨 30%，是完全不同的生意。弹性把「反应程度」变成一个可计算的数字，它决定：降价能不能多赚钱、税谁来担、丰收了农民为什么反而哭。这一章计算密集，但套路只有一套：<b>两个百分比相除</b>。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（会画供求、会求均衡）；会算百分比。<b>为什么排第三</b>：供求告诉你「价格往哪走」，弹性告诉你「走多远」——先有方向、再测幅度，顺序颠倒就会把 3% 和 30% 当成一回事。<b>支撑后续</b>：税收归宿（本章）→ 现实中「税该压在哪种商品上」的设计；弹性 → 第7章勒纳指数与价格歧视（P = MC×E/(E−1)）、垄断者定价的底气。</div>
+
+<div class="tip"><span class="lb">大白话</span><b>弹性 = 敏感度。</b>盐涨价你还是照买（不敏感=缺乏弹性），某网红奶茶涨价你就换别家（很敏感=富有弹性）。商家口中的「薄利多销」只在需求富有弹性时成立；农民「丰收悖论」则是需求缺乏弹性时产量大增、价格暴跌、总收入反降。记住一个直觉：<b>越刚需、越没替代品，弹性越小</b>。</div>
+
+<section id="c3s1">
+<h3>3.1　需求价格弹性</h3>
+<div class="def"><span class="lb">定义</span><b>需求价格弹性</b>：需求量对价格变化的敏感程度，取绝对值比较大小。<span class="f">E<sub>d</sub> = | %ΔQ<sub>d</sub> / %ΔP |　（两点间常用<b>中点公式</b>）<br>中点公式：E<sub>d</sub> = <span class="frac"><span>ΔQ/(Q₁+Q₂)</span><span>ΔP/(P₁+P₂)</span></span>（分子分母各除以两点的平均量/平均价）</span></div>
+<p>五档弹性：E<sub>d</sub> = 0 <b>完全无弹性</b>（救命药）；0 &lt; E<sub>d</sub> &lt; 1 <b>缺乏弹性</b>（米面油盐）；E<sub>d</sub> = 1 <b>单位弹性</b>；E<sub>d</sub> &gt; 1 <b>富有弹性</b>（外出就餐、某品牌奶茶）；E<sub>d</sub> → ∞ <b>完全弹性</b>（完全竞争市场上的单个农户）。</p>
+<div class="ex"><span class="lb">例1</span>某商品价格从 10 元降到 8 元，销量从 40 件升到 60 件。用中点公式求弹性，并判断降价是否划算。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+%ΔQ = (60−40)/[(60+40)/2] = 20/50 = <b>40%</b>；%ΔP = (8−10)/[(8+10)/2] = −2/9 ≈ <b>−22.2%</b>。<br>
+E<sub>d</sub> = 40% / 22.2% ≈ <b>1.8 &gt; 1</b>（富有弹性）。<br>
+验算收益：TR₁ = 10×40 = 400，TR₂ = 8×60 = 480 → <b>降价反而多赚 80</b>，与「富有弹性降价增收」一致 ✓。<br>
+<b>为什么用中点公式</b>：普通百分比以起点为基，从 10→8 是 −20%、从 8→10 是 +25%，方向不同结果不同；中点公式消除方向性，两点间答案唯一。</details></div>
+</section>
+
+<section id="c3s2">
+<h3>3.2　弹性的决定因素与总收益</h3>
+<div class="thm"><span class="lb">原理</span><b>弹性四大决定因素</b>：① <b>替代品多寡</b>（越多越有弹性——品牌可乐 vs 水）；② <b>必需 vs 奢侈</b>（必需品缺乏弹性）；③ <b>支出占比</b>（占预算越大越敏感：买车的价格弹性远大于买牙签）；④ <b>时间长短</b>（时间越长越有弹性——油价涨了，短期忍，长期换电车/搬近公司）。</div>
+<div class="thm"><span class="lb">原理</span><b>弹性—总收益法则（TR = P×Q）</b>：<span class="f">|E<sub>d</sub>| &gt; 1（富有弹性）：降价 → TR↑，提价 → TR↓<br>|E<sub>d</sub>| &lt; 1（缺乏弹性）：提价 → TR↑，降价 → TR↓<br>|E<sub>d</sub>| = 1：TR 达到最大，价格变动不改变 TR</span></div>
+<div class="ex"><span class="lb">例2</span>地铁票价从 4 元降到 2 元，日客流从 100 万升到 130 万。该降价决策对地铁公司收入意味着什么？若长途通勤者对票价几乎不敏感（E<sub>d</sub> = 0.2），公司该对「刚需线路」如何定价？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+E<sub>d</sub>（中点）= 30% / [(2/6)=33.3%] ≈ <b>0.9 &lt; 1</b>（缺乏弹性）。<br>
+TR₁ = 4×100 = 400 万；TR₂ = 2×130 = 260 万 → <b>收入大降</b>。票价下降 33% 只换来客流 +30%，量增补不上价降。<br>
+对 E<sub>d</sub> = 0.2 的刚需线路：提价 10% 仅流失约 2% 客流 → <b>提价增收</b>。这正是「刚需线路敢涨价、竞争线路靠打折」的底层逻辑；也是公用事业定价常受管制的理由——缺乏弹性意味着定价权近乎「印钞机」，需防滥用。</details></div>
+<div class="tip"><span class="lb">易错</span>「丰收悖论」：农产品需求缺乏弹性 → 丰收使供给右移 → 价格大跌（跌幅远超产量增幅）→ 农民<b>总收入反而下降</b>。同理，石油减产能让出口国收入上升（OPEC 的逻辑），前提也是需求缺乏弹性。</div>
+</section>
+
+<section id="c3s3">
+<h3>3.3　供给弹性</h3>
+<div class="def"><span class="lb">定义</span><b>供给价格弹性</b>：E<sub>s</sub> = %ΔQ<sub>s</sub> / %ΔP。取决于产能调整的灵活性：闲置产能多、库存易存 → 弹性大；需要长周期建设（住房、矿产）→ 短期弹性很小。</div>
+<div class="thm"><span class="lb">原理</span><b>时间与供给弹性</b>：供给弹性<b>短期 &lt; 长期</b>。涨价瞬间只能多加班（弹性小）→ 几个月可投产新线（弹性中）→ 数年可建厂进入（弹性大）。住房「短期难缓解、长期看供给」的争论正是此原理。</div>
+</section>
+
+<section id="c3s4">
+<h3>3.4　交叉弹性与收入弹性</h3>
+<div class="def"><span class="lb">定义</span><b>交叉价格弹性</b> = %ΔQ<sub>A</sub> / %ΔP<sub>B</sub>：<b>&gt;0 替代品</b>（可口 vs 百事），<b>&lt;0 互补品</b>（汽油 vs 油车），≈0 无关。<br><b>收入弹性</b> = %ΔQ / %ΔM：<b>&gt;0 正常品</b>（其中 &gt;1 为高档品），<b>&lt;0 劣等品</b>（收入涨了反少买，如泡面、公交）。</div>
+<div class="ex"><span class="lb">例3</span>① 汽油涨价 10%，油车销量降 6%，求交叉弹性并判关系；② 某商品收入弹性为 −0.5，收入增长 20% 后其销量怎么变？它是什么品？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+① E<sub>AB</sub> = −6%/10% = <b>−0.6 &lt; 0</b> → 油车与汽油是<b>互补品</b>（用车成本上升，买车意愿下降）。电动车与汽油价则为<b>正</b>交叉弹性（替代品）——油价上涨利好电车。<br>
+② ΔQ% = −0.5 × 20% = <b>−10%</b>：收入增加反而少买 → <b>劣等品</b>（消费升级替代）。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 弹性 = %ΔQ / %ΔP，区间计算用中点公式；只比绝对值，符号另有含义。<br>
+② 四大决定因素：替代品、必需/奢侈、支出占比、时间。<br>
+③ TR 法则：富弹降价增收、缺弹提价增收、单位弹性 TR 最大化。<br>
+④ 供给弹性短期小于长期；农产品、能源是「丰收悖论」「减产提价」的高发区。<br>
+⑤ 交叉弹性符号判替代/互补；收入弹性符号判正常/劣等，&gt;1 高档品。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）价格从 20 升到 30（中点 25），需求量从 60 降到 40（中点 50）。用中点公式求 E<sub>d</sub>；这次提价对总收益是对是错？</li>
+<li>下列需求弹性最大的是？A. 胰岛素　B. 食盐　C. 某品牌奶茶　D. 电力</li>
+<li>E<sub>d</sub> &gt; 1 时，商家降价，总收益？A. 下降　B. 增加　C. 不变　D. 无法判断</li>
+<li>A 涨价使 B 的需求量减少，A 与 B 是？A. 替代品　B. 互补品　C. 无关品　D. 劣等品</li>
+<li>供给弹性短期一般小于长期，因为？A. 消费者适应　B. 产能扩张需要时间　C. 收入变化　D. 偏好变化</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① %ΔQ = −20/50 = −40%，%ΔP = 10/25 = 40% → E<sub>d</sub> = <b>1.0</b>（单位弹性）；TR₁ = 1200 = TR₂ → 收入<b>不变</b>，恰在 TR 最大的价格附近。② <b>C</b>：有无数替代、非必需、可等待。③ <b>B</b>：「富弹降价收多」——量增比例盖过价降比例。④ <b>B</b>：交叉弹性 &lt; 0 → 互补（汽油与油车）。⑤ <b>B</b>：短期只能加班/用闲置产能，长期可建厂进入——时间给足，供给才跟得上。</details></div>
+
+<h2 class="chapter" id="ch4">第四章　消费者选择<small>需求曲线从哪来：预算约束下的效用最大化</small></h2>
+<p>第2章把需求曲线当成了「给定的规律」，本章补上它的微观地基：消费者在<b>钱有限</b>的约束下追求<b>满足最大</b>，均衡条件只有一句——<b>花在每种商品上的每一元钱，买到的边际效用相等</b>。由此还能推出需求定律的完整机制（替代效应+收入效应）与「消费者剩余」这把福利分析的尺子。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（需求曲线）+ 日常消费经验；会解简单方程。<b>为什么排第四</b>：第2章把需求曲线当成「给定的规律」，本章回答它<b>从哪来</b>——从「钱有限、想满足最大化」推出需求定律。学过这一章，需求曲线就不再是记忆物，而是可推导的结论。<b>支撑后续</b>：消费者剩余 → 第6–7章福利分析的通用尺子（DWL 的来源）；替代/收入效应 → 吉芬品的机制、价格管制的效果评估。</div>
+
+<div class="tip"><span class="lb">大白话</span>你兜里有 100 元，面前是奶茶和书。怎么花最值？经济学答案：把每一元钱都花在「最解渴/最解馋」的地方——当<b>花在奶茶上的最后一元</b>带来的快乐和<b>花在书上的最后一元</b>一样多时，你已经不可能通过换钱变得更快乐，这就是<b>最优</b>。所谓的「剁手后悔」，多半是某一元花得不值（边际效用落差太大）。</div>
+
+<section id="c4s1">
+<h3>4.1　效用与边际效用</h3>
+<div class="def"><span class="lb">定义</span><b>效用（Utility）</b>：消费带来的满足程度的度量。<b>边际效用（MU）</b> = ΔTU/ΔQ：多消费一单位新增的效用。</div>
+<div class="thm"><span class="lb">原理</span><b>边际效用递减规律</b>：其他不变，随着消费量增加，每新增一单位的边际效用递减。第一杯水解渴、第五杯水负担。注意：递减的是<b>增量</b>，总效用仍在上升（直到 MU = 0 时总效用最大）。</div>
+<p>这正是需求曲线向下倾斜的微观解释：买的越多，每多买一件的「值钱程度」越低 → 只有价格更低，你才愿意买更多 → <b>价格与需求量反向</b>。</p>
+</section>
+
+<section id="c4s2">
+<h3>4.2　预算约束</h3>
+<div class="def"><span class="lb">定义</span><b>预算约束线</b>：收入 M 全部花在两种商品上所能买到的组合轨迹。<span class="f">P<sub>x</sub>·Q<sub>x</sub> + P<sub>y</sub>·Q<sub>y</sub> = M<br>斜率 = −P<sub>x</sub>/P<sub>y</sub>（X 相对 Y 的相对价格）；纵截距 = M/P<sub>y</sub>，横截距 = M/P<sub>x</sub></span></div>
+<p>两类「变动」要分清：<b>收入变化 → 平行移动</b>（M↑ 外移）；<b>价格变化 → 绕截距旋转</b>（P<sub>x</sub>↓ → 横截距外推，线变平）。预算线以内（含线上）都买得起；线外是「想要而不得」。</p>
+</section>
+
+<section id="c4s3">
+<h3>4.3　消费者均衡</h3>
+<div class="def"><span class="lb">定义</span><b>消费者均衡</b>：效用最大化的消费组合，满足两个条件：<span class="f">① 预算花光：P<sub>x</sub>Q<sub>x</sub> + P<sub>y</sub>Q<sub>y</sub> = M<br>② 每元边际效用相等：MU<sub>x</sub>/P<sub>x</sub> = MU<sub>y</sub>/P<sub>y</sub>（一般化：MU<sub>i</sub>/P<sub>i</sub> 对所有商品都相等）</span></div>
+<div class="thm"><span class="lb">原理</span><b>为什么均衡在「相等」处</b>：若 MU<sub>x</sub>/P<sub>x</sub> &gt; MU<sub>y</sub>/P<sub>y</sub>，把一元钱从 Y 挪到 X，失去的效用 &lt; 得到的效用 → 总效用上升；只要不等式成立就一直挪。<b>相等的时刻，再挪无益</b>——这就是最优。若有第三种方案每元效用更高，均衡会继续调整——「等边际」思想也解释了为什么兼职者会配置时间、企业会配置预算。</div>
+<div class="ex"><span class="lb">例1</span>M = 100，P<sub>x</sub> = 10，P<sub>y</sub> = 5。当前组合 x = 4、y = 12，对应 MU<sub>x</sub> = 40、MU<sub>y</sub> = 20。（a）验证是否均衡；（b）若 P<sub>x</sub> 降到 8（数量未及调整），该如何调整？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+(a) 预算：10×4 + 5×12 = 100 = M ✓；每元边际效用：40/10 = 4，20/5 = 4 → 相等 ✓。<b>是均衡</b>，无需调整。<br>
+(b) P<sub>x</sub> 降到 8：MU<sub>x</sub>/P<sub>x</sub> = 40/8 = 5 &gt; 4 → X 每元更「值」→ <b>多买 X、少买 Y</b>；随着 x 增加 MU<sub>x</sub> 递减、y 减少 MU<sub>y</sub> 回升，直到两比值重新相等。<br>
+<b>注意</b>：P<sub>x</sub>↓ 导致 x↑ ——这正是需求定律「价格降、需求量升」的微观机理。</details></div>
+</section>
+
+<section id="c4s4">
+<h3>4.4　消费者剩余与两效应</h3>
+<div class="def"><span class="lb">定义</span><b>消费者剩余（CS）</b>：买方愿意支付的最高价与实际支付价之差的加总——需求曲线以下、价格线以上的面积。它衡量交易给消费者带来的<b>净好处</b>，是评价税收、垄断、贸易政策的福利尺子（第6–7章反复出现）。</div>
+<div class="f">线性需求 P = a − bQ、市价 P* 时：CS = ½ × Q* × (a − P*)<br>（底 = 成交量，高 = 最高愿付价 − 市价）</div>
+<div class="def"><span class="lb">定义</span><b>价格下降的总效应</b>可分解为：<b>替代效应</b>（X 相对变便宜 → 多买 X，方向恒定）；<b>收入效应</b>（购买力提升 → 正常品多买、劣等品少买）。正常品两效同向 → 需求定律必成立；<b>吉芬品</b>是收入效应（劣等且极端）压倒替代效应的罕见反例。</div>
+<div class="ex"><span class="lb">例2</span>市场需求 P = 100 − Q，现价 P = 50。（a）求消费者剩余；（b）若价格降到 40，CS 增加多少？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+(a) 50 = 100 − Q → Q* = 50。CS = ½ × 50 × (100−50) = <b>1250</b>。<br>
+(b) 40 = 100 − Q → Q* = 60。CS′ = ½ × 60 × (100−40) = <b>1800</b>。增加 550。<br>
+<b>图形拆解</b>：增加的 550 = 原有 50 个单位的「每件少付 10」（50×10=500，矩形）+ 新增 10 个单位的剩余三角（½×10×10=50）。「降价让利 = 老客省钱 + 新客进场」。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 边际效用递减 → 需求曲线向下倾斜的微观根源。<br>
+② 预算线：M 变=平行移，P 变=旋转；斜率 = −P<sub>x</sub>/P<sub>y</sub>。<br>
+③ 消费者均衡两条件：<b>预算花光 + 每元边际效用相等</b>；不等就「钱往高处挪」。<br>
+④ CS = 需求线下、价格线上；降价增收部分 = 矩形（老客）+ 三角（新客）。<br>
+⑤ 降价总效应 = 替代效应（恒正向）+ 收入效应（正常品正向）；吉芬品是极端反例。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）M = 120，P<sub>x</sub> = 20，P<sub>y</sub> = 10。若 MU<sub>x</sub> = 60（x=3 时）、MU<sub>y</sub> = 20（y=6 时），当前 x=3、y=6 是否均衡？该怎么调？</li>
+<li>边际效用递减规律说的是？A. 总效用递减　B. 每新增一单位的增量递减　C. 价格递减　D. 消费总量递减</li>
+<li>P<sub>x</sub> 下降（收入与其他价格不变），预算线如何变化？A. 平行外移　B. 绕 Y 轴截距旋转、变平　C. 平行内移　D. 绕 X 轴截距旋转</li>
+<li>消费者剩余是图中哪块面积？A. 需求曲线以下、价格线以上　B. 需求曲线以下全部　C. 供给曲线以上　D. 价格线以下</li>
+<li>关于价格下降的分解，正确的是？A. 替代效应方向不定　B. 替代效应恒与价格反向　C. 收入效应恒与价格反向　D. 两效应总是等量</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① 预算花光（120=120✓）但 60/20 = 3 &gt; 20/10 = 2 → <b>不是均衡</b>：X 每元更值 → 多买 X、少买 Y 直到每元边际效用相等。② <b>B</b>：递减的是「增量」，总效用仍在上升直到 MU = 0。③ <b>B</b>：X 变便宜 → 横截距外推、线变平，Y 截距不动。④ <b>A</b>：「愿意付但没付」的差额。⑤ <b>B</b>：相对价格变了就转向更便宜的，方向恒定；收入效应才看正常/劣等品。</details></div>
+
+<h2 class="chapter" id="ch5">第五章　生产与成本<small>厂商的「底牌」：三条曲线撑起此后所有厂商决策</small></h2>
+<p>消费者有预算线，厂商有成本曲线。本章从生产函数出发推出短期成本全家族（FC、VC、MC、ATC、AVC），理解每条曲线的形状来源；再放长到长期（LRAC 与规模经济）；最后画两条生死线：停产点（min AVC）与退出点（min ATC）。第6–8章所有厂商决策，用的都是本章这三条线。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1章（边际思维：MC 就是「最后一单位的成本」）；算术即可，无需微积分（求导只作验证用）。<b>为什么排第五</b>：这是生产者的「底牌」——消费者侧（第4章）讲完，厂商侧的成本曲线必须补上，否则第6章的 P = MC 只是一句没有出处的口诀。<b>支撑后续</b>：MC/AVC/ATC 三线 → 第6章停产与定价、第7–8章一切厂商决策；规模经济（MES）→ 第8章「一个行业能养几家」决定市场结构；停产/退出两条生死线 → 第6.3 节亏损决策。</div>
+
+<div class="tip"><span class="lb">大白话</span>开店的人最清楚：<b>房租是跑不掉的固定成本</b>（关不关店都得付），<b>食材是可变成本</b>（卖多少进多少）。<b>边际成本</b>是「再做一份要加多少钱」——凌晨的餐厅客人少，多接一单只多花食材钱，当然接。<b>平均成本</b>被固定成本摊薄：卖得越多，每份摊的房租越少——这就是「回头客越多越赚钱」的成本面。什么时候该歇业？短期：连食材钱都挣不回来时（P &lt; AVC）；长期：连房租和自己的辛苦钱都挣不回来时（P &lt; ATC）。</div>
+
+<section id="c5s1">
+<h3>5.1　生产函数与三大产量</h3>
+<div class="def"><span class="lb">定义</span><b>生产函数</b>：投入（劳动 L、资本 K…）与最大产出 Q 的对应关系。<b>短期</b>：至少一种要素固定（通常资本，如厂房设备）；<b>长期</b>：一切要素都可调整——注意「长期/短期」是<b>调整能力的分类</b>，不是日历时间。</div>
+<div class="f">总产量 TP、平均产量 AP = TP/L、边际产量 MP = ΔTP/ΔL<br>短期规律：<b>边际收益递减</b>——固定要素下，MP 先升后降（人多了反而互相碍事）</div>
+<div class="thm"><span class="lb">原理</span><b>MP 与 AP 的「及格线」关系</b>：MP &gt; AP 时 AP 上升；MP &lt; AP 时 AP 下降；<b>MP = AP 恰在 AP 最高点</b>。直觉像平均分：这次考分高于平均，就把平均往上拉；低了往下拽——边际量是平均量的「方向盘」。此关系在第5.2节将原样复现为 MC 与 ATC 的关系。</div>
+</section>
+
+<section id="c5s2">
+<h3>5.2　短期成本全家族</h3>
+<div class="def"><span class="lb">定义</span><b>成本家族</b>（Q 为产量）：<span class="f">总成本 TC = 固定成本 FC + 可变成本 VC<br>平均总成本 ATC = TC/Q = AFC + AVC；AFC = FC/Q；AVC = VC/Q<br>边际成本 MC = ΔTC/ΔQ = ΔVC/ΔQ（FC 与边际决策无关！）</span></div>
+<div class="thm"><span class="lb">原理</span><b>曲线形状三定理</b>：① AFC 一直下降（同一笔 FC 被越来越多的 Q 摊薄）；② MC 呈 U 形（由边际收益递减决定：初期协作增产，后来撞上固定产能）；③ <b>MC 从下方穿过 ATC、AVC 于各自的最低点</b>（「及格线」关系的成本版：MC &lt; 平均时拉低平均，MC &gt; 平均时拉高平均）。ATC 的 U 形 = 初期 AFC 摊薄 + 后期边际收益递减，两股力量先降后升。</div>
+
+<div class="fig">
+<svg viewBox="0 0 360 280" role="img" aria-label="成本曲线">
+  <line class="ax" x1="42" y1="242" x2="336" y2="242"/>
+  <line class="ax" x1="42" y1="242" x2="42" y2="18"/>
+  <text class="sub2" x="322" y="258">产量 Q</text>
+  <text class="sub2" x="14" y="26">成本</text>
+  <path class="cur" d="M 70 160 C 110 60, 150 60, 320 200" stroke="#2e9e5b"/>
+  <text class="lbl" x="288" y="216" fill="#2e9e5b">MC</text>
+  <path class="cur" d="M 70 210 C 130 130, 220 132, 320 178" stroke="#c99a2e"/>
+  <text class="lbl" x="288" y="170" fill="#c99a2e">AVC</text>
+  <path class="cur" d="M 70 150 C 130 52, 230 56, 320 140" stroke="#c0392b"/>
+  <text class="lbl" x="288" y="130" fill="#c0392b">ATC</text>
+  <circle cx="192" cy="148" r="4.5" fill="#2e86c1"/>
+  <circle cx="216" cy="86" r="4.5" fill="#2e86c1"/>
+  <text class="sub2" x="120" y="160">MC 切 AVC 最低点 = 停产线</text>
+  <text class="sub2" x="150" y="74">MC 切 ATC 最低点 = 盈亏平衡线</text>
+  <text class="sub2" x="66" y="252">AVC 始终在 ATC 下方，缝隙 = AFC（越拉越窄）</text>
+</svg>
+<p class="cap"><b>图 5-1　成本三线</b>：MC 是「方向盘」，从下往上依次切穿 AVC、ATC 的最低点——背下这个交点结构，厂商决策就成功一半。</p>
+</div>
+<div class="ex"><span class="lb">例1</span>某厂成本表（Q: 0–5；TC: 100, 180, 240, 280, 360, 500）。补全 MC、ATC、AVC 并找出 min ATC 与 min AVC。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+FC = TC(0) = 100。逐列计算（MC = ΔTC；ATC = TC/Q；AVC = (TC−FC)/Q）：<br>
+<table>
+<tr><th>Q</th><th>TC</th><th>MC</th><th>ATC</th><th>AVC</th></tr>
+<tr><td>1</td><td>180</td><td>80</td><td>180</td><td>80</td></tr>
+<tr><td>2</td><td>240</td><td>60</td><td>120</td><td>70</td></tr>
+<tr><td>3</td><td>280</td><td>40</td><td>93.3</td><td>60</td></tr>
+<tr><td>4</td><td>360</td><td>80</td><td><b>90</b></td><td>60</td></tr>
+<tr><td>5</td><td>500</td><td>140</td><td>100</td><td>80</td></tr>
+</table>
+min ATC = <b>90</b>（Q=4）：MC 在此处由 40（低于 90）跳到 80、再到 140——正从 ATC 下方穿到上方 ✓；min AVC = <b>60</b>。<br>
+<b>画图顺序记牢</b>：MC 最低点 → 先切 AVC 最低点 → 再切 ATC 最低点；AFC = ATC − AVC，随 Q 收敛为窄缝。</details></div>
+</section>
+
+<section id="c5s3">
+<h3>5.3　长期成本与规模经济</h3>
+<div class="def"><span class="lb">定义</span><b>长期平均成本 LRAC</b>：所有要素都可自由调整时，每个产量水平的<b>最低</b>平均成本——它是无数条短期 ATC 曲线的<b>包络线</b>（企业不同规模下的「下边缘」）。</div>
+<div class="f">规模经济：LRAC 下降段——产量↑ → ATC↓（专业化、大设备、采购折扣）<br>规模不经济：LRAC 上升段——产量↑ → ATC↑（管理层级臃肿、协调成本）<br>最小有效规模（MES）：LRAC 最低点对应的产量——它决定一个行业能容纳多少家企业</div>
+<div class="ex"><span class="lb">例2</span>产量翻倍（2→4）时 TC 从 240 升到 360。这是规模经济还是不经济？若某行业 MES 为年产 100 万台，市场年需求 300 万台，猜猜行业结构？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+ATC：Q=2 时 120；Q=4 时 90 → 产量翻倍、单位成本降 25% → <b>规模经济</b>。<br>
+MES 100 万 ÷ 需求 300 万 = MES 可容纳约 3 家最低成本企业 → 该行业大概率是<b>寡头</b>（第8章）。MES 相对需求越小 → 越能容纳竞争者 → 越接近完全竞争/垄断竞争。规模经济的「相对大小」就是市场结构的入场券。</details></div>
+</section>
+
+<section id="c5s4">
+<h3>5.4　停产与退出的分界线</h3>
+<div class="thm"><span class="lb">原理</span><b>两条生死线</b>：<span class="f">短期停产线：P &lt; min AVC → 停产（连可变成本都收不回，停产只亏 FC）<br>长期退出线：P &lt; min ATC → 最终退出（连正常利润都没有）<br>min AVC ≤ P &lt; min ATC → 短期硬撑（覆盖 VC 且分担部分 FC），长期必走</span></div>
+<div class="ex"><span class="lb">例3</span>接例1 的成本数据。市价 P = 50、P = 65 时，短期分别怎么决策？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+min AVC = 60，min ATC = 90。<br>
+<b>P = 50 &lt; 60</b> → <b>停产</b>：生产的话，最好的情况也只亏更多；停产封顶亏 FC = 100。<br>
+<b>P = 65</b>：60 ≤ 65 &lt; 90 → <b>短期继续生产</b>（每件有 5 元边际贡献去填固定成本的坑），但长期无利可图 → 行业终将有人退出、供给收缩、价格回升。<br>
+一句话：<b>AVC 管「今晚开不开门」，ATC 管「明年还干不干」</b>。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 短期有固定要素 → 有 FC；长期一切可变 → 只有 LRAC。<br>
+② 边际收益递减 ⇒ MP 先升后降 ⇒ MC 呈 U 形；MC 穿过 AVC、ATC 最低点。<br>
+③ AFC 永远下降；ATC 的 U 形 = 摊薄效应 + 递减效应的拉锯。<br>
+④ LRAC 是短期 ATC 的包络线；规模经济 → 不经济；MES 决定行业容纳企业数。<br>
+⑤ 停产点 = min AVC（短期生死线）；退出点 = min ATC（长期生死线）。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）TC = 100 + 5Q + Q²。写出 FC、VC、MC、ATC，并求 ATC 最低点（产量与成本）。</li>
+<li>MC 在 ATC 最低点<b>下方</b>（即 MC &lt; ATC）时，ATC 正在？A. 上升　B. 下降　C. 不变　D. 先升后降</li>
+<li>短期停产的生死线是？A. min ATC　B. min AVC　C. MC 最低点　D. P = ATC</li>
+<li>ATC 呈 U 形的两个来源？A. 通胀 + 垄断　B. AFC 摊薄 + 边际收益递减　C. 技术进步 + 规模不经济　D. 税收 + 工资</li>
+<li>LRAC 是什么？A. 长期平均价格的轨迹　B. 无数短期 ATC 的下边缘（包络线）　C. 某一条短期 ATC　D. 长期边际成本</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① FC = 100；VC = 5Q + Q²；MC = 5 + 2Q；ATC = 100/Q + 5 + Q。令 dATC/dQ = −100/Q² + 1 = 0 → Q = <b>10</b>，min ATC = 10 + 5 + 10 = <b>25</b>；验证 MC(10) = 25 = min ATC ✓。② <b>B</b>：「及格线」关系——边际量低于平均就把平均拉下来。③ <b>B</b>：短期 FC 跑不掉，只要 P 能覆盖料钱（AVC）就值得开。④ <b>B</b>：初期摊薄主导（降）、后期递减主导（升）。⑤ <b>B</b>：长期可挑「最合身的规模」生产每个产量。</details></div>
+
+<h2 class="chapter" id="ch6">第六章　完全竞争<small>效率的基准线：没有市场势力的世界怎么定价</small></h2>
+<p>本章给全书画一条「对照基准线」。完全竞争在现实中几乎不存在，但它像物理里的「真空无摩擦」：剥离一切复杂因素后，市场机制能达到的最优状态。把它的定价规则（P = MC）、长期结局（零经济利润）记牢，第7章垄断的扭曲、第10章市场失灵的损失，才有「偏离了多少」的量尺。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第5章（三条成本曲线）+ 第2–3章（供求与弹性）。<b>为什么排第六</b>：先立「效率基准」——P = MC、长期零经济利润。只有知道「理想状态长什么样」，后面才能量「偏离了多少」（第7章垄断）与「坏在哪」（第10章失灵）。基准不立，后面全是形容词。<b>支撑后续</b>：P = MC → 第7章垄断定价的直接对照（MR = MC 再查价）；长期零利润 → 第8章进人/出人的动力机制；「竞争均衡是有效率的」→ 第10章判定失灵的基准线。</div>
+
+<div class="tip"><span class="lb">大白话</span>农贸市场里的单个菜农，就是完全竞争厂商的标本：卖的菜大家都有（<b>同质</b>），你贵一块钱顾客扭头就走（<b>价格接受者</b>），明天想改行卖水果随时可以（<b>自由进出</b>）。所以菜农只关心两件事：<b>今天摘多少菜去卖</b>（产量决策）和<b>这行还干不干</b>（进出决策）。本章就是给这两个决策算账。</div>
+
+<section id="c6s1">
+<h3>6.1　完全竞争的市场特征</h3>
+<div class="def"><span class="lb">定义</span><b>完全竞争市场</b>四个特征：① 买卖双方人数极多、单个者微不足道；② 产品<b>同质</b>（完全无差异）；③ <b>自由进出</b>（无壁垒）；④ 信息完全。四条同时成立，单个厂商面对的是一条<b>水平</b>的需求曲线——市价多少就能卖多少，高于市价一件都卖不出。</div>
+<div class="def"><span class="lb">定义</span><b>价格接受者（Price Taker）</b>：无法影响市价、只能按市价出售的厂商。此时平均收益 = 边际收益 = 价格：<span class="f">AR = TR/Q = P·Q/Q = P；MR = ΔTR/ΔQ = P（市价不变）→ P = AR = MR</span></div>
+<div class="tip"><span class="lb">易错</span>区分两个层面：<b>市场需求曲线</b>（全体消费者，仍向下倾斜）与<b>单个厂商的需求曲线</b>（水平线）。完全竞争厂商不是「面对无限大市场」，而是「对价格毫无影响力」。农产品市场接近此设定；小区门口两家不同口味的包子铺则不是（产品有差异）。</div>
+<div class="ex"><span class="lb">辨析 1</span>判断定价权：A. 小麦农户想卖 5 元/斤，但市场只有 3.5 元，一件都多卖不出；B. 小区包子铺给招牌肉包涨 0.5 元，只流失了 10% 的熟客。谁是价格接受者？为什么？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+<b>A 是价格接受者</b>：产品同质（各地小麦几乎无差）+ 卖者极多 + 进出自由 → 面对水平需求曲线，市价 3.5 就是天花板，想涨价 = 卖不出去。完全竞争四特征全中。<br>
+<b>B 不是</b>：肉包有差异化（口味、招牌、熟悉度）→ 需求曲线<b>略微向下倾斜</b>——有一点定价权，涨价只流失部分客源。这正是第 8 章垄断竞争的定义样本：<b>定价权的大小 = 产品差异的强度 + 进入的自由度</b>。判断口诀：「涨价会流失多少客人」流失得越少，定价权越强。</details></div>
+</section>
+
+<section id="c6s2">
+<h3>6.2　利润最大化：P = MC</h3>
+<div class="def"><span class="lb">定义</span><b>利润</b>：π = TR − TC（经济利润，已扣除所有机会成本）。<b>利润最大化产量</b>：使 π 最大的 Q。</div>
+<div class="thm"><span class="lb">原理</span><b>MR = MC 定理</b>：任何市场结构下的产量决策规则都是「边际收益 = 边际成本」——只要多卖一件的收益大于成本（MR &gt; MC）就继续增产，直到相等。完全竞争特例下 MR = P，故决策规则为：<span class="f">在 MC 上升段取　P = MC　→ 最优产量 Q*<br>利润 π = (P − ATC) × Q*（价格线与 ATC 之间的高 × 数量）</span></div>
+<div class="ex"><span class="lb">例1</span>TC = 100 + 5Q + Q²（沿用第5章自测题），市价 P = 45。求最优产量与利润。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+MC = 5 + 2Q（上升段）→ 令 P = MC：45 = 5 + 2Q → Q* = <b>20</b>。<br>
+ATC(20) = 100/20 + 5 + 20 = 30 → π = (45 − 30) × 20 = <b>300</b>。<br>
+<b>验证法</b>：Q=19 时 π = 45×19 − (100+95+361) = 855 − 556 = 299 &lt; 300；Q=21 时 π = 945 − (100+105+441) = 299 &lt; 300 → Q*=20 两侧利润都更小，确为极大值 ✓。</details></div>
+<div class="ex"><span class="lb">变式 1</span>同一套路换个参数：TC = 50 + 4Q + 0.5Q²，市价 P = 24。求最优产量与利润。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+MC = 4 + Q（上升段）。令 P = MC：24 = 4 + Q → Q* = <b>20</b>。<br>
+ATC(20) = 50/20 + 4 + 0.5×20 = 2.5 + 4 + 10 = <b>16.5</b> → π = (24 − 16.5) × 20 = <b>150</b>。<br>
+<b>练习要点</b>：和例1 一模一样的三步（MC = 5+2Q → P=MC 解 Q → ATC 算利润），只是 MC 的斜率与截距变了——换参数不换套路，这就是本章的肌肉记忆。</details></div>
+</section>
+
+<section id="c6s3">
+<h3>6.3　短期均衡与供给曲线</h3>
+<div class="def"><span class="lb">定义</span><b>厂商短期供给曲线</b> = <b>MC 曲线上 min AVC 以上的部分</b>。逻辑：给定每个价格，按 P = MC 找产量；P &lt; min AVC 时停产、供给为零。把市场上所有厂商的供给<b>水平加总</b>，就得到行业（市场）供给曲线——第2章那条右上倾的 S 线，微观出处在此。</div>
+<div class="ex"><span class="lb">例2</span>第5章例1 的成本数据（min AVC = 60，min ATC = 90）。P = 80 与 P = 110 时分别生产多少、盈亏如何？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+<b>P = 80</b>：≥ min AVC（60）→ 生产。P = MC：MC 由 40 升至 80 恰在 Q=4→5 之间触及 80，取 Q* = <b>5</b>（第5单位 MC=80=P）。π = (80−100)×5 = <b>−100</b>（ATC(5)=100，亏损！）但 80 &gt; AVC(5) = 80 → 每件仍有边际贡献抵 FC → 短期<b>继续生产比停产好</b>（停产亏 100，生产亏 100，临界持平）。<br>
+<b>P = 110</b>：P = MC → Q* = 5（MC=80 &lt; 110 &lt; 140）。π = (110−100)×5 = <b>+50</b>，经济利润为正。<br>
+<b>要点</b>：P ≥ AVC 就开工——亏损经营不丢人，丢的是「边际贡献」。</details></div>
+<div class="ex"><span class="lb">变式 2</span>接第5章例1 的成本表（min AVC = 60，min ATC = 90）。若市价 P = 70，短期怎么决策？亏多少？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+第一步生死线：70 ≥ min AVC（60）→ <b>不停产</b>。<br>
+第二步定产量：离散表取「最后一个 MC ≤ P 的单位」——第 3 单位 MC = 40 ≤ 70，第 4 单位 MC = 80 &gt; 70 → Q* = <b>3</b>。<br>
+第三步算账：ATC(3) = 93.3 → π = (70 − 93.3) × 3 ≈ <b>−70</b>。<br>
+对照停产：停产亏 FC = 100。生产亏 70 &lt; 停产亏 100 → <b>继续生产</b>，但长期 P 若仍 &lt; 90，行业会退出收缩、价格回升。<br>
+<b>口诀</b>：亏损决策只问一句——「亏 70 还是亏 100？」（生产 vs 停产的亏损额比较）。</details></div>
+</section>
+
+<section id="c6s4">
+<h3>6.4　长期均衡：零经济利润</h3>
+<div class="thm"><span class="lb">原理</span><b>自由进出的长期结局</b>：行业利润 &gt; 0 → 新厂商进入 → 行业供给右移 → 价格下跌 → 利润被侵蚀；亏损 → 厂商退出 → 供给左移 → 价格回升。均衡的终点：<span class="f">P* = MR = MC = min ATC<br>经济利润 = 0（恰好覆盖全部机会成本，含企业家自己的正常报酬）</span></div>
+<div class="ex"><span class="lb">例3</span>某行业长期均衡价 P = 25（= min ATC = 25，见第5章自测题）。若短期需求激增把市价推到 45（例1 情形），描述行业的长期调整。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+短期：存量厂商各赚 π = 300 → 消息传开，新厂涌入 → 行业供给右移 → 价格从 45 一路下滑。<br>
+长期终点：价格回到 <b>P = 25 = min ATC</b>，新厂商不再进入（π = 0），行业以更大的规模、原价供应更多产量。<br>
+<b>警句</b>：完全竞争的「零利润」≠ 白干——老板的工资、资金利息都已计入成本，零经济利润 = 赚得「刚刚好」；任何超额利润都会被「进人」分掉，这正是竞争的威力。</details></div>
+<div class="ex"><span class="lb">变式 3</span>某行业长期均衡价 P = 25（TC = 100 + 5Q + Q²，min ATC = 25）。短期需求激增把市价推到 35，描述「从暴利到归零」的全过程。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+<b>短期暴利</b>：35 = 5 + 2Q → Q = 15；ATC(15) = 100/15 + 5 + 15 ≈ 21.7 → 每家 π = (35 − 21.7) × 15 = <b>200</b>。<br>
+<b>进入潮</b>：利润 200 传开 → 新厂商涌入 → 行业供给曲线右移 → 市价从 35 一路下滑。<br>
+<b>长期归零</b>：价格回落到 <b>25 = min ATC</b>，每家回到 Q = 10、π = 0；行业总产量比危机前更大（厂商更多），但价格回到原点。<br>
+<b>一句话总结</b>：完全竞争的长期结局由「进/出自由」钉死——价格永远被拉回 min ATC，暴利只是过渡态。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 四特征：人多、同质、自由进出、信息完全 → 厂商是价格接受者，P = AR = MR。<br>
+② 产量规则：MC <b>上升段</b>取 P = MC；利润 = (P − ATC)×Q*。<br>
+③ 厂商供给曲线 = MC 在 min AVC 之上段；市场供给 = 水平加总。<br>
+④ 长期均衡：P = min ATC，零经济利润；进入/退出是「利润的橡皮擦」。<br>
+⑤ 完全竞争有效率：P = MC，总剩余最大——后续一切「偏离」都以它为量尺。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）P = 45、TC = 100 + 5Q + Q² 时若政府每件征 8 元从量税（卖方实收 P−8），新产量与利润？</li>
+<li>完全竞争单个厂商面对的需求曲线是？A. 向下倾斜　B. 水平线　C. 垂直线　D. U 形</li>
+<li>P = MC 求产量时，两个交点取哪个？A. 左边（MC 下降段）　B. 右边（MC 上升段）　C. 都可以　D. 取 MC 最低点</li>
+<li>长期均衡时，完全竞争行业里？A. 每家都有超额利润　B. 每家亏损　C. P = min ATC，经济利润为零　D. 价格高于边际成本</li>
+<li>「零经济利润」意味着？A. 白干，厂商应退出　B. 覆盖全部机会成本（含老板的正常报酬），仍值得干　C. 会计利润为负　D. 行业必须补贴</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① 实收价 37 = MC → 37 = 5 + 2Q → Q* = <b>16</b>；π = (37 − 27.25)×16 = <b>156</b>（产量缩、利润降，税负部分转嫁给消费者）。② <b>B</b>：价高一件都卖不出，市价多少卖多少——价格接受者。③ <b>B</b>：左边交点是一阶条件满足但利润极小（二阶条件 MC′ &gt; 0 不成立）。④ <b>C</b>：进人磨掉利润、退出抬回价格，终点钉在 min ATC。⑤ <b>B</b>：经济利润扣的是机会成本；零 = 赚得「刚刚好」，厂商留下。</details></div>
+
+<h2 class="chapter" id="ch7">第七章　垄断<small>定价权的中场对话：一家厂商与整条需求曲线</small></h2>
+<p>完全竞争厂商是价格的「接受者」，垄断厂商是价格的「制定者」——它面对的就是整条市场需求曲线，多卖一件就得降价。本章给出垄断定价的四步法、垄断比竞争「贵多少、少多少」的福利账（无谓损失）、能收不同价时的价格歧视，以及水电网这类「天生一家」行业的管制难题。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第6章（基准 + MR = MC 这台决策引擎）；第3章弹性（价格歧视的算价公式）。<b>为什么排第七</b>：垄断是竞争的镜像——把竞争「最理想的剧本」反转成「最极端的偏差」：厂商面对的不再是市价，而是整条需求曲线，唯一变的是那条规则（P=MC 变成 MR=MC 再查价）。对照着学，差异一目了然。<b>支撑后续</b>：DWL → 第10章外部性等所有失灵的通用福利框架；价格歧视 → 平台经济定价（机票舱位、订阅分层）；自然垄断 → 水电燃气管制定价。</div>
+
+<div class="tip"><span class="lb">大白话</span>垄断者最大的心病：想多卖，就得全体降价。<b>MR &lt; P</b> 的直觉：多卖一件的「进账」= 新客户付的钱 − 老客户们少付的差价。所以垄断者不敢「薄利多销」到底，会在「量」与「价」之间踩刹车。而消费者看到的是：东西更贵、货更少——省下的那部分没有消失在空气中，变成厂家的利润（转移）和彻底消失的死三角（损失）。</div>
+
+<section id="c7s1">
+<h3>7.1　垄断从哪里来</h3>
+<div class="def"><span class="lb">定义</span><b>垄断（Monopoly）</b>：市场上只有一个卖者，且无近似替代品。其护城河（进入壁垒）四来源：① <b>法定壁垒</b>——专利、特许经营；② <b>资源控制</b>——独占关键原料；③ <b>自然垄断</b>——规模经济极端化（详见 7.5）；④ <b>网络效应/技术锁定</b>——用得人越多越难替代。</div>
+<div class="thm"><span class="lb">原理</span><b>壁垒与利润的关系</b>：第6章说过「进入擦掉利润」；垄断的全部超额利润，本质是壁垒的租金。壁垒消（专利到期、管制放开）→ 竞争涌入 → 利润回归正常。判断一个行业「该不该反垄断」，第一问永远是：壁垒是<b>合法激励</b>（专利）还是<b>人为排他</b>（独家协议）？</div>
+<div class="ex"><span class="lb">辨析 1</span>判断壁垒类型：① 某药企凭专利独占市场 20 年；② 本地只有一家自来水公司，若拆成三家，三套管道重复建设，总成本反而更高；③ 两家巨头约定「谁也不抢对方的区域市场」。各属于哪种壁垒？社会代价各是什么？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+① <b>法定壁垒（专利）</b>：代价是垄断利润 + DWL，但换来创新激励——没有专利，研发投入收不回，可能<b>连药都没有</b>。权衡：短期效率损失 &lt; 长期创新收益时，专利是「合法垄断」。<br>
+② <b>自然垄断</b>：规模经济极端化（管道型行业）。拆散 = 重复建设浪费社会资源 → 解法不是「引入竞争」而是「管制定价」（7.5 节：P=MC 需补贴 / P=ATC 次优）。<br>
+③ <b>人为排他（合谋）</b>：无效率理由，纯抢租——法律上属串谋，多数国家反垄断法直接打击。<br>
+<b>判断模板</b>：先识别壁垒类型，再问「拆掉壁垒的代价是什么」——专利拆了没创新，自然垄断拆了多浪费，合谋拆了百利无一害。</details></div>
+</section>
+
+<section id="c7s2">
+<h3>7.2　垄断定价四步法</h3>
+<div class="def"><span class="lb">定义</span><b>边际收益与价格的关系</b>：垄断者面对向下倾斜的需求曲线，<b>MR &lt; P</b>。线性需求 P = a − bQ 时，MR = a − 2bQ——<b>MR 的斜率是需求的两倍</b>（多卖一件，全体降价损失落在每一件上）。</div>
+<div class="f">垄断定价四步法：<br>① 由需求写 TR = P(Q)·Q，求 MR（斜率翻倍）<br>② 令 MR = MC → 最优产量 Q*<br>③ 回<b>需求曲线</b>查价格：P* = a − bQ*（注意：P* ≠ MC！）<br>④ 利润 π = (P* − ATC) × Q*；与竞争基准（P = MC）对比得 DWL</div>
+<div class="ex"><span class="lb">例1</span>垄断者面对需求 P = 10 − Q，边际成本恒为 MC = 2。求 Q*、P*、利润，并与完全竞争结果对比。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+① TR = 10Q − Q² → MR = 10 − 2Q。<br>
+② MR = MC：10 − 2Q = 2 → Q* = <b>4</b>。<br>
+③ 需求曲线：P* = 10 − 4 = <b>6</b>。利润 = (6−2)×4 = <b>16</b>。<br>
+④ 竞争基准：P = MC = 2 → Q<sub>c</sub> = 8。垄断下<b>价高（6 vs 2）、量少（4 vs 8）</b>。<br>
+<b>易错警示</b>：绝不能令 P = MC 解垄断产量——那是第6章的规则！垄断的 P 由需求曲线「查」出来，这步错则全题覆没。</details></div>
+<div class="ex"><span class="lb">变式 1</span>换参数练手：需求 P = 20 − Q，MC = 8（恒定）。求垄断的 Q*、P*、利润，并和竞争结果对比。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+① TR = 20Q − Q² → MR = 20 − 2Q。<br>
+② MR = MC：20 − 2Q = 8 → Q* = <b>6</b>。<br>
+③ 回需求曲线：P* = 20 − 6 = <b>14</b>。利润 = (14 − 8) × 6 = <b>36</b>。<br>
+④ 竞争基准：P = MC = 8 → Q<sub>c</sub> = 12。垄断<b>少产一半（6 vs 12）、多收一倍（14 vs 8）</b>——「量少价高」的定量版。</details></div>
+</section>
+
+<section id="c7s3">
+<h3>7.3　垄断的福利损失</h3>
+<div class="def"><span class="lb">定义</span><b>无谓损失（DWL, Deadweight Loss）</b>：垄断产量低于社会最优（P = MC 处）时，那些「买方愿付 &gt; MC 却买不到」的交易本可创造的剩余，因垄断而凭空消失。图形上是需求线与 MC 线之间、Q* 到 Q<sub>c</sub> 之上的三角形。</div>
+<div class="f">DWL = ½ × (P* − MC) × (Q<sub>c</sub> − Q*)<br>（高 = 垄断价与边际成本的差；底 = 产量缺口）</div>
+
+<div class="fig">
+<svg viewBox="0 0 360 280" role="img" aria-label="垄断定价与无谓损失">
+  <line class="ax" x1="42" y1="242" x2="336" y2="242"/>
+  <line class="ax" x1="42" y1="242" x2="42" y2="18"/>
+  <text class="sub2" x="322" y="258">数量</text>
+  <text class="sub2" x="14" y="26">价格</text>
+  <line class="cur" x1="60" y1="40" x2="320" y2="200" stroke="#c0392b"/>
+  <text class="lbl" x="290" y="216" fill="#c0392b">D 需求</text>
+  <line class="cur" x1="60" y1="40" x2="190" y2="200" stroke="#7d5ba6"/>
+  <text class="lbl" x="128" y="222" fill="#7d5ba6">MR（斜率×2）</text>
+  <line class="cur" x1="42" y1="170" x2="320" y2="170" stroke="#2e9e5b" stroke-dasharray="2 0"/>
+  <text class="lbl" x="296" y="162" fill="#2e9e5b">MC</text>
+  <polygon points="166,105 166,170 271,170" fill="#d0655f" opacity="0.35"/>
+  <text class="lbl" x="184" y="166" fill="#d0655f">DWL</text>
+  <line x1="42" y1="105" x2="166" y2="105" stroke="#6a7480" stroke-dasharray="4 4"/>
+  <line x1="166" y1="105" x2="166" y2="242" stroke="#6a7480" stroke-dasharray="4 4"/>
+  <line x1="271" y1="170" x2="271" y2="242" stroke="#6a7480" stroke-dasharray="4 4"/>
+  <circle cx="166" cy="105" r="4.5" fill="#2e86c1"/>
+  <circle cx="271" cy="170" r="4.5" fill="#2e9e5b"/>
+  <text class="lbl" x="16" y="103">P*</text>
+  <text class="lbl" x="160" y="258">Q*</text>
+  <text class="lbl" x="265" y="258" fill="#2e9e5b">Qc(竞争)</text>
+  <text class="sub2" x="64" y="76">Q*: MR=MC 定产量，回需求线查价 P*</text>
+</svg>
+<p class="cap"><b>图 7-1　垄断的代价</b>：垄断少产（Q* &lt; Qc）、多收（P* &gt; MC）；红色三角形就是彻底消失的福利——蛋糕真的变小了。</p>
+</div>
+<div class="thm"><span class="lb">原理</span><b>垄断账本的三笔钱</b>：与竞争相比，消费者损失 = 转移给厂商的矩形（(P*−P<sub>c</sub>)×Q*，变成垄断利润）+ 无谓损失三角。社会总剩余<b>净减少</b> DWL——这不是「分配问题」而是「效率问题」：蛋糕真的变小了。</div>
+<div class="ex"><span class="lb">例2</span>接例1。求垄断带来的 DWL 与消费者剩余损失。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+DWL = ½ × (6−2) × (8−4) = <b>8</b>。<br>
+消费者剩余：竞争时 CS = ½×8×(10−2) = 32；垄断时 CS = ½×4×(10−6) = 8 → 消费者损失 24，其中 <b>16 转移为垄断利润</b>（矩形 (6−2)×4），<b>8 彻底消失</b>（DWL）。<br>
+对账：厂商 +16，消费者 −24，社会 −8。三笔账互相咬合 ✓。</details></div>
+<div class="ex"><span class="lb">变式 2</span>再练福利账：需求 P = 10 − Q，MC = 4（恒定）。求 Q*、P*、利润与 DWL。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+MR = 10 − 2Q = 4 → Q* = <b>3</b>；P* = 10 − 3 = <b>7</b>；π = (7−4)×3 = <b>9</b>。<br>
+竞争：P = MC = 4 → Q<sub>c</sub> = 6。<br>
+DWL = ½ × (7 − 4) × (6 − 3) = <b>4.5</b>。<br>
+<b>对账练习</b>：竞争时 CS = ½×6×6 = 18；垄断时 CS = ½×3×3 = 4.5，消费者少拿 13.5，其中 9 转给厂商（利润），4.5 蒸发（DWL）——13.5 = 9 + 4.5 ✓。能闭眼做这笔「三笔账」，DWL 就真懂了。</details></div>
+</section>
+
+<section id="c7s4">
+<h3>7.4　价格歧视</h3>
+<div class="def"><span class="lb">定义</span><b>价格歧视</b>：同一商品对不同买家收不同价。三形态：<b>一级</b>（完全歧视）——按每人的最高支付意愿逐件收费，榨干全部 CS（一对一议价、拍卖近似）；<b>二级</b>——按购买量定价（数量折扣、第二件半价）；<b>三级</b>——按人群分组（学生票、老年票、国内/国际价）。前提：有定价权 + 能分组 + <b>转售可防</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>三级歧视定价公式（弹性定价格）</b>：各市场分别令 MR<sub>i</sub> = MC，等价于<span class="f">P<sub>i</sub> = MC × E<sub>i</sub>/(E<sub>i</sub> − 1)　（E<sub>i</sub> 为该市场需求的绝对弹性）<br>推论：<b>弹性小的市场收高价</b>（勒纳式 (P−MC)/P = 1/E<sub>i</sub> 越大加成越高）</span></div>
+<div class="ex"><span class="lb">例3</span>垄断者服务两个市场：A 市场弹性 2，B 市场弹性 4，MC = 2 固定。各市场定价多少？为什么学生票便宜？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+P<sub>A</sub> = 2 × 2/(2−1) = <b>4</b>；P<sub>B</sub> = 2 × 4/(4−1) ≈ <b>2.67</b>。弹性小的 A 被收高价。<br>
+学生=收入低、时间灵活（可等、可错峰）、替代出行多 → <b>需求弹性大</b> → 便宜也照买；商务客时间刚性 → 弹性小 → 收高价。歧视不是「喜好」，是<b>按敏感度分价</b>。副作用：歧视比单一定价<b>产量更高</b>（原本买不起的人进场），DWL 反而缩小——「歧视」一词不友好，效率上却未必更坏。</details></div>
+<div class="ex"><span class="lb">变式 3</span>用弹性公式算分价：MC = 5 恒定，A 市场（商务客）弹性 3，B 市场（学生）弹性 5。各市场定价多少？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+P<sub>i</sub> = MC × E<sub>i</sub>/(E<sub>i</sub> − 1)：<br>
+A 市场：P = 5 × 3/(3−1) = <b>7.5</b>；B 市场：P = 5 × 5/(5−1) = <b>6.25</b>。<br>
+弹性小的 A 被收高价（加成 50%），弹性大的 B 便宜（加成 25%）。<br>
+<b>验算</b>：用勒纳式反推 A：(7.5−5)/7.5 = 1/3 = 1/E<sub>A</sub> ✓。<br>
+<b>应用</b>：同一条航线，商务舱与折扣舱的价差，本质上就是两个市场的弹性差。</details></div>
+</section>
+
+<section id="c7s5">
+<h3>7.5　自然垄断与管制</h3>
+<div class="def"><span class="lb">定义</span><b>自然垄断</b>：LRAC 在整个市场需求范围内持续下降——一家供全市场成本最低（供水、电网、铁路轨道）。拆成多家反而重复建设、抬高成本，故「自然」形成独家。</div>
+<div class="thm"><span class="lb">原理</span><b>两种管制定价的取舍</b>：<span class="f">边际成本定价 P = MC：效率最优，但 MC &lt; AC → 厂商亏损 → 需财政补贴<br>平均成本定价 P = ATC：零利润、不亏本，但 Q 略少、有小 DWL——次优而常用</span></div>
+<div class="ex"><span class="lb">例4</span>供水公司：MC = 2 恒定，需求 P = 10 − Q；若含资本回报的 ATC = 6 恒定。两种定价下各供多少？各有什么问题？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+<b>P = MC = 2</b> → Q = 8：消费者最爽，但 P=2 &lt; ATC=6 → 每单位亏 4 → <b>政府必须补贴 32</b>，税负兜底。<br>
+<b>P = ATC = 6</b> → Q = 4：公司自给自足零利润，但比最优少供 4 单位，存在小 DWL。<br>
+现实常在两者间折中（两段式收费：固定费覆盖 FC + 按量收费近似 MC）——你家的水费「底费 + 立方单价」就是这条原理的账单形态。</details></div>
+<div class="ex"><span class="lb">变式 4</span>换数据对比两种管制：某燃气公司 MC = 1 恒定，ATC = 5 恒定，需求 P = 9 − Q。① P = MC 定价供多少、需补贴多少？② P = ATC 定价供多少、DWL 多大？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+① P = MC = 1 → Q = 8；每单位亏 ATC − P = 4 → 总亏损 = 4 × 8 = <b>32（需财政补贴）</b>。效率最优，但企业活不下去（MC 在 AC 下方——规模经济的代价）。<br>
+② P = ATC = 5 → Q = 4，零利润自给自足；但比最优少供 4 单位 → DWL = ½ × (5−1) × (8−4) = <b>8</b>。<br>
+<b>权衡一句话</b>：补贴买效率（①），次优省补贴（②）。现实中选②加「成本审计」（防止企业虚报 ATC）——这就是自然垄断管制的两难。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 壁垒四来源：法定、资源、自然垄断、网络效应；壁垒 = 利润的护城河。<br>
+② 四步法：需求 → MR（斜率翻倍）→ MR=MC 定 Q → 需求线查 P；<b>垄断中 P ≠ MC</b>。<br>
+③ DWL = ½(P*−MC)(Q<sub>c</sub>−Q*)；垄断损失 = 转移矩形 + 消失三角，效率上蛋糕变小。<br>
+④ 三级歧视：弹性小者高价；歧视常使产量更高、DWL 更小。<br>
+⑤ 自然垄断：P=MC 需补贴，P=ATC 次优常用；「底费+单价」是折中。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）需求 P = 12 − 2Q，MC = 4。求垄断的 Q*、P*、利润与 DWL。</li>
+<li>线性需求下，MR 与 P 的关系是？A. MR = P　B. MR &lt; P　C. MR &gt; P　D. 无法判断</li>
+<li>线性需求 P = a − bQ 的 MR 曲线斜率是？A. 与需求相同　B. 需求的 2 倍　C. 需求的一半　D. 为零</li>
+<li>垄断的 DWL 图形是？A. 矩形　B. 三角形（需求线与 MC 之间、Q* 到 Qc 区段）　C. 梯形　D. 无</li>
+<li>三级价格歧视中，哪个市场定价更高？A. 弹性大的　B. 弹性小的　C. 一样的　D. 产量小的</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① TR = 12Q − 2Q² → MR = 12 − 4Q；令 = 4 → Q* = <b>2</b>，P* = 12 − 4 = <b>8</b>，π = (8−4)×2 = <b>8</b>；竞争 Q<sub>c</sub> = 4 → DWL = ½×(8−4)×(4−2) = <b>4</b>。② <b>B</b>：多卖一件要全体降价。③ <b>B</b>：MR = a − 2bQ。④ <b>B</b>：「消失的蛋糕」——本可成交却因少产而蒸发的剩余。⑤ <b>B</b>：勒纳式 (P−MC)/P = 1/E——弹性越小加成越高；学生票便宜正因学生弹性大。</details></div>
+
+<h2 class="chapter" id="ch8">第八章　垄断竞争与寡头<small>真实世界的市场：差异化与策略互动</small></h2>
+<p>极端的竞争与垄断都好分析，难的是中间地带。本章处理两种「现实的大多数」：垄断竞争——无数自带差异的小厂商（餐馆、理发店、网店），短期有定价权、长期利润被磨平；寡头——几家巨头彼此盯着对方定价（航空、手机、可乐），一家的最优动作取决于对手怎么应对，<b>博弈论</b>由此登场。压轴用一张对比表把四种市场结构串成全书拼图。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第6–7章（竞争与垄断两个极端）；第3章弹性。<b>为什么排第八</b>：现实中的市场大多在两极之间——垄断竞争（差异化 + 自由进入）与寡头（几家巨头互为对手）。本章也是问题性质的升级：从「需求曲线给定」变成「需求曲线由对手行为决定」，博弈论由此登场。<b>支撑后续</b>：纳什均衡 → 信息经济学、机制设计与一切「有策略对手」的场景；卡特尔与囚徒困境 → 反垄断执法的逻辑；四种结构对比表 = 全书微观的总索引，考前第一张要背的表。</div>
+
+<div class="tip"><span class="lb">大白话</span><b>垄断竞争</b>=「开奶茶店」：你的产品有特色（独家配方=小小的垄断），但隔壁三个月就能开家竞品（进入自由=利润守不住）。<b>寡头</b>=「下棋」：你降价对手必跟，你涨价他不跟——每一步都要猜反应。两家厂商最像两个绑匪受审：都坦白（降价/抢市场）双双倒霉，都沉默（维持高价）双双受益，但谁先背叛谁占便宜——<b>囚徒困境</b>。</div>
+
+<section id="c8s1">
+<h3>8.1　垄断竞争：差异化的世界</h3>
+<div class="def"><span class="lb">定义</span><b>垄断竞争</b>：许多厂商 + <b>差异化产品</b> + 自由进出。差异化赋予每家一条<b>略微向下倾斜</b>的需求曲线（招牌菜有人非吃不可）；自由进入保证利润不会长存。</div>
+<div class="thm"><span class="lb">原理</span><b>垄断竞争的长期结局</b>：短期按 MR = MC 定价，可有利润；利润吸引进入者分走客源 → 每家需求曲线左移变平 → 直到需求曲线与 ATC 相切，<b>利润归零</b>。两个特征结果：<span class="f">① P &gt; MC（有一点加成，配置略欠效率）<br>② Q &lt; min ATC 对应产量（「产能过剩」：店的座位总坐不满）</span></div>
+<div class="ex"><span class="lb">例1</span>一条街新开网红咖啡店，头一年排队、月利润 2 万。三年后大概率怎样？用本章原理解释。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+利润 → 模仿者涌入（垄断竞争<b>进入自由</b>）→ 同类竞品分流客源 → 每家需求曲线左移、变平 → 定价权缩水、利润被侵蚀 → 直至<b>经济利润为零</b>（老板工资照领，但无超额）。<br>
+街上咖啡店变多 = 消费者获得<b>多样性</b>；每家都吃不饱 = <b>产能过剩</b>。这不是市场失灵，是差异化的价格标签。</details></div>
+</section>
+
+<section id="c8s2">
+<h3>8.2　博弈论入门</h3>
+<div class="def"><span class="lb">定义</span><b>博弈三要素</b>：参与者、策略、支付（收益矩阵）。<b>占优策略</b>：无论对手怎么选，自己都用它更优的策略。<b>纳什均衡</b>：一组策略——<b>给定对方的选择，谁都没有单方面改变的动机</b>（互为最优反应）。</div>
+<div class="thm"><span class="lb">原理</span><b>纳什 ≠ 最优</b>：纳什均衡只要求「没人想单独反悔」，不保证集体利益最大；均衡可能是全体「次优」的锁死状态。占优策略是更强的概念（对对手所有策略都最优），均衡中的策略未必是占优策略。</div>
+<div class="ex"><span class="lb">例2</span>支付矩阵（甲,乙；单位万）：都做广告 (1,1)；只有甲做 (5,0)；只有乙做 (0,5)；都不做 (2,2)。求纳什均衡。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+看甲：若乙做广告，甲做=1 &gt; 不做=0 → 做；若乙不做，甲做=5 &gt; 不做=2 → 做。乙对称。<br>
+→「做广告」是双方的<b>占优策略</b>，纳什均衡 =（做，做），各得 1。<br>
+但（不做，不做）各得 2 更好——均衡<b>劣于合作</b>，囚徒困境成立：个人的理性锁定集体的非理性。</details></div>
+</section>
+
+<section id="c8s3">
+<h3>8.3　囚徒困境与卡特尔</h3>
+<div class="def"><span class="lb">定义</span><b>卡特尔</b>：寡头串谋限产提价、共享垄断利润的联盟（如 OPEC）。致命弱点：<b>背叛激励</b>——联盟价格高于边际成本，偷偷多卖者私利丰厚；「背叛是占优策略」→ 卡特尔天然不稳。</div>
+<div class="ex"><span class="lb">例3</span>双寡头卡特尔：需求 P = 12 − Q，各厂 MC = 2。合谋各产 2.5、得利 12.5。若甲偷偷产 3.5，结局如何？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+总量 6 → P = 12−6 = 6。<br>
+甲利润 = (6−2)×3.5 = <b>14</b> &gt; 12.5（背叛多赚 1.5）；乙利润 = (6−2)×2.5 = <b>10</b>（替人买单）。<br>
+乙识破后必然报复性扩产 → 互相背叛 → 价格崩向「古诺/竞争」水平 → 双双 <12.5。<br>
+<b>合谋能撑多久</b>取决于：背叛是否易被发现、被报复是否够快（价格战威胁）、重复博弈中的「以牙还牙」纪律。现实里公开卡特尔大多违法且短命，暗中默契更常见也更脆弱。</details></div>
+<div class="tip"><span class="lb">延伸模型</span><b>古诺</b>（同时定产量）：均衡介于垄断与竞争之间，厂商越多越接近竞争；<b>伯特兰</b>（同时定价、同质品）：两家互砍即达 P = MC——「两家的竞争已足够」；<b>弯折需求</b>：对手「跟跌不跟涨」→ MR 断层 → 寡头价格粘性。</div>
+</section>
+
+<section id="c8s4">
+<h3>8.4　四种市场结构对比</h3>
+<table>
+<tr><th>结构</th><th>厂商数</th><th>产品</th><th>进入壁垒</th><th>定价权</th><th>长期利润</th><th>效率</th><th>例子</th></tr>
+<tr><td>完全竞争</td><td>极多</td><td>同质</td><td>无</td><td>无（P=MC）</td><td>零</td><td>最优（基准）</td><td>农产品</td></tr>
+<tr><td>垄断竞争</td><td>多</td><td>差异化</td><td>无</td><td>小（P&gt;MC）</td><td>零</td><td>略损+产能过剩</td><td>餐饮、服装</td></tr>
+<tr><td>寡头</td><td>少数</td><td>皆可</td><td>高</td><td>相互牵制</td><td>视合谋而定</td><td>视博弈而定</td><td>航空、手机</td></tr>
+<tr><td>垄断</td><td>一家</td><td>唯一</td><td>极高</td><td>强（P&gt;MC 最大）</td><td>可持久</td><td>DWL 最大</td><td>管网公用事业</td></tr>
+</table>
+<div class="ex"><span class="lb">例4</span>某品类只剩 3 个大品牌、价格常年几乎不动、广告却打得凶。哪个结构？为什么「宁打广告不打价格战」？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+寡头（品牌少、价格粘性、非价格竞争激烈）。<br>
+广告战转移的是<b>需求曲线</b>（抢对手客），价格战损失的是<b>全行业每件毛利</b>且对手必然跟跌（弯折需求）→ 降价便宜了对手的顾客、自伤八百——所以寡头宁可在广告/服务/包装上内卷，也死守价格。这与「弯折需求曲线：跟跌不跟涨」的预测一致。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 垄断竞争：差异化给短期定价权，自由进出保证长期零利润；产能过剩是常态。<br>
+② 纳什均衡 = 互为最优反应、无人想单方面反悔；均衡可以劣于合作。<br>
+③ 囚徒困境解释价格战、广告战、军备竞赛；卡特尔被「背叛激励」拆台。<br>
+④ 古诺看产量、伯特兰看价格（同质品两家即竞争）、弯折需求讲价格粘性。<br>
+⑤ 四结构对比表 = 全微观的「地图索引」，考前默写一遍。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（思考）若例3 中甲乙改为「无限重复博弈 + 以牙还牙」，背叛还有利可图吗？</li>
+<li>纳什均衡的定义是？A. 双方利润之和最大　B. 给定对方策略，无人有动机单方面改变　C. 双方达成口头协议　D. 利润相等</li>
+<li>囚徒困境中，纳什均衡与集体最优的关系？A. 均衡即最优　B. 均衡劣于合作　C. 均衡优于合作　D. 不存在均衡</li>
+<li>垄断竞争长期均衡的特征？A. P = MC 且利润为正　B. P &gt; MC 且经济利润为零　C. P &lt; MC 且亏损　D. 产量在 min ATC 处</li>
+<li>卡特尔（合谋联盟）的致命弱点是？A. 产品同质　B. 成员有背叛激励　C. 需求缺乏弹性　D. 政府管制</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① 背叛一次多得 1.5，之后永陷（都背叛）的 1 对 12.5——每期少 11.5。只要「未来贴现值足够大」（看重名誉、长期竞争），合作（限产）就成为可维持均衡。重复博弈是合作的自发解药——无需政府，只要「后会有期」。② <b>B</b>：注意均衡不要求「总和最大」，只要求「无人想单独反悔」。③ <b>B</b>：个人理性锁定集体非理性——价格战、广告战、军备竞赛的模型原型。④ <b>B</b>：差异化给短期定价权，自由进入把利润磨平；「产能过剩」指产量在 min ATC 左侧。⑤ <b>B</b>：偷偷多卖者私利丰厚（例3 算过：14 &gt; 12.5），所以卡特尔天然不稳、公开合谋多违法。</details></div>
+
+<h2 class="chapter" id="ch9">第九章　要素市场与收入分配<small>翻到市场的背面：钱怎么流进每个家庭的口袋</small></h2>
+<p>前八章讲「产品怎么定价」，本章把镜头翻到市场背面——<b>你的劳动、房东的地、股东的资本</b>也是商品，也在供需中定价。核心规则与产品市场镜像对称：厂商一直雇人雇到「多雇一人的贡献 = 他的工资」为止。由此推出工资的决定，再用洛伦兹曲线与基尼系数量化「贫富差距」，最后讨论再分配的取舍。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（供求模型）；第6章（MR = MC 的决策逻辑）。<b>为什么排第九</b>：把镜头翻到市场背面——你的劳动、房东的地、股东的资本同样是「商品」，同样在供需中定价。规则与产品市场镜像对称：雇到「多雇一人的贡献 = 工资」（MRP = W）为止，学过产品市场后几乎零成本迁移。<b>支撑后续</b>：派生需求 → 第11章周期性失业（要人最终因为产品卖得动）；基尼系数与洛伦兹曲线 → 不平等测量；经济租 → 理解顶薪与资源租金的争论。</div>
+
+<div class="tip"><span class="lb">大白话</span>公司为什么给你发工资？不是看你辛苦，是看你<b>多卖多少货</b>——你带来的额外收入（边际产量×价格）超过你的工资，才养得起你。所以「涨薪最硬的逻辑」是让自己<b>边际产出变大</b>或让别家来抢（抬升需求）。地租、利息同理：稀缺且多产的要素分得最多。</div>
+
+<section id="c9s1">
+<h3>9.1　派生需求与 MRP</h3>
+<div class="def"><span class="lb">定义</span><b>派生需求</b>：对要素的需求由其产品的需求「派生」而来——奶茶店雇人是为了卖奶茶。奶茶卖不动 → 再能干的店员也会被裁。<br><b>边际产量收益（MRP）</b> = 多雇一单位要素新增的收益：<span class="f">MRP = MR × MP（产品市场竞争时 = P × MP）</span></div>
+<div class="thm"><span class="lb">原理</span><b>雇用规则</b>：竞争厂商一直雇到 <b>MRP = W</b>（工资）为止。MRP 随 L 递减（边际收益递减）→ 劳动需求曲线就是 MRP 曲线的下降段，<b>向下倾斜</b>；与劳动供给曲线 W–L 交汇定工资。</div>
+<div class="ex"><span class="lb">例1</span>奶茶店：产品价 P = 10 元，产量 Q = 2L − 0.1L²（L 为店员数），市面工资 W = 10 元/天。雇几人？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+MP = dQ/dL = 2 − 0.2L；MRP = P×MP = 10(2 − 0.2L) = 20 − 2L。<br>
+令 MRP = W：20 − 2L = 10 → <b>L* = 5 人</b>，日产 Q = 2×5 − 0.1×25 = 7.5 杯。<br>
+<b>直觉核验</b>：第 6 个店员只带来 MRP = 20−12 = 8 元的进账，却要付 10 元工资 → 不雇 ✓。<br>
+推论：产品涨价（P↑）或工人技术升级（MP↑）都把 MRP 上推 → <b>雇佣与工资同升</b>——「先让公司离不开你，再谈加薪」。</details></div>
+</section>
+
+<section id="c9s2">
+<h3>9.2　四大要素的报酬</h3>
+<div class="def"><span class="lb">定义</span><b>四要素四报酬</b>：劳动→工资；土地→地租；资本→利息；企业家才能→利润。同一套规则（边际定价），只换要素名称；<b>地租</b>的极端性：土地供给近乎完全无弹性 → 报酬几乎全由需求决定（地段溢价全归房东）。</div>
+<div class="def"><span class="lb">定义</span><b>经济租</b>：要素实际报酬超过其「最低要价」的部分。供给弹性越小，租金占比越高——球星光薪、一线城市地价，大头都是经济租。</div>
+<div class="ex"><span class="lb">例2</span>某球星少拿一半薪水也不愿退役（最低要价 1000 万），实际年薪 5000 万。他的经济租多少？若全城只有他这样的球星 1 人，这 5000 万由什么决定？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+经济租 = 5000 − 1000 = <b>4000 万</b>。<br>
+供给几乎<b>完全无弹性</b>（只有一个他）→ 报酬几乎完全由需求侧（转播权、门票、球衣销量）决定 → 需求越大租金越高。<br>
+同理：学区房溢价、CBD 地价，都是「需求砸在不增的供给上」溅起的经济租。</details></div>
+</section>
+
+<section id="c9s3">
+<h3>9.3　洛伦兹曲线与基尼系数</h3>
+<div class="def"><span class="lb">定义</span><b>洛伦兹曲线</b>：横轴「人口累计 %」、纵轴「收入累计 %」的分配曲线；45° 线 = 绝对平均。<br><b>基尼系数 G</b> = 45° 线与曲线之间的面积 ÷ 45° 线下的全面积。0 = 绝对平均，1 = 极端集中；实际经济多在 0.25–0.65。</div>
+<div class="ex"><span class="lb">例3</span>四人收入 10、20、30、40（总 100）。求基尼系数（梯形近似）。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+按收入排序，累计人口 %：25/50/75/100；累计收入 %：10/30/60/100。<br>
+曲线下面积（各段梯形和）= 0.0125 + 0.05 + 0.1125 + 0.1875 = 0.3625<br>
+G = 1 − 2×0.3625 = <b>0.275</b>（小样本近似）。<br>
+<b>解读姿势</b>：G 是「相对不平等」——大家都穷但很平均时 G 也小；看社会福祉还须配人均收入、贫困率一起读。</details></div>
+</section>
+
+<section id="c9s4">
+<h3>9.4　再分配：平等与效率</h3>
+<div class="thm"><span class="lb">原理</span><b>再分配的权衡</b>：累进税、低保、最低工资改善分配，但可能削弱努力与投资激励（「分蛋糕」影响「做蛋糕」）。最低工资两面性：<b>竞争性劳动市场</b>中，下限定得高于均衡 → 就业减少；<b>买方垄断</b>（本地独一家大厂）中，适度下限反而提薪又增雇。结论取决于市场结构与水平位置——「看情况，条件是……」。</div>
+<div class="ex"><span class="lb">例4</span>某地劳动市场均衡工资 3000 元/月。政府把最低工资定在 3500 或 2000，分别有什么效果？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+<b>3500 &gt; 3000（有效下限）</b>：需求量降、供给量升 → 失业缺口；冲击集中在低技能岗位。若当地劳动力市场近买方垄断，则可能「提薪不减雇」。<br>
+<b>2000 &lt; 3000</b>：非约束性下限 → 无任何实际效果（市场照旧）。<br>
+<b>政策要义</b>：下限要「有效」先得过均衡线，但过线就有就业代价——调多高，取决于市场结构与 elasticity 的实证，不是口号。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 要素需求是派生需求；MRP = MR×MP，雇到 MRP = W。<br>
+② 工资决定于劳动供需；涨薪的硬逻辑 = 提 MP 或抬需求。<br>
+③ 供给弹性越小 → 经济租占比越高（球星、地段）。<br>
+④ 基尼系数 = 1 − 2×洛伦兹曲线下面积；只量相对差距。<br>
+⑤ 再分配在平等与效率间权衡；最低工资效果取决于市场结构。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）P = 5，Q = 10L − L²，W = 30。最优雇多少人？第 3 个人为什么不雇？</li>
+<li>对劳动的需求属于？A. 基本需求　B. 派生需求　C. 引致供给　D. 自主需求</li>
+<li>竞争厂商雇工的铁律是？A. 雇到 AP 最大　B. 雇到 MRP = W　C. 雇到工资最低　D. 雇满为止</li>
+<li>基尼系数为 0 表示？A. 极端不平等　B. 完全平均　C. 无人有收入　D. 无法计算</li>
+<li>在<b>竞争性</b>劳动市场，最低工资定在均衡工资之上，最可能的直接后果是？A. 就业增加　B. 就业减少（供过于求）　C. 无影响　D. 工资回到均衡</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① MP = 10 − 2L，MRP = 5(10−2L) = 50 − 10L；令 = 30 → L* = <b>2 人</b>；第 3 人 MRP = 20 &lt; 30 → 多雇一人亏 10，不雇 ✓。② <b>B</b>：要工人是因为能产出有人买的东西——奶茶卖不动，再能干的店员也裁。③ <b>B</b>：与厂商「P = MC 定产量」镜像对称。④ <b>B</b>：洛伦兹曲线与 45° 线重合；1 才是极端集中。⑤ <b>B</b>：下限卡住价格 → 企业想雇的少、想干的 → 缺口即失业；但若是买方垄断市场，结论可能相反（见 9.4 例4）。</details></div>
+
+<h2 class="chapter" id="ch10">第十章　市场失灵与政府<small>微观收官：市场什么时候失灵，政府什么时候该出手</small></h2>
+<p>第6章立过一条基准：完全竞争的均衡使社会总剩余最大。但前提苛刻——价格要能反映<b>全部</b>成本与收益、产权要清晰、信息要充分。现实常不满足：污染的代价没人买单、路灯人人想蹭、二手车买家看不穿成色。本章盘点四大失灵源中的三个（垄断已见第7章），以及政府的工具箱与工具的局限——学完本章，微观的全部工具将在「该不该管、怎么管」的辩论中合演一场总复习。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（供求）、第6章（效率基准 P = MC）、第7章（垄断本身就是第一种失灵）。<b>为什么排第十</b>：微观收官——前面全部工具（剩余、成本、均衡）收拢成一个问题：市场何时失灵、政府该干什么、工具又失灵在哪。学完本章你会发现它是一次微观点名的总复习。<b>支撑后续</b>：外部性 → 环境经济、碳税设计；公共品 → 公共财政（税收与开支的合法性来源）；信息不对称 → 保险定价、征信、电商平台评价体系。</div>
+
+<div class="tip"><span class="lb">大白话</span><b>外部性</b>=你办事，旁人买单（污染）或旁人沾光（疫苗、路灯）。<b>公共品</b>=人人想蹭、没人想掏钱——楼道灯坏了半年没人换。<b>信息不对称</b>=卖家比买家懂货，劣币驱逐良币。三者共同点：<b>价格没有说真话</b>——价格本该汇总一切成本收益，失灵就是有成本/收益被漏在了价格之外。</div>
+
+<section id="c10s1">
+<h3>10.1　外部性</h3>
+<div class="def"><span class="lb">定义</span><b>外部性</b>：交易对第三方的、未被价格反映的影响。<b>负外部性</b>（污染）：社会成本 &gt; 私人成本 → 市场均衡产量 <b>过多</b>；<b>正外部性</b>（教育、疫苗）：社会收益 &gt; 私人收益 → 产量 <b>过少</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>庇古税与科斯定理</b>：① 对负外部性按「最优产量处的边际外部成本」征税（庇古税），把外部代价「内部化」，市场自动回到社会最优；② <b>科斯定理</b>——若产权界定清晰且交易成本够低，无论产权归谁，当事人谈判即可自发达成有效结果。现实约束：受害者众多时谈判成本高昂 → 科斯方案限于当事人少、责任易界定的场景，其余仍靠税收/管制。</div>
+<div class="f">负外部性图形：供给本应按 <b>MSC = MPC + 边际外部成本</b>画，市场只按 MPC 交易<br>→ 市场产量 Q<sub>市场</sub> &gt; 社会最优 Q* → DWL = 三角形</div>
+<div class="ex"><span class="lb">例1</span>工厂污染下游：需求 P = 12 − 2Q，私人边际成本 MPC = 2Q，每单位产量外部成本恒为 4。求市场均衡、社会最优、DWL 与庇古税。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+市场均衡：12 − 2Q = 2Q → Q<sub>市场</sub> = <b>3</b>，P = 6。<br>
+社会最优：MSC = 2Q + 4 → 12 − 2Q = 2Q + 4 → Q* = <b>2</b>（P = 8）。<br>
+DWL = ½ × (MSC−D 在 Q=3 的差 4) × (3−2) = <b>2</b>。<br>
+庇古税 = 最优点处的外部成本 = <b>4/单位</b> → 征后 MPC′ = 2Q + 4，市场自动收敛到 Q = 2 ✓。<br>
+<b>方向感</b>：负外部性「多生产了」，税是往回拉的缰绳；正外部性反之给补贴。</details></div>
+</section>
+
+<section id="c10s2">
+<h3>10.2　公共品</h3>
+<div class="def"><span class="lb">定义</span>按两个问题给物品分类：<b>能不能阻止不付钱的人享用</b>（排他性）？<b>多一人享用是否挤占他人</b>（竞争性）？<span class="f">私人物品：排他 + 竞争（面包）<br>俱乐部物品：排他 + 非竞争（付费视频）<br>公共资源：非排他 + 竞争（公海渔场 → 公地悲剧）<br><b>纯公共品：非排他 + 非竞争（国防、路灯、基础科研）</b></span></div>
+<div class="thm"><span class="lb">原理</span><b>搭便车问题</b>：纯公共品无法排他 → 理性人出钱少、蹭用多 → 私人市场供给<b>严重不足</b> → 通常由政府用税收提供。注意区分：<b>公共品 ≠ 政府提供的东西</b>（公园可设门票即具排他性）；判断靠两个性质，不靠提供者是谁。</div>
+<div class="ex"><span class="lb">例2</span>楼道装一盏灯成本 100 元/年，三个住户各自的估值分别为 60、50、40 元/年。（a）社会该不该装？（b）为什么它常常没装上？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+(a) 社会总收益 = 60+50+40 = 150 &gt; 100 → <b>该装</b>（总剩余 50）。注意公共品的总需求是<b>纵向加总</b>（各自估值相加），与私人物品横向加总不同。<br>
+(b) 灯无法排他 → 谁单独出钱都Cover不起（60 &lt; 100）→ 每个人都等别人掏钱（<b>搭便车</b>）→ 私人谈判卡在分摊比例 → 灯装不上。破解：物业费/税收统一收（政府供给），或联署分摊协议（科斯式）。</details></div>
+</section>
+
+<section id="c10s3">
+<h3>10.3　信息不对称</h3>
+<div class="def"><span class="lb">定义</span><b>逆向选择</b>（签约<b>前</b>，隐藏信息）：买方分不清质量 → 只按平均质量出价 → 高于均价的优质品退出 → 平均质量再降 → 市场萎缩（柠檬市场）。<b>道德风险</b>（签约<b>后</b>，隐藏行动）：投保后不再谨慎、雇员入职后偷懒。<br>对策：<b>信号</b>（卖方主动证明：保修、认证、学历）与<b>筛选</b>（买方设计选项让卖方自曝：免赔额分层）。</div>
+<div class="ex"><span class="lb">例3</span>二手车市场：50% 好车（值 10 万）、50% 烂车（值 4 万），买方无法分辨。逐步推演市场结局；「三年保修承诺」如何救市？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+① 买方出价 = 0.5×10 + 0.5×4 = <b>7 万</b>；<br>
+② 好车主要价 ≥ 10 &gt; 7 → 好车退出；市场只剩烂车；<br>
+③ 买方更新预期 → 出价 4 万 → <b>劣币驱逐良币</b>，市场规模萎缩。<br>
+<b>保修</b>：好车坏车率不同，保修对好车主成本低、对烂车主要价高 → 愿意承诺保修的恰是好车 → 承诺成了<b>可信信号</b>，好车得以按高价成交。信号要有效，必须<b>烂车模仿不起</b>（成本有差异）。</details></div>
+</section>
+
+<section id="c10s4">
+<h3>10.4　政府的角色与边界</h3>
+<div class="def"><span class="lb">定义</span><b>政府工具箱</b>：庇古税/补贴、排污权交易（总量管制+市场）、直接管制（标准、禁令）、公共品供给、强制信息披露。<b>政府失灵</b>的可能形态：信息不足（算不出最优税率）、寻租与监管俘获、政策时滞与一刀切。</div>
+<div class="thm"><span class="lb">原理</span><b>比较而非理想</b>：市场失灵 ≠ 政府干预必然更好；正确的问题是「<b>哪种失灵的代价更小</b>」。碳价 vs 排污权 vs 直接关停——目标相同（减排），差别在信息要求、激励强度与执行成本。经济学贡献的是权衡框架，不是标准答案。</div>
+<div class="ex"><span class="lb">例4</span>治理一条河的污染：上游 3 家工厂、下游 300 户渔民。适合科斯谈判还是庇古税？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+当事人少（3 家）→ 科斯思路或许可行（渔民联合、产权界定后谈判）。但 300 户分散 → <b>集体行动成本极高</b>（搭便车又来了）→ 现实中更可能由政府出手：征税（按边际外部成本）或发放可交易排污权（总量定死、额度市场化配置）。<br>
+<b>一般规律</b>：当事人少+责任清晰 → 谈判；当事人多+分散 → 税/权/管制。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 负外部性多生产、正外部性少生产；庇古税 = 最优点处的边际外部成本。<br>
+② 科斯前提：产权清晰 + 交易成本低；人多分散时失效。<br>
+③ 公共品判据 = 非排他 + 非竞争；总需求<b>纵向加总</b>；搭便车 → 政府供给。<br>
+④ 逆向选择在签约前（隐藏信息），道德风险在签约后（隐藏行动）；信号须「对手模仿不起」。<br>
+⑤ 政府失灵也存在；正确问法是「哪种失灵代价更小」。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（思考）教育是正外部性——市场产量与社会最优谁大？给一条补贴逻辑。</li>
+<li>负外部性（如污染）会导致市场？A. 生产过少　B. 生产过多　C. 恰好最优　D. 价格过高</li>
+<li>庇古税的正确税额是？A. 任意小额　B. 最优点处的边际外部成本　C. 平均外部成本　D. 厂商利润</li>
+<li>纯公共品的两个特征是？A. 排他 + 竞争　B. 非排他 + 非竞争　C. 排他 + 非竞争　D. 非排他 + 竞争</li>
+<li>逆向选择发生在？A. 签约后，隐藏行动　B. 签约前，隐藏信息　C. 生产环节　D. 交割时</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① 社会收益线在需求线上方 → 市场按私人收益决策 → Q<sub>市场</sub> &lt; Q*，<b>生产过少</b>；补贴 = 最优点处的边际外部收益（学费补贴/教育券），把社会收益「记进」个人账上。② <b>B</b>：私人成本 &lt; 社会成本 → 价格没算全 → 多生产；正外部性反之「少生产」。③ <b>B</b>：税额 = 最优点的边际外部成本，才能把市场恰好拉回 Q*（例1 中 = 4/单位）。④ <b>B</b>：国防、路灯——无法阻止不付钱的人享用，且多一人用不挤占别人；靠两个性质判定，不靠「谁提供」。⑤ <b>B</b>：柠檬市场机制——签约前不知道货好不好；签约后藏行动叫道德风险，一句话分清时点。</details></div>
+
+<h2 class="chapter" id="ch11">第十一章　宏观经济测度<small>先把温度计量准：GDP、物价与失业</small></h2>
+<p>宏观经济学讨论「总体」：一国一年的总产出、物价总水平、总就业。讨论之前必须先会<b>测量</b>——指标口径错一步，政策判断偏一丈。本章掌握三把尺子：GDP（产多少）、CPI 与通胀（贵多少）、失业率（闲多少）；以及最重要的辨析力——什么算「计入」、名义与实际怎么换算。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：与微观相对独立（可与第9–10章并行学）；算术 + 新闻常识（GDP、通胀率、失业率的报道）。<b>为什么排第十一</b>：宏观讲「总体」，但先讨论政策前必须会测量——指标口径错一步，第12章的药方就偏一丈。本章是宏观的「量尺课」，不解决怎么办，只解决「怎么量」。<b>支撑后续</b>：失业率 → 第12章菲利普斯曲线的纵轴；名义/实际换算 → 读懂新闻里的「增长幻觉」（名义涨 8% 可能只是物价涨 5%）。</div>
+
+<div class="tip"><span class="lb">大白话</span><b>GDP</b>=这一年这国「新做出」的东西和服务的总标价——二手房倒手不算（没新产出），中介费算（新服务）；自己给娃辅导作业不算（没上市场）。<b>CPI</b>=「照着老菜篮子买菜，今天比基准年贵了几成」。<b>失业率</b>=想工作的人里还没着落的比例——分母是「劳动力」，退休老爹和全职主妇不在里头。</div>
+
+<section id="c11s1">
+<h3>11.1　GDP 与三种核算</h3>
+<div class="def"><span class="lb">定义</span><b>GDP（国内生产总值）</b>：一国<b>境内</b>、一定时期内、生产的<b>最终</b>产品与服务的<b>市场价值</b>总和。四个关键词缺一不可：境内（不是国民！）、当期（二手货不算）、最终（避免重复计算）、市场价值（家务、地下经济不算）。</div>
+<div class="f">支出法（最常用）：Y = C + I + G + NX = 消费 + 投资 + 政府购买 + 净出口<br>收入法：工资 + 利息 + 租金 + 利润 + 间接税净额 + 折旧<br>生产法：各环节<b>增加值</b>之和（棉花 5 → 布料 12 → 成衣 30：增加值 5+7+18=30）</div>
+<div class="tip"><span class="lb">易错</span>三组「不算」：① 二手房/二手车转手、纯股票买卖（未生产新物）；② 转移支付（低保、退休金——没有对应生产）；③ 家务劳动、地下经济（未上市场）。而「存货增加」算投资 I（当期生产了但未卖出）。中介佣金、当年新增软件算——<b>判断口诀：当期、境内、新产出、有市场。</b></div>
+<div class="ex"><span class="lb">例1</span>某年数据：C = 60，企业新建厂房与存货 = 20，政府购买 = 15，出口 = 8，进口 = 3，政府发放养老金 10，居民购买去年建成的二手房 50（佣金 5）。求 GDP。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+逐项过筛：C = 60（日常消费）＋佣金 5（当期服务）→ C = 65？注意惯例：居住服务计入消费，但「二手房本身」不计——本题佣金 5 计入 C 或单列均可，房款 50 不计。<br>
+I = 20（厂房+存货，当期新产出）；G = 15（政府<b>购买</b>）；养老金 10 是<b>转移支付</b>，剔除；NX = 8 − 3 = 5。<br>
+GDP = 65 + 20 + 15 + 5 = <b>105</b>（若佣金并入 C）。<br>
+<b>三处陷阱</b>全踩中一遍：转移支付剔除、二手交易剔除、存货计入。</details></div>
+</section>
+
+<section id="c11s2">
+<h3>11.2　名义、实际与平减指数</h3>
+<div class="def"><span class="lb">定义</span><b>名义 GDP</b>：按当年价格算；<b>实际 GDP</b>：按基期（不变）价格算——只有它反映真实产出变化。<span class="f">GDP 平减指数 = 名义 GDP / 实际 GDP × 100<br>实际 GDP = 名义 GDP / 平减指数 × 100<br>近似：名义增速 ≈ 实际增速 + 通胀率</span></div>
+<div class="ex"><span class="lb">例2</span>某国名义 GDP 从 1000 增至 1120（+12%），平减指数从 100 升至 105。实际增长了多少？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+实际 GDP：1000/100×100 = 1000 → 1120/105×100 ≈ <b>1067</b>。<br>
+实际增速 ≈ 1067/1000 − 1 = <b>6.7%</b>；验证：12% ≈ 6.7% + 5%（通胀）✓。<br>
+<b>读新闻规范</b>： headline 的「GDP 增长 12%」是名义；扣掉 5% 价格因素，实际只长了 6.7%——「名义的繁荣」可能一半是涨价。</details></div>
+</section>
+
+<section id="c11s3">
+<h3>11.3　CPI 与通货膨胀</h3>
+<div class="def"><span class="lb">定义</span><b>CPI（消费者价格指数）</b>：固定一篮子消费品，成本相对基期的比值。<span class="f">CPI = 当期篮子成本 / 基期篮子成本 × 100<br>通胀率 π = (CPI₁ − CPI₀)/CPI₀<br>72 法则：物价翻倍年数 ≈ 72 / 年通胀率（%)</span></div>
+<div class="thm"><span class="lb">原理</span><b>CPI 倾向高估生活成本</b>（篮子固定之弊）：① <b>替代偏差</b>——涨价就换便宜的，篮子却不变；② <b>质量改进</b>没被扣除（手机更贵但强得多）；③ <b>新品缺席</b>（篮子里没有智能手机的年代）。与 GDP 平减指数之别：CPI 只含<b>消费篮子</b>且篮子固定；平减指数覆盖全部产出且篮子随期变。</div>
+<div class="ex"><span class="lb">例3</span>篮子基期成本 200 元，当期 220 元。求 CPI 与通胀率；按 72 法则，此通胀下物价几年翻倍？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+CPI = 220/200×100 = <b>110</b>；通胀率 = 10%。<br>
+翻倍年数 ≈ 72/10 = <b>7.2 年</b>。<br>
+<b>防坑</b>：通胀 10% 连续 7 年，购买力腰斩——「每年才 10%」的温水效应正是 72 法则要敲的警钟。</details></div>
+</section>
+
+<section id="c11s4">
+<h3>11.4　失业与自然率</h3>
+<div class="def"><span class="lb">定义</span><b>劳动力</b> = 就业 + 失业（「失业」须<b>在找工作</b>；退休、在学、气馁放弃者属非劳动力）。<span class="f">失业率 = 失业 / 劳动力 × 100%<br>劳动参与率 = 劳动力 / 成年人口 × 100%</span></div>
+<div class="thm"><span class="lb">原理</span><b>三类失业与自然率</b>：<b>摩擦性</b>（换工作空窗）、<b>结构性</b>（技能/地区错配）合称<b>自然失业率</b>——健康经济也存在、政策难以消除；<b>周期性失业</b>（总需求不足）才是逆周期政策的目标。<b>奥肯定律</b>：失业率每高出自然率 1 个百分点，实际 GDP 约低于潜在值 2%。</div>
+<div class="ex"><span class="lb">例4</span>成年人口 200 万：就业 94、登记失业 6、退休 70、在学 18、全职家务 10、气馁放弃求职 2（其余未统计）。求失业率；气馁工人重返市场会怎么改变它？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+劳动力 = 94 + 6 = 100；失业率 = 6/100 = <b>6%</b>。（退休/在学/家务/气馁者均非劳动力。）<br>
+气馁工人回归：劳动力 = 102，若其中 1 人找到工作 → 失业 7（原 6 + 重返未就业 1）；失业率 = 7/102 ≈ <b>6.9%</b>——<b>「复苏期失业率反而上升」</b>的统计假象：更多人相信能找到工作才回来排队。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① GDP 四关键词：境内、当期、最终、市场价值；支出法 Y = C+I+G+NX。<br>
+② 剔除：二手转手、转移支付、家务/地下经济；计入：存货、佣金、新建房。<br>
+③ 实际 GDP = 名义/平减×100；实际增速 = 名义 − 通胀（近似）。<br>
+④ CPI 高估生活成本（替代、质量、新品）；公共品般的「72 法则」算翻倍。<br>
+⑤ 失业率分母 = 劳动力；摩擦+结构性 = 自然率；气馁工人回归会推高失业率。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）名义 GDP 增 8%、通胀 5%，实际约增多少？若劳动参与率从 60% 升至 62% 而就业未变，失业率怎么动？</li>
+<li>下列<b>不</b>计入 GDP 的是？A. 新建住宅　B. 中介佣金　C. 政府养老金　D. 企业存货增加</li>
+<li>CPI 倾向高估生活成本，主要因为？A. 篮子固定（替代偏差、质量改进未扣、新品缺席）　B. 统计造假　C. 篮子太大　D. 基期选早了</li>
+<li>失业率的分母是？A. 总人口　B. 劳动力（就业 + 失业）　C. 成年人口　D. 就业人数</li>
+<li>自然失业率包含？A. 摩擦性 + 周期性　B. 摩擦性 + 结构性　C. 结构性 + 周期性　D. 三类全部</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① 实际 ≈ 8% − 5% = <b>3%</b>；参与率升、就业不变 → 新进入者暂处失业 → 分母分子同增 → <b>失业率上升</b>（并不代表恶化——「参与率拆穿失业率」）。② <b>C</b>：养老金是转移支付，没有对应的新生产；存货是「当期生产未卖出」，计入 I。③ <b>A</b>：你涨价就换便宜的，篮子却照旧按贵的算——所以 CPI 常比真实生活成本涨幅高。④ <b>B</b>：退休、在学、全职家务、气馁放弃者都不在分母里——分母错是最高频扣分点。⑤ <b>B</b>：健康经济也存在的「正常损耗」，逆周期政策主要治周期性的。</details></div>
+
+<h2 class="chapter" id="ch12">第十二章　总需求、总供给与政策<small>收官：把 11 章工具装进一台「经济恒温器」</small></h2>
+<p>最后一章回答全课的终极问题：经济过热或过冷时，怎么办？总需求-总供给模型给出框架：短期产出主要由总需求决定，财政与货币政策通过移动 AD 进行「需求管理」；乘数给杠杆，挤出给折扣，菲利普斯曲线划出权衡边界。学完本章，回头看第 1 章的稀缺与选择——宏观政策的每一分钱，仍是无数微观选择的加总。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第11章（三把尺子：GDP、通胀、失业）；第2–3章（供求的方向直觉、弹性思维）。<b>为什么排最后</b>：把微观行为加总到总体层面，回答全书的终极问题——经济过热或过冷时怎么办：乘数给杠杆、挤出给折扣、菲利普斯曲线划出「短期能换什么」的边界。<b>呼应全书</b>：学完回头看第1章——长期增长靠 PPF 外移（要素与技术），短期治理靠需求管理，本质上仍是同一个稀缺与选择问题。微观打地基，宏观封顶，闭环完成。</div>
+
+<div class="tip"><span class="lb">大白话</span>经济像台炉子：<b>总需求</b>是火力，<b>潜在产出</b>是理想炉温。太冷（衰退）就添柴——政府多花钱（财政）、央行放水降息（货币）；太热（通胀）就撤柴。但添柴有<b>乘数</b>（一石激起千层浪）、也有<b>挤出</b>（政府抢钱抬利率，压了民间投资）；火力与物价还有根跳绳拴着（短期菲利普斯曲线）——压失业常要忍受通胀，长期绳子会缩短回原位。</div>
+
+<section id="c12s1">
+<h3>12.1　总需求与乘数</h3>
+<div class="def"><span class="lb">定义</span><b>总需求 AD</b>：各价格水平下经济对最终产品的总支出 = C + I + G + NX。<b>边际消费倾向 MPC</b> = ΔC/ΔY：新增 1 元收入中被消费的比例。</div>
+<div class="f">政府支出乘数 k = 1/(1 − MPC)　（MPC = 0.8 → k = 5）<br>税收乘数 = −MPC/(1−MPC)　（绝对值更小：减税先经「储蓄漏斗」）<br>机制：ΔG → 变成他人收入 → 再消费（MPC×）→ 再变成收入 → …循环放大</div>
+<div class="ex"><span class="lb">例1</span>MPC = 0.8。政府增购 20 亿，或同额减税 20 亿，产出各增多少？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+支出：ΔY = 5 × 20 = <b>100 亿</b>。<br>
+减税：ΔY = (0.8/0.2) × 20 = <b>80 亿</b>——第一轮 20 亿全进口袋但只被花掉 0.8×20=16 亿，比政府直接购买「漏」了一轮。<br>
+<b>结论</b>：等额下，支出乘数 &gt; 税收乘数；但减税的「落袋自由」常在政治上更快——经济与政治的计时器不同步。</details></div>
+</section>
+
+<section id="c12s2">
+<h3>12.2　AD–AS 模型</h3>
+<div class="def"><span class="lb">定义</span><b>AD 曲线</b>：P↓ → 实际余额↑、利率↓、出口竞争力↑ → 总需求量↑，AD 向右下倾斜。<b>短期 AS</b> 向右上倾斜（价格↑、工资滞后 → 利润↑ → 多产）；<b>长期 AS（LAS）</b>垂直于<b>潜在产出</b> Y*——长期看，产出由要素与技术决定，价格只是「名义」。</div>
+<div class="thm"><span class="lb">原理</span><b>需求冲击的两段剧</b>：AD 右移 → 短期：P 与 Y 同升（沿短期 AS 滑）；长期：工资与预期补涨 → 短期 AS 上移 → 回到 Y*，只留更高物价。<b>短期靠需求、长期靠供给</b>——需求管理能熨平波动，不能创造长期增长；长期增长要看第 1 章的 PPF 外移（要素与技术）。</div>
+
+<div class="fig">
+<svg viewBox="0 0 360 280" role="img" aria-label="AD-AS模型">
+  <line class="ax" x1="42" y1="242" x2="336" y2="242"/>
+  <line class="ax" x1="42" y1="242" x2="42" y2="18"/>
+  <text class="sub2" x="322" y="258">产出 Y</text>
+  <text class="sub2" x="14" y="26">价格 P</text>
+  <line class="cur" x1="200" y1="26" x2="200" y2="242" stroke="#9db9d4" stroke-dasharray="6 5"/>
+  <text class="sub2" x="206" y="40">LAS（潜在产出 Y*）</text>
+  <line class="cur" x1="60" y1="60" x2="320" y2="220" stroke="#c0392b"/>
+  <text class="lbl" x="290" y="238" fill="#c0392b">AD</text>
+  <line class="cur" x1="60" y1="220" x2="320" y2="60" stroke="#2e9e5b"/>
+  <text class="lbl" x="290" y="52" fill="#2e9e5b">SRAS</text>
+  <line class="cur" x1="60" y1="24" x2="320" y2="184" stroke="#c0392b" stroke-dasharray="5 5" stroke-width="1.6"/>
+  <text class="sub2" x="96" y="60">AD 右移（刺激）→</text>
+  <circle cx="190" cy="140" r="5" fill="#2e86c1"/>
+  <text class="lbl" x="150" y="132">短期均衡</text>
+  <text class="sub2" x="64" y="252">短期：P、Y 同升（沿 SRAS 滑）；长期：回 Y*，只留更高物价</text>
+</svg>
+<p class="cap"><b>图 12-1　AD–AS 模型</b>：短期看 AD 与 SRAS 的交点，长期一切归位到垂直的 LAS——「短期靠需求、长期靠供给」。</p>
+</div>
+<div class="ex"><span class="lb">例2</span>央行放水刺激地产繁荣：AD 右移，短期产出超过潜在水平。描述随后的自动调整，并说明「软着陆 vs 硬着陆」的图形含义。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+短期：P↑、Y &gt; Y*（过热，失业率低于自然率）。<br>
+自动调整：用工紧张 → 工资与成本补涨 → 短期 AS 上移 → Y 回落至 Y*、P 更高。<br>
+<b>软着陆</b>：政策提前小幅降温，AS 缓慢上移、Y 平滑回 Y*；<b>硬着陆</b>：紧缩过猛 → AD 左移过深 → Y 大幅低于 Y*（衰退）。图形语言的分歧点全在「AD 移多快、AS 追多稳」。</details></div>
+</section>
+
+<section id="c12s3">
+<h3>12.3　财政政策与挤出效应</h3>
+<div class="def"><span class="lb">定义</span><b>财政政策</b>：政府改变支出 G 与税收 T 以移动 AD。扩张 = 增 G / 减 T。<b>挤出效应</b>：政府借钱 → 利率↑ → 私人投资 I 被压缩——乘数的「对冲折扣」。经济越近充分就业、利率越自由浮动，挤出越大。</div>
+<div class="ex"><span class="lb">例3</span>IS–LM 框架：IS：Y = 1000 − 100r；LM：Y = 600 + 100r。政府支出 +50（MPC = 0.8）后，新均衡与挤出量？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+原均衡：1000 − 100r = 600 + 100r → r = 2，Y = <b>800</b>。<br>
+IS 右移 k×ΔG = 5×50 = 250 → 新 IS：Y = 1250 − 100r。<br>
+新均衡：1250 − 100r = 600 + 100r → r = 3.25，Y = <b>925</b>。<br>
+产出只增 125，理论乘数效应 250 → <b>被挤出 125</b>（利率 2→3.25 挤掉的私人开支）。衰退深、LM 平缓时折扣小，过热时折扣大——「逆周期财政的黄金期是深谷」。</details></div>
+</section>
+
+<section id="c12s4">
+<h3>12.4　货币政策三大工具</h3>
+<div class="def"><span class="lb">定义</span><b>货币政策工具</b>：① <b>公开市场操作</b>（央行买卖国债——最常用、最精准）；② <b>法定准备金率</b>（威力猛、少用）；③ <b>再贴现率</b>（信号意义强）。传导链：买入国债/降息 → 货币供给↑ → 利率↓ → <b>投资 I↑ → AD↑</b>（宏观版的需求曲线右移）。</div>
+<div class="ex"><span class="lb">例4</span>经济位于潜在产出下方，通胀温和。央行公开市场<b>买入</b>国债。写出完整传导链；若经济已在潜在产出之上，同一操作有什么风险？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+买入国债 → 央行把准备金注入银行体系 → 货币供给↑ → 市场利率↓ → 企业贷款成本降 → I↑ → AD 右移 → 沿短期 AS：Y↑（失业降）、P 温和↑——正是「逆周期注水」的剧本。<br>
+<b>风险</b>：若 Y 已 ≥ Y*，AD 再右移只会沿着<b>接近垂直</b>的区间推价格 → 通胀（甚至吹资产泡沫）。货币政策的第一课：<b>看温度注水</b>，误判时机比不作为更贵。</details></div>
+</section>
+
+<section id="c12s5">
+<h3>12.5　菲利普斯曲线</h3>
+<div class="def"><span class="lb">定义</span><b>短期菲利普斯曲线</b>：通胀与失业的<b>短期替代</b>关系（压低失业要以更高通胀为价）。<b>长期菲利普斯曲线</b>：垂直于<b>自然失业率</b>——预期追上现实后，任何通胀率对应的都是同一个失业率；扩张只会「更高的通胀 + 同样的失业」。</div>
+<div class="thm"><span class="lb">原理</span><b>预期的报复</b>：政策者反复用「意外通胀」买低失业 → 公众预期上调 → 短期曲线整体上移 → 最终「滞胀」（高通胀 + 高失业同时出现，如 1970 年代）。启示：宏观政策可信度本身就是资源——<b>管理预期与管理货币同等重要</b>。</div>
+<div class="ex"><span class="lb">例5</span>某央行宣布「未来五年通胀目标 2%」并获得信任。与「相机抉择、走一步看一步」相比，长期失业表现会不同吗？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+长期失业率 = 自然率，<b>不由货币政策决定</b>——两者长期失业表现相同（曲线垂直）。<br>
+区别在路径与波动：可信的通胀目标锚定预期 → 短期曲线不因猜忌而上蹿下跳 → <b>同样失业率下通胀更低、冲击更小</b>。「规则」赢在稳定预期，不在改变长期失业。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 乘数 k = 1/(1−MPC)；支出乘数 &gt; 税收乘数（储蓄漏斗）。<br>
+② AD-AS：短期看需求（P、Y 同向），长期回到潜在产出、只留价格；长期增长靠供给面。<br>
+③ 财政：增G/减T 移 AD；挤出 = 政府借款抬利率压缩 I；深谷期乘数最「真」。<br>
+④ 货币三工具：公开市场操作（主力）、准备金率（猛药）、再贴现率（信号）；传导 = 利率→I→AD。<br>
+⑤ 短期菲利普斯有替代、长期垂直于自然率；滞胀 = 预期调整后的「双输」。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>（计算）MPC = 0.75，衰退缺口 200 亿。政府须增支多少（不计挤出）？若利率上浮挤出 20% 的乘数效应呢？</li>
+<li>MPC = 0.8 时，政府支出乘数是？A. 0.8　B. 4　C. 5　D. 0.2</li>
+<li>挤出效应的机制是？A. 政府花钱 → 利率↑ → 私人投资被压缩　B. 消费者不敢花钱　C. 企业偷税　D. 进口增加</li>
+<li>需求冲击（AD 右移）的长期归宿是？A. 产出永久更高　B. 回到潜在产出 Y*，只留更高物价　C. 物价不变　D. 失业率永久下降</li>
+<li>长期菲利普斯曲线是？A. 向右下倾斜　B. 垂直于自然失业率　C. 水平　D. 不存在</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① k = 1/0.25 = 4 → ΔG = 200/4 = <b>50 亿</b>；乘数净效应打八折（4→3.2）→ ΔG = 200/3.2 = <b>62.5 亿</b>——挤出越大，剂量越大。② <b>C</b>：k = 1/(1−0.8) = 5。③ <b>A</b>：政府借钱抬高利率，私人「被挤出」；经济越接近充分就业、挤出越大。④ <b>B</b>：短期 P、Y 同升，长期工资预期补涨把 SRAS 推上去，产出归位——「短期靠需求、长期靠供给」。⑤ <b>B</b>：预期追上现实后，任何通胀率只对应同一个失业率；滞胀（高通胀 + 高失业）就是「试图绕过它」的代价。</details></div>
+
+<h2 class="chapter" id="appA">附录A　大白话手册<small>每一章用一句人话讲透——直觉断了的时候来这里充电</small></h2>
+
+<h3 id="appA1">A.1　一句话本质速查表</h3>
+<table class="t-txt">
+<tr><th>章节</th><th>一句话本质</th></tr>
+<tr><td>1 经济学思维</td><td>稀缺→必须选→选了就放弃次优（机会成本）；决策只看「下一单位」值不值（边际）</td></tr>
+<tr><td>2 供给与需求</td><td>价格是恒温器：多了降价、少了涨价，Q<sub>d</sub>=Q<sub>s</sub> 就是家</td></tr>
+<tr><td>3 弹性</td><td>弹性=敏感度：越刚需越没替代，越「逃不掉」；富弹降价增收、缺弹提价增收</td></tr>
+<tr><td>4 消费者选择</td><td>每一元钱花在哪里都同样「值」时，你已无可再优化（MU<sub>x</sub>/P<sub>x</sub> = MU<sub>y</sub>/P<sub>y</sub>）</td></tr>
+<tr><td>5 生产与成本</td><td>MC 是方向盘、ATC 是成绩单；连「料钱」都赚不回就关门（min AVC）</td></tr>
+<tr><td>6 完全竞争</td><td>人人都是价格接受者 → P=MC，社会蛋糕最大，长期利润被「进人」磨平</td></tr>
+<tr><td>7 垄断</td><td>想多卖就得全体降价（MR&lt;P）→ 量少价高利润肥，消失的三角叫 DWL</td></tr>
+<tr><td>8 垄断竞争与寡头</td><td>差异化给你小垄断，进入者把利润磨平；巨头下棋，纳什均衡常锁死在坏结局</td></tr>
+<tr><td>9 要素市场</td><td>工资=你的边际产出×价格（MRP=W）；越稀缺的要素，租金越多</td></tr>
+<tr><td>10 市场失灵</td><td>价格没说全真话：有人买单没上账（外部性）、有人白蹭（公共品）、有人看走眼（信息不对称）</td></tr>
+<tr><td>11 宏观测度</td><td>先量准再开方：GDP 量产出、CPI 量物价、失业率量闲置——口径错了全盘错</td></tr>
+<tr><td>12 AD-AS 与政策</td><td>短期救火靠需求管理（乘数加杠杆、挤出打折扣），长期增长靠供给（PPF 外移）</td></tr>
+</table>
+
+<h3 id="appA2">A.2　生活中的经济学案例</h3>
+<div class="ex"><span class="lb">案例1</span><b>（机会成本）</b>「免费」的演唱会排 4 小时队：票面价 0，但 4 小时的工资 400 元是机会成本——世界上没有免费的馅饼，只有没标价的账单。</div>
+<div class="ex"><span class="lb">案例2</span><b>（供求+管制）</b>春运火车票价 20 年不涨 → 黄牛与抢票软件（价格上限的短缺症状）；机票放开定价 → 提前买便宜（价格调节供给与需求）。同一张「限价」分析框架，冷暖两重天。</div>
+<div class="ex"><span class="lb">案例3</span><b>（弹性）</b>烟草税年年加：烟瘾（低弹性）→ 税几乎全落在烟民头上且收入稳定——政府最爱对「缺乏弹性」的商品征税，因为既不减收又显道义。</div>
+<div class="ex"><span class="lb">案例4</span><b>（囚徒困境）</b>电商大促全平台「全网最低价」：互不相让 = 典型囚徒困境；唯一解药是差异化（第8.1节）或重复博弈里的纪律（平台规则）。</div>
+<div class="ex"><span class="lb">案例5</span><b>（外部性）</b>邻居装修电钻声：他的「私人成本」不含你的耳朵 → 市场自动「过量施工」。物业规定「周末禁施工」= 一份写进村规民约的庇古税。</div>
+<div class="ex"><span class="lb">案例6</span><b>（信号）</b>「包售后三年」的二手卖家：好车敢承诺、烂车不敢——你在判断信息不对称时，要学的是找<b>「模仿不起」的信号</b>，而不是听口号。</div>
+
+<h2 class="chapter" id="appB">附录B　防坑指南与口诀<small>考前 30 分钟：把 B.1 扫一遍防丢分，B.2 读两遍稳手感</small></h2>
+
+<h3 id="appB1">B.1　常见错误 TOP 12</h3>
+<div class="sum"><span class="lb">防坑</span>
+① <b>滑动 vs 移动</b>：价格变=滑动，别把「收入↑需求右移」说成「需求量增加」。<br>
+② <b>垄断定价</b>：禁止用 P=MC 求产量——垄断是 MR=MC 定 Q、回需求线查 P。<br>
+③ <b>MC 取上升段</b>：P=MC 若有两个交点，取右边的（MC 上升段）。<br>
+④ <b>沉没成本</b>：已花掉的钱不进机会成本，更不该影响下一步决策。<br>
+⑤ <b>零经济利润 ≠ 白干</b>：正常利润已计入成本，零利润 = 赚得刚好。<br>
+⑥ <b>停产点</b>：短期看 min AVC 不是 min ATC；亏损经营可能仍是最优。<br>
+⑦ <b>税收归宿</b>：与法律向谁征收无关，弹性小者多担——别答「向卖方征就卖方担」。<br>
+⑧ <b>CPI 分母</b>：失业率=失业/劳动力，别除以总人口；气馁工人退出会「美化」指标。<br>
+⑨ <b>名义 vs 实际</b>：跨年比较必须折实际；「GDP 翻倍」先问名义还是真实。<br>
+⑩ <b>转移支付不计入 GDP</b>：养老金、失业金是再分配，不是新产出。<br>
+⑪ <b>公共品判定</b>：靠「排他性+竞争性」两问，不靠「政府提供与否」。<br>
+⑫ <b>乘数与挤出</b>：乘数是利率不变的理论值；答题别忘了「挤出折扣」与经济闲置度。</div>
+
+<h3 id="appB2">B.2　记忆口诀总表</h3>
+<table class="t-txt">
+<tr><th>主题</th><th>口诀</th></tr>
+<tr><td>需求线移动因素</td><td>「收相偏预数」——收入、相关品、偏好、预期、买者数量</td></tr>
+<tr><td>供给线移动因素</td><td>「成技预税数」——成本、技术、预期、税收补贴、卖者数</td></tr>
+<tr><td>弹性与总收益</td><td>「富弹降价收多，缺弹提价收多；单位弹性，收到封顶」</td></tr>
+<tr><td>消费者均衡</td><td>「花光预算，每元等饱」——预算用尽 + MU/P 相等</td></tr>
+<tr><td>厂商决策三步</td><td>「一看 AVC 停不停，二找 MC 定产量，三用 ATC 算输赢」</td></tr>
+<tr><td>垄断四步法</td><td>「需求翻倍求 MR，MR=MC 定数量，回身查价在需求，利润补齐 DWL 账」</td></tr>
+<tr><td>税收归宿</td><td>「弹性的逃，刚性的扛」</td></tr>
+<tr><td>宏观政策</td><td>「衰退添柴（扩张），过热撤火（紧缩）；财政直给，货币绕道（利率）」</td></tr>
+<tr><td>失灵四侦破</td><td>「旁人买单（外部性）、白蹭不掏（公共品）、看走眼（信息）、一家独大（垄断）」</td></tr>
+</table>
+
+<h2 class="chapter" id="appC">附录C　全书公式与图形速查<small>一页纸过完全部公式——考前最后一站</small></h2>
+
+<h3>C.1　市场与消费者（第1–4章）</h3>
+<div class="f">机会成本 = 直接成本 + 放弃的次优收入（剔除不变支出与沉没成本）<br>
+均衡：Q<sub>d</sub>(P*) = Q<sub>s</sub>(P*)；短缺 = Q<sub>d</sub>−Q<sub>s</sub>（P&lt;P*）；过剩 = Q<sub>s</sub>−Q<sub>d</sub>（P&gt;P*）<br>
+需求弹性（中点）E<sub>d</sub> = |ΔQ/(Q₁+Q₂) ÷ ΔP/(P₁+P₂)|；TR 法则见 B.2<br>
+交叉弹性判替代（+）/互补（−）；收入弹性判正常（+）/劣等（−）、&gt;1 高档<br>
+预算线：P<sub>x</sub>Q<sub>x</sub> + P<sub>y</sub>Q<sub>y</sub> = M，斜率 −P<sub>x</sub>/P<sub>y</sub><br>
+消费者均衡：预算花光 + MU<sub>x</sub>/P<sub>x</sub> = MU<sub>y</sub>/P<sub>y</sub><br>
+消费者剩余 CS = ½ × Q* × (a − P*)（线性需求 P = a − bQ）</div>
+
+<h3>C.2　厂商与结构（第5–9章）</h3>
+<div class="f">成本族：TC = FC + VC；ATC = TC/Q；AVC = VC/Q；MC = ΔTC/ΔQ<br>
+关键交点：MC ↗ 穿过 AVC、ATC 各自最低点；ATC−AVC = AFC → 0<br>
+完全竞争：P = AR = MR；Q*：P = MC（上升段）；π = (P−ATC)Q*<br>
+停产 P &lt; min AVC；退出 P &lt; min ATC；长期均衡 P = min ATC，π = 0<br>
+垄断：MR = a−2bQ（线性需求斜率×2）；Q*: MR = MC；P* 在需求线上；π = (P*−ATC)Q*<br>
+DWL = ½(P*−MC)(Q<sub>c</sub>−Q*)；勒纳：(P−MC)/P = 1/E<sub>d</sub>；三级歧视 P<sub>i</sub> = MC·E<sub>i</sub>/(E<sub>i</sub>−1)<br>
+要素：MRP = MR×MP（竞争=P×MP）；雇到 MRP = W；基尼 G = 1 − 2×(洛伦兹线下面积)</div>
+
+<h3>C.3　宏观（第10–12章）</h3>
+<div class="f">GDP：Y = C + I + G + NX（支出法）；平减指数 = 名义/实际×100<br>
+CPI = 当期篮子/基期篮子×100；通胀率 = ΔCPI/CPI₀；翻倍年数 ≈ 72/π<br>
+失业率 = 失业/劳动力；奥肯定律：失业率每高 1pp ↔ 实际 GDP 低于潜在约 2%<br>
+乘数：k = 1/(1−MPC)；税收乘数 = −MPC/(1−MPC)（绝对值更小）<br>
+IS–LM 均衡：联立 IS 与 LM 解 r、Y；挤出 = 乘数理论值 − 实际 ΔY<br>
+菲利普斯：短期通胀-失业替代；长期垂直于自然失业率</div>
+
+<h2 class="chapter" id="appD">附录D　术语中英对照表<small>读英文文献、看国际新闻不慌——核心术语一网打尽</small></h2>
+<table>
+<tr><th>中文</th><th>英文</th><th>中文</th><th>英文</th></tr>
+<tr><td>稀缺性</td><td>scarcity</td><td>边际</td><td>marginal</td></tr>
+<tr><td>机会成本</td><td>opportunity cost</td><td>沉没成本</td><td>sunk cost</td></tr>
+<tr><td>实证 / 规范</td><td>positive / normative</td><td>理性人假设</td><td>rational agent</td></tr>
+<tr><td>生产可能边界</td><td>production possibilities frontier (PPF)</td><td>帕累托效率</td><td>Pareto efficiency</td></tr>
+<tr><td>需求 / 供给</td><td>supply and demand</td><td>市场均衡</td><td>market equilibrium</td></tr>
+<tr><td>过剩 / 短缺</td><td>surplus / shortage</td><td>价格上限 / 下限</td><td>price ceiling / floor</td></tr>
+<tr><td>弹性</td><td>elasticity</td><td>缺乏弹性 / 富有弹性</td><td>inelastic / elastic</td></tr>
+<tr><td>替代品 / 互补品</td><td>substitute / complement</td><td>正常品 / 劣等品</td><td>normal / inferior good</td></tr>
+<tr><td>总收益</td><td>total revenue (TR)</td><td>丰收悖论</td><td>paradox of plenty</td></tr>
+<tr><td>效用 / 边际效用</td><td>utility / marginal utility (MU)</td><td>预算约束</td><td>budget constraint</td></tr>
+<tr><td>消费者剩余</td><td>consumer surplus (CS)</td><td>替代 / 收入效应</td><td>substitution / income effect</td></tr>
+<tr><td>生产函数</td><td>production function</td><td>边际收益递减</td><td>diminishing marginal returns</td></tr>
+<tr><td>固定 / 可变成本</td><td>fixed / variable cost (FC/VC)</td><td>平均 / 边际成本</td><td>average / marginal cost (ATC/MC)</td></tr>
+<tr><td>规模经济</td><td>economies of scale</td><td>停产点 / 退出点</td><td>shutdown / exit point</td></tr>
+<tr><td>完全竞争</td><td>perfect competition</td><td>价格接受者</td><td>price taker</td></tr>
+<tr><td>经济利润</td><td>economic profit</td><td>进入壁垒</td><td>barriers to entry</td></tr>
+<tr><td>垄断</td><td>monopoly</td><td>自然垄断</td><td>natural monopoly</td></tr>
+<tr><td>无谓损失</td><td>deadweight loss (DWL)</td><td>价格歧视</td><td>price discrimination</td></tr>
+<tr><td>勒纳指数</td><td>Lerner index</td><td>垄断竞争</td><td>monopolistic competition</td></tr>
+<tr><td>寡头</td><td>oligopoly</td><td>博弈 / 纳什均衡</td><td>game / Nash equilibrium</td></tr>
+<tr><td>占优策略</td><td>dominant strategy</td><td>囚徒困境</td><td>prisoner's dilemma</td></tr>
+<tr><td>卡特尔</td><td>cartel</td><td>弯折需求曲线</td><td>kinked demand curve</td></tr>
+<tr><td>派生需求</td><td>derived demand</td><td>边际产量收益</td><td>marginal revenue product (MRP)</td></tr>
+<tr><td>经济租</td><td>economic rent</td><td>基尼系数</td><td>Gini coefficient</td></tr>
+<tr><td>洛伦兹曲线</td><td>Lorenz curve</td><td>外部性</td><td>externality</td></tr>
+<tr><td>庇古税</td><td>Pigouvian tax</td><td>科斯定理</td><td>Coase theorem</td></tr>
+<tr><td>公共品 / 公共资源</td><td>public good / common resource</td><td>搭便车</td><td>free rider</td></tr>
+<tr><td>逆向选择 / 道德风险</td><td>adverse selection / moral hazard</td><td>信号 / 筛选</td><td>signaling / screening</td></tr>
+<tr><td>柠檬市场</td><td>lemon market</td><td>公地悲剧</td><td>tragedy of the commons</td></tr>
+<tr><td>国内生产总值</td><td>GDP</td><td>名义 / 实际 GDP</td><td>nominal / real GDP</td></tr>
+<tr><td>平减指数</td><td>GDP deflator</td><td>消费者价格指数</td><td>consumer price index (CPI)</td></tr>
+<tr><td>通货膨胀</td><td>inflation</td><td>自然失业率</td><td>natural rate of unemployment</td></tr>
+<tr><td>奥肯定律</td><td>Okun's law</td><td>总需求 / 总供给</td><td>aggregate demand / supply (AD/AS)</td></tr>
+<tr><td>乘数效应</td><td>multiplier effect</td><td>挤出效应</td><td>crowding out</td></tr>
+<tr><td>潜在产出</td><td>potential output</td><td>菲利普斯曲线</td><td>Phillips curve</td></tr>
+<tr><td>滞胀</td><td>stagflation</td><td>看不见的手</td><td>invisible hand</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>背术语不用背整行：<b>只记「中文 → 英文首字母 + 一句话含义」</b>，例如「DWL = Deadweight Loss = 消失的蛋糕」。读到英文新闻出现这些词，先翻回对应章节的大白话框，10 秒找回直觉。</div>
+
+<h2 class="chapter" id="appE">附录E　学习资源指南<small>本教程之外往哪走：视频课、社区论坛与常逛的知识/思路网站</small></h2>
+
+<p>学完本书 12 章后，最有效的巩固方式是<b>换一个讲法再学一遍</b>（视频）、<b>把疑问拿到社区里验证</b>（论坛）、<b>用真实世界的信息持续喂给模型</b>（网站）。以下资源按用途分三类，✓ 表示免费或基础功能免费。</p>
+
+<h3>E.1　视频课程与教程（官方 / YouTube / 公开课）</h3>
+<table>
+<tr><th style="width:26%">资源</th><th style="width:20%">类型</th><th>特点与建议用法</th></tr>
+<tr><td>① Khan Academy（可汗学院）<br>khanacademy.org/economics-finance-domain ✓</td><td>官方课程 · 英文</td><td>最标准的<b>经济学原理入门</b>视频库，微观+宏观全覆盖，每段几分钟、配练习题。适合第一遍学习时对照本书第2–8章逐个击破。</td></tr>
+<tr><td>② Marginal Revolution University（MRU）<br>mru.org（YouTube 同名频道）✓</td><td>官方课程 · 英文</td><td>经济学家 Tyler Cowen 与 Alex Tabarrok 主持的免费大学级课程，<b>换讲法复习的最佳选择</b>；「Everyday Economics」系列用日常例子讲直觉，正对本书各章「大白话」框。</td></tr>
+<tr><td>③ MIT OpenCourseWare 14.01 Principles of Microeconomics<br>ocw.mit.edu ✓</td><td>官方课程 · 英文</td><td>MIT 真实课堂录像 + 讲义 + 习题及答案。想检验自己是否真学懂本书第5–8章（成本、四种市场结构），用它课后题自测。</td></tr>
+<tr><td>④ CrashCourse Economics（YouTube）✓</td><td>YouTube 频道 · 英文</td><td>35 集轻快速览，覆盖宏观（GDP、通胀、财政/货币政策）较多，适合通勤时当「预习片」。深度不及本书，胜在快。</td></tr>
+<tr><td>⑤ Jacob Clifford（YouTube）<br>jacobclifford.com ✓</td><td>YouTube 频道 · 英文</td><td>以<b>图解和口诀</b>见长的 AP 经济学名师，考前冲刺视频极短极准；他讲的供求、弹性、AD-AS 图形口诀和本书第2、3、12章互为印证。</td></tr>
+<tr><td>⑥ 中国大学 MOOC / 学堂在线<br>icourse163.org · xuetangx.com ✓</td><td>官方课程 · 中文</td><td>搜「经济学原理」「微观经济学」可找到北大、清华、复旦等校的完整公开课，有作业与考试。想要中文课堂节奏和中文答疑时的首选。</td></tr>
+<tr><td>⑦ 网易公开课「耶鲁大学：金融市场」等<br>open.163.com ✓</td><td>官方课程 · 中文字幕</td><td>耶鲁 Shiller 的《金融市场》偏应用与制度，适合读完本书宏观部分后延伸；站内还汇集多所名校经济类课程的中文字幕版。</td></tr>
+</table>
+
+<h3>E.2　论坛与问答社区（把疑问拿出来验证）</h3>
+<table>
+<tr><th style="width:26%">社区</th><th style="width:20%">语言</th><th>特点与提问姿势</th></tr>
+<tr><td>① Economics Stack Exchange<br>economics.stackexchange.com ✓</td><td>英文</td><td>最严肃的经济学问答站，回答常附文献出处。提「为什么」式概念问题（如「为何完全竞争长期利润为零」）命中率高；先搜历史提问，多数概念问题已有高质量解答。</td></tr>
+<tr><td>② r/AskEconomics（Reddit）<br>reddit.com/r/AskEconomics ✓</td><td>英文</td><td>温和版经济学问答：有审稿机制的回帖者解释日常经济现象，语气友好、门槛低。适合「新闻里说 X，模型上怎么看」这类问题。</td></tr>
+<tr><td>③ r/Economics · r/BehavioralEconomics 等（Reddit）✓</td><td>英文</td><td>主版 r/Economics 偏新闻与论文转发，读讨论比提问更有价值；另有行为经济学、经济史等子版可按兴趣订阅。</td></tr>
+<tr><td>④ Marginal Revolution（博客）<br>marginalrevolution.com ✓</td><td>英文</td><td>不完全是论坛，但评论区质量极高：Tyler Cowen 每天用经济学视角拆解世界，是<b>「经济学思维」训练场</b>——读完一条，先自己用本书框架分析，再看评论。</td></tr>
+<tr><td>⑤ EconLog / EconLog comments<br>econlog.econlib.org ✓</td><td>英文</td><td>经济与自由图书馆（Econlib）旗下的日常经济博客，评论区长年聚集爱好者与从业者，讨论「政策利弊」类话题。</td></tr>
+<tr><td>⑥ 知乎「经济学」话题 · 经济学专业圆桌<br>zhihu.com ✓</td><td>中文</td><td>中文社区里高赞回答中科普质量差异大，<b>只看高赞 + 多方交叉验证</b>；搜本书术语（如「机会成本」「消费者剩余」）找通俗解释素材。</td></tr>
+<tr><td>⑦ 一亩三分地 · ChiehPing 等留学/学术论坛<br>1point3acres.com ✓</td><td>中文</td><td>以申请经济学硕博、课程笔记与教材经验贴见长；想走学术路线时的信息集散地。</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>提问前的「三层自检」：① 我能用本书哪一章的模型表述这个问题？② 搜索站内历史，是否已有人问过？③ 我的问题能否被反驳（即存在可观察的证据）？三层都过，得到好回答的概率会显著提高。</div>
+
+<h3>E.3　知识与思路网站（持续喂料：数据、文章、视角）</h3>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:20%">类别</th><th>读什么、怎么用</th></tr>
+<tr><td>① Investopedia<br>investopedia.com ✓</td><td>术语与概念 · 英文</td><td>经济学与金融概念的<b>在线词典</b>：查术语、查机构（如「什么是美联储贴现率」）最快捷。配本书附录 D 术语表使用。</td></tr>
+<tr><td>② FRED（圣路易斯联储数据库）<br>fred.stlouisfed.org ✓</td><td>数据 · 英文</td><td>全球最好用的宏观经济数据库之一：GDP、CPI、失业率、利率，一键画图可导出。学完第11–12章后，拿真实数据重画一遍 AD-AS 相关走势。</td></tr>
+<tr><td>③ Our World in Data<br>ourworldindata.org ✓</td><td>数据可视化 · 英文</td><td>用图表讲「世界如何变化」：贫困、增长、不平等、能源。每张图背后有完整数据与方法说明，是<b>「用证据说话」</b>的典范。</td></tr>
+<tr><td>④ The IMF / World Bank Data<br>imf.org · data.worldbank.org ✓</td><td>官方数据 · 英文</td><td>跨国比较的权威来源：World Economic Outlook、世界发展指标。做「比较不同国家通胀/增长」类小项目时的第一站。</td></tr>
+<tr><td>⑤ NBER Working Papers<br>nber.org（论文正文多免费）</td><td>前沿研究 · 英文</td><td>经济学顶级工作论文库。不必逐篇读，看<b>摘要 + 结论</b>，训练「研究讲了什么问题、用了什么数据、结论多大」的速读能力。</td></tr>
+<tr><td>⑥ VoxEU / CEPR<br>voxeu.org ✓</td><td>研究通俗化 · 英文</td><td>把 NBER 级别的研究写成 1000 字左右的通俗专栏，是「前沿研究 → 大白话」的中转站，比啃论文轻得多。</td></tr>
+<tr><td>⑦ The Economist《经济学人》<br>economist.com（部分免费）</td><td>新闻与评论 · 英文</td><td>每周用经济学框架写时事。读法：每篇先猜「作者会用哪个模型」，再看论证；是本书「实证 vs 规范」（第1.3节）的日常训练场。</td></tr>
+<tr><td>⑧ Econlib（经济学图书馆）<br>econlib.org ✓</td><td>经典文献 · 英文</td><td>收录《国富论》等经济学经典全文与百科条目，想追溯「这条思路最早从哪来」时翻这里。</td></tr>
+<tr><td>⑨ 第一财经 · 财新网<br>yicai.com · caixin.com</td><td>财经新闻 · 中文</td><td>中文财经媒体的代表：第一财经日常免费、财新深度报道部分付费。用第11–12章的框架读国内宏观新闻，验证「新闻数据 ↔ 教科书概念」的对应。</td></tr>
+<tr><td>⑩ 国家统计局 · 中国人民银行<br>stats.gov.cn · pbc.gov.cn ✓</td><td>官方数据 · 中文</td><td>一手中文数据源：月度 CPI、PMI、社融、货币政策报告。写课程论文或分析国内宏观时的引用首选。</td></tr>
+</table>
+<div class="tip"><span class="lb">搭配建议</span>三者各挑 <b>1+1+1</b> 就够：一个视频课（如 MRU）换讲法复习、一个社区（如 r/AskEconomics）丢问题、一个网站（如 FRED）每周看一条数据曲线。资源贵在<b>持续</b>，不在收藏多少。</div>
+
+<h3>E.4　推荐书籍书单（由浅入深四个阶段）</h3>
+<p>书单按「入门直觉 → 正经教材 → 视野拓展 → 思想深度」分四阶段排列。原则：<b>每阶段先读完一本再买下一本</b>，教材类务必配习题。</p>
+<table>
+<tr><th style="width:24%">阶段</th><th style="width:30%">书目</th><th>说明</th></tr>
+<tr><td rowspan="3"><b>阶段一 · 入门直觉</b><br>先建立「经济学看世界」的体感，不碰数学</td><td>《牛奶可乐经济学》<br>罗伯特·弗兰克</td><td>用日常小事讲成本收益与激励，最轻松的入门；读完会发现「处处是经济学」。</td></tr>
+<tr><td>《小岛经济学》<br>彼得·希夫 & 安德鲁·希夫</td><td>用寓言把增长、信贷、通胀、贸易演给你看，故事线正好对应本书第1、2、11章的骨架。</td></tr>
+<tr><td>《魔鬼经济学》<br>列维特 & 都伯纳</td><td>示范「激励 + 数据」如何解释反常识现象，是实证思维（第1.3节）的趣味版。</td></tr>
+<tr><td rowspan="3"><b>阶段二 · 正经教材</b><br>系统打底，配习题吃透图形与模型</td><td>《经济学原理》（微观+宏观分册）<br>曼昆</td><td>公认的<b>第一本经济学原理教材</b>：案例多、章节短、图形干净。本书 12 章的编排与它高度同构，可逐章对照。</td></tr>
+<tr><td>《经济学》<br>保罗·萨缪尔森 & 威廉·诺德豪斯</td><td>经典教科书，覆盖面比曼昆更广、行文更凝练；适合学完曼昆后交叉印证宏观部分。</td></tr>
+<tr><td>《中间层微观经济学》/《微观经济学：现代观点》<br>平狄克 / 范里安</td><td>进阶微观二选一：平狄克更应用（含大量经营决策案例），范里安更严谨（直觉+数学双轨）。学完本书第4–8章后进阶。</td></tr>
+<tr><td rowspan="2"><b>阶段三 · 视野拓展</b><br>把模型用回真实世界</td><td>《贫穷的本质》<br>班纳吉 & 迪弗洛（诺贝尔奖得主）</td><td>用随机对照实验研究扶贫，展示「怎么用经济学方法回答发展问题」，配第10章市场失灵与第11章增长。</td></tr>
+<tr><td>《思考，快与慢》<br>丹尼尔·卡尼曼（诺贝尔奖得主）</td><td>行为经济学的地基：系统1/系统2、损失厌恶、锚定。补上传统理性人假设之外的那一半（呼应第4章与第10.3节信息不对称）。</td></tr>
+<tr><td rowspan="2"><b>阶段四 · 思想深度</b><br>回到源头，理解经济学「是什么、不是什么」</td><td>《国富论》/《就业、利息和货币通论》<br>亚当·斯密 / 凯恩斯</td><td>两座源头丰碑。不必通读，抓核心章节：「看不见的手」（第一篇）与有效需求理论；配合 Econlib 网站免费原文（见 E.3）。</td></tr>
+<tr><td>《经济学的思维方式》<br>保罗·海恩 等</td><td>低门槛但极深：不教工具，专讲「经济学的思维习惯」——机会成本、边际、激励如何长成一套世界观，最适合当全课程的收官之作。</td></tr>
+</table>
+<div class="tip"><span class="lb">读法</span>教材类（曼昆、平狄克/范里安）<b>必须做题</b>——遮住解答画图推导；非教材类按兴趣穿插，不必按序。若只选三本：<b>《小岛经济学》→《经济学原理》（曼昆）→《经济学的思维方式》</b>，正好对应「直觉 → 工具 → 思想」三级台阶。</div>
+
+<div class="sum" style="margin-top:48px"><span class="lb">全书完</span>
+从「稀缺」这颗种子出发，我们走完了：<b>选择与机会成本（第1章）→ 价格协调（第2–3章）→ 两类当事人（第4–5章）→ 四种市场结构（第6–8章）→ 分配（第9章）→ 纠偏（第10章）→ 总量与政策（第11–12章）</b>。<br>
+<b>复习路线建议</b>：① 第一遍按章序学，例题遮住解答自己做；② 第二遍只看各章「要点」框 + 重做错题；③ 考前用附录 B 防坑自查、把附录 C 公式表过两遍；④ 卡壳时回知识地图看「这一章被谁需要」——几乎每个知识点都被后面需要，这就是经济学环环相扣的样子。祝学习顺利！</div>
+
+<p class="foot">《经济学 完整教程》· 12 章 + 知识地图 + 附录A/B/C/D/E · 生成于 2026-12-03 · 建议打印或浏览器全屏阅读（F11）</p>
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起（默认收起）
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+// 自测模式：一键展开/收起全部解答
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

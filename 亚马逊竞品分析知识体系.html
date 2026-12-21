@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊竞品分析知识体系 · 学习笔记</title>
+<style>
+  :root {
+    --primary: #1a5fb4;
+    --primary-light: #eaf2fc;
+    --accent: #e66100;
+    --accent-light: #fff3e6;
+    --green: #26a269;
+    --green-light: #e8f5ee;
+    --red: #c01c28;
+    --red-light: #fdeef0;
+    --text: #2d2d2d;
+    --muted: #6b6b6b;
+    --border: #e0e0e0;
+    --bg: #f7f8fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    line-height: 1.75;
+  }
+  .container { max-width: 1500px; margin: 0 auto; padding: 24px 32px 80px 300px; }
+  aside.sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 264px;
+    background: #14345c; color: #cfe0f5;
+    padding: 28px 18px; overflow-y: auto; z-index: 10;
+  }
+  aside.sidebar .brand { color: #fff; font-size: 16px; font-weight: 700; line-height: 1.5; margin-bottom: 4px; }
+  aside.sidebar .brand-sub { font-size: 12px; opacity: .7; margin-bottom: 18px; }
+  aside.sidebar nav a {
+    display: block; color: #cfe0f5; text-decoration: none;
+    padding: 8px 12px; border-radius: 8px; font-size: 13.5px; margin-bottom: 2px;
+  }
+  aside.sidebar nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+  aside.sidebar nav a.active { background: rgba(255,255,255,.18); color: #fff; font-weight: 600; }
+  @media (max-width: 900px) {
+    aside.sidebar { position: static; width: auto; border-radius: 12px; margin-bottom: 20px; }
+    .container { padding-left: 28px; max-width: 100%; }
+  }
+  header.hero {
+    background: linear-gradient(135deg, #1a5fb4, #15508f);
+    color: #fff; border-radius: 14px; padding: 36px 32px; margin-bottom: 32px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 26px; }
+  header.hero p { margin: 0; opacity: .85; font-size: 14px; }
+  section.card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 28px 32px; margin-bottom: 32px;
+  }
+  h2.sec-title {
+    font-size: 22px; margin: 0 0 6px; padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary); color: var(--primary);
+  }
+  .sec-sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  h3 { font-size: 17px; margin: 28px 0 10px; color: var(--text); }
+  h3::before { content: "▎"; color: var(--accent); }
+  h4 { font-size: 15px; margin: 18px 0 8px; color: var(--primary); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; background:#fff; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--primary-light); color: var(--primary); font-weight: 600; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fbfcfe; }
+  .callout {
+    border-left: 4px solid var(--accent); background: var(--accent-light);
+    padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 14px;
+  }
+  .callout.green { border-color: var(--green); background: var(--green-light); }
+  .callout.red { border-color: var(--red); background: var(--red-light); }
+  .callout b { display: block; margin-bottom: 4px; }
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin: 12px 0 18px; font-size: 13.5px;
+  }
+  .flow span.step {
+    background: var(--primary-light); color: var(--primary);
+    padding: 6px 12px; border-radius: 16px; white-space: nowrap; font-weight: 500;
+  }
+  .flow span.arrow { color: var(--muted); }
+  ul, ol { padding-left: 22px; margin: 8px 0 14px; }
+  li { margin: 4px 0; }
+  .tag {
+    display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 12px;
+    background: var(--primary-light); color: var(--primary); margin-right: 6px; font-weight: 500;
+  }
+  .tag.orange { background: var(--accent-light); color: var(--accent); }
+  .tag.green { background: var(--green-light); color: var(--green); }
+  .small { font-size: 12.5px; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 40px; }
+  @media print {
+    aside.sidebar { display: none; }
+    .container { max-width: 100%; padding: 0; }
+    body { background: #fff; font-size: 12px; }
+    section.card { border: 1px solid #ccc; box-shadow: none; page-break-inside: auto; }
+    header.hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+    h2.sec-title { page-break-after: avoid; }
+    a { color: var(--text); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">📚 亚马逊竞品分析<br>知识体系</div>
+  <div class="brand-sub">差距分析 · 增长拆解 · 实战案例</div>
+  <nav>
+    <a href="#part1">一、方法论：竞品差距分析</a>
+    <a href="#part2">二、方法论：增长拆解 SOP</a>
+    <a href="#part3">三、实战案例：1.0 竞品调研</a>
+    <a href="#part3b">四、补充：用户反馈分析框架</a>
+    <a href="#part3c">五、补充：调研工具箱</a>
+    <a href="#checklist">六、调研检查清单</a>
+    <a href="#part4">七、整合与实战流程</a>
+  </nav>
+</aside>
+
+<div class="container">
+
+<header class="hero">
+  <h1>📚 亚马逊竞品分析知识体系 · 学习笔记</h1>
+  <p>整合自三份材料：《亚马逊竞品差距分析》（Competitor Analysis Pro Skill）｜《亚马逊竞品增长拆解 SOP.xlsx》｜《1.0 竞品调研案例》</p>
+</header>
+
+<section class="card" id="part1">
+  <h2 class="sec-title">方法论一：竞品差距分析</h2>
+  <div class="sec-sub">来源：《亚马逊竞品差距分析 × Amazon Competitor Analysis Pro Skill》· 核心问题：和谁比、差在哪、抄不抄</div>
+
+  <h3>1.1 先分角色，再找竞争变量</h3>
+  <p>竞品分析第一步不是抓"最强的 3 个"，而是刻意选三种角色。新品期、爆发期、稳定期对应不同的运营目标——不要用头部老品的今天，去要求一个刚上架 30 天的新品；也不要拿衰退老品的广告结构，当成它最成功时期的打法。</p>
+  <table>
+    <tr><th>竞品角色</th><th>看什么</th><th>最值得回答的问题</th></tr>
+    <tr><td><b>A｜头部标杆</b></td><td>长期壁垒</td><td>为什么能长期领先？壁垒在产品、转化还是流量？</td></tr>
+    <tr><td><b>B｜高增长新品</b></td><td>突破路径</td><td>它第一个突破了什么？广告怎么带动自然排名？</td></tr>
+    <tr><td><b>C｜衰落产品</b></td><td>失败原因</td><td>需求下降、产品变弱、流量丢失，还是被新品替代？</td></tr>
+  </table>
+
+  <h3>1.2 四类差距框架</h3>
+  <p>很多团队竞品分析做完，结论还是"它价格更低、Review 更多、广告更猛"——这不支撑决策。应把差距拆成四层，还原成一条竞争链路：</p>
+  <div class="flow">
+    <span class="step">产品竞争力</span><span class="arrow">→</span>
+    <span class="step">转化效率</span><span class="arrow">→</span>
+    <span class="step">流量获得</span><span class="arrow">→</span>
+    <span class="step">放量节奏</span><span class="arrow">→</span>
+    <span class="step">最终销量结果</span>
+  </div>
+  <table>
+    <tr><th>差距</th><th>重点看什么</th><th>最终要回答</th></tr>
+    <tr><td><b>产品差距</b></td><td>定位、核心卖点、价格策略、用户需求</td><td>用户为什么选它，不选我？</td></tr>
+    <tr><td><b>转化差距</b></td><td>Price、Rating、Review、页面竞争力</td><td>同样一批流量，谁更容易成交？</td></tr>
+    <tr><td><b>流量差距</b></td><td>自然流量、广告流量、核心关键词、自然/广告排名</td><td>销量差距到底从哪些流量入口产生？</td></tr>
+    <tr><td><b>节奏差距</b></td><td>新品启动、Deal、Coupon、旺季节点</td><td>它是什么时候加速的？动作有没有踩中节点？</td></tr>
+  </table>
+  <div class="callout"><b>广告是加速器，不是救命稻草</b>产品转化差，广告花再多也不等于能复制头部结果。</div>
+
+  <h3>1.3 关键词竞争矩阵</h3>
+  <p>亚马逊站内流量不止关键词广告：搜索、类目、关联、活动、付费、推荐共同影响结果。做一张三个 ASIN 对比的关键词矩阵：</p>
+  <table>
+    <tr><th>关键词类型</th><th>搜索量</th><th>典型格局</th><th>判断要点</th></tr>
+    <tr><td>核心大词</td><td>高</td><td>头部自然强/广告守位；新品广告强/自然爬升；衰落品自然下滑</td><td>谁控制主流量入口</td></tr>
+    <tr><td>精准高转化词</td><td>中</td><td>头部自然稳定；新品快速突破；衰落品部分丢失</td><td>新品最值得抢的词</td></tr>
+    <tr><td>品牌词</td><td>中低</td><td>头部形成品牌优势；B/C 弱</td><td>是否形成品牌搜索壁垒</td></tr>
+    <tr><td>长尾机会词</td><td>低-中</td><td>头部覆盖广；新品增长快；衰落品覆盖收缩</td><td>能否低成本切入</td></tr>
+  </table>
+  <div class="callout"><b>矩阵的核心价值</b>不是"看排名"，而是看：谁在控制自然坑位，谁还在依赖广告坑位，哪些词真正解释了销量差距。</div>
+
+  <h3>1.4 广告打法：看"它靠广告做什么"</h3>
+  <table>
+    <tr><th>广告角色</th><th>常见表现</th><th>如何理解</th></tr>
+    <tr><td>拉新</td><td>大量非品牌词、品类词、场景词</td><td>主动扩大新流量入口</td></tr>
+    <tr><td>防守</td><td>核心词/品牌词广告与自然位同时在前</td><td>守住已有流量和排名</td></tr>
+    <tr><td>收割</td><td>高转化精准词、竞品定向、强促销阶段</td><td>把已验证人群效率最大化</td></tr>
+  </table>
+  <p>还要看<b>广告词与自然词的重合度</b>：大量词只靠广告占位 → 自然基础不牢；核心词自然位稳定 → 广告只是守位放量。<b>只看 ACOS 和广告占比，很容易误判竞品真正的护城河。</b></p>
+
+  <h3>1.5 竞争决策：结论不能照抄</h3>
+  <table>
+    <tr><th>看到的报告结论</th><th>不要直接做</th><th>更应该问</th></tr>
+    <tr><td>头部大量打广告</td><td>马上跟着提预算</td><td>它自然排名是否已稳？广告是拉新还是守位？</td></tr>
+    <tr><td>新品低价冲量</td><td>直接跟价</td><td>它是冷启动换排名，还是长期价格策略？</td></tr>
+    <tr><td>竞品大词广告位很多</td><td>全部抢同一批词</td><td>它自然位在哪？哪些精准词才真正带来增长？</td></tr>
+    <tr><td>老品销量下降</td><td>认为类目不行</td><td>是市场下滑，还是被新品替代/流量入口丢失？</td></tr>
+  </table>
+
+  <h3>1.6 用 AI 做竞品分析的 6 个坑</h3>
+  <div class="callout red"><b>坑1：只选头部竞品</b>头部告诉你壁垒，但高增长新品往往更能告诉你"现在怎么突破"。</div>
+  <div class="callout red"><b>坑2：不同生命周期直接横比</b>新品和成熟品的广告占比、价格、Review 基础完全不同，必须先分角色。</div>
+  <div class="callout red"><b>坑3：把排名快照当长期事实</b>自然位和广告位会波动，要结合时间范围和趋势。</div>
+  <div class="callout red"><b>坑4：广告多 = 广告有效</b>广告占比高不代表竞争力强，还要看自然流量、转化和关键词沉淀。</div>
+  <div class="callout red"><b>坑5：看到相关变化就下因果</b>降价和涨量同时发生不等于因果，要结合节点和其他变量验证。</div>
+  <div class="callout red"><b>坑6：AI 报告太完整就全信</b>AI 擅长整理和找模式，可复制性、预算选择和产品动作仍要业务负责人判断。</div>
+</section>
+
+<section class="card" id="part2">
+  <h2 class="sec-title">方法论二：竞品增长拆解 SOP</h2>
+  <div class="sec-sub">来源：《亚马逊竞品增长拆解 SOP.xlsx》（SOP总表 / ASIN记录模板 / 结论输出模板）· 核心问题：一个 ASIN 的增长是自然起量，还是运营硬推？</div>
+
+  <div class="callout green"><b>定位与执行前提</b>判断一个 ASIN 的增长是否<b>健康、可复制</b>。统一使用近 3 个月为主分析窗口（必要时补看近 30 天），所有截图时间窗口必须一致。</div>
+
+  <h3>2.1 Step 1｜评论上升趋势 + 秒杀参与 —— 判断是否在"做量"</h3>
+  <p><b>目的：</b>先判断这个链接最近是不是在做量，以及做量强度有多大。</p>
+  <p><b>重点看什么：</b>① 评论数是否持续上升；② 评分是否稳定；③ 秒杀/Deal 参与次数；④ 价格和 BSR 是否同步变化。</p>
+  <p><b>怎么看：</b></p>
+  <ul>
+    <li>① 记录评论起点、终点、净增长，并判断是<b>平滑上涨还是阶段跳升</b></li>
+    <li>② 看评分是否稳定在高位，评论增长时是否出现明显下滑</li>
+    <li>③ 统计近 3 个月内秒杀/Deal 参与次数、节点密度及前后 BSR/评论变化</li>
+    <li>④ 记录价格变化、Coupon/Prime/LD 是否开启，以及活动期价格是否明显下探</li>
+  </ul>
+  <p><b>判定标准（满足任意 2 条以上，可判定为强运营推动）：</b></p>
+  <ul>
+    <li>评论数持续上升</li>
+    <li>近 3 个月有多次秒杀/Deal</li>
+    <li>价格阶段性下探</li>
+    <li>BSR 在活动节点明显改善</li>
+    <li>评论增长与活动节奏存在对应关系</li>
+  </ul>
+  <div class="callout"><b>标准输出句式</b>该链接近 3 个月评论持续增长，且伴随多次秒杀/价格动作，说明其增长<b>并非自然放量，而是带有明显运营推动痕迹</b>。</div>
+
+  <h3>2.2 Step 2｜反查流量词 —— 判断流量是否精准</h3>
+  <p><b>目的：</b>判断这个链接吃到的流量是不是真精准流量，以及有没有明显的泛词冲量嫌疑。</p>
+  <p><b>重点看什么：</b>① 前排流量词是什么；② 这些词是否与产品强相关；③ 自然流量占比 vs 广告流量占比；④ 大词/泛词/精准长尾词占比；⑤ 是否存在自然弱、广告强的异常词。</p>
+  <p><b>怎么看：</b>建议将前 10~20 个流量词逐个打标签：<span class="tag">核心精准词</span><span class="tag">场景词</span><span class="tag">功能词</span><span class="tag">竞品词</span><span class="tag">品牌词</span><span class="tag orange">泛词</span><span class="tag orange">可疑词</span>，再依次判断：① 词义是否精准；② 自然排名是否存在；③ 自然流量与广告流量的占比结构；④ 点击率/转化率是否匹配。</p>
+  <table>
+    <tr><th>判定</th><th>特征（原文）</th></tr>
+    <tr><td><b>可判定为精准词</b></td><td>词义强相关 ｜ 有自然排名 ｜ 自然流量占比高 ｜ 广告只是辅助 ｜ 点击转化率不差</td></tr>
+    <tr><td><b>可判定为泛词或疑似黑科技词</b></td><td>词很宽泛 ｜ 自然排名弱 ｜ 广告占比异常高 ｜ 词与产品不够匹配 ｜ 点击率/转化率偏低 ｜ 主要靠广告硬吃词</td></tr>
+  </table>
+  <div class="callout"><b>标准输出句式</b>真正有价值的流量词，不只是有流量，而是<b>相关性强 + 自然承接能力强</b>。如果一个 ASIN 的核心流量主要来自泛词，且广告占比过高，就要警惕它并不是稳定增长，而是强投放硬拉起来的。</div>
+
+  <h3>2.3 Step 3｜反查运营时光机 —— 找流量暴涨原因</h3>
+  <p><b>目的：</b>找到流量为什么突然涨，并反推对手做了什么动作。</p>
+  <p><b>重点看什么：</b>① 流量突然上升；② 价格是否下调；③ Coupon/LD/Prime 是否开启；④ 广告流量是否抬升；⑤ 自然流量是否跟涨；⑥ BSR/排名是否改善。</p>
+  <p><b>怎么看：</b></p>
+  <ul>
+    <li>① 圈出近 3 个月所有明显放量的峰值日期</li>
+    <li>② 回看这些日期附近是否出现价格变化、Coupon/秒杀开启、广告柱子放大、自然流量抬升、排名改善等动作</li>
+    <li>③ 用<b>"谁先变化、谁后跟涨"</b>的逻辑判断触发因素</li>
+  </ul>
+  <p><b>判定标准（四种归因模式）：</b></p>
+  <table>
+    <tr><th>模式</th><th>归因</th></tr>
+    <tr><td>A. 广告流量先涨、自然流量后涨</td><td><span class="tag">广告拉升打法</span></td></tr>
+    <tr><td>B. 价格/Deal 先变动、总流量立刻上涨</td><td><span class="tag orange">活动刺激是核心原因</span></td></tr>
+    <tr><td>C. 评论上涨明显、自然流量慢慢抬升</td><td><span class="tag green">链接权重增强的自然增长</span></td></tr>
+    <tr><td>D. 总流量涨，但广告和自然都解释不充分</td><td><span class="tag orange">疑似存在站外/达人/社媒等外部引流协同</span></td></tr>
+  </table>
+  <div class="callout"><b>标准输出句式</b>在 XX 日期附近，该链接出现流量抬升；同步观察到 XX 动作（如降价｜Coupon｜秒杀｜广告放量），因此可以推断，<b>这一轮增长的直接触发因素主要来自 XX</b>。</div>
+
+  <h3>2.4 Step 4｜查询广告活动 —— 反推投放策略</h3>
+  <p><b>目的：</b>不是只看有没有打广告，而是判断它广告在打什么、怎么打、为什么这么打。</p>
+  <p><b>重点看什么：</b>① 广告搜索词；② 贡献流量占比；③ 市场平均点击转化率；④ SP 广告排名趋势；⑤ 是否有自然排名承接；⑥ 关键词搜索趋势；⑦ 投放时间点。</p>
+  <p><b>怎么看：</b>将前 10 个广告搜索词分为：品牌词、竞品词、类目核心词、场景长尾词。再判断：</p>
+  <table>
+    <tr><th>词型结构</th><th>推断策略</th></tr>
+    <tr><td>品牌词多</td><td>品牌防守 / 品牌词收割</td></tr>
+    <tr><td>竞品词多</td><td>竞品截流</td></tr>
+    <tr><td>类目精准词/长尾词多</td><td>精准收割（偏 ROI）</td></tr>
+    <tr><td>词覆盖分散、泛词多</td><td>广泛探索 / 试投 / 扩量</td></tr>
+  </table>
+  <p><b>判定标准：</b>进一步看广告词对应的自然排名是否承接——<b>有承接 → 广告在放大已有优势；无承接 → 广告更多是在硬推，持续性要打问号</b>。</p>
+  <div class="callout"><b>标准输出句式</b>该链接当前广告策略以 XX 为主（品牌防守｜竞品截流｜精准长尾收割｜泛词扩量），并通过 XX 词组持续获得流量。若对应自然排名较强，则说明其广告在放大自然优势；若自然承接弱，则更像是<b>强投放换流量</b>。</div>
+
+  <h3>2.5 最终输出：5 个结论模块 + 可复制动作</h3>
+  <table>
+    <tr><th>结论模块</th><th>可选判断</th></tr>
+    <tr><td>1. 增长驱动类型</td><td>评论驱动 ｜ Deal 驱动 ｜ 广告驱动 ｜ 自然权重驱动 ｜ 外部流量协同</td></tr>
+    <tr><td>2. 流量结构是否健康</td><td>精准词为主/泛词为主；自然流量高/广告依赖高</td></tr>
+    <tr><td>3. 运营节奏</td><td>持续运营型 ｜ 节点冲量型 ｜ 短期爆发型</td></tr>
+    <tr><td>4. 广告打法</td><td>品牌防守 ｜ 竞品截流 ｜ 长尾收割 ｜ 泛词扩量</td></tr>
+    <tr><td>5. 可复制动作</td><td>是否跟进同类精准词；是否复制 Deal 节奏；是否做竞品词截流；<b>是否避开泛词硬刚</b>；是否以评论积累 + 长尾广告稳步起量</td></tr>
+  </table>
+  <p class="small">配套工具：ASIN 记录表（一行一个 ASIN，16 个字段：评论起止/净增长、秒杀次数、价格变化、流量词占比、自然/广告占比、暴涨日期与对应动作、主要广告搜索词、推断策略、最终结论）+ 结论沉淀模板（每项给固定句式）。</p>
+  <div class="callout green"><b>一句话总结</b>这套 SOP 的核心不是看数据，而是：用评论、秒杀、流量词、时光机和广告活动，串成一条完整的<b>增长因果链</b>，最终判断竞品到底是自然起量，还是运营硬推出来的。</div>
+</section>
+
+<section class="card" id="part3">
+  <h2 class="sec-title">实战案例：1.0 竞品调研全流程</h2>
+  <div class="sec-sub">来源：《1.0竞品调研案例0105.xlsx》（9 个工作表）· 调研对象：KINBATA 父亲节礼物盒套装（水杯+多功能锤，ASIN: B0943JBS7B）· 核心价值：方法落地后的完整成品示范</div>
+
+  <h3>3.1 调研框架（SOP流程表 · 原表完整收录）</h3>
+  <p class="small">下表为案例 Excel「SOP流程」工作表的完整内容（30 行），是整个调研的操作总纲。</p>
+  <table>
+    <tr><th>流程</th><th>内容</th><th>策略（原文）</th></tr>
+    <tr><td rowspan="3">竞品 listing 分析</td><td>标题分析</td><td>关键词的布局，卖点的陈述</td></tr>
+    <tr><td>五点分析</td><td>卖点的布局和描述，可读性</td></tr>
+    <tr><td>A+ 分析</td><td>场景布局，关键词埋词程度</td></tr>
+    <tr><td rowspan="2">产品理解</td><td>参数</td><td>外观 / 颜色 / 配件 / 包装</td></tr>
+    <tr><td>卖点</td><td>核心卖点 / 核心功能 / 核心服务 / 核心价值 / 核心场景 / 核心人群</td></tr>
+    <tr><td>成本结构</td><td>售价 / FBA配送费 / 包装体积 / 产品成本</td><td>通过成本结构理解利润空间，规划销售与推广策略</td></tr>
+    <tr><td rowspan="2">品牌分析</td><td>品牌布局</td><td>品牌在亚马逊的定位和布局</td></tr>
+    <tr><td>品牌实力</td><td>品牌注册时间、成熟度、品牌官方、SNS</td></tr>
+    <tr><td rowspan="2">产品背调</td><td>用户需求</td><td>实际使用人群、实际使用场景、传播属性</td></tr>
+    <tr><td>文案本地化</td><td>独立站/官网参考同类型产品资料</td></tr>
+    <tr><td rowspan="3">用户反馈</td><td>好评</td><td>挖掘用户的喜好和用户的需求，以及发掘真实的使用场景</td></tr>
+    <tr><td>差评</td><td>了解产品痛点和用户需求，为产品迭代提供方向</td></tr>
+    <tr><td>QA</td><td>了解用户对产品的诉求点，为优化 listing 提供素材</td></tr>
+    <tr><td rowspan="3">运营策略</td><td>链接形式</td><td>变体数量、变体主题、变体产品结构、变体流量结构</td></tr>
+    <tr><td>店铺结构</td><td>链接数量、产品布局、供应链深度、运营成熟度</td></tr>
+    <tr><td>市占率</td><td>关键词坑位、链接销售规模、账号布局结构、上架历史时间</td></tr>
+    <tr><td rowspan="2">财务利润分析</td><td>价格分布</td><td>分析价格差异点，了解消费者对价格的接受范围，分析自身价格定位的合理性</td></tr>
+    <tr><td>成本分布</td><td>投资回报和利润率分析</td></tr>
+  </table>
+  <div class="flow">
+    <span class="step">1 Listing分析</span><span class="arrow">→</span>
+    <span class="step">2 产品理解</span><span class="arrow">→</span>
+    <span class="step">3 成本结构</span><span class="arrow">→</span>
+    <span class="step">4 品牌分析</span><span class="arrow">→</span>
+    <span class="step">5 产品背调</span><span class="arrow">→</span>
+    <span class="step">6 用户反馈</span><span class="arrow">→</span>
+    <span class="step">7 运营策略</span><span class="arrow">→</span>
+    <span class="step">8 财务利润</span>
+  </div>
+  <p class="small">逻辑：先拆页面表达 → 再拆产品和成本 → 最后看运营深度和财务可行性。</p>
+
+  <h3>3.2 Listing 分析（最详实模块）</h3>
+  <p><b>标题公式（礼物类产品）：</b>精准关键词 + 季节流量词 + 功能定位 + 情感定位 + 品名词</p>
+  <table>
+    <tr><th style="width:110px">变体</th><th>原标题（节选）</th><th>逐词拆解</th></tr>
+    <tr>
+      <td>Gifts for Dad</td>
+      <td class="small">Birthday Gifts For Dad From Daughter, Son, Kids - Father Day Gifts Box Basket Who have Everything For Dad, Husband, Men Best Christmas Package Idea 20Oz Tumbler All in One Hammer Multitool Set</td>
+      <td>精准关键词 <b>Birthday Gifts For Dad</b> + 季节流量词 <b>Father Day Gifts</b> + 功能定位 <b>Basket Who have Everything For Dad</b> + 季节流量词 <b>Christmas</b> + 品名词 <b>Tumbler / Hammer Multitool Set</b></td>
+    </tr>
+    <tr>
+      <td>Gifts for Boyfriend</td>
+      <td class="small">Gifts for Boyfriend-Valentines Day Basket for Men Anniversary set Gifts for Him Birthday Gifts Ideas for Boyfriend, Unique Presents from Girlfriend Romantic Hammer Multitool</td>
+      <td>精准关键词 <b>Gifts for Boyfriend</b> + 季节流量词 <b>Valentines Day</b> + 功能定位 <b>Anniversary set Gifts for Him Birthday Gifts Ideas</b> + 情感定位 <b>Unique Presents from Girlfriend Romantic</b> + 品名词 <b>Hammer Multitool</b></td>
+    </tr>
+    <tr>
+      <td>Gifts for Grandpa</td>
+      <td class="small">Gifts for Grandpa-Best Grandpa fathers day gift Basket from grandchildren Unique Christmas Birthday Gift Set Ideas for Papa Men Him Great Presents Stocking Stuffers, All in One Hammer Multitool</td>
+      <td>精准关键词 <b>Gifts for Grandpa</b> + 季节流量词 <b>fathers day</b> + 功能定位 <b>Unique Christmas Birthday Gift Set Ideas</b> + 情感定位 <b>Basket from grandchildren</b> + 品名词 <b>All in One Hammer Multitool</b></td>
+    </tr>
+  </table>
+  <div class="callout"><b>标题策略总结（原文三条）</b>① 礼物产品基本表达方式：精准关键词+季节性流量+功能定位+情感定位+品名词；② 核心关键词的定位最重要，这是流量的主要来源，流量属性必须和产品主题定位一致；③ <b>变体之间的核心关键词定位不同，每个变体的流量来源不同，链接是流量的积累而不是基于变体热销推荐的更换</b>。</div>
+
+  <h4>橱窗图：7 张图按用户决策过程排序</h4>
+  <table>
+    <tr><th style="width:70px">图序</th><th>展示内容</th><th>设计意图</th></tr>
+    <tr><td>第1张（首图）</td><td>产品组合 + 礼物卡 + 包装盒展示</td><td>首图影响点击：突出产品最核心卖点——组合产品细节 + 礼物属性贺卡 + 礼物主题内容 + 包装价值</td></tr>
+    <tr><td>第2张</td><td>每个配件的尺寸信息</td><td>是否符合市场主流需求</td></tr>
+    <tr><td>第3张</td><td>核心卖点，主体产品和产品主题内容</td><td>加强人群定位标签</td></tr>
+    <tr><td>第4张</td><td>主体产品的核心功能参数</td><td>突出表现产品品质</td></tr>
+    <tr><td>第5张</td><td>配件产品的核心功能参数</td><td rowspan="2">强调套装的附加值</td></tr>
+    <tr><td>第6张</td><td>配件的多功能属性</td></tr>
+    <tr><td>第7张</td><td>产品开箱视频</td><td>全方位立体化表现产品细节，提高用户信任</td></tr>
+  </table>
+  <p class="small">设计逻辑：整套橱窗图的顺序让用户从整体价值感受到产品价值，从礼物属性感受到人群属性，符合用户的购买决策过程。首图影响点击，橱窗图影响转化。</p>
+
+  <h4>五点分析：逐条拆解</h4>
+  <table>
+    <tr><th style="width:110px">五点标签</th><th>内容分析（原文）</th></tr>
+    <tr><td>【AWESOME GIFT FOR DAD】</td><td>① 突出产品主题：父亲礼物；② 核心适用场景：露营钓鱼远足狩猎、家庭维修或 DIY；③ 礼物适用性：圣诞节、父亲节、生日或纪念日；④ 情感价值：对热爱运动和幽默的父亲，显示相亲相爱</td></tr>
+    <tr><td>【DAD BIRTHDAY GIFTS】</td><td>① 细分主题：爸爸的生日礼物；② 产品细节：水杯+锤子+钥匙扣；③ 主体功能：帮助爸爸享受最爱饮品，适合啤酒/红酒/茶/咖啡爱好者；④ 套装场景：野餐、徒步探险、房车旅游、海滩郊游、钓鱼；⑤ 生日主题全覆盖：30 岁到 100 岁；⑥ 适用节日：圣诞、感恩节、退休、情人节、父亲节</td></tr>
+    <tr><td>【MEN GIFT MULTITOOL HAMMER】</td><td>① 锤子 12 合 1 功能逐一列出：锤、拔钉器、钳子、普通钳、剪线钳、登山刀、锯、锯齿刀、锉、平头/十字螺丝刀、开瓶器；② 双重安全锁易操作；③ 配件场景：家庭装修、木工及其他 DIY 项目</td></tr>
+    <tr><td>【DAD KEYCHAIN】</td><td>钥匙扣的情感价值：每次使用都想起爱他的孩子；来自小女孩小男孩的父亲节礼物，兼具情感与实用</td></tr>
+    <tr><td>【KINBATA Limited edition】</td><td>产品适用人群全覆盖：女/男、妈妈/爸爸、女儿/儿子、奶奶/爷爷、夫妻、情侣、老师、同事、老板、孩子、成人等</td></tr>
+  </table>
+  <div class="callout"><b>五点的核心（原文）</b>五点是用户认知产品的核心区域，包括核心价值/功能/场景/人群/情感价值。要点：让用户快速了解核心卖点；感知决策心理层层递进；熟悉受众群体的生活文化；产品价值延伸（主题、人群、场景）；关键词定位精准、文案可读性高，尤其是情感属性的内容。</div>
+
+  <h4>A+ 详情描述</h4>
+  <table>
+    <tr><th style="width:70px">板块</th><th>内容分析（原文）</th></tr>
+    <tr><td>主题图</td><td>突出产品主题，配合人物具象化和送礼场景化，更直接地表现产品主题</td></tr>
+    <tr><td>配件图</td><td>通过和男人相关的常用物件组合展示，体现产品与人群的匹配度、适用生活场景，突出适用价值</td></tr>
+    <tr><td>细节图</td><td>补充五点中对每个产品功能参数描述的不足，让用户更全面了解产品</td></tr>
+    <tr><td>附加值图</td><td>温馨的情感内容、情感表达媒介、包装品质与设计，进一步表达产品的性价比</td></tr>
+  </table>
+  <p class="small">A+ 核心功能（原文）：① 通过更多文字补充功能参数，让用户全方位认识产品；② 用用户最熟悉的场景或物体提高熟悉感和亲和度，降低信任成本；③ 整体风格和细节提高品牌质感、充分表达情感价值，引发共鸣，增加产品综合价值。</p>
+
+  <h3>3.3 产品理解：文化验证方法（值得学的调研习惯）</h3>
+  <table>
+    <tr><th style="width:70px">维度</th><th>验证方法（原文）</th><th>验证逻辑</th></tr>
+    <tr><td>外观</td><td>把套装拆成单品，分别搜索对应关键词验证：水杯 → kitchen 类目 BSR 榜；多功能锤子 → 工具类目 BSR 榜；礼物贺卡和钥匙扣 → 时尚类目 BSR 榜</td><td>三件单品的外观设计均符合美国消费者的主流需求与主流文化</td></tr>
+    <tr><td>颜色</td><td>Google 搜索美国父亲节流行颜色 → color-meanings.com：黑色是父亲节主要颜色，代表力量与权威（许多人在父亲身上看到的特质），也是正式、优雅、有威望的颜色（联想 black-tie 正式场合）；再用站内核心词 gifts for dad 搜索结果页验证：热销排序靠前的黑色系列产品非常多</td><td>双源验证：先查文化寓意确认象征意义，再用站内热销占比确认市场接受度</td></tr>
+    <tr><td>配件</td><td>收集关于父亲相关的祝福语来做礼物的情感内容</td><td>祝福语要符合消费者的语言习惯和文化习惯</td></tr>
+    <tr><td>包装</td><td>收集礼物网站的包装设计素材来制定包装</td><td>包装的核心是品牌和调性；礼物解决的是情感表达，包装围绕生活品质和性价比</td></tr>
+  </table>
+
+  <h4>卖点分析：六要素 + 五个追问</h4>
+  <table>
+    <tr><th>要素</th><th>落地表达</th><th>含义</th></tr>
+    <tr><td>核心卖点</td><td>Birthday Gifts For Dad</td><td>针对父亲的礼物盒套装</td></tr>
+    <tr><td>核心功能</td><td>Gifts Box + Multitool Set</td><td>礼物属性 + 实用功能</td></tr>
+    <tr><td>核心服务</td><td>Dad Keychain + Greeting Card + Gift Box</td><td>充分表达情感的内容媒介</td></tr>
+    <tr><td>核心价值</td><td>shows how much you love</td><td>通过符合父亲喜好的产品来表达对父亲的爱</td></tr>
+    <tr><td>核心场景</td><td>BIRTHDAY / FATHERS DAY / Holiday Gifts</td><td>主要是生日、父亲节和重要节日场景</td></tr>
+    <tr><td>核心人群</td><td>Gifts For Dad From Daughter, Son, Kids</td><td><b>使用人群是父亲，但消费人群是女儿、儿子、孩子</b></td></tr>
+  </table>
+  <div class="callout"><b>卖点定位前的五个追问（原文）</b>产品的卖点定位是影响用户决策的核心因素：① 用户需要这个产品做什么？② 用户选择这个产品的需求是什么？③ 用户为什么会买这个产品？④ 用户还有哪些需求需要被满足？⑤ 产品的使用人群是谁？消费人群是谁？决策差异是什么？</div>
+  <p class="small">成本速览（原文归入 2.0）：价格集中在 $33.99-39.99；包装 35.4×22.5×10.3cm、862g，FBA 配送费 $6.75；通过分析成本结构理解产品的利润空间，规划销售成本和推广策略，同时理解竞争对手的财务状况，更有针对性地实施市场竞争策略。</p>
+
+  <h3>3.4 成本结构与财务验证</h3>
+  <h4>3.0 成本结构分析（原始数据 · 毛利润三档测算）</h4>
+  <table>
+    <tr><th>包装（长×宽×高 / 重量）</th><th>产品成本</th><th>头程运费</th><th>销售价格</th><th>亚马逊佣金</th><th>FBA配送费</th><th>毛利润</th><th>毛利润率</th></tr>
+    <tr><td>35.4×22.5×10.3cm / 862g</td><td>¥30</td><td>¥8.20</td><td>$33.99</td><td>$5.10</td><td>$6.75</td><td>$16.68</td><td>49.1%</td></tr>
+    <tr><td>35.4×22.5×10.3cm / 862g</td><td>¥30</td><td>¥8.20</td><td>$35.99</td><td>$5.40</td><td>$6.75</td><td>$18.38</td><td>51.1%</td></tr>
+    <tr><td>35.4×22.5×10.3cm / 862g</td><td>¥30</td><td>¥8.20</td><td>$39.99</td><td>$6.00</td><td>$6.75</td><td>$21.78</td><td>54.5%</td></tr>
+  </table>
+  <h4>净利润三档测算（原表扣减比例）</h4>
+  <table>
+    <tr><th>销售价格</th><th>毛利润率</th><th>广告成本</th><th>退货成本</th><th>仓储成本</th><th>评价和促销成本</th><th>净利润率</th></tr>
+    <tr><td>$33.99</td><td>49.1%</td><td>15%</td><td>5%</td><td>4%</td><td>3%</td><td>22.1%</td></tr>
+    <tr><td>$35.99</td><td>51.1%</td><td>15%</td><td>5%</td><td>4%</td><td>3%</td><td>24.1%</td></tr>
+    <tr><td>$39.99</td><td>54.5%</td><td>15%</td><td>5%</td><td>4%</td><td>3%</td><td>27.5%</td></tr>
+  </table>
+  <p class="small">注：8.0 财务利润分析表按广告 15% 保守口径复算（3.0 成本结构分析原表广告按 10% 测算，净利率分别为 27.1% / 29.1% / 32.5%）——保守口径更接近真实决策。</p>
+  <h4>项目投资回报分析（原表）</h4>
+  <table>
+    <tr><th>项目</th><th>数值</th></tr>
+    <tr><td>平均客单价</td><td>35 美金</td></tr>
+    <tr><td>月销量</td><td>1000 套</td></tr>
+    <tr><td>产品成本</td><td>30 元/套</td></tr>
+    <tr><td>运费成本</td><td>10 元/套</td></tr>
+    <tr><td>平均净利润</td><td>7 美金/套</td></tr>
+    <tr><td><b>投资回报率</b></td><td><b>1.225</b></td></tr>
+    <tr><td><b>净利润率</b></td><td><b>0.2（20%）</b></td></tr>
+  </table>
+  <table>
+    <tr><th>项目</th><th>数值</th></tr>
+    <tr><td>包装/重量</td><td>35.4×22.5×10.3cm，862g，FBA 配送费 $6.75</td></tr>
+    <tr><td>产品成本 + 头程</td><td>¥30 + ¥8.2 ≈ ¥38.2</td></tr>
+    <tr><td>价格带</td><td>$33.99 – $39.99（价格曲线长期稳定）</td></tr>
+    <tr><td><b>净利润率</b></td><td><b>22% – 27%</b>（广告成本占比按保守估计）</td></tr>
+    <tr><td>项目账</td><td>客单价 $35 × 月销 1000 套，净利 $7/套 → <b>ROI 1.225，净利率 20%</b></td></tr>
+  </table>
+  <p class="small">广告成本推算：礼物词转化率约 3%，CPC $0.85，CPA $4 → 广告占比 ≈12%，保守按 15%。</p>
+
+  <h3>3.5 品牌分析与产品背调：从公开信息推对手底牌</h3>
+  <h4>4.0 品牌分析（逐条还原）</h4>
+  <table>
+    <tr><th style="width:110px">分析项</th><th>内容分析（原文）</th><th>推断</th></tr>
+    <tr><td>品牌注册信息</td><td>注册时间和店铺上线时间间隔不大</td><td>品牌是根据产品规划来注册的，属于<b>产品驱动型</b></td></tr>
+    <tr><td>亚马逊店铺信息</td><td>账号是公司信息，品牌注册是个人，地址信息不一致；亚马逊的产品定位和公司的产业不一致</td><td>应该是<b>多品牌布局</b>，这个链接属于外部供应链业务，<b>产品竞争力不强</b></td></tr>
+    <tr><td>品牌定位（注册类目）</td><td>Baking mats、Coffee cups、Cups and mugs、儿童水杯、宠物梳子/刷子、宠物喂食碗、茶具、酒杯、砧板等</td><td>品牌注册类目信息能了解品牌布局的品类和未来产品方向</td></tr>
+    <tr><td>品牌关联分析</td><td>检索品牌名关联的店铺与产品</td><td>了解竞争对手的市场布局架构、产品架构和销售模式</td></tr>
+    <tr><td>品牌官网</td><td>没有注册官方网站，域名 2022 年 7 月才采购，且只注册了一年</td><td><b>品牌化布局很弱</b></td></tr>
+    <tr><td>品牌社交渠道</td><td>Facebook、Instagram、YouTube、外链；通过 SNS 品牌检索和 ASIN 外链查询（trafficwiser）</td><td>社交布局是品牌成熟度的参考指标</td></tr>
+    <tr><td>产品定位</td><td>基于垂直供应链，针对不同用户群体通过工具套装定位礼物盒</td><td>套装 = 同一供应链 + 不同人群标签</td></tr>
+  </table>
+
+  <h4>5.0 产品背调（逐条还原）</h4>
+  <table>
+    <tr><th style="width:110px">背调项</th><th>信息源 / 方法</th><th>分析结论（原文）</th></tr>
+    <tr><td>用户反馈搜集</td><td>Pinterest（综合图片搜索引擎）</td><td>包含 SNS 渠道、独立站、购物网站信息集合，是背调的主入口</td></tr>
+    <tr><td>水杯使用场景</td><td>Pinterest 检索水杯图片</td><td>信息主要是各独立销售网站的产品图，买家分享少；可挖掘价值是<b>网站的宣传广告语，作为 listing 或 POST 的素材来源</b></td></tr>
+    <tr><td>锤子使用场景</td><td>Pinterest 检索多功能锤子</td><td>大部分分享是户外活动 → 验证 listing 核心场景定位（野餐、徒步探险、房车旅游、海滩郊游、钓鱼旅行）符合用户需求</td></tr>
+    <tr><td>产品使用人群</td><td>检索父亲群体的礼物清单推荐</td><td>水杯/啤酒杯/咖啡杯等不同杯型和手动多功能工具是<b>非常主流的礼物清单</b>，验证选品方向</td></tr>
+    <tr><td>内容营销</td><td>giftcustom.co、gifts.com/ideas/him、thetrendspotter.net 等礼物攻略/垂直独立站</td><td>学习独立站的内容营销，优化产品本地化描述；<b>独立站对消费人群的文化更了解，尤其是情感价值相关的内容</b></td></tr>
+  </table>
+
+  <h3>3.6 运营策略：给对手画像定性（判断部分最精彩）</h3>
+  <h4>链接结构</h4>
+  <table>
+    <tr><th style="width:110px">观察项</th><th>事实</th><th>判断（原文）</th></tr>
+    <tr><td>变体数量</td><td>13 个变体</td><td>变体数量多，整体流量规模大</td></tr>
+    <tr><td>变体主题</td><td>颜色主题，变体关键词基于人群标签 + 图片展示</td><td>多变体三点核心：用户能快速了解变体间差异（展示形式和标签化）；快速了解变体主题（首图和变体关键词）；快速了解变体产品清单（首图展示内容）</td></tr>
+    <tr><td>变体产品结构</td><td>三个主题套装：水杯+多功能锤子、水杯+钱包、水杯+多功能记号笔</td><td>套装都是<b>基于人群属性筛选的热销单品组合</b>，提高组合的人群重合度来增加销售机会和转化率</td></tr>
+    <tr><td>变体流量结构</td><td>各变体关键词流量来源不同</td><td>① 变体间流量差异化大，<b>不存在坑位竞争</b>；② 关键词流量来源与标题核心词定位一致：产品定位+人群定位+关键词定位+流量定位统一；③ 多元差异化流量结构对整体链接是叠加和积累，流量延展性好，产品扩充方向多</td></tr>
+  </table>
+
+  <h4>店铺结构</h4>
+  <table>
+    <tr><th style="width:110px">观察项</th><th>事实与判断（原文）</th></tr>
+    <tr><td>链接数量与布局</td><td>店铺仅 2 条链接，都是多变体链接；变体形式都是产品组合套装；主题都是不同人群的礼物盒；流量结构都基于不同人群的核心关键词；供应链一样（区别只在内容印刷）；搭配逻辑都是对标人群的热销单品组合</td></tr>
+    <tr><td>供应链深度</td><td>整体月销 ~1200、GMV ~$4.5 万：产品垂直、供应链集中，但整体规模不大——供应链要求不高、优势也不大；公司背景是纺织品贸易，这类产品应是<b>蓝海运营模型，主要定位做利润</b></td></tr>
+    <tr><td>运营成熟度：评论</td><td>留评率 ~6% 相对健康，控评比例小，属正常销售回评，<b>review 资源上不依赖</b>；TOP REVIEWER 和 Vine 评论极少，99% 正常 VP 评论，review 投入小</td></tr>
+    <tr><td>运营成熟度：专业度</td><td>变体的主题/产品/关键词/流量定位非常统一，变体上架时间差异不大，基于同一供应链开发，上架前市场定位清晰；资料、橱窗图、A+、关键词卖点、视频、品牌化包装，对消费者和消费文化的理解都是专业的；广告上每个变体的活动和广告组数量多，流量定位拆分精细，每个广告组关键词基于同一属性词，<b>广告操作也是专业的</b></td></tr>
+    <tr><td>可优化空间</td><td>QA 布局、Video 板块、POST、品牌营销板块的布局</td></tr>
+  </table>
+
+  <h4>市占率</h4>
+  <table>
+    <tr><th style="width:110px">观察项</th><th>事实</th><th>判断（原文）</th></tr>
+    <tr><td>关键词坑位</td><td>关键词排序入口规模小，自然入口规模小，广告投放不多（以视频广告为主），自然排名靠后</td><td>流量分散在多个关键词，<b>没有大流量热销款，基本靠长尾流量做转化、高客单价做利润，偏蓝海策略</b></td></tr>
+    <tr><td>链接销售规模</td><td>整体月销 ~1K，且集中在一个变体，其他变体为长尾订单</td><td>销售规模中等</td></tr>
+    <tr><td>账号布局结构</td><td>仅 1 个店铺、无品牌旗舰店装修、无跟卖店铺布局</td><td>品牌化元素偏少，店铺与链接布局还有很大提升空间；<b>蓝海产品对品牌营销的增长需求大</b>，官网和 SNS 渠道优化空间多</td></tr>
+    <tr><td>历史上架时间</td><td>链接 2021 年 5 月以后上架；品牌注册 2021 年 5 月；店铺是新店铺</td><td>新店铺新品牌新链接启动，整体成长效率不错；产品和运营都较专业，<b>应是成熟团队做的增量市场项目</b></td></tr>
+  </table>
+  <div class="callout green"><b>案例最大启示</b>调研的终点不是记录数据，而是给对手画像定性：每一项观察都指向一个判断（变体结构→流量可扩展；留评率→资源依赖低；财务→能不能赚），最后用净利率和 ROI 决定跟不跟。</div>
+
+  <h3>3.7 附录：案例配套模板（原表完整收录）</h3>
+  <h4>ASIN 分析记录表 · 16 个字段说明（每个 ASIN 占一行）</h4>
+  <table>
+    <tr><th style="width:60px">序号</th><th>字段</th><th>填写说明</th><th>来源环节</th></tr>
+    <tr><td>1</td><td>ASIN</td><td>竞品链接编号</td><td>—</td></tr>
+    <tr><td>2</td><td>分析周期</td><td>统一近 3 个月（必要时补近 30 天）</td><td>SOP 执行前提</td></tr>
+    <tr><td>3</td><td>评论起点 / 4. 评论终点</td><td>周期首末的评论数量</td><td>Step 1</td></tr>
+    <tr><td>5</td><td>评论净增长</td><td>终点 − 起点；同时判断平滑上涨还是阶段跳升</td><td>Step 1</td></tr>
+    <tr><td>6</td><td>秒杀参与次数</td><td>周期内秒杀/Deal 次数、节点密度</td><td>Step 1</td></tr>
+    <tr><td>7</td><td>价格变化次数</td><td>价格调整频率与幅度</td><td>Step 1</td></tr>
+    <tr><td>8</td><td>Coupon/Prime/LD 是否参与</td><td>活动工具开启情况</td><td>Step 1</td></tr>
+    <tr><td>9</td><td>大词/核心词/长尾词流量占比</td><td>流量词结构标签化后的占比</td><td>Step 2</td></tr>
+    <tr><td>10</td><td>自然流量占比 / 11. 广告流量占比</td><td>判断流量结构健康度</td><td>Step 2</td></tr>
+    <tr><td>12</td><td>流量暴涨日期</td><td>近 3 个月明显放量峰值</td><td>Step 3</td></tr>
+    <tr><td>13</td><td>暴涨对应动作</td><td>价格/Coupon/秒杀/广告放量等；<b>多个暴涨节点按日期拆分描述</b></td><td>Step 3</td></tr>
+    <tr><td>14</td><td>主要广告搜索词</td><td>前 10 个广告词及其分类</td><td>Step 4</td></tr>
+    <tr><td>15</td><td>推断的运营策略</td><td>品牌防守/竞品截流/长尾收割/泛词扩量</td><td>Step 4</td></tr>
+    <tr><td>16</td><td>最终结论</td><td>一句话定性（自然起量 vs 运营硬推 + 是否可复制）</td><td>汇总</td></tr>
+  </table>
+
+  <h4>结论输出模板 · 固定句式（可直接套用）</h4>
+  <table>
+    <tr><th>结论模块</th><th>可选判断</th><th>推荐写法（原文句式）</th></tr>
+    <tr><td>增长驱动类型</td><td>评论驱动｜Deal 驱动｜广告驱动｜自然权重驱动｜外部流量协同</td><td>该 ASIN 当前增长主要由【 】驱动。</td></tr>
+    <tr><td>流量结构是否健康</td><td>精准词为主｜泛词为主；自然流量高｜广告依赖高</td><td>该 ASIN 的流量结构以【 】为主，整体属于【健康/一般/偏风险】。</td></tr>
+    <tr><td>运营节奏</td><td>持续运营型｜节点冲量型｜短期爆发型</td><td>从近 3 个月节奏看，该链接更偏【 】。</td></tr>
+    <tr><td>广告打法</td><td>品牌防守｜竞品截流｜长尾收割｜泛词扩量</td><td>其广告策略以【 】为主，核心词组为【 】。</td></tr>
+    <tr><td>可复制动作</td><td>跟进精准词｜复制 Deal 节奏｜做竞品词截流｜避开泛词｜评论积累+长尾广告</td><td>建议优先复制【 】，暂不建议直接跟进【 】。</td></tr>
+    <tr><td>最终结论</td><td>一句话总结</td><td>这条链接的增长并非单一因素，而是由【 】共同作用形成。</td></tr>
+  </table>
+</section>
+
+<section class="card" id="part3b">
+  <h2 class="sec-title">补充一：用户反馈分析框架</h2>
+  <div class="sec-sub">补全案例 Excel 中空缺的"6.0 用户反馈"模块 · 与 3.2 Listing 分析、3.5 产品背调配合使用</div>
+
+  <h3>4.1 三类反馈的分析目的</h3>
+  <table>
+    <tr><th>反馈类型</th><th>分析目的</th><th>产出</th></tr>
+    <tr><td><b>好评（4-5星）</b></td><td>挖掘用户的喜好和真实需求，发掘真实使用场景——用户实际怎么用、送给谁、在什么场合用</td><td>核心卖点验证；可复制的文案素材；场景词/人群词库</td></tr>
+    <tr><td><b>差评（1-3星）</b></td><td>了解产品痛点和未被满足的需求，为产品迭代提供方向</td><td>产品改进清单；差异化机会点；自家 Listing 的"避坑"承诺点</td></tr>
+    <tr><td><b>QA</b></td><td>了解用户下单前的诉求点和顾虑，为优化 Listing 提供素材</td><td>五点/A+ 的补充内容；详情页 FAQ 板块；售前疑虑消除清单</td></tr>
+  </table>
+
+  <h3>4.2 评论分析的操作步骤</h3>
+  <ol>
+    <li><b>取样：</b>拉取竞品近 3-6 个月评论（含星级分布），按星级分层抽样，重点精读 1-2 星与 5 星各 50 条</li>
+    <li><b>打标签：</b>每条评论按「产品维度（水杯/锤子/钥匙扣/贺卡/包装）+ 反馈性质（质量/功能/物流/情感/价格）」双维打标</li>
+    <li><b>统计频率：</b>统计各标签出现频次，排序后得到痛点 Top5 和亮点 Top5</li>
+    <li><b>回溯场景：</b>对高频评论回看评论人的使用描述，提炼"用户原话"作为 Listing 文案素材（本地化表达）</li>
+    <li><b>交叉验证：</b>痛点是否与 Step 3 时光机里的退货率变化、评分下滑时间点吻合，判断是批次质量问题还是设计缺陷</li>
+  </ol>
+
+  <h3>4.3 分析产出对照表（以案例产品为例）</h3>
+  <table>
+    <tr><th>反馈线索（示例）</th><th>分析推断</th><th>策略动作</th></tr>
+    <tr><td>好评多次提到"hammer is solid / sturdy"</td><td>多功能锤的品质是套装的信任锚点</td><td>首图与第 4 张图继续强化锤子功能参数；广告精准词加入 multitool hammer</td></tr>
+    <tr><td>好评常晒"gift box / card"并提到送礼对象</td><td>礼物属性与开箱体验是溢价来源，包装即产品</td><td>保持包装品质投入；A+ 突出礼盒与贺卡的情感媒介作用</td></tr>
+    <tr><td>差评提到杯盖漏水 / 保温一般</td><td>主体产品（水杯）功能存在短板</td><td>选品迭代：验证杯盖密封结构；Listing 中不过度承诺保温参数</td></tr>
+    <tr><td>差评提到"arrived damaged"</td><td>包装抗压不足，礼品属性下损伤=差评放大器</td><td>加厚内衬；发货前跌落测试；关注退货原因中"损坏"占比</td></tr>
+    <tr><td>QA 集中问"can I choose the card design / personalize"</td><td>用户有个性化/定制诉求</td><td>评估定制贺卡变体；至少在 A+ 中说明贺卡内容与定制渠道</td></tr>
+  </table>
+
+  <div class="callout green"><b>与增长拆解 SOP 的衔接</b>评论净增长（SOP Step 1）只回答"是否在做量"；这一框架回答"做量的背后，产品力是否撑得住"——差评集中在物流/包装属运营问题，集中在核心功能则增长不可持续。</div>
+</section>
+
+<section class="card" id="part3c">
+  <h2 class="sec-title">补充二：调研工具箱</h2>
+  <div class="sec-sub">三份材料中实际用到的工具与信息源，按调研环节归类</div>
+
+  <h3>5.1 按调研环节归类</h3>
+  <table>
+    <tr><th>调研环节</th><th>工具 / 信息源</th><th>用途</th><th>对应模块</th></tr>
+    <tr><td rowspan="3">关键词与流量</td><td>卖家精灵（反查流量词）</td><td>查竞品前 10-20 个流量词、自然/广告排名、流量占比</td><td>SOP Step 2；差距分析·关键词矩阵</td></tr>
+    <tr><td>亚马逊站内搜索下拉 + 关联位</td><td>验证核心词搜索结果页的热销外观/颜色/价格带</td><td>案例 2.0 产品理解</td></tr>
+    <tr><td>广告搜索词报告（SP 搜索词）</td><td>拆广告词结构：品牌词/竞品词/类目词/长尾词</td><td>SOP Step 4</td></tr>
+    <tr><td rowspan="3">销量与趋势</td><td>运营时光机 / 销量曲线工具</td><td>圈流量暴涨日期，回看价格、广告、自然的先后变化</td><td>SOP Step 3</td></tr>
+    <tr><td>Keepa 类价格/BSR 曲线工具</td><td>价格波动、BSR 趋势、历史上架时间</td><td>案例 8.0 财务分析</td></tr>
+    <tr><td>类目 Best Sellers 榜单（BSR）</td><td>验证产品外观/颜色是否符合主流需求</td><td>案例 2.0；1.0 Listing 分析</td></tr>
+    <tr><td rowspan="2">文化与内容</td><td>Google 搜索</td><td>节日文化背景、颜色寓意（如父亲节主流色黑色）</td><td>案例 2.0 颜色验证</td></tr>
+    <tr><td>Pinterest</td><td>综合图片搜索：SNS、独立站、购物网站信息聚合，挖使用场景与宣传语</td><td>案例 5.0 产品背调</td></tr>
+    <tr><td rowspan="2">礼物垂直站点</td><td>gifts.com、thetrendspotter.net、giftcustom.co</td><td>礼物清单推荐（验证水杯+工具是主流送礼组合）；学习独立站的内容营销与本地化文案</td><td>案例 5.0 产品背调</td></tr>
+    <tr><td>color-meanings.com 等文化网站</td><td>颜色的文化象征意义，验证配色与情感表达</td><td>案例 2.0 颜色验证</td></tr>
+    <tr><td rowspan="3">品牌与店铺背调</td><td>品牌检索（亚马逊品牌页 /商标库）</td><td>品牌注册时间、注册类目、个人/公司主体，推断品牌布局</td><td>案例 4.0 品牌分析</td></tr>
+    <tr><td>SNS 渠道检索（Facebook/Instagram/YouTube）</td><td>品牌社交布局、外链查询、品牌化程度</td><td>案例 4.0；案例 7.0 账号布局</td></tr>
+    <tr><td>WHOIS 域名查询 / trafficwiser 等</td><td>官网域名注册时间与续费年限，判断品牌化投入意愿</td><td>案例 4.0 品牌官网分析</td></tr>
+    <tr><td>评论分析</td><td>评论导出工具 + 星级分布 / 留评率 / Vine 占比</td><td>判断 review 资源依赖度、控评比例、痛点 Top 榜</td><td>案例 7.0 运营成熟度；本篇·用户反馈框架</td></tr>
+  </table>
+
+  <h3>5.2 使用提醒</h3>
+  <ul>
+    <li><b>截图时间窗口必须一致</b>（SOP 执行前提）：所有工具截图统一近 3 个月窗口，否则对比失去意义</li>
+    <li><b>工具数据是估算值</b>：销量、转化率等均为模型估计，用于趋势判断和相对比较，不做绝对数决策</li>
+    <li><b>交叉验证优先</b>：任何单一工具的结论，都要有第二个信息源印证（如颜色判断同时用 Google 文化背景 + 站内搜索结果页）</li>
+    <li><b>时效性核实</b>：引用工具数据或旧教程前先确认功能现状与数据更新时间</li>
+  </ul>
+</section>
+
+<section class="card" id="checklist">
+  <h2 class="sec-title">六、竞品调研检查清单</h2>
+  <div class="sec-sub">三份材料浓缩为一页可勾选清单 · 逐项打勾即可完成一次完整调研</div>
+
+  <h3>阶段 0：准备</h3>
+  <table>
+    <tr><th style="width:40px">✓</th><th>检查项</th><th>来源</th></tr>
+    <tr><td><input type="checkbox"></td><td>已按三角色选出竞品：A 头部标杆 / B 高增长新品 / C 衰落产品（各 1 个）</td><td>差距分析 PDF</td></tr>
+    <tr><td><input type="checkbox"></td><td>统一分析窗口：近 3 个月（必要时补近 30 天），所有截图窗口一致</td><td>增长拆解 SOP</td></tr>
+  </table>
+
+  <h3>阶段 1：单个 ASIN 增长拆解（每个竞品各跑一遍）</h3>
+  <table>
+    <tr><th style="width:40px">✓</th><th>检查项</th><th>判定要点</th></tr>
+    <tr><td><input type="checkbox"></td><td>评论趋势 + 秒杀次数已记录</td><td>满足任意 2 条 → 强运营推动</td></tr>
+    <tr><td><input type="checkbox"></td><td>前 10-20 个流量词已打标签</td><td>精准词 vs 泛词；自然承接能力</td></tr>
+    <tr><td><input type="checkbox"></td><td>流量暴涨日期已圈出，触发动作已回看</td><td>谁先变化、谁后跟涨 → 四种归因</td></tr>
+    <tr><td><input type="checkbox"></td><td>广告搜索词已分类，自然承接已核对</td><td>有承接=放大优势；无承接=硬推</td></tr>
+    <tr><td><input type="checkbox"></td><td>5 项结论已填：驱动类型/流量健康度/节奏/广告打法/可复制动作</td><td>用结论沉淀模板句式</td></tr>
+  </table>
+
+  <h3>阶段 2：全流程调研底座（重点竞品做深）</h3>
+  <table>
+    <tr><th style="width:40px">✓</th><th>检查项</th><th>产出</th></tr>
+    <tr><td><input type="checkbox"></td><td>Listing：标题公式拆解、橱窗图排序逻辑、五点结构、A+ 功能</td><td>可复制的页面表达框架</td></tr>
+    <tr><td><input type="checkbox"></td><td>产品理解：套装拆单品对照 BSR 验证外观；颜色文化寓意已查证</td><td>外观/颜色/包装验证结论</td></tr>
+    <tr><td><input type="checkbox"></td><td>成本结构：采购成本、头程、FBA 费、佣金已核算</td><td>毛利润率（三档价格）</td></tr>
+    <tr><td><input type="checkbox"></td><td>品牌背调：注册主体/时间、官网、SNS、类目布局已查</td><td>对手底牌画像（是否多品牌、品牌化强弱）</td></tr>
+    <tr><td><input type="checkbox"></td><td>用户反馈：好评/差评/QA 已按双维标签分析</td><td>痛点 Top5、亮点 Top5、迭代方向</td></tr>
+    <tr><td><input type="checkbox"></td><td>运营策略：变体结构、店铺结构、市占率、留评率已分析</td><td>运营成熟度定性（专业/一般/粗糙）</td></tr>
+    <tr><td><input type="checkbox"></td><td>财务：广告占比、退货、仓储已扣减，净利率与 ROI 已算</td><td>跟不跟的最终财务依据</td></tr>
+  </table>
+
+  <h3>阶段 3：竞争决策（开会前完成）</h3>
+  <table>
+    <tr><th style="width:40px">✓</th><th>检查项</th><th>来源</th></tr>
+    <tr><td><input type="checkbox"></td><td>关键词竞争矩阵已建：四类词 × 三 ASIN 自然/广告排名</td><td>差距分析 PDF 1.3</td></tr>
+    <tr><td><input type="checkbox"></td><td>四类差距结论已写：产品/转化/流量/节奏</td><td>差距分析 PDF 1.2</td></tr>
+    <tr><td><input type="checkbox"></td><td>每个"想抄的动作"都追问了反例问题（提预算/跟价/抢词/类目判断）</td><td>差距分析 PDF 1.5</td></tr>
+    <tr><td><input type="checkbox"></td><td>已自查 AI 六坑：角色覆盖、生命周期、快照、广告有效性、因果、全信</td><td>差距分析 PDF 1.6</td></tr>
+    <tr><td><input type="checkbox"></td><td>最终输出我方动作：产品/页面/关键词/广告/价格，各一条</td><td>整合流程 ⑤</td></tr>
+  </table>
+</section>
+
+<section class="card" id="part4">
+  <h2 class="sec-title">三大方法论的整合与实战流程</h2>
+  <div class="sec-sub">三份材料构成一套完整体系：建调研底座 → 判断增长真实性 → 做竞争决策</div>
+
+  <table>
+    <tr><th>材料</th><th>回答的问题</th><th>粒度</th></tr>
+    <tr><td>竞品差距分析 PDF</td><td>和谁比、差在哪、抄不抄</td><td>方法论 · 决策层</td></tr>
+    <tr><td>竞品增长拆解 SOP</td><td>增长是自然还是硬推、值不值得复制</td><td>方法论 · 流量层</td></tr>
+    <tr><td>1.0 竞品调研案例</td><td>一个竞品从头到尾怎么调研、结论怎么落地</td><td>实战 · 全流程</td></tr>
+  </table>
+
+  <h3>完整实战流程</h3>
+  <div class="flow">
+    <span class="step">① 三角色选品（差距分析PDF）</span><span class="arrow">→</span>
+    <span class="step">② 全流程调研底座（案例1.0 八模块）</span><span class="arrow">→</span>
+    <span class="step">③ 增长真实性四步验证（SOP）</span><span class="arrow">→</span>
+    <span class="step">④ 四类差距对比 + 关键词矩阵</span><span class="arrow">→</span>
+    <span class="step">⑤ 竞争决策：可复制 vs 不该抄</span>
+  </div>
+
+  <h3>贯穿三份材料的核心共识</h3>
+  <ol>
+    <li><b>先归因分层，再下动作</b>——生命周期分角色、四层差距、四步因果链，都是"先解释为什么，再决定做什么"。</li>
+    <li><b>广告多 ≠ 强</b>——三份材料都警惕"广告占比高"的表象，核心判断永远是：<b>广告有没有自然承接</b>。</li>
+    <li><b>结论落到可复制性</b>——调研不停在数据，而是回答：哪些动作值得复制、哪些不该抄、我用什么动作赢。</li>
+    <li><b>财务是裁判</b>——最终用毛利/净利/ROI 判断竞品模式是否值得跟进。</li>
+  </ol>
+
+  <div class="callout"><b>落地建议</b>选 ASIN（三角色法）→ 每个竞品跑一遍增长拆解四步（填 ASIN 记录表）→ 按案例 1.0 的八模块补全调研 → 汇总成六步竞品差距报告 → 开会只讨论"最终竞争判断 + 我方动作"。</div>
+</section>
+
+<footer>整理自《亚马逊竞品差距分析》PDF ｜ 《亚马逊竞品增长拆解 SOP.xlsx》｜ 《1.0竞品调研案例0105.xlsx》 · 整理于 2026-12-18</footer>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sidebar nav a'));
+  var map = {};
+  links.forEach(function (a) {
+    var sec = document.querySelector(a.getAttribute('href'));
+    if (sec) map[sec.id] = a;
+  });
+  function setActive(id) {
+    links.forEach(function (a) { a.classList.remove('active'); });
+    if (map[id]) map[id].classList.add('active');
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) setActive(e.target.id);
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+  Object.keys(map).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+  // 点击后立即高亮，避免等待滚动触发
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      setActive(a.getAttribute('href').slice(1));
+    });
+  });
+})();
+</script>
+</body>
+</html>

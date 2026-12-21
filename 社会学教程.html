@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社会学 完整教程（第1章–第12章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+.ex details.sol{margin:12px 0 2px;background:rgba(255,255,255,.62);border-radius:8px;padding:2px 14px 8px}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">社会学 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：社会学怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 社会学思维与研究方法</a></div>
+<a href="#c1s1">1.1 社会学想象力：私人困扰与公共议题</a>
+<a href="#c1s2">1.2 三大理论视角：功能、冲突、互动</a>
+<a href="#c1s3">1.3 社会学研究方法：怎么才算「证据」</a>
+<div class="ch"><a href="#ch2">第二章 文化</a></div>
+<a href="#c2s1">2.1 文化的构成：符号、价值观、规范</a>
+<a href="#c2s2">2.2 文化差异： ethnocentrism 与文化相对主义</a>
+<a href="#c2s3">2.3 亚文化、大众文化与文化变迁</a>
+<div class="ch"><a href="#ch3">第三章 社会化：人怎么变成社会人</a></div>
+<a href="#c3s1">3.1 自我的形成：从科尔伯格到米德</a>
+<a href="#c3s2">3.2 社会化的媒介：家庭、学校、同辈与媒体</a>
+<a href="#c3s3">3.3 生命历程与再社会化</a>
+<div class="ch"><a href="#ch4">第四章 社会互动与日常生活</a></div>
+<a href="#c4s1">4.1 地位与角色：互动的脚手架</a>
+<a href="#c4s2">4.2 拟剧论：人生如戏</a>
+<a href="#c4s3">4.3 互动的秩序：常人方法学与网络互动</a>
+<div class="ch"><a href="#ch5">第五章 社会群体与组织</a></div>
+<a href="#c5s1">5.1 群体：从初级到次级</a>
+<a href="#c5s2">5.2 组织与官僚制：科层制的两面</a>
+<a href="#c5s3">5.3 组织中的现象：彼得原理与寡头铁律</a>
+<div class="ch"><a href="#ch6">第六章 越轨与社会控制</a></div>
+<a href="#c6s1">6.1 越轨是什么：被定义出来的行为</a>
+<a href="#c6s2">6.2 越轨理论：从失范到标签</a>
+<a href="#c6s3">6.3 犯罪、刑罚与社会控制</a>
+<div class="ch"><a href="#ch7">第七章 社会分层与不平等</a></div>
+<a href="#c7s1">7.1 分层体系与衡量：阶级、地位、权力</a>
+<a href="#c7s2">7.2 社会流动：电梯与扶梯</a>
+<a href="#c7s3">7.3 贫困：结构还是文化</a>
+<div class="ch"><a href="#ch8">第八章 性别、族群与不平等</a></div>
+<a href="#c8s1">8.1 性别：生理差异与社会建构</a>
+<a href="#c8s2">8.2 族群、民族与少数群体</a>
+<a href="#c8s3">8.3 偏见、歧视与制度性不平等</a>
+<div class="ch"><a href="#ch9">第九章 社会制度：家庭、教育与宗教</a></div>
+<a href="#c9s1">9.1 家庭与婚姻</a>
+<a href="#c9s2">9.2 教育：筛选还是塑造</a>
+<a href="#c9s3">9.3 宗教：世俗化与功能</a>
+<div class="ch"><a href="#ch10">第十章 人口与城市化</a></div>
+<a href="#c10s1">10.1 人口学：生育、死亡、迁移</a>
+<a href="#c10s2">10.2 城市化与城市生活</a>
+<a href="#c10s3">10.3 人口与环境：老龄化与可持续发展</a>
+<div class="ch"><a href="#ch11">第十一章 社会变迁与现代化</a></div>
+<a href="#c11s1">11.1 变迁的动力与类型</a>
+<a href="#c11s2">11.2 现代化理论与发展</a>
+<a href="#c11s3">11.3 全球化与风险社会</a>
+<div class="ch"><a href="#ch12">第十二章 集体行为、社会运动与社会政策</a></div>
+<a href="#c12s1">12.1 集体行为：从众起哄到运动</a>
+<a href="#c12s2">12.2 社会运动：生命周期与资源动员</a>
+<a href="#c12s3">12.3 社会政策：如何回应社会问题</a>
+<div class="ch"><a href="#ch13">第十三章 进阶专题：数字社会、工作与健康</a></div>
+<a href="#c13s1">13.1 数字社会：算法、平台与数据化生存</a>
+<a href="#c13s2">13.2 工作的变迁：从铁饭碗到零工</a>
+<a href="#c13s3">13.3 健康与医学社会学：病的不只是身体</a>
+<div class="ch"><a href="#appA">附录A 大白话手册</a></div>
+<div class="ch"><a href="#appB">附录B 防坑指南（易错辨析）</a></div>
+<div class="ch"><a href="#appC">附录C 概念速查表</a></div>
+<div class="ch"><a href="#appD">附录D 社会学知识网站与资源</a></div>
+<div class="ch"><a href="#appE">附录E 推荐书籍书单（由浅入深）</a></div>
+<div class="ch"><a href="#appF">附录F 经典案例集（10 个真实案例）</a></div>
+<div class="ch"><a href="#appG">附录G 四大专题：流行、职场、消费与代际</a></div>
+</div>
+</nav>
+<main>
+<div class="banner">
+<h1>社会学 完整教程</h1>
+<p class="sub">从「社会学的想象力」到「社会政策」：12 章零基础入门 · 每节配定义 / 原理 / 例题 / 大白话 / 要点五件套</p>
+<p class="use">使用方法：① 按顺序读，先看知识地图；② 遇到【例题】先遮住解答自己想；③ 记住「开头 ← 回顶部」随时导航。<br>
+自测模式：学完一章后点击下方按钮，只看题不看解，自己复述思路再对照。</p>
+<button class="qbtn" id="btnOpen">展开全部解答</button>
+<button class="qbtn" id="btnClose">收起全部解答</button>
+</div>
+<h2 class="chapter" id="map" style="margin-top:34px">知识地图：社会学怎么串起来<small>先学什么、谁和谁关联、为什么这样安排、学完之后通向哪里——建议先读这一节再开始正文</small></h2>
+
+<h3 style="border:0;padding:0">① 全课程主线：一条「人被社会塑造，又反过来塑造社会」的线</h3>
+<p>12 章看似话题分散，其实是 <b>三条主线 + 两个收束</b>：</p>
+<ul>
+<li><b>主线一：微观——个体如何被社会塑造（第1–4章）</b>——社会学想象力给出看世界的新眼镜（第1章），文化提供「眼镜里的镜片」（第2章），社会化把镜片装进每个人（第3章），互动则是人们戴着镜片彼此打量的日常剧场（第4章）。这是全课程的「语言层」。</li>
+<li><b>主线二：中观——结构如何组织与约束人（第5–9章）</b>——群体与组织是人的集合方式（第5章），越轨与控制是结构对偏离的反应（第6章），分层、性别、族群刻画结构内部的差序（第7–8章），家庭、教育、宗教等制度把差序再生产一遍（第9章）。</li>
+<li><b>主线三：宏观——社会如何变化（第10–12章）</b>——人口与城市化是变迁的底座（第10章），现代化与全球化是变迁的大势（第11章），集体行为、社会运动与社会政策是人主动推动或矫正变迁的方式（第12章）。</li>
+</ul>
+<p>一句话总结主线关系：<b>文化 → 社会化 → 互动 → 结构（群体/分层/制度）→ 变迁（人口/现代化）→ 行动（运动/政策）</b>。全书反复出现的一个母题是「<b>结构 vs 能动</b>」：到底是社会塑造了人，还是人创造了社会？每一章都在这对张力里换一个场景，思想是同一套。</p>
+
+<h3>② 各章先修表（学这一章之前需要什么）</h3>
+<table>
+<tr><th>章节</th><th>本书内先修</th><th>生活先修</th><th>为什么必须先学</th></tr>
+<tr><td>第1章 思维与方法</td><td>—</td><td>看新闻即可</td><td>三大视角（功能/冲突/互动）是后面每章的分析引擎；「证据」标准贯穿全部经验研究</td></tr>
+<tr><td>第2章 文化</td><td>第1章</td><td>旅游、语言经验</td><td>文化是第3章社会化的「原材料」：社会化的内容就是文化</td></tr>
+<tr><td>第3章 社会化</td><td>第1、2章</td><td>成长经历</td><td>「自我」是第4章互动的主体；性别社会化直接通向第8章</td></tr>
+<tr><td>第4章 社会互动</td><td>第3章</td><td>人际经验</td><td>拟剧论与角色理论是理解组织（第5章）与制度的显微镜</td></tr>
+<tr><td>第5章 群体与组织</td><td>第4章</td><td>班级/单位经验</td><td>官僚制与组织现象是分层（第7章）得以发生的结构容器</td></tr>
+<tr><td>第6章 越轨与控制</td><td>第1、2章</td><td>新闻常识</td><td>标签理论复用第3章「自我」；越轨的分布直接连着第7章分层</td></tr>
+<tr><td>第7–8章 分层/性别族群</td><td>第2、3章</td><td>贫富、城乡见闻</td><td>不平等是「结构」主题的核心；第9章制度把不平等再生产</td></tr>
+<tr><td>第9章 社会制度</td><td>第3、5、7章</td><td>上学、家庭经验</td><td>制度是微观与宏观的「转换器」：家庭与学校每天在分层</td></tr>
+<tr><td>第10–12章 宏观与行动</td><td>第1章；第10→11→12链式依赖</td><td>人口、全球化新闻</td><td>先看「底座怎么动」，再看「大势往哪去」，最后看「人能做什么」</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>横着读 = 学某章前该准备什么；竖着读 = 某块知识会「卡」住后面哪些章节。最关键的两条链：<b>第1章三大视角</b>被全部 12 章复用（每个现象都可以用三种镜头各照一遍）；<b>第7章分层</b>托起第8、9、10章的全部不平等话题——这两块务必吃透。</div>
+
+<h3>③ 为什么课程这样安排（设计逻辑）</h3>
+<p><b>1. 为什么从「想象力」讲起？</b>因为社会学与其他学科的分界线不是研究对象（人人都在社会里），而是<b>看私人 troubles 背后公共 issues 的能力</b>。第1章不给你概念，给你此后每一章共用的那副眼镜。</p>
+<p><b>2. 为什么三大视角放在第1章？</b>功能论、冲突论、符号互动论像三台不同焦距的相机：先学会「换镜头」，后面每个议题（越轨、分层、教育……）都能自动展开成三份分析。这比在每章临时补镜头省力得多。</p>
+<p><b>3. 为什么方法放在第一章而不放最后？</b>方法不是技术附录，而是「什么算证据」的纪律。带着它读后面每章的结论（如「家庭结构影响学业成绩」），你会本能地问：样本多大？相关还是因果？——这正是一本 0-1 教程最该教会的东西。</p>
+<p><b>4. 为什么先微观后宏观？</b>由近及远：从你每天面对的互动（第4章），到你所在的组织（第5章），到看不见的分层与制度（第7–9章），最后到时代尺度的变迁（第10–12章）。抽象度逐级上升，符合零基础学习者的认知阶梯。</p>
+<p><b>5. 为什么第12章是收官？</b>它把前十一章攒下的工具全部用一遍：社会运动的动员用第5章的群体论，运动的话语用第2章文化论，运动的诉求对着第7–8章的不平等，运动的归宿是第12.3节的政策。学它等于把全书总复习一遍。</p>
+
+<h3>④ 衍生地图：每章学完通向哪里</h3>
+<table>
+<tr><th>本章</th><th>延伸去向</th><th>怎么延伸</th></tr>
+<tr><td>理论与方法</td><td>社会研究方法、统计课</td><td>问卷、访谈、参与观察的系统化；因果推断是社会学的看家功夫</td></tr>
+<tr><td>文化与社会化</td><td>文化社会学、教育社会学</td><td>布迪厄「文化资本」=文化与分层的接口；童年研究=社会化的深化</td></tr>
+<tr><td>互动与拟剧论</td><td>微观社会学、传播学</td><td>戈夫曼的「印象管理」已是营销与自媒体的日常词汇</td></tr>
+<tr><td>分层与制度</td><td>政治社会学、经济社会学</td><td>皮凯蒂式贫富研究、教育筛选研究都长在分层传统上</td></tr>
+<tr><td>人口与城市化</td><td>城市研究、人口学</td><td>人口转型、虹吸效应、城中村都是本教程框架的现代应用</td></tr>
+<tr><td>变迁与社会运动</td><td>社会运动理论、公共政策</td><td>NGO、舆论动员、政策评估是「用社会学做事」的三大出口</td></tr>
+</table>
+<div class="tip"><span class="lb">能不能直接跳到后面？</span>一般<b>不行</b>——本书依赖是链式的。例外：<b>第10章（人口）</b>相对独立，可与第5、6章平行学习；但它必须先于第11章。其余请按顺序学。</div>
+
+<h3>⑤ 学习路径图（推荐顺序）</h3>
+<div class="flow">
+<span class="fnode hi">零基础<br><small>生活常识即可</small></span><span class="farr">→</span>
+<span class="fnode">第1章 思维</span><span class="farr">→</span>
+<span class="fnode">第2章 文化</span><span class="farr">→</span>
+<span class="fnode">第3章 社会化</span><span class="farr">→</span>
+<span class="fnode">第4章 互动</span><span class="farr">→</span>
+<span class="fnode">第5章 组织</span><span class="farr">→</span>
+<span class="fnode">第6章 越轨</span><span class="farr">→</span>
+<span class="fnode">第7章 分层</span><span class="farr">→</span>
+<span class="fnode">第8章 性别族群</span><span class="farr">→</span>
+<span class="fnode">第9章 制度</span><span class="farr">→</span>
+<span class="fnode">第10章 人口</span><span class="farr">→</span>
+<span class="fnode">第11章 变迁</span><span class="farr">→</span>
+<span class="fnode last">第12章 运动与政策</span>
+</div>
+<p>配套节奏建议：第1–3章是「黄金三章」，<b>第1章三大视角</b>全书复用率最高，值得用最慢的速度；第7章分层与第9章制度各有一个「换镜头」练习（用三种视角各分析一次），例题务必亲手做一遍再进入下一章。<b>例题的思路比记住答案重要得多</b>。卡壳时与考前：看 <a href="#appA">附录A 大白话手册</a>找直觉、用 <a href="#appB">附录B 防坑指南</a>自查、靠 <a href="#appC">附录C 概念速查表</a>临考抱佛脚。</p>
+
+<h2 class="chapter" id="ch1">第一章　社会学思维与研究方法<small>全课程的「思维地基」：一副新眼镜 + 三台相机 + 一套证据纪律</small></h2>
+<p>社会学的所有分析都长在一条逻辑链上：<b>个人身处社会之中 → 个人困扰往往是公共议题 → 公共议题需要证据来回答</b>。这一章不引入复杂工具，但此后每一章都在复用本章的三件套：<b>社会学想象力、三大理论视角、研究方法纪律</b>。「结婚率下降是年轻人自私吗」「穷人是因为不努力吗」——这类问题的社会学答案，全都从这三件套里长出来。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：零门槛——会读新闻、有成长经历即可，无需任何理论基础，这是全课程起点。<b>为什么排第一</b>：三大视角是此后每章的分析引擎，「相关≠因果」的证据纪律贯穿全部经验研究。<b>支撑后续</b>：想象力 → 第7–8章不平等分析（把私人位置放进结构坐标）；视角 → 每章的「三镜头练习」；方法 → 第9、10章一切经验结论的读法。</div>
+<div class="tip"><span class="lb">大白话</span><b>社会学 = 研究「人为什么会这样一起生活」的学问。</b>关键动作是「跳出自己看自己」：失业、单身、考学失败，表面是个人倒霉，往大里看全是结构位置的产物。别急着用「个人品质」解释社会现象——这是初学者最容易犯、也最难改的毛病。</div>
+
+<section id="c1s1">
+<h3>1.1　社会学想象力：私人困扰与公共议题</h3>
+<div class="def"><span class="lb">定义</span><b>社会学想象力（Sociological Imagination）</b>：赖特·米尔斯提出的概念，指把<b>个人经历</b>放进<b>社会结构</b>与<b>历史进程</b>中理解的能力。它的核心区分：<b>私人困扰（troubles）</b>发生在个人的生活情境里（一个人失业）；<b>公共议题（issues）</b>超出个人范围，是制度的产物（失业率飙升）。当大量个体遇到同一困扰时，原因要到结构里找。</div>
+<div class="thm"><span class="lb">原理</span><b>结构塑造处境</b>：个人的选择集合并非凭空而来——你能选什么工作、住哪座城、几点下班，都由你出生的时代、阶层、性别与制度预先框定。社会学解释的标准句式是「<b>在什么结构约束下，什么群体更可能怎样</b>」，而不是「某某人因为某某性格怎样」。</div>
+<div class="ex"><span class="lb">例1</span>某程序员 35 岁被裁员，自我怀疑「是不是我不够努力」。请用社会学想象力重新框定这个问题。<details class="sol"><summary>解</summary>
+<b>第一步</b>：判断是困扰还是议题——若全行业 35 岁以上从业者都被批量优化，这就是公共议题，不是个人失败。<br>
+<b>第二步</b>：找结构原因——行业年龄结构（底层岗位多、晋升通道窄）、劳动法与用工制度、企业成本逻辑，共同把「35 岁」变成了筛选阈值。<br>
+<b>第三步</b>：放进历史——经济增速换挡期，岗位收缩先冲击可替换性高的环节。<br>
+<b>要点</b>：这不是说个人无需负责，而是说<b>当规律在群体层面出现时，解释必须上升到结构层面</b>——这正是「想象力」的用处。</details></div>
+</section>
+
+<section id="c1s2">
+<h3>1.2　三大理论视角：功能、冲突、互动</h3>
+<div class="def"><span class="lb">定义</span><b>功能论（Functionalism）</b>：把社会看作一个由相互依存的部件组成的系统，每个制度、习俗的存在都倾向於维持整体的稳定。分析时问「它<b>有什么用</b>」——显功能（公认的用处）、隐功能（未被察觉的用处）、反功能（破坏性后果）。代表：涂尔干、默顿。</div>
+<div class="def"><span class="lb">定义</span><b>冲突论（Conflict Theory）</b>：把社会看作利益对立的战场，不平等与「共识」都是支配群体维持优势的结果。分析时问「它<b>对谁有利</b>」。源头是马克思，后被发展为「社会冲突的多重根源」。</div>
+<div class="def"><span class="lb">定义</span><b>符号互动论（Symbolic Interactionism）</b>：把社会看作人们在<b>面对面互动</b>中通过共享符号（语言、姿态、意义）不断建构出来的东西。分析时问「它是<b>怎么被表演与解读</b>的」。代表：米德、布鲁默、戈夫曼。</div>
+<div class="thm"><span class="lb">原理</span><b>三镜头互补而非对立</b>：同一现象（如「教育」），功能论看到筛选与整合，冲突论看到再生产不平等，互动论看到课堂里师生如何制造「好学生」标签。社会学分析的高手，是能给任何现象<b>各拍一张</b>再合成全景。</div>
+<div class="ex"><span class="lb">例2</span>用三种视角各分析一次「高考制度」。<details class="sol"><summary>解</summary>
+<b>功能论</b>：高考公平筛选人才、向社会各部门分配人力，维护了流动通道（显功能）；也压抑了创造力（反功能）。<br>
+<b>冲突论</b>：名义统一的标准下，富裕家庭用学区、补习、信息优势把经济资本转成分数——高考是优势群体<b>体面传递地位</b>的机制之一。<br>
+<b>互动论</b>：「一本」「双非」「学渣」这些标签在师生互动中被制造和内化，塑造学生如何看自己、老师如何对待他们，标签反过来影响成绩。<br>
+<b>合成</b>：制度确实有整合功能，同时存在再生产的暗面，而日常标签让二者落地——三镜头合起来才是完整的图景。</details></div>
+</section>
+
+<section id="c1s3">
+<h3>1.3　社会学研究方法：怎么才算「证据」</h3>
+<div class="def"><span class="lb">定义</span><b>研究方法四件套</b>：① <b>调查</b>（问卷，适合大样本、测分布）；② <b>访谈/民族志</b>（深挖意义与过程，样本小但细）；③ <b>实验</b>（控制变量，最能建立因果）；④ <b>二手数据/比较历史</b>（用既有统计或历史材料做宏观比较）。</div>
+<div class="thm"><span class="lb">原理</span><b>相关 ≠ 因果</b>：两个变量一起变，可能是巧合、可能是第三变量（混杂）、也可能是反向因果。可靠的因果结论需要三件事：相关成立、<b>时间先后</b>（原因在前）、<b>排除其他解释</b>。此外警惕<b>样本偏差</b>（只调查了上网人群）、<b>幸存者偏差</b>（只看见成功者）与<b>观察者效应</b>（被研究的人改变行为）。</div>
+<div class="ex"><span class="lb">例3</span>某研究称「常喝咖啡的人心血管病更少，所以喝咖啡有益心脏」。指出至少两个可能的漏洞。<details class="sol"><summary>解</summary>
+<b>漏洞一（第三变量）</b>：常喝咖啡者可能收入更高、医疗条件更好——健康的真正原因是收入而非咖啡。<br>
+<b>漏洞二（反向因果/选择）</b>：身体不佳的人可能主动少喝咖啡（医生叮嘱），造成「喝咖啡的都健康」的假象。<br>
+<b>怎么办</b>：控制收入等变量（多元回归），或做随机对照实验，或用「倾向得分匹配」等准实验设计。<br>
+<b>口诀</b>：看到「A 的人更 B」，先问——排除第三变量了吗？时间顺序对吗？样本有偏吗？</details></div>
+<div class="tip"><span class="lb">👉 伦理提醒</span>社会学研究对象是「人」，所以多出一条自然科学的红线：<b>知情同意、不伤害、匿名保密</b>。历史上「模拟监狱实验」「 public tearoom 研究」等经典引发的伦理争议，至今仍是方法课的必读案例——结论再有趣，也不能拿研究对象的权利换。</div>
+</section>
+
+<div class="sum"><span class="lb">第1章要点</span>① 社会学想象力：个人困扰 ⟷ 公共议题的换挡器；② 三大视角：问「有什么用 / 对谁有利 / 怎么被表演」；③ 方法纪律：相关≠因果，警惕第三变量与样本偏差；④ 每遇一个现象，先问「这是个人问题还是结构问题」——这句话将贯穿全书 12 章。</div>
+
+<h2 class="chapter" id="ch2">第二章　文化<small>社会化之前先看「原材料」：我们被什么塑造</small></h2>
+<p>如果说第1章给了你「眼镜」，文化就是镜片本身：你看世界的方式——什么算礼貌、什么算成功、什么算正常——都由你浸染的文化预先调好焦。第3章的社会化，讲的就是这套「文化软件」如何安装进每个人。本章三大块：<b>文化由什么构成</b>、<b>文化差异怎么看</b>、<b>文化怎么变</b>。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1章（用三大视角看文化，才能避免「文化优劣论」）。<b>为什么排第二</b>：文化是社会化的内容、互动的剧本、制度的意义底座——后面每一章都在使用本章的概念。<b>支撑后续</b>：规范 → 第6章越轨（违规即越轨）；价值观 → 第7章分层（什么算「成功」由文化定义）；文化资本 → 第9章教育不平等。</div>
+<div class="tip"><span class="lb">大白话</span><b>文化 = 一个群体共享的「操作系统」</b>：语言是界面，价值观是底层代码，规范是默认设置，器物是外壳。你自己感觉不到它，直到你换一台系统——去外地生活、进新单位、装上新 App，才惊觉「原来我默认的操作在这儿不成立」。</div>
+
+<section id="c2s1">
+<h3>2.1　文化的构成：符号、价值观、规范</h3>
+<div class="def"><span class="lb">定义</span><b>文化的层次</b>：① <b>符号</b>——承载意义的任何东西（语言、文字、手势、logo），语言是其中最庞大的符号系统；② <b>价值观</b>——关于「什么是好的、值得追求的」共享观念；③ <b>规范</b>——价值观落成行为规则：习俗（违者被皱眉）、民风/道德（违者被谴责）、法律（违者被惩罚）；④ <b>器物</b>——物质产品与技术。前三种是「软件」，器物是「硬件」。</div>
+<div class="thm"><span class="lb">原理</span><b>语言塑造思维（相对温和版的萨丕尔-沃尔夫假说）</b>：语言不只「表达」思想，还「预备」思想——一门语言把哪些事物区分得细、赋予哪些行为褒贬，说话者就更倾向在哪里注意和评价。语言是文化的最大载体，也是文化传播（涵化）最直接的通道。</div>
+<div class="ex"><span class="lb">例1</span>「随份子（婚礼随礼）」这一习俗，请指出它的构成要素，并用功能论与冲突论各评价一次。<details class="sol"><summary>解</summary>
+<b>构成</b>：符号（礼金数额的谐音讲究）、价值观（人情往来是「懂事」）、规范（不随会被议论——道德层面）、器物（红包本身）。<br>
+<b>功能论</b>：显功能——互助共济、确认关系；隐功能——以礼金数额登记了一张「人情账本」，为将来求助预付凭证。<br>
+<b>冲突论</b>：数额标准把低收入者压入「面子竞赛」，是关系网络中的弱势者被迫承担的隐形税。<br>
+<b>要点</b>：同一习俗同时是润滑剂与负担——文化现象没有「纯净」的评价。</details></div>
+</section>
+
+<section id="c2s2">
+<h3>2.2　文化差异：自我中心与文化相对主义</h3>
+<div class="def"><span class="lb">定义</span><b>自我中心主义（Ethnocentrism）</b>：用自己的文化标准评判他者文化，默认「我们的正常 = 普遍的正常」。<b>文化相对主义（Cultural Relativism）</b>：主张在<b>该文化自身的语境</b>中理解其习俗——先问「它在本地生活里起什么作用」，再谈评价。注意：相对主义不等于「一切习俗都不可批评」，而是要求先理解、后判断。</div>
+<div class="thm"><span class="lb">原理</span><b>「怪异」是距离的产物</b>：把本文化的习俗描述给外文化的人听，人人都能听出「怪」——这就是为什么人类学训练「从内部看」。一项习俗在自己文化里是「常识」，恰恰说明它已内化到不被察觉。</div>
+<div class="ex"><span class="lb">例2</span>判断下列说法属于自我中心主义还是相对主义：①「用手抓饭真原始，我们用筷子多文明」②「见面贴面礼在他们是日常问候，谈吐间并无越界」③「所有文化都一样，没有高下，因此一切习俗都应保留」。<details class="sol"><summary>解</summary>
+① 自我中心主义——以己之「文明」贬他者之「原始」。<br>
+② 相对主义——在对方语境中理解习俗的含义。<br>
+③ 误区——后半句把相对主义滑向了「不可批评主义」。相对主义要求先理解语境，<b>不等于放弃一切评价</b>：造成可证实伤害的习俗，仍可批评。这是初学者最常混淆的一步。</details></div>
+</section>
+
+<section id="c2s3">
+<h3>2.3　亚文化、大众文化与文化变迁</h3>
+<div class="def"><span class="lb">定义</span><b>亚文化（Subculture）</b>：在主流文化之内、与之共享大框架但发展出独特风格与规范的群体文化（二次元圈、电竞圈、地域群体）。<b>反文化（Counterculture）</b>：与主流价值观<b>对立</b>的亚文化。区分标准：是「另类的活法」还是「对着干的价值」。</div>
+<div class="def"><span class="lb">定义</span><b>文化变迁的机制</b>：① <b>发现与发明</b>——内部长出新事物；② <b>传播/涵化</b>——文化元素跨群体流动（今天最大加速器是互联网）；③ <b>文化滞后（Cultural Lag）</b>——技术与物质变化快于观念与制度的变化，二者「脱节期」产生紧张（如基因技术领先于伦理规范）。</div>
+<div class="ex"><span class="lb">例3</span>「长辈在家族群转发养生谣言，年轻人觉得尴尬；年轻人的网络梗，长辈看不懂。」用本章概念分析这一「代际文化隔阂」。<details class="sol"><summary>解</summary>
+<b>分析</b>：① 两代人分属不同<b>亚文化</b>——各自的符号系统（梗、养生术语）与规范（什么话在该说）不同；② 双方互以<b>自我中心主义</b>评判对方（「尴尬」「看不懂」）；③ 这也是<b>文化滞后</b>的缩影——传播技术迭代速度远快于代际文化整合速度。<br>
+<b>出路</b>：先翻译（解释对方符号的意义），再评价——这正是文化相对主义在日常生活中的用法。</details></div>
+<div class="tip"><span class="lb"> culture 资本预告</span>本节埋一个伏笔：「你熟悉哪种符号系统」本身就是一种资源——文化资本。它在第7章（分层）与第9章（教育）里正式登场：品味、谈吐、梗的用法，都在悄悄参与社会筛选。</div>
+</section>
+
+<div class="sum"><span class="lb">第2章要点</span>① 文化四层：符号、价值观、规范、器物；② 自我中心主义 vs 文化相对主义——先理解，后评价；③ 亚文化 ≠ 反文化；④ 文化滞后：物质跑得快、观念穿鞋慢。检验标准：能否对一个「别人的习俗」先说出它在本地的作用，再发表意见。</div>
+
+<h2 class="chapter" id="ch3">第三章　社会化：人怎么变成社会人<small>「文化软件」的安装过程：自我如何在与他人的互动中长出来</small></h2>
+<p>第2章说文化是「操作系统」，本章回答：这台系统<b>怎么装进每个人</b>。答案不是下载，而是经年累月的互动——从家庭的语言纠正，到学校的奖惩，到同辈的嘲笑与接纳。本章的深层问题：<b>「我」是先天的，还是社会造的？</b>社会学的答案是后者为主——自我本身就是社会过程的产物。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1、2章（把「社会塑造」这句话落实，需要文化概念与三视角）。<b>为什么排第三</b>：没有「自我是建构的」，就无法理解第4章互动中的角色扮演、第6章标签理论、第8章性别建构。<b>支撑后续</b>：镜中我 → 第4章印象管理；性别社会化 → 第8.1节；学校作为社会化机构 → 第9.2节。</div>
+<div class="tip"><span class="lb">大白话</span><b>社会化 = 学会「当个人」</b>：学会说话、学会看场合、学会想要别人也想要的东西。你以为「我天生就这个脾气」，其实你的脾气里全是成长环境的签名——只是签得太早、太熟，你以为是天生的。</div>
+
+<section id="c3s1">
+<h3>3.1　自我的形成：从天性的争论到米德的「主我与客我」</h3>
+<div class="def"><span class="lb">定义</span><b>社会化（Socialization）</b>：个体习得所属社会的文化、规范与角色，形成自我意识并成为社会成员的终身过程。<b>自我（Self）</b>：把「自己」当作对象来思考与评价的能力——社会化的核心成果。</div>
+<div class="thm"><span class="lb">原理</span><b>镜中我（Looking-glass Self，库利）</b>：我们的自我概念来自「想象别人怎么看我们」——① 想象自己在他人眼中的样子；② 想象他人对这样子的评判；③ 把这种评判感自我化。自我像照镜子，镜子是<b>他人的反应</b>。故长期被善待与被贬低的两个人，会长出完全不同的自我。</div>
+<div class="thm"><span class="lb">原理</span><b>米德的角色扮演说</b>：自我通过「扮演他人角色」发展，分三阶段——① <b>模仿阶段</b>：幼儿模仿身边人的动作，无完整意义；② <b>游戏（Play）阶段</b>：儿童一次扮演一个重要他人（妈妈、医生），学会站到「那一个」他人立场；③ <b>群体游戏（Game）阶段</b>：学会同时站在「整个团队」立场（如踢球要懂全队规则），此时「<b>客我（generalized other，泛化的他人/社会一般期待）</b>」成形。米德区分：<b>主我（I）</b>——冲动、即兴的应对者；<b>客我（Me）</b>——被社会期待规训的那个「我」。自我 = 主我与客我的对话。</div>
+<div class="ex"><span class="lb">例1</span>小孩第一次去幼儿园，回家后开始说「老师说吃饭前要洗手」。请用库利与米德的概念各解释这一变化。<details class="sol"><summary>解</summary>
+<b>库利</b>：幼儿园是新的「镜子群」——孩子的行为第一次被教师与同伴大量回应，他据此重新拼装「我是个什么样的孩子」（乖乖的？会被夸的？）。<br>
+<b>米德</b>：孩子从模仿「老师」的动作（模仿阶段），到扮演「老师」说话（游戏阶段——过家家时的「老师腔」），到把「老师的要求」内化为<b>没有老师在场也成立的规则</b>——泛化的他人正在成形，「社会的眼睛」第一次住进了他心里。<br>
+<b>要点</b>：这是社会化的标准动作——外部评价逐渐转译为内部自我约束。</details></div>
+</section>
+
+<section id="c3s2">
+<h3>3.2　社会化的媒介：家庭、学校、同辈与媒体</h3>
+<div class="def"><span class="lb">定义</span><b>社会化诸媒介</b>：① <b>家庭</b>——第一位，负责依恋、语言、最初的是非观；② <b>学校</b>——除正式课程外还有「<b>隐性课程</b>」（守时、排队、竞争、服从流程）；③ <b>同辈群体</b>——唯一「地位大体平等」的场合，负责独立的社交规则与身份试验；④ <b>大众媒体与网络</b>——提供意义框架与模仿对象，当代社会化时长占比急剧上升。</div>
+<div class="thm"><span class="lb">原理</span><b>社会化的「谁先谁后」之争</b>：功能论强调各媒介分工互补（家庭给情感，学校给能力）；冲突论指出家庭<b>自带阶层印记</b>——不同家庭的语言习惯、信息、视野不同，学校以「统一标准」评估，实则是把家庭差异转译成「能力差异」（伯恩斯坦的语码理论、布迪厄的文化资本论）。第9.2节将正式展开。</div>
+<div class="ex"><span class="lb">例2</span>两位小学生，一位家里有成套书籍且父母陪读，另一位放学后独自玩手机。三年后前者语文成绩显著更好。老师评价：「A 更聪明。」请指出这一评价的问题。<details class="sol"><summary>解</summary>
+<b>问题</b>：把<b>社会化条件的差异</b>误判为<b>个人天赋的差异</b>——典型的「结构问题被说成个人问题」（呼应第1.1节）。<br>
+<b>机制</b>：家庭提供的语言输入量与词汇复杂度不同（语码差异）；阅读习惯是习得的，不是「聪明」的内生表现。<br>
+<b>推论</b>：若以统一考试评估，家庭差异被「洗白」成分数差异——这正是冲突论说的「再生产」在个体身上的微观瞬间。</details></div>
+</section>
+
+<section id="c3s3">
+<h3>3.3　生命历程与再社会化</h3>
+<div class="def"><span class="lb">定义</span><b>再社会化（Resocialization)</b>：在成人期发生的高强度重新学习——旧的自我被削弱，新的规范被安装。温和形式：换职业、移居、入伍；极端形式：<b>总体机构（Goffman, total institution）</b>——把人的全部生活圈入单一权威之下的场所（监狱、精神病院、修道院），以彻底重塑人格。生命历程中的「预期社会化」（入职前的岗前培训、婚姻中的磨合）则温和得多。</div>
+<div class="ex"><span class="lb">例3</span>判断下列哪些属于（再）社会化、属于哪种强度：① 新员工入职军训 ② 老人学用智能手机 ③ 新兵三个月的新兵营 ④ 网络社群给新成员「潜水三个月再发言」的规矩。<details class="sol"><summary>解</summary>
+① 预期社会化——为新角色提前演练。② 继续社会化（成人期常态）——新增技能，不动摇旧自我。③ 再社会化（中强度）——封闭环境、统一作息、集体荣誉感重塑旧习惯。④ 群体规范习得——同辈群体作为社会化媒介的当代形态。<br>
+<b>要点</b>：社会化不只在童年——它是<b>终身工程</b>；强度取决于「要替换掉的旧自我有多大」。</details></div>
+<div class="tip"><span class="lb">👉 给学习者</span>读完本章，请自查一件事：你身上有哪些「以为是性格」的东西，其实是特定环境反复训练的结果？这个自查没有标准答案——但它练习的，正是第1.1节说的社会学想象力。</div>
+</section>
+
+<div class="sum"><span class="lb">第3章要点</span>① 自我是社会的产物：镜中我 + 客我（泛化的他人）；② 社会化媒介各有分工也各有阶层印记，家庭差异会被学校「翻译」成能力差异；③ 社会化是终身过程，再社会化的极端形式是总体机构；④ 记住这条暗线：标签与期待会塑造真实的行为——它将在第6章（标签理论）正式「返场」。</div>
+
+<h2 class="chapter" id="ch4">第四章　社会互动与日常生活<small>把镜头怼到最近：两个人面对面时，社会正在发生</small></h2>
+<p>前三章的镜头由远及近：想象力（社会全景）→ 文化（共享软件）→ 社会化（软件装机）。本章把镜头怼到最近处：<b>两个人面对面的一秒钟里，发生了什么？</b>答案是：地位与角色搭好架子，人们按剧本演出，并用表情、语气、时机维持着互动的秩序。这一章是全书「最像生活」的一章，也是理解组织（第5章）与标签效应（第6章）的显微镜。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章（自我是互动的产物——本章反过来问：互动靠什么运转）。<b>为什么排第四</b>：地位—角色是组织的砖块，印象管理是标签理论的现场版。<b>支撑后续</b>：角色冲突 → 第5章组织生活；标签/污名 → 第6.2节、第8.3节；前台后台 → 广告、人设与自媒体时代的一切表演。</div>
+<div class="tip"><span class="lb">大白话</span><b>互动 = 一场双人即兴剧</b>：地位决定你演哪个角色，剧本是文化写好的，观众对「演砸」极其敏感——所以人人都在管理 impression（印象）。生活里那些「刚才好尴尬」的瞬间，就是这场剧的穿帮时刻。</div>
+
+<section id="c4s1">
+<h3>4.1　地位与角色：互动的脚手架</h3>
+<div class="def"><span class="lb">定义</span><b>地位（Status）</b>：一个人在社会关系网中所占的位置（女儿、学生、店长、乘客）。<b>先赋地位</b>出生即得或天然获得（性别、出生家庭）；<b>自致地位</b>靠努力或选择获得（学历、职业、犯罪记录）。<b>主地位（Master Status）</b>：压倒其他地位、主导他人对你全部反应的那个地位（某次坐牢、某场疾病、乃至「某网红」）。</div>
+<div class="def"><span class="lb">定义</span><b>角色（Role）</b>：附着在地位上的行为期待。「学生」是地位，「按时交作业、上课不喧哗」是角色。一对概念辨析：<b>角色冲突（Role Conflict）</b>——不同地位的角色打架（既是医生又是母亲，深夜值班还是陪孩子）；<b>角色紧张（Role Strain）</b>——<b>同一个</b>地位内部的多重期待打架（当班主任：要严格又要亲和）。</div>
+<div class="ex"><span class="lb">例1</span>小王同时是：③公司经理、①A 的丈夫、②B 的儿子、④社区业主。请给出一个角色冲突的例子和一个角色紧张的例子，并指出哪个地位最可能成为主地位。<details class="sol"><summary>解</summary>
+<b>角色冲突</b>：周五晚上——经理角色要求出席客户宴请，丈夫角色约定陪妻子父母吃饭。冲突发生在「经理」与「丈夫」两个地位之间。<br>
+<b>角色紧张</b>：经理这一地位内部，「对业绩负责的强硬者」与「对下属负责的好领导」两套期待互相拉扯。<br>
+<b>主地位</b>：视场景而定，但在多数中国组织语境下，「经理」这类职业地位最可能主导他人反应——尽管在家庭场景中被其他地位覆盖。<br>
+<b>要点</b>：冲突=地位之间，紧张=地位之内。选择题常见混淆点。</details></div>
+</section>
+
+<section id="c4s2">
+<h3>4.2　拟剧论：人生如戏</h3>
+<div class="def"><span class="lb">定义</span><b>拟剧论（Dramaturgy，戈夫曼）</b>：用戏剧概念分析日常互动——人在<b>前台（front stage）</b>进行<b>印象管理（impression management）</b>：用「设置」（服装、道具、空间）与「表演」（仪态、用语）塑造希望他人接受的形象；在<b>后台（back stage）</b>卸妆、休息、准备下一场。互动的一条公理：参与者<b>共同维护</b>彼此的面子（face-work），让演出不穿帮——帮人下台阶、假装没看见同事的口误，都是 face-work。</div>
+<div class="def"><span class="lb">定义</span><b>污名（Stigma，戈夫曼）</b>：使人「整体贬值」的深刻不名誉标记（疾病、残障、前科、口音）。有污名者在互动中会做「污名管理」：遮掩（可隐时）、化解、或教育对方。污名说明：互动不只是「演」，还在<b>分配身份的等级</b>——它直通第8章的偏见与歧视。</div>
+<div class="ex"><span class="lb">例2</span>分析一场线上视频会议：某同事网络卡顿、背景杂乱、中途家人入镜。他连声道歉并关闭摄像头。用拟剧论拆解这个尴尬时刻。<details class="sol"><summary>解</summary>
+<b>前台被入侵</b>：视频会议把家庭后台强行推到职业前台——家人入镜是典型的「后台泄密」。<br>
+<b>面子工作</b>：他连声道歉是在请求大家共同维护演出（face-work）；众人「没事没事」是接住了这个请求——互动秩序的修复是<b>集体协作</b>。<br>
+<b>实质</b>：尴尬不是因为他「做错了什么」，而是舞台的墙塌了——拟剧论的洞察：秩序感来自对前后台区隔的共识，而非道德对错。</details></div>
+</section>
+
+<section id="c4s3">
+<h3>4.3　互动的秩序：常人方法学与网络互动</h3>
+<div class="def"><span class="lb">定义</span><b>常人方法学（Ethnomethodology，加芬克尔）</b>：研究普通人<b>用来制造「秩序感」的方法</b>——省略的约定（背景期待）、打断与接话的时机、违反约定的后果。经典「破坏实验」：在家里人面前表现得像房客（「请问您说得具体点是什么意思？」），短短几分钟家人便愤怒或惊慌——秩序平时不可见，破坏它才显形。</div>
+<div class="def"><span class="lb">定义</span><b>网络互动的新变量</b>：① 缺少语气与表情等线索 → 表情包、标点、「波浪号」补足（符号系统的再发明）；② <b>异步</b>——回复时机本身成为信号（已读不回）；③ <b>可截图、可存档</b>——后台随时可能被推到前台（人设崩塌）。媒介变了，拟剧论的逻辑没变，只是舞台规则改写。</div>
+<div class="ex"><span class="lb">例3</span>「已读不回」为什么常常引发不快？请用本章至少两个概念解释。<details class="sol"><summary>解</summary>
+<b>符号互动论</b>：消息的沉默不是「无意义」，而是被解读为一种符号——「我不在乎」，自我与关系随之被重新评价（镜中我：从对方反应中照出被怠慢的自己）。<br>
+<b>拟剧论</b>：面对面互动里冷淡有无数种「体面的演法」（看手机、转身），线上沉默则把后台状态（看见但不回）直接暴露成前台事件，剥掉了 face-work 的缓冲。<br>
+<b>要点</b>：技术不创造新的人性，只是<b>重新分配尴尬</b>。</details></div>
+<div class="tip"><span class="lb">👉 日常练习</span>本周挑一次地铁通勤或群聊，用「地位—角色—前台—符号」四个词各标注一个瞬间。你会发现：概念一旦能在生活里落地，本书后面九章的门槛就拆掉了一半。</div>
+</section>
+
+<div class="sum"><span class="lb">第4章要点</span>① 地位（先赋/自致/主地位）承载角色期待；冲突在地位之间，紧张在地位之内；② 拟剧论：前台表演、后台卸妆、集体面子工作；污名是互动中的身份贬值；③ 常人方法学：破坏实验让「秩序」显形；④ 网络改写舞台规则：线索减少、异步化、后台随时前台化。</div>
+
+<h2 class="chapter" id="ch5">第五章　社会群体与组织<small>从三五好友到巨型科层：人是如何被「装进」结构的</small></h2>
+<p>第4章分析的是两人或小圈子的互动；本章把镜头拉远：当人数增加，互动开始<b>结构件化</b>——出现群体规范、组织章程、权力层级与「流程」。组织是现代人的主要生存环境（学校、公司、医院、平台），理解它就理解了「明明大家都是好人，事情却常常办砸」的结构原因。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第4章（角色与面子工作是组织生活的微观砖块）。<b>为什么排第五</b>：组织是分层的容器（职位即地位）、越轨的治理者（内部规章）、变迁的执行者。<b>支撑后续</b>：科层制 → 第7章白领中产；组织的筛选 → 第9.2节教育；组织化动员 → 第12章社会运动。</div>
+<div class="tip"><span class="lb">大白话</span><b>组织 = 一台「把个人努力转成集体产出」的机器</b>。机器好用，但每个零件都要按规格行动——所以有流程、KPI 和开不完的会。社会学的独门眼光是：机器自己也有「脾气」（僵化、内卷、目标漂移），而且这脾气是结构长出来的，不全是人的错。</div>
+
+<section id="c5s1">
+<h3>5.1　群体：从初级到次级</h3>
+<div class="def"><span class="lb">定义</span><b>初级群体（Primary Group，库利）</b>：面对面、情感深厚、成员完整的群体（家庭、密友圈）——人格社会化的摇篮。<b>次级群体（Secondary Group）</b>：为具体目标而结成、关系工具化的群体（公司、班级、协会）。<b>内群体/外群体（In/Out-group）</b>：「我们」与「他们」的划分——归属感的来源，也是偏见的温床（通向第8章）。</div>
+<div class="def"><span class="lb">定义</span><b>群体动力学三效应</b>：① <b>参照群体</b>——人不仅属于某群体，还用向往的群体做自我评价的标尺；② <b>群体极化</b>——讨论使成员立场比讨论前更极端；③ <b>从众（阿希实验）</b>——面对一致的多数，约三分之一反应会屈从明显错误的答案；<b>服从（米尔格拉姆实验）</b>——权威在场时，普通人可以走完伤害性的指令全程。二者合起来说明：恶行未必出自恶人，常出自<b>结构位置</b>。</div>
+<div class="ex"><span class="lb">例1</span>「宿舍四个人本来都想早点睡，有人提议开黑，最后全员打到两点。」请用至少两个本章概念解释。<details class="sol"><summary>解</summary>
+<b>从众</b>：三人各自觉得「就一局」，无人想当扫兴者——面对「提议者+随和者」形成的表面一致，个人反对成本被放大。<br>
+<b>初级群体</b>：宿舍是典型初级群体——成员要长期共处，破坏和气的关系成本极高，故反对愈发困难。<br>
+<b>群体极化</b>：开黑后「再来一把」的声音互相强化，最终超过任何人最初打算的程度。<br>
+<b>要点</b>：这不是「意志薄弱」，而是初级群体 + 从众动力学的标准产物。</details></div>
+</section>
+
+<section id="c5s2">
+<h3>5.2　组织与官僚制：科层制的两面</h3>
+<div class="def"><span class="lb">定义</span><b>正式组织</b>：为实现明确目标而设计的结构化群体，特征是分工、层级、成文规则。<b>科层制（Bureaucracy，韦伯）</b>：现代组织的理想型（ideal type）结构——① 明确分工；② 权威层级；③ 成文规则与程序；④ 依才录用；⑤ <b>非人格化（impersonality）</b>：对事不对人，公事公办。</div>
+<div class="thm"><span class="lb">原理</span><b>科层制的双面性（韦伯的「铁笼」）</b>：它是迄今<b>效率最高</b>的大规模协作形式——可预期、可复制、不徇私情；但同一套特征反转为代价：规则僵化（「规定就是这样」）、程序空转（为流程而流程）、非人格化压抑人味、层级繁殖（机构越养越大）。韦伯的警告：现代人困在理性的铁笼里——效率本身成了目的。</div>
+<div class="ex"><span class="lb">例2</span>某公司报销 500 元需七级审批，历时三周；某人建议简化，财务答「制度如此」。用科层制两面性分析。<details class="sol"><summary>解</summary>
+<b>正面（当初的理由）</b>：多级审批防舞弊、可追责——非人格化换来公平与安全。<br>
+<b>反面（现在的结果）</b>：审批成本超过风险损失——程序从手段变成目的（仪式主义）；「制度如此」是典型的规则僵化回应。<br>
+<b>推论</b>：这不是哪个员工的问题，而是科层制的内生倾向：<b>防错机制本身长成新的成本</b>。改革的难点也在这里——改流程的权力，正是流程的既得者。</details></div>
+</section>
+
+<section id="c5s3">
+<h3>5.3　组织中的现象：彼得原理与寡头铁律</h3>
+<div class="def"><span class="lb">定义</span><b>彼得原理（Peter Principle）</b>：在层级组织中，人因胜任而被晋升，直至晋升到<b>不再胜任</b>的位置——各层级趋向于被「刚好不胜任者」填满。</div>
+<div class="def"><span class="lb">定义</span><b>寡头统治铁律（Michels）</b>：任何大型组织——哪怕高喊民主——最终都趋向于少数领导者掌控：分工产生专业技能，专业技能产生信息优势，信息优势产生权力。<b>目标置换（Goal Displacement）</b>：组织存活与内部规则逐渐顶替原定目标（学生会为「把活动办完」而忘了为什么办活动）。</div>
+<div class="ex"><span class="lb">例3</span>判断并分析：① 销售冠军被提拔为销售总监，业绩反而下滑；② 某环保社团十年后主要精力用于维持场地与经费，环保项目反而萎缩。<details class="sol"><summary>解</summary>
+① <b>彼得原理</b>：销售的能力（个人成交）与总监的能力（辅导、策略、体系）不同——组织以「旧岗位胜任」为晋升依据，必然有人被送上不胜任处。<br>
+② <b>目标置换</b>：手段性事务（场地、经费）喧宾夺主，置换了原初目标——这是寡头铁律的伴生物：核心层为维持组织存续而「忘本」。<br>
+<b>合成</b>：两者都提示——组织的问题常出在<b>晋升与激励所依据的标准</b>上，而非人的品德。</details></div>
+</section>
+
+<div class="sum"><span class="lb">第5章要点</span>① 初级/次级群体；内群体—外群体是归属也是偏见的起点；② 从众与服从：结构位置可以制造恶行；③ 科层制五特征——效率与僵化同源，韦伯称之为铁笼；④ 彼得原理、寡头铁律、目标置换：组织越轨的三个「结构病」。</div>
+
+<h2 class="chapter" id="ch6">第六章　越轨与社会控制<small>谁定义了「不正常」？——越轨的社会学与直觉最大的分岔点</small></h2>
+<p>每个社会都有被禁止、被嘲笑、被治疗的行为。直觉的解释是「那些行为本身就是坏的」；社会学的追问是：<b>「坏」是谁、依据什么、在什么场合定义的？</b>同一种行为（纹身、裸泳、集资）在某些时空是犯罪，在另一些时空是时尚——越轨的第一属性不是行为的性质，而是<b>反应</b>。本章也最直接地训练「私人行为—公共定义」的想象力。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1、2章（规范由文化定义）、第3章（标签如何塑造自我）。<b>为什么排第六</b>：社会控制是结构（第5章）维持自身的手段；越轨的群体分布在分层（第7章）中极不均匀。<b>支撑后续</b>：标签与污名 → 第8.3节偏见歧视；控制成本 → 第12.3节社会政策。</div>
+<div class="tip"><span class="lb">大白话</span><b>越轨 = 偏离群体规范并被 reacting 的行为</b>。注意关键词是「被反应」——同一个人的同一种行为，人们反应与否、反应多重，才决定它算不算「越轨」。社会控制则是群体用来让成员「别越轨」的全部手段，从白眼到监狱。</div>
+
+<section id="c6s1">
+<h3>6.1　越轨是什么：被定义出来的行为</h3>
+<div class="def"><span class="lb">定义</span><b>越轨（Deviance）</b>：违反所在群体的重要规范、并可能招致负面反应的行为、信念或身份特征。三个要点：① 越轨是<b>相对的</b>——跨时代、跨群体而变（不是「没有对错」，而是「定义随情境」）；② 越轨不等于犯罪——犯罪是<b>法律</b>层面的越轨，是越轨的子集；③ 越轨也有<b>正功能</b>（功能论视角）：澄清并团结规范、促进必要的变革、替体制「排气」。</div>
+<div class="def"><span class="lb">定义</span><b>社会控制（Social Control）</b>：群体促使成员遵守规范的手段体系。<b>内在控制</b>——内化的良心与羞耻感（第3章社会化的成果）；<b>外在控制</b>——正式的（法律、警察、处分）与非正式的（嘲笑、疏远、闲话）。非正式控制的日常威力往往大于正式控制——「别人怎么看」是最勤快的警察。</div>
+<div class="ex"><span class="lb">例1</span>「在图书馆大声打电话」与「在大排档大声打电话」，同一行为为何评价迥异？这说明了越轨的什么性质？<details class="sol"><summary>解</summary>
+<b>分析</b>：越轨不在行为本身，而在<b>行为与场合规范的偏离度</b>——图书馆的核心规范是安静，大排档的常态就是喧闹。<br>
+<b>性质</b>：越轨是<b>情境性的</b>（相对性）；定义者是在场群体，执行的反应通常是非正式控制（皱眉、提醒、侧目）。<br>
+<b>推论</b>：想预测一种行为是否被视为越轨，先读「场合的规范」，再读「在场的反应者」。</details></div>
+</section>
+
+<section id="c6s2">
+<h3>6.2　越轨理论：从失范到标签</h3>
+<div class="def"><span class="lb">定义</span><b>失范与紧张理论（Durkheim → Merton）</b>：当文化<b>鼓吹的目标</b>（人人应当成功）与<b>合法的手段</b>（机会不均）脱节，就出现<b>失范（anomie）</b>。默顿列举四种适应：遵从；<b>创新</b>（要目标不要手段——用非法方式发财）；<b>仪式主义</b>（守手段弃目标——只求不犯错的小职员）；<b>退缩</b>（双双放弃）；<b>反叛</b>（换一套目标与手段）。</div>
+<div class="def"><span class="lb">定义</span><b>差异交往理论（Sutherland）</b>：越轨是<b>学</b>来的——在与他人的互动中习得技巧、动机与「合理化说辞」。越轨密度取决于你交往圈里「越轨定义」占的比重。</div>
+<div class="def"><span class="lb">定义</span><b>标签理论（Labeling Theory）</b>：越轨不是行为的属性，而是<b>反应的产物</b>——「越轨者」是被贴标签、并据此重构自我的人。区分<b>初级越轨</b>（人人偶发的违规）与<b>次级越轨</b>（被标签后「以越轨者自居」的持续行为）：标签本身参与制造越轨。污名（第4.2节）就是固化下来的标签。</div>
+<div class="ex"><span class="lb">例2</span>一个少年偶尔逃课（第一次），被学校通报为「问题学生」，此后破罐破摔、结交辍学伙伴、最终退学。请依次用三个理论解释这条轨迹。<details class="sol"><summary>解</summary>
+<b>紧张理论</b>：若学业目标与其可得手段脱节（成绩落后、升学渺茫），「创新/退缩」类适应的概率上升——逃课是早期信号。<br>
+<b>差异交往</b>：被通报与处分后，他在学校的位置被边缘化，交往圈转向同样被边缘化的伙伴——越轨的「技巧与说辞」在此习得并强化。<br>
+<b>标签理论</b>：「问题学生」的标签把一次初级越轨固化为身份，自我沿着标签重构（呼应镜中我），触发次级越轨。<br>
+<b>合成</b>：三个理论各管一段——动机的土壤、习得的通道、身份的定型。<br>
+<b>政策含义</b>：越早贴重标签，越早锁死转向的路——「教育处分」的分寸由此而来。</details></div>
+</section>
+
+<section id="c6s3">
+<h3>6.3　犯罪、刑罚与社会控制</h3>
+<div class="def"><span class="lb">定义</span><b>犯罪的「分布之谜」</b>：官方犯罪率是<b>反应的记录</b>而非行为的记录——报案率、执法强度、立法优先级都会扭曲它。如白领犯罪（量大损巨）被起诉的比例远低于街头犯罪。读 crime 数据的纪律与读任何统计一致（第1.3节）：先问「这数字是行为的镜子，还是反应的镜子」。</div>
+<div class="thm"><span class="lb">原理</span><b>威慑的三个条件与它的失效</b>：刑罚要威慑，须<b>确定</b>（最关键）、<b>迅速</b>、<b>足量</b>。现实中最缺的是「确定」——破案率与执行度有限，因此加重刑罚的威慑效果常低于提高抓捕概率。同时，监禁还有<b>反功能</b>：监狱是越轨技能与身份的再社会化机构——总体机构（第3.3节）的反面教材。</div>
+<div class="ex"><span class="lb">例3</span>两个城市：A 城大幅提高盗窃刑期；B 城将治安监控与警方响应时间改善一倍，刑期不变。仅凭本章知识，判断哪个更可能显著降低盗窃率，并说明理由。<details class="sol"><summary>解</summary>
+<b>倾向</b>：B 更可能见效。<br>
+<b>理由</b>：威慑的关键变量是<b>确定性</b>而非严厉性——提高发现与响应概率直接提高「被抓的确定与迅速」；而 A 在低破案率下加重刑期，威慑的「期望惩罚」变化有限（呼应第1.2节边际思维：对潜在犯罪者，被抓概率的边际变化更敏感）。<br>
+<b>保留</b>：这只是理论推断，若要下结论仍需对照数据（两组城市的趋势比较）——别忘了第1.3节的纪律。</details></div>
+</section>
+
+<div class="sum"><span class="lb">第6章要点</span>① 越轨由反应定义：相对性、非正式控制威力大、也有正功能；② 四大理论各答一段：失范（动机）、差异交往（学习）、标签（身份）、控制（反应）；③ 初级越轨 → 贴标签 → 次级越轨：标签参与制造越轨；④ 读犯罪率先问：它是行为记录还是反应记录。</div>
+
+<h2 class="chapter" id="ch7">第七章　社会分层与不平等<small>结构的核心议题：人们的位置为什么不同，位置如何被传给下一代</small></h2>
+<p>前六章的工具在这里正式合流：文化定义「什么算成功」（第2章），社会化把成功观装进人心（第3章），组织发放职位（第5章），越轨的定义权偏向优势方（第6章）。本章回答社会学最大的问题：<b>不平等从哪来？能改变吗？</b>功能论与冲突论在此正面交锋，而答案将直接决定你对「努力」「公平」「政策」的全部判断。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2、3章（成功观与文化资本）、第5章（职位即结构位置）。<b>为什么排第七</b>：分层是中观结构的顶梁柱——第8章是分层的两个切面，第9章是分层再生产的机器。<b>支撑后续</b>：文化资本 → 第9.2节教育；城乡与阶层 → 第10章人口流动；不平等等诉求 → 第12章社会运动。</div>
+<div class="tip"><span class="lb">大白话</span><b>分层 = 社会的「楼层分布」</b>：有人住顶层有人住底层，而楼层有电梯（流动通道），也有被抽走的楼梯（结构障碍）。社会学最想搞清两件事：电梯是怎么运作的（流动），以及电梯口为什么有人根本走不进去（结构）。别急着回答「努力就行」或「投胎就行」——两种极端都经不起证据。</div>
+
+<section id="c7s1">
+<h3>7.1　分层体系与衡量：阶级、地位、权力</h3>
+<div class="def"><span class="lb">定义</span><b>分层的两种体系</b>：<b>封闭体系（ caste）</b>——位置由出身固定，几乎无流动（种姓制）；<b>开放体系（class）</b>——位置部分可流动，但起点大不相同。维度上，经典三分法来自韦伯：<b>阶级（class，市场中的经济位置）</b>、<b>地位（status，社会声望）</b>、<b>权力（party，集体行动的能力）</b>——三者常相关但不重合（清贫的教授、富有的暴发户、有权的小吏）。</div>
+<div class="def"><span class="lb">定义</span><b>阶级的两种口径</b>：马克思按<b>与生产资料的关系</b>划分（资产阶级/无产阶级——关系是剥削）；韦伯按<b>市场能力</b>（技能、文凭、财产带来的议价力）划分（结果是连续的层级——关系是竞争）。前者重结构根源，后者重经验测量——现代分层研究多用韦伯式口径，但马克思式追问从未过时。</div>
+<div class="thm"><span class="lb">原理</span><b>戴维斯-摩尔命题（功能论）与它的批评（冲突论）</b>：功能论主张——重要且稀缺的职位须以高报酬吸引能人，故不平等「有功能」；冲突论反驳——「重要性」由<b>掌权者定义</b>（高管比清洁工重要？），且优势者先垄断了通往重要职位的机会（教育、人脉），高报酬是<b>垄断的租金</b>而非功能的报酬。两方各自抓住了一半：报酬确实引导人力配置，但「哪类职位重要、谁能进入」确实由权力塑造。</div>
+<div class="ex"><span class="lb">例1</span>某主播年收入千万，一位科研人员年薪三十万。用戴维斯-摩尔命题与冲突论各解释一次这种差距。<details class="sol"><summary>解</summary>
+<b>功能论</b>：头部主播的位置极度稀缺且市场证明其「吸睛能力」，高收入是把人才配置到高价值位置的信号——不平等在发挥激励功能。<br>
+<b>冲突论</b>：科研的社会价值未必更低，但其报酬由经费分配权决定；主播收入由流量平台规则决定——差距反映的是<b>两种定价权力的差距</b>，不是重要性的差距。<br>
+<b>合成</b>：市场确实在配置人才（功能），但配置规则本身由平台与资本设定（权力）。</details></div>
+</section>
+
+<section id="c7s2">
+<h3>7.2　社会流动：电梯与扶梯</h3>
+<div class="def"><span class="lb">定义</span><b>社会流动（Social Mobility）</b>：位置在层级中的变动。按方向：<b>向上/向下流动</b>；按代际：<b>代内流动</b>（个人一生中）与<b>代际流动</b>（父与子之间）；按原因：<b>结构性流动</b>（大环境变化抬升/压低整层人——如产业升级制造大量白领岗位）与<b>交换性流动</b>（个体间的位置互换）。</div>
+<div class="thm"><span class="lb">原理</span><b>电梯与扶梯的比喻</b>：<b>代际流动</b>像电梯——孩子相对父辈的位置变化，由教育、婚姻、机遇等决定；<b>结构性流动</b>像整栋楼的扶梯——经济起落把整代人一起抬升或下压（经济增长期大家「不进则退」感弱，停滞期则内卷加剧）。研究要点：<b>别把扶梯误当电梯</b>——个体「混得好」可能只是踩上了时代上行扶梯；反之，「不努力」的指责可能忽视了下行扶梯。</div>
+<div class="ex"><span class="lb">例2</span>1990–2010 年间，某国白领岗位净增一倍，大量农家子弟进入城市白领层。同时大学扩招，学历回报率（大学生相对溢价）下降。判断：这主要是哪种流动？「教育促进公平」的结论要不要修正？<details class="sol"><summary>解</summary>
+<b>类型</b>：以<b>结构性流动</b>为主——岗位总量变化抬升了整批人的位置（扶梯），而非个体在固定结构中的互换（电梯）。<br>
+<b>修正</b>：教育确实提供了通道（绝对流动上升），但扩招使文凭贬值、回报率下降，精英位置的竞争会向更高学历与更隐蔽的资源（实习、信息、人脉）转移——<b>相对不平等可能照旧</b>。通道变宽 ≠ 楼层差距缩小。</details></div>
+</section>
+
+<section id="c7s3">
+<h3>7.3　贫困：结构还是文化</h3>
+<div class="def"><span class="lb">定义</span><b>贫困的两种测量</b>：<b>绝对贫困</b>——低于维持基本生存的线；<b>相对贫困</b>——低于社会平均生活水平的一定比例（反映「社会中的穷」）。贫困不是均质的：深度、时长、代际性都不同——<b>持续性贫困</b>才是难点。</div>
+<div class="thm"><span class="lb">原理</span><b>两种解释传统与综合</b>：<b>结构解释</b>——贫困源于岗位、住房、教育资源的分布与制度门槛（工作消失、信用门槛、居住隔离）；<b>文化解释</b>——长期贫困形成适应性的观念与行为模式（奥斯卡·刘易斯的「贫困文化」），并自我延续。当代共识是<b>结构在前、文化在后</b>：文化是结构处境的产物与缓存，而非根源——因此政策优先改造机会结构，同时正视文化惯性的存在。</div>
+<div class="ex"><span class="lb">例3</span>某脱贫县在产业搬迁后，部分家庭三年内返贫。有人归因「他们习惯里就不存钱、不规划」。请给出更完整的分析框架。<details class="sol"><summary>解</summary>
+<b>第一步（结构）</b>：查返贫的技术原因——搬迁后就业是否匹配、 commute 成本、社保衔接、抗风险资产是否为零。若收入脆弱且无缓冲，一次疾病或失业即返贫——这是<b>结构脆弱性</b>。<br>
+<b>第二步（文化）</b>：「不存钱」可能是长期低收入下的理性适应（储蓄目标遥不可及时，即时消费的心理回报更高）——即贫困文化的形成机制，但它是<b>果</b>多于<b>因</b>。<br>
+<b>第三步（政策）</b>：优先补结构性缺口（稳定岗位、托底保障），同时用可及的工具（自动储蓄、技能培训）帮家庭重建规划习惯——只骂观念，等于让扶梯上的人为楼层负责。</details></div>
+</section>
+
+<div class="sum"><span class="lb">第7章要点</span>① 分层维度：阶级/地位/权力；马克思问「关系」，韦伯看「市场能力」；② 功能论与冲突论对不平等的正面交锋——报酬配置 vs 权力垄断；③ 流动的分类，警惕把「扶梯」误当「电梯」；④ 贫困：结构在前、文化在后，测量上分绝对与相对。</div>
+
+<h2 class="chapter" id="ch8">第八章　性别、族群与不平等<small>分层的两个切面：当「你是什么人」先于「你做了什么」</small></h2>
+<p>第7章讲了分层的通用逻辑，本章看两个最重要的切面：性别与族群。它们的共同点是：<b>位置先于行动</b>——还没走进职场、还没开口说话，结构已经给出了预设。这也最能检验你是否吃透了本课的核心句式：「在什么结构约束下，什么群体更可能怎样」。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章（性别社会化）、第7章（分层的通用框架）。<b>为什么排第八</b>：性别与族群是分层最顽固的两个维度——工资、职业、居住、通婚处处可见其印记。<b>支撑后续</b>：制度性歧视 → 第9章教育制度；人口性别结构 → 第10章；平权运动 → 第12章。</div>
+<div class="tip"><span class="lb">大白话</span><b>先问「是天生的还是长出来的」</b>：性别之差、族群之分，都混着「生理/出身的事实」与「社会的加工」。社会学只关心一件事：哪些差别是加工出来的——因为凡是加工出来的，就可能改；凡是「天性使然」，人就会心安理得。</div>
+
+<section id="c8s1">
+<h3>8.1　性别：生理差异与社会建构</h3>
+<div class="def"><span class="lb">定义</span><b>性别（Sex）与社性别（Gender）</b>：sex 指生理差异；gender 指社会对两性气质、行为与角色的期待（什么算「男人样」「女人样」）。前者跨人群大体稳定，后者<b>跨文化、跨时代显著变动</b>——变动的那部分，就是建构的痕迹。性别不只是分类，更是一种<b>分层结构</b>：它系统性地分配报酬、家务、权力与风险。</div>
+<div class="def"><span class="lb">定义</span><b>性别社会化的机制</b>：家庭（玩具、家务分工、「男孩别哭」）、学校（教材形象、师生注意分配）、同辈（「娘」「假小子」的规训）、媒体（角色定型）。结果除了气质分化，还有着名的<b>玻璃天花板（glass ceiling）</b>——看得见高层、升不上去的隐形障碍；与之相对还有<b>玻璃扶梯（glass escalator）</b>——男性进入女性主导职业时常被更快提拔。</div>
+<div class="thm"><span class="lb">原理</span><b>性别作为「组织属性」而非「个人属性」</b>：社会学的独特视角——不平等的主要载体不是个别上司的偏见，而是组织制度本身：以「无间断全职生涯」为默认的职业设计（惩罚生育与照料者）、非正式的酒局人脉网络、按男性身体标准设计的晋升考核。<b>改人容易改制度难</b>——这就是为什么个体意识提升后，差距缩小依然缓慢。</div>
+<div class="ex"><span class="lb">例1</span>同一岗位上女性平均收入低于男性，面试官说「因为我们从不歧视女性，招聘标准一样」。请指出这个说法漏掉了什么。<details class="sol"><summary>解</summary>
+<b>漏掉的三层</b>：① <b>入口</b>——标准看似中性（如「35 岁以下」「全国流动」），但对承担主要照料责任者（多数为女性）事实上更贵；② <b>通道</b>——晋升依赖工龄与「随时在场」，生育中断在此折价（母职惩罚）；③ <b>互动</b>——同等绩效被记住、被推荐的程度不同。<br>
+<b>结论</b>：招聘环节无歧视 ≠ 制度无歧视。<b>制度性歧视藏在「标准」里，而非「标准执行」里</b>——这是与个人偏见（下节）的关键区别。</details></div>
+</section>
+
+<section id="c8s2">
+<h3>8.2　族群、民族与少数群体</h3>
+<div class="def"><span class="lb">定义</span><b>族群（Ethnic Group）</b>：以文化特征（语言、习俗、祖先叙事）为纽带、自认他认的群体；<b>种族（Race）</b>：以生理特征划定的分类。社会学的共识：<b>二者都是社会分类，不是生物事实</b>——同一生理特征在不同社会被划得截然不同（美国历史上的「一滴血规则」），分类边界本身就是社会产物。<b>少数群体（Minority）</b>：不按人口数量、而按<b>权力位置</b>定义——人数可多可少，关键是不利的社会位置。</div>
+<div class="def"><span class="lb">定义</span><b>同化的光谱</b>：移民与少数群体与主流社会的关系呈连续谱——<b>同化（assimilation，被吸收进主流）</b>、<b>熔炉（不同源流熔成新一体）</b>、<b>多元共存（pluralism，各自保留、彼此平等）</b>、至<b>隔离/驱逐/清洗</b>的历史极端。同化速度受居住隔离、通婚率、语言获得、制度门槛影响——它不是「观念落后」问题，而是结构机会问题。</div>
+<div class="ex"><span class="lb">例2</span>某移民二代既会说家乡话也会说主流语言，族内通婚率低，但求职时简历名字被隐性筛选。他在同化光谱上处于什么位置？说明了什么？<details class="sol"><summary>解</summary>
+<b>位置</b>：文化层面深度同化（语言、通婚）——但结构层面（职业、收入）受阻。<br>
+<b>说明</b>：同化是<b>分层的、非线性的</b>：文化同化可以很快，结构同化（进入平等的位置）可以滞后甚至停滞——后者由雇主反应、居住隔离、制度门槛决定。<br>
+<b>推论</b>：把「融入慢」归因于移民群体本身，是又一次「把结构问题说成个人问题」。</details></div>
+</section>
+
+<section id="c8s3">
+<h3>8.3　偏见、歧视与制度性不平等</h3>
+<div class="def"><span class="lb">定义</span><b>偏见（Prejudice）</b>：基于群体成员资格的<b>态度</b>（先入为主的评价）；<b>歧视（Discrimination）</b>：基于成员资格的<b>行为</b>（不公平对待）。二者可分离：有偏见无歧视（自我克制），有歧视无偏见（顺从歧视性制度）。<b>刻板印象（stereotype）</b>：对群体的简化信念，是偏见的认知底座。</div>
+<div class="thm"><span class="lb">原理</span><b>个人偏见 vs 制度性歧视（institutional discrimination）</b>：后者指<b>看似中立、效果系统性偏向某群体</b>的常规做法（政策、标准、算法）——不需要任何一个歧视者在场。例证之一是<b>辱虐转移（scapegoating）</b>的结构：群体挫折感向安全对象转移，最常见于经济下行期指向少数群体的排斥——第12章的民粹动员正是它的政治化。</div>
+<div class="ex"><span class="lb">例3</span>某城市住房平台数据显示：某些 neighborhoods 的房东平均回复率低于其他区域，且与迁入群体聚居高度重合；房东们自认「没有偏见，只是习惯」。判断并分析这种情形。<details class="sol"><summary>解</summary>
+<b>判断</b>：即便每个房东主观上「没有偏见」，系统性回复差异已构成<b>制度性歧视</b>——效果上的不平等，不以个体动机为转移。<br>
+<b>机制</b>：「习惯」「住得舒服」是把群体回避正常化的话术；个体的微小回避在平台上加总为群体的居住隔离，隔离又通过学区、通勤进一步固化差距——<b>微观选择加总成宏观结构，再反过来约束每个个体</b>（本课母题「结构 vs 能动」的典型闭环）。<br>
+<b>政策含义</b>：只教育个体「别偏见」收效慢；改平台规则（匿名申请、标准化回复）见效快。</details></div>
+</section>
+
+<div class="sum"><span class="lb">第8章要点</span>① gender 是社会建构且是分层结构；不平等的主要载体是制度而非个别人的偏见；② 族群/种族是社会分类；同化是分层的非线性过程；③ 偏见是态度、歧视是行为，可分离；④ 制度性歧视：没有歧视者在场的不平等——识别它，是社会学区别于日常议论的标志性能力。</div>
+
+<h2 class="chapter" id="ch9">第九章　社会制度：家庭、教育与宗教<small>把前面所有的线拧成缆：三个每天都在「再生产」社会的机器</small></h2>
+<p>「制度」是本书微观与宏观之间的转换器：它由无数日常互动维持（微观），却决定整代人如何分层、成家、信什么（宏观）。本章选三个最有代表性的制度——<b>家庭</b>（分配情感与起点）、<b>教育</b>（分配能力与文凭）、<b>宗教</b>（分配意义与认同）——各做一个「三视角体检」。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章（家庭是第一社会化工地）、第7章（起点不平等）、第8章（性别分工）。<b>为什么排第九</b>：制度把分层的差异「合法化、日常化、再生产」，是理解宏观变迁（第10–12章）前最后一块中观拼图。<b>支撑后续</b>：家庭变迁 → 第10章生育率；文凭社会 → 第11章现代化；宗教与冲突 → 第12章运动。</div>
+<div class="tip"><span class="lb">大白话</span><b>制度 = 社会的「自动还款设置」</b>：分层不靠每天重新决定，而是制度替社会自动续费——家庭传起点，学校传文凭，信仰传意义。所谓「岁月静好」，很多时候是这些自动设置在替我们维持着格局。</div>
+
+<section id="c9s1">
+<h3>9.1　家庭与婚姻</h3>
+<div class="def"><span class="lb">定义</span><b>家庭形式的谱系</b>：核心家庭（夫妇+子女）、扩大家庭（多代/旁系同住）、单亲家庭、重组家庭、独居——还有观念上的「理想家庭」标签。社会学提醒：<b>「传统家庭」本身是特定时期的产物</b>（工业革命前后、城乡之间大不相同），用某一个历史片段当「标准答案」，是家庭议题里最常见的时代错置。</div>
+<div class="thm"><span class="lb">原理</span><b>功能论 vs 冲突论看家庭；再生产视角综合</b>：功能论——家庭承担社会化、情感支持、经济合作（效率最高的小微共同体）；冲突论——家庭同时是<b>权力与资源不平等的现场</b>（性别分工、代际权力、财产传递）。综合的「再生产」视角：家庭是<b>不平等的快递公司</b>——上一代的资本（经济、文化、关系）经由育儿、择校、婚配送达下一代（资本传递），它既私人又社会。</div>
+<div class="ex"><span class="lb">例1</span>「学区房」现象：同一城市，优质学位被资本化入房价。用家庭—教育—分层的链条分析之。<details class="sol"><summary>解</summary>
+<b>第1步</b>：教育资源稀缺且按居住划片分配（制度设计）。<br>
+<b>第2步</b>：家庭把「上好学校」资本化为购房行为——经济资本转化为教育机会（再生产）。<br>
+<b>第3步</b>：好教育强化下一代竞争位置，房价进一步资本化——链条闭环，分层完成一次<b>自动续费</b>。<br>
+<b>三视角</b>：功能论（就近入学降低了协调成本）、冲突论（谁能住学区由购买力决定）、互动论（「学区房家长」身份本身成为圈层标签与互动脚本）。</details></div>
+</section>
+
+<section id="c9s2">
+<h3>9.2　教育：筛选还是塑造</h3>
+<div class="def"><span class="lb">定义</span><b>教育的三重功能</b>：① <b>人力资本</b>——传授技能与知识（塑造）；② <b>筛选信号</b>——用文凭区分能力与自律（筛选）；③ <b>社会整合</b>——塑造公民与共同记忆（隐形课程）。三者的比例之争，是教育政策一切争论的底色。</div>
+<div class="def"><span class="lb">定义</span><b>文化资本（Bourdieu）</b>：以语言、审美、气质、信息为载体的资源。它<b>不像钱那样看得见</b>，却能直接兑换成教师的好感、考官的认同、圈层的门票——于是<b>家庭差异经由学校「洗白」为能力差异</b>（第3.2节伏笔在此兑现）。相关概念：<b>文凭社会</b>——文凭由信号变成门槛，教育军备竞赛由此而来。</div>
+<div class="ex"><span class="lb">例2</span>两位学生成绩相同，一位家中藏书千册、见过大世面，另一位靠刷题。面试中前者表现更从容。老师评价：「A 素质更高。」请用文化资本理论重述。<details class="sol"><summary>解</summary>
+<b>重述</b>：「从容」是文化资本的现场兑换——它来自长期的阅读环境与见识，而非当场的「素质」差异；评估场合把家庭投资误记为个人品质。<br>
+<b>推论</b>：筛选标准若只认「从容感」，就系统性地把家庭背景写进分数与印象——这正是布迪厄所说的<b>符号暴力</b>：不平等被体验为「他本来就更优秀」。<br>
+<b>出路</b>：多元评估（练习册、项目、口试的标准化）以稀释单一「从容」信号——但任何信号都会被家庭资源「内卷」，这是筛选的宿命，也是政策要持续权衡的原因。</details></div>
+</section>
+
+<section id="c9s3">
+<h3>9.3　宗教：世俗化与功能</h3>
+<div class="def"><span class="lb">定义</span><b>宗教的社会定义（Durkheim）</b>：一套区分「神圣/世俗」的信念与实践体系，把信徒结成<b>道德共同体（教会）</b>。宗教的本质不在于神是否存在，而在于<b>共同体如何借助「神圣」组织起来</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>宗教的功能与世俗化命题</b>：功能——意义供给（解释苦难）、社会整合（共同仪式）、规范支撑（道德约束）、心理缓冲（不确定性的保险）；反面是排他与冲突的火种（内群体/外群体的强化版）。<b>世俗化命题</b>：现代化（科学、理性化、城市化）使宗教从公共生活核心退居私人领域——但它是<b>不均匀、可逆</b>的过程：全球宗教复兴与政治化宗教的例子提示，「神圣」的需求并未消失，只是换了形式（呼应韦伯「铁笼」里对意义的饥渴）。</div>
+<div class="ex"><span class="lb">例3</span>某社区教堂关闭后，原本每周聚会的老人失去主要社交场合，孤独感上升。用宗教功能视角分析，并回答「世俗化是否必然削弱社会联结」。<details class="sol"><summary>解</summary>
+<b>分析</b>：教堂在此承担的是<b>整合功能</b>（共同体的定期聚集）与<b>意义缓冲</b>（面对衰老与死亡的解释框架）——关闭后这两项功能未被替代，孤立与意义真空同时出现。<br>
+<b>回答</b>：世俗化削弱的是<b>宗教组织的</b>联结功能，不必然削弱社会联结——前提是出现<b>功能替代物</b>（社区中心、兴趣社群、线上组织）。若替代物缺位，联结真空就是现代性的隐性成本之一。<br>
+<b>通向第10–12章</b>：城市化的匿名性、老龄化、个体化，正在全球范围内制造这类「联结真空」——这正是下一章的入口。</details></div>
+</section>
+
+<div class="sum"><span class="lb">第9章要点</span>① 家庭是不平等的快递公司：把上一代的资本送达下一代；② 教育三重功能之争：塑造 vs 筛选 vs 整合；文化资本让家庭差异「洗白」为能力差异；③ 宗教是意义与整合的共同体，世俗化不均匀可逆，功能替代物的有无决定社会联结的成色；④ 制度的共同点：<b>把分层的差异日常化、自动化</b>——制度面前人人平等是一句愿景，制度内部处处有分层才是常态。</div>
+
+<h2 class="chapter" id="ch10">第十章　人口与城市化<small>社会变迁的底座：多少人、住哪里、怎么流动</small></h2>
+<p>从本章起镜头拉到宏观。人口是社会的「物质基础」：多少人、什么年龄结构、往哪搬，先于一切制度安排框定了社会的样子——学校建多少、养老金怎么算、房价往哪走。本章也是全书最「算术」的一章：人口学的几组比率，是读懂一切宏观新闻的入场券。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：相对独立，可与第5、6章平行学习；但必须先于第11章。<b>为什么排第十</b>：人口与空间（城市）是第11章现代化叙事的底座，也是第12章诸多社会诉求的物质来源。<b>支撑后续</b>：人口转型 → 养老与代际政治；城市化 → 第11章发展问题；老龄化 → 第12.3节政策。</div>
+<div class="tip"><span class="lb">大白话</span><b>人口学 = 用计数器看社会的时间表</b>：出生率是「进水阀」，死亡率是「出水阀」，迁移是「换盆」。城市化则是亿万人的「换盆」过程——从熟人社会搬进匿名社会。今天所有「内卷」「躺平」「养老焦虑」，背后都有同一张人口时间表。</div>
+
+<section id="c10s1">
+<h3>10.1　人口学：生育、死亡、迁移</h3>
+<div class="def"><span class="lb">定义</span><b>人口转型的四阶段</b>：① 传统期——高出生、高死亡、人口平稳；② 死亡率下降——医疗卫生改善，死亡率先降，出生率仍高 → <b>人口爆炸</b>；③ 出生率下降——城市化、教育（尤其女性教育）、避孕普及 → 增速放缓；④ 现代期——双低，甚至负增长与<b>老龄化</b>。几乎所有社会都在这条曲线上移动，差别只是位置与速度。</div>
+<div class="def"><span class="lb">定义</span><b>迁移（Migration）</b>：以常住地变动为标准的人口移动。推拉理论（Push-Pull）：迁出地的推力（失业、贫困、环境）与迁入地的拉力（就业、教育、医疗）共同决定流向；中间还有<b>链式迁移</b>——先迁者降低后迁者的成本与风险，形成同乡链条（为什么城里有「XX村」「XX街」）。</div>
+<div class="ex"><span class="lb">例1</span>某国 1960 年总和生育率 6.5，2020 年降至 1.3。请推断该国正处于人口转型哪一阶段，并指出未来 30 年的两个必然后果。<details class="sol"><summary>解</summary>
+<b>阶段</b>：已进入（或正在进入）第④阶段——低生育现代期；1.3 远低于更替水平（约 2.1）。<br>
+<b>后果一</b>：<b>老龄化与抚养比恶化</b>——未来 30 年劳动年龄人口对老年人的供养压力持续上升，养老金与照护体系承压。<br>
+<b>后果二</b>：<b>人口负增长与结构老化</b>——即便生育率回升，育龄妇女规模已由更早的出生队列锁定（人口惯性），短期内无法逆转。<br>
+<b>要点</b>：人口学里「今天的数据决定三十年后的结构」——它是社会科学中预测力最强的一门。</details></div>
+</section>
+
+<section id="c10s2">
+<h3>10.2　城市化与城市生活</h3>
+<div class="def"><span class="lb">定义</span><b>城市化（Urbanization）</b>：人口向城市集聚、城市生活方式扩散的过程（两个指标：城市人口比重、生活方式的普及度）。<b>大都市的首要性（Primate City）</b>：一国首位城市远超第二城的格局（虹吸效应），资源、人才、机会向头部聚集。</div>
+<div class="thm"><span class="lb">原理</span><b>城市生活的双重面（芝加哥学派 → community 消失论之争）</b>：早期理论（沃斯「urbanism as a way of life」）认为城市规模、密度、异质性必然带来匿名、疏离与初级关系衰落（「社区消失」）；后续经验研究修正——城市人<b>有选择地重建社区</b>（兴趣社群、同乡网络、线上社群）：关系没有消失，而是<b>选择性与去地域化</b>（呼应第9.3节功能替代物）。</div>
+<div class="ex"><span class="lb">例2</span>「城中村」：户籍与房价把低收入者挤到城市边缘的高密度自建房区，但这里房租低、通勤近、同乡聚居。有人主张拆除升级，有人主张改造保留。请用本章 + 前章概念给出分析框架。<details class="sol"><summary>解</summary>
+<b>功能面</b>：城中村是城市对低收入劳动力的<b>事实住房供给</b>与落脚点——链式迁移的社会资本在此积累（同乡网络降低求职与生活成本）。<br>
+<b>问题面</b>：基础设施与消防隐患、公共服务缺位——负外部性真实存在。<br>
+<b>判断框架</b>：拆与留的关键不是「体面与否」，而是<b>替代方案</b>——拆除消灭负外部性的同时消灭功能（低成本落脚 + 网络依托），搬迁成本落在最无议价力者身上（第7章结构的又一次显形）。渐进改造、保留可负担居住，是理论上更稳的路径。<br>
+<b>要点</b>：城市更新类议题，先问「谁承担调整成本」。</details></div>
+</section>
+
+<section id="c10s3">
+<h3>10.3　人口与环境：老龄化与可持续发展</h3>
+<div class="def"><span class="lb">定义</span><b>老龄化</b>：65 岁及以上人口占比超过 7%（进入）、14%（深度）、20%（超级）。<b>抚养比</b>：非劳动年龄人口 ÷ 劳动年龄人口。老龄化不只是「老人变多」，而是<b>年龄结构整体重塑</b>：消费结构、创新节奏、代际政治都会随之改变——「内卷 vs 躺平」的舆论底色之一，就是增长放慢期代际机会结构的收紧。</div>
+<div class="def"><span class="lb">定义</span><b>环境社会学的一个核心命题</b>：环境问题从不是纯技术问题，而是<b>社会问题</b>——谁排放、谁受害、谁买单高度不均（富国/穷国、城市/农村、当代/后代）。可持续发展 = 在代际之间做公平的资源分配，本质是一种<b>跨代分层</b>议题。</div>
+<div class="ex"><span class="lb">例3</span>某省进入深度老龄化，同时劳动人口持续净流出。列出该省未来十年面临的三个连锁问题，并用本书逻辑各给一句解释。<details class="sol"><summary>解</summary>
+① <b>养老金收支压力</b>——抚养比恶化（10.1 的人口惯性：今天的年龄结构锁定明天的供养结构）。<br>
+② <b>县域学校与医院收缩</b>——人口流出使按人头配置的公共服务失去规模，进一步加速流出（负反馈循环）。<br>
+③ <b>照护劳动力缺口</b>——本地年轻劳动外流，养老照护需求却激增，最终可能靠迁移劳动力填补——<b>人口流动重新分配照护负担</b>（常常是女性与跨省劳动者承担，呼应第8章）。<br>
+<b>要点</b>：人口问题的连锁性——一个比率牵动财政、公共服务与家庭分工。</details></div>
+</section>
+
+<div class="sum"><span class="lb">第10章要点</span>① 人口转型四阶段：低高低 → 高低 → 双低；人口惯性使后果滞后三十年；② 迁移的推拉与链式机制；城市化重塑生活方式但不必然消灭社区；③ 老龄化是结构重塑而非「老人变多」；④ 环境问题的本质是分配问题：谁排放、谁受害、谁买单。</div>
+
+<h2 class="chapter" id="ch11">第十一章　社会变迁与现代化<small>时代尺度的变化：现代化是什么、代价是什么、往哪去</small></h2>
+<p>前十章给了你社会的静态解剖图，本章给动态影像。<b>社会变迁</b>是社会结构与其要素随时间的变化——所有宏观议题（发展、全球化、风险）都住在这一章。核心概念是「现代化」：从传统到现代的整体转型。本课的任务不是歌颂或哀叹现代化，而是看清它的<b>机制、代价与分岔</b>。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第10章（人口与城市化是现代化的物质面）；最好先读完全部前九章（现代化是所有微观中观变化的宏观合流）。<b>为什么排第十一</b>：它是第12章「人主动塑造社会」之前的「大背景」。<b>支撑后续</b>：风险社会 → 第12.3节政策设计；全球化的反冲 → 第12章社会运动。</div>
+<div class="tip"><span class="lb">大白话</span><b>现代化 = 四个「祛魅」</b>：生产从土地到工厂再到代码；关系从血缘到契约到算法；权威从神明长老到制度专业；意义从「命中注定」到「自己选择」。好处是自由与繁荣，代价是第9.3节说过的「意义真空」+ 本章的「风险社会」。</div>
+
+<section id="c11s1">
+<h3>11.1　变迁的动力与类型</h3>
+<div class="def"><span class="lb">定义</span><b>变迁的四大动力</b>：① <b>技术</b>（最显眼的引擎——印刷术、蒸汽机、互联网）；② <b>人口</b>（第10章：年龄结构、迁移流向）；③ <b>观念</b>（价值观与意识形态的缓慢位移）；④ <b>冲突与运动</b>（第12章：被压抑者推动规则改写）。变迁的类型：演化式（渐进累积）vs 革命式（结构断裂）；内源式 vs 外源式（被动卷入——多数后发国家的现代化起点）。</div>
+<div class="def"><span class="lb">定义</span><b>传统的发明（invention of tradition）</b>：所谓「古已有之」的许多传统，实际是近代为应对现代性冲击而<b>被创造或被重塑</b>的（民族 costumes、节庆程式、礼俗）。变迁不仅是「新换旧」，还包括<b>为安全感而制造稳定的样子</b>。</div>
+<div class="ex"><span class="lb">例1</span>智能手机普及前后，某县城 15 年间：现金市场消失、相亲从「媒人介绍」变为「App 匹配」、宗族祭祖从全员义务变为自愿活动。请识别变迁的动力来源，并区分演化式/革命式、内源/外源。<details class="sol"><summary>解</summary>
+<b>动力</b>：技术（智能手机）为主引擎，经由城市化与教育普及（人口与观念）放大。<br>
+<b>类型</b>：总体属<b>演化式</b>（渐进累积、无政权更替），但个体感受可以是革命式的（十年内生活方式整体换轨）。<br>
+<b>内外源</b>：技术是外源引入的，但改变是内生的——多数「变迁」都是这种<b>外源触发、内源消化</b>的混合体，纯粹二分是教科书式的简化。</details></div>
+</section>
+
+<section id="c11s2">
+<h3>11.2　现代化理论与发展</h3>
+<div class="def"><span class="lb">定义</span><b>经典现代化理论</b>：把「传统→现代」看作一条单行道——工业化、城市化、理性化、个人化、世俗化依次展开，后发国家<b>追赶</b>先发国家的路径。政策对应：资本+技术+教育输入 → 增长起飞。</div>
+<div class="thm"><span class="lb">原理</span><b>依附与世界体系论的批评</b>：现实不是各自赛跑，而是<b>中心—边缘</b>的世界体系：边缘地区的「欠发达」不是起点低，而是与中心交换关系中的<b>结构性位置</b>（初级品出口、利润回流、债务）。综合的当代共识：现代化确有共通机制（教育、组织、技术），但<b>路径不止一条，代价也不均匀</b>——发展研究由此从「怎么追上」转向「在什么条件下以什么代价追上」。</div>
+<div class="ex"><span class="lb">例2</span>某国 50 年：出口加工起家 → 引资建厂 → 本土产业升级 → 严重环境代价与区域差距。请用现代化理论 + 依附论两套语言各复述一次这段历程。<details class="sol"><summary>解</summary>
+<b>现代化理论版</b>：标准起飞叙事——资本与技术输入启动工业化，教育人力跟进，最终完成产业升级，代价属「增长阵痛」，随进一步发展而被治理。<br>
+<b>依附/世界体系版</b>：该国从体系边缘（初级品/劳动力供给）爬向半边缘（加工制造）——升级本身是在<b>中心设定的分工</b>里挪位置；环境代价与区域差距，是中心把高污染高劳动环节持续外迁的<b>结构性产物</b>，而非偶然失误。<br>
+<b>合评</b>：两套语言都抓住一半——升级是真实的（现代化），升级的代价与顺序是被体系结构过的（依附）。读发展新闻时，两副眼镜都要戴。</details></div>
+</section>
+
+<section id="c11s3">
+<h3>11.3　全球化与风险社会</h3>
+<div class="def"><span class="lb">定义</span><b>全球化（Globalization）</b>：商品、资本、信息、人口与风险跨边界的加速流动与相互依赖。它不是单向的「全球同质化」——通常同时发生<b>全球趋同（消费、技术）</b>与<b>本地强化（认同、方言、地方保护）</b>的复合运动（global–local 的「全球地方化」glocalization）。</div>
+<div class="def"><span class="lb">定义</span><b>风险社会（Beck）</b>：现代性的第二阶段——风险的主要来源从「自然灾难」转为「工业化决策的副作用」（金融传染、核事故、气候、流行病）。三个特征：① <b>无人置身事外</b>（风险民主化——虽然损失分布依然不均，接第7章）；② <b>超出现有制度边界</b>（需要跨国协作）；③ <b>专家公信力成为稀缺品</b>（计算不能消除不确定性，第1.3节的实证纪律在此遭遇真正的对手）。</div>
+<div class="ex"><span class="lb">例3</span>一次跨国供应链中断同时导致：发达国家超市断货、代工工厂裁员、部分企业转向「友岸外包」。请用风险社会三特征各对应一个现象。<details class="sol"><summary>解</summary>
+① 无人置身事外：断货发生在与事件地理隔离的消费端——风险越过边界传导（民主化）。<br>
+② 超出制度边界：单一国家的应急政策无法恢复跨国链条，须多边协调——制度能力与问题尺度错配。<br>
+③ 专家公信力：企业只能「转向」而非「算清」——理性计算给不出最优解，只能给出「更可容忍」的次优（用友岸外包交换不确定性）。<br>
+<b>收束</b>：风险社会不是「更危险了」，而是<b>危险的性质变了</b>——从可计算的自然灾害变成自产自销的人为不确定性。</details></div>
+</section>
+
+<div class="sum"><span class="lb">第11章要点</span>① 变迁四动力：技术、人口、观念、冲突；类型学是简化的地图而非领土；② 现代化单行道 vs 中心—边缘体系：两副眼镜都要戴；③ 全球化是趋同与在地强化的复合运动；④ 风险社会：人为、跨界、超越现有制度——它是第12章「政策必须被重新设计」的论据。</div>
+
+<h2 class="chapter" id="ch12">第十二章　集体行为、社会运动与社会政策<small>收官：当人们不再等待——从围观到组织到改写规则</small></h2>
+<p>最后一章回答「人能做什么」。前十一章反复强调「结构约束」，本章补上另一只脚：<b>能动</b>。从集体起哄（最低级）到社会运动（组织化）到社会政策（制度化成果），三级台阶构成社会自我改写的完整链条——也是把前十一章所有工具用一遍的「总复习章」。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：全课程——本章每个小节都在调用前面的概念（括号内标注）。<b>为什么收官</b>：学了「社会如何塑造人」，最后必须回到「人如何塑造社会」——这门学科的实践出口。<b>通向</b>：公共政策、公益组织、平台治理、社区工作——社会学的就业版图。</div>
+<div class="tip"><span class="lb">大白话</span><b>社会不是天气，是可以动手改的代码</b>——只是改它需要组织（第5章）、需要共识（第2章）、需要看清结构（第7–8章）、还要接受政策是门妥协的手艺。这一章讲的就是「改」这门手艺的原理与陷阱。</div>
+
+<section id="c12s1">
+<h3>12.1　集体行为：从众起哄到运动</h3>
+<div class="def"><span class="lb">定义</span><b>集体行为（Collective Behavior）</b>：无既定组织规范的、临时的群体行为——恐慌、时尚、传言、围观、暴发。经典机制：<b>加值理论（Smelser）</b>——一场集体行为的发生需六要素叠加：结构性张力、模糊的信号、普遍化信念、触发事件、动员、控制失效。<b>传染与趋同</b>是其中的微观机制（呼应第5.1节）。</div>
+<div class="def"><span class="lb">定义</span><b>传言的传播规律</b>：模糊度 × 重要性 × 焦虑度决定传播强度（三者齐备时最疯）。控制传言的根本手段不是辟谣速度，而是<b>降低模糊与焦虑</b>——信息公开与信任储备（第1.3节的证据纪律在社会尺度上的应用）。</div>
+<div class="ex"><span class="lb">例1</span>某地一次普通疫情通报后，当地出现抢购潮。请用加值理论六要素复盘这次集体行为，并指出最可控的干预点。<details class="sol"><summary>解</summary>
+<b>六要素复盘</b>：张力（既往缺货记忆）；信号模糊（通报口径与民间信息不一致）；普遍化信念（「官方说没有=肯定有」的信任折价）；触发（某张局部货架空置的照片）；动员（群聊转发、亲友提醒）；控制失效（信息回应滞后于转发速度）。<br>
+<b>最可控的干预点</b>：②③⑥——信息侧：口径统一、持续透明、回应先行。抢购潮多在<b>信任折价</b>处引爆，而非物资真短缺。<br>
+<b>要点</b>：集体行为是「六要素齐备」的产物——打断其中任一环即可消解，最省力的一环通常是信息。</details></div>
+</section>
+
+<section id="c12s2">
+<h3>12.2　社会运动：生命周期与资源动员</h3>
+<div class="def"><span class="lb">定义</span><b>社会运动（Social Movement）</b>：以推进或阻止社会变迁为目标、有组织的集体行动（区别于集体行为的临时性）。分析框架一：<b>资源动员论（Resource Mobilization）</b>——运动成败取决于资源（钱、人、媒体、组织网络）与动员结构，而非不满程度本身（不满人人都有，差异在组织）。框架二：<b>框架化（Framing）</b>——运动通过诊断（什么问题）、归因（谁的错）、处方（怎么办）三种话语工作，把不满加工成共同事业（用第2章文化与第4章互动的概念）。</div>
+<div class="def"><span class="lb">定义</span><b>运动的生命周期与制度化的两难</b>：兴起 → 扩张（联盟、同盟）→ <b>制度化</b>（进入政策议程、组织职业化）或衰落（镇压、目标实现、内耗）。两难：组织化提高资源效率，但滋生第5.3节的目标置换与寡头化；激进化提升能见度，但收窄联盟——<b>运动的核心手艺是拿捏这个光谱</b>。</div>
+<div class="ex"><span class="lb">例2</span>某环保运动从社区抗议垃圾填埋场开始，十年后成为法定环保政策的推动者，但年轻成员抱怨「官僚化、失去锐气」。请用资源动员论 + 框架化 + 目标置换分析这个「成功病」。<details class="sol"><summary>解</summary>
+<b>资源动员论</b>：从社区自筹到基金会资助、职业 NGO 团队——资源升级是它能推动立法的原因（不满相同，组织力不同）。<br>
+<b>框架化</b>：从「反对这个填埋场」转向「推动全国垃圾分类立法」——诊断与处方泛化，换取更宽联盟，也稀释了原有的愤怒能量。<br>
+<b>目标置换（第5.3节）</b>：维持组织（筹资报告、团队存续）部分顶替了原初目标——年轻人抱怨的「失去锐气」正是制度化代价。<br>
+<b>合成</b>：这不是失败，而是运动「成熟」的两难常态——成熟的运动需要<b>内外双轨</b>（体制内推动 + 体制外压力）互补，而非消灭其一。</details></div>
+</section>
+
+<section id="c12s3">
+<h3>12.3　社会政策：如何回应社会问题</h3>
+<div class="def"><span class="lb">定义</span><b>社会政策（Social Policy）</b>：国家为应对社会问题做出的有组织的回应（社保、教育、住房、人口、犯罪治理……）。政策的生命周期：问题识别 → 议程设置 → 方案形成 → 执行 → 评估 → 调整。两条最常被违反的铁律：<b>执行偏差</b>（政策在科层第5章的「自动化还款」中变形）与<b>意外后果</b>（任何干预都在系统内，系统会回应）。</div>
+<div class="thm"><span class="lb">原理</span><b>政策设计的三原则（本课的「工程学」）</b>：① <b>对结构下手，而非只对观念下手</b>（第7.3节：先改机会结构）；② <b>激励兼容</b>——让参与者顺着新政策自利行事，否则科层与民众都会「按自己的逻辑消化」新规（第5章）；③ <b>可评估</b>——设计时就想好「什么证据算成功」（第1.3节），否则只能靠立场论胜负。</div>
+<div class="ex"><span class="lb">例3</span>某市为降低未成年人近视率，出台「学校禁带手机」政策。两年后近视率不降反升——孩子们转向在家长时间使用手机。请用本章三原则诊断该政策失败点，并给出改进方向。<details class="sol"><summary>解</summary>
+<b>诊断</b>：① 对结构 vs 观念——政策只切断了「在校使用」这一场景，未触达使用时长背后的结构（课后监管真空、短视频的算法吸引力、家长陪伴缺位）。<br>
+② 激励兼容——孩子的最优策略从「在校少玩」改为「在校不玩、回家猛玩」，政策未让主要行为者有理由改变总使用量——典型的<b>替代行为</b>（意外后果）。<br>
+③ 可评估——只以「在校违规率」为执行指标，而非「总屏幕时间/近视率」，指标错位让校方满足于表面合规（呼应第1.3节证据纪律）。<br>
+<b>改进方向</b>：家长端数字素养与晚间时段的家庭公约、平台端（算法推荐时长分级）、学校端课堂护眼规范——<b>多点合围</b>而非单点禁止；并设置前后对照的评估口径。<br>
+<b>总复习落点</b>：本例用到第5章（科层消化政策）、第10章（人口/家庭结构）、第11.3节（风险社会的技术根源）、本章三原则——这正是「学完即总复习」的收官章意义。</details></div>
+</section>
+
+<div class="sum"><span class="lb">第12章要点（也是全书总结）</span>① 集体行为六要素：打断任一环即可消解，最省力的一环是信息；② 运动的成败在组织与框架，而非不满的浓度；制度化是荣耀也是病；③ 政策三原则：对结构下手、激励兼容、可评估；④ 回到全课母题：结构塑造人，人（经由组织与运动）改写结构——这就是「结构 vs 能动」的完整循环。</div>
+
+<h2 class="chapter" id="ch13">第十三章　进阶专题：数字社会、工作与健康<small>把全课工具用到 2020 年代的三个现场——也是当代社会学研究最热的三个方向</small></h2>
+<p>这一章是「选修 + 进阶」：三个专题都建立在前十二章的工具之上，也最能回答「社会学与我此刻的生活有什么关系」。建议读完前十二章再学；每个专题都保留「三视角体检」的练习方式。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1–12章。三个专题分别调用：数字社会（第4章互动 + 第6章控制 + 第11.3节风险）；工作（第5章组织 + 第7章分层）；健康（第7章分层 + 第8章不平等 + 第9章制度）。<b>通向</b>：平台研究、劳动社会学、医学社会学、公共卫生——社会学就业与深造的活跃地带。</div>
+<div class="tip"><span class="lb">大白话</span><b>三个专题的共同点：老的规律，新的皮肤</b>。算法改变了「谁是我们的熟人」，零工改变了「谁给我们发工资」，疫情改变了「谁先病倒」——但分层、标签、科层制、风险社会，这些老朋友全都到齐了。</div>
+
+<section id="c13s1">
+<h3>13.1　数字社会：算法、平台与数据化生存</h3>
+<div class="def"><span class="lb">定义</span><b>数据化（Datafication）</b>：把过去不可计量的行为（友谊、兴趣、信誉）转化为可计算数据的过程。<b>算法中介（Algorithmic Mediation）</b>：推荐与排序系统成为人与人、人与信息之间的「守门人」——你看到什么、认识谁、被谁看见，越来越由算法而非面对面互动决定（第4章互动秩序的全面改写）。</div>
+<div class="def"><span class="lb">定义</span><b>过滤气泡与回音室</b>：算法按偏好投喂 → 你越来越少遇到不认同的信息 → 群体极化（第5.1节）被技术放大。另两个必会概念：<b>数字足迹</b>（行为被永久记录，后台/前台界线崩塌——第4.3节伏笔兑现）与<b>监控资本主义</b>：行为数据被商品化为预测产品，卖给广告主。</div>
+<div class="thm"><span class="lb">原理</span><b>算法作为「制度性歧视」的新载体</b>：训练数据带着历史不平等（历史招聘数据歧视女性 → 算法学会歧视女性），且决策以「技术中立」的面貌出现——没有歧视者，只有歧视的结果（第8.3节的当代升级版）。同时，算法排名是新的<b>分层机制</b>：流量分配即机会分配（第7章的数字版）。</div>
+<div class="ex"><span class="lb">例1</span>某内容平台为提升「活跃度」持续推荐情绪化内容，用户 A 三个月后发现自己「越来越愤世嫉俗」。请用至少三个本书概念解释这条轨迹，并给一个可操作的对策。<details class="sol"><summary>解</summary>
+<b>机制一（过滤气泡）</b>：算法按点击投喂情绪内容 → A 的信息环境单极化。<br>
+<b>机制二（群体极化）</b>：他在同质化的评论互动中立场被不断强化（第5.1节）。<br>
+<b>机制三（镜中我）</b>：「被点赞的我」成为新的镜子——愤怒的表达获得最多回应，自我沿着反馈塑造（第3.1节）。<br>
+<b>对策</b>：主动打破投喂回路——刻意点开异质内容、关注对立立场的优质账号、定期重置推荐。<br>
+<b>要点</b>：算法不是天气，是可以手动改写的小环境——「结构 vs 能动」的数字时代日常版。</details></div>
+</section>
+
+<section id="c13s2">
+<h3>13.2　工作的变迁：从铁饭碗到零工</h3>
+<div class="def"><span class="lb">定义</span><b>零工经济（Gig Economy）</b>：以短期任务、平台派单、按件计酬为特征的工作形态（网约车、外卖、众包）。它与标准就业的根本差异：<b>雇佣关系的「去劳动关系化」</b>——干活的人名义上是「个体经营者」，于是工时、社保、解雇保护大多缺位。</div>
+<div class="def"><span class="lb">定义</span><b>算法管理（Algorithmic Management）</b>：由系统完成派单、计时、评分、奖惩的科层制替身——韦伯的五特征俱全（分工、层级、规则、考核、非人格化），但管理者隐形了：你可以投诉一个「态度差」的系统吗？另有概念：<b>不稳定无产者（Precariat）</b>——以「不稳定」为共同处境的新阶层位置（第7章的当代延伸）。</div>
+<div class="thm"><span class="lb">原理</span><b>控制的迁移：从老板手里到手机里</b>：评分系统把管理成本外包给劳动者自身（差评=罚款），把冲突转移为「客户—骑手」的矛盾（转嫁），并以非人格化换取极高调度效率——这是科层制「铁笼」的 2.0 版：更高效、更无投诉对象、也更难谈判（第5.2节的当代镜像）。</div>
+<div class="ex"><span class="lb">例2</span>某外卖骑手：单价逐年下降、超时罚款自动扣款、每天系统派单 12 小时、无社保。平台称「我们只是信息撮合方」。请用本章 + 前章概念分析这个处境。<details class="sol"><summary>解</summary>
+<b>组织视角</b>：平台实际行使着科层制的全部管理职能（派单=分工，评分=考核，罚款=纪律），「撮合方」是去劳动关系化的话术——<b>控制是真的，责任被算法化了</b>（第5.2节）。<br>
+<b>分层视角</b>：骑手多来自城乡流动群体，无社保意味着风险自担——一次伤病即可能返贫（第7.3节结构脆弱性）。<br>
+<b>越轨/控制视角</b>：闯红灯、逆行是系统时限「制造」的个体违规——结构性压力让越轨成为理性的生存策略（第6.2节紧张理论）。<br>
+<b>政策含义</b>：争议的核心不是「该不该仁慈」，而是<b>算法管理是否应被纳入劳动法管辖</b>——这是各国立法正在抢答的题。</details></div>
+</section>
+
+<section id="c13s3">
+<h3>13.3　健康与医学社会学：病的不只是身体</h3>
+<div class="def"><span class="lb">定义</span><b>健康的社会梯度（Social Gradient）</b>：健康水平随社会经济地位逐级变化——收入、教育、职业每低一层，平均寿命与患病率系统性变差，且这条梯度<b>在非贫困人群中同样存在</b>。解释：物质条件（医疗、住房、饮食）+ 心理社会机制（慢性压力、对生活的掌控感）双通道。</div>
+<div class="def"><span class="lb">定义</span><b>医学化（Medicalization）</b>：越来越多原本属于道德、法律或日常生活的问题被重新定义为「疾病」并交给医学处理（多动、脱发、衰老、成瘾）。它的两副面孔：<b>去污名化</b>（抑郁是病，不是软弱——获得治疗的权利）与<b>过度医学化</b>（把人生常态变成待治的病——药企与市场共谋）。</div>
+<div class="thm"><span class="lb">原理</span><b>疾病也是被定义的（呼应第6章）</b>：谁的定义算数（医生、患者、国家、平台）？诊断标准的变化（如孤独症谱系、产后抑郁入典）直接改变人群的规模与权利——「有病没病」既是生物事实，也是社会定义，这正是越轨理论的镜像应用。</div>
+<div class="ex"><span class="lb">例3</span>同一城市：A 区人均预期寿命比 B 区高 8 岁。两区医疗资源差距仅能解释一小部分。请给出至少三个非医疗的候选解释。<details class="sol"><summary>解</summary>
+① <b>职业结构</b>：A 区以稳定白领为主，B 区以重体力/高事故职业为主——工作本身就是健康变量（第7章）。<br>
+② <b>慢性压力与掌控感</b>：低收入工作的不可预测性（排班、欠薪、失业风险）造成长期压力负荷。<br>
+③ <b>居住与环境</b>：污染、噪音、绿地、食品可得性的空间分配不均（第10章城市化 + 第8章制度性不平等）。<br>
+④ <b>行为资源</b>：体检、健身、育儿知识等「健康素养」与教育高度相关（第9.2节文化资本）。<br>
+<b>要点</b>：8 岁差距的主因多半不在医院里——<b>社会处方先于医学处方</b>，这是医学社会学最核心的一句话。</details></div>
+</section>
+
+<div class="sum"><span class="lb">第13章要点</span>① 算法是新的守门人：过滤气泡、数字足迹、监控资本主义；算法偏见是制度性歧视的升级版；② 零工经济 = 去劳动关系化 + 算法管理：科层制的隐形 2.0，风险转嫁给个人；③ 健康有社会梯度、疾病有社会定义：医学化既是解药也是新病；④ 三个专题共用一把钥匙——<b>老规律 + 新皮肤</b>：遇到任何新技术、新制度，先用第1章的三视角照一遍。</div>
+
+<h2 class="chapter" id="appA">附录A　大白话手册<small>把 12 章压缩成 30 句「人话」——卡壳时、考前时回来找感觉</small></h2>
+<table class="t-txt">
+<tr><th style="width:22%">章节</th><th>一句大白话</th></tr>
+<tr><td>第1章 思维与方法</td><td>一个人倒霉叫倒霉，一群人一起倒霉叫制度；「A 的人更 B」先别信，先查第三变量。</td></tr>
+<tr><td>第2章 文化</td><td>文化是你感觉不到的操作系统——直到你去别人家上机；对别人的怪习俗，先问它在本地干什么用。</td></tr>
+<tr><td>第3章 社会化</td><td>「我」是社会装的软件：别人的眼睛是镜子，照久了你就长成镜子里那样。</td></tr>
+<tr><td>第4章 互动</td><td>人生如戏：地位给你派角色，人人都在管印象，尴尬=舞台塌了，污名=剧本里写死了你。</td></tr>
+<tr><td>第5章 群体与组织</td><td>规则防住乱来的人，也养出「制度如此」的嘴；组织升人升到他不行为止，干事别忘了为啥干。</td></tr>
+<tr><td>第6章 越轨与控制</td><td>越不越轨看反应不看行为本身；小心标签——贴久了人会照着标签长。</td></tr>
+<tr><td>第7章 分层</td><td>楼层有高低，电梯看运气也有故障；「混得好」可能是踩上了时代的扶梯。</td></tr>
+<tr><td>第8章 性别与族群</td><td>最狠的不平等不带脏字：它藏在「标准」里，没有一个坏人在场。</td></tr>
+<tr><td>第9章 制度</td><td>家庭递起点，学校发门票，宗教发意义——分层的差异由它们自动续费。</td></tr>
+<tr><td>第10章 人口</td><td>今天生几个娃，决定三十年后谁交养老金；城市是人换盆的地方。</td></tr>
+<tr><td>第11章 变迁</td><td>现代化是四个祛魅，代价是意义真空与自产的风险——路不止一条，代价分得不均。</td></tr>
+<tr><td>第12章 运动与政策</td><td>社会可以改，但手艺活：组织拿资源，话语定框架，政策要顺着人的自利走，还得留好验收标准。</td></tr>
+</table>
+
+<h2 class="chapter" id="appB">附录B　防坑指南（易错辨析）<small>考试与日常议论中最容易翻车的 10 组概念</small></h2>
+<table class="t-txt">
+<tr><th style="width:30%">易错点</th><th>辨析</th></tr>
+<tr><td>① 角色冲突 vs 角色紧张</td><td>冲突 = 不同地位的角色打架；紧张 = 同一地位内部的多重期待打架。判断口诀：数地位——一个还是多个。</td></tr>
+<tr><td>② 亚文化 vs 反文化</td><td>亚文化是「另类活法」（共享大框架）；反文化是「对着干的价值」。电竞圈是前者，极端邪教是后者。</td></tr>
+<tr><td>③ 文化相对主义 vs 不可批评主义</td><td>相对主义要求先理解后评价，不等于一切习俗免评——可证实伤害仍可批评。</td></tr>
+<tr><td>④ 相关 vs 因果</td><td>三连问：第三变量？时间先后？样本有偏？「喝咖啡的人更健康」类新闻一律过这三关。</td></tr>
+<tr><td>⑤ 初级越轨 vs 次级越轨</td><td>初级 = 偶发违规；次级 = 被贴标签后「以越轨者自居」的持续行为。标签理论管的是中间那一步。</td></tr>
+<tr><td>⑥ 偏见 vs 歧视</td><td>偏见是态度，歧视是行为，二者可分离；制度性歧视无需任何偏见者在场——看效果不看动机。</td></tr>
+<tr><td>⑦ 结构性流动 vs 代际流动</td><td>整代人被产业变迁抬升（扶梯）≠ 个体相对父辈的位置变化（电梯）。两种数据别混着读。</td></tr>
+<tr><td>⑧ 绝对贫困 vs 相对贫困</td><td>前者是生存线，后者是社会平均值的一定比例。发达社会的「贫困」多为后者——不等于不严重。</td></tr>
+<tr><td>⑨ 犯罪率下降 = 犯罪减少？</td><td>官方数字是「反应的记录」：报案率、执法强度、立法优先级都会改变它。先问镜子照的是行为还是反应。</td></tr>
+<tr><td>⑩ 集体行为 vs 社会运动</td><td>前者临时无组织（恐慌、抢购），后者有组织有目标。区分标志：有没有持续的组织与议程。</td></tr>
+</table>
+
+<h2 class="chapter" id="appC">附录C　概念速查表 + 延伸资源<small>考前最后 30 分钟看这里</small></h2>
+<h3>C.1　核心概念速查</h3>
+<table class="t-txt">
+<tr><th style="width:24%">概念</th><th>出处</th><th>一句话定义</th></tr>
+<tr><td>社会学想象力</td><td>1.1</td><td>把个人困扰放进结构与历史中理解的能力（Mills）</td></tr>
+<tr><td>三大视角</td><td>1.2</td><td>功能论问「有什么用」，冲突论问「对谁有利」，互动论问「怎么被表演」</td></tr>
+<tr><td>文化的四个层次</td><td>2.1</td><td>符号、价值观、规范、器物</td></tr>
+<tr><td>文化滞后</td><td>2.3</td><td>物质与技术的变化快于观念与制度，脱节期产生紧张</td></tr>
+<tr><td>镜中我 / 客我</td><td>3.1</td><td>自我来自想象他人的评价；客我是内化的社会期待（Cooley/米德）</td></tr>
+<tr><td>再社会化</td><td>3.3</td><td>削弱旧自我、安装新规范的高强度重新学习；极端形式是总体机构</td></tr>
+<tr><td>主地位</td><td>4.1</td><td>压倒其他地位、主导他人反应的那个地位</td></tr>
+<tr><td>拟剧论</td><td>4.2</td><td>前台表演、后台卸妆、集体面子工作（Goffman）</td></tr>
+<tr><td>科层制</td><td>5.2</td><td>分工、层级、成文规则、依才录用、非人格化——效率与僵化同源（韦伯）</td></tr>
+<tr><td>标签理论</td><td>6.2</td><td>越轨者是「被贴标签并据此重构自我」的人（Becker/勒默特）</td></tr>
+<tr><td>文化资本</td><td>9.2</td><td>以语言、审美、见识为载体的资源，被学校洗白为「能力差异」（布迪厄）</td></tr>
+<tr><td>人口转型</td><td>10.1</td><td>从「高高低」到「双低」的四阶段过程，后果滞后三十年</td></tr>
+<tr><td>风险社会</td><td>11.3</td><td>风险主要来自人为决策的副作用：无人置身事外、跨界、超出制度（贝克）</td></tr>
+<tr><td>资源动员论</td><td>12.2</td><td>运动成败取决于资源与组织，而非不满的程度</td></tr>
+</table>
+<h3>C.2　延伸资源（自学者的一站式清单）</h3>
+<table class="t-txt">
+<tr><th style="width:26%">资源</th><th style="width:20%">类别</th><th>怎么用</th></tr>
+<tr><td>Our World in Data<br>ourworldindata.org</td><td>数据可视化</td><td>贫困、不平等、人口、城市化的一手图表——学完第7、10章后拿真实曲线验证教科书结论。</td></tr>
+<tr><td>《社会学》（<br>吉登斯 / 波普诺两个版本）</td><td>经典教材</td><td>本教程 12 章与两者高度同构，可逐章对照补深度；波普诺版本案例更贴近日常。</td></tr>
+<tr><td>《社会学的想象力》<br>赖特·米尔斯</td><td>思想经典</td><td>第1章的「原产地」。不必通读，读第一章即可获得全书最核心的那副眼镜。</td></tr>
+<tr><td>《橘子返回运动》/《乡争》等<br>本土社会学读物</td><td>中文 · 田野</td><td>用中国城乡经验验证本教程概念（分层、迁移、再生产）。</td></tr>
+<tr><td>《RICS / 定性数据公开课》<br>（Coursera 社会研究方法）</td><td>方法课</td><td>第1.3节后的进阶：问卷设计、访谈、因果推断的系统训练。</td></tr>
+<tr><td>《污名》《日常生活中的自我呈现》<br>戈夫曼</td><td>思想经典</td><td>第4章两概念的原文，篇幅小、可读性高，适合作为第一本「原著」。</td></tr>
+</table>
+
+<h2 class="chapter" id="appD">附录D　社会学知识网站与资源<small>数据、期刊、社区、官方统计——自学者的一站式入口</small></h2>
+<table class="t-txt">
+<tr><th style="width:26%">网站</th><th style="width:20%">类别</th><th>读什么、怎么用</th></tr>
+<tr><td>① Our World in Data<br>ourworldindata.org ✓</td><td>数据可视化 · 英文</td><td>用图表讲「世界如何变化」：贫困、不平等、人口、健康、城市化。学完第7、10章后，拿真实曲线验证教科书结论的第一站。</td></tr>
+<tr><td>② Gapminder<br>gapminder.org ✓</td><td>数据可视化 · 英文</td><td>动态气泡图纠正「发展错觉」——检验你是否还抱着过时的世界图景，是训练「实证 vs 规范」（第1.3节）的玩具级入口。</td></tr>
+<tr><td>③ Pew Research Center<br>pewresearch.org ✓</td><td>调查研究 · 英文</td><td>全球最勤快的民调与社会趋势研究机构：宗教、世代、移民、网络行为。每份报告都是第1.3节「方法纪律」的示范文本。</td></tr>
+<tr><td>④ World Values Survey<br>worldvaluessurvey.org</td><td>跨国数据 · 英文</td><td>覆盖上百国的价值观调查：文化地图（传统↔世俗、生存↔自我表达）直接对应第2章文化变迁的内容。</td></tr>
+<tr><td>⑤ 国家统计局 / 人口普查专栏<br>stats.gov.cn ✓</td><td>官方数据 · 中文</td><td>人口普查、生育率、城镇化率、收入分层的一手中文数据源；写课程论文时引用首选（第10章配套）。</td></tr>
+<tr><td>⑥ 中国知网 · 社会学期刊<br>cnki.net（部分免费）</td><td>中文期刊 · 中文</td><td>《社会学研究》《社会》《青年研究》等核心期刊：看摘要与结论，学习「研究讲了什么问题、用了什么数据」的速读法。</td></tr>
+<tr><td>⑦ The Society Pages<br>thesocietypages.org</td><td>科普专栏 · 英文</td><td>由社会学家运营的科普集群：用流行文化讲解性别、种族、分层议题，是「理论 → 日常」的中转站。</td></tr>
+<tr><td>⑧ Reddit · r/AskSociology<br>reddit.com/r/asksociology</td><td>问答社区 · 英文</td><td>丢问题、看别人怎么用社会学概念分析新闻。读帖时记得用第1.3节的纪律过滤：高赞≠证据。</td></tr>
+<tr><td>⑨ 中国家庭追踪调查 CFPS<br>isss.pku.edu.cn</td><td>公开微观数据 · 中文</td><td>北大主持的全国追踪调查数据可申请——想亲手做一次「教育与收入」的实证分析，这是中文世界最好的入门数据。</td></tr>
+<tr><td>⑩ 各大研究机构报告<br>（社科院、各大研究院官网）</td><td>行业报告 · 中文</td><td>平台经济、数字生活、老龄化年度报告：读第13章专题时，用这些报告把概念接回国内现实。</td></tr>
+</table>
+<div class="tip"><span class="lb">搭配建议</span>四类各挑 <b>1+1+1</b> 就够：一个数据站（OWID）每周看一条曲线、一个调查机构（Pew）学报告写法、一个社区（r/AskSociology）丢问题、一个中文数据源（CFPS）做练手小项目。资源贵在<b>持续使用</b>，不在收藏多少。</div>
+
+<h2 class="chapter" id="appE">附录E　推荐书籍书单（由浅入深四个阶段）<small>原则：每阶段先读完一本再买下一本；教材类务必配习题与自测</small></h2>
+<table class="t-txt">
+<tr><th style="width:24%">阶段</th><th style="width:30%">书目</th><th>说明</th></tr>
+<tr><td rowspan="3"><b>阶段一 · 入门直觉</b><br>先建立「社会学的眼光」，不碰理论术语</td><td>《社会学的邀请》<br>乔恩·威特</td><td>公认最友好的入门书：用「我们为何如此生活」一条线串起全部核心议题，本书第1章的最佳搭档。</td></tr>
+<tr><td>《见树又见林》<br>艾伦·约翰逊</td><td>一百多页讲透「社会系统与个人」的关系——「结构 vs 能动」母题的极简版，一天可读完。</td></tr>
+<tr><td>《一切皆有可能：社会学的一天》式随笔<br>或《惊悚片的社会学》类科普</td><td>用电影、新闻、日常小事做「三视角练习」的读物，作用是养语感：让你开口就用「结构」说话。</td></tr>
+<tr><td rowspan="3"><b>阶段二 · 正经教材</b><br>系统打底，配本教程逐章对照</td><td>《社会学》（安东尼·吉登斯，第8版+）</td><td>全球使用最广的教材：案例新、覆盖全（含数字社会、全球化），本书 13 章的编排与它高度同构，可逐章互证。</td></tr>
+<tr><td>《社会学》（波普诺）</td><td>另一本经典教材，行文比吉登斯更平实、美国案例为主；与吉登斯二选一即可，学完可交叉印证。</td></tr>
+<tr><td>《社会研究方法》（艾尔·巴比）</td><td>第1.3节的系统展开：问卷、访谈、实验、因果推断的看家教材——想做实证研究者从这里起步。</td></tr>
+<tr><td rowspan="3"><b>阶段三 · 视野拓展</b><br>把概念用回真实世界</td><td>《常识的社会学》/《社会学的意识》<br>史蒂夫·布鲁尔 等</td><td>小体量大洞察：示范如何用社会学重看「显而易见」的日常，适合教材读到一半时换换脑子。</td></tr>
+<tr><td>《世界是不平等的》/《不平等社会》<br>（或皮凯蒂《21世纪资本论》普及读法）</td><td>第7章分层的进阶：用长时段数据讲贫富分化从哪来、往哪去。</td></tr>
+<tr><td>《工作、消费主义和新穷人》<br>齐格蒙特·鲍曼</td><td>第13.2节的最佳注脚：从工作伦理到消费社会的转变，写尽「不稳定无产者」的精神处境。</td></tr>
+<tr><td rowspan="4"><b>阶段四 · 思想深度</b><br>回到源头，理解社会学「是什么、不是什么」</td><td>《自杀论》<br>涂尔干</td><td>社会学第一部「实证研究范本」：只用统计数字就证明「连自杀这种最私人的行为也是社会事实」——第1章想象力的原初演示。</td></tr>
+<tr><td>《新教伦理与资本主义精神》<br>马克斯·韦伯</td><td>讲透「观念如何塑造行为」：文化与制度互相成就的伟大案例，第2、9章的思想源头。</td></tr>
+<tr><td>《日常生活中的自我呈现》<br>欧文·戈夫曼</td><td>第4章拟剧论的原文：篇幅小、例子密、极好读，适合作为你读的第一本「原著」。</td></tr>
+<tr><td>《学会站在他人身边》/《与社会学同游》<br>彼得·伯格</td><td>全课程收官之作：不教工具，专讲「社会学的思维习惯」——读完后你会发现本书每一章都是它的注脚。</td></tr>
+</table>
+<div class="tip"><span class="lb">读法</span>教材类（吉登斯/波普诺/巴比）<b>必须动手</b>——遮住结论自己复述论证、拿 CFPS 数据练一次分析；思想经典按兴趣穿插，不必按序。若只选三本：<b>《社会学的邀请》→《社会学》（吉登斯）→《与社会学同游》</b>，正好对应「直觉 → 工具 → 思想」三级台阶。</div>
+
+<h2 class="chapter" id="appF">附录F　经典案例集：10 个真实案例<small>每个案例 = 背景 → 概念工具 → 完整分析 → 思考题（附参考思路）——把全课概念「用」一遍</small></h2>
+<p>用法建议：先自己读「背景」，尝试说出你会用哪些概念；再看「分析」对照；最后遮住参考思路做「思考题」。案例顺序大致按全书章节排列，可随学习进度配合使用。</p>
+
+<section id="f1">
+<h3>F.1　「内卷」：高中生的剧场效应</h3>
+<div class="def"><span class="lb">背景</span>某重点高中晚上 10:30 下晚自习。某学期一所竞争对手学校悄悄延长到 11:00，成绩略升；本校家长闻讯抗议，本校随即也延到 11:00。三年间，全市高中普遍延至 11:00，高考分数线水涨船高——<b>每所学校的排名和三年前一模一样，但所有学生都少睡了一个小时</b>。这就是「内卷」的经典结构。</div>
+<div class="thm"><span class="lb">分析</span>① <b>剧场效应</b>（第5.1节群体动力的宏观版）：前排站起，后排被迫全体起立——每个人的「理性选择」加总成集体的非理性结果；② <b>地位竞争的零和结构</b>（第7章）：名校录取名额是<b>相对位置</b>而非绝对水平，整体努力提高的是分数线不是机会总量；③ <b>筛选标准的内卷化</b>（第9.2节文凭社会）：当文凭由信号变成门槛，竞争就从「学会」转向「比别人多学」；④ 冲突论补刀：把竞争推到时间极限的机构（学校、培训产业）恰是「标准化竞赛」的受益者（第1.2节问「对谁有利」）。</div>
+<div class="ex"><span class="lb">思考题</span>如果某省教育厅统一禁止晚自习超过 21:00 并严格执法，内卷会停止吗？用至少两个本书概念回答。<details class="sol"><summary>参考思路</summary>
+<b>会缓解但不消失</b>：统一规则像「全场一起坐下」——剧场效应被外部强制打断（这正是集体行动困境需要<b>权威执行</b>的例证，呼应第12.3节政策逻辑）。但只要录取仍是<b>相对位置竞争</b>（第7章），竞争会转移到规则外：周末培训、家教、跨省博弈（「高考移民」）。治本需要同时改变「位置性竞争的结构」——扩大优质资源供给、多元化评价口径。<br>
+<b>训练点</b>：区分「卡住个体行为」（可立竿见影）与「改变竞争结构」（治本）——这是政策分析（第12.3节）的核心分辨力。</details></div>
+</section>
+
+<section id="f2">
+<h3>F.2　「彩礼谈判」：一场婚姻里的三重账本</h3>
+<div class="def"><span class="lb">背景</span>某中部县城，2023 年彩礼行情 18.8 万，另需县城一套房（加名）。男方家种草莓年收入约 10 万，有一个已出嫁的姐姐。女方父母称「不是卖女儿，是按规矩来」；男方母亲叹「规矩是给儿子定的」。最终谈成：彩礼 12.8 万 + 婚房首付各半，女方以「陪嫁家电 + 返还部分彩礼」体面收场。</div>
+<div class="thm"><span class="lb">分析</span>① <b>彩礼是规范而不只是价格</b>（第2章）：行情、吉数（「18.8万」谐音）、返还一半的「体面」，全是当地文化的<b>规范体系</b>——谈判围绕「规矩」展开，恰恰说明它受文化约束；② <b>文化滞后</b>（第2.3节）：婚姻的经济基础早已变迁（女性就业、房价高企），但彩礼规范仍锚定在「男方承担」的旧脚本上——脱节期产生张力；③ <b>人口结构的推力</b>（第10章）：出生性别比长期偏高的队列进入婚龄，「男多女少」直接抬高婚姻市场的女方议价力——彩礼上涨是人口学，不只是风俗；④ <b>家庭作为谈判单位</b>（第9.1节）：谈判在两个家庭而非两个年轻人之间进行，代际资源（父母积蓄）与代际权力（谁出钱谁说话）同时登场。</div>
+<div class="ex"><span class="lb">思考题</span>「彩礼越高，越说明女性地位提升」——用功能论、冲突论、互动论各评价一次这个说法。<details class="sol"><summary>参考思路</summary>
+<b>功能论</b>：彩礼可视为婚姻的「保证金」与两家结盟的仪式，数额上升反映婚姻稀缺性的市场定价——有一定解释力。<br>
+<b>冲突论</b>：钱多流向原生家庭而非新娘本人时，彩礼更接近<b>代际与性别结构的再确认</b>：女方父母以「嫁出女儿」换取养老补偿，女性本人未必获益——地位没有提升，是<b>交换条款</b>变了。<br>
+<b>互动论</b>：「18.8 万」的谐音、红包的展示、退还一半的表演——彩礼在互动中被赋予「体面/诚意」的意义，数额是<b>面子工作</b>（第4.2节）的道具。<br>
+<b>训练点</b>：三镜头合成的结论是——彩礼上涨既非「女性地位提升」的简单信号，也非「愚昧陋习」，而是人口、房价、面子与代际结构合力定价的结果。</details></div>
+</section>
+
+<section id="f3">
+<h3>F.3　「小镇做题家」：会做题，然后呢</h3>
+<div class="def"><span class="lb">背景</span>小周来自中部某县，县城中学年级前三，靠刷题考入省会 985 高校。入学后发现自己不会做 PPT、没听过同学们暑假聊的交换项目与实习内推，社团面试屡屡受挫；同宿舍城市中产家庭的室友轻松进入学生会核心部门。他开始自我怀疑：「除了做题，我什么都不会。」</div>
+<div class="thm"><span class="lb">分析</span>① <b>文化资本的类型差异</b>（第9.2节）：小周拥有的是<b>制度化资本</b>（分数、文凭），室友们还拥有<b>身体化资本</b>（谈吐、见识、审美）与<b>社会化资本</b>（人脉、信息）——大学评价口径向后者倾斜，家庭差异再次「洗白」为素质差异；② <b>社会化媒介的差异</b>（第3.2节）：中学阶段的同辈圈与信息环境不同，「预期社会化」（知道大学怎么过）在入学前就已分岔；③ <b>信息与网络的位置性</b>（第5.1节）：社团与内推是典型的次级群体资源，「知道找谁、怎么问」本身是分层产物；④ 自我怀疑的机制：<b>镜中我</b>（第3.1节）——他不断从新环境的反应中照出「不会社交的自己」，却看不到那面镜子（评价标准）本身带有阶层刻度。</div>
+<div class="ex"><span class="lb">思考题</span>高校推行「不问家庭背景的综合评价面试」能否减少这类差距？说明理由。<details class="sol"><summary>参考思路</summary>
+<b>部分能</b>：统一笔试之外的「综合评价」若指标含见识、表达、经历，反而<b>放大</b>文化资本差距（这正是布迪厄的预言）；若改为「识别潜力型」指标（如成长幅度、克服障碍的证据），可部分中和。<br>
+<b>更根本</b>：差距的源头在入学前的社会化条件（第3.2节），面试改革只是换把尺子；配套举措（入学后信息与实习资源的普惠供给）比筛选环节更对症。<br>
+<b>训练点</b>：凡是「换评价标准」的政策，先问新标准对谁更友好（第8.3节制度性歧视的检验法）。</details></div>
+</section>
+
+<section id="f4">
+<h3>F.4　「双减」：一次政策的多米诺</h3>
+<div class="def"><span class="lb">背景</span>2021 年「双减」政策落地：学科类校外培训机构不得上市融资、不得占用节假日补课。一年内：头部机构裁员转型，「一对一」家教与「住家教师」隐性市场出现，家长群流传「拼的是家长自己」；同时课后服务进校，教师工作时间显著延长。</div>
+<div class="thm"><span class="lb">分析</span>用第12.3节政策三原则诊断：① <b>对结构下手了吗</b>——部分：掐断了培训产业的资本供给（结构），但「升学相对位置竞争」这一根本结构未动（呼应 F.1），故需求转入地下；② <b>激励兼容吗</b>——不兼容：家长的最优策略变为找私教、拼家长（替代行为），教师负担加重而无对价（科层的「自动还款」把成本分给校内，第5.2节）；③ <b>可评估吗</b>——口径难题：机构数量骤降是「真实减少」还是「转入隐形」（第6.3节「反应的记录 vs 行为的记录」的数据陷阱在政策评估中的翻版）。意外后果链条：地下市场 → 价格更高 → <b>反而更有利于高收入家庭</b>——分配效应与政策初衷相反。</div>
+<div class="ex"><span class="lb">思考题</span>若你是政策设计者，在「双减」基础上再加一项措施，你会选什么？用三原则说明。<details class="sol"><summary>参考思路</summary>
+<b>示例（非唯一答案）</b>：扩大优质高中的名额到校比例 + 校际教师轮岗——直接触碰「相对位置竞争」的供给侧（原则①），使「不上培训也能获得好机会」成为<b>自利可信的策略</b>（原则②），并以「指标到校覆盖率、生源校际差距」为公开评估口径（原则③）。<br>
+<b>训练点</b>：好措施的要件是同时改善「激励 + 结构 + 度量」——单点禁令在位置性竞争里注定被消化（与 F.1 结论对读）。</details></div>
+</section>
+
+<section id="f5">
+<h3>F.5　「相亲角」：婚姻市场的明码标价</h3>
+<div class="def"><span class="lb">背景</span>某市中心公园的相亲角，征婚纸上写满：户口、房产、学历、年收入、属相。有趣的现象：市场化程度高的城市里，<b>高学历女性」匹配难度反而被描述为最大</b>；父母代子女相亲是主力；「门当户对」被公开承认是首要标准。</div>
+<div class="thm"><span class="lb">分析</span>① <b>婚姻市场是分层机制的公开化</b>（第7章）：相亲角把通常隐性的匹配标准写成明文——社会学价值在于让「平时藏在感情话语里的结构」可见：阶级、户口、房产的交换逻辑；② <b>性别脚本的错位</b>（第8.1节）：主流脚本仍要求「男高女低」的梯度婚，高学历女性向上匹配的空间被脚本压缩——「难嫁」是<b>性别脚本与教育结构冲突</b>的产物，不是个人魅力问题；③ <b>父母代理的经济逻辑</b>（第9.1节）：婚姻作为两家资源合并，父母按「再生产」逻辑筛选（彩礼、房产、生育能力），当事人的情感偏好退居次位——家庭制度在相亲角里以最赤裸的形态运转；④ 互动论的注脚：征婚纸上的措辞（「成熟稳重」「贤惠顾家」）本身就是性别气质规范的复制（第4章符号互动）。</div>
+<div class="ex"><span class="lb">思考题</span>「相亲角越火爆，说明婚恋越自由」——判断并分析。<details class="sol"><summary>参考思路</summary>
+<b>判断：片面的。</b> 相亲角火爆反映的是：婚姻的匹配功能在<b>个体化时代失去制度兜底</b>（单位介绍、熟人网络弱化，第11章现代化）后，被重新市场化的产物。自由的一面：当事人（理论上）有最终否决权。不自由的一面：匹配标准高度结构化——户口、房产、年龄脚本先筛掉了大半人，情感空间反而被挤压。<br>
+<b>训练点</b>：警惕用「市场自由」直觉替代结构分析——市场化的相亲角恰恰是<b>分层逻辑最公开的舞台</b>。</details></div>
+</section>
+
+<section id="f6">
+<h3>F.6　「外卖骑手」：系统里的两分钟</h3>
+<div class="def"><span class="lb">背景</span>媒体报道过一条配送时间曲线：某平台骑手的平均配送时长从 2016 年的 1 小时压缩到 2019 年的 38 分钟。压缩的主要来源不是路变快了，而是<b>系统根据「最快骑手」的记录不断下调时限</b>——最慢的人也不得不越跑越快，然后系统再按新的最快纪录继续压缩。骑手称之为「系统在拿我们试出来的最快速度，要求所有人」。</div>
+<div class="thm"><span class="lb">分析</span>① <b>算法管理把「部分」与「整体」对齐成死局</b>（第13.2节）：每个骑手对比的是全体骑手的分布，个人最优策略（更快）= 集体处境恶化（时限更紧）——与 F.1 内卷同构：位置性竞争 + 实时反馈；② <b>控制的隐形化</b>（第5.2节）：罚款、扣分、封号全部自动化执行，「没有人可以求情」——非人格化从特征变成了<b>盾牌</b>；③ <b>越轨的制造</b>（第6.2节紧张理论）：闯红灯、逆行是个体在不可达时限下的「创新」适应——违规被结构性地定价为合理；④ <b>风险转嫁</b>（第11.3节风险社会）：配送事故的风险从平台转移给劳动者与路人，且以「个体经营者」的身份合法化这种转移。</div>
+<div class="ex"><span class="lb">思考题</span>「消费者少催一单、多给好评」能改善骑手处境吗？用结构/能动的框架回答。<details class="sol"><summary>参考思路</summary>
+<b>能动有用但极有限</b>：个体的宽容能缓解单次压力（差评罚款的即时风险），属于「微观善意」。<br>
+<b>但结构不变</b>：时限由系统按分布自动下调，个体善意的总和改变不了算法的目标函数（第13.2节）。真正起作用的位置在<b>规则层</b>：时限下限的监管、社保覆盖、工会式协商机制（第12.3节对结构下手）。<br>
+<b>训练点</b>：当个体与结构的结论冲突时，不要二选一——回答「能动在哪一层有效」才是完整答案。</details></div>
+</section>
+
+<section id="f7">
+<h3>F.7　「广场舞用地」：一场没有坏人的冲突</h3>
+<div class="def"><span class="lb">背景</span>某小区广场：白天是儿童滑板场，傍晚 7 点后是三支广场舞队的领地（音响对撞，各占一角），楼上住户投诉噪音，物业两头为难。最后居委会划出「时段分区」：7–8:30 一支舞队，8:30–10:00 第二支，音量上限写入公约，滑板区周末恢复。</div>
+<div class="thm"><span class="lb">分析</span>① <b>冲突源于稀缺的空间与代际的时段权</b>（第10.3节）：老龄化使广场舞人群急剧扩张，而城市建设中留给公共休闲的空间增量有限——「抢地盘」背后是人口结构；② <b>群体的边界与声音</b>（第5.1节）：舞队是典型的初级群体（情感 + 身份），音响对撞既是「内群体」声量的竞争，也是向小区宣告存在感的互动策略；③ <b>没有歧视者的制度问题</b>：楼上住户、舞队、儿童家长都没有「错」，冲突由<b>资源分配规则缺位</b>造成——这正是「制度性」视角（第8.3节）的日常化应用；④ 解决方案的顺序（第12.3节）：居委会做的是「打断集体行为链条 + 重立激励（时段公约）」——规则成本低、可执行、各方都保留了面子（face-work，第4.2节）。</div>
+<div class="ex"><span class="lb">思考题</span>为什么「请物业直接禁止广场舞」的方案注定失败？至少用两个概念说明。<details class="sol"><summary>参考思路</summary>
+① <b>需求的正当性</b>：老年休闲需求是人口结构产物，禁令只堵不疏，需求仍在（第10.3节）。<br>
+② <b>群体动员能力</b>：舞队是组织化的初级群体，禁令会触发集体抗议与舆论同情（「老年人在哪跳舞」是道德高地），物业反而成为冲突焦点（第5章 + 第12.1节）。<br>
+③ <b>非正式控制的反噬</b>：被禁者可用拖延、迁移地点、音量游击等策略消解禁令——执行成本远高于协商成本。<br>
+<b>训练点</b>：好的规则是「重新分配时段与空间」，不是「宣布某种生活非法」。</details></div>
+</section>
+
+<section id="f8">
+<h3>F.8　「健康码与爸妈」：数字鸿沟的一次总演习</h3>
+<div class="def"><span class="lb">背景</span>2020 年前后，大量公共场所凭健康码通行。报道中的场景：不会用智能手机的老人被拒绝乘坐公交、无法进入超市；有人手机没有流量、有人只有老年机；子女远程帮忙代填又面临「实名验证」的技术墙。随后各地推出「纸质健康码」「人工通道」，但推进速度参差。</div>
+<div class="thm"><span class="lb">分析</span>① <b>数字鸿沟的三层</b>：接入沟（有没有智能机与流量）→ 技能沟（会不会操作）→ <b>结果沟</b>（即使会用，能否获得同等好处）——三层依次过滤，老人被排除的是「社会准入权」而非「娱乐工具」；② <b>制度性歧视的快速成型</b>（第8.3节）：没有人刻意为难老人，但「默认人人有智能机」的设计让排除自动发生——没有歧视者在场的歧视；③ <b>技术滞后于文化</b>的镜像：<b>文化滞后</b>（第2.3节）在此倒置——技术跑得过快，观念（「纸质证明也该算数」）与制度（替代通道）没跟上；④ <b>生命历程的不平等</b>（第3.3节）：同一代老年人面对的是「再社会化压力最大 + 学习资源最少」的组合——数字鸿沟因此是<b>分层问题</b>（第7章），不只是「不会用」的问题。</div>
+<div class="ex"><span class="lb">思考题</span>为什么「让子女帮老人操作」不能作为长期解决方案？<details class="sol"><summary>参考思路</summary>
+① <b>依赖即排除</b>：把老人的社会准入权绑定在子女身上，等于把不平等转给无子女/子女异地/子女失能的家庭——弱势中的更弱势（第7.3节）；② <b>隐私与自主</b>：实名信息代操作带来新的风险面；③ <b>制度责任缺位</b>：子女代劳是家庭的非正式支持（第9.1节），它只能补充、不能替代公共替代通道（纸质证明、人工窗口）——后者才是「对结构下手」（第12.3节）。<br>
+<b>训练点</b>：家庭功能的发挥恰恰以「公共制度兜底」为前提，反之则家庭差异被放大。</details></div>
+</section>
+
+<section id="f9">
+<h3>F.9　「键盘侠与人肉搜索」：标签的流水线</h3>
+<div class="def"><span class="lb">背景</span>某高校学生因一段被剪辑的视频被网民断定为「侮辱师长」，一夜之间身份被搜索曝光、遭海量辱骂；三天后完整视频流出，舆情反转，但骂过的人几乎无人道歉，当事人却已出现持续失眠与社交回避。</div>
+<div class="thm"><span class="lb">分析</span>① <b>标签的加速流水线</b>（第6.2节）：断章视频是「贴标签」的触发器，人肉搜索把标签固化为可检索的身份——过去需要村口舆论数月完成的事，如今三小时完成；② <b>初级越轨 → 次级处境</b>：当事人并未越轨，但标签反应本身制造了「越轨者处境」（失眠、回避、社会性死亡）——标签理论中最刺眼的一课：<b>反应可以比行为更有伤害力</b>；③ <b>从众与去责任化</b>（第5.1节）：匿名群体中，个体对自己一小条恶评的责任感被稀释，百万条「小恶」加总为大恶——集体行为的数字版（第12.1节六要素：模糊信号 + 普遍化信念 + 触发 + 动员齐备）；④ 舆情反转的无力：反转修正的是「事实」，修正不了「标签的后果」——面子工作（第4.2节）让多数人选择沉默而非道歉。</div>
+<div class="ex"><span class="lb">思考题</span>平台「显示 IP 属地」这类透明化措施，会抑制还是加剧这类网络暴力？<details class="sol"><summary>参考思路</summary>
+<b>双刃</b>：抑制面——匿名性下降，个体责任感回升（去责任化被削弱）；加剧面——属地标签本身成为新的「贴标签素材」（「XX省人都这样」的地域污名，第4.2节污名 + 第8.3节偏见）。<br>
+<b>更深一层</b>：暴力的根源是「信息不全时的即时审判」而非匿名本身——因此比透明化更对症的是<b>延迟审判的制度</b>（平台对未核实事件的限流、辟谣前置、修正后同样量级的推送）。<br>
+<b>训练点</b>：技术措施永远同时重塑「暴露者」与「审判者」的行为，评估要看双侧。</details></div>
+</section>
+
+<section id="f10">
+<h3>F.10　「躺平」：不是懒惰的社会宣言</h3>
+<div class="def"><span class="lb">背景</span>「躺平」2021 年前后成为流行语：不过度工作、不买房、不结婚生育、维持最低消费。它与「内卷」「佛系」「摆烂」构成一组连续谱。主流舆论迅速分裂为两派：「年轻人自私」 vs 「年轻人清醒」。</div>
+<div class="thm"><span class="lb">分析</span>① <b>紧张的显影</b>（第6.2节）：当文化目标（买房、晋升、婚育）与合法手段的回报比持续恶化（房价收入比、学历贬值、加班常态），默顿式适应中的「仪式主义 + 退缩」混合型就出现了——躺平是<b>紧张理论写给当代的注脚</b>；② <b>价值观的队列变迁</b>（第2.3、11章）：伴随高速增长长大的代际，对「努力必有回报」的预期由经历塑造——增长放缓期进入劳动力市场的一代，预期与现实的落差比前代更大（人口与现代化的合流，第10.1、11.2节）；③ <b>作为「弱者武器」的退出</b>（第12章）：躺平不是有组织的社会运动，而是<b>退出式的消极抵抗</b>——它不占领议程，却通过舆论共鸣改变了「什么是正常生活」的定义（文化框架的挪用）；④ 两派舆论都该被拆解（第1.3节）：「自私」是把结构问题个人化，「清醒」则可能低估了退出的代价分布——低收入者根本无资格躺平，躺平话语本身也带着阶层位置。</div>
+<div class="ex"><span class="lb">思考题</span>把「鼓励生育」政策与「躺平」现象放在一起，用本课概念说明为什么前者常常效果有限。<details class="sol"><summary>参考思路</summary>
+① <b>目标与手段的错位</b>：生育决策嵌在住房、育儿成本、性别分工、职业惩罚的大结构里（第9.1、13.3节），补贴只改变边际成本，改变不了「预期回报」的整体账本（第1.2节边际思维的社会版）。<br>
+② <b>性别脚本未更新</b>：若育儿照料仍默认落在女性身上（第8.1节），生育激励对女性的「职业折价」反而加深——激励不兼容（第12.3节）。<br>
+③ <b>价值层的变化</b>：躺平话语标志着「好生活」定义的松动（第2章），单纯经济激励无法收买文化。<br>
+<b>训练点</b>：一切「用补贴对冲结构」的政策，先算「结构性成本有没有被触碰」——这与 F.4 双减是同一条原理的两面。</details></div>
+</section>
+
+<section id="f11">
+<h3>F.11　「上岸」：考公热与稳定性的溢价</h3>
+<div class="def"><span class="lb">背景</span>2020 年代初，某 985 高校的一个毕业班里，超过半数人的第一志愿是公务员或事业编；「上岸」取代「进大厂」成为朋友圈高频词。同期，某些基层岗位报录比突破 3000:1。有趣的是，许多放弃高薪 offer 选择编制的人，理由高度一致：「图个稳定，不怕被裁员。」</div>
+<div class="thm"><span class="lb">分析</span>① <b>风险社会的职业定价（第11.3节）</b>：当行业波动（裁员潮、行业收紧）成为普遍经验，职业的估值公式里「确定性」的权重急剧上升——编制的价值不在于工资高，而在于<b>把风险从个人账上划走</b>；② <b>家庭作为风险共担体（第9.1节）</b>：「父母催考公」不是控制欲那么简单——中国家庭是风险池，子女的职业波动即全家波动，考公是家庭的集体决策；③ <b>位置性竞争的另一面（第7章）</b>：岗位总量的收缩使「稳定岗位」变成稀缺资源，竞争烈度与岗位含金量脱钩、与稀缺度挂钩；④ 功能论的提醒：人才向公共部门集中有配置逻辑，冲突论的提醒：当最有考试能力的人集中涌向分配环节而非生产环节，是增长预期收紧的信号。</div>
+<div class="ex"><span class="lb">思考题</span>「考公热降温的那天，就是经济信心恢复的晴雨表」——用至少两个本书概念检验这句话。<details class="sol"><summary>参考思路</summary>
+<b>有道理的部分</b>：考公热确是「确定性溢价」的价格信号——溢价高 = 市场部门风险感知高（第11.3节），反之溢价收窄时热度自然回落；且它比 GDP 数字更早反映<b>预期的变化</b>。<br>
+<b>需保留的部分</b>：热度的构成不止信心——还有代际偏好（家庭决策）、招生规模、退休潮带来的岗位供给变化（第10章人口），这些因素独立于经济信心，可能让「降温」延迟或「升温」失真。<br>
+<b>训练点</b>：一个社会指标要成为「晴雨表」，必须先剥离混杂变量（第1.3节）——这句检验本身就是一次因果推断练习。</details></div>
+</section>
+
+<section id="f12">
+<h3>F.12　「MBTI」：四个字母的社交名片</h3>
+<div class="def"><span class="lb">背景</span>「你是i人还是e人？」取代「你哪里人」成为新一代破冰语。交友软件里 MBTI 是必填项，职场团建用它分组，连婚恋介绍都写「INTJ男找ENFP女」。同时，心理学界不断提醒：人格测验的信效度有限，且一次测量可能得出不同结果。</div>
+<div class="thm"><span class="lb">分析</span>① <b>符号的功能先于真假（第2.1节）</b>：MBTI 的流行与「它准不准」关系不大——它的核心功能是<b>降低陌生人互动的成本</b>：四个字母瞬间交付一份自我说明书，省去了漫长的相互试探（第4章互动的启动难题）；② <b>弱关系社会的身份脚本（第4、11章）</b>：城市化和线上化让大量互动发生在「一次性弱关系」中，标准化标签是弱关系的润滑剂——熟人社会用不着 MBTI；③ <b>标签的双面性（第6.2节）</b>：「我是i人」既是自我理解的解放（不再为社恐自责），也是新的自我设限——按镜中我机制，人们开始照着标签表演标签；④ <b>区隔的新货币（第9.2节）</b>：用 MBTI 而非星座自我介绍，本身就是一种「科学感」品味——区隔在流行内部再次分层（信星座的 vs 信 MBTI 的）。</div>
+<div class="ex"><span class="lb">思考题</span>有人断言「MBTI 流行是社会原子化的症状」，有人反驳「它是原子化时代的救生圈」。你如何评价这两个说法？<details class="sol"><summary>参考思路</summary>
+<b>两说各对一半，且并不矛盾</b>：「症状说」抓住了成因——传统纽带（单位、邻里、亲属）弱化后，人们需要新的自我介绍协议（第11章个体化）；「救生圈说」抓住了功能——它确实重建了最低限度的联结（同型者社群、破冰仪式）。<br>
+<b>但要补一句</b>：救生圈也可能变成新枷锁——当标签从「理解的起点」变成「拒绝理解的终点」（「e人不可能喜欢我」），它就参与了它本想治疗的那种隔阂。<br>
+<b>训练点</b>：评价一个流行现象，功能与代价要同时入账（第1.2节三镜头的日常应用）。</details></div>
+</section>
+
+<section id="f13">
+<h3>F.13　「断亲」：一代人的社交减法</h3>
+<div class="def"><span class="lb">背景</span>社交平台调研显示，大量 90 后、00 后「基本不走亲戚」：春节不愿参加家族聚会、亲戚微信常年不回、对表兄堂姐的职业收入一无所知。与父辈「过年必须回老家、红白事必须到」形成鲜明对比。舆论称之为「断亲」，并引发「年轻人越来越冷漠」的争论。</div>
+<div class="thm"><span class="lb">分析</span>① <b>断的不是亲，是功能（第9.1节）</b>：传统亲属网络承载互助（盖房、借钱、介绍工作）、信息与情感支持——当这些功能被市场（贷款、招聘平台）与同辈网络替代，亲属关系只剩下血缘空壳，走动自然减少；② <b>居住结构瓦解了互动基础（第10.2节）</b>：从同村聚居到全国散点，「远亲不如近邻」的地理前提消失——维系关系需要专门投入，而投入的回报率在下降；③ <b>代际经验的断层（第11章）</b>：亲戚的寒暄脚本（工资多少、对象有没有）对流动一代而言是冒犯而非关心——不是冷漠，是<b>两套互动脚本不兼容</b>（第4章）；④ 概念上的提醒：「断亲」一词自带道德审判，社会学的中性的说法是<b>亲属关系的个体化重构</b>——不是没有亲密，是把亲密的选择权收回自己手上（第11章个体化）。</div>
+<div class="ex"><span class="lb">思考题</span>有学者预测「断亲一代老了会更孤独」，你同意吗？请分别从家庭功能替代与生命历程角度论证。<details class="sol"><summary>参考思路</summary>
+<b>同意的部分</b>：亲属网络有个不可替代性——<b>终身性</b>（不因利益变化而解除）与<b>无条件性</b>，养老照护的极端情境（失能、临终）中，市场与朋友网络都难完全替代（第9.1节）。<br>
+<b>存疑的部分</b>：这一代的养老将更多依赖制度供给（社保、照护产业）与自己构建的「选择亲缘」（伴侣、挚友、社群，第9.3节功能替代物）——孤独与否，取决于制度供给跑不跑得赢亲属网络萎缩的速度。<br>
+<b>训练点</b>：预测未来不要用单一原因——家庭、市场、国家三条线各给多少保障，才是完整答案（第9章的制度三角）。</details></div>
+</section>
+
+<section id="f14">
+<h3>F.14　「多巴胺穿搭」：把情绪穿在身上</h3>
+<div class="def"><span class="lb">背景</span>某年夏天，「多巴胺穿搭」席卷社交平台：高饱和度的撞色、亮片、糖果色铺满街头与直播间。与此同时，「克制风」「极简风」的博主也在涨粉。一年后，多巴胺退潮，"clean fit"（干净搭配）接棒——流行更替的速度肉眼可见地加快了。</div>
+<div class="thm"><span class="lb">分析</span>① <b>消费的社会动因（第13.1、2章）</b>：穿搭从来不只是御寒——它是<b>符号消费</b>：购买的是「我是谁」的宣告。高饱和色在压抑期集体流行，是一场低成本的集体情绪疗愈：「我买不起改变处境，但我买得起改变颜色」；② <b>区隔机制推动更替（第9.2节）</b>：布迪厄的洞见——品味一旦普及就失去区分力，于是优势群体转向下一个「还没烂大街」的风格。多巴胺从「先锋」到「烂大街」再到「土味」的全程，就是区隔机制的标准演示；③ <b>平台的加速器作用（第13.1节）</b>：算法把一个小众风格在两周内推到饱和——流行周期从「十年一浪」压缩到「一季一换」，S 曲线的斜率被技术改写；④ <b>周期与经济的弱关联</b>：「口红效应」式的解释（经济越差、小件消费越旺）可以参考，但莫过度推断——更稳的解释是情绪调节需求 + 算法放大，二者都不必等到萧条。</div>
+<div class="ex"><span class="lb">思考题</span>「流行是模仿，但潮流的更替是区隔。」请用这句话解释为什么「小众即高级，破圈即死亡」。<details class="sol"><summary>参考思路</summary>
+<b>模仿阶段</b>：一种风格被少数人发明（往往带点稀缺资源：身材、场合、品味资本），大众因向往而模仿（塔尔德式模仿律 + 参照群体，第5.1节）。<br>
+<b>区隔阶段</b>：当模仿扩散到「人人都能学会」，风格的区分力归零——早期 adopters 必须撤离，转向新风格以保住「我与你不同」的信号价值（布迪厄区隔，第9.2节）。<br>
+<b>合成</b>：「小众即高级」= 区分力正盛；「破圈即死亡」= 区分力归零。 death 的不是风格本身，是它的<b>信号功能</b>。<br>
+<b>训练点</b>：流行现象永远要看「谁先在用、谁随后跟进、谁最后退场」——扩散的阶层轨迹就是它的全部密码。</details></div>
+</section>
+
+<section id="f15">
+<h3>F.15　「特种兵旅游」与「Citywalk」：同一代人的两种远方</h3>
+<div class="def"><span class="lb">背景</span>同一时期，社交平台上并存两种爆款旅游方式：一是「特种兵式旅游」——大学生周五夜发火车，48 小时打卡 8 个景点、日行 3 万步；二是「Citywalk」——白领花钱请向导在城市里散步两小时。批评者说前者「遭罪」、后者「交智商税」；参与者却都自称「值得」。</div>
+<div class="thm"><span class="lb">分析</span>① <b>预算约束下的体验最大化（第7章）</b>：特种兵旅游是学生群体在时间（假期少）与金钱（预算低）双重约束下的理性解——用体力替代金钱购买「去过」的资格；Citywalk 则是白领用金钱替代时间（周末短、精力疲），购买「深度感」。二者都是各自约束条件下的最优解，没有高下；② <b>表演性消费（第13.1节）</b>：行程的打卡、步数截图、九宫格——旅游的一半价值在生产「可展示的内容」，旅行的观众不止同行者，还有屏幕前的关注者（拟剧论的前台，第4.2节）；③ <b>同代人的分化而非对立（第7.2节）</b>：两种玩法同属年轻世代，说明差异的主轴不是代际而是<b>收入与时间的社会位置</b>——「特种兵」与「Citywalk」是同一根收入轴的两端；④ 流行的传染性（第2.3节）：平台打卡模板使任何一种玩法都迅速「格式化」——反叛的旅行变成新的打卡竞赛。</div>
+<div class="ex"><span class="lb">思考题</span>有评论说「特种兵旅游是消费降级的体面说法」，你同意吗？请用至少三个本书概念构成一个平衡的分析。<details class="sol"><summary>参考思路</summary>
+<b>赞成面</b>：与过往「毕业旅行=放松享受」的脚本相比，48 小时高强度打卡确实更接近<b>预算约束收紧</b>的产物（第7.3节）；它的流行本身是年轻人经济处境的信号（与「躺平」同期出现，F.10）。<br>
+<b>反对面</b>：① 它同时也是符号生产——「去过」的资格与社交货币（第13.1节），价值不只在省了多少钱；② 用「体面」作贬义，暗含了对这一群体消费品味的优越判断——区隔的反向使用（第9.2节）。<br>
+<b>平衡结论</b>：它是约束下的理性 + 时代的展示文化，两者叠加——嘲笑它与浪漫化它都过于简单。<br>
+<b>训练点</b>：对任何「年轻人XX」的评论，先问：评论者站在哪个位置说话（第1.1节想象力 + 第8.3节偏见检验）。</details></div>
+</section>
+
+<h2 class="chapter" id="appG">附录G　四大专题：流行趋势、职场文化、消费习惯与代际差异<small>用社会学研究回答四个「人人都见过、少有人说得清」的问题——每个专题都从你已学过的概念出发</small></h2>
+<p>这个附录是全课程的「应用篇」：四个专题分别对应四个高频困惑——为什么流行一夜爆红又一夜过气？为什么职场长成这个样子？为什么消费越来越「看不懂」？为什么两代人互相看不顺眼？每个专题 = 核心机制（研究结论）+ 现实印证 + 思考题。建议在读完正书后使用。</p>
+
+<section id="g1">
+<h3>G.1　流行趋势：为什么一夜爆红，又一夜过气</h3>
+<div class="def"><span class="lb">核心机制</span><b>流行的扩散遵循 S 曲线（创新扩散理论）</b>：从创新者（2%）→ 早期采用者 → 早期多数 → 晚期多数 → 落后者，扩散速度先慢后快再放缓。<b>决定「过气时点」的是区隔机制</b>：当扩散至晚期多数，风格的区分力归零，早期采用者撤离、转向新的风格——流行的死亡不是被遗忘，而是被「用完」。<b>塔尔德模仿律</b>补充两条路径：自上而下（明星 → 大众）与内部向上（亚文化 → 主流，如今的街头风、说唱皆是）。</div>
+<div class="thm"><span class="lb">当代放大器</span><b>算法把 S 曲线压成了尖峰（第13.1节）</b>：传统流行以年为单位完成扩散，推荐系统把一个小众风格两周内推至饱和——结果是流行周期的「闪电化」与风格的「快速淘汰」。一个未被充分讨论的后果：<b>「突然过气感」成为集体情绪</b>——你刚学会的梗下周就「老了」，这种挫败感本身是技术与结构（而非代际品味）的产物。</div>
+<div class="thm"><span class="lb">三个可迁移的判断法则</span>① 看扩散轨迹：问「谁在用」比问「好不好看」更能预测走势（对照 F.14 多巴胺）；② 看位置：流行从不平等地开始——资源多、曝光高的群体先启动，随后沿社会网络扩散（第5.1节参照群体）；③ 看反转：亚文化被主流收编（商业化、官方化）之日，常是其反叛力衰减之时——流行背后往往是一场微型的文化政治（第12章框架化）。</div>
+<div class="ex"><span class="lb">思考题</span>为什么有些流行「火得快凉得快」（如特定网络梗），有些却能沉淀为长期文化（如国潮、露营）？请给出区分两者的至少两个结构条件。<details class="sol"><summary>参考思路</summary>
+<b>条件一：是否绑定实体资源与制度</b>。梗只存在于符号层（第2.1节），可被瞬间替代；露营、健身、国潮背后有产业链、场景与技能门槛——扩散后沉淀为<b>实践</b>而非仅符号，退出成本高，存续久。<br>
+<b>条件二：是否接入身份而非仅接入情绪</b>。绑定生活方式与自我叙事（「我是一个玩飞盘的人」）的流行有身份黏性（第3章自我）；纯情绪型的（搞笑梗）随情绪场景消散。<br>
+<b>训练点</b>：符号层流行靠新鲜度存活，实践与身份层流行靠成本与意义存活——预测一个流行的寿命，先看它「长在哪一层」。</details></div>
+</section>
+
+<section id="g2">
+<h3>G.2　职场文化：编制热、加班与「整顿职场」</h3>
+<div class="def"><span class="lb">核心机制一：加班文化的三重锁定</span>① <b>科层制的自动运转（第5.2节）</b>：KPI、周报、层层审批把「忙碌」制度化为忠诚的展示；② <b>非正式的表演性加班（第4.2节）</b>：领导没走、下属不敢走——加班大半是给观众演的前台行为，效率反而次要；③ <b>结构性的议价失衡（第7章）</b>：岗位稀缺使劳动者以自愿加班争夺留存机会——「卷」不是品质问题，是供需结构的价格。三者叠加形成「即使人人厌恶、依然人人参与」的锁定，与 F.1 内卷同构。</div>
+<div class="def"><span class="lb">核心机制二：「00后整顿职场」的社会学翻译</span>所谓整顿，多半是<b>议价条件与预期脚本的变化</b>：①独生子女一代的家庭托底（无房贷压力或家庭资产支持）使「裸辞」的生存成本下降——议价力上升（第7章市场能力）；②增长预期变化使「熬资历换晋升」的旧契约可信度下降——旧剧本失效而新剧本未立（第11.2节）；③互联网使个案可见、话语可传——个别反抗被聚合成「一代人的姿态」（第12.1节集体行为的媒介版）。这不是「一代人变了性格」，而是<b>同一人性在不同约束下的不同选择</b>——本课第一原则的又一次显形。</div>
+<div class="thm"><span class="lb">研究结论</span>组织研究的反复发现：<b>职场满意度的主要预测变量不是薪资水平，而是「掌控感、公平感与意义感」</b>。这解释了为什么高薪行业同样高流失——也解释了编制的吸引力（确定性=掌控感）与整顿职场话语的正当性（公平感诉求）。管理者的三大杠杆：透明的规则（对公平感）、可预期的节奏（对掌控感）、工作的意义叙事（对意义感）——全部指向制度设计而非说教（第12.3节对结构下手）。</div>
+<div class="ex"><span class="lb">思考题</span>某公司宣布「取消打卡、结果导向」，三个月后离职率反而上升。请给出至少两个候选解释，并设计一个检验方法。<details class="sol"><summary>参考思路</summary>
+<b>解释一（规则真空）</b>：取消打卡=取消显规则，但晋升与评价的隐性规则仍在（谁晚走谁加分）——不确定性的增加使不安全感上升（第5.2节非人格化的反面：没了规则的保护）。<br>
+<b>解释二（筛选效应）</b>：取消考勤吸引了「想自由」的人入职，同时让「要规则」的人离开——离职率上升可能是<b>人群换血</b>而非管理失败（第1.3节：构成变化被误读为态度变化）。<br>
+<b>检验</b>：区分离职者的司龄与入职位段（新人流失 vs 老人流失）、对比同期同行业公司基线、询问离职面谈的真实原因分布——三个口径交叉，即可分辨「真空论」与「筛选论」。<br>
+<b>训练点</b>：同一个统计变化至少要有两个竞争假设——这是方法课（第1.3节）在职场研究里的日常应用。</details></div>
+</section>
+
+<section id="g3">
+<h3>G.3　消费习惯：从「买什么」到「宣告我是谁」</h3>
+<div class="def"><span class="lb">核心机制：消费的三重功能</span>① <b>使用功能</b>——满足需求；② <b>符号功能</b>——宣告身份与品味（第13.1节符号消费）：买奢侈品买的是「我够得着这个圈层」；③ <b>关系功能</b>——消费是社交货币：请客、送礼、晒单，一半的消费发生在人际剧场里（第4章）。<b>近十年的大变局：②③ 的相对权重持续上升，① 的权重下降</b>——这就是为什么「消费升级」与「消费降级」可以同时发生：降的是使用层（拼团、平替），升级的是符号层（小众、限定、体验）。</div>
+<div class="thm"><span class="lb">研究结论：品味的阶层刻度与「反消费的阶层性」</span>布迪厄的经典研究：<b>审美偏好与教育、阶层高度相关</b>——但刻度不在「贵贱」，而在「距离生存需求的远近」与「自由度」：紧迫感下的人偏好直接、实惠、分量足；宽裕的人则欣赏「克制、留白、无用之美」——贫穷被迫直接，富足才有资格「简单」（第9.2节文化资本）。据此可以读懂两类现象：<b>「消费降级不丢人」的舆论兴起</b>，是简约审美对实惠逻辑的一次收编；<b>「平替」文化的流行</b>，则是区隔机制向下渗透——连省钱都要省得有品味。</div>
+<div class="thm"><span class="lb">当代放大器</span><b>算法消费与情绪消费（第13.1节）</b>：推荐系统把「逛」变成「刷」，决策链从「需求→搜索→比较」压缩为「刷到→心动→下单」——情绪（无聊、焦虑、低落）直接成为购买触发器。这解释了「多巴胺经济」的崛起（F.14），也解释了退货率的结构性上升：<b>当购买由情绪触发，后悔自然由情绪买单后出现</b>。</div>
+<div class="ex"><span class="lb">思考题</span>「年轻人买大牌平替，说明消费理性化了」——请用一个支持证据与一个反例评估。<details class="sol"><summary>参考思路</summary>
+<b>支持</b>：主动搜索平替=对品牌溢价做信息比对，是符号消费的祛魅（第13.1节）；与「为logo多付十倍」相比，确是工具理性上升。<br>
+<b>反例</b>：平替市场随即分化出「平替中的大牌」（更精致的小众品牌）——区隔逻辑（第9.2节）原样重演：省钱也要省得有身份。且二手平台的「原盒保留」「防伪扣」热销说明符号渴望并未消失，只是换了预算档位。<br>
+<b>结论</b>：理性化的同时是符号渴望的降维延续——消费从未离开身份剧场，只是舞台灯光换了色温。<br>
+<b>训练点</b>：判断「消费是否理性化」，别看买了什么，看<b>决策链中比较与搜索发生在哪一层</b>。</details></div>
+</section>
+
+<section id="g4">
+<h3>G.4　代际差异：经验断层的几何学</h3>
+<div class="def"><span class="lb">核心机制：代际不是年龄组，是「历史经验单元」（曼海姆）</span>代际差异的根源不在生理年龄，而在<b>青年期（社会化的关键期）遭遇了什么样的历史</b>：在快速变迁社会，人们青年期形成的默认假设（工作好不好找、房子该不该买、努力有没有回报）将统治其一生判断——于是每一代人之间都隔着一道<b>经验断层</b>。变迁越快，断层越深——这就是为什么近三十年「代沟」话题越来越热：不是代沟变宽了，是断层出现的频率变高了（几乎五年一代人）。</div>
+<div class="thm"><span class="lb">三个被研究反复验证的断层线</span>① <b>增长预期断层</b>：经历高增长期的一代把「明天会更好」当作默认值，放缓期成长的世代把「不确定」当作默认值——「躺平 vs 加油」之争的实质是两套默认值对话（第10.1、11.2节）；② <b>媒介断层</b>：从电视到 PC 到手机原生，信息的获取方式重塑注意力、信任来源与共同体边界（第13.1节）——「网上的人不可信」与「网上的梗不接」是同一道鸿沟的两岸；③ <b>家庭权力断层（第9.1节）</b>：传统家庭的权威来自经验垄断（长辈知道怎么活），信息平权时代经验可以被搜索取代——长辈权威的知识基础被抽空，亲子冲突常以「固执 vs 不孝」上演，实质是<b>权威基础转移的阵痛</b>。</div>
+<div class="thm"><span class="lb">研究结论：差异被话语放大，相似被话题淹没</span>代际研究的一个重要提醒：<b>代际间的生活价值观差异远小于话语差异</b>——调查反复显示，各世代对家庭、诚信、稳定的看重高度一致；被夸大的是「消费与表达风格」的差异。原因在媒介结构：社交媒体偏爱冲突性框架（「00后整顿职场」「老人不会用手机」），相似的故事没有流量。因此读代际话题的纪律是：<b>把「话语中的代际差异」与「行为中的代际差异」分开统计</b>（第1.3节证据纪律）。</div>
+<div class="ex"><span class="lb">思考题</span>「等我们老了，代沟会消失——因为那时掌管话语权的就是我们。」评价这个预测。<details class="sol"><summary>参考思路</summary>
+<b>成立的部分</b>：话语权的代际更替是真实的——流行文化、媒介规则确由青年期世代主导（曼海姆机制的另一面），未来「我们的梗」会成为默认语。<br>
+<b>不成立的部分</b>：①断层不消失只会位移——只要变迁继续，「我们」与下一代的经验断层照样产生（彼时的我们=今天被吐槽的长辈，第10.1节人口惯性同理）；②「掌管话语权」的是青年期经验而非青年本身——今天的年轻人年老时，其「默认假设」依然锁死于本世纪二十年代。<br>
+<b>结论</b>：变的是代沟的内容，不变的是代沟的几何——代际差异是变迁社会的常量，我们无法走出它，只能学着在断层上架桥（第9.3节功能替代物）。<br>
+<b>训练点</b>：凡是预测「本轮不同」的历史论证，先找它抹掉了哪个恒常结构。</details></div>
+</section>
+
+<div class="sum"><span class="lb">附录G要点</span>四个专题共用三条原理：① <b>流行与消费</b>——区隔机制驱动更替，算法定义扩散速度；② <b>职场</b>——加班与整顿都是约束条件的函数，不是品格的函数；③ <b>代际</b>——差异源于青年期经验的断层，且常被媒介话语放大。读完请做一个总练习：任选一个最近的流行现象，用「扩散轨迹 + 社会位置 + 制度接口」三问各写一句分析——能写出来，本书的目的就达到了。</div>
+
+<div class="sum" style="margin-top:48px"><span class="lb">全书完</span>
+从「想象力」这副眼镜出发，我们走完了：<b>文化与装机的微观（第2–4章）→ 群体、越轨、分层、制度的中观（第5–9章）→ 人口、现代化、政策的宏观（第10–12章）</b>。<br>
+<b>复习路线建议</b>：① 第一遍按章序学，例题遮住解答自己做；② 第二遍只看各章「要点」框 + 附录B自查；③ 考前把附录C的速查表过两遍；④ 任何时候遇到新闻热点，用「三大视角各拍一张 + 先问结构还是个人」来练习——这正是社会学最日常的用法。祝学习顺利！</div>
+
+<p class="foot">《社会学 完整教程》· 13 章 + 知识地图 + 附录A/B/C/D/E/F/G · 生成于 2026-12-07 · 建议打印或浏览器全屏阅读（F11）</p>
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

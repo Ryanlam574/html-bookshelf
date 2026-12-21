@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>独立站GEO 完整教程（认识·原理·实操·操盘）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a6b52;--acc2:#2e9e6b;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1d4a3a,#143a2c);color:#d9ece3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d7863 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe8dc;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e9e6b,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a6b52,#2e9e6b);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#1f6b4f,#33a06d);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h2.chapter .part-tag{display:inline-block;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);border-radius:20px;padding:2px 12px;margin-right:10px;vertical-align:3px;letter-spacing:2px}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0;border-left-width:4px}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+.def .lb::before{content:"📘 "}.thm .lb::before{content:"🏛 "}.ex .lb::before{content:"💛 "}.tip .lb::before{content:"📣 "}.sum .lb::before{content:"💠 "}
+::selection{background:#bfe8d4}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+code.k{background:#eef5f1;border:1px solid #cfe4d8;border-radius:5px;padding:1px 7px;font-size:.92em;color:#1a6b52;font-family:Consolas,"Courier New",monospace}
+pre.bot{background:#0f2a20;color:#d9ece3;border-radius:10px;padding:14px 18px;overflow-x:auto;font-size:13.5px;line-height:1.7;font-family:Consolas,"Courier New",monospace}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+details.sol summary::before{content:"🔓 "}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+.chk{list-style:none;padding-left:0}
+.chk li{padding-left:26px;position:relative;margin:7px 0}
+.chk li::before{content:"\2705";position:absolute;left:0}
+.bad{list-style:none;padding-left:0}
+.bad li{padding-left:26px;position:relative;margin:7px 0}
+.bad li::before{content:"\26D4";position:absolute;left:0}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"."}
+#toc.open .tt::after{content:","}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h3{font-size:18px;margin:30px 0 10px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">独立站GEO · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：GEO怎么串起来</a></div>
+<div class="ch"><a href="#ch1">🔵 认识篇</a></div>
+<a href="#c1s1">1.1 什么是GEO：从"排名"到"被引用"</a>
+<a href="#c1s2">1.2 SEO/AEO/GEO/AIO：一张表分清四个词</a>
+<a href="#c1s3">1.3 生成式引擎如何工作：训练与检索双引擎</a>
+<a href="#c1s4">1.4 为什么独立站现在就要做GEO</a>
+<a href="#c1s5">1.5 核心术语速查</a>
+<div class="ch"><a href="#ch2">🔷 原理篇</a></div>
+<a href="#c2s1">2.1 两大阵营：索引型 vs 实时检索型</a>
+<a href="#c2s2">2.2 AI怎么选引用源：六大信号</a>
+<a href="#c2s3">2.3 各引擎偏好图谱：ChatGPT/Perplexity/Google AI</a>
+<a href="#c2s4">2.4 GEO论文：哪些写法真的有效（实证数据）</a>
+<div class="ch"><a href="#ch3">🔶 基础篇</a></div>
+<a href="#c3s1">3.1 技术打底：让AI爬虫读得到你</a>
+<a href="#c3s2">3.2 可提取写作：答案前置与段落独立性</a>
+<a href="#c3s3">3.3 证据化写作：数据、引语与来源</a>
+<a href="#c3s4">3.4 品牌信号与"环绕声"策略</a>
+<div class="ch"><a href="#ch4">🔸 实操篇</a></div>
+<a href="#c4s1">4.1 建立Prompt集：你要赢下的问题清单</a>
+<a href="#c4s2">4.2 基线测量：提及/引用/推荐三计分</a>
+<a href="#c4s3">4.3 内容改造清单：从SEO页到可引用页</a>
+<a href="#c4s4">4.4 平台专项策略</a>
+<div class="ch"><a href="#ch5">🔷 测量篇</a></div>
+<a href="#c5s1">5.1 三层指标体系</a>
+<a href="#c5s2">5.2 GA4与GSC里的AI流量</a>
+<a href="#c5s3">5.3 工具盘点</a>
+<div class="ch"><a href="#ch6">🔷 操盘篇</a></div>
+<a href="#c6s1">6.1 90天GEO落地计划</a>
+<a href="#c6s2">6.2 误区与红线清单</a>
+<a href="#c6s3">6.3 独立站场景：产品页/评论/ Comparison</a>
+<div class="ch"><a href="#ch8">🌩 实战篇（HornTech整合）</a></div>
+<a href="#c8s1">8.1 12个GEO实操技巧（Matt Diggity实证版）</a>
+<a href="#c8s2">8.2 AI就绪8动作：从schema到小工具防御</a>
+<a href="#c8s3">8.3 AI代理（Agent）时代：网站要"机器可操作"</a>
+<a href="#c8s4">8.4 追踪补充：领先指标与工具矩阵</a>
+<div class="ch"><a href="#ch9">🔫 打法库</a></div>
+<a href="#c9s1">打法A：对比榜单狙击</a>
+<a href="#c9s2">打法B：社区口碑铺设（Reddit系）</a>
+<a href="#c9s3">打法C：原创小数据报告</a>
+<a href="#c9s4">打法D：FAQ问句矩阵</a>
+<a href="#c9s5">打法E：小工具护城河</a>
+<a href="#c9s6">打法F：品牌一致性与防御</a>
+<a href="#c9s7">9.7 每周傻瓜流程：30分钟固定动作</a>
+<div class="ch"><a href="#ch7">📎 附录</a></div>
+<a href="#a1">A-1 robots.txt 模板</a>
+<a href="#a2">A-2 Prompt追踪表模板</a>
+<a href="#a3">A-3 高频问题快答</a>
+<a href="#a4">A-4 傻瓜式模板包：可复制的Prompt与页面骨架</a>
+</div>
+</nav>
+<main>
+<div class="banner">
+<h1>独立站GEO 完整教程</h1>
+<p class="sub">让AI引擎引用你 · 你的 0-1 教科书 —— 原理 × 实证 × 实操 × 测量</p>
+<p class="use">📖 使用方法：第一遍按顺序通读建立体系；之后遇到问题直接点左侧目录跳查。绿色系UI与《独立站SEO从0到1学习手册》同款：蓝色📘是概念，紫色🏛是原理，绿色💛是实例，黄色📣是实操提醒，红色💠是本章要点。建议先读完SEO手册的前两章再读本册。</p>
+</div>
+<div id="map"></div>
+<h2 class="chapter">🗺️ 知识地图：GEO 怎么串起来</h2>
+<p>GEO（Generative Engine Optimization，生成式引擎优化）不是SEO的替代品，而是它上面长出的新一层。所有知识可以装进一张图：</p>
+<div class="flow">
+<span class="fnode hi">让AI爬虫<b>读得到</b>你<br><small>技术打底（3.1）</small></span><span class="farr">→</span>
+<span class="fnode">把内容写成<b>可提取</b>的形状<br><small>可提取写作（3.2）</small></span><span class="farr">→</span>
+<span class="fnode">用证据让AI<b>敢信</b>你<br><small>证据化写作（3.3）</small></span><span class="farr">→</span>
+<span class="fnode">让全网<b>都在提</b>你<br><small>品牌环绕声（3.4）</small></span><span class="farr">→</span>
+<span class="fnode">用Prompt集<b>测量迭代</b><br><small>实操与测量篇（4-5章）</small></span><span class="farr">↺</span>
+</div>
+<div class="sum"><span class="lb">要点</span>GEO的一切投入都回答三个问题：<b>AI 读得到你吗（技术）？AI 能从你页面里干净地摘出答案吗（结构）？AI 敢信你并把你写进回答吗（信任）？</b>SEO时代拼的是排名，GEO时代拼的是被引用——搜索栏正在变成对话框，谁来回答、答案里提到谁，成了新的战场。</div>
+<div id="ch1"></div>
+<h2 class="chapter"><span class="part-tag">认识篇</span>第一章 认识GEO：从"排名"到"被引用"</h2>
+
+<h3 id="c1s1">1.1 什么是GEO：搜索栏正在变成对话框</h3>
+<div class="def"><span class="lb">定义</span><b>GEO（Generative Engine Optimization，生成式引擎优化）</b>是让自己的品牌与内容出现在 AI 生成回答（ChatGPT、Perplexity、Google AI Overviews、Gemini、Claude 等）之中，并被准确、正面地描述的持续实践。一句话：<b>SEO 争的是"谁排名更高"，GEO 争的是"谁被引用"</b>。这个词源自 2023 年的学术论文《GEO: Generative Engine Optimization》（arXiv:2311.09735，KDD 2024）。</div>
+<p>过去二十年，互联网流量只有一个逻辑：在搜索平台排得够高，就有人点。可见度=流量=客户。但用户行为正在迁移——人们不再"搜"，而是"问"：问 ChatGPT 哪款产品最好、问 Perplexity 怎么选、问 Google 的 AI 概览一个概念。搜索栏正在变成对话框，而对话框的产出只有一个<b>合并后的答案</b>，不再是十个蓝链接。</p>
+<div class="thm"><span class="lb">原理</span>这带来一个根本性的经济反转：<b>Google �要把流量送出去</b>（广告模式），所以它必须给你位置；<b>ChatGPT/Perplexity �要把用户留在应用内</b>（订阅模式），所以它倾向于把答案讲完。你的内容必须权威到<b>AI 被迫引用你</b>，而不是指望用户翻到你的链接。当买家问 AI"这个品类里最好的工具有哪些"而你的品牌没被提到——你连"争取那一键"的机会都没有，<b>你在入围名单形成之前就已经出局了</b>。</div>
+<div class="ex"><span class="lb">实例</span>有研究者统计：信息类查询中，出现 AI 概览时若你的品牌<b>被引用</b>，每千次展示约获得 20.7 次点击；<b>未被引用</b>则只有约 9.4 次——被引用几乎让点击翻倍。Pew 的真实浏览行为研究同向：出现 AI 摘要时用户点击传统结果的比例从 15% 掉到 8%。但 GEO 的商业意义不止于点击——<b>是出现在买家形成备选清单的地方</b>。</div>
+
+<h3 id="c1s2">1.2 SEO / AEO / GEO / AIO：一张表分清四个词</h3>
+<p>市面上名词很乱，Google 官方甚至直接说"为生成式AI搜索做优化，本质上还是SEO"。别被名词绑架，用这张表分清它们各自在干什么：</p>
+<table class="t-txt">
+<tr><th>维度</th><th>传统 SEO</th><th>AEO（答案引擎优化）</th><th>GEO（生成式引擎优化）</th></tr>
+<tr><td>目标</td><td>页面在搜索结果里排到前面</td><td>内容被 AI 直接摘为答案</td><td>品牌被 AI 引用并准确描述</td></tr>
+<tr><td>被使用的东西</td><td>整个页面</td><td>某一段话、某一个事实</td><td>你的品牌，横跨全网多个信源</td></tr>
+<tr><td>主要信号</td><td>相关性、外链、技术健康</td><td>清晰结构、直接回答、干净HTML</td><td>全网提及量、一致性、原创数据</td></tr>
+<tr><td>成功指标</td><td>排名、CTR、自然流量</td><td>进入答案 / AI 概览</td><td>引用份额、声量份额（SOV）、情感倾向</td></tr>
+<tr><td>出现在哪</td><td>Google/Bing 结果页</td><td>AI Overviews、语音回答</td><td>ChatGPT、Perplexity、Gemini、Copilot</td></tr>
+<tr><td>官方数据出口</td><td>Search Console</td><td>Search Console AI 报告（仅展示）</td><td>Bing Copilot 报告 + 第三方追踪器</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>名词之争没有意义：AEO 和 GEO 是同一件事的两半（被摘出答案 + 被信任为来源），且都建立在 SEO 之上。<b>先有 SEO 地基，再谈 GEO</b>——页面没被索引、技术一塌糊涂的站，做 GEO 是空中楼阁。</div>
+
+<h3 id="c1s3">1.3 生成式引擎如何工作：训练与检索双引擎</h3>
+<div class="thm"><span class="lb">原理</span>生成式引擎回答问题时走的是"检索增强生成"（RAG）管线，大致五步：</div>
+<div class="flow">
+<span class="fnode"><b>查询展开</b><br><small>一个问题拆成多个子问题<br>（query fan-out）</small></span><span class="farr">→</span>
+<span class="fnode"><b>检索</b><br><small>从索引/实时抓取中<br>拉回候选网页</small></span><span class="farr">→</span>
+<span class="fnode"><b>摘取</b><br><small>从页面中抽出<br>可用的段落与事实</small></span><span class="farr">→</span>
+<span class="fnode"><b>综合</b><br><small>跨来源比对、合并<br>生成一个答案</small></span><span class="farr">→</span>
+<span class="fnode"><b>标注来源</b><br><small>把支撑答案的<br>URL 列进引用</small></span><span class="farr">↺</span>
+</div>
+<p>理解这条管线，三个关键推论直接决定你的打法：</p>
+<ul class="chk">
+<li><b>页面外前十也能被引用</b>：因为查询被拆成了多个子问题，你的页面只要把其中某个子问题答得极好，就会被选中——它奖励"每个小节都自洽可摘"的页面，而不是只奖励综合排名最高的页面。</li>
+<li><b>摘取以"段"为单位</b>：系统可能只取走你某一节，永远不读其余部分。所以每个小节必须独立成立——开头两三句就把答案说清，别把结论埋在第四段。</li>
+<li><b>引用是"证据位"竞争</b>：答案一旦生成，引用位只有 2–7 个（多伦多大学 2025 年研究：ChatGPT、Gemini、Perplexity 平均只引用 2–7 个域名）。你是在和全网竞争这几张椅子。</li>
+</ul>
+<div class="sum"><span class="lb">要点</span>GEO 的全部技术动作都服务这条管线：<b>被检索到（可抓取+有权威信号）→ 被摘出来（段落独立、答案前置）→ 被选中（比竞品更可验证、更新鲜、更具体）</b>。后面三章就是把这十二个字展开成清单。</div>
+
+<h3 id="c1s4">1.4 为什么独立站现在就要做GEO</h3>
+<p>对独立站卖家，GEO 不是"锦上添花的未来式"，而是三个正在发生的现实：</p>
+<ul class="chk">
+<li><b>流量入口迁移已经在数据上</b>：2025 年 1–10 月，AI 推荐带来的访问量同比增长超过 100%。基数虽小，斜率极陡——这正是 SEO 在 2008 年的状态。</li>
+<li><b>入围名单正在 AI 手里形成</b>：买家问"best X for Y"时，AI 给出的 3–5 个推荐就是这个品类的短名单。SEO 时代你掉到第 11 位还分得到流量，GEO 时代不在答案里就是零。</li>
+<li><b>小站的窗口期</b>：SEO 时代大公司靠时间和外链预算碾压；GEO 时代拼的是精准、原创、新鲜、透明、专业——小而精的垂直站完全可以在细分问题上比巨头站答得更好、更结构化、更可验证。窗口期红利属于先动手的人。</li>
+</ul>
+<div class="ex"><span class="lb">实例</span>有团队核查了 ChatGPT 对 51 家零售商的推荐与其官网产品页的一致性，也追踪过 ChatGPT 与 Perplexity 各 10 万条 prompt 的引用重合度——<b>两个平台域名引用的重合率只有约 11%</b>。这意味着：A) 你完全可以只在某一个引擎上先建立统治；B) 在 ChatGPT 被大量引用不代表 Perplexity 也提到你，平台要分开打。</div>
+
+<h3 id="c1s5">1.5 核心术语速查</h3>
+<table class="t-txt">
+<tr><th>术语</th><th>含义</th></tr>
+<tr><td><b>GEO / AEO</b></td><td>生成式引擎优化 / 答案引擎优化：前者重"被引用"，后者重"被摘为答案"，实践中常混用</td></tr>
+<tr><td><b>RAG</b>（检索增强生成）</td><td>AI 先从索引/实时网页检索资料，再基于资料生成答案的技术，是 GEO 的原理根基</td></tr>
+<tr><td><b>Query fan-out</b></td><td>Google 官方说法：AI 概览会围绕一个问题发出多个子搜索再汇总，所以页外前十也能被引用</td></tr>
+<tr><td><b>AI Overviews / AI Mode</b></td><td>Google 搜索里的 AI 摘要与 AI 模式，基于 Google 自家索引，无额外提交要求</td></tr>
+<tr><td><b>LLM 爬虫</b></td><td>各 AI 公司的抓取机器人，如 GPTBot、OAI-SearchBot、PerplexityBot、ClaudeBot（详见 3.1）</td></tr>
+<tr><td><b>提及（Mention）/ 引用（Citation）</b></td><td>提及=品牌名出现在回答文本里；引用=你的 URL 被列进来源。提及不一定有链接，且对模型同样重要</td></tr>
+<tr><td><b>推荐（Recommend）</b></td><td>AI 把你列为答案本身或候选短名单成员——商业价值最高的层级</td></tr>
+<tr><td><b>SOV（Share of Voice）</b></td><td>声量份额：你的 prompt 集里，有多大比例的 AI 回答包含你的品牌</td></tr>
+<tr><td><b>llms.txt</b></td><td>社区提案的站点说明文件。Google 已明说不用于自家搜索；成本极低，但别指望它救命</td></tr>
+<tr><td><b>环绕声（Surround Sound）</b></td><td>让你的品牌在 Reddit、评测站、榜单文等多处被一致正面提及，AI 综合时会采信多数声音</td></tr>
+</table>
+
+<div id="ch2"></div>
+<h2 class="chapter"><span class="part-tag">原理篇</span>第二章 引擎原理：AI怎么选引用源</h2>
+
+<h3 id="c2s1">2.1 两大阵营：索引型 vs 实时检索型</h3>
+<div class="thm"><span class="lb">原理</span>把所有 AI 引擎当成一个"AI"是新手最贵的误解。它们分两个阵营，规则完全不同：</div>
+<table class="t-txt">
+<tr><th></th><th>索引型（Google 阵营）</th><th>实时检索型（助手阵营）</th></tr>
+<tr><td>代表</td><td>AI Overviews、AI Mode、Gemini（联网时）</td><td>ChatGPT Search、Perplexity、Claude 联网</td></tr>
+<tr><td>数据来源</td><td>Google 自家索引——<b>先有SEO才有AI露出</b></td><td>自家爬虫（Bing 索引+实时抓取）在回答时现取现读</td></tr>
+<tr><td>额外门槛</td><td>无特殊文件/标记要求；页面须被索引且可出摘要</td><td>必须允许对应爬虫（OAI-SearchBot/PerplexityBot 等）</td></tr>
+<tr><td>阅读方式</td><td>Googlebot 会渲染 JS</td><td><b>多数 AI 爬虫不执行 JS</b>，只读原始 HTML</td></tr>
+<tr><td>赢法</td><td>E-E-A-T 与经典排名仍然把关</td><td>新鲜度、干净结构、易总结性、Bing 收录</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>还有第三条战线经常被忽略：<b>模型记忆里的品牌</b>。关掉联网的裸模型（如直接问 GPT-4o API）回答"推荐XX工具"时，它靠的是<b>训练数据里的无链接品牌提及</b>——新闻报道、Wikipedia、Reddit、榜单文。这就是为什么"全网提及量"（哪怕没链接）比外链数量更能预测 AI 可见度：模型是语义动物，一句"据 XX 的研究……"比一条超链接更有力。</div>
+
+<h3 id="c2s2">2.2 AI怎么选引用源：六大信号</h3>
+<p>综合 Google 官方指引、多篇同行评审论文与对 400+ 域名的独立研究，被引用的站点几乎都在六个信号上同时达标——<b>信息质量、易摘取性、可信度三轴平衡</b>，缺一条腿就掉队：</p>
+<table class="t-txt">
+<tr><th>信号</th><th>实证结论</th><th>自查方法</th></tr>
+<tr><td>🧠 信息质量</td><td>原创数据内容的被引用率约为普通总结文的 <b>4.1 倍</b>；前十排名页被引用频率显著更高</td><td>这个页面上有没有<b>只有你能提供</b>的东西（数据/实测/独家观点）？</td></tr>
+<tr><td>🕰 新鲜度</td><td>30 天内更新的内容被引用次数是过期页的 <b>3.2 倍</b></td><td>页面有没有醒目的"最后更新"日期与实质更新动作？</td></tr>
+<tr><td>⚡ 性能</td><td>加载低于 2 秒的站点被引用次数<b>高出约 40%</b>（爬虫有超时预算）</td><td>PageSpeed 跑一遍，看 LCP 是否 &lt; 2s</td></tr>
+<tr><td>📎 可摘取结构</td><td>页面级优化大约解释 <b>77%</b> 的引用率——标题层级清晰、段落短、答案前置</td><td>只看每个 H2 下前 100 字，能否独立成立为答案？</td></tr>
+<tr><td>🤝 第三方提及</td><td>部分领域中 <b>80%</b> 的引用来自第三方站点；无链接品牌提及与 AI 可见度的相关性超过外链</td><td>Google 你的品牌名+品类词，第三方声音有几条？</td></tr>
+<tr><td>🗂 结构化数据</td><td>不是必需（Google 明说无特殊 schema），但干净的 Organization/Product/FAQ 标记降低机器理解成本</td><td>Rich Results Test 跑一遍，无错误</td></tr>
+</table>
+<div class="sum"><span class="lb">要点</span>反过来记更容易：AI 弃用一个好内容通常因为三件事——<b>服务器太慢（超时被排除）、HTML 太乱（分不清主次）、结构化太差（只能靠猜）</b>。这三个都是可以一周内修完的工程问题，先修它们再谈内容。</div>
+
+<h3 id="c2s3">2.3 各引擎偏好图谱：ChatGPT / Perplexity / Google AI</h3>
+<p>各引擎的"引用口味"差异巨大，这也是平台引用重合率只有 ~11% 的原因。按受众主力平台打，别撒胡椒面：</p>
+<table class="t-txt">
+<tr><th>引擎</th><th>引用口味</th><th>打法要点</th></tr>
+<tr><td><b>ChatGPT Search</b></td><td>偏百科式、权威来源（事实类查询中 Wikipedia 系占近一半），爱结构化、低困惑度（可预测、组织良好）的文本</td><td>用"定义→历史→应用→对比"的百科结构写；对比榜单文是引用大户（约1/3引用来自对比类listicle）</td></tr>
+<tr><td><b>Perplexity</b></td><td>偏新鲜（近3个月内容加权）+ 社区验证内容，大量引用 Reddit 等社区；"我们怎么做X"的实操经验文权重高</td><td>勤更新、标注日期；把真实案例和用户体验写进去；经营相关的 Reddit 讨论串</td></tr>
+<tr><td><b>Google AI Overviews / AI Mode</b></td><td>完全由 Google 核心排名系统把关，E-E-A-T 依然是入选门槛；query fan-out 摘取子问题答案</td><td>没有捷径：经典 SEO + 每节独立成答 + 官方明令可忽略的"AI特供招式"别浪费时间</td></tr>
+<tr><td><b>Claude / Gemini / Copilot</b></td><td>同样偏好干净HTML与可信来源；Copilot 接 Bing 索引（Bing 有官方 AI 表现报告）</td><td>Bing 站长平台务必注册——很多人只顾 Google，忘了半个助手市场看 Bing</td></tr>
+</table>
+<div class="ex"><span class="lb">实例</span>一个反直觉的发现：在 Google 传统结果里霸榜的 Reddit 帖子和 YouTube 视频，在生成式回答里的出现率<b>不到 3%</b>——模型偏好"结构化事实"而非"唠嗑内容"。所以社区内容的正确用法不是被引用，而是作为<b>训练与检索的提及面</b>（环绕声，见 3.4），别指望一条评论把你带进引用位。</div>
+
+<h3 id="c2s4">2.4 GEO论文：哪些写法真的有效（实证数据）</h3>
+<div class="thm"><span class="lb">原理</span>GEO 的祖师爷论文（arXiv:2311.09735）测试了十几种内容改写策略对 AI 可见度的影响，结论被后续独立研究反复验证。数字是这套打法的地基：</div>
+<table>
+<tr><th>策略</th><th>可见度变化</th><th>怎么做</th></tr>
+<tr><td>加入<b>引语</b>（Quotes）</td><td class="t-txt"><b>+41%</b></td><td>真人专家/客户的原话短引，署名可信身份</td></tr>
+<tr><td>加入<b>统计数据</b></td><td class="t-txt"><b>+31%</b></td><td>具体数字替代形容词："轻了37%"而非"大幅变轻"</td></tr>
+<tr><td>加入<b>引用来源</b></td><td class="t-txt"><b>+28%</b></td><td>给关键论断标注可查的出处</td></tr>
+<tr><td>关键词堆砌</td><td class="t-txt"><b>−8%</b></td><td>SEO 老手段在 GEO 里<b>倒扣</b>——AI 读得懂语义</td></tr>
+</table>
+<p>注意论文同时警告：<b>效果因主题与引擎而异</b>。历史/科学主题吃"专业术语增强"，商业/健康主题吃"统计数据+可读性"，人物/法律主题吃"权威引用"。没有一条通吃规则，所以第 5 章的测量闭环才是核心——别人的结论只能当假设，你的 prompt 集才能当裁判。</p>
+<div class="sum"><span class="lb">要点</span>记住一个总公式：<b>"证据"（数据/引语/出处）是唯一在所有研究里稳定为正的东西，"花活"（堆词、假提及、AI特供标记）要么无效要么为负。</b>Google 官方对第三方 GEO 服务的评价也一致：凡宣称特殊文件、特殊写法、特殊标记就能"让AI爱上你"的服务，先按《评估第三方SEO建议》的框架质疑一遍。</div>
+<div id="ch3"></div>
+<h2 class="chapter"><span class="part-tag">基础篇</span>第三章 基础建设：让AI读得到、摘得出、敢信你</h2>
+
+<h3 id="c3s1">3.1 技术打底：让AI爬虫读得到你</h3>
+<p>一切 GEO 的前提是：AI 爬虫能进来、能读完。四个动作按顺序做：</p>
+<h4>① 放行该放的爬虫，管住该管的</h4>
+<p>OpenAI、Perplexity、Anthropic 都为训练与搜索分设了不同机器人，各管道独立控制。想被引用就放行<b>搜索/浏览类</b>爬虫；要不要放行<b>训练类</b>爬虫（GPTBot 等）是商业决策——放行可能让模型"记住"你，拒绝则保护内容。典型策略（完整模板见附录A-1）：</p>
+<pre class="bot"># 放行搜索/回答类
+User-agent: OAI-SearchBot      # ChatGPT 搜索索引
+User-agent: ChatGPT-User       # 用户实时浏览抓取
+User-agent: PerplexityBot      # Perplexity 索引
+User-agent: Perplexity-User    # 回答时实时抓取
+User-agent: ClaudeBot / Claude-SearchBot / Claude-User
+Allow: /
+
+# 训练类按自己的内容策略决定
+User-agent: GPTBot
+Disallow: /</pre>
+<div class="tip"><span class="lb">提醒</span>两处最隐蔽的坑：一是 <b>CDN/WAF 的默认防爬规则</b>（Cloudflare、Fastly 的"阻止恶意机器人"开关常把 AI 爬虫一起拦了，去日志里确认）；二是多数 AI 爬虫<b>不执行 JS</b>——水合(hydration)之后才出现的文字对它们不存在。关键页面的核心内容必须在首屏 HTML 里（服务端渲染/预渲染）。Googlebot 是少数例外，会渲染 JS。</div>
+<h4>② 性能：2秒生死线</h4>
+<p>AI 爬虫带着超时预算来抓页面。研究显示加载低于 2 秒的站点被引用率高出约 40%——不是玄学，是爬虫等不起。压缩图片、开启缓存、砍掉阻塞渲染的脚本，PageSpeed 把 LCP 压进 2 秒。</p>
+<h4>③ 干净的 HTML 与结构化数据</h4>
+<p>内容主体放在语义化标签里（h2/h3、ul、table、p），少一层 DOM 套娃。结构化数据保持干净即可：<code class="k">Organization</code>、<code class="k">Product</code>、<code class="k">Article</code>、<code class="k">FAQPage</code> 用在合适的页面上。Google 已明说：AI 搜索<b>没有特殊 schema 要求</b>——别买"AI专用标记"的服务。</p>
+<h4>④ llms.txt：低成本可选</h4>
+<p>社区提案的根目录纯文本文件，向 AI 概述"本站哪些页面是权威版本"。Google 已声明不使用它；加它几乎零成本，但<b>它是彩票不是地基</b>，别投入超过半小时。</p>
+
+<h3 id="c3s2">3.2 可提取写作：答案前置与段落独立性</h3>
+<div class="thm"><span class="lb">原理</span>AI 摘取以"节"为单位：引用大概率来自页面<b>前三分之一</b>或每个 H2 下的<b>前两三句</b>。被摘走的段落必须能独立成立——它被搬运进 AI 的回答时，上下文已经丢了。</div>
+<p>四条改写规则，把任何一篇 SEO 文升级成"可摘取"形态：</p>
+<ul class="chk">
+<li><b>答案前置</b>：每个 H2/H3 当成一个问题来写，标题下第一、二句直接给结论，然后再展开论证。读者获得完整解释，检索系统获得干净的摘取段——两头讨好。</li>
+<li><b>每节独立</b>：删掉"如上文所说""换句话说"这类跨节依赖；每个小节自己交代清楚"这句话在说什么"。</li>
+<li><b>形状多样</b>：AI爱摘的东西是清单、表格、分步骤、对比框。长段落改成要点列表；复杂关系做成表格（对比表格是引用大户）；流程写成 Step 1/2/3。</li>
+<li><b>术语即释</b>：出现的每个专业术语用一句大白话解释——AI 综合多来源时，"自带解释"的段落最容易被采信。</li>
+</ul>
+<div class="ex"><span class="lb">实例</span>同一个产品页的介绍段改写前后：
+<p><b>改前（SEO腔）：</b>"我们的硅胶餐垫采用优质食品级材质，品质卓越，是千万家庭的选择，欢迎咨询选购。"——零事实、零摘取点、形容词堆砌。</p>
+<p><b>改后（GEO腔）：</b>"选购硅胶餐垫看三点：材质是否通过 FDA/LFGB 食品级认证（本款通过双认证）、耐温范围（本款 -40°C~230°C）、是否可进洗碗机（本款可）。"——三个可摘取的事实点，AI 回答"怎么选硅胶餐垫"时可以直接搬。</p></div>
+
+<h3 id="c3s3">3.3 证据化写作：数据、引语与来源</h3>
+<p>按 2.4 的实证数据，三件套是唯一稳定为正的内容投资：</p>
+<table class="t-txt">
+<tr><th>三件套</th><th>提升</th><th>独立站落地法</th></tr>
+<tr><td>🔢 <b>统计与数字</b></td><td>+31%</td><td>把营销形容词全部换成数字：材质认证编号、实测数据、退货率、复购率、用料克重。自家产品数据就是独家数据</td></tr>
+<tr><td>🗣 <b>引语</b></td><td>+41%</td><td>真实客户评价原文（署名+场景）、创始人/工程师的技术原话、行业专家短引。UGC 评论里挖金句</td></tr>
+<tr><td>📎 <b>来源标注</b></td><td>+28%</td><td>关键论断给出处：研究报告、官方标准、检测机构。链接到可验证的第三方，别只链自己</td></tr>
+</table>
+<div class="sum"><span class="lb">要点</span>最强形态是<b>原创数据</b>——客户调研、产品实测对比、品类趋势报告。原创数据页面被引用率约为普通内容 4 倍，且别人只能引用"第一个"：你先发，AI 引用位就是你的。每个细分品类每年值得做一份"年度小报告"。</div>
+
+<h3 id="c3s4">3.4 品牌信号与"环绕声"策略</h3>
+<div class="def"><span class="lb">定义</span><b>环绕声（Surround Sound）</b>：当 AI 被问到你的品类时，它综合的不是你官网的自说自话，而是全网的声音。如果你的品牌在 Reddit 讨论、评测文章、榜单文、新闻报道里被一致地、正面地提及，AI 综合时就采信"多数派声音"。你的目标是在买家必经的信息面上<b>处处出现、口径一致</b>。</div>
+<p>按优先级铺设提及面（记住 2.3 的结论：社交唠嗉内容被引用率极低，但它们是模型的"训练养分"与"综合证据"）：</p>
+<ul class="chk">
+<li><b>对比榜单文</b>：约三分之一的 AI 引用来自对比类内容。找到你品类里的 "best X for Y"、"X vs Y" 榜单文，争取进入（直接联系作者补充测评样本、提供独家数据，比买外链有用）</li>
+<li><b>Reddit 与社区</b>：真实使用讨论串。做法是参与而非灌水——回答里同时提到竞品并给出诚实对比，纯吹自家产品会被社区和模型双重识破</li>
+<li><b>第三方评测与媒体</b>：垂直媒体评测、行业报告引用、新闻报道。一条"据 XX 品牌的年度调研"的无链接提及，胜过十条普通外链</li>
+<li><b>Wikipedia / Wiki数据</b>：对事实类查询影响最大的信源之一。够得上收录标准再做，够不上先把公司信息在全网做到一致（名称、成立时间、产品线描述全平台统一）</li>
+<li><b>评论聚合面</b>：Trustpilot、G2、Amazon 评论等。AI 常引用"大家怎么评价"类查询，真实、高分的评论池是推荐环节的最后一块拼图</li>
+</ul>
+<div class="tip"><span class="lb">提醒</span>Google 官方点名警告过<b>伪造提及</b>：批量制造假口碑不但对生成式搜索无用（有反垃圾系统），还可能给品牌信任带来反噬。环绕声的前提是真实——宁可十个真实好评，不要一百条模板水军。</div>
+
+<div id="ch4"></div>
+<h2 class="chapter"><span class="part-tag">实操篇</span>第四章 实操：从零建立你的GEO系统</h2>
+
+<h3 id="c4s1">4.1 建立Prompt集：你要赢下的问题清单</h3>
+<div class="def"><span class="lb">定义</span><b>Prompt集</b>是 30–50 个买家在购买路径上真实会问 AI 的问题清单。它是 GEO 的"关键词研究"——你的整个测量与优化都围着它转。</div>
+<p>三类问题配比着收（来源用销售记录、客服工单、评论区提问，<b>别只靠关键词工具</b>——很多 prompt 搜索量为零，但每天有人在对话框里问）：</p>
+<table class="t-txt">
+<tr><th>类型</th><th>示例（ Suppose 硅胶厨具独立站）</th><th>占比参考</th></tr>
+<tr><td>🔹 认知类</td><td>"what is platinum silicone" / "硅胶餐垫安全吗"</td><td>~33%</td></tr>
+<tr><td>🔸 对比类</td><td>"best silicone baking mats 2026" / "silicone vs fabric mat" / "X品牌 vs Y品牌"</td><td>~33%</td></tr>
+<tr><td>🔻 意向类</td><td>"where to buy X" / "X free shipping US" / "best X under $30"</td><td>~33%</td></tr>
+</table>
+<p>再把清单分三档优先级：必赢的<b>核心词</b>（约1/3预算）、与竞品缠斗的<b>争夺词</b>（1/3）、可能弯道超车的<b>试验词</b>（1/3）。</p>
+
+<h3 id="c4s2">4.2 基线测量：提及/引用/推荐三计分</h3>
+<p>拿清单逐条去五个引擎跑（ChatGPT 开联网、Perplexity、Claude、Gemini、Google AI Mode），每次记录三层计分：</p>
+<table>
+<tr><th>层级</th><th>判定</th><th>分值意义</th></tr>
+<tr><td><b>Mentioned</b> 提及</td><td>品牌名出现在回答文本里</td><td>进入模型的"认知池"</td></tr>
+<tr><td><b>Cited</b> 引用</td><td>你的 URL 被列进来源</td><td>成为答案的证据——记录被引的是<b>哪个</b>页面，往往不是你以为的那篇</td></tr>
+<tr><td><b>Recommended</b> 推荐</td><td>被列为答案本身或短名单成员</td><td>商业价值最高层——对比竞品同层表现</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>跑基线时同时记录：<b>哪些第三方站点被引用了</b>——这份清单就是你"环绕声"铺设的地图（3.4），它直接告诉你 AI 从哪里拿证据。用表格模板见附录 A-2。</div>
+
+<h3 id="c4s3">4.3 内容改造清单：从SEO页到可引用页</h3>
+<p>对每个目标页面按此清单改造（都是一次性动作，改完进入测量）：</p>
+<ul class="chk">
+<li>开头 60 字内给出本页核心答案/定义</li>
+<li>每个 H2 改写为问题式标题，其下前两句直接作答</li>
+<li>全部形容词替换为数字或可验证事实</li>
+<li>关键论断加来源；原创数据加显眼图表/表格</li>
+<li>加入至少一条真人引语（客户或专家，署名）</li>
+<li>加一个对比表格（与竞品或与替代方案）</li>
+<li>页面底部加 FAQ（挑 prompt 集里的真实问题）</li>
+<li>醒目的"最后更新于"日期，并保证每次更新有实质内容增量</li>
+<li>PageSpeed 检查 LCP &lt; 2s；核心内容在首屏 HTML 中</li>
+</ul>
+
+<h3 id="c4s4">4.4 平台专项策略</h3>
+<table class="t-txt">
+<tr><th>平台</th><th>专项动作</th></tr>
+<tr><td><b>Google AI Overviews</b></td><td>回归经典 SEO：索引健康、E-E-A-T、外链权威。Search Console 开通生成式AI功能（默认 Include）；"AI 特供"招式一概忽略（官方明说不需要）</td></tr>
+<tr><td><b>ChatGPT Search</b></td><td>放行 OAI-SearchBot；内容做成百科式结构+对比榜；Bing 站长平台提交（ChatGPT 搜索深受 Bing 索引影响）</td></tr>
+<tr><td><b>Perplexity</b></td><td>放行 PerplexityBot/-User；勤更新（3个月内内容加权）；写"我们实测/我们的经验"类一手案例；经营相关 Reddit 讨论串</td></tr>
+<tr><td><b>Claude / Gemini / Copilot</b></td><td>干净 HTML + 品牌提及面普适生效；Copilot 走 Bing 报告看数据</td></tr>
+</table>
+
+<div id="ch5"></div>
+<h2 class="chapter"><span class="part-tag">测量篇</span>第五章 测量：GEO效果怎么算数</h2>
+
+<h3 id="c5s1">5.1 三层指标体系</h3>
+<table>
+<tr><th>层</th><th>指标</th><th>工具/方法</th></tr>
+<tr><td>🔵 可见层</td><td>SOV（提及率）、引用率、推荐率、被引页分布、竞品同项对比</td><td>4.2 的 prompt 三计分，每 1–2 周一轮</td></tr>
+<tr><td>🔷 流量层</td><td>AI 引荐会话、AI 流量转化率（AI 流量转化往往高于平均——带着答案来的更接近购买）</td><td>GA4 自定义渠道分组</td></tr>
+<tr><td>🔷 业务层</td><td>AI 渠道订单、被 AI 推荐场景的品牌搜索增量</td><td>GA4 订单归因 + 品牌词搜索量走势</td></tr>
+</table>
+<div class="sum"><span class="lb">要点</span>GEO 的效果曲线是"先有提及、后有引用、最后才有流量"的漏斗，周期以月计。<b>别用第 2 周的流量数据判定成败</b>——看 SOV 的爬坡曲线才是对的。</div>
+
+<h3 id="c5s2">5.2 GA4与GSC里的AI流量</h3>
+<h4>① GA4：建一个"AI 引荐"渠道分组</h4>
+<p>在 GA4「报告 → 流量获取」里为 AI 引荐来源建自定义渠道组，把 <code class="k">chat.openai.com / chatgpt.com</code>、<code class="k">perplexity.ai</code>、<code class="k">claude.ai</code>、<code class="k">gemini.google.com</code>、<code class="k">copilot.microsoft.com</code> 等归为一组，单独看会话与转化。发版动作（新内容/改造上线）在报告里加注释，几个月后归因就有据可查。</p>
+<h4>② Search Console：AI 概览的官方数据</h4>
+<p>GSC 效果报告已能看 AI Overviews/AI Mode 的展示数据（Google 官方口径：无需额外操作，被索引即可出现）。周检动作：按"查询"维度筛出 AI 功能带来的展示，对照你的 prompt 集找"有展示无点击"的机会页——通常说明你被综合了但没被引用，回 3.2 把答案段做得更可摘。</p>
+
+<h3 id="c5s3">5.3 工具盘点</h3>
+<table class="t-txt">
+<tr><th>工具</th><th>类型</th><th>一句话点评</th></tr>
+<tr><td>手动 prompt 巡检表</td><td>免费/半自动</td><td>起步首选：五个引擎+三计分，每周一小时，比任何仪表盘都接近真相</td></tr>
+<tr><td>Bing 站长平台 AI 报告</td><td>免费官方</td><td>唯一有官方口径的助手引擎（Copilot）表现报告</td></tr>
+<tr><td>Profound / Peec AI 等 AI可见度追踪器</td><td>付费SaaS</td><td>规模化后的选择：批量 prompt 监控 SOV 与引用变化；仪表盘读数要定期用手动抽查校准</td></tr>
+<tr><td>GA4 自定义渠道</td><td>免费</td><td>AI 引荐流量的唯一稳定底账</td></tr>
+</table>
+
+<div id="ch6"></div>
+<h2 class="chapter"><span class="part-tag">操盘篇</span>第六章 操盘：90天计划与独立站场景</h2>
+
+<h3 id="c6s1">6.1 90天GEO落地计划</h3>
+<table class="t-txt">
+<tr><th>阶段</th><th>动作</th><th>产出</th></tr>
+<tr><td><b>第1–2周<br>打地基</b></td><td>robots.txt 放行搜索类爬虫；排查 CDN/WAF 拦截；PageSpeed 压进 2s；核心内容进首屏 HTML；注册 Bing 站长平台</td><td>AI 爬虫可读的站</td></tr>
+<tr><td><b>第3–4周<br>建系统</b></td><td>建 30–50 条 prompt 集；五引擎跑基线三计分；记录"谁被引用"——第三方站点地图；建 GA4 AI 渠道组</td><td>基线数据 + 引用源地图</td></tr>
+<tr><td><b>第5–8周<br>改内容</b></td><td>按 4.3 清单改造 Top 10 目标页（答案前置/数据/引语/来源/FAQ）；每周 2–3 页；被引最多的竞品页做逆向工程</td><td>一批"可摘取"页面</td></tr>
+<tr><td><b>第9–12周<br>铺声量</b></td><td>选 3–5 个对比榜单争取进入；Reddit 真实参与；发布一份原创小数据报告；每 2 周复测 prompt 集看 SOV 爬坡</td><td>环绕声 + 第一轮复测数据</td></tr>
+</table>
+<div class="sum"><span class="lb">要点</span>90 天的验收标准不是"AI 流量暴涨"，而是：<b>基线里提及率为 0 的 prompt，有 20–30% 出现了你的品牌</b>。流量是之后两个季度才兑现的复利。</div>
+
+<h3 id="c6s2">6.2 误区与红线清单</h3>
+<ul class="bad">
+<li><b>把 GEO 当成与 SEO 并行的新项目</b>——Google 阵营的 AI 露出完全由核心排名把关，没有 SEO 地基的 GEO 是空中楼阁</li>
+<li><b>迷信特殊文件与标记</b>——Google 官方点名：llms.txt、特殊 schema、"AI专用写法"均不被使用，卖这些的服务先质疑</li>
+<li><b>关键词堆砌</b>——实测 −8%，AI 读得懂语义</li>
+<li><b>伪造提及/水军评论</b>——官方点名无效且有反噬风险</li>
+<li><b>把所有引擎当一个引擎打</b>——引用重合率仅 ~11%，平台分开建策略</li>
+<li><b>用点击量当唯一北极星</b>——提及→引用→流量的漏斗以月计，看 SOV 爬坡而非周流量</li>
+<li><b>只改一次就撒手</b>——30 天不更新的页面被引用率掉到 1/3，新鲜度是持续动作</li>
+</ul>
+
+<h3 id="c6s3">6.3 独立站场景：产品页、评论与对比内容</h3>
+<h4>① 产品页：从"介绍"改成"可摘事实体"</h4>
+<p>AI 回答"买什么"时引用的是<b>事实密度</b>高的页面。产品页必备：规格参数表（材质/尺寸/认证编号）、与替代方案的诚实对比、真实客户评论原文（带场景的引语）、清晰的适用/不适用人群。这些恰好也是人类买家决策需要的——<b>GEO 与转化率优化在这里完全同向</b>。</p>
+<h4>② 评论与 UGC：被引用的暗线</h4>
+<p>"is X legit / X 值得买吗"类问题的答案常引用评论聚合面。经营 Trustpilot/独立站评论区的真实评论池，把高分评论原文放进产品页（结构化标记 Review），AI 综合口碑时才有据可引。</p>
+<h4>③ 对比与榜单：必争之地</h4>
+<p>自建站内的 "X vs Y"、"best X for Z" 页面吃掉约 1/3 的 AI 引用；同时争取进入第三方榜单。自建对比页的要点：诚实评价竞品（纯吹自家会被 AI 的多源比对识破并降权采信）、表格化、给出"适合谁买"的分层结论。</p>
+<div class="tip"><span class="lb">提醒</span>独立站最大的 GEO 优势是<b>细分与敏捷</b>：巨头站不可能为"敏感肌孕妇能用哪些睡眠眼罩"写深度页面，你可以。选 10 个巨头不做的细分问题做透，就是在无竞争的引用位上圈地。</div>
+
+<div id="ch8"></div>
+<h2 class="chapter"><span class="part-tag">实战篇</span>第八章 实战整合：HornTech GEO系列精华 <small>学习自 HornTech（horntech.co.nz）AI 搜索（GEO）专栏，2026年5月更新版</small></h2>
+
+<h3 id="c8s1">8.1 12个GEO实操技巧（Matt Diggity实证版）</h3>
+<div class="ex"><span class="lb">实例</span><b>先看一个著名实验</b>：SEO 圈 2024 年最有名的案例是 Matt Diggity 花了 6 个月用专门方式优化内容，让客户网站出现在 90 多个 AI 回答里，曝光量暴涨 <b>2300%</b>——其中有些页面在 Google <b>原本根本没有排名</b>，却在 AI 搜索里大放异彩。规律就一句话：<b>重点不是你有没有排名，而是 AI 有没有"引用"你。</b>背景数字：Google AI Overviews 已覆盖约 40% 的信息类搜索，ChatGPT 全球周活查询超过 10 亿次——"关键词排名还在，流量却在掉"，掉的就是被 AI 回答截走的部分。</div>
+<p>以下 12 个技巧经实测验证，是前三章"答案前置/证据化/环绕声"的逐条落地版：</p>
+<table class="t-txt">
+<tr><th>#</th><th>技巧</th><th>怎么做</th></tr>
+<tr><td>1</td><td><b>开门见山</b></td><td>用户问"热泵冬天能用吗？"你就先说"可以"，背景放后面——绕弯的段落 AI 直接跳过</td></tr>
+<tr><td>2</td><td><b>口语化</b></td><td>像跟朋友聊天一样写，不写产品说明书腔</td></tr>
+<tr><td>3</td><td><b>标题分层</b></td><td>H1 只有一个，H2 切大主题，H3 处理细节——AI 抓取高度依赖这套层级</td></tr>
+<tr><td>4</td><td><b>Answer Block</b></td><td>开头加要点摘要段，AI 优先读它来决定值不值得引用——2026 年仍是 GEO 核心写法</td></tr>
+<tr><td>5</td><td><b>写明"凭什么信你"</b></td><td>真实地址、团队与作者介绍、Google 商家、客户评论、案例数据——越像真实运转的企业越容易被采纳（E-E-A-T）</td></tr>
+<tr><td>6</td><td><b>疑问句标题</b></td><td>用用户真会问的问题当标题："2026 年还有XX补贴吗？"AI 对疑问句格式特别敏感</td></tr>
+<tr><td>7</td><td><b>有重点、有列表</b></td><td>"3 个优点""5 个建议""步骤 1 2 3"这种格式 AI 最爱抓取</td></tr>
+<tr><td>8</td><td><b>谈场景不谈产品</b></td><td>不说"功率多强"，说"适合早上赶时间的上班族，一键搞定早餐果汁"——AI 喜欢推荐理由和使用场景，反感硬广</td></tr>
+<tr><td>9</td><td><b>引用可信出处</b></td><td>统计局、政府官网、行业数据——带数字带来源的内容引用率显著更高（呼应 3.3 的 +28%）</td></tr>
+<tr><td>10</td><td><b>长度别太短</b></td><td>1000 字以上更保险；短文 AI 直接跳过。要么写透，要么聚焦一个问题写到极致</td></tr>
+<tr><td>11</td><td><b>内部链接</b></td><td>每篇至少链 2–3 篇相关内容——孤岛文章更难被引用，AI 会判断内容"是否有组织"</td></tr>
+<tr><td>12</td><td><b>像人写的</b></td><td>有语气、有观点、有比喻、有情绪——2026 年各平台开始大幅惩罚机器味重的内容，这条比以往任何时候都重要</td></tr>
+</table>
+<h3 id="c8s2">8.2 AI就绪8动作：从schema到小工具防御</h3>
+<p>这是 HornTech 为企业总结的"AI 就绪清单"，8 步一次到位，与本书 90 天计划（6.1）互为补充：</p>
+<table class="t-txt">
+<tr><th>#</th><th>动作</th><th>关键点</th></tr>
+<tr><td>1</td><td>让 AI 看得懂网站</td><td>heading 严格 H1→H2→H3；主 CTA 唯一明确；联系信息用纯文本不用图片（详见 8.3）</td></tr>
+<tr><td>2</td><td><b>Schema 标记</b></td><td>2026 权重榜：<code class="k">Organization</code>(带sameAs) + <code class="k">LocalBusiness</code>（完整NAP）、<code class="k">Article</code>（author/datePublished/<b>dateModified</b>）、<code class="k">Product+Offer+AggregateRating</code>、<code class="k">FAQPage</code>（<b>AI Overviews 引用率最高的格式</b>）、<code class="k">HowTo</code>。不会写 JSON-LD 就让 ChatGPT/Claude 生成，贴进 head</td></tr>
+<tr><td>3</td><td><b>长尾问句内容</b></td><td>2024 年追"登山鞋推荐"，2026 年用户问"适合 Routeburn Track 春末徒步的女款轻量登山鞋有哪些？"——问题越具体，AI 越能直接引用。找题工具：Answer Socrates、AlsoAsked、GSC 里<b>高曝光低点击</b>的查询（那正是 AI 概览的目标）</td></tr>
+<tr><td>4</td><td>全平台曝光</td><td>ChatGPT 搜索（Bing索引）、Perplexity、Brave、LinkedIn、Reddit（AI 训练数据权重高）、本地目录。一篇长文用 Repurpose.io / ContentStudio 自动改写成各平台格式——写好一篇，分发交给自动化</td></tr>
+<tr><td>5</td><td>性能达标</td><td>Core Web Vitals 2026：<b>LCP&lt;2.5s、INP&lt;200ms（已替代FID）、CLS&lt;0.1</b>，PageSpeed 红色项优先修</td></tr>
+<tr><td>6</td><td><b>立刻注册 Bing 站长平台</b></td><td><b>ChatGPT 搜索用的是 Bing 索引——不在 Bing 里就不在 ChatGPT 里。</b>15 分钟：验证站点→提交 sitemap→每次更新用 IndexNow 主动推送。这是最便宜的 GEO 投入</td></tr>
+<tr><td>7</td><td><b>做小工具，让 AI 复制不了你</b></td><td>纯信息页面 AI 直接答完用户就不用点你了；但<b>交互式工具无法在回答里复现</b>：计算器、报价估算器、产品配置器、合规清单。用 Bolt / Lovable / V0 一个下午搭出 demo 接进网站——这是 AI 时代"留住点击"的护城河</td></tr>
+<tr><td>8</td><td>月度监测不闭门造车</td><td>引用模式变化极快，2026年1月有效到5月可能失效。固定看：Google Search Central、SE Land、r/SEO、Profound/Otterly/Peec 报告、各 AI 版本更新日志</td></tr>
+</table>
+<div class="sum"><span class="lb">要点</span>第 7 条是整份清单里最反直觉也最长线的：<b>GEO 的尽头不是"被引用"，而是"值得被点"。</b>当答案免费送出后，只有 AI 给不了的东西（工具、互动、体验）能把人拉进你的网站。</div>
+<h3 id="c8s3">8.3 AI代理（Agent）时代：网站要"机器可操作"</h3>
+<div class="thm"><span class="lb">原理</span>2026 年的 AI 代理（ChatGPT Operator、Google Project Mariner、Claude Computer Use）已经能自动访问网页、识别按钮、填写表单、提交订单——用户"什么都不点"，信息与订单由 AI 代办。<b>网站的服务对象从"人 + 爬虫"变成了"人 + 爬虫 + 代理"</b>：代理看不懂你的网站，未来的代理流量就会绕过你。</div>
+<p>验证方法现成的：打开 ChatGPT 或 Claude，给它一个任务——"请到你的网站找到联系表单，告诉我里面有哪些字段。"它找不到入口、看不懂结构、提交失败，就说明网站对 AI 代理不友好。修复清单：</p>
+<ul class="chk">
+<li>每个页面只有一个明确的主 CTA——多个并列主按钮会让代理选错</li>
+<li>表单字段用规范的 HTML <code class="k">label/for</code> 关联，代理靠 label 认字段</li>
+<li>联系信息（电话、地址、邮箱）以纯文本呈现，不放图片里</li>
+<li>heading 层级严格 H1→H2→H3，不跳级</li>
+<li>重要内容直接写在 HTML 里，不放图片、视频或 JS 加载之后；图片加 alt、视频加字幕（多模态信息正被纳入参考）</li>
+<li>任何重要页面 3 次点击内可达</li>
+</ul>
+
+<h3 id="c8s4">8.4 追踪补充：领先指标与工具矩阵</h3>
+<p>在 5.1 三层指标之上，补一个关键的<b>时间差规律</b>与几张免费仪表：</p>
+<ul class="chk">
+<li><b>AI 引用领先实际访问 2–3 个月</b>：引用是先行指标，流量是滞后结果——别用当月流量否定当月 GEO 投入</li>
+<li><b>品牌词搜索量是中间指标</b>：AI 曝光后用户往往会延后去搜品牌名，GSC 品牌词曲线上涨通常先于 AI 引荐流量上涨</li>
+<li><b>GSC Impression vs GA4 Session 差额法</b>：GSC 展示在涨而 GA4 会话没跟上的差额，可能就是被 AI 回答"吃掉"但仍构成品牌曝光的部分</li>
+</ul>
+<table>
+<tr><th>工具</th><th>用途</th><th>成本</th></tr>
+<tr><td>Profound / Otterly / Peec AI</td><td>品牌在 ChatGPT、Perplexity、AI Overviews 中的提及/引用监测与基线审计</td><td>付费</td></tr>
+<tr><td>Ahrefs Brand Radar</td><td>AI 回答中你与竞对的品牌出现位置对比</td><td>付费</td></tr>
+<tr><td>GA4 referral 过滤</td><td>chatgpt.com、perplexity.ai、gemini.google.com、claude.ai 已是可识别引荐源</td><td>免费</td></tr>
+<tr><td>GSC 品牌词搜索量</td><td>AI 曝光的间接领先指标</td><td>免费</td></tr>
+<tr><td>Answer Socrates / AlsoAsked</td><td>真实用户问句挖掘（长尾问句选题）</td><td>免费</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>工具买不买不重要，<b>月度监测的节奏必须有</b>：AI 引用模式的失效速度快于任何传统渠道，一个季度不复测，你的 prompt 三计分表（A-2）就可能整体过期。把 8.2 第 8 条设为每月固定动作，与 5.1 的周检配合。</div>
+<div class="sum"><span class="lb">要点</span>本章信源：HornTech AI 搜索（GEO）专栏 8 篇（horntech.co.nz/zh/blog/category/geo-zh/），重点整合《AI 搜索来了，SEO 还够用吗？12 个 GEO 实操技巧》《2026 年，如何让你的内容出现在 ChatGPT 等 AI 搜索里》《谷歌 AI 搜索上线一年：8 个 AI 就绪动作》三篇。</div>
+<div id="ch9"></div>
+<h2 class="chapter"><span class="part-tag">打法库</span>第九章 打法库：六个照抄打法 + 每周傻瓜流程 <small>每个打法 = 适用场景 + 原理一句话 + 照抄步骤 + 验收标准</small></h2>
+<div class="tip"><span class="lb">提醒</span>使用规则：六选一起步（别全上），按你的阶段选——<b>新站选A或D（最省资源），有客户数据选C（最强），有开发资源选E（最长线）</b>。每个打法的prompt都可直接复制进ChatGPT/Claude用。</div>
+
+<h3 id="c9s1">打法A：对比榜单狙击</h3>
+<div class="def"><span class="lb">定义</span>约1/3的AI引用来自对比榜单文。此打法做两件事：<b>挤进已有的榜单</b>（吃别人的引用位）+ <b>自建榜单页</b>（自己的引用位）。</div>
+<h4>🍼 傻瓜步骤</h4>
+<ul class="chk">
+<li><b>Day 1</b>：跑一句prompt——<code class="k">请列出[你的品类]里最受欢迎的10个品牌，并说明推荐理由，来源是什么？</code>（ChatGPT+Perplexity各跑一次）。记下：哪些品牌被推了、哪些网站被引用了</li>
+<li><b>Day 2</b>：把被引用的榜单网站列成表（通常5–10个）。逐个找到它们的"联系我们/投稿"入口或作者邮箱</li>
+<li><b>Day 3–5</b>：给榜单作者发邮件，模板——<code class="k">我是[品牌]的创始人，看到你们的[榜单名]。我们刚完成了一份[品类]实测对比（含数据：XX、XX、XX），愿提供完整测试数据与免费样品供你们独立复核，看是否值得收录。</code>——核心是<b>用数据换收录，而不是空求收录</b></li>
+<li><b>Week 2</b>：自建榜单页，标题格式<code class="k">Best [品类] for [场景] (2026实测)</code>。诚实写竞品（各自优缺点+适合谁），你的产品放在"适合[你的差异化场景]"档位</li>
+<li><b>Week 3</b>：给榜单页加对比表格、"最后更新于"日期、FAQPage schema、3条内链</li>
+</ul>
+<div class="sum"><span class="lb">要点</span>验收标准：4–8周后重跑Day 1的prompt，<b>你的品牌出现在推荐或来源里=达标</b>。自建榜单页在GSC里有曝光=第二达标。</div>
+
+<h3 id="c9s2">打法B：社区口碑铺设（Reddit系）</h3>
+<div class="def"><span class="lb">定义</span>Perplexity近一半引用来自Reddit等社区，且社区内容是模型训练的"养分"。此打法在买家必经的讨论串里建立真实口碑——<b>参与，不是灌水</b>。</div>
+<h4>🍼 傻瓜步骤</h4>
+<ul class="chk">
+<li><b>Day 1</b>：在Google搜<code class="k">[品类名] reddit</code>和<code class="k">site:reddit.com [品类]</code>，把讨论量最高的10个帖子收藏。同时跑打法A Day 1的prompt，看AI引用里有没有Reddit帖</li>
+<li><b>Day 2–3</b>：注册一个真实感账号（历史回答过其他话题）。挑3个帖子，写<b>诚实对比型</b>回答——模板结构：<code class="k">我用过A、B和我们自己的产品C。A的优势是XX，但XX场景下不行；B适合XX；C是我们做的，强项在XX，但如果你需要XX那选A更对。</code>——<b>主动承认自己不适合的场景，可信度最高</b></li>
+<li><b>每周</b>：固定回2个新帖子，10分钟以内。只在有真实讨论的地方出现，不发链接（除非版规允许且内容确实相关）</li>
+<li><b>同步</b>：把站内长文的核心观点改写成知乎/Quora回答、LinkedIn帖——同一份内容，四处复用</li>
+</ul>
+<div class="sum"><span class="lb">要点</span>验收标准：1–2个月后搜<code class="k">site:reddit.com [品牌名]</code>有第三方讨论；跑品类prompt看回答里是否出现你。红线条：<b>纯吹自家=被社区和AI双重识破</b>，永远写"承认短板"的对比。
+<h3 id="c9s3">打法C：原创小数据报告</h3>
+<div class="def"><span class="lb">定义</span>原创数据内容被引用率约为普通内容4倍，且别人只能引用"第一个"。你不需要大学研究所——<b>几百个样本的小数据就够</b>，AI引用看重的是"独家"而非"巨大"。</div>
+<h4>🍼 傻瓜步骤</h4>
+<ul class="chk">
+<li><b>Day 1</b>：选一个"只有你能回答"的问题——你有别人没有的数据源：订单数据、退货原因、客服高频问题、复购行为。例：<code class="k">2026年[品类]消费者最在意的5个因素（基于我们3000笔订单分析）</code></li>
+<li><b>Day 2–3</b>：用ChatGPT帮你从数据里挖结论——<code class="k">这是我们的数据（粘贴）。帮我找出3个反直觉的发现、5个可以用一句话引用的统计点，每个配一句"这意味着什么"。</code></li>
+<li><b>Day 4–5</b>：写成报告页：5–8个统计点、每点一张图表、开头一段 executive summary（答案块）。加一句可直接被引用的话——<code class="k">据[品牌]2026年度调研，XX%的用户认为……</code>（这就是AI会原样搬运的句式）</li>
+<li><b>Day 6–7</b>：把报告发给打法A里联系过的榜单作者和行业媒体（"独家数据"是他们最爱的话头）；同步发一版精简到LinkedIn/社区</li>
+<li><b>以后每年</b>：更新一次，标题年份+1。老报告的引用位就是你的复利资产</li>
+</ul>
+<div class="sum"><span class="lb">要点</span>验收标准：90天内搜<code class="k">"[你的报告结论]"</code>出现第三方转引，或跑品类prompt时AI说出你的统计点=大成功。</div>
+
+<h3 id="c9s4">打法D：FAQ问句矩阵</h3>
+<div class="def"><span class="lb">定义</span>FAQPage是AI Overviews引用率最高的格式。此打法把"买家问过的每个问题"变成一页结构化答案——量取胜，因为每个问句就是一个独立的AI引用入口。</div>
+<h4>🍼 傻瓜步骤</h4>
+<ul class="chk">
+<li><b>Day 1</b>：凑50个真问题，三个来源：①客服/销售聊天记录 ②GSC高曝光低点击查询 ③直接问AI——<code class="k">我在卖[产品]。列出买家购买前会问AI的30个问题，分认知/对比/购买三类。</code></li>
+<li><b>Day 2</b>：把50问分成10组（按主题），每组将来做成一个"问题集群页"或分散进相关产品页</li>
+<li><b>Day 3–10</b>：每天写5问的答案。每题格式固定：<b>第一句直接回答（能独立成立）→ 第二句给数据或细节 → 一条内链</b>。让AI代写初稿再人工改写加经验细节（省时间但别直接粘贴——8.1技巧12）</li>
+<li><b>Day 11</b>：全部套FAQPage schema（让AI生成JSON-LD），上线</li>
+<li><b>每周</b>：客服又遇到新问题就加一题。这本"问答账本"永远滚下去</li>
+</ul>
+<div class="sum"><span class="lb">要点</span>验收标准：8–12周后GSC里这些问句的曝光出现（先曝光后引用后流量）；某天发现AI回答买家提问时说了和你FAQ一样的话=复利开始。
+<h3 id="c9s5">打法E：小工具护城河</h3>
+<div class="def"><span class="lb">定义</span>纯信息AI能直接答完，用户就不用点你了；但<b>交互式工具无法在回答里复现</b>——AI只能告诉用户"去用XX计算器"，这是唯一让AI主动给你送流量的形态。</div>
+<h4>🍼 傻瓜步骤</h4>
+<ul class="chk">
+<li><b>Day 1</b>：问自己一个问题：<code class="k">我的买家在下单前会算什么、配什么、查什么？</code>（选品计算器/尺寸配置器/用量估算/合规清单）。跑一句prompt验证——<code class="k">[品类]买家通常需要什么工具或计算？</code></li>
+<li><b>Day 2–3</b>：用 Bolt / Lovable / V0 / ChatGPT Canvas 搭demo，prompt模板——<code class="k">帮我做一个嵌入网页的[工具名]：输入[字段A、B、C]，输出[结果]，风格简洁，纯前端实现。</code></li>
+<li><b>Day 4–5</b>：接进网站，配一个承载页：标题<code class="k">[品类]免费计算器/配置器</code>，页面上方一句话说明+工具本体+下方"怎么算的"文字解释（这段是给AI引用的）</li>
+<li><b>Day 6–7</b>：把工具提交到打法A联系过的榜单作者、行业社区；在相关FAQ答案里内链它</li>
+<li><b>持续</b>：每季度加一个小工具。三个工具就是一个"工具矩阵"，互相内链</li>
+</ul>
+<div class="sum"><span class="lb">要点</span>验收标准：GSC里"calculator/estimator"类词出现曝光；AI回答买家问题时<b>推荐了你的工具名字</b>——这是最高级的引用，它等于AI替你导流。</div>
+
+<h3 id="c9s6">打法F：品牌一致性与防御</h3>
+<div class="def"><span class="lb">定义</span>AI描述你的品牌时，素材来自全网。如果各平台名称、描述、价格口径不一致，AI会困惑、降权甚至说错——此打法保证"AI眼里的你"和"真实的你"一致，并占住品牌词回答。</div>
+<h4>🍼 �傻瓜步骤</h4>
+<ul class="chk">
+<li><b>Day 1</b>：跑三句防御性prompt（ChatGPT/Perplexity各一次）——<code class="k">[品牌名]是谁？</code> / <code class="k">[品牌名]的产品怎么样，有什么评价？</code> / <code class="k">[品牌名]和[竞品]哪个好？</code>。记录AI说错的每一处</li>
+<li><b>Day 2</b>：写一份"标准口径卡"（一页纸）：品牌一句话定位、成立时间、产品线、差异化、权威数据点——以后所有平台介绍都用这一份改写</li>
+<li><b>Day 3–5</b>：统一全网口径：官网About、Google商家、社媒简介、目录页、Trustpilot——名称拼写、slogan、产品描述全部一致（ Organization schema 的 sameAs 把这些串起来）</li>
+<li><b>Day 6–7</b>：修正错误描述的源头——AI说错了哪家信息，就去那个平台更正（目录、评测站、维基类）</li>
+<li><b>每月</b>：重跑三句prompt。出现负面或错误描述，溯源处理</li>
+</ul>
+<div class="sum"><span class="lb">要点</span>验收标准：三句prompt的回答100%准确且无竞品占位。此打法是其他打法的地基——<b>品牌信息混乱时，打法A–E积累的引用都会被稀释</b>。</div>
+<h3 id="c9s7">9.7 每周傻瓜流程：30分钟固定动作</h3>
+<div class="def"><span class="lb">定义</span>打完上面的仗，日常维护就缩成一个每周30分钟的固定循环。定好日历提醒，到点照做，不要发挥。</div>
+<h4>🍼 每周一早上，四个动作</h4>
+<ul class="chk">
+<li><b>① 跑Prompt（10分钟）</b>：打开你的prompt追踪表（A-2），挑5条最重要的prompt，在ChatGPT和Perplexity各跑一遍。记录：提及？引用？推荐？谁出现了？AI说错什么了？</li>
+<li><b>② 看仪表（5分钟）</b>：GA4 AI引荐会话和GSC品牌词搜索量——只看趋势箭头，别深挖（月度才复盘）</li>
+<li><b>③ 更新一处（10分钟）</b>：挑一个页面做一件小事：加一条新客户引语、更新一个数据、补一题FAQ、刷新"最后更新于"日期。小步快跑，保持新鲜度（30天更新=引用率3.2倍）</li>
+<li><b>④ 挑一个打法推进一格（5分钟）</b>：看一眼你选中的打法（A–F），把它的下一步动作写进本周待办——每个打法都是"周末可推进一格"的清单</li>
+</ul>
+<div class="sum"><span class="lb">要点</span>GEO没有冲刺，只有节拍。<b>每周30分钟 × 连续一个季度 &gt; 一次性烧一周的所有打法</b>——引用是复利，节拍是利息率。</div>
+<div id="ch7"></div>
+<h2 class="chapter">📎 附录</h2>
+
+<h3 id="a1">A-1 robots.txt 模板（放行搜索、按需管控训练）</h3>
+<pre class="bot"># ===== 搜索/回答类爬虫：放行 =====
+User-agent: OAI-SearchBot          # ChatGPT 搜索
+Allow: /
+
+User-agent: ChatGPT-User           # ChatGPT 用户实时浏览
+Allow: /
+
+User-agent: PerplexityBot          # Perplexity 索引
+Allow: /
+
+User-agent: Perplexity-User        # Perplexity 实时抓取
+Allow: /
+
+User-agent: ClaudeBot              # Claude 爬取
+Allow: /
+
+User-agent: Claude-SearchBot       # Claude 搜索
+Allow: /
+
+User-agent: Claude-User            # Claude 用户实时浏览
+Allow: /
+
+User-agent: Google-Extended        # 按需：放行=参与Gemini训练数据
+Allow: /
+
+# ===== 训练类爬虫：按内容策略自行决定 =====
+User-agent: GPTBot
+Disallow: /
+
+# ===== 全体兜底 =====
+User-agent: *
+Disallow: /checkout/
+Disallow: /cart/
+Disallow: /account/
+
+Sitemap: https://你的域名/sitemap.xml</pre>
+<div class="tip"><span class="lb">提醒</span>改完 robots.txt 后，用各引擎后台/日志验证抓取行为真的发生了；CDN 层（Cloudflare 等）的机器人拦截规则另行确认放行。</div>
+
+<h3 id="a2">A-2 Prompt追踪表模板</h3>
+<table class="t-txt">
+<tr><th>Prompt</th><th>类别</th><th>引擎</th><th>日期</th><th>提及?</th><th>引用?</th><th>被引URL</th><th>推荐?</th><th>竞品出现</th><th>被引的第三方站</th></tr>
+<tr><td>best silicone baking mats</td><td>对比</td><td>ChatGPT</td><td>12-07</td><td>否</td><td>否</td><td>—</td><td>否</td><td>A、B</td><td>评测站X、Reddit</td></tr>
+<tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p>使用法：每 1–2 周全量跑一轮，每行打满三计分；"被引的第三方站"列累积两个月后，就是你的环绕声铺设路线图（3.4）。</p>
+
+<h3 id="a3">A-3 高频问题快答</h3>
+<p><b>Q：有了 GEO 还要做 SEO 吗？</b><br>A：必须做。Google 阵营的 AI 露出以核心排名为门槛，实时检索型也大量参考传统索引信号。GEO 是 SEO 上的增量层，不是替代品。</p>
+<p><b>Q：llms.txt 到底要不要加？</b><br>A：加，30 分钟成本。但 Google 明说不使用它——它是针对部分助手的低成本补充，不是策略本体。</p>
+<p><b>Q：AI 流量会取代 Google 流量吗？</b><br>A：此消彼长但不会清零。AI 回答里的引用本身带点击（被引用时点击约翻倍），且 AI 渠道用户带着预 formed 的意向而来，转化质量高。正确姿势是全渠道视角下重配投入。</p>
+<p><b>Q：多久能看到效果？</b><br>A：技术修复立竿见影（爬虫当周就能读到你）；内容改造的引用变化以 2–6 周计；SOV 明显爬坡通常需要 2–3 个月的持续投入。</p>
+<p><b>Q：品牌没被任何引擎提到，第一步做什么？</b><br>A：先跑基线找到"谁被引用"——你的机会通常不在自家页面，而在<b>竞品被引用所依赖的那些第三方站点</b>。从这里开始铺环绕声，同时把自家 Top 页面按 4.3 清单改造。</p>
+
+<h3 id="a4">A-4 傻瓜式模板包：可复制的Prompt与页面骨架</h3>
+<p>六个模板，覆盖"选题→写页→检查"全流程。方括号【】里的替换成你自己的内容，其余照抄。</p>
+
+<h4>🍼 模板1：选题prompt（让AI替你出题）</h4>
+<pre class="bot">我在卖【产品/品类】，目标客户是【人群】，主要市场是【国家】。
+请完成两件事：
+1. 列出买家在购买前会问AI的30个问题，分成三类：
+   认知类（是什么/为什么）、对比类（X vs Y / best X for Y）、
+   购买类（where to buy / 价格 / 售后）。
+2. 从中挑出5个"大品牌不会写、但我能答得最好"的细分问题，
+   并说明为什么它们是机会。</pre>
+
+<h4>🍼 模板2：答案块骨架（任何页面开头都能套）</h4>
+<pre class="bot">【问题式标题，如：什么样的X适合Y？】
+第一句：直接回答（是/否/选什么），不带任何铺垫。
+第二句：给一个数字或事实支撑（认证、数据、年限）。
+第三句：一句话例外提醒（"但如果你是XX场景，选…更合适"）。
+之后才展开细节、列表、表格。</pre>
+
+<h4>🍼 模板3：对比表格骨架（引用大户格式）</h4>
+<pre class="bot">| 维度        | 我们【品牌】 | 竞品A   | 竞品B   |
+| 核心优势    | （具体数字） | （客观） | （客观） |
+| 不适合谁    | （诚实写！） | ...     | ...     |
+| 价格        | （明码）     | ...     | ...     |
+| 适合谁      | 【你的场景】 | ...     | ...     |
+表格下方必写："如果你需要XX，选A更合适"——
+主动承认短板的对比页，才是AI敢引用的对比页。</pre>
+
+<h4>🍼 模板4：改写prompt（把旧SEO页升级成可引用页）</h4>
+<pre class="bot">这是一篇我网站上的旧文章（粘贴全文）。请按以下规则改写：
+1. 开头60字内直接给出核心答案；
+2. 每个H2下前两句直接作答，再展开；
+3. 把所有形容词改成可验证的数字或事实（缺数据的位置
+   用【待补充：XX数据】标出，不要编造）；
+4. 结尾加5个买家真实会问的FAQ；
+5. 保持像人说话的语气，删掉所有营销腔。</pre>
+
+<h4>🍼 模板5：外联邮件（争取进榜单/媒体）</h4>
+<pre class="bot">主题：为你们的【榜单名】补充一份实测数据
+
+您好，我是【品牌】的【身份】。看到你们的【榜单文标题】，
+写得非常实在。
+
+我们刚完成了一份【品类】对比测试（样本量/周期/方法一句话），
+其中【1-2个最反直觉的发现】可能对您的读者有价值。
+
+完整数据可免费提供，也欢迎您独立复核。
+如果内容合适，希望考虑收录。
+
+【署名+联系方式】</pre>
+
+<h4>🍼 模板6：AI代理友好自查prompt</h4>
+<pre class="bot">请访问【你的域名】并完成以下检查，逐项报告：
+1. 你能找到网站是卖什么的吗？用一句话说明。
+2. 你能找到联系表单吗？列出它的字段。
+3. 联系电话/地址是纯文本还是藏在图片里？
+4. 标题层级是否规范（有无跳级）？
+5. 你认为这个页面的主CTA是什么？</pre>
+<div class="tip"><span class="lb">提醒</span>模板1和6今天就跑一次，它们的输出直接喂给打法A–F。模板2和3是所有新页面的默认骨架——<b>不需要灵感，只需要替换方括号</b>。</div>
+
+<div class="foot">独立站GEO 完整教程 · 认识 / 原理 / 基础 / 实操 / 测量 / 操盘 / 附录 —— 配合《独立站SEO从0到1学习手册》《Shopify独立站运营从0到1学习手册》食用更佳</div>
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+(function(){
+var pg=document.getElementById('progress');
+var top=document.getElementById('top');
+var links=[].slice.call(document.querySelectorAll('#toc a'));
+var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+function onScroll(){
+var h=document.documentElement;
+var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+pg.style.width=(p*100).toFixed(2)+'%';
+top.classList.toggle('show',h.scrollTop>600);
+var cur='',pos=h.scrollTop+120;
+for(var i=0;i<ids.length;i++){
+var el=document.getElementById(ids[i]);
+if(el&&el.offsetTop<=pos)cur=ids[i];
+}
+links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur);});
+}
+document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+var toc=document.getElementById('toc');
+var tt=toc.querySelector('.tt');
+tt.addEventListener('click',function(){if(window.innerWidth<=960)toc.classList.toggle('open');});
+links.forEach(function(a){a.addEventListener('click',function(){if(window.innerWidth<=960)toc.classList.remove('open');});});
+})();
+</script>
+</body>
+</html>

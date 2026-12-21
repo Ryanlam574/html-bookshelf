@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广告预算玩法全解析 · 学习报告</title>
+<style>
+  :root{--ink:#1f2933;--muted:#6b7688;--line:#e4e8ef;--bg:#f5f7fa;--card:#fff;
+    --accent:#1d4ed8;--accent-soft:#eef2ff;--warn-bg:#fff7ed;--warn:#ea580c;--case-bg:#f0fdf4;--green:#067a55;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px;}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 24px 80px;}
+  header.hero{background:linear-gradient(135deg,#1e3a8a,#1d4ed8 60%,#3b82f6);
+    color:#fff;border-radius:16px;padding:36px 40px;margin-bottom:26px;}
+  header.hero h1{margin:0 0 10px;font-size:28px;}
+  header.hero p{margin:4px 0;opacity:.92;font-size:14.5px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:28px 32px;margin-bottom:24px;}
+  h2{font-size:21px;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);color:#1e3a8a;}
+  h3{font-size:16.5px;margin:22px 0 10px;color:#1d4ed8;
+    padding:7px 14px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+  th{background:#eff6ff;color:#1e3a8a;text-align:left;}
+  th,td{border:1px solid var(--line);padding:8px 12px;vertical-align:top;}
+  tr:nth-child(even) td{background:#fbfdff;}
+  .note{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:12px 16px;margin:10px 0;}
+  .formula{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 16px;margin:10px 0;
+    font-size:15px;}
+  .warn{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;
+    padding:10px 16px;margin:10px 0;font-size:14.5px;}
+  .warn::before{content:"要点";display:inline-block;font-size:12px;color:#fff;background:var(--warn);
+    border-radius:4px;padding:1px 8px;margin-right:8px;vertical-align:middle;}
+  .case{background:var(--case-bg);border-left:4px solid var(--green);border-radius:0 10px 10px 0;
+    padding:10px 16px;margin:10px 0;font-size:14.5px;}
+  .case::before{content:"案例/数据";display:inline-block;font-size:12px;color:#fff;background:var(--green);
+    border-radius:4px;padding:1px 8px;margin-right:8px;vertical-align:middle;}
+  code{background:#eef2f7;border-radius:4px;padding:1px 6px;font-size:13.5px;}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>💰 广告预算玩法全解析 · 学习报告</h1>
+  <p>来源：《广告预算玩法全解析(2).docx》+ Web Search 补充（亚马逊广告官方指南 / 雨果网 / 领星ERP）· 整理日期 2026-12-01</p>
+  <p>主线：预算机制 → 量化公式 → 旺季动态调整 → 预算状态诊断 → 官方工具与进阶案例</p>
+</header>
+
+<a href="#s7" style="display:none;"></a>
+<nav style="margin-bottom:26px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14px;">
+  📑 <a href="#s1">预算机制</a> ｜ <a href="#s2">量化公式</a> ｜ <a href="#s3">旺季调整</a> ｜ <a href="#s4">状态诊断</a> ｜ <a href="#s5">QA</a> ｜ <a href="#s6">官方工具</a> ｜ <a href="#s8">八、补充：TACoS 预算法与进阶思路</a>
+</nav>
+<section id="s1">
+  <h2>一、预算思维与运行机制（原文核心）</h2>
+  <h3>1. 反"平均主义"预算观</h3>
+  <p>原文开篇点题：<strong>平均主义的花费，本质是懒惰的表现</strong>。例如拥有 $1200 的月预算，却每天只花 $40——这是最不费脑的方式，即使结果不好也还能拿"预算只有 40 美元"当借口。预算应该根据效果动态流动，而不是机械均摊。</p>
+  <h3>2. 每日预算的真实运行逻辑</h3>
+  <table>
+    <tr><th>机制</th><th>规则</th><th>示例</th></tr>
+    <tr><td>自然月平均</td><td>预算不是每天严格执行，而是<strong>按自然月平均</strong>运行</td><td>设 $150/天：今天花 $130，明天最多可花 $170，两天合计 $300 仍符合日均</td></tr>
+    <tr><td>月中改预算（加）</td><td>加预算当天按<strong>最高值</strong>生效</td><td>$30 → $70，当天按 $70 计算</td></tr>
+    <tr><td>月中改预算（减）</td><td>已花费照付；当天剩余额度按新预算封顶</td><td>已花 $100 时改 $80 → 当天付 $100；已花 $60 时改 $80 → 当天最多 $80</td></tr>
+    <tr><td>月度封顶公式</td><td>当月最高支出 = 已花费 + 新日预算 × 剩余天数</td><td>20 日已花 $1000，日预算改 $20 → 当月最多 $1000 + $20×11 = $1220</td></tr>
+  </table>
+  <div class="warn">单日实际花费最高可达日均预算的约 2 倍（自然月平均机制），且后台"平均每日预算增长"设置默认允许再上浮 25%——排查超支时先看这两处，别误以为预算被乱扣。</div>
+  <h3>3. 预算的上位逻辑</h3>
+  <p>广告本质是<strong>流量工具</strong>，作用是让买家看到 Listing，转化要看页面综合竞争力。链条是：<strong>运营目标 → 广告目标 → 广告订单 → 分配到活动/词 → 预算分配</strong>。策略必须服务于战略，预算只是这条链末端的执行结果。</p>
+</section>
+
+<section id="s2">
+  <h2>二、预算量化公式（可直接套用）</h2>
+  <div class="formula">
+    <strong>① 获客成本</strong>：CPA = CPC ÷ 转化率<br>
+    例：转化率 12%、CPC $1.2 → 8.3 次点击出一单，CPA = $10<br><br>
+    <strong>② 活动预算（转化率法）</strong>：预算 = 2 × CPA<br>
+    例：CPA $10 → 日预算 $20<br><br>
+    <strong>③ 目标订单法</strong>：预算 = 1 ÷ 转化率 × CPC × 目标订单数 ×（1 + 20%~50% 浮动）<br>
+    例：要求某词出 8 单、转化率 15%、CPC $1.8 → 1/15% × 1.8 × 8 = <strong>$96</strong>，再上浮 20–50% 因点击是波动的<br><br>
+    <strong>④ 新品预算底线</strong>：至少满足 <strong>4 倍</strong>理论转化点击次数<br><br>
+    <strong>⑤ 广告类型配比</strong>：SP : SB(SBV) : SD = <strong>6 : 3 : 1</strong>（提升排名 SP 仍是核心；预算有限按销售额占比分配）
+  </div>
+  <ul>
+    <li>加预算的幅度建议：每次 <strong>25%–35%</strong>，运营调整应动态进行，以实际测试结果为准</li>
+    <li>预算有限的极端情况（日预算 $15、CPA $12）：不建议同时推多词，<strong>集中预算推一个词</strong>以提升排名（除非是多词测试需求）</li>
+    <li>多变体产品：<strong>不要平均分配</strong>预算，重点投给主推核心 ASIN</li>
+  </ul>
+</section>
+
+<section id="s3">
+  <h2>三、旺季（会员日）预算动态调整五步法</h2>
+  <table>
+    <tr><th>#</th><th>动作</th><th>细节</th></tr>
+    <tr><td>1</td><td>前期搭稳框架</td><td>会员日前搭好广告框架并保持稳定，避免频繁调整影响效果</td></tr>
+    <tr><td>2</td><td>不盲目提 Bid</td><td>用 <code>ACOS = CPC / CR / 客单价</code> 计算：高客单价产品转化率有上限，提价可能成本增加而收益有限</td></tr>
+    <tr><td>3</td><td>低预算起步 + 动态加</td><td>开始设 $5–10 低预算观察流量；预算快速烧完说明流量在涨，按满足 CPA 的比例逐步加预算</td></tr>
+    <tr><td>4</td><td>看花费速度调出价</td><td>同为 $20 预算：A 词 10 分钟烧完、B 词 30 分钟烧完 → 适当降低 A 词出价，拉长预算使用时间，转化差别不大</td></tr>
+    <tr><td>5</td><td>新增大促专属广告</td><td>自动 + 类目 + 大词广泛，用"提高和降低"策略、较低出价接流量，不动主推框架；部分广告转"动态竞价"让系统调价提 ROI</td></tr>
+  </table>
+  <p><strong>SD 再营销配合</strong>：会员日前用 SD 对浏览未下单人群定向；回溯期按品牌分析的搜索词表现和加购率选 7/14/30 天，<strong>避免 90 天过长回溯期导致人群不精准</strong>。</p>
+  <div class="note">💡 原文方法论总结：核心目标是动态调整预算让广告高效利用流量、控制成本、提高 ROI。关键是<strong>根据预算花费速度和转化效果灵活调整</strong>，避免盲目加预算或加出价。原文强调：每个人目标不同，没有万能模板，给的是思考逻辑 + 自身情况量化。</div>
+</section>
+
+<section id="s4">
+  <h2>四、预算状态诊断矩阵（全文最实用的部分）</h2>
+  <h3>1. 合理预算是诊断的前提</h3>
+  <p>设 $2 必然秒超支，设 $2000 永远"正常"——先按第二节的公式定出合理预算，再看状态才有意义。</p>
+
+  <h3>2. 状态 A：用不完预算</h3>
+  <p>先查预算设置是否合理，再拆解因子：<strong>花费 = 曝光 × 点击率 × CPC</strong>，针对具体因子优化。无曝光排查清单（8 项）：</p>
+  <ol>
+    <li>多建几个广告活动测试：是某类广告做不了，还是整个产品做不了</li>
+    <li>是否被归为成人用品等禁投类目，或被竞品加敏感词限制（开 case 问客服，<strong>其他站点一并排查</strong>）</li>
+    <li>是否持有购物车（多账号/跟卖场景下，确保有购物车的链接在投广告）</li>
+    <li>链接是否异常、降权、丢权重（新品更需注意）</li>
+    <li><strong>是否用了动态竞价</strong>——新品优先固定竞价：浮动竞价最低可把出价降到 $0.02，导致几乎无曝光</li>
+    <li>关键词流量是否太低、竞争如何——可提高 50–100% 竞价测试</li>
+    <li>投放 SKU 是否报错——先解决报错</li>
+    <li>类目、节点、product type 是否被更改（前后台显示不一定准，开 case 确认系统内部值）</li>
+  </ol>
+  <p><strong>低曝光</strong>（12 项）核心几条：链接近期订单大降致权重下降；广告位太靠后（用核心邮编 + 谷歌无痕一天多次检查）；<strong>竞价分层现象</strong>——$0.5–0.8 区间每 +$0.05 曝光约 +1 万，$0.8–1.2 区间每 +$0.05 曝光约 +3 万，$1.2+ 后流量变化不大（到达上限）；大词竞争太大可先拓流量（大词 Broad 中低竞价 + 自动紧密/同类）；新品先打中等流量以上关键词，小词难撬动流量；大量否定会压缩流量；用 <code>ASIN+关键词</code> 前台反查收录情况。</p>
+
+  <h3>3. 状态 B：超出预算（按表现 × 活跃时间分四种）</h3>
+  <table>
+    <tr><th>情况</th><th>诊断</th><th>策略</th></tr>
+    <tr><td>① 超预算 + 表现好</td><td>预算限制了放量</td><td>增加预算；或提竞价拿更多曝光；或把特定词单独投放（建议 SKAG）</td></tr>
+    <tr><td>② 超预算 + 表现差</td><td>流量质量或出价有问题</td><td>降出价 / 否定关键词 / 暂停活动 / 换策略 / 剔除表现差的子体和词</td></tr>
+    <tr><td>③ 超预算 + 活跃时间长（如 85%，接近跑满一天）</td><td>预算合理但略紧</td><td>保持现状；或加预算让广告 24 小时运行；或降出价拉长时间（注意会影响广告位）</td></tr>
+    <tr><td>④ 超预算 + 活跃时间短（如 45%，中午就烧完）</td><td>出价偏高或流量峰值集中</td><td>降出价；<strong>降出价 + 加预算</strong>组合（避免一次性大幅调单一因素）；分时竞价；把部分词单独投放</td></tr>
+  </table>
+  <div class="warn">单独投放关键词时，某个词突然表现不佳是广告环境变化所致——把表现一般的词单独拿出来管，<strong>不要干预表现好的词的广告环境</strong>，预算自然得到合理分配。</div>
+
+  <h3>4. 提前预知预算快慢的技巧</h3>
+  <p>同等时间点对比前一天同时段曝光：今天 9:00 曝光 3 万 vs 昨天 9:00 曝光 7 万 → 今天流量不足，可考虑提高出价。超支的影响因素 = CPC × 点击量（曝光和点击率干预的是点击）。</p>
+</section>
+
+<section id="s5">
+  <h2>五、QA 精华（原文 13 问精选）</h2>
+  <table>
+    <tr><th>问题</th><th>回答要点</th></tr>
+    <tr><td>分时预算有必要吗？</td><td>曝光逻辑上 24 小时在线最好；但低峰时段有点击不出单时，分时预算能提高预算利用率（分时竞价也行，只是调整麻烦）</td></tr>
+    <tr><td>新品预算设多少？</td><td>至少满足 <strong>4 倍</strong>理论转化点击次数</td></tr>
+    <tr><td>能直接设 $10000 预算吗？</td><td>可以但不建议——曾有案例：设大预算后大幅灌入流量导致超出预算</td></tr>
+    <tr><td>没调整过，昨天预算很快用完、今天却用不完？</td><td>可能是动态竞价导致（链接不稳定时更明显）；固定竞价则查市场波动、关键词曝光点击等变量</td></tr>
+    <tr><td>多变体预算怎么设？</td><td>不要平均分配，重点投主推核心 ASIN</td></tr>
+    <tr><td>设 $100 却花了 $200？</td><td>查"平均每日预算增长"设置——可改为只增加 25%</td></tr>
+    <tr><td>建议用"每日预算上限"功能吗？</td><td>不太建议——有些组消耗快，会影响其他活动的投放</td></tr>
+    <tr><td>什么时候可降预算提利润？</td><td><strong>产品快断货时</strong>。降预算不只是提利润，更是测试降低广告依赖后订单是否大幅受影响——影响不大则后期降广告占比有参考意义。执行前提：自然关键词排名稳定（大词首页中部以上 + 有推荐流量）</td></tr>
+    <tr><td>加预算每次加多少？</td><td>25%–35%；以实际测试结果动态调整</td></tr>
+    <tr><td>什么情况加/减预算？</td><td>逻辑很简单：<strong>把更多流量和机会分配给效益好的活动</strong>，减少表现差的投入。如大促期转化率上升 → 加预算 → 更多订单</td></tr>
+  </table>
+</section>
+
+<section id="s6">
+  <h2>六、Web Search 补充：官方工具与进阶案例</h2>
+
+  <h3>1. "平均预算内活跃时间 >75%" 是官方黄金线</h3>
+  <div class="case">亚马逊官方研究：预算内活跃时间超过 75%（约 18 小时/天）的广告活动，ROAS 平均比低于 75% 的活动<strong>高出 21.8%</strong>。优化顺序：优先选择"ACOS 低但活跃时间短"的活动做预算优化，配合效果型预算规则。</div>
+  <p>工具入口：广告后台<strong>预算页面（测试版）</strong>——提供"平均预算内活跃时间 / 预计错失的销量 / 预计错过的展示量 / 建议预算"四项数据，官方建议至少每 2 周查看一次。</p>
+
+  <h3>2. 预算规则（Budget Rules）：时间表 + 效果型可叠加</h3>
+  <table>
+    <tr><th>类型</th><th>机制</th><th>示例</th></tr>
+    <tr><td>基于时间表</td><td>按日期范围/星期/（2023.11 起美国等站点支持）<strong>每天各时段</strong>自动加预算</td><td>"黑五当天预算 +100%"；"11 月每日 +30%"</td></tr>
+    <tr><td>基于效果</td><td>达到 ROAS/CTR/CVR 阈值时自动加预算</td><td>"ROAS ≥ 5 时预算自动 +20%"</td></tr>
+  </table>
+  <div class="case">官方叠加机制实例：某活动设了 4 条规则（ROAS>3 加 20%、ROAS>5 加 10%、11/1–20 每日 +30%、12/1–5 每日 +20%）——若 12 月某天 ROAS=6，预算合计自动上浮 <strong>80%</strong>。旺季前可复制这套"时间表打底 + 效果兜底"的组合。</div>
+
+  <h3>3. 官方预算四象限（与原文状态矩阵互为印证）</h3>
+  <table>
+    <tr><th>状态</th><th>官方建议</th></tr>
+    <tr><td>花光预算 + 有转化</td><td>加预算；从效果差的活动中调配预算；设效果型预算规则</td></tr>
+    <tr><td>花光预算 + 无转化</td><td>优化竞价/投放/详情页；无效则减预算调给效果好的活动</td></tr>
+    <tr><td>没花完 + 有转化</td><td>保持预算不变，密切关注是否即将超支</td></tr>
+    <tr><td>没花完 + 无转化</td><td>优化无效则减预算，重新分配给高效活动</td></tr>
+  </table>
+  <p>原文的"表现 × 活跃时间"四分法比官方四象限多了<strong>活跃时间维度</strong>（85% vs 45% 的处理完全不同），两者结合使用更精细。</p>
+
+  <h3>4. 旺季预算计划的两种算法（雨果网）</h3>
+  <ul>
+    <li><strong>自上而下（利润百分比法）</strong>：广告支出占年销售额 5%、年销售目标 $100 万 → 广告预算 $5 万</li>
+    <li><strong>自下而上（目标 ROAS 法）</strong>：产品预期销售额 $10000、目标 ROAS 3 → 该产品广告预算 $3333</li>
+    <li>旺季节奏：旺季前"小步慢走"，当天转化好时预算拉满至 <strong>1.5–2 倍</strong>；ACOS 低于 20% 的活动可用预算规则再 +30%；老品加预算要递增不一步到位</li>
+    <li>旺季竞价参考：主推词设建议竞价 1.5 倍 + 动态提降 + 位置溢价 300%–500%；预算有限可用"海王打法"——大词 + 极低竞价（$0.02–0.3）+ 提降策略（与捡漏打法同源）</li>
+  </ul>
+
+  <h3>5. 分时预算的时段参考（领星 ERP 方法论）</h3>
+  <table>
+    <tr><th>时段（站点本地时间）</th><th>定位</th><th>预算策略</th></tr>
+    <tr><td>7–20 点</td><td>高峰期</td><td>大幅提高预算</td></tr>
+    <tr><td>20–22 点</td><td>衰退期</td><td>逐步下调</td></tr>
+    <tr><td>22–4 点</td><td>低谷期</td><td>低预算</td></tr>
+    <tr><td>4–7 点</td><td>提升期</td><td>逐步提高</td></tr>
+  </table>
+  <p>目标：把预算集中到流量高峰期，让活跃时间达到 75%（18 小时）以上；重点活动设超预算告警（钉钉/微信推送）；对有花费无销售的关键词设自动规则及时暂停/加否。</p>
+</section>
+
+<section id="s7">
+  <h2>七、避坑清单</h2>
+  <table>
+    <tr><th>#</th><th>坑</th><th>正确姿势</th></tr>
+    <tr><td>1</td><td>平均主义烧预算</td><td>预算跟着效果流动：好的加（25–35%/次），差的减或暂停</td></tr>
+    <tr><td>2</td><td>新品用动态竞价</td><td>新品无权重，浮动竞价最低可压到 $0.02 导致无曝光——起步用固定竞价</td></tr>
+    <tr><td>3</td><td>无曝光就猛加价</td><td>先排查 8 项硬性原因（类目限制/购物车/节点变更等），竞价只是最后一环</td></tr>
+    <tr><td>4</td><td>SD 再营销回溯期设 90 天</td><td>人群不精准，按加购率选 7/14/30 天</td></tr>
+    <tr><td>5</td><td>断货前才降预算</td><td>降预算要在自然排名稳定后执行，且当作"广告依赖度测试"看待</td></tr>
+    <tr><td>6</td><td>旺季一次性拉满预算</td><td>活动前 3–5 天每天 +20–30% 递增；用时间表规则提前排好</td></tr>
+    <tr><td>7</td><td>预算超支以为被乱扣费</td><td>先查自然月平均机制（单日可至 2 倍）和"平均每日预算增长 25%"设置</td></tr>
+  </table>
+</section>
+
+<section id="s8">
+  <h2>八、补充收集：预算的进阶思路与案例（Web Search）</h2>
+
+  <h3>1. TACoS 预算法：从"看单据"升级为"看全局"</h3>
+  <p>原文的量化公式（2×CPA、目标订单法）都是<strong>活动级</strong>的；进阶玩法是改用 <strong>TACoS（总广告销售成本占比）</strong>在 ASIN/店铺级做预算规划：</p>
+  <div class="formula">
+    <strong>月度广告预算 = 目标 TACoS × 目标销售额</strong><br>
+    日均预算 = 月度预算 ÷ 30<br><br>
+    <strong>盈亏红线</strong>：盈亏平衡 TACoS = 广告前贡献利润率<br>
+    单日预算红线 = 盈亏平衡 TACoS × 近 30 天平均日销 × 售价——超过这条线，ASIN 整体就在亏钱
+  </div>
+  <table>
+    <tr><th>指标</th><th>公式</th><th>回答什么问题</th><th>看不到什么</th></tr>
+    <tr><td>ACoS</td><td>广告花费 ÷ 广告销售额</td><td>单个广告活动效率高不高</td><td>利润率、自然订单</td></tr>
+    <tr><td>TACoS</td><td>广告花费 ÷ <strong>总销售额</strong>（广告+自然）</td><td>广告占 ASIN 生意多大比重，有没有带动自然单</td><td>ASIN 本身赚不赚钱</td></tr>
+    <tr><td>贡献利润率</td><td>（售价−佣金−配送−仓储−采购−头程−退货）÷ 售价</td><td>每件能拿出多少钱给广告和利润</td><td>广告有没有复利效应</td></tr>
+  </table>
+  <div class="case">关键关系式：<strong>TACoS = ACoS × 广告订单占比</strong>。同样 ACoS 30% 的两个 ASIN：A 自然单占 7 成 → TACoS 9%，广告后还剩 29 个点利润，问题反而是"花少了"；B 自然单只占 2 成 → TACoS 24%，超过 22% 的贡献利润率，整体在亏——<strong>只看 ACoS 永远发现不了</strong>。</div>
+  <div class="warn">TACoS 必须按子 ASIN 分别算（不能用父 ASIN 总销售额除某个子 ASIN 的广告费）；避开最近 7–14 天（归因未成熟）；退货率高的 ASIN 另算"扣退款后 TACoS"。TACoS 上升而 ACoS 没变 → 问题在自然单（分母），先查断货/价格/评论/排名，直接压广告预算会让排名掉得更快。</div>
+
+  <h3>2. TACoS 参考区间与阶段节奏</h3>
+  <table>
+    <tr><th>阶段</th><th>参考区间</th><th>说明</th></tr>
+    <tr><td>新品冲排名</td><td>25%–50%</td><td>计划内投入，<strong>必须写下结束时间</strong>（如 8 周内降到 25% 以下）</td></tr>
+    <tr><td>成长期（3–9 个月）</td><td>12%–20%</td><td>看方向：应一路往下走</td></tr>
+    <tr><td>稳定老品</td><td>5%–15%（头部 1%–5%）</td><td>长期高于 15% 通常说明自然流量出了问题</td></tr>
+  </table>
+  <p>趋势比点位重要——<strong>"TACoS 三看四格"</strong>：看单品（按子 ASIN）、看趋势（4–8 周方向）、看利润（贡献利润定上限）；交叉得出四种动作：</p>
+  <table>
+    <tr><th></th><th>TACoS 下降 + 总销售额在涨</th><th>TACoS 上升/持平 + 销售额不涨</th></tr>
+    <tr><td><strong>利润健康</strong></td><td><strong>放量</strong>：加预算、加词、加广告类型</td><td><strong>稳住查因</strong>：先不加钱，查自然流量</td></tr>
+    <tr><td><strong>利润偏薄</strong></td><td><strong>先修利润</strong>：查采购、头程、包装、价格</td><td><strong>收缩</strong>：只留品牌词和核心精准词，或暂停</td></tr>
+  </table>
+
+  <h3>3. 老品 vs 新品的预算公式差异（AMZ123 案例）</h3>
+  <table>
+    <tr><th></th><th>老品（数据反推）</th><th>新品（调研预估）</th></tr>
+    <tr><td>核心指标</td><td>目标 TACoS × 目标销售额</td><td>日预算 = CPC ÷ 转化率 × 目标日销量</td></tr>
+    <tr><td>案例</td><td>目标 TACoS 16% × 月销 $10 万 = <strong>$16000/月 ≈ $516/天</strong></td><td>CPC $0.8、转化率 10%、目标日销 30 单 → <strong>$240/天</strong></td></tr>
+    <tr><td>护城河</td><td>盈亏平衡 TACoS × 日销 × 售价 = 单日预算红线</td><td>初期预算控制在类目均值 50%–70%，先测长尾词点击率</td></tr>
+  </table>
+
+  <h3>4. 贡献利润与 LTV：获得新客的预算上限（官方营销法则）</h3>
+  <ul>
+    <li><strong>盈亏平衡 ROAS = 1 ÷ 毛利润率</strong>。ROAS 2.4 不一定是"好"——毛利 20% 的卖家 ROAS 3 仍亏损（毛利 $600 &lt; 花费 $1000），毛利 60% 的卖家 ROAS 2 反而盈利 $200。关键不是 ROAS 多高，而是<strong>是否高于盈亏平衡 ROAS</strong></li>
+    <li>旺季提价决策建模：若预计 CPC 涨 25%、ROAS 从 3.2 降到 2.8，而盈亏平衡 ROAS 是 2.0 → 仍有盈利空间，<strong>可以提价</strong>。别因恐惧而不敢加价，用数据建模决策</li>
+    <li><strong>可承受 CPA = LTV × 利润率</strong>（生命周期口径）：复购型产品（耗材、订购省）的获客预算上限远高于一次性购买口径——这就是"新品期亏损投放"在数学上成立的依据，但要写下结束日期</li>
+  </ul>
+
+  <h3>5. 预算自动化的组合拳（规则叠加）</h3>
+  <ul>
+    <li>规则可叠加：ROAS&gt;3 加 20% + ROAS&gt;5 加 10% + 时间表每日 +30%——触发时<strong>按加总生效</strong>（旺季案例最高可到 +80%）</li>
+    <li>广告组合级预算控制：防止组合内低效活动透支整组预算，触发后自动把活动预算改为最小值（次日返还）</li>
+    <li>自动化红线：ACOS 超阈值自动调整前，先看 7–14 天归因再动手；大促期 ACOS 短期激增不代表无效（分母被流量稀释），<strong>先看 TACoS 是否反而下降</strong></li>
+    <li>周度复盘模板：核对数据口径 → 按目标分组对比 → 筛变化显著的搜索词/ASIN → 每组只建一个优先假设（限制同时改的变量数）→ 记录结果沉淀规则</li>
+  </ul>
+
+  <h3>6. 补充避坑</h3>
+  <div class="warn">
+    <ul>
+      <li>全店一个 ACOS/TACoS 目标是最贵的错误：利润率 12%–45% 不等的产品线不能共用一个数字——高利润老品被压着不敢放量，低利润品按同标准一直亏</li>
+      <li>旺季 ACOS 激增 ≠ 广告失效：流量和竞争推高 ACOS 是常态，先看 TACoS——若下降说明整体效率在提高</li>
+      <li>超预算但效果差时，先定位无效消耗来源（展示位置劣质 vs 时段错配），而不是直接砍预算：搜索结果第 2 页以后的曝光、海外深夜时段的点击都是典型无效消耗</li>
+      <li>查真实广告位要用目标站点 IP + 无痕浏览，避免千人千面干扰；同词多组投放时注意抢位工具的组间对应</li>
+      <li>核心词自然排名进首页顶部后，可逐步减对应词的广告预算——把订单承接重心交给自然位，实现从广告依赖到自然主导的过渡</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  来源：《广告预算玩法全解析(2).docx》· 补充：Amazon Ads 官方预算指南/预算规则指南/假日优化指南、雨果网（2024-11 旺季打法）、领星 ERP 预算分析、PPCWISER · 整理：AtomCode · 2026-12-01
+</footer>
+</div>
+</body>
+</html>

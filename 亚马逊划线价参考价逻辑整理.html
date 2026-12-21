@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊最新参考价恢复逻辑 · 学习笔记（整理版）</title>
+<style>
+  :root{
+    --primary:#d4711a; --dark:#232f3e; --bg:#f7f6f2; --card:#ffffff;
+    --line:#e5e1d8; --text:#333; --muted:#777;
+  }
+  *{box-sizing:border-box}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.85}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 20px 80px}
+  header.hero{background:linear-gradient(135deg,#232f3e,#37475a);color:#fff;border-radius:14px;padding:36px 32px;margin-bottom:28px}
+  header.hero h1{margin:0 0 10px;font-size:26px}
+  header.hero p{margin:4px 0;color:#cbd5e1;font-size:14px}
+  .badge{display:inline-block;background:#ff9900;color:#232f3e;font-weight:700;border-radius:6px;padding:2px 10px;font-size:13px;margin-right:8px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 26px;margin-bottom:28px}
+  nav.toc h2{margin:0 0 10px;font-size:17px;color:var(--dark)}
+  nav.toc ol{margin:0;padding-left:22px}
+  nav.toc a{color:#b45309;text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-bottom:24px}
+  h2.sec{font-size:20px;color:var(--dark);border-left:5px solid var(--primary);padding-left:12px;margin:4px 0 16px}
+  h3{font-size:16px;color:#b45309;margin:22px 0 8px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+  th{background:#fdf3e7;color:var(--dark);white-space:nowrap}
+  tr:nth-child(even) td{background:#fbfaf7}
+  ul,ol{padding-left:22px;margin:8px 0}
+  li{margin:5px 0}
+  .key{background:#fff8ec;border-left:4px solid var(--primary);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+  .key strong{color:#b45309}
+  .warn{background:#fdf0f0;border-left:4px solid #c0392b;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+  .tip{background:#eef7ee;border-left:4px solid #2e7d32;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+  code{background:#f1ede4;border-radius:4px;padding:1px 6px;font-size:13px}
+  .muted{color:var(--muted);font-size:13px}
+  .step{display:flex;gap:12px;margin:10px 0}
+  .step .no{flex:0 0 26px;height:26px;background:var(--primary);color:#fff;border-radius:50%;text-align:center;line-height:26px;font-weight:700;font-size:14px}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>亚马逊最新参考价恢复逻辑 · 学习笔记</h1>
+  <p><span class="badge">整理版</span>来源：知识星球「必胜哥和VAE的跨境圈子」｜作者：Vae｜发布：2026-05-25</p>
+  <p>原文约万字，基于一个多月、大量卖家参与的实测案例总结（关键结论标注了验证时间）。本文为结构化整理笔记。</p>
+</header>
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#s1">参考价核心概念（T90 / LP / YP / TP / SP…）</a></li>
+    <li><a href="#s2">参考价新政策解读（518新政 · T90 从 70% 收紧到 50%）</a></li>
+    <li><a href="#s4">参考价问题处理（无参考价 / 被抓为促销价）</a></li>
+    <li><a href="#s5">最低价与历史售价的影响因素（布局策略的前提）</a></li>
+    <li><a href="#s6">如何做划线价并保持稳定（恢复方法 · 抄作业）</a></li>
+    <li><a href="#s7">Price History 怎么看</a></li>
+    <li><a href="#s8">如何验证划线价已生效</a></li>
+    <li><a href="#s9">后续运营方向</a></li>
+    <li><a href="#s10">一页速查（核心结论汇总）</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s1">
+  <h2 class="sec">一、参考价核心概念</h2>
+  <table>
+    <tr><th>术语</th><th>含义</th></tr>
+    <tr><td>最低价</td><td>促销要求的价格，活动价格不能超过它</td></tr>
+    <tr><td>历史售价（Was Price）</td><td>可简单理解为过去的促销价格</td></tr>
+    <tr><td>推荐报价（Featured Offer）</td><td>详情页顶部带【加入购物车】【立即购买】的报价，即<strong>购物车价格</strong></td></tr>
+    <tr><td>T90</td><td>最近 90 天的促销频率控制。<strong>2026-05-18 起由 70% 天数收紧为 50% 天数</strong></td></tr>
+    <tr><td>T30</td><td>最近 30 天的最低价</td></tr>
+    <tr><td>YP / LP / TP / SP</td><td>Your Price（你的售价）/ List Price（建议零售价）/ Typical Price（常规价格）/ Sale Price（促销售价）</td></tr>
+  </table>
+  <h3>两种参考价：一虚一实</h3>
+  <table>
+    <tr><th></th><th>List Price（建议零售价 / MSRP，英国站称 RRP）</th><th>Was Price / Typical Price（历史售价 / 常规价格）</th></tr>
+    <tr><td>性质</td><td><strong>偏虚价</strong>，后台可修改但需系统验证</td><td><strong>偏实价</strong>，过去 90 天买家支付的中间价</td></tr>
+    <tr><td>抓取逻辑</td><td>4/23 新政：需在其它零售商有同价发布，或被买家以该价作为推荐商品购买</td><td>频繁做促销时，可能抓取秒杀/Coupon/价格折扣价为 Was Price</td></tr>
+  </table>
+  <div class="key"><strong>划线价</strong>是参考价在前台页面的具体表现形式。验证顺序：<strong>优先验证 List Price，其次才验证 Typical Price</strong>。</div>
+</section>
+
+<section class="card" id="s2">
+  <h2 class="sec">二、参考价新政策解读（518 新政）</h2>
+
+  <h3>1. 大方向：参考价更加趋于真实</h3>
+  <p>平台核心诉求是价格真实性，维护买家对定价的信任。标志性动作（时间线）：</p>
+  <ul>
+    <li>24 年初价格欺诈扫号：&gt;50% OFF 的大折扣很难申诉</li>
+    <li>高划线价（80–90% 划线比例）难出、不稳；正常划线价也需要定期补单</li>
+    <li>Price History 上线（价格历史透明化）</li>
+    <li>Net Price 政策（抓真实促销价，活动要求价更低）</li>
+    <li>有竞争力的价格（跨平台比价，丢购物车）</li>
+    <li>T90 政策：70% 天数 → <strong>50% 天数（2026-05-18）</strong></li>
+  </ul>
+
+  <h3>2. List Price 验证新方向（4 月 23 日起，美/英站）</h3>
+  <p>建议零售价须满足<strong>二者之一</strong>才可通过验证：</p>
+  <ol>
+    <li>该商品最近已在<strong>其他零售商</strong>（沃尔玛、Temu、TK、独立站等）以该价发布；</li>
+    <li>该商品已被买家以该价作为<strong>亚马逊推荐商品</strong>（即购物车价格）购买。</li>
+  </ol>
+  <div class="warn"><strong>实测结论（20260524）：</strong>其它平台价格只能验证「参考价丢失」，<strong>无法验证高 List Price</strong>，只能作辅助思路。且外部链接需与亚马逊链接货比一致——美国（美元）链接验证美国站，通常不能验证欧洲（欧元）站。</div>
+  <div class="tip"><strong>Tell Us About a Lower Price</strong>（Listing 页面卖点下方 Warranty &amp; Feedback 区域）：经理反馈平台乱价时也会参考此处，对价格诱导有一定作用，可关注。衍生风险：可能被用于比价恶搞。</div>
+
+  <h3>3. T90：70% 天数 → 50% 天数</h3>
+  <table>
+    <tr><th></th><th>T90 · 70% 天数（旧，25 年年中内部上线）</th><th>T90 · 50% 天数（新，2026-05-18 起公开执行）</th></tr>
+    <tr><td>规则</td><td>ASIN 超过 70% 的时间在促销 → 促销价合并计入历史售价（折上折）</td><td>推荐报价低于现行非促销价格的时间超过 90 天的一半（45 天）→ 常规价格计算<strong>包含所有销售（含促销）</strong></td></tr>
+    <tr><td>是否公开</td><td>未公开，内部默默更新</td><td>官方明确公开</td></tr>
+  </table>
+  <div class="key"><strong>关键细节：</strong>① 按<strong>「天」</strong>维度计算，不是按订单数量；② 非促销价 = 日常售价（价格折扣也算非促销）；Deal、Coupon 类价格计入促销频率天数；③ 5 月 18 日前几天就已出现批量划线价丢失。</div>
+
+  <h3>4. T90 的 50% 定义进一步解读</h3>
+  <ol>
+    <li>促销价（Coupon/Deal 等）<strong>低于</strong>非促销价、且最近 90 天内超过 45 天 → 按非促销价格天数计算 Typical Price（实测仍可做 List Price，20260516）；</li>
+    <li>促销价<strong>高于</strong>非促销价、且最近 90 天内超过 45 天 → 不管什么类型，该价会被抓为 Typical Price。</li>
+  </ol>
+  <div class="key"><strong>结论：最近 90 天促销频率控制在 50% 天数以内。换算：一个月 30 天，做促销不超过 15 天。</strong></div>
+  <div class="warn"><strong>作者的「逻辑 BUG」观察：</strong>促销频率高 → 抓促销价为参考价；促销频率低 → 抓 YP/SP（正常售价甚至折后价）为参考价。两条路都是低价，严格按官方逻辑，List Price（虚价）理论上很难存活。</div>
+
+  <h3>5. 参考定价与 Price History 保持一致</h3>
+  <p>参考定价将与详情页「价格历史记录」图表（Rufus AI 生成，展示 30/90 天价格波动、历史低价、折扣力度）保持一致，抓取的是每天<strong>最低推荐报价（lowest Featured Offer）</strong>。</p>
+
+  <h3>6. 只有「推荐报价（购物车）」的订单才能验证 List Price</h3>
+  <ul>
+    <li>实测：验证 List Price 需<strong>购物车价格</strong>出单，小号跟卖无效；</li>
+    <li>建议购物车价格与 List Price 差异不要过大；</li>
+    <li>验证案例（经理原话）：LP $50，近 90 天有相当长时间推荐报价接近 $50 → 合格。$29 与 $29.99 可互相验证；$29 与 $20 则不行。出单量无硬性要求，一般 1–3 单。</li>
+  </ul>
+
+  <h3>7. 旺季促销的定义与 List Price 冷冻期</h3>
+  <ul>
+    <li>旺季活动期间（含 Prime 会员日）的销售<strong>不计入</strong> Typical Price；<span class="muted">春促不算大促，价格仍会影响。</span></li>
+    <li>「买X赠X」「订购省」、量身定制的优惠券（Tailored Coupon，针对特定人群）不计入常规价格；未作为促销宣传的价格折扣算非促销销售，计入。</li>
+    <li><strong>List Price 冷冻期（内部经理消息，不止一位）：</strong>大促（会员日、秋促、黑五网一）开始前 2 周可能冻结 List Price，期间大幅修改无法验证，需等大促后。修改需求要提前规划。<span class="muted">预计当年会员日为 6 月 23–26 日。</span></li>
+  </ul>
+
+  <h3>8. QA 补充</h3>
+  <table>
+    <tr><th>问题</th><th>答案</th></tr>
+    <tr><td>「最近」的含义？</td><td>回溯期 90 天（实测确实按 90 天频率抓取）</td></tr>
+    <tr><td>上架时间不长的商品？</td><td>至少 9 天推荐报价数据才可走站内销售历史验证；或用其他零售商价格验证。实测最快 <strong>3–5 天</strong>可出参考价，可用 Coupon 刷，但建议补充原价出单（20250516）</td></tr>
+    <tr><td>有无排除期？</td><td>有。价格历史 &gt;30 天的 ASIN，旺季前及期间 2 周被排除在测量时段外；旺季结束后恢复完整 90 天测量（与冷冻期政策对应）</td></tr>
+    <tr><td>外部零售商验证的 LP 还能用吗？</td><td>能。可见性要求仅适用于走站内销售历史验证的 LP</td></tr>
+  </table>
+</section>
+
+<section class="card" id="s4">
+  <h2 class="sec">三（原文编号四）、参考价问题处理</h2>
+  <p>参考价就两大问题：<strong>① 没有参考价</strong>（很多促销做不了）；<strong>② 参考价被抓为促销价</strong>（做促销要折上折，利润顶不住）。</p>
+
+  <h3>1. 参考价丢失（无参考价）</h3>
+  <ol>
+    <li>把 <code>YP = LP</code>：想快速恢复，YP/LP 设为低价而非高价，更容易出；</li>
+    <li>近 90 天 3 个以上原价单申诉 <span class="muted">（近期反馈疑似不行了）</span>；</li>
+    <li>独立站/其它平台申诉验证（有成功案例）；</li>
+    <li>原价继续出单——出单一直是最好的验证方法；</li>
+    <li>表格刷 List Price（有人成功，但逻辑仍基于上述思路）。</li>
+  </ol>
+  <p class="muted">无参考价多见于新品期；老品少见且易恢复。</p>
+
+  <h3>2. 参考价被抓为低价（价格折扣报错 / 秒杀折上折）</h3>
+  <ol>
+    <li>YP = LP（设低价更快出）；</li>
+    <li>LP 降低 $0.01 + 原价继续出单——定期维护；</li>
+    <li>原价继续出单（无促销形式，购物车价格改为 LP）；</li>
+    <li>用其它促销替代方案：Code、内容创作者等。</li>
+  </ol>
+  <div class="key"><strong>核心：控制促销频率</strong>——一个月 30 天，促销不超过 15 天。若有 PSS 团队，开 case 申诉恢复参考价时效更快。</div>
+</section>
+
+<section class="card" id="s5">
+  <h2 class="sec">四（原文编号五）、最低价与历史售价的影响因素</h2>
+  <p>历史售价/最低价影响：① 促销能否提报；② 促销突然报错；③ 丢失高划线价；④ 促销要求折上折；⑤ 产品转化率。</p>
+  <table>
+    <tr><th></th><th>影响</th><th>不影响</th></tr>
+    <tr>
+      <th>最低价（T30）</th>
+      <td>价格折扣、Coupon、会员专享折扣、Deal</td>
+      <td>企业购、订购省、回购省、Promotion code（争议）、品牌定制促销 BTP、品牌定制优惠券</td>
+    </tr>
+    <tr>
+      <th>历史售价（Typical Price）</th>
+      <td>价格折扣（记为非促销天数）、普通 Coupon、会员专享折扣、Deal、Your Price、Sale Price、不带 Code 的 Promotion（争议）</td>
+      <td>买X赠X、订购省、特惠、量身定制的优惠券；旺季（含 Prime 会员日）期间的销售；企业购价格；带 Code 的 Promotion（争议）；BTP</td>
+    </tr>
+  </table>
+  <div class="tip"><strong>原价秒的原理：</strong>本质也是操控参考价——参考价存在、最低价满足，才能一个月做两次 BD 而促销价不被抓为参考价。日常秒杀基本条件：① 秒杀价 ≤ T30 最低价（含日常售价与促销价）；② Net Price 政策（注意 Coupon 设置）；③ 类目折扣要求：BD 一般 10%，LD 一般 15%。</div>
+</section>
+
+<section class="card" id="s6">
+  <h2 class="sec">五（原文编号六）、如何做划线价并保持稳定</h2>
+  <p class="muted">「518 事件」= Typical Price 新政策于 5 月 18 日正式执行（实际 4 月 23 日 List Price 政策更新当天下午就批量扫了一波划线价）。</p>
+
+  <h3>1. 新品常规做划线价</h3>
+  <ol>
+    <li><code>YP = LP</code> 出单，后续以 <strong>SP 为日常售价</strong>（划线比例建议 20% 左右）；</li>
+    <li>为避免转化率掉太多可带折扣（Coupon 可出、Code 可出、价格折扣待验证，20260524）；</li>
+    <li>较稳的办法：找服务商做免评单（确认不用任何折扣）；</li>
+    <li>正常有出单，参考价/划线价一般<strong>一周内</strong>出来。</li>
+  </ol>
+  <p class="muted">20260521 反馈：新品跟卖无购物车也可出参考价（待验证），建议仍用购物车 SKU 操作。</p>
+
+  <h3>2. 划线价掉了的最新恢复方法（抄作业）⭐</h3>
+  <div class="key">先设置 <code>YP = LP = 高价</code>（想刷的划线价，建议划线比例 20% 左右），SP 先不填。</div>
+  <div class="step"><div class="no">1</div><div>产品设置 <strong>Coupon / Code / 无 Code Promotion</strong>；Coupon 开始时间为当地时间 0:00，结束时间超过当地时间 24 点（即<strong>完整一个自然日</strong>）；</div></div>
+  <div class="step"><div class="no">2</div><div>等 Price History 显示出高划线价（满足一个自然日后还要等几小时）——可提前在「会员折扣」处验证参考价是否已出；</div></div>
+  <div class="step"><div class="no">3</div><div>测试周期必须严格卡控：<strong>至少一个完整自然日</strong>，实测 1–3 天恢复；</div></div>
+  <div class="step"><div class="no">4</div><div><strong>必须要有原价出单</strong>（想更稳可直接原价出单测试；带 Code 的 Promotion 反馈也算原价单；带促销折扣的目的是减少涨价对销量的影响，20260524）。</div></div>
+  <p>以上方法适用于任何丢失参考价的情况。</p>
+
+  <h3>3. 恢复规律总结（抄作业）⭐</h3>
+  <ol>
+    <li>必须要有<strong>购物车</strong>（非小号跟卖）；</li>
+    <li>划线价最近 90 天必须已在 <strong>Price History</strong> 显示；</li>
+    <li>测试周期必须 ≥ <strong>一个自然日</strong>；</li>
+    <li>带 Coupon 能出（要原价单）；带 Code 能出（要原价单）；无 Code 的 Promotion 有争议；</li>
+    <li>提价后要有出单记录；</li>
+    <li>以 <strong>ASIN 维度</strong>抓参考价；</li>
+    <li>抓取以<strong>天</strong>为单位；</li>
+    <li>一天内有多个价格时，抓取<strong>最低</strong>价格。</li>
+  </ol>
+  <p class="muted">以上结论时间：20260524。</p>
+
+  <h3>4. BD 期间划线价掉了怎么恢复？</h3>
+  <p>恢复逻辑同上，多一步<strong>先抑制 BD 秒杀运行</strong>：设置最低销售价格 → 该 ASIN 的 BD 报错（其它 ASIN 不受影响）且前台显示正常售价 → 后台把该 ASIN 售价提高到 LP → 按上述方式养价 1–2 天。</p>
+
+  <h3>5. 此前的做法与两个测试方向</h3>
+  <table>
+    <tr><th>旧方法</th><th>现状</th></tr>
+    <tr><td>合并变体（先刷高价 LP 再合并）</td><td>25 年后成功率降低；作者判断可能行不通（无案例验证）</td></tr>
+    <tr><td>YP=LP + 站外大量高价出单</td><td>有购物车出单即可</td></tr>
+    <tr><td>大号 FBM 跟卖取消订单 / 小号 FBA 跟卖（同 LP 价）</td><td>跟卖方式已无法做划线价</td></tr>
+    <tr><td>YP=LP + Coupon / 价格折扣 / PED / Code</td><td>新品可搭配；老品恢复用 Coupon、Code、无 Code Promotion</td></tr>
+    <tr><td><strong>YP=LP 出单，后续以 SP 为日常售价</strong></td><td>目前稳很多（测试中）</td></tr>
+    <tr><td>YP=LP + 原价出单，至少完整一天周期</td><td>20260516：带 Code 出单也属原价单</td></tr>
+  </table>
+  <div class="tip"><strong>两个实测方向：</strong>① 逆向思维「无视 T90 频率」长期大量促销 + 原价单快速恢复——实测效果不好，违反 T90 后划线价难做且易掉（但作者仍在验证，见运营方向第 7 条）；② <strong>Sale Price 主导</strong>：YP=LP=划线价，SP 为常规价——SP 占比远超 70% 天数、Price History 也显示低价，但划线价长期稳定。SP 非促销性质可能更稳，建议多测试。</div>
+
+  <div class="key"><strong>总结要点：</strong>① 做划线价通常指 List Price（虚价才有意义）；② 划线比例尽量 ≤50%（20% 更稳），越大越不稳且有扫号风险；③ 非折扣出单更稳，非购物车出单可能退出历史舞台；④ 要有定期补原价单的意识；⑤ T90 会把划线价抓为参考价，目前可快速恢复；⑥ 新品可用 Coupon 刷参考价（3–5 天），但建议配原价单；⑦ 无 Code 可能算促销，有 Code 可能不算 + 能刷出参考价；⑧ SP 作常规价格可重点测试；⑨ <strong>核心两条：定期有高价出单 + 控制促销频率（月促销 ≤ 15 天）。</strong></div>
+</section>
+
+<section class="card" id="s7">
+  <h2 class="sec">六（原文编号七）、Price History 怎么看</h2>
+  <ul>
+    <li>位置：Listing 页面价格的下方「Price History」。</li>
+    <li>部分日期被隐藏，肉眼难对应价格——可直接问 AI（原 Rufus）：如 <code>When was its price 101.99?</code> 即可确认某价格从哪天开始设置。对养高价、判断产品最低价都有参考意义。</li>
+    <li><strong>经理查中位数 Typical Price 的方法：</strong>① 看 Price History 近 90 天的中位数价格；② 查近 90 天出单价格低于中位数的天数；③ 若超过 45 天低于 → 抓促销价，否则抓平时出单的中位数。<span class="muted">中位数不是平均价（20260516）。</span></li>
+    <li>实测：亚马逊并未完全按 T90 要求抓取；一般最近三个月有划线价，通常都能做出来。</li>
+  </ul>
+</section>
+
+<section class="card" id="s8">
+  <h2 class="sec">七（原文编号八）、如何验证划线价已生效</h2>
+  <div class="warn">近期 Price History 疑似有 BUG：不同浏览器显示不一致；显示了但前台延迟未刷新划线价；前后两天曲线不一致。可能算法仍在更新。</div>
+  <p>Price History 仍是重要参考：高价（List Price）出单后，该价格显示在 Price History 中，划线价一般能出，反应时间 <strong>1–3 天</strong>且有波动。</p>
+  <div class="step"><div class="no">→</div><div>后台验证路径：<strong>广告 → 价格折扣 → 创建价格折扣</strong>。创建时若系统显示的参考价已是 List Price（折扣是针对划线价显示的），即证明划线价已生效。</div></div>
+</section>
+
+<section class="card" id="s9">
+  <h2 class="sec">八（原文编号九）、后续运营方向</h2>
+  <ol>
+    <li>提前养<strong>沃尔玛、独立站等外部平台的高价链接</strong>（购物车丢失、比价、划线价申诉参考等）；</li>
+    <li>重点关注 <strong>Price History</strong>，它会很大程度影响营销策略；</li>
+    <li>弄清哪些手段会被判定为「促销」、哪些不会（直接决定划线价策略）；</li>
+    <li>多变体产品可<strong>变体轮流养价格</strong>；</li>
+    <li>控制促销频率：月促销 ≤ 15 天（T90 的 50% 天数；有 BD 优先 BD 冲）；</li>
+    <li>关注 Code、内容创作者等<strong>不影响</strong>促销频率/参考价的营销方式；</li>
+    <li>「无视 T90 + 快速恢复」方法仍在验证（目前似乎 OK，若成立则促销优势可无限放大）。</li>
+  </ol>
+  <div class="tip"><strong>结尾三句话：</strong>难做的东西，才是门槛；信息、资源一旦公开，很快失去原有价值；资源差、信息差就是优势。</div>
+</section>
+
+<section class="card" id="s10">
+  <h2 class="sec">九、一页速查（核心结论汇总）</h2>
+  <table>
+    <tr><th>主题</th><th>核心结论</th></tr>
+    <tr><td>促销频率红线</td><td>近 90 天促销天数 ≤ 50%（即 ≤45 天；月促销 ≤15 天）；按「天」计，不按订单量计</td></tr>
+    <tr><td>恢复划线价四要素</td><td>购物车 + LP 近 90 天在 Price History 显示过 + ≥1 个完整自然日 + 原价出单（YP=LP=高价，SP 不填，1–3 天恢复）</td></tr>
+    <tr><td>有效出单</td><td>购物车（推荐报价）价格出单才有效；小号跟卖无效；带 Code 的 Promotion 也算原价单</td></tr>
+    <tr><td>划线比例</td><td>建议 20% 左右，尽量不超过 50%，越大越不稳</td></tr>
+    <tr><td>不算促销/不计入常规价</td><td>买X赠X、订购省、Tailored Coupon、旺季大促（含 Prime 日）、企业购、BTP；带 Code 的 Promotion（争议）</td></tr>
+    <tr><td>验证是否生效</td><td>广告 → 价格折扣 → 创建价格折扣，看参考价是否恢复为 List Price</td></tr>
+    <tr><td>时间节点</td><td>2026-04-23：LP 验证新政；2026-05-18：T90 由 70% 收紧至 50%；大促前 2 周可能冻结 LP</td></tr>
+    <tr><td>长期方向</td><td>外部平台养高价链接、SP 为常规售价、变体轮养、Code/内容创作者替代部分促销</td></tr>
+  </table>
+</section>
+
+</div>
+</body>
+</html>

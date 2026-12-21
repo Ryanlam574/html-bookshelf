@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>市场营销学 完整教程（第1章–第12章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 手绘风核心图形 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style><div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">市场营销学 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：市场营销学怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 市场营销的本质与核心概念</a></div>
+<a href="#c1s1">1.1 什么是营销：价值交换的学问</a>
+<a href="#c1s2">1.2 五种经营观念的演进</a>
+<a href="#c1s3">1.3 顾客价值、满意与让渡价值</a>
+<a href="#c1s4">1.4 4P 与营销组合</a>
+<div class="ch"><a href="#ch2">第二章 营销环境与市场调研</a></div>
+<a href="#c2s1">2.1 微观环境与宏观环境</a>
+<a href="#c2s2">2.2 SWOT：环境分析的通用框架</a>
+<a href="#c2s3">2.3 市场调研的流程</a>
+<a href="#c2s4">2.4 调研方法与常见坑</a>
+<div class="ch"><a href="#ch3">第三章 消费者行为</a></div>
+<a href="#c3s1">3.1 消费者决策五阶段</a>
+<a href="#c3s2">3.2 影响购买的心理因素</a>
+<a href="#c3s3">3.3 影响购买的社会因素</a>
+<a href="#c3s4">3.4 组织市场（B2B）购买行为</a>
+<div class="ch"><a href="#ch4">第四章 STP：细分、目标与定位</a></div>
+<a href="#c4s1">4.1 市场细分</a>
+<a href="#c4s2">4.2 目标市场选择</a>
+<a href="#c4s3">4.3 市场定位与差异化</a>
+<a href="#c4s4">4.4 定位图与再定位</a>
+<div class="ch"><a href="#ch5">第五章 产品与品牌策略</a></div>
+<a href="#c5s1">5.1 产品的整体概念</a>
+<a href="#c5s2">5.2 产品组合与产品线决策</a>
+<a href="#c5s3">5.3 品牌与品牌资产</a>
+<a href="#c5s4">5.4 包装与服务</a>
+<div class="ch"><a href="#ch6">第六章 新产品与生命周期</a></div>
+<a href="#c6s1">6.1 新产品开发流程</a>
+<a href="#c6s2">6.2 产品采用与扩散</a>
+<a href="#c6s3">6.3 产品生命周期四阶段</a>
+<a href="#c6s4">6.4 各阶段的策略要点</a>
+<div class="ch"><a href="#ch7">第七章 价格策略</a></div>
+<a href="#c7s1">7.1 定价的三种导向</a>
+<a href="#c7s2">7.2 盈亏平衡与目标利润定价</a>
+<a href="#c7s3">7.3 定价策略工具箱</a>
+<a href="#c7s4">7.4 价格调整与价格战</a>
+<div class="ch"><a href="#ch8">第八章 渠道策略</a></div>
+<a href="#c8s1">8.1 分销渠道的结构与层级</a>
+<a href="#c8s2">8.2 渠道设计与中间商选择</a>
+<a href="#c8s3">8.3 渠道冲突与合作</a>
+<a href="#c8s4">8.4 零售、批发与全渠道</a>
+<div class="ch"><a href="#ch9">第九章 促销与整合营销传播</a></div>
+<a href="#c9s1">9.1 促销组合与传播模型</a>
+<a href="#c9s2">9.2 广告、公关与销售促进</a>
+<a href="#c9s3">9.3 人员推销与推销流程</a>
+<a href="#c9s4">9.4 IMC：整合营销传播</a>
+<div class="ch"><a href="#ch10">第十章 数字营销</a></div>
+<a href="#c10s1">10.1 数字营销的逻辑与漏斗</a>
+<a href="#c10s2">10.2 内容、社群与私域</a>
+<a href="#c10s3">10.3 效果广告与投放基础</a>
+<a href="#c10s4">10.4 数据指标体系</a>
+<div class="ch"><a href="#ch11">第十一章 顾客关系与顾客资产</a></div>
+<a href="#c11s1">11.1 顾客满意度与忠诚</a>
+<a href="#c11s2">11.2 顾客终身价值 CLV</a>
+<a href="#c11s3">11.3 客户关系管理 CRM</a>
+<a href="#c11s4">11.4 顾客抱怨与服务修复</a>
+<div class="ch"><a href="#ch12">第十二章 营销战略与管理过程</a></div>
+<a href="#c12s1">12.1 公司战略与业务组合（BCG）</a>
+<a href="#c12s2">12.2 营销计划的构成</a>
+<a href="#c12s3">12.3 营销预算与效果衡量</a>
+<a href="#c12s4">12.4 营销的社会责任与合规</a>
+<div class="ch"><a href="#ch13">第十三章 实战：跨境电商、DTC 与亚马逊</a></div>
+<a href="#c13s1">13.1 亚马逊：流量逻辑与运营飞轮</a>
+<a href="#c13s2">13.2 DTC 独立站：品牌复利与私域漏斗</a>
+<a href="#c13s3">13.3 跨境电商：市场进入与本地化 4P</a>
+<a href="#c13s4">13.4 整合案例：一条全链路打通 12 章</a>
+<div class="ch"><a href="#ch14">第十四章 营销定理与规则</a></div>
+<a href="#c14s1">14.1 经典定律：帕累托、长尾、心智阶梯与飞轮</a>
+<a href="#c14s2">14.2 影响力六原则与行为经济学杠杆</a>
+<a href="#c14s3">14.3 流程规则：AIDA、AARRR 与营销复利</a>
+<div class="ch"><a href="#appA">附录A 大白话手册</a></div>
+<a href="#appA1">A.1 一句话本质速查表</a>
+<a href="#appA2">A.2 生活中的营销案例</a>
+<div class="ch"><a href="#appB">附录B 防坑指南与口诀</a></div>
+<a href="#appB1">B.1 常见错误 TOP 12</a>
+<a href="#appB2">B.2 记忆口诀总表</a>
+<div class="ch"><a href="#appC">附录C 全书模型与公式速查</a></div>
+<div class="ch"><a href="#appD">附录D 术语中英对照表</a></div>
+<div class="ch"><a href="#appE">附录E 学习资源指南</a></div>
+<a href="#appE1">E.1 视频课程与教程</a>
+<a href="#appE2">E.2 论坛与问答社区</a>
+<a href="#appE3">E.3 营销知识/思路网站</a>
+<a href="#appE4">E.4 推荐书籍书单</a>
+</div>
+</nav>
+<main>
+<header class="banner">
+<h1>市场营销学 完整教程</h1>
+<p class="sub">从「什么是营销」到「数字营销与顾客资产」，共 14 章 + 4 个附录，零基础循序渐进、附跨境电商实战篇的自学教材</p>
+<p class="use"><b>如何使用本教程：</b>每章按「直觉引入 → 定义 → 核心模型 → 例题（含完整解题步骤）→ 本章要点」组织。颜色约定：<b>蓝色</b>=定义，<b>紫色</b>=原理/模型，<b>绿色</b>=例题，<b>黄色</b>=易错提醒，<b>红色</b>=章节总结。每类框都有固定图标：<span style="white-space:nowrap">📘定义 · 🏛原理 · 🧪例题 · 👉大白话 · 🎯要点</span>，扫一眼图标就知道这块要不要精读。</p>
+<div style="margin-top:10px"><button class="qbtn" id="btnOpen">🔓 展开全部解答</button><button class="qbtn" id="btnClose">🙈 收起全部解答（自测模式）</button><span style="font-size:12.5px;opacity:.85;margin-left:6px">自测时点开前先自己写答案</span></div>
+</header>
+
+<div class="tip" style="margin-top:14px"><span class="lb">三步学习法（照做就能学会）</span><b>第 1 步 · 只看黄色</b>：每章开头读「大白话」框，用生活例子把直觉建立起来，不懂术语也能看懂。<b>第 2 步 · 蓝紫配对</b>：读📘定义问「它到底在定义什么」，读🏛原理问「为什么这套框架成立」——书里都给了背后的逻辑，跟着问下去即可。<b>第 3 步 · 绿框动手</b>：例题先遮住「🔓 解」自己动笔写，再逐行对照步骤；卡住就回第 1 步重读大白话。<b>节奏</b>：一次学一节，学完一节看一眼🎯要点自测；卡壳超过 10 分钟就先标记跳过，读完下一章常会豁然开朗。</div>
+
+<h2 class="chapter" id="map" style="margin-top:34px">知识地图：市场营销学怎么串起来<small>先学什么、谁和谁关联、为什么这样安排、学完之后通向哪里——建议先读这一节再开始正文</small></h2>
+<p>市场营销学的所有内容都长在一条逻辑链上：<b>先想清楚为谁创造价值（STP）→ 再用 4P 把价值做出来、定出价、送到位、说出去 → 最后把顾客留下来（顾客资产）</b>。全书 12 章就分这四大块：第 1–4 章是「想清楚」（概念、环境、消费者、STP），第 5–10 章是「做出来」（产品、价格、渠道、促销、数字营销），第 11–12 章是「管起来」（顾客资产、营销管理）。</p>
+<div class="flow">
+<div class="fnode">第1–2章<br><small>地基：概念 + 环境/调研</small></div><span class="farr">→</span>
+<div class="fnode">第3–4章<br><small>想清楚：消费者行为 + STP</small></div><span class="farr">→</span>
+<div class="fnode">第5–10章<br><small>做出来：产品·价格·渠道·促销·数字</small></div><span class="farr">→</span>
+<div class="fnode">第11–12章<br><small>管起来：顾客资产 + 营销管理</small></div><span class="farr">→</span>
+<div class="fnode last">可持续的顾客价值</div>
+</div>
+<p>学这门课最要紧的一条线：<b>营销不是「卖东西的技巧」，而是「为顾客创造价值并从中获利」的系统工程</b>。所有策略（4P、定位、投放）都只是这条主线的执行工具——学每一章时都问一句「这一招在为哪群顾客创造什么价值」，全书就通了。</p>
+
+<h2 class="chapter" id="ch1">第一章　市场营销的本质与核心概念<small>全课程的「思维地基」：营销不是推销，而是让推销变得多余</small></h2>
+<p>几乎所有人对营销的第一印象都是「打广告、搞活动、想办法把货卖出去」。但这门学科的大师德鲁克说过一句反直觉的话：<b>营销的目的是让推销变得多余</b>——把顾客要的价值提前设计进产品里，东西自然好卖。本章不引入任何复杂工具，只建立四个地基概念：<b>价值交换、经营观念、顾客让渡价值、营销组合 4P</b>。此后每一章的每一套策略，都是这四个概念在具体场景里的展开。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：零门槛——有日常购物经验即可，这是全课程起点。<b>为什么排第一</b>：概念题看着送分，但「营销 vs 推销」「顾客价值 ≠ 顾客满意」这些辨析一旦含糊，后面 STP、定价、传播全会跑偏——请把这一章当「内功心法」学。<b>支撑后续</b>：顾客价值 → 第 4 章定位（定位 = 抢占一个价值点）、第 11 章顾客资产；4P → 第 5–10 章是 4P 逐个 P 的展开。</div>
+<div class="tip"><span class="lb">大白话</span><b>营销 = 把「别人想要的东西」做出来、送到位、说清楚，然后顺便赚钱。</b>推销是「我有货，求你买」；营销是「你想要什么，我早备好了」。两者的分水岭是<b>起点</b>：推销从工厂出发（我有什么卖什么），营销从顾客出发（市场要什么我做什么）。买奶茶时店员说「第二杯半价」是推销技巧；而奶茶店发现写字楼白领下午三点困、附近没咖啡、于是开在小门口推出「下午茶套餐」——这是营销。</div>
+
+<section id="c1s1">
+<h3>1.1　什么是营销：价值交换的学问</h3>
+<div class="def"><span class="lb">定义</span><b>市场营销</b>是个人或组织通过<b>创造、传递和交换</b>对他人有价值的产品与服务，从而满足需要与欲望的社会和管理过程。核心是「交换」：双方各自拿出对方觉得更值的东西（顾客付钱，企业给价值），且<b>双方都认为所得大于所付出</b>，交换才会发生。</div>
+<p>要理解定义里的几个关键词，需要区分一组递进概念：</p>
+<table class="t-txt">
+<tr><th>概念</th><th>含义</th><th>例子</th></tr>
+<tr><td><b>需要（need）</b></td><td>人类与生俱来的匮乏感，不需要被创造</td><td>渴了要喝水、饿了要吃饭</td></tr>
+<tr><td><b>欲望（want）</b></td><td>需要被文化与个性塑造后的具体形式</td><td>解渴的「欲望」是冰美式还是柠檬茶</td></tr>
+<tr><td><b>需求（demand）</b></td><td>有购买力支撑的欲望</td><td>想要冰美式 + 兜里有 15 元 = 需求</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>营销只能引导欲望，不能创造需要。</b>「口渴」这种需要是天生的，企业做的是让你「解渴时第一个想到它」——把欲望往自己产品上牵引。考试常见陷阱：「广告创造了人们的需要」是错误说法，广告只是塑造和唤起欲望。</div>
+<div class="sum"><span class="lb">要点</span><ul><li>营销的本质是<b>交换</b>，且要双方都觉得自己赚了（双赢）。</li><li>需要 ≠ 欲望 ≠ 需求：需要天生、欲望被塑造、需求 = 欲望 + 购买力。</li><li>营销是系统过程：创造价值 → 传递价值 → 交换，而不是卖货那一刻。</li></ul></div>
+</section>
+
+<section id="c1s2">
+<h3>1.2　五种经营观念的演进</h3>
+<div class="def"><span class="lb">定义</span><b>经营观念（营销哲学）</b>是企业管理者看待「企业利益与顾客利益关系」的根本假设，决定了全公司一切决策的出发点。它随市场从「供不应求」走向「供过于求」逐步演进，共五种：</div>
+<table class="t-txt">
+<tr><th>观念</th><th>出发点</th><th>核心问题</th><th>典型场景</th></tr>
+<tr><td><b>生产观念</b></td><td>工厂产能</td><td>怎么造得又多又便宜</td><td>供不应求时代；福特「只要黑车」</td></tr>
+<tr><td><b>产品观念</b></td><td>产品本身</td><td>怎么把产品做得更好</td><td>「酒香不怕巷子深」→ 易患「营销近视症」</td></tr>
+<tr><td><b>推销观念</b></td><td>现有库存</td><td>怎么把造出来的货卖掉</td><td>供过于求初期；保险、地产常用</td></tr>
+<tr><td><b>市场营销观念</b></td><td>顾客需要</td><td>顾客要什么、市场需要什么</td><td>现代主流：先调研再生产</td></tr>
+<tr><td><b>社会营销观念</b></td><td>顾客 + 社会</td><td>兼顾顾客、企业与社会长期福利</td><td>环保、减糖、可持续品牌</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>推销观念与营销观念的分水岭在「起点」</b>：推销观念从工厂出发、以现有产品为中心、靠推销和促销赚钱，眼里只有「销量」；营销观念从顾客出发、以顾客需要为中心、靠满足顾客赚钱，眼里先有「顾客价值」再谈销量。<b>营销近视症</b>（marketing myopia，莱维特提出）指企业只盯着眼前产品、忘了顾客背后的根本需要——铁路公司曾以为自己是「铁路业」，其实是「运输业」，结果被汽车和飞机打垮。</div>
+<div class="ex"><span class="lb">例题</span>某制伞厂连续三年销量下滑，厂长说：「我们的伞质量比同行好，问题一定出在广告投放不够。」请用经营观念分析厂长犯了什么错。
+<details class="sol"><summary>解</summary>① 厂长把问题归因于「传播不足」，默认「产品好就能卖得好」，这是典型的<b>产品观念</b>残留，甚至带推销观念色彩（把解法等同于促销）。② 用营销观念检查：首先要问「顾客买伞的根本需要是什么」——不只是遮雨，而是「出行时不想被天气打乱」。若顾客转向了轻便的一次性雨衣、防晒遮阳两用伞或网约车门到门服务，质量再好的传统雨伞也是在为一个萎缩的需要服务。③ 正确做法：先做市场调研（第 2 章），识别顾客真正需要的变化，再决定是产品创新（做防晒伞）、细分聚焦（做儿童/商务伞）还是别的对策——而不是先加广告费。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>五种观念按「从工厂到市场」的顺序演进：生产 → 产品 → 推销 → 营销 → 社会营销。</li><li>判断题眼：看<b>出发点</b>（工厂/产品/库存/顾客/社会），一眼定观念。</li><li>营销近视症 = 把产品当目的、忘了顾客的根本需要。</li></ul></div>
+</section>
+
+<section id="c1s3">
+<h3>1.3　顾客价值、满意与让渡价值</h3>
+<div class="def"><span class="lb">定义</span><b>顾客让渡价值</b> = 顾客<b>总价值</b>（产品价值 + 服务价值 + 人员价值 + 形象价值）− 顾客<b>总成本</b>（货币成本 + 时间成本 + 体力成本 + 精力成本）。顾客在多个备选之间比较的就是这个差额，<b>差额越大，你被选中的概率越高</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>提升让渡价值有两条路：加价值、减成本。</b>多数企业只想到「降价」（减货币成本），但减时间、精力成本往往更有效——这就是便利店 24 小时营业、外卖「免排队」、APP 一键下单的全部逻辑。另一关键区分：<b>顾客满意 = 感知价值 − 期望</b>。满意不是绝对的好，而是「比想象的好」。所以营销既要管价值，也要<b>管理期望</b>——过度承诺会拉高期望，即使产品不错，顾客反而失望。</div>
+<div class="ex"><span class="lb">例题</span>同样是买一部 3000 元的手机，A 品牌需到店排队 2 小时、店员爱答不理；B 品牌可线上下单、次日达、7 天无理由退。从顾客让渡价值角度分析 B 为什么胜出。
+<details class="sol"><summary>解</summary>① 总价值相近：两款手机的产品价值假设相当（性能、外观）；品牌形象价值各有高低，不构成决定差距。② 总成本出现分化：货币成本同为 3000 元；但 A 的时间成本（往返 + 排队 2 小时）、精力成本（研究门店营业时间）显著更高，且店员态度损害了人员价值。③ 结论：B 通过「线上下单 + 快速达 + 无理由退」同时<b>降低时间/精力成本</b>并<b>提高服务价值（放心感）</b>，让渡价值更高，故胜出。启示：不降价也能赢——在非货币成本上做文章。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>让渡价值 = 总价值 − 总成本，两边各有四个组成部分，考试常考「多选哪几项」。</li><li>提升路径不止降价：加服务/形象价值、降时间/精力成本都是路。</li><li>满意 = 感知 − 期望 → 营销要「承诺适度、交付超预期」。</li></ul></div>
+</section>
+
+<section id="c1s4">
+<h3>1.4　4P 与营销组合</h3>
+<div class="def"><span class="lb">定义</span><b>营销组合（Marketing Mix）</b>是企业用来影响需求的可控制工具集合，经典版本为麦卡锡提出的 <b>4P</b>：<b>产品（Product）</b>——提供什么价值；<b>价格（Price）</b>——顾客付出多少；<b>渠道（Place）</b>——在哪里、如何拿到；<b>促销（Promotion）</b>——如何沟通说服。后经劳特朋提出<b>4C</b>（顾客、成本、便利、沟通）校正视角：4P 是<b>企业视角</b>（我怎么干），4C 是<b>顾客视角</b>（他关心什么）。</div>
+<div class="thm"><span class="lb">原理</span><b>营销组合必须「整体作战」，不能单点开火。</b>高端定价必须配高端渠道和高端形象传播（想象奢侈品牌在菜市场打折出售的荒谬感）；同理，打性价比就别铺天盖地砸品牌广告。4P 之间互相牵制、互相放大，这就是为什么学完本书你会发现：第 5–10 章的每个 P，做决策时都要回头看其他三个 P。</div>
+<div class="ex"><span class="lb">例题</span>一个新锐瑜伽服品牌想做「专业但不贵」，请用 4P 给出组合思路。
+<details class="sol"><summary>解</summary>① <b>产品</b>：聚焦瑜伽场景做面料（亲肤、高弹、速干），款式精简但迭代快，用「专业」对冲大品牌的时尚优势。② <b>价格</b>：定在大牌的 50%–70%——低于大牌（性价比）但显著高于白牌（保住专业感，价格也是质量信号）。③ <b>渠道</b>：先线上（内容平台旗舰店）+ 少量线下瑜伽馆合作，避开重资产铺货，把省下的渠道成本让利给价格。④ <b>促销</b>：不砸硬广，改用瑜伽教练、课程社群做内容种草（专业人设 = 形象价值），新客用「首次体验装」降低尝试成本。⑤ 逻辑自查：四个 P 都指向同一个定位「专业不贵」，彼此加强而非打架——这就是营销组合的整体性。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>营销 = 创造、传递、交换价值；起点是顾客需要，不是工厂库存。</li><li>五种经营观念一眼辨起点；推销与营销的分水岭 = 出发点不同。</li><li>顾客让渡价值 = 总价值 − 总成本；满意 = 感知 − 期望。</li><li>4P 是企业手中的四张牌，必须围绕同一张「定位」整体出牌。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch2">第二章　营销环境与市场调研<small>营销决策的「雷达」：环境告诉你风向，调研告诉你真相</small></h2>
+<p>营销不是在真空里做决策：竞争者、政策、技术、消费者心态都在变。环境分析回答「外面发生了什么」，市场调研回答「顾客到底怎么想」——两者合起来，是所有后续策略的输入端。很多失败的产品不是执行不好，而是<b>输入就是错的</b>：没看懂环境变化，或者用「我以为」代替了调研。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 1 章的核心概念（顾客价值、需要与欲望）。<b>为什么排第二</b>：环境与调研是「侦察兵」——先看清战场，第 3 章研究顾客行为、第 4 章 STP 切市场，才有可靠的依据。<b>支撑后续</b>：SWOT → 第 12 章营销计划的起点；调研思维 → 全书每一章的策略都要「先问顾客」再动手。</div>
+<div class="tip"><span class="lb">大白话</span>开餐馆前要干两件事：一是<b>看天时地利</b>（附近拆迁吗？外卖平台抽成涨了吗？隔壁新开了三家火锅店吗？）——这是环境分析；二是<b>别自作聪明去问顾客</b>（这里这句是提醒）——直接问「你会来我家吃吗」人人都说会，开业才发现不会。聪明的做法是看「行为」：先支个小摊试卖一周，用真金白银的投票代替嘴上的回答。这就是调研里的<b>观察法/实验法</b>比问卷更可靠的原因。</div>
+
+<section id="c2s1">
+<h3>2.1　微观环境与宏观环境</h3>
+<div class="def"><span class="lb">定义</span><b>营销环境</b>是影响企业营销能力和绩效的所有内外部力量，分两层：<b>微观环境</b>（与企业直接打交道，可间接施加影响）包括企业内部、供应商、营销中介、顾客、竞争者、公众；<b>宏观环境</b>（全行业共有、企业只能适应）常用 <b>PEST</b> 框架记忆——政治法律（Political）、经济（Economic）、社会文化（Social）、技术（Technological），扩展版再加环境（Environmental）与人口（Demographic）。</div>
+<div class="thm"><span class="lb">原理</span><b>微观环境可以「经营」，宏观环境只能「顺应」。</b>你可以谈判换供应商、可以对标竞争者，但拦不住人口老龄化与技术革命——聪明的企业把宏观变化当「浪潮」而非「天气」：浪潮是方向，顺着做产品（如老龄化 → 适老化产品线），天气（短期波动）则靠库存和预算去扛。环境分析的产出不是一份报告，而是「机会（O）与威胁（T）」清单，直接喂给 SWOT。</div>
+<div class="sum"><span class="lb">要点</span><ul><li>微观六要素：企业内部、供应商、中介、顾客、竞争者、公众。</li><li>宏观用 PEST（+人口/自然）记忆；微观可影响、宏观须适应。</li><li>环境分析的落点是机会与威胁，不是罗列新闻。</li></ul></div>
+</section>
+
+<section id="c2s2">
+<h3>2.2　SWOT：环境分析的通用框架</h3>
+<div class="def"><span class="lb">定义</span><b>SWOT</b> 把内外部诊断收进一张 2×2 表：<b>S</b>trengths 优势、<b>W</b>eaknesses 劣势（内部，可管理）；<b>O</b>pportunities 机会、<b>T</b>hreats 威胁（外部，须应对）。真正的价值在交叉配对：<b>SO</b>（用优势抓机会，进攻）、<b>ST</b>（用优势挡威胁，防御）、<b>WO</b>（补短板抓机会，改进）、<b>WT</b>（短板遇威胁，收缩/退出）。</div>
+<div class="ex"><span class="lb">例题</span>一家连锁烘焙店：优势—门店多、中央厨房新鲜配送；劣势—线上能力弱；机会—白领早餐健康化趋势；威胁—便利店咖啡 competing 早餐场景。给出 SWOT 交叉策略。
+<details class="sol"><summary>解</summary>① <b>SO（进攻）</b>：利用「门店多 + 附近即取」的优势，主打「现烤热早餐」抓健康化趋势，做「下单 15 分钟自提」。② <b>ST（防御）</b>：便利店拼的是速度和价格，烘焙店用「新鲜现烤 + 面包配咖啡组合」区隔，不与便利店拼纯咖啡。③ <b>WO（改进）</b>：线上弱就借力成熟平台先做小程序预订，而非自建 App。④ <b>WT（收缩）</b>：撤掉线上能力与客流双差的偏远门店，避免被两头挤压。⑤ 眼法：四个象限不是四个清单，而是四种<b>组合出招</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>S/W 内部（能不能），O/T 外部（顺不顺）——先分内外再填内容。</li><li>SWOT 的灵魂是四条交叉策略，不是四个格子各列五条。</li><li>与第 12 章衔接：SWOT 是营销计划的战略起点。</li></ul></div>
+</section>
+
+<section id="c2s3">
+<h3>2.3　市场调研的流程</h3>
+<div class="def"><span class="lb">定义</span><b>市场调研</b>是系统地收集、记录、分析与营销决策相关的数据并得出结论的过程。标准五步：<b>确定问题与目标 → 制定调研计划 → 收集信息 → 分析信息 → 呈现结论与决策</b>。第一步最容易被轻视也最致命：<b>问错问题，后面全对不了</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>探索性 → 描述性 → 因果性，三级递进。</b>调研按目的分三类：①探索性调研（「为什么销量掉了」——先摸线索，小样本访谈、看后台数据）；②描述性调研（「谁在买、买多少」——问卷、面板数据）；③因果性调研（「降价 10% 销量能涨多少」——A/B 测试、实验）。顺序别乱：没做探索就上大问卷，等于把猜测原样发给了 1000 个人。</div>
+<div class="ex"><span class="lb">例题</span>某饮料新品在 A 城上市首月复购率远低于预期，请设计调研步骤。
+<details class="sol"><summary>解</summary>① <b>定问题</b>：复购低是「口味不行」「买不到」还是「价格不值」？目标：找出主因。② <b>定计划</b>：探索性——先看后台数据（流失发生在首次尝鲜后还是第三瓶后）、深访 10 名流失顾客；再描述性——500 份问卷量化验证。③ <b>收集</b>：抽样要覆盖不同渠道（便利店 vs 超市），避免渠道偏差。④ <b>分析</b>：交叉对比「首因不满点 × 渠道 × 价格带」。⑤ <b>结论</b>：若数据显示流失集中在「便利店买过一次后再没买」，且访谈指向「包装太大喝不完」——主因可能是产品规格而非口味，对策换 300ml 小瓶，而非盲目改配方。⑥ 复盘：注意结论要能解释全部证据，而不是只挑支持原假设的数据。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>五步流程，第一步「定义问题」最贵也最值钱。</li><li>探索性（摸线索）→ 描述性（画全景）→ 因果性（验药方）。</li><li>调研的终点是「决策」——报告没人看、结论不落地等于没做。</li></ul></div>
+</section>
+
+<section id="c2s4">
+<h3>2.4　调研方法与常见坑</h3>
+<div class="def"><span class="lb">定义</span>按数据来源分：<b>一手数据</b>（为本次问题新收集：问卷、访谈、焦点小组、观察、实验）与<b>二手数据</b>（现成资料：行业报告、统计局数据、内部销售记录）。原则：先二手后一手——二手便宜且能校准方向，缺口再靠一手补。</div>
+<div class="thm"><span class="lb">原理</span><b>三个经典坑，考试与实战都高频：</b>①<b>样本偏差</b>——只在自家门店发问卷，听到的全是老顾客；②<b>提问偏差</b>——「我们的新品比竞品好喝吗」是诱导式提问，答案必然虚高；③<b>言行落差</b>——顾客说的 ≠ 做的，问「愿意为环保多付 10 元吗」几乎人人点头，结账时是另一回事。对策：能观察不访谈，能实验不问卷；用「行为数据」校验「口头数据」。</div>
+<div class="ex"><span class="lb">例题</span>判断下列做法各错在哪个坑：①在深夜食堂门口发「您喜欢健康轻食吗」问卷；②用 2019 年的行业报告估 2026 年外卖市场；③焦点小组 8 人一致叫好的新品直接量产。
+<details class="sol"><summary>解</summary>① 提问偏差 + 样本偏差：诱导式问题，且深夜食客不代表整体客群；② 二手数据过时，环境（PEST 中的技术与经济）已变，需用最新数据复核；③ 焦点小组是探索性调研，样本小、易受带头效应与「讨好」心理影响——只能出线索，必须再经实验（试销）验证才能上量产。方法层级：<b>探索性方法出假设，因果性方法出结论</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>微观环境可经营、宏观环境（PEST）只能顺应；产出是 O/T 清单。</li><li>SWOT 灵魂在交叉策略：SO 进、ST 守、WO 补、WT 退。</li><li>调研五步，「问对问题」第一；探索→描述→因果别乱序。</li><li>提防样本偏差、提问偏差、言行落差；行为数据 > 口头数据。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch3">第三章　消费者行为<small>营销的「对手盘」不是顾客，而是顾客的决策过程——读懂它，策略才有靶心</small></h2>
+<p>第 2 章看清了外部环境，本章把镜头推进到<b>单个顾客的脑子里</b>：一个需求从「有点想要」到「真下单」要经历什么？哪些看不见的手（动机、知觉、参照群体）在推或拉？消费者行为是 STP 的直接依据——细分维度、定位话术、传播渠道，全都建立在对购买过程的洞察之上。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 1 章需要/欲望/需求，第 2 章调研方法（本章的结论就靠它们得来）。<b>为什么排第三</b>：不懂消费者怎么决策，后面的细分（第 4 章）只能拍脑袋，4P 全部落空。<b>支撑后续</b>：决策五阶段 → 第 9 章 IMC 在每个阶段设钩子；知觉与学习 → 第 5 章品牌资产的心理地基；B2B 购买 → 区分两种完全不同的生意逻辑。</div>
+<div class="tip"><span class="lb">大白话</span>你买一部新手机的过程，就是教科书：先<b>意识到</b>手机卡了（问题认知）→ 上网搜「2026 旗舰机推荐」（信息搜索）→ 在两三台里纠结（方案评估）→ 下单（购买决策）→ 用一周后写评价（购后行为）。营销人的活儿就是在这五步里<b>各设一个钩子</b>：让你意识到问题（「你还在用 4G 手机？」）、出现在搜索结果里、给出对比优势、下单零门槛、售后主动关怀求好评。<b>最贵的钩子是最后那个</b>：老顾客的口碑，比你投广告便宜得多。</div>
+
+<section id="c3s1">
+<h3>3.1　消费者决策五阶段</h3>
+<div class="def"><span class="lb">定义</span><b>消费者购买决策五阶段模型</b>：<b>①问题认知</b>（意识到需要）→ <b>②信息搜索</b>（内部记忆 + 外部渠道）→ <b>③方案评估</b>（在「考虑集」里比较属性）→ <b>④购买决策</b>（下单，受他人态度与意外情境影响）→ <b>⑤购后行为</b>（满意 → 复购与推荐；不满 → 抱怨与流失）。</div>
+<div class="thm"><span class="lb">原理</span><b>两个关键修正：</b>① 五阶段并非人人走全——低介入购买（随手买瓶水）会跳过搜索评估，凭习惯拿货；高介入购买（买车买房）才走全程。<b>介入度</b>（involvement，与自己的利害相关程度 + 出错风险）决定决策长度，是营销策略分流的第一依据。② 决策<b>没有在购买那一刻结束</b>：购后满意是下一次购买的起点，不满意者的「坏口碑」传播力远大于满意者——这就是把第⑤阶段当重仓的第 11 章的逻辑。</div>
+<div class="ex"><span class="lb">例题</span>同一款洗发水，为什么在超市货架上靠促销买一送一就能卖动，而消费者在直播间的决策却高度依赖主播讲解与限时机制？
+<details class="sol"><summary>解</summary>① 超市场景是<b>低介入 + 现场可得</b>：需求当场发生，选择依据就是眼前货架——价格促销（买一送一）是决策门槛最低的钩子。② 直播间把低介入购买强行拉成了<b>半高介入</b>：不能上手摸、隔屏下单、怕踩雷——感知风险升高，所以需要主播的讲解降低评估成本，用「限时限量」催促问题认知到购买决策一步完成。③ 通用结论：<b>介入度决定钩子</b>——低介入靠便利与价格，高介入靠信息与信任；营销渠道一变，介入结构就变，策略必须跟着换。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>五阶段：认知 → 搜索 → 评估 → 购买 → 购后；每阶段对应一类营销钩子。</li><li>介入度决定决策长度，低介入可跳步；策略先分介入类型。</li><li>决策止于「购后」而非「购买」：满意是复购与口碑的起点。</li></ul></div>
+</section>
+
+<section id="c3s2">
+<h3>3.2　影响购买的心理因素</h3>
+<div class="def"><span class="lb">定义</span>四大心理因素：<b>动机</b>（推动购买的内驱力，马斯洛五层次：生理 → 安全 → 社交 → 尊重 → 自我实现）、<b>知觉</b>（人如何解释刺激：选择性注意、选择性扭曲、选择性记忆）、<b>学习</b>（经验驱动的行为改变：强化 → 重复购买，泛化 → 认品牌家族）、<b>信念与态度</b>（对事物的评价性判断，态度一旦形成极难改变）。</div>
+<div class="thm"><span class="lb">原理</span><b>「选择性三件套」解释了为什么广告要砸预算：</b>人每天被几千条信息轰炸，只会<b>注意</b>与自己相关的（为什么广告爱用名人、冲突和大字）、<b>扭曲</b>成自己原有看法（支持某品牌的人把广告看出感情）、只<b>记住</b>少数亮点（所以一个品牌只该说一件事）。定位与传播（第 4、9 章）的全部技巧，就是在跟这三道过滤网博弈——<b>别指望说服所有人，先保证被看见、记得住</b>。</div>
+<div class="ex"><span class="lb">例题</span>用马斯洛层次解释：为什么矿泉水广告有的只喊「天然水源」，有的却请顶流明星拍「敢不敢做自己」的大片？
+<details class="sol"><summary>解</summary>① 水的解渴功能对应<b>生理层次</b>，此时产品高度同质——人人合格，就没法靠功能分胜负。② 主打「天然水源」卖的是<b>安全层次</b>：对水质的担忧是真实痛点，适合家庭客群与区域水口碑差的市场。③ 顶流明星大片卖的是<b>尊重与自我实现</b>：水成了「我是什么人」的身份符号，溢价来自心理层次而非解渴功能。④ 结论：功能同质的产品，营销的主战场在<b>把产品抬进更高的需要层次</b>——这正是「同一瓶水，不同的卖法」。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>动机五层次：生理 → 安全 → 社交 → 尊重 → 自我实现；同一产品可卖不同层。</li><li>知觉三道过滤网：选择性注意 / 扭曲 / 记忆——广告策略的直接对手。</li><li>学习靠强化（复购）与泛化（品牌延伸）；态度难改，抢占在先。</li></ul></div>
+</section>
+
+<section id="c3s3">
+<h3>3.3　影响购买的社会因素</h3>
+<div class="def"><span class="lb">定义</span>除心理因素外，还有四类社会因素：<b>参照群体</b>（影响人评价与行为的群体：成员群体、向往群体、规避群体）、<b>家庭</b>（夫妻分工决定谁是发起者、决策者、购买者、使用者）、<b>角色与地位</b>（产品成为身份符号）、以及<b>文化与亚文化</b>（价值观的底层操作系统：地域、代际、圈层亚文化）。</div>
+<div class="thm"><span class="lb">原理</span><b>意见领袖（KOL）之所以有效，是因为「向往群体 + 信息可信度」。</b>人们不认识明星，但向往其代表的生活状态；普通用户素人测评又胜在「像自己人」（参照群体中的成员群体）。传播策划因此分两层：<b>大 KOL 制造声量（向往），素人口碑完成信任（共鸣）</b>——只投前者是买曝光，只靠后者长不快。</div>
+<div class="ex"><span class="lb">例题</span>一个新出的儿童护眼台灯，购买决策者、购买者、使用者可能分别是谁？这对营销动作意味着什么？
+<details class="sol"><summary>解</summary>① 使用者：孩子；发起者：可能是孩子（同学都有，我也想要）或学校视力检查通知。② <b>决策者多为妈妈</b>（关注护眼参数与安全），<b>购买者可能是爸爸或老人</b>（负责下单）。③ 营销含义：广告内容对准决策者（专业背书、教育机构联名强化「护眼」可信度）；购买环节做低门槛（电商一键下单、老人也能操作）；对使用者做体验设计（可调节高度、孩子喜欢的造型）让孩子主动发起。④ 通用结论：家庭购买是多角色接力，<b>对谁说、在哪说、说什么，要按角色拆开设计</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>参照群体三分：成员（信任）、向往（模仿）、规避（远离）。</li><li>家庭购买拆角色：发起者、决策者、购买者、使用者各打各的。</li><li>文化是底层操作系统，亚文化是圈层营销的依据。</li></ul></div>
+</section>
+
+<section id="c3s4">
+<h3>3.4　组织市场（B2B）购买行为</h3>
+<div class="def"><span class="lb">定义</span><b>组织市场（B2B）</b>是卖给企业、机构用于生产、再销售或运营的市场，与消费者市场（B2C）差异巨大：购买者少而采购量大、供需双方关系紧密、<b>需求是派生需求</b>（由消费品需求派生——汽车卖得好，轮胎厂才有订单）、决策更专业更复杂、常采用<b>多角色采购中心</b>（使用者、影响者、决策者、购买者、把门者）。</div>
+<div class="thm"><span class="lb">原理</span><b>B2B 的「五阶段购买情境」决定营销资源投入：</b>①直接重购（老规矩续单——守关系、防竞品渗透）；②修正重购（改规格改条款——重新谈判的机会窗口）；③新任务采购（第一次买——信息需求最大、影响者最多，是营销的黄金时机）。B2B 营销因此重<b>人员推销、方案能力与信任</b>，轻大众广告——第 9 章的「推式策略」在 B2B 是主战场。</div>
+<div class="ex"><span class="lb">例题</span>你是工业润滑油供应商，得知某汽车厂将建新产线（新任务采购），而另一家老客户每月例行续购。两家分别该怎么打？
+<details class="sol"><summary>解</summary>① 新客户（新任务采购）：决策复杂、参与者多——投入<b>解决方案式销售</b>：技术团队对接采购中心的使用者与影响者，提供试油方案与降本测算（帮其内部立项），逐个角色化解风险疑虑；这一单的输入是「信任 + 专业证据」，不是广告曝光。② 老客户（直接重购）：核心是<b>守住与渗透</b>——保供保质稳定交付，用「老价格 + 增值服务（润滑管理报表）」抬高转换成本，同时借「新产线」话题尝试切入修正重购（推荐升级油品）。③ 对照结论：B2C 靠触达，B2B 靠深耕；购买情境一变，打法全变。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>五阶段决策 + 介入度分型；购后满意是营销的复利账户。</li><li>心理四因素（动机/知觉/学习/态度）决定「对谁说什么」。</li><li>社会因素（参照群体/家庭角色/文化）决定「在哪儿、以谁之口说」。</li><li>B2B：需求派生、采购中心多角色、三种购买情境三种打法。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch4">第四章　STP：细分、目标与定位<small>现代营销的核心引擎：不打全军，专打一点</small></h2>
+<p>前两章你已经知道顾客怎么想、怎么看。本章把这些洞察收进现代营销最重要的一套流程：<b>Segmentation（细分）→ Targeting（选目标）→ Positioning（定位）</b>。它回答全书最核心的问题：<b>这门生意，到底为谁做？在顾客心里占哪个词？</b>此后的产品、价格、渠道、促销（第 5–10 章），全部是 STP 结论的执行展开——STP 定错，4P 越努力越尴尬。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 3 章消费者行为（细分变量与评估标准都从行为洞察来）。<b>为什么排第四</b>：STP 是从「分析」到「策略」的翻译器——环境看清了、顾客读懂了，本章决定「打哪里」。<b>支撑后续</b>：定位 → 第 5 章品牌资产（品牌 = 定位的心理账户）、第 9 章 IMC（说同样的那句话）；目标市场规模测算 → 第 12 章营销预算。</div>
+<div class="tip"><span class="lb">大白话</span>把市场想成一块大蛋糕，没人吃得下全部：<b>细分</b> = 按口味把蛋糕切成块（爱辣的、减肥的、赶时间的……）；<b>目标</b> = 挑最值得吃的那块（块够大、又抢得过别人）；<b>定位</b> = 在顾客脑子里刻一个词，让他们一想到这个需求就<b>第一个想起你</b>——「怕上火」等于王老吉，「困了累了」等于红牛。定位不是你对产品做什么，而是<b>你在潜在顾客的脑子里做什么</b>。</div>
+
+<section id="c4s1">
+<h3>4.1　市场细分</h3>
+<div class="def"><span class="lb">定义</span><b>市场细分</b>是把整体市场按需要、特征或行为的差异切分成若干同质子市场的过程。常用变量四类：<b>地理</b>（城市/气候/区域）、<b>人口</b>（年龄/性别/收入/职业/家庭生命周期）、<b>心理</b>（生活方式、个性、价值观）、<b>行为</b>（使用频率、使用场合、追求利益、品牌忠诚度）。</div>
+<div class="thm"><span class="lb">原理</span><b>好细分有五条验收标准：</b>①可衡量（大小与购买力可量化）；②可到达（够得着、传得到）；③足量（大到值得单独服务）；④可区分（子市场之间确实不同，对同一营销组合反应不同）；⑤可行动（有资源去服务）。最容易被忽视的是<b>「追求利益」这一行为变量</b>——同是买牙膏的人，有的买防蛀、有的买美白、有的买味道好：按利益细分，往往比按年龄收入切得更准，因为利益直接连着购买理由。</div>
+<div class="ex"><span class="lb">例题</span>判断下列细分方案的质量：「按年龄把运动饮料市场切成 18–25 岁、26–35 岁、36 岁以上三组」。
+<details class="sol"><summary>解</summary>① 表面合格：年龄可衡量、可到达、数据好买。② 但缺了灵魂：18 岁的健身者与 35 岁的健身者需要的可能完全一样，而 25 岁的久坐族根本不喝——<b>年龄与「喝运动饮料的理由」相关性弱</b>，子市场之间可区分性差。③ 更优方案：按<b>行为+利益</b>细分——「运动中补水场景」「健身后补充电解质」「日常当风味水喝」三组，每组配不同产品规格与卖点。④ 结论：细分变量要选<b>与购买理由强相关</b>的那一个，而不是最好统计的那一个。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>四类细分变量：地理、人口、心理、行为；利益细分往往最锋利。</li><li>五条标准：可衡量、可到达、足量、可区分、可行动。</li><li>细分变量要与购买理由强相关，否则是「统计上的分类」而非市场。</li></ul></div>
+</section>
+
+<section id="c4s2">
+<h3>4.2　目标市场选择</h3>
+<div class="def"><span class="lb">定义</span>评估各子市场后选目标市场，两种决策：<b>市场覆盖策略</b>——无差异营销（一套组合打全市场）、差异化营销（每块子市场一套组合）、集中化营销（单点深挖一个细分）、微营销（一对一/本地化）。<b>选择标准</b>三条：细分市场规模与增长性、竞争强度、与企业资源与目标的匹配度。</div>
+<div class="thm"><span class="lb">原理</span><b>集中化是小公司的生存定律，差异化是大公司的默认项。</b>资源有限时集中化（niche）能在小市场做到数一数二，风险是「把鸡蛋放一个篮子」（细分萎缩或大厂进入）；无差异营销只在需求高度同质或拥有规模成本优势时成立。判断口诀：<b>先问「这个细分里我能不能做到第一」，再问「要不要第二个篮子」</b>。</div>
+<div class="ex"><span class="lb">例题</span>一家 30 人团队做儿童编程教育，面临三个细分：A 一线城市高知家庭（客单高、竞争多）、B 县城家庭（量大、付费意愿低）、C 三四线教师子女圈层（量小、信任强、零竞品）。选哪个？
+<details class="sol"><summary>解</summary>① A 细分：市场规模与增长好，但已被大机构用名师与广告筑墙，30 人团队无差异优势——勉强进入只能烧钱。② B 细分：付费意愿低意味着教育成本极高，转化漏斗漏到底也没几滴——「足量」不等于「值得」。③ C 细分：量虽小，但信任强、口碑传播快、零竞品，匹配团队（可派教研做教师社群）——典型的利基市场。④ 决策：<b>集中化营销打 C</b>，做透教师圈层成为第一，再用 C 的口碑与案例作为进入 A 的跳板。⑤ 结论：选目标 = 选「能赢的战场」，不是选「最大的战场」。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>四种覆盖策略：无差异、差异化、集中化、微营销。</li><li>选目标的秤：市场吸引力 × 竞争强度 × 自家资源匹配。</li><li>小公司先集中化做到细分第一，再谈扩张。</li></ul></div>
+</section>
+
+<section id="c4s3">
+<h3>4.3　市场定位与差异化</h3>
+<div class="def"><span class="lb">定义</span><b>市场定位</b>是围绕「相对竞争对手而言，本品牌在目标顾客心中占有的位置」所做的设计，本质是<b>让品牌在某个价值点上成为顾客的第一联想</b>。定位的表达式：「对（目标人群）而言，（品牌）是（品类）中（差异点）的选择，因为（支持理由）」。</div>
+<div class="thm"><span class="lb">原理</span><b>有效差异化有三个条件 + 一个醒目位置：</b>①对顾客重要（他真的在乎）；②可感知（能看得见、说得出）；③难模仿（有独占性来源：技术、规模、独特资源）。醒目位置上，第一个占领某个定位的品牌享有「先入为主」红利——顾客心智拒绝重复排序，第二名只能重新开辟一个属性（「更」「专用」「新一代」）而不是硬挤第一名。差异化可从产品、服务、人员、渠道、形象五个维度找，但最终要能浓缩成<b>一句话</b>。</div>
+<div class="ex"><span class="lb">例题</span>便利店鲜咖啡（客单约 10 元）面对精品咖啡馆与连锁咖啡，定位怎么立？
+<details class="sol"><summary>解</summary>① 先看竞争格局：精品咖啡馆占「品质与空间」，连锁咖啡占「品牌与社交」，10 元价位空着——<b>「日常通勤的口粮咖啡」</b>是空位。② 差异点检验：重要（天天喝的人最在乎性价比与方便）、可感知（即买即走、门店遍布写字楼下）、难模仿（借助现有便利店的网点密度，新进入者难复制）。③ 定位句：对每天一杯的通勤族而言，便利店鲜咖啡是「不心疼、不绕路、不将就」的日常咖啡，因为现磨品质 + 步行三分钟即达。④ 营配联动：不配座位（省成本）、APP 自提（降时间成本）、包装简洁（价值感知在性价比不在排面）——4P 全部为定位服务。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>定位 = 在顾客心中占一个词；第二名要换属性，别硬挤。</li><li>差异三条件：重要、可感知、难模仿；最终能说成一句话。</li><li>定位不是口号：4P 必须全体向定位对齐。</li></ul></div>
+</section>
+
+<section id="c4s4">
+<h3>4.4　定位图与再定位</h3>
+<div class="def"><span class="lb">定义</span><b>定位图（perceptual map）</b>用两根关键属性轴把竞争品牌画进同一张平面，直观显示「哪里拥挤、哪里空白」。轴的选取必须是顾客真正用来做比较的属性（如价格 × 品质），不是企业自己引以为豪的参数。<b>再定位（repositioning）</b>是当原定位失守（竞争、顾客观念变化）时，改变品牌在心智中的位置。</div>
+<div class="thm"><span class="lb">原理</span><b>两个经典时机信号：</b>①原定位属性不再重要（用户对「耐久」失去兴趣，转而看「智能」）；②定位被高端与低端两头挤压，中段失血。再定位的大坑是<b>「定位僵尸」</b>：口号改了、产品没改——顾客心智只认体验不认发布会。再定位的顺序永远是：先动产品与体验，再动传播。</div>
+<div class="ex"><span class="lb">例题</span>某国产老牌羽绒服以「耐穿、便宜」立身，近年销量连降。用定位图分析并给出再定位方向。
+<details class="sol"><summary>解</summary>① 画图：横轴价格、纵轴时尚度。国际品牌占「高时尚高价」，新兴国潮占「中高时尚中价」，白牌电商占「低价低时尚」；老牌在「低价、低时尚」格子里与白牌贴身肉搏——这就是被挤压的中段。② 诊断：原定位「耐穿」在「一件羽绒服穿两三年」的年轻顾客心中已不是关键属性（他们更想要「好看、可拍照、可叠搭」）。③ 再定位方向：向「中价 + 中高时尚」移动（对标国潮空档），产品先改版型与配色、联名设计，传播再讲「老品牌的新设计」故事；原「耐穿」降为支持理由而非主卖点。④ 验证：试销看复购与社交平台晒单率——行为证据优先于问卷好评。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>STP 三步连贯：切蛋糕（细分）→ 挑蛋糕（目标）→ 刻名字（定位）。</li><li>定位图用来找空位；属性轴选顾客真正在乎的维度。</li><li>再定位先改体验、再改传播，否则只是换了句口号。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch5">第五章　产品与品牌策略<small>4P 的第一张牌：产品是价值的载体，品牌是价值的记忆</small></h2>
+<p>STP 定下「为谁、占哪个词」，产品与品牌就是把这个承诺<b>做实</b>的地方。本章先拆产品的三个层次（核心—形式—附加），再讲产品组合的宽度长度、品牌资产的来历与用法，最后补上常被轻视的包装与服务。一句话主线：<b>产品解决功能价值，品牌解决「凭什么记住你、多付钱」</b>。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 4 章定位（产品每一层的取舍都为定位服务）。<b>为什么排第五</b>：4P 之首——产品不成立，定价、渠道、传播全是在给一个不合格的东西做美容。<b>支撑后续</b>：品牌资产 → 第 9 章传播在为它充值、第 11 章忠诚是它的行为面；产品组合 → 第 6 章生命周期的组合管理。</div>
+<div class="tip"><span class="lb">大白话</span>买电钻的人，真正要的是「墙上的孔」（核心产品）；钻孔的型号、功率、手感是「那个东西」（形式产品）；送钻头、上门维修、客服秒回，是「买完之后的日子」（附加产品）。<b>同质化竞争都发生在形式层（都说自己功率大），溢价都来自附加层和品牌</b>——同样是螺丝刀，带终身保修的那把敢卖贵三倍。品牌则是把好体验「存」进一个名字里：下次你看到这个名字，还没用就先信了三分——这就是品牌资产。</div>
+
+<section id="c5s1">
+<h3>5.1　产品的整体概念</h3>
+<div class="def"><span class="lb">定义</span><b>产品整体概念三层次</b>：<b>核心产品</b>——顾客真正购买的利益（电钻的「孔」、口红的「自信」）；<b>形式产品</b>——核心利益的载体（质量、特征、式样、品牌名、包装）；<b>附加产品</b>——围绕购买的增值（安装、保修、培训、物流、售后）。竞争越充分，决胜越在<b>附加层</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>产品分类决定营销打法。</b>按购买习惯分：<b>便利品</b>（随手买，拼渠道密度与陈列）、<b>选购品</b>（要比较，拼信息与体验）、<b>特殊品</b>（非它不可，拼品牌）、<b>非寻求品</b>（平时不想买，如保险殡葬，拼教育与唤起）。同一件商品可以是不同类别——矿泉水在便利店是便利品，在沙漠是特殊品。营销组合跟着分类走：便利品上货架就要「近、全、显」，特殊品则宁可少渠道也要立形象。</div>
+<div class="ex"><span class="lb">例题</span>两家扫地机器人性能参数几乎相同，甲配「上门维修 + 5 年质保」，乙配「30 天无理由 + 零配件自由购买」。从产品整体概念分析各自押注的层次与适用条件。
+<details class="sol"><summary>解</summary>① 性能同质 → 竞争移到<b>附加层</b>，但两家押的赌注不同。② 甲押「省心」：高质保成本，适合大件高客单、坏了很难自己动手处理的客群（高介入、怕麻烦人群），本质用服务对冲感知风险。③ 乙押「自由」：适合动手型、极客型客群，赌的是产品可靠性（返修少则成本自担）。④ 适用条件比较：若目标客群是「为爸妈买」的送礼场景，感知风险高，甲的省心更值钱；若是年轻人自用、爱折腾，乙的灵活性加分。⑤ 结论：附加产品不是越多越好，而是<b>要对着定位人群的最大痛点给</b>——这正是产品策略与 STP 的接口。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>三层次：核心（利益）→ 形式（载体）→ 附加（增值）；溢价在附加层。</li><li>便利/选购/特殊/非寻求四类产品，各配各的打法。</li><li>附加服务对准目标客群的头号风险，不是多多益善。</li></ul></div>
+</section>
+
+<section id="c5s2">
+<h3>5.2　产品组合与产品线决策</h3>
+<div class="def"><span class="lb">定义</span><b>产品组合</b>是企业提供给市场的全部产品与品目，三个维度：<b>宽度</b>（有多少条产品线）、<b>长度</b>（所有产品线中品目总数）、<b>深度</b>（每条产品线内花色规格数）、加上<b>黏度</b>（各线在使用渠道上的相关度）。<b>产品线决策</b>包括：拉长（向下/向上/双向延伸）、填补与削减。</div>
+<div class="thm"><span class="lb">原理</span><b>向下延伸容易、向上延伸难，原因是「信任的方向」。</b>高端品牌做低价款，顾客自然信（降维）；低价品牌做高端款，顾客会怀疑「贵的这版是不是智商税」（升维需重建证据）。所以向上延伸通常要先立子品牌或独立形象。此外，<b>产品线不是越长越好</b>：每个新增品目都在分摊产能、模糊顾客认知、增加库存——「填补」要填需求空位，别填自己的重复。</div>
+<div class="ex"><span class="lb">例题</span>主打「学生平价」的手机品牌想冲高端市场，直接在同品牌下推出 8000 元旗舰，销量惨淡。分析原因并给出替代方案。
+<details class="sol"><summary>解</summary>① 诊断：这是典型的<b>向上延伸失败</b>——顾客心智中该品牌 = 平价，8000 元的旗舰与心智定位冲突，且质疑「同品牌为何贵 3 倍」，越解释越像收税。② 替代方案一：<b>子品牌策略</b>——为旗舰另立品牌名，独立设计语言与渠道，切断「平价」联想，成功后再官宣同门。③ 方案二：<b>借力打力</b>——先做「中高端 Pro 版」验证品牌溢价能力，逐级上移（每次涨幅控制在该客群可接受范围）。④ 结论：产品线延伸的边界不在工厂能力，而在<b>顾客心智的信任半径</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>组合四度：宽度（线）、长度（目）、深度（规格）、黏度（相关性）。</li><li>向下延伸易、向上延伸难；向上多用子品牌走。</li><li>产品线做减法与做加法同样重要。</li></ul></div>
+</section>
+
+<section id="c5s3">
+<h3>5.3　品牌与品牌资产</h3>
+<div class="def"><span class="lb">定义</span><b>品牌</b>是用于识别产品或服务并使之与竞争者区分的名称、术语、标记、符号、设计及其组合。<b>品牌资产（brand equity）</b>是品牌名字本身给产品带来的额外价值，体现在四个维度：<b>知名度</b>（想起得来）、<b>认知质量</b>（觉得可靠）、<b>品牌联想</b>（想到什么）、<b>忠诚度</b>（还买不买）。</div>
+<div class="thm"><span class="lb">原理</span><b>品牌资产是可以「充值」和「提现」的账户。</b>充值：每一次更好的体验、更守信的承诺、更一致的形象都往里存钱。提现：品牌延伸（新品类借用老名字）、溢价定价、渠道谈判筹码、进入新市场的门票。乱延伸、乱打折则是「提现过度、余额枯竭」——消费者一旦觉得「这牌子天天打折/什么都卖」，溢价能力就永久受损。</div>
+<div class="ex"><span class="lb">例题</span>一个知名酸奶品牌计划推鲜奶和纯净水两条新产品线，用品牌资产理论评估可行性。
+<details class="sol"><summary>解</summary>① 鲜奶：与酸奶共享「奶源、新鲜、健康」的核心联想——<b>联想正相关，延伸顺滑</b>，且渠道一致（冷链、低温货架），可行性高。② 纯净水：品类跳到「水」，与「奶」的联想弱，甚至引发「酸奶厂做水，行吗」的疑问；更重要的是纯净水的价值点（水源地）与酸奶品牌资产几乎不共享——延伸借不到力。③ 建议：鲜奶用品牌延伸直接上；纯净水若坚持要做，用新品牌（或背书式品牌：主打新品牌 + 「XX 乳业出品」小字背书），避免稀释主品牌。④ 结论：品牌延伸的判据是<b>联想是否共享 + 渠道是否复用</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>品牌资产四维：知名度、认知质量、联想、忠诚度。</li><li>品牌账户：好体验充值，乱延伸与滥打折提现。</li><li>延伸判据：联想共享 + 渠道复用，缺一慎行。</li></ul></div>
+</section>
+
+<section id="c5s4">
+<h3>5.4　包装与服务</h3>
+<div class="def"><span class="lb">定义</span><b>包装</b>有三重功能：保护产品（物理）、促进销售（心理——「五秒钟广告」：货架上让顾客看懂你是谁、为谁、好在哪）、提供便利（开合、携带、计量）。<b>服务</b>作为产品的第三层次已在 5.1 出现，本节强调其管理：<b>服务质量差距模型</b>指出服务误差来自五个差距——顾客期望与管理者认知的差距、认知与服务标准的差距、标准与交付的差距、交付与对外沟通的差距、以及顾客期望与感知的总差距。</div>
+<div class="thm"><span class="lb">原理</span><b>包装是「沉默的推销员」，服务是「叠加在产品上的循环」。</b>包装的信息优先级：先解决「这是什么、给我什么好处」（3 秒），再谈美感（30 秒）；货架上第一眼给<b>品类与利益</b>，第二眼给差异点。服务与实物产品最大的差别在<b>不可分离、易变、无形、易逝</b>——所以服务管理的关键不是「更多服务」，而是<b>标准化关键时刻 + 授权一线</b>：顾客感知的是那一次接触，不是平均分。</div>
+<div class="ex"><span class="lb">例题</span>一款高端坚果礼盒年货季滞销，包装精美、文案全是「匠心工艺」。诊断并改进。
+<details class="sol"><summary>解</summary>① 诊断：包装犯了「自我表达 > 顾客利益」的错——「匠心工艺」说的是企业自己，没回答顾客的问题：「送谁合适？为什么送它有面子？坚果新不新鲜？」年货礼盒的第一功能是<b>社交货币</b>。② 改进第一步（3 秒级信息）：主视觉直接给「送长辈，有里的体面礼盒」式的场景与利益，产地与新鲜承诺（如「现摘批次 + 日期喷码」）放显眼位。③ 第二步（开箱体验）：双层密封 + 果壳分离袋，把「新鲜、体面」落到体验；④ 第三步：内附手写贺卡位，强化送礼场景。⑤ 复盘：包装改版的验证指标是<b>货架/详情页的拿起率与转化率</b>，不是设计奖。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>包装=3 秒广告：先品类与利益，再美感；服务拼关键时刻。</li><li>服务五差距帮我们定位「服务为何掉链子」——从标准到沟通逐层查。</li><li>产品与品牌的一切决策，都要回到第 4 章的定位校准一次。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch6">第六章　新产品与产品生命周期<small>产品是会老的：从开发到退市的全程管理</small></h2>
+<p>第 5 章管的是「一个产品现在怎么做强」，本章管的是它的一生：新产品从哪里来、市场怎么接受它、每个生命周期阶段该换什么打法。核心认知一句话：<b>产品会老，需求会变，策略必须跟着阶段换挡</b>——用成长期的打法做成熟期，等于用冲刺配速跑马拉松。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 5 章产品组合（生命周期管理的就是那个组合）、第 3 章采用者分类。<b>为什么排第六</b>：产品立住了才有「一生」可管；本章也是价格、渠道、促销各章的「时间轴」——同一产品在不同阶段会换不同的 P 策略。<b>支撑后续</b>：扩散曲线 → 第 10 章传播节奏（种子用户 → 大众）；衰退期决策 → 第 12 章业务组合调整。</div>
+<div class="tip"><span class="lb">大白话</span>新产品像一颗种子：孵化期在土里没人看见（开发期），发芽后只有几个园艺爱好者围观（导入期），风调雨顺就疯长（成长期），长成大树后每年果子差不多（成熟期），最后根烂了要砍掉种新的（衰退期）。<b>大部分新产品死于发芽之前</b>——不是不够好，而是没验证就全押。聪明公司先小步试：先试吃、再试卖、才量产。</div>
+
+<section id="c6s1">
+<h3>6.1　新产品开发流程</h3>
+<div class="def"><span class="lb">定义</span><b>新产品开发八步</b>：创意产生 → 创意筛选 → 概念开发与测试 → 营销战略制定 → 商业分析（销量/成本/利润预估）→ 产品开发 → 市场试销 → 正式上市。注意区分：<b>创意</b>（idea，可能的想法）与<b>概念</b>（concept，翻译成顾客语言的完整版本）——「可折叠键盘」是创意，「出差路上摊开即用的全尺寸折叠键盘」才是可测试的概念。</div>
+<div class="thm"><span class="lb">原理</span><b>越早的死越便宜：漏斗要一道道过。</b>每一步的目的都是「用最低成本淘汰错的候选者」——筛选砍掉与战略无关的，概念测试砍掉顾客无感的，试销砍掉渠道与定价问题的。跳过中间步骤「直接量产豪赌」的失败最贵。另一个关键：筛选标准要双维——<b>市场吸引力 × 战略匹配</b>，只看市场大而与自身能力不匹配的项目，死在执行上。</div>
+<div class="ex"><span class="lb">例题</span>某小家电公司同时收到三个创意：A「儿童恒温酸奶机」（市场新、非自家技术）、B「多功能早餐机」（竞品已红海）、C「便携挂烫机」（符合自有电机/加热技术，竞品少）。筛选阶段怎么排？
+<details class="sol"><summary>解</summary>① 用双维标准打分：市场吸引力（规模/增长/竞争）× 战略匹配（技术/渠道/品牌是否复用）。② A：吸引力尚可但技术靠外协、渠道是母婴店而非家电卖场——匹配度低，暂缓（不是不好，是现在不配）。③ B：红海 + 无差异点——创意阶段即淘汰，除非找到细分空位。④ C：吸引力与匹配度双高——进入概念测试。⑤ 结论：筛选不是评「点子好坏」，是评「<b>这个点子该不该由我们来赌</b>」。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>八步开发，前五步都是「纸面作业」——纸面死的永远比产线便宜。</li><li>创意 ≠ 概念：概念才可测试；测试用顾客语言。</li><li>筛选双维：市场吸引力 × 战略匹配，缺一不可。</li></ul></div>
+</section>
+
+<section id="c6s2">
+<h3>6.2　产品采用与扩散</h3>
+<div class="def"><span class="lb">定义</span><b>采用过程五阶段</b>：认知 → 兴趣 → 评价 → 试用 → 采用。<b>采用者五分类</b>（按接受新事物早晚）：创新者（2.5%）、早期采用者（13.5%）、早期大众（34%）、晚期大众（34%）、落后者（16%）。<b>扩散速度的影响因素</b>：相对优势、兼容性、复杂性、可试性、可观察性。</div>
+<div class="thm"><span class="lb">原理</span><b>大众不是被广告说服的，是被「身边的人」传染的。</b>早期采用者提供示范与口碑，把风险感降到大众可接受；因此新产品上市的资源节奏是「先集中打透创新者与早期采用者（种子），再放量触达大众」——顺序反了（一上来就砸大众广告）会因口碑不足而水花全无。提升扩散速度的手法都从五因素来：强调相对优势（快 30%）、降低复杂性（一键上手）、提高可观察性（广告拍「使用中的样子」）、提高可试性（小样/免费试用）。</div>
+<div class="ex"><span class="lb">例题</span>一款家用智能血压仪，为什么「送体检机构合作款小样试用」比「大屏广告喊精准」更能加速扩散？
+<details class="sol"><summary>解</summary>① 目标客群（中老年及子女代买）对新设备的核心顾虑是<b>复杂性与可靠性</b>，不是知名度不足。② 试用直击「可试性」：不怕买错（风险归零），还借体检机构的专业背书提升「认知质量」。③ 血压仪在家庭场景里<b>可观察性极强</b>——访客一眼看见、长辈间口碑传播，试用一次等于埋了一个展示位。④ 大屏广告只解决「认知」，对五因素中的复杂性与可试性无补。⑤ 结论：扩散策略优先补「最短的短板因素」，而非堆知名度。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>采用者 2.5% → 13.5% → 34% → 34% → 16%，先种子后大众。</li><li>扩散五因素：优势、兼容、复杂、可试、可观察——补短板定节奏。</li></ul></div>
+</section>
+
+<section id="c6s3">
+<h3>6.3　产品生命周期四阶段</h3>
+<div class="def"><span class="lb">定义</span><b>产品生命周期（PLC）</b>把产品的一生分为四阶段：<b>导入期</b>（销量低、成本高、亏损或微利）、<b>成长期</b>（销量陡增、竞争者涌入、利润上升）、<b>成熟期</b>（销量见顶、竞争白热化、利润变薄）、<b>衰退期</b>（销量利润双降）。注意：PLC 描述的是<b>产品形式与品类</b>的规律（如「智能手机」），单个品牌与型号可以不符合。</div>
+<div class="thm"><span class="lb">原理</span><b>每个阶段，竞争的「主要矛盾」不同：</b>导入期的主要矛盾是<b>知名度</b>（让人知道并理解新产品）；成长期是<b>份额</b>（趁水涨鱼多抢地盘）；成熟期是<b>忠诚与效率</b>（守住老客 + 控成本 + 找差异化小改款）；衰退期是<b>收割</b>（有序收缩而非恋战）。所以同一产品在四个阶段里的 4P 是四套，而不是一套用到底——这是本章与第 7–9 章的接口。</div>
+<div class="ex"><span class="lb">例题</span>判断：某投影仪品牌年增速从 80% 掉到 8%，销售总监归因「广告预算被砍」，拟恢复大额投放。用生命周期视角评估。
+<details class="sol"><summary>解</summary>① 增速 80% → 8% 的形态是<b>品类进入成熟期</b>的典型曲线：渗透率接近饱和，增量转向「换机与存量博弈」。② 成熟期的第一名打法是提渗透、拼规模成本；若是第 2–3 名，大额大众广告往往抬的是整个品类、为竞品作嫁——投入产出错配。③ 成熟期正确动作：转向<b>结构性增长</b>——细分升级款（高端激光）、场景扩展（户外便携）、提频次（换机激励），传播预算转向定向与老客运营而非泛投放。④ 结论：先定位自己在品类中的位置与阶段，再谈预算——<b>阶段判断错了，加多少钱都是错的方向</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>四阶段各自的胜负手：知名度 → 份额 → 忠诚与效率 → 收割。</li><li>PLC 适用于品类/形式，不机械套用于单品。</li><li>增速换挡 ≠ 广告没投够：先判阶段，再配打法。</li></ul></div>
+</section>
+
+<section id="c6s4">
+<h3>6.4　各阶段的策略要点</h3>
+<div class="def"><span class="lb">定义</span>四阶段的典型策略组合：<b>导入期</b>——产品聚焦单品、高或渗透定价（撇脂 vs 渗透二选一）、渠道先少而精、传播以教育为主；<b>成长期</b>——扩产品线、改进质量、渠道加密、传播从「教育品类」转「宣传品牌」；<b>成熟期</b>——改款与差异化、促销权重上升、渠道深耕与成本控制；<b>衰退期</b>——收缩产品线、撤渠道、减库存，或整体收割/转售。</div>
+<div class="thm"><span class="lb">原理</span><b>导入期的定价二选一是考试与实战的高频题：</b><b>撇脂定价</b>（高价慢渗透：适合尝鲜者支付意愿强、技术有独占期、高价格可传递品质感——早期赚足利润建壁垒）；<b>渗透定价</b>（低价快渗透：适合需求弹性大、规模经济显著、竞争者可能快速跟进——用低价先筑规模墙）。判断口诀：「<b>有独占期撇脂，靠规模就渗透</b>」。衰退期则要防「退出太晚」的沉没成本陷阱——收割决策看边际贡献，不看历史投入（呼应机会成本思维）。</div>
+<div class="ex"><span class="lb">例题</span>一家智能门锁新品牌面对两种上市方案：①定价 2999 元走「高端安全」；②定价 999 元 + 安装免费快速铺开。若它的核心能力是「自研锁体 + 自有工厂」，选哪个？若核心能力是「流量运营」呢？
+<details class="sol"><summary>解</summary>① 自研 + 自有工厂 → 有成本与迭代优势，最怕的是竞品快速跟进摊薄独占期——应选②渗透定价：低价快跑抢规模，规模摊薄成本后可长期守住价格优势，且门锁的安装服务网络随量铺开本身就是壁垒。② 若核心能力是流量运营（无制造纵深），规模壁垒不牢，渗透价烧完流量后无护城河——反而适合①，聚焦高净值细分做利润，把早期利润投入服务口碑。③ 结论：撇脂/渗透不是拍脑袋的「贵 or 便宜」，而是<b>由你的护城河类型决定的时间战略</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>开发八步是漏斗：越早死越便宜；创意到概念才可测试。</li><li>扩散先打种子再放大众；五因素找最短短板补。</li><li>四阶段四套打法：教育 → 抢份额 → 守忠诚 → 收割。</li><li>撇脂 vs 渗透：有独占期撇脂，靠规模就渗透。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch7">第七章　价格策略<small>4P 中唯一直接收钱的牌：价格既是数字，也是信号</small></h2>
+<p>价格是 4P 中唯一产生收入的元素（其余三个都是成本），也是最灵活的——产品改版要一年，改价只要一分钟。正因为它好改，<b>乱改价的代价也最隐蔽</b>：损害品牌、引发价格战、训练顾客只等打折。本章从定价的三种导向出发，过一遍核心工具与价格调整战术。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 5 章产品定位（价格是定位的数字表达）、第 3 章需求（价格改变的是需求量）。<b>为什么排第七</b>：产品成型后才有成本结构与价值锚点可依。<b>支撑后续</b>：渠道加成 → 第 8 章各级加价；促销折扣 → 第 9 章销售促进；CLV → 第 11 章把价格放进顾客终身视角。</div>
+<div class="tip"><span class="lb">大白话</span>定价三问：①<b>多少钱能保本</b>（成本说了算——地板）；②<b>多少钱有人买</b>（顾客觉得值多少——天花板）；③<b>同行卖多少</b>（竞争给出参照系）。真实的好价格常落在「地板之上、天花板之下、和同行错开一点」的位置。还有一句要紧的：顾客并不真的知道成本，他们靠价格<b>猜质量</b>——所以「定太便宜」和「卖不动」经常是同一个意思。</div>
+
+<section id="c7s1">
+<h3>7.1　定价的三种导向</h3>
+<div class="def"><span class="lb">定义</span><b>①成本导向</b>：成本加成定价（成本 ×（1+加成率））——算法简单、保本清晰，但无视需求；<b>②需求（价值）导向</b>：按顾客感知价值定价——先定「值多少」再倒推成本目标；<b>③竞争导向</b>：随行就市或参照对手上下浮动——适合同质品与竞争激烈的市场。</div>
+<div class="thm"><span class="lb">原理</span><b>价格的双信号效应：</b>价格既是「要付的钱」，也是「质量的线索」。在质量难判断的品类（酒、护肤、教育、礼品），低价不仅少赚钱，还<b>降低感知质量</b>、把品质型顾客吓走。因此需求导向定价的第一步不是问「顾客愿付多少」，而是先<b>把价值做实并说清</b>——价值沟通在前，价格谈判在后。这也是奢侈品从不打折、高端白酒控价的底层逻辑：价格本身就是定位的一部分。</div>
+<div class="ex"><span class="lb">例题</span>一个自研课程的培训机构：讲师成本 200 元/人·期，同行卖 600 元。用三种导向各给一个定价思路，并说明你会主用哪种。
+<details class="sol"><summary>解</summary>① 成本导向：600 元同行价下加成无意义，成本加成给出 200×(1+150%)=500 元之类——保本清晰但完全没回答「凭什么值」。② 需求导向：先问结果——学员要的是「通过率」；若该课程通过率显著高于同行，感知价值锚在「一次通过省下的重修钱与时间」，可定价 900–1200 元，并用「通过率数据 + 试听第一课」把价值说实。③ 竞争导向：定价 600±10% 跟随——省心但把「高通过率」的钱白送了。④ 主用需求导向：因为课程质量差异可验证（数据可展示）、复购与转介绍对价格不敏感——价值导向的溢价可以支撑口碑飞轮；成本导向只作为盈亏底线校验。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>三导向：成本保底线、需求定天花板、竞争给参照。</li><li>价格是质量信号：低价会把品质顾客吓走。</li><li>价值导向定价的顺序：先把价值说实，再谈价。</li></ul></div>
+</section>
+
+<section id="c7s2">
+<h3>7.2　盈亏平衡与目标利润定价</h3>
+<div class="def"><span class="lb">定义</span><b>盈亏平衡点（BEP）</b>是总收益 = 总成本的销量：</div>
+<div class="f">Q<sub>BE</sub> = <span class="frac"><span>固定成本 FC</span><span>价格 P − 单位变动成本 VC</span></span>（分母为<b>单位贡献毛益</b>）</div>
+<p>目标利润定价在此基础上加一项：Q =（FC + 目标利润）/（P − VC）。它回答两个实战问题：「这个价，得卖多少件才不亏？」和「要赚 50 万，得卖多少件？」。</p>
+<div class="thm"><span class="lb">原理</span><b>贡献毛益是折扣的「安全余量尺」。</b>单价 100 元、变动成本 60 元，每卖一件先挣 40 元去补固定成本；若打 9 折（单价 90），贡献毛益从 40 掉到 30——<b>跌了 25%</b>，不是 10%。价格在贡献毛益里的放大效应（分母变小、销量要求的暴涨）解释了为什么「打 9 折要涨 25% 的销量才不亏」——促销前必须先算这本账，而不是拍脑袋让利。</div>
+<div class="ex"><span class="lb">例题</span>某网店商品：进货等变动成本 60 元/件，月固定成本 2 万元。①定价 100 元，月销多少件保本？②若打 9 折，保本量变成多少？③点评结论。
+<details class="sol"><summary>解</summary>① Q = 20000/(100−60) = 500 件/月。② 若定价 90 元：Q = 20000/(90−60) = 667 件/月（约 666.7，取整进位）。③ 打 9 折（单价 −10%）后保本量上升 33.4%——销量要求涨了三分之一，比折扣幅度大得多。实战含义：折扣前先估「折后增量」能否覆盖「保本量增量」，还能不能；若原月销 550 件，折后需涨到 667 件（+21%），能不能做到要靠数据说话。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>BEP = FC ÷ (P − VC)；分母是单位贡献毛益。</li><li>折扣的放大效应：价降 10%，贡献毛益可能跌 25%+。</li><li>每次让利前，先算「保本量涨到多少、增量跟不跟得上」。</li></ul></div>
+</section>
+
+<section id="c7s3">
+<h3>7.3　定价策略工具箱</h3>
+<div class="def"><span class="lb">定义</span>常用战术速览：<b>心理定价</b>（尾数 9.9 元=价格门槛下移；声望定价=整数显档次；锚定=先见贵再划算）、<b>产品组合定价</b>（主品低价耗材赚、捆绑定价、互补定价）、<b>差别定价</b>（按人群/时间/版本收不同价，前提是可分隔、可防套利）、<b>新产品定价</b>（撇脂/渗透，见 6.4）、<b>动态定价</b>（按供需实时调价）。</div>
+<div class="thm"><span class="lb">原理</span><b>差别定价=把「保留价格」全部收上来</b>——每个顾客心里有个「最高愿付价」，统一定价注定有人买亏了、有人没买成。版本划分（学生版/专业版）、时间差价（早鸟票）、人群折扣（老人票）都在收割不同人群的保留价格。<b>防套利与防公平感崩塌</b>是两个约束：隔段要隔得出「版本差异」（不然人人买低价版），差别要给得出「说得过去的理由」（老人票、早鸟，天然正当；同样的水对不同人不同价，会被骂杀熟）。</div>
+<div class="ex"><span class="lb">例题</span>一家刚上线的学习 App：年卡定价 365 元。请用工具箱设计三个提现不同心理的定价动作。
+<details class="sol"><summary>解</summary>① <b>锚定</b>：先上架「月卡 68 元」（年均 816 元），再上「年卡 365 元」——月卡的作用不是卖，是把年卡衬得像「对折再打折」。② <b>差别定价（版本化）</b>：设「基础版 365 / 家庭版 3 人 899」——家庭版收割多孩家庭的高保留价格，同时用「人均 300」做换算优惠。③ <b>尾数与场景</b>：续费季推「365 元=每天 1 元学一年」，把价格换算成使用频次，降低决策痛感；原价保留 365 的整数（教育品用整数显专业），首月体验价用 29.9 拉低门槛。④ 自查：三个动作各有独立目的（锚定/收割/降门槛），不互相打架。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>心理定价玩的是参照点：9.9 降门槛、锚定造划算、整数显档次。</li><li>差别定价两个前提：隔得出版本差异、给得出正当理由。</li><li>组合定价看全局：主品让利耗材赚钱，算总账不算单品。</li></ul></div>
+</section>
+
+<section id="c7s4">
+<h3>7.4　价格调整与价格战</h3>
+<div class="def"><span class="lb">定义</span><b>降价动因</b>：清库存、抢份额、成本下降；<b>提价动因</b>：成本通胀、供不应求、定位升级。<b>价格战</b>是行业内互相降价的螺旋，通常让全行业利润失血。促销折扣（trade discounts）、现金折扣、季节折扣、以旧换新等属于价格调整工具。</div>
+<div class="thm"><span class="lb">原理</span><b>判断要不要跟降价，先问三个问题：</b>①对手降价是因为<b>成本真降</b>（跟得起才考虑）还是<b>抛库存/补贴换规模</b>（短期行为，可按兵不动）？②降价会不会破坏我的<b>定位</b>（高端品牌跟降 = 自毁信号）？③我有没有<b>非价格应对</b>（加服务、捆绑、改款）稳住价值感知？价格战的正确姿势通常是「能不跟就不跟，要跟就跟在子品牌/新款上」，别动主力产品的价签。</div>
+<div class="ex"><span class="lb">例题</span>你是中高端乳胶枕品牌（单价 499 元），某白牌在天猫以 99 元「同款材质」发起冲锋。应对策略？
+<details class="sol"><summary>解</summary>① 先诊断：白牌的成本结构与你的定位完全不同，99 元是其商业模式（走量、低质低价），不是针对你的价格战——<b>跟降到 300 元以内会同时失去利润与定位，是最差选项</b>。② 非价格应对：强化可感知的质量证据（认证、检测报告、老客测评）；把 499 拆出「睡眠体验装」（枕头 + 试睡 30 天无理由），用零风险试用对冲价差焦虑。③ 层级防御：若低价冲击持续，用子品牌/入门款（199 元）承接价格敏感客群，主力守住 499 的定位。④ 结论：应对降价的顺序永远是「先价值、再组合、最后才动价」。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>三导向定锚，BEP 算底线，贡献毛益算折扣余量。</li><li>价格即信号：改价前先问「这会不会改写我的定位」。</li><li>价格战三问：对手为何降、我方跟不跟得起、有无非价格解法。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch8">第八章　渠道策略<small>4P 里最「重」的一张牌：把货放对地方，本身就是竞争力</small></h2>
+<p>产品再好，顾客买不到 = 没卖。渠道研究的是「价值如何流动到顾客手上」：经过几层中间商、货压在哪里、谁负责卖力推荐。渠道决策一旦做出就难以更改（签了经销商、进了大卖场，都是「结构性的」），所以它被称为 4P 里<b>最重、最长期</b>的牌——这一章学的正是怎么把这张牌押对。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 4 章定位（渠道档次必须与定位一致）、第 5 章产品分类（便利品拼密度、特殊品拼形象）。<b>为什么排第八</b>：产品与价格定好后，得先解决「在哪买得到」，第 9 章的传播才有落点。<b>支撑后续</b>：渠道促销与返利 → 第 9 章 IMC 的推式策略；全渠道体验 → 第 10 章数字营销、第 11 章顾客旅程。</div>
+<div class="tip"><span class="lb">大白话</span>渠道就是「货从工厂到你手上走过的路」。路上每停一站（经销商、批发商、零售商），都在帮你干三件事之一：<b>搬货</b>（分装、仓储、运输）、<b>垫钱</b>（先买断你的货）、<b>吆喝</b>（陈列、推荐、售后）。中间商不是「吸血鬼」，而是「外包的渠道职能」——你自己干得来就直营（成本），干不来就让他们赚一份（效率）。矿泉水能铺到村镇小卖部，靠的就是层层中间商；奢侈品只在自营店卖，靠的就是砍掉一切中间环节保形象。</div>
+
+<section id="c8s1">
+<h3>8.1　分销渠道的结构与层级</h3>
+<div class="def"><span class="lb">定义</span><b>分销渠道</b>是产品从生产者向消费者转移过程中，取得所有权或协助转移的机构集合。<b>层级</b>按中间环节计数：零层（直销：厂家 → 消费者）、一层（经零售商）、二层（经批发商 + 零售商）、三层（含代理/经销商再分发）。<b>渠道流程</b>伴随五流：实物流、所有权流、资金流、信息流、促销流。</div>
+<div class="thm"><span class="lb">原理</span><b>中间商的价值是「减少交易次数」。</b>4 家工厂各自对接 6 家零售商要 24 次交易；插入一个批发商，只要 4 + 6 = 10 次——中间商用「集中 + 分散」降低全社会的交易成本。判断要不要砍掉中间商（去中间化），就看一件事：<b>这些职能（仓储、垫资、陈列、服务）自己干是更省还是更贵</b>。很多「砍掉中间商」的直营失败，正因为省了加成、却把职能成本全背回了自家。</div>
+<div class="ex"><span class="lb">例题</span>判断：①矿泉水直营村镇小店；②奢侈品全面进驻折扣店。各错在哪个渠道逻辑上？
+<details class="sol"><summary>解</summary>① 矿泉水是便利品，命脉是<b>渠道密度</b>：村镇小店单店进货少、分散，直营的配送与维护成本远超批发层级赚的加成——应借经销商网络下沉，错在「把职能当剥削」。② 奢侈品的定位是稀缺与形象（特殊品逻辑），折扣店场景让「永不打折」的承诺穿帮，损害品牌资产——错在「渠道档次与定位冲突」。④ 通用结论：渠道结构没有优劣，只有<b>与品类逻辑、定位是否匹配</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>层级数中间环节；五流伴随：物流、所有权、资金、信息、促销。</li><li>中间商 = 外包的渠道职能；去中间化前先算职能成本。</li><li>渠道必须与品类逻辑（密度 vs 形象）和定位匹配。</li></ul></div>
+</section>
+
+<section id="c8s2">
+<h3>8.2　渠道设计与中间商选择</h3>
+<div class="def"><span class="lb">定义</span>渠道设计三步：<b>①确定覆盖强度</b>——密集分销（到处有货，便利品）、选择性分销（挑一部分，选购品）、独家分销（一地一家，特殊品）；<b>②选择中间商</b>——看其客群匹配度、经营能力、资金与口碑、渠道覆盖；<b>③明确渠道条款与责任</b>——价格政策、销售条件、区域权属、服务支持。</div>
+<div class="thm"><span class="lb">原理</span><b>覆盖强度是「密度 vs 形象」的滑杆：</b>越密越好卖（触手可及），但每密一分，形象就被稀释一分。同一品牌可以双轨并行解决冲突——主线守形象（ selective/独家），副线或子品牌走密度。<b>选择中间商的本质是选「你的品牌在谁手里被卖」</b>：店里放什么、怎么推荐，你控制不了全部，但选择就是控制。签条款时把「区域保护、陈列标准、数据共享」写清楚，是日后渠道治理的依据（见 8.3）。</div>
+<div class="ex"><span class="lb">例题</span>一个新创小家电品牌只有 5 款 SKU、资金有限，渠道从零起步。设计其首年渠道方案。
+<details class="sol"><summary>解</summary>① 覆盖强度：新品牌无品牌拉力，进大卖场要背高额入场费与账期——首年选<b>线上选择性分销</b>（主流电商旗舰店 + 内容平台带货）+ 线下少量「体验型门店」合作（品类买手店、电器集成商），避开密集分销的资金黑洞。② 中间商选择标准：客群与「设计感小家电」匹配、愿意试新品类、账期短。③ 条款设计：给合作方区域独家试用权（提高其积极性），约定统一零售价防窜货，要求销售数据回传。④ 复盘线：季度看「动销率与复购」，渠道不养闲——半年末只保留动销前 50% 的合作方加码投入。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>三种覆盖强度对应三类产品：密集/选择性/独家。</li><li>新品牌起步：先选择性 + 体验型，别用密集分销烧自己。</li><li>渠道条款四件套：价格、区域、陈列、数据——治理的抓手。</li></ul></div>
+</section>
+
+<section id="c8s3">
+<h3>8.3　渠道冲突与合作</h3>
+<div class="def"><span class="lb">定义</span><b>渠道冲突</b>分<b>垂直冲突</b>（上下层级：厂家 vs 经销商）与<b>水平冲突</b>（同级之间：A 区经销商 vs B 区窜货；线上 vs 线下）。<b>窜货</b>（低价跨区倾销）是水平冲突的头号形态；「线上线下价差」是新零售时代最常见的垂直冲突源。</div>
+<div class="thm"><span class="lb">原理</span><b>冲突的根子多是「利益分配与责任边界没写清」。</b>治理三件套：①<b>规则前置</b>——区域权属、价格体系、返利与惩罚白纸黑字；②<b>利益设计</b>——让遵守规则比破坏更赚钱（守价返利高于窜货差价）；③<b>平台机制</b>——大品牌用统一编码、扫码溯源、保证金制度压窜货成本。渠道和谐的最高形态是<b>伙伴式营销（VMS，垂直营销系统）</b>：从买卖关系升级为共同规划、共享数据的同盟。</div>
+<div class="ex"><span class="lb">例题</span>某品牌线下经销商抱怨：「你们直播间 5 折，顾客到我店里试完机扫码下单，我成了免费试用点！」给出治理方案。
+<details class="sol"><summary>解</summary>① 诊断：这是典型的<b>线上线下垂直冲突</b>——线下承担了体验与解释职能（成本），线上截走了成交（收益），利益错配。② 方案一（利益再分配）：引入<b>转介分成/防窜码</b>——线下样机贴专属码，顾客扫码下单，利润按比例分给门店，让「试」变成有佣金的「荐」。③ 方案二（职能分工）：线上专供差异化型号/套餐，与线下货不对版，减少正面价差。④ 方案三（体验补偿）：线上成交顾客的安装、调试服务仍由当地门店承接并付费——把服务变成收入。⑤ 结论：渠道冲突不怕出现，怕的是<b>只讲规则不讲利益</b>；让每个环节「干活的都挣钱」，渠道自然稳。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>冲突两型：垂直（上下级）、水平（同级/窜货）。</li><li>治理三件套：规则前置、利益设计、平台机制（溯源/保证金）。</li><li>升级方向是 VMS：从买卖到伙伴。</li></ul></div>
+</section>
+
+<section id="c8s4">
+<h3>8.4　零售、批发与全渠道</h3>
+<div class="def"><span class="lb">定义</span><b>零售</b>是把商品/服务直接卖给最终顾客的活动（含无门店零售：电商、直播、自动售货）；核心竞争维度是<b>商品组合、价格、位置、服务与体验</b>。<b>批发</b>是卖给再销售者或组织用户的中间环节，职能是集散、垫资、分装。<b>全渠道（Omni-channel）</b>是打通各触点库存、会员与体验的一体化零售：线上下单门店自提、门店买线上退。</div>
+<div class="thm"><span class="lb">原理</span><b>全渠道的关键不是「到处开店」，而是「同一个顾客的连续体验」。</b>判断标准：会员、库存、价格与售后是不是一套系统——做到「线上看、线下摸、随便哪买、随便哪退」，渠道之间就从抢生意变成了接力服务。零售的选址逻辑也随数字时代迁移：<b>「位置」从地理概念变成流量概念</b>——店在商圈，也在搜索结果第一屏、直播间、推荐流里。</div>
+<div class="ex"><span class="lb">例题</span>某服装品牌 80% 销售来自线下门店，线上只是清货通道。指出问题并给出全渠道改造要点。
+<details class="sol"><summary>解</summary>① 问题：两条渠道两套货、两个价格体系——线上清货损害形象，线下顾客上网比价后心理失衡；会员数据割裂，顾客在店外的浏览行为品牌「看不见」。② 改造要点一（货）：线上主打当季新款 + 线下同价，清货移到独立 outlet 渠道。③ 要点二（会员打通）：一客一档，线下试穿、线上加购、门店自提互相导流；导购用企业微信沉淀私域（见第 10 章）。④ 要点三（库存打通）：门店发货（线上下单就近门店发），提库存周转也提门店坪效。⑤ 结论：全渠道改造的检验标准是<b>顾客觉得「是一个品牌」，而不是「两个渠道」</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>层级与五流是渠道的解剖图；中间商是职能外包。</li><li>覆盖强度是密度与形象的滑杆；条款四件套是治理抓手。</li><li>冲突靠「利益再设计」化解，终极形态是伙伴同盟。</li><li>全渠道 = 一个顾客、一套系统的连续体验。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch9">第九章　促销与整合营销传播<small>4P 里「说话」的那张牌：在正确的阶段，对正确的人，说同一句话</small></h2>
+<p>前面三章把价值「做出来、定好价、送到位」，本章解决「让顾客知道、相信、行动」——营销传播。它的核心纪律只有一条：<b>所有传播工具必须说同一句话</b>（定位），只是对不同的耳朵换不同的说法。广告、促销、推销、公关各有所长，关键不是选哪个，而是怎么编成一支乐队。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 3 章决策五阶段（传播钩子按阶段设）、第 4 章定位（那句「同一句话」）。<b>为什么排第九</b>：产品、价格、渠道就绪后，传播才有值得说的内容。<b>支撑后续</b>：数字营销（第 10 章）是 IMC 在线上的现代化身；品牌资产（第 5 章）是传播的长期存款账户。</div>
+<div class="tip"><span class="lb">大白话</span>促销组合就像追人结婚的四位红娘：<b>广告</b>是在人群里刷脸熟（混个眼熟）；<b>销售促进</b>是「今天见一面就送奶茶」（催你行动）；<b>人员推销</b>是一对一深聊（把话说明白）；<b>公关</b>是让朋友都说他好（第三方背书最可信）。四个红娘各干各的、各说一套就全砸了；齐声说同一句好话，才成得了事——这就是 IMC。</div>
+
+<section id="c9s1">
+<h3>9.1　促销组合与传播模型</h3>
+<div class="def"><span class="lb">定义</span><b>促销组合四（五）大工具</b>：广告、销售促进（SP）、公共关系（PR）、人员推销，（数字时代加：内容/社媒）。<b>传播过程模型</b>：发送者 → 编码 → 媒介 → 解码 → 接收者，中间有「噪声」，有效传播要求发送者与接收者的<b>经验域有重叠</b>（说得对方听得懂）。</div>
+<div class="thm"><span class="lb">原理</span><b>两种推力方向：推式 vs 拉式。</b><b>推式策略</b>对准渠道成员——用返利、陈列费、业务员说服中间商进货铺货（B2B、渠道型生意主用）；<b>拉式策略</b>对准最终顾客——打广告造需求，让顾客到店里点名要（品牌型消费品主用）。多数行业是<b>推拉结合</b>。另记 AIDA 次序：注意（Attention）→ 兴趣（Interest）→ 欲望（Desire）→ 行动（Action）——一条好文案的骨架。</div>
+<div class="ex"><span class="lb">例题</span>一款新出的儿童奶酪棒，既有电视动画投放，又给超市高于行业均值的堆头费与业务员督导。分析其推拉结构是否合理。
+<details class="sol"><summary>解</summary>① 电视动画（孩子看的）+ 超市堆头（妈妈买的）——拉式造「孩子点名要」的需求，推式确保「到店就看得见、拿得到」，推拉闭环合理。② 儿童食品的购买链路是「孩子发起、妈妈决策」：拉式只对孩子是不够的，还需对妈妈一层信任传播（营养背书），否则需求拉起来也过不了决策关——建议补 PR/内容向的成分与专业背书。③ 结论：推拉结构成立，但要按<b>购买角色的接力顺序</b>补齐传播链。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>四大工具 + 传播模型（编码/解码/噪声/经验域）。</li><li>推式对渠道、拉式对顾客，多数行业推拉结合。</li><li>AIDA：传播按「注意→兴趣→欲望→行动」排兵。</li></ul></div>
+</section>
+
+<section id="c9s2">
+<h3>9.2　广告、公关与销售促进</h3>
+<div class="def"><span class="lb">定义</span><b>广告</b>：付费的非人员沟通，触达广、可重复、擅造形象——主要任务在「注意与兴趣」。预算方法常考四种：量入为出、销售百分比、竞争对等、<b>目标任务法</b>（先定任务再算钱，最科学）。<b>公共关系（PR）</b>：新闻、事件、赞助、公益——可信度高、成本低、第三方口吻，擅长「建立信任与化解危机」。<b>销售促进（SP）</b>：折扣、赠品、抽奖、试用、会员积分——短期见效快，作用在「行动」那一步。</div>
+<div class="thm"><span class="lb">原理</span><b>三者的致命副作用各不相同：</b>广告的副作用是「说太多自己」；PR 的风险是「不可控」（媒体自有立场），但正因不可控才可信；SP 的副作用最隐蔽——<b>促销上瘾</b>：顾客学会「等打折才买」，品牌利润与价格体系被长期腐蚀。因此 SP 的使用纪律是：<b>给一个不买就亏的理由</b>（季节、清仓、尝鲜、会员日），而不是「为了销量就放血」。</div>
+<div class="ex"><span class="lb">例题</span>新上市的无糖气泡水，上市季预算有限。请为「广告/PR/SP」各设计一个动作并排序优先级。
+<details class="sol"><summary>解</summary>① 新品首要任务是<b>被理解与被信任</b>，不是被便宜地买走。② PR 优先：主打「0 糖 0 卡」的公共健康话题 + 健身圈层合作——第三方口吻建立「健康可信度」，成本低、可信度高。③ 广告次之：定向投放（健身房、便利店屏幕、内容平台）重复一句话卖点（可观察性强），预算集中于「被看见」。④ SP 垫后：便利店「第二瓶 1 元」降低首次尝试门槛——注意用「尝鲜价」名义而非「清仓」，给顾客行动理由而不损伤价格形象。⑤ 结论：新品传播顺序=先信（PR）→ 再知（广告）→ 后动（SP）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>广告管知与感、PR 管信、SP 管行动——分工不同别互相顶替。</li><li>预算四法中目标任务法最科学：先任务后预算。</li><li>SP 防上瘾：每次促销都要有「正当理由」。</li></ul></div>
+</section>
+
+<section id="c9s3">
+<h3>9.3　人员推销与推销流程</h3>
+<div class="def"><span class="lb">定义</span><b>人员推销</b>是销售人员与潜在顾客面对面/一对一沟通促成交易，是 B2B 与高价值商品的主力。<b>经典七步流程</b>：寻找与鉴定潜在顾客 → 事前准备 → 接近 → 演示讲解 → 处理异议 → 成交 → 跟进（售后维系）。</div>
+<div class="thm"><span class="lb">原理</span><b>处理异议的第一原则：异议 = 仍在评估的证据。</b>「太贵了」常意味着「我想要但需要理由」——正确应对是<b>价值重申/拆解</b>（按使用寿命摊、与损失对比），而不是慌忙降价（降价既损利润又暗示「果然不值」）。成交阶段的关键是<b>识别成交信号</b>（问售后、问细节 = 已在心理试用）并及时给出低风险行动（先试后买）。</div>
+<div class="ex"><span class="lb">例题</span>顾客看完净水器演示后说：「4000 多太贵了，某品牌才 1500。」写出应对话术思路。
+<details class="sol"><summary>解</summary>① 不否定顾客、不贬低竞品，先接住异议：「您在意价格是对的，净水器是要用五六年、喝进肚子的东西。」② 价值拆解：4000 元 ÷ 5 年 ÷ 365 天 ≈ 2.2 元/天——「比一瓶水便宜，全家喝的是放心」。③ 差异重申：换芯成本与滤净标准对比（总持有成本，而非只比标价）。④ 风险对冲：30 天不满意免费拆机退——把「贵」的顾虑转换成「零风险试」。⑤ 收口识别成交信号：若顾客开始问安装与滤芯，立即推进预约，不再回到价格纠缠。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>七步流程，跟进（第 7 步）是复购的起点。</li><li>异议是购买兴趣的证据；先价值后价格，忌慌忙降价。</li><li>成交靠识别信号 + 低风险行动，不靠硬逼单。</li></ul></div>
+</section>
+
+<section id="c9s4">
+<h3>9.4　IMC：整合营销传播</h3>
+<div class="def"><span class="lb">定义</span><b>整合营销传播（IMC）</b>是把广告、公关、SP、直销、数字媒体等所有传播工具整合起来，<b>围绕同一清晰定位，向顾客输出一致信息</b>的管理过程。整合三个层次：形象一致（一个视觉、一句话）、信息一致（各触点说法不冲突）、<b>数据/触点一致</b>（会员与体验打通）。</div>
+<div class="thm"><span class="lb">原理</span><b>为什么要整合：传播的复利只认「重复与一致」。</b>顾客与品牌的每次接触都是一道薄薄的涂色，同一句话涂十次才成图；四个工具各说一套，等于四道浅色互相覆盖。IMC 的操作纪律：先由定位生成「核心信息（message house：主信息 + 三条支撑）」，再为每个工具分配它在 AIDA 链条上的岗位——<b>工具可以多，主语永远只有一个</b>。</div>
+<div class="ex"><span class="lb">例题</span>某国产跑步鞋定位「为大众跑者做的专业跑鞋」。用 message house 为一次新品上市季设计 IMC 分工。
+<details class="sol"><summary>解</summary>① 主信息（屋顶）：「认真跑步的人，穿得起的专业跑鞋」。② 支撑柱：缓震技术（专业证据）、性价比（大众价格）、本地跑团共创（大众基因）。③ 工具分岗：PR——跑圈赛事赞助与专业评测第三方背书（管「信」）；广告/内容——大众平台投放主信息+跑者真实故事（管「知与感」）；SP——跑团体验日 + 首跑装备包（管「动」，理由正当：体验而非清货）；人员/社群——门店跑步顾问与线上跑团运营（管「留」，转第 11 章顾客关系）。④ 一致性自查：所有触点都落在「专业 × 大众」这个定位句上，不喊别的口号。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>IMC = 同一信息、多工具分岗、全触点一致。</li><li>推式对渠道、拉式对顾客；AIDA 排岗位。</li><li>工具副作用各异：SP 防上瘾、PR 求可信、广告求重复。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch10">第十章　数字营销<small>把 4P 搬进线上世界：可测量、可对话、可积累</small></h2>
+<p>第 9 章的传播原则在数字世界全部适用，但数字渠道带来三件传统媒体做不到的事：<b>可测量</b>（每一步都有数据）、<b>可对话</b>（顾客能即时反馈、甚至反向传播）、<b>可积累</b>（用户资产沉淀在自己的私域里）。本章讲数字营销的漏斗逻辑、内容与私域打法、投放基础与指标体系——你会发现底层仍是老框架，只是换了仪表盘。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 9 章 IMC（数字只是新媒介与新技术）、第 3 章决策五阶段（漏斗的骨架）。<b>为什么排第十</b>：先懂传播，再学数字化，否则只会追流量不懂整合。<b>支撑后续</b>：私域与会员数据 → 第 11 章 CRM 的原料；指标体系 → 第 12 章营销效果衡量。</div>
+<div class="tip"><span class="lb">大白话</span>传统营销像在广场上发传单，发出去多少、谁看了全靠猜；数字营销像开着仪表盘开车：<b>多少人看见（曝光）、多少人点进来（点击）、多少人买了（转化）、买的人隔多久还来（复购）</b>，每一步都有数字。「私域」就是把这些来过的人加成好友、拉进群，下次不用再花钱买流量就能再触达——<b>流量是租的，用户资产是自己的</b>。</div>
+
+<section id="c10s1">
+<h3>10.1　数字营销的逻辑与漏斗</h3>
+<div class="def"><span class="lb">定义</span><b>营销漏斗</b>把顾客旅程数字化为：曝光（Impression）→ 点击（Click）→ 到达/浏览 → 加购 → 成交（转化）→ 复购/推荐。漏斗的特点：<b>每往下一层，人数变少、单个价值变高</b>——优化的艺术在于「补最漏的那一层」，而不是全网喊「要转化率」。</div>
+<div class="thm"><span class="lb">原理</span><b>公域买流量，私域养用户，产品与体验决定复购。</b>公域流量（平台推荐、竞价广告）按次付费，越涨越贵；私域（会员、社群、关注关系）边际成本近零，是利润的护城河。但私域不是「加个微信群」：它成立的前提是<b>内容与服务值得被关注</b>——用户关注你 = 允许你继续说话，滥用就会被取关。数字营销的复利公式：好内容带来关注 → 关注沉淀为用户资产 → 用户资产摊薄流量成本。</div>
+<div class="ex"><span class="lb">例题</span>某网店数据：月曝光 100 万，点击率 2%，到店加购率 20%，加购成交率 30%，客单价 200 元。①算月销售额；②点出最该先优化的环节。
+<details class="sol"><summary>解</summary>① 到达 = 100 万 × 2% = 2 万人；加购 = 2 万 × 20% = 4000 人；成交 = 4000 × 30% = 1200 单；销售额 = 1200 × 200 = 24 万元。② 找最漏的层：加购到成交 30% 意味着 70% 加购后跑了——常见原因：运费/价格在结算页劝退、缺临门一脚的信任（差评、退换政策不明）。先优化该层（如加购后限时券、显示退换保障），假设提升到 40%：销售额 = 1600 × 200 = 32 万，<b>涨 33% 的代价远小于去买 33% 更多曝光</b>。④ 结论：漏斗优化优先级 = 找最短的那块板，先内后外。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>漏斗逐层收窄；先补最漏一层，再考虑加买流量。</li><li>公域租流量、私域攒资产；私域前提是值得被关注。</li></ul></div>
+</section>
+
+<section id="c10s2">
+<h3>10.2　内容、社群与私域</h3>
+<div class="def"><span class="lb">定义</span><b>内容营销</b>是持续创作对目标人群有真实价值的非推销内容，换取注意与信任的营销方式；按目的分三层：<b>引流内容</b>（蹭话题、做热点，换曝光）、<b>信任内容</b>（教程、测评、科普，换专业感）、<b>转化内容</b>（案例、对比、答疑，换下单）。<b>社群/私域运营</b>是把用户沉淀到自有触点（会员、社群、一对一）持续经营。</div>
+<div class="thm"><span class="lb">原理</span><b>内容营销的交换逻辑：先给值，再谈卖。</b>用户的时间是稀缺品，内容必须先「白给价值」（教会一件事、省一步坑），品牌才获得持续说话的资格。社群运营的死穴是「只发广告」——群成了优惠券广播站；活群的特征是<b>成员之间有互动价值</b>（同好交流、先行试用、问题互助），品牌是「组织者」而非「广播员」。</div>
+<div class="ex"><span class="lb">例题</span>一家家用烘焙工具品牌做内容号，三个月涨粉慢、转化差。诊断其内容结构：「每周发 5 条产品促销视频 + 1 条烘焙教程」。
+<details class="sol"><summary>解</summary>① 结构倒挂：促销内容占 5/6——用户没有理由持续关注一个「天天叫我买」的账号；内容营销的底线结构通常是信任内容为主、引流为辅、转化只占少数。② 调整为「1:3:1」结构：1 条转化（产品卖点场景化）、3 条信任（烤箱温度失败抢救指南、配方复刻、避坑测评）、1 条引流（热点烘焙话题）。③ 转化路径设计：教程视频里自然出现自家工具的「顺手」而非硬夸，评论区引导领「配方 + 器材清单」沉淀私域。④ 结论：内容号的资产是「信任余额」，天天促销 = 天天提现。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>内容三层：引流换曝光、信任换专业、转化换订单——配比别倒挂。</li><li>私域的前提是持续给值；社群要成员互联，不是品牌广播。</li></ul></div>
+</section>
+
+<section id="c10s3">
+<h3>10.3　效果广告与投放基础</h3>
+<div class="def"><span class="lb">定义</span><b>效果广告</b>按可量化结果付费与优化（点击、注册、成交），与品牌广告（求记忆与好感）相对。核心计费模式：CPC（按点击）、CPM（按千次曝光）、CPA/CPS（按行动/销售）。<b>竞价逻辑</b>：平台按「出价 × 预估点击率/相关性」排序——<b>内容质量本身就是钱</b>，素材点击率高一半，等于打半价买流量。</div>
+<div class="thm"><span class="lb">原理</span><b>投放的三层优化次序：</b>①先看<b>单位经济模型</b>：一件商品的毛利决定了你「能出多少钱买一个新客」（如毛利 100 元，获客成本 CPA 必须显著低于它才转得动）；②再优化<b>素材与落地页</b>（同样的预算，点击率翻倍 = 流量半价）；③最后才是放量与扩人群。新手常反着来：先砸预算，跑亏了再回头补毛利模型——顺序错了烧的就是真金白银。</div>
+<div class="ex"><span class="lb">例题</span>某单品毛利 80 元/件，投放数据：CPC 2 元，点击到成交转化率 2%。①算获客成本并判断能否放量；②给两条降 CPA 的优先动作。
+<details class="sol"><summary>解</summary>① CPA = CPC ÷ 转化率 = 2 ÷ 0.02 = 100 元 > 毛利 80 元——<b>每单亏 20 元，不能放量</b>。② 降 CPA 两条路：a) 提转化率——优化落地页与临门一脚（首购礼、评价展示、运费门槛），转化率做到 2.7% 时 CPA = 2÷0.027 ≈ 74 元 < 80 元，模型转正；b) 提点击率——素材直击痛点场景（卖点前置、场景实拍），CTR 升到 0.1%→0.125% 的量级时 CPC 降到 1.6 元，CPA = 80 元打平。③ 再叠加复购（第 11 章 CLV）：若人均年复购 1.5 次，可承受的首单 CPA 上限实际是 120 元——判断放量的标尺从「首单毛利」升级为「顾客终身价值」。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>CPA = CPC ÷ 转化率；先算单位经济，再谈放量。</li><li>优化次序：毛利模型 → 素材/落地页 → 放量。</li><li>算上限时用 CLV 视角，别被首单毛利锁死。</li></ul></div>
+</section>
+
+<section id="c10s4">
+<h3>10.4　数据指标体系</h3>
+<div class="def"><span class="lb">定义</span>数字营销三层指标：<b>过程指标</b>（曝光、点击率 CTR、转化率 CVR、加购率——用来诊断与优化）；<b>结果指标</b>（GMV、获客成本 CAC、投入产出比 ROAS = 广告收入 ÷ 广告花费）；<b>资产指标</b>（会员数、复购率、CLV——衡量长期资产）。三层的区别：过程指标用于「开车」（天天调），资产指标用于「看路」（季度审）。</div>
+<div class="thm"><span class="lb">原理</span><b>单一指标的陷阱：什么都能刷出来。</b>曝光可买、GMV 可用大促冲、粉丝可刷——唯有一套互相制衡的组合不会撒谎：<b>GMV 高但 CAC 也高 = 虚胖；复购率与 CLV 涨 = 真健康</b>。审数据时永远三问：①这个数背后花了什么代价（成本联动）？②换个算法它还成立吗（口径）？③它随时间在涨还是掉（趋势比单点重要）？</div>
+<div class="ex"><span class="lb">例题</span>某运营月报亮点：「本月 GMV 环比 +40%，ROAS 3.0」。作为主管你还需要哪些数才能判断这份成绩单？
+<details class="sol"><summary>解</summary>① GMV +40% 的<b>来源拆分</b>：是新客放量、老客复购，还是大促囤积透支了下月？——问新增占比与复购率。② ROAS 3.0 的<b>口径</b>：收入按下单还是实付？退款率多少（高客单品类退款可吃掉大半）？按实付与含退款口径重算。③ <b>成本面</b>：CAC 环比多少？若 GMV 涨 40% 靠 CAC 涨 60% 换来，实为赔本赚吆喝。④ 资产面：会员与私域沉淀了多少（可复用流量）？⑤ 结论：单点指标只是「线索」，<b>指标组合 + 口径确认</b>才是「证据」。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>漏斗补短板优先于加买流量。</li><li>内容先给值再谈卖；私域是资产不是群发工具。</li><li>CPA ÷ 毛利定生死；优化次序别倒。</li><li>指标要成套看：过程开车、结果算账、资产看远。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch11">第十一章　顾客关系与顾客资产<small>营销的复利账户：留住一个老客，胜过找三个新客</small></h2>
+<p>前十章都在讲「怎么赢得顾客」，本章讲「怎么留住并放大」——这是现代营销从「交易思维」走向「关系思维」的转折点。核心事实：多数行业里<b>老客的维护成本远低于新客获取成本</b>，复购与转介绍才是利润的真正来源。本章的满意度、忠诚度、CLV、CRM，都是围绕「顾客资产」这一个概念展开的工具。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 1 章顾客满意（感知 − 期望）、第 10 章私域与会员数据（CRM 的原料）。<b>为什么排第十一</b>：赢得顾客的全部工具学完，才谈得上「经营关系」。<b>支撑后续</b>：CLV → 第 12 章营销预算的分配依据（好钢花在高 CLV 人群）。</div>
+<div class="tip"><span class="lb">大白话</span>老客是「复利账户」：满意度是本金，复购是利息，转介绍是滚存。<b>满意度</b> = 体验 − 期望——期望被广告吹得越高，同样的体验越容易失望，所以营销要「许诺八分、交付十分」。<b>忠诚</b>不等于「办了会员卡」：真忠诚是「下次还来 + 愿意推荐」，假忠诚只是「习惯了懒得换」。而 CLV 告诉你一个残酷又省钱的真相：<b>花 100 块维护老客的收益，常常大于花 300 块拉一个新客</b>。</div>
+
+<section id="c11s1">
+<h3>11.1　顾客满意度与忠诚</h3>
+<div class="def"><span class="lb">定义</span><b>顾客满意</b>是产品绩效与期望的比较结果：绩效 ≥ 期望 → 满意；绩效 &lt; 期望 → 不满。提高满意的两条路：<b>改善绩效</b> 与 <b>管理期望</b>。<b>顾客忠诚</b>是跨时间的重复购买意愿与行为，行为上表现为复购率、钱包份额（占顾客同类消费的比例）、推荐意愿（NPS：净推荐值 = 推荐者% − 贬损者%）。</div>
+<div class="thm"><span class="lb">原理</span><b>满意 ≠ 忠诚，忠诚 ≠ 利润。</b>满意度高不必然复购（低介入品类换品牌零成本）；被折扣留住的不是忠诚（廉价忠诚，券停就走）；甚至「最忠诚的顾客」若只买促销品，也可能是「最不赚钱的顾客」（服务成本高、只等打折）。因此经营顾客关系的正确姿势：<b>用满意度维护情感账户，用忠诚度指标筛选高价值顾客，用差异化投入区别对待</b>——对高价值顾客深度经营，对「白嫖型忠诚」设计合适的商业化路径。</div>
+<div class="ex"><span class="lb">例题</span>某咖啡店月度调研：满意度 4.6/5，但会员复购率仅 18%，且复购者 60% 只在买一送一时到店。诊断并给对策。
+<details class="sol"><summary>解</summary>① 满意 4.6 说明体验合格——问题不在「做得差」，在<b>没有到店理由与习惯</b>：满意度是「评价」，复购是「行为」，两者隔着「场景频率」。② 「只等券」说明价格锚定在促销价上——折扣训练出的不是忠诚，是等待。③ 对策一（造场景）：高频刚需产品（早餐组合）做「周卡」——把随机消费变成打卡习惯，场景优先于折扣。④ 对策二（重建价格锚）：促销改为「会员日 + 新品尝鲜价」，并让正价体验足够好（出品稳定、出杯速度），用价值感而非折扣维持复购。⑤ 对策三（撬推荐）：满意 4.6 的顾客是推荐者富矿，用「带朋友双人券」把满意度变成新客——比打折复购更划算。⑥ 结论：满意是资产，<b>不设计场景与机制，资产不生息</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>满意 = 绩效 − 期望；双路提升：改绩效 + 管期望。</li><li>忠诚看行为：复购、钱包份额、NPS；券养出的忠诚是假忠诚。</li><li>差异化投入：高价值顾客深经营，别平均用力。</li></ul></div>
+</section>
+
+<section id="c11s2">
+<h3>11.2　顾客终身价值 CLV</h3>
+<div class="def"><span class="lb">定义</span><b>顾客终身价值（CLV）</b>是顾客在与企业关系的全生命周期内，为企业带来的全部利润的折现值（简化版常按「客单毛利 × 年购买次数 × 存续年数 − 维护成本」估算）。它是「一个顾客值多少钱」的量尺，用于回答两个问题：<b>愿意花多少钱获取他？值不值得为他花多少钱维护？</b></div>
+<div class="thm"><span class="lb">原理</span><b>CLV 改写预算逻辑：从「看单笔毛利」到「看终身利润」。</b>首单亏损不可怕——获客是「投资」，只要生命周期内的总贡献为正（常见于订阅制、耗材型、内容型生意）。同样，CLV 也是分层的秤：把 80% 的资源投给头部 20% 高 CLV 顾客（服务、权益、新品优先），而不是人人发同一张券。配套指标 <b>CAC（获客成本）</b>的判据：<b>CAC &lt; CLV（常按 CLV 的 1/3 内控制）</b>，且回收周期越短越健康。</div>
+<div class="ex"><span class="lb">例题</span>订阅制咖啡豆品牌：客单毛利 60 元/月，平均订阅 14 个月，月维护成本 10 元/人。现有两个获客渠道：A 渠道 CPA 150 元，B 渠道 CPA 500 元（但用户平均订阅 30 个月）。各选哪个？
+<details class="sol"><summary>解</summary>① CLV_A ≈ 60 × 14 − 10 × 14 = 700 元；CAC 150 元 → 比率约 4.7，健康。② CLV_B ≈ 60 × 30 − 10 × 30 = 1500 元；CAC 500 元 → 比率 3，同样合格。③ 对比结论：A 渠道「便宜但用户生命周期短」，B 渠道「贵但留得住」——<b>B 的单人利润（1000 元）反而高于 A（550 元）</b>；预算富余时应加投 B，同时把 A 的用户用「订阅权益 + 内容」延长留存以摊薄 CAC。④ 结论：选渠道的标尺不是 CPA 谁更低，而是 <b>CAC ÷ CLV 谁更健康、绝对利润谁更大</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>CLV = 全生命周期利润折现；简化式 = 毛利 × 频次 × 存续 − 维护成本。</li><li>CAC &lt; CLV（约 1/3 内）才放量的标尺；首单亏损可以是投资。</li><li>资源按 CLV 分层投放，不撒胡椒面。</li></ul></div>
+</section>
+
+<section id="c11s3">
+<h3>11.3　客户关系管理 CRM</h3>
+<div class="def"><span class="lb">定义</span><b>CRM（客户关系管理）</b>是一套「以顾客数据为基础、识别与经营高价值顾客」的理念 + 流程 + 系统：收集顾客数据 → 细分与分层 → 差异化触达与权益 → 持续追踪复购与流失。它不是买一套软件，而是<b>「把顾客当资产来经营」的机制</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>CRM 的核心动作是「分层 + 差异化」：</b>经典 RFM 分层——<b>R</b>ecency（最近一次购买）、<b>F</b>requency（购买频率）、<b>M</b>onetary（购买金额）：R 高 F 高 M 高 = 头部（重点维护与新品首发）；R 高 F 低 = 潜力（激活习惯）；R 低 F 高 = 流失预警（召回动作要快）；R 低 F 低 M 低 = 沉睡（低成本唤醒或放手）。<b>流失预警比召回便宜，召回比获客便宜</b>——CRM 的日程表就沿着这条成本线设计。</div>
+<div class="ex"><span class="lb">例题</span>某美妆电商会员池 10 万人，按 RFM 分层后：①头部长客 8%；②最近 90 天活跃但仅买 1 次 22%；③600 天未购的沉睡层 40%。资源怎么配？
+<details class="sol"><summary>解</summary>① 头部 8%：新品首发、专属客服、积分加倍——投入最高，目标「钱包份额与推荐」（他们的转介绍就是最好的拉新）。② 活跃浅层 22%：复购主战场——按首购品类推「补货周期提醒 + 第二件机制」，把 1 次变 2 次（复购率每 +5%，等于免广告费多赚一批）。③ 沉睡 40%：<b>不重投入</b>——低成本唤醒（大促短信/一张高面额券试探），有响应者回流再升级运营；无响应者接受流失。④ 结论：CRM 预算不按人头平均，按 <b>RFM 层级的「边际收益」</b>分配——同样是发券，发给谁、发多少面额，答案都不同。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>CRM = 数据 → RFM 分层 → 差异化投入 → 追踪闭环。</li><li>成本序：预警 &lt; 召回 &lt; 获客；资源跟边际收益走。</li><li>CRM 是机制不是软件；数据不闭环等于没有 CRM。</li></ul></div>
+</section>
+
+<section id="c11s4">
+<h3>11.4　顾客抱怨与服务修复</h3>
+<div class="def"><span class="lb">定义</span><b>服务修复（service recovery）</b>是在顾客经历失望后，通过及时补救重建信任的过程。关键事实（服务修复悖论）：<b>经历了一次出色修复的顾客，忠诚度可能高于从未出问题的顾客</b>——前提是「处理快、态度诚、补偿够、解释少而准」。</div>
+<div class="thm"><span class="lb">原理</span><b>抱怨的顾客其实是「给你机会的顾客」。</b>多数不满者选择沉默并直接流失，且向身边人传播负面口碑；愿意抱怨的，是仍想与你继续关系的人。因此服务体系的设计原则：<b>降低投诉门槛（入口无处不在）+ 授权一线（当场能解决）+ 复盘闭环（把个案变成流程改进）</b>。危机公关的先后次序永远是：先共情与止损，再查事实，最后才是解释。</div>
+<div class="ex"><span class="lb">例题</span>顾客在社交平台投诉：「周年纪念日外卖蛋糕送晚了 2 小时且造型塌了」，已获数百转发。写出处理步骤。
+<details class="sol"><summary>解</summary>① 一小时原则：<b>先共情、公开承诺处理</b>（「这是我们不该犯的错，正在联系您处理」）——热度期沉默或辩解都是火上浇油。② 一对一止损：公开处理框架 + 私信落地——全额退款、免费重做，并附上「下次纪念日的补偿券」（把关系延长到未来）。③ 一线授权：本例的根因若是「高峰期配送排班」流程问题，补偿之外必须改流程（纪念日订单打标、前置配送），<b>否则同样投诉必然重演</b>。④ 复盘对外：改完后适度公开「我们为此改了什么」——把危机处理成「这家店真的在乎顾客」的信任广告。⑤ 结论：服务修复的价值不在赔偿金额，在<b>「被认真对待」的体验</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>满意是评价、复购是行为；中间要靠「场景 + 机制」搭桥。</li><li>CLV 改写预算：CAC 对标 CLV，资源分层投放。</li><li>CRM 是 RFM 分层 + 差异化运营，不是软件采购。</li><li>抱怨是关系仍存的信号：快、诚、够，个案变流程。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch12">第十二章　营销战略与管理过程<small>收官：把全部工具装进「计划—执行—控制」的管理循环</small></h2>
+<p>前十一章学了战术工具箱：STP 定方向，4P 打执行，顾客资产做沉淀。本章把它们装进管理框架：<b>公司层面</b>如何决定做哪些业务（BCG 组合分析），<b>营销层面</b>如何写一份能落地的计划，如何花钱、衡量效果，以及营销的社会责任底线。学完本章，你手里的就不再是散装招式，而是一套完整打法。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：全书各章——本章是「总装车间」。<b>为什么排最后</b>：管理过程（计划→执行→控制）串联所有工具，且预算与效果衡量需要 CLV（第 11 章）、指标体系（第 10 章）作为输入。<b>收官检验</b>：读完本章后，应能独立为一个小生意写出完整营销方案——这是全书的毕业考。</div>
+<div class="tip"><span class="lb">大白话</span>营销管理像种一片果园：<b>BCG 分析</b>是决定哪几棵树浇水施肥（明星）、哪几棵摘果就好（现金牛）、哪几棵该砍（瘦狗）；<b>营销计划</b>是种植日历（何时育苗何时收获）；<b>预算与衡量</b>是看天时看收成（投入产出）；<b>社会责任</b>是别用违禁农药——不然今年丰收、明年果园被封。管理循环的真谛：<b>计划不是写完就完，控制环节会把偏差反馈回下一轮计划</b>——像导航一样不停重新规划路线。</div>
+
+<section id="c12s1">
+<h3>12.1　公司战略与业务组合（BCG）</h3>
+<div class="def"><span class="lb">定义</span><b>BCG 矩阵</b>用两个维度评估业务组合：市场<b>增长率</b>（外部吸引力）× 相对<b>市场份额</b>（自身实力），分四象限：<b>明星</b>（高增长高份额——加大投入）、<b>现金牛</b>（低增长高份额——收割输血）、<b>问题</b>（高增长低份额——选择性押注或放弃）、<b>瘦狗</b>（低增长低份额——收缩退出）。健康组合的套路：<b>现金牛养明星与问题，问题里选出未来的明星</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>矩阵的真正用途是「资源配置的纪律」。</b>人性偏向平均主义（每块业务都给点钱），结果是明星饿着、瘦狗吸血。BCG 的价值是逼你回答：钱从哪来（现金牛）、钱去哪去（明星 + 被选中的问题）、钱从哪撤（瘦狗与落选的问题）。注意两个使用前提：①市场增长率是<b>行业的</b>而非自家增速；②高份额的意义是<b>相对</b>最大竞争对手的份额——这是矩阵常被用错的两个口径。</div>
+<div class="ex"><span class="lb">例题</span>某家电集团四块业务：①冰箱（行业增速 3%，份额第一）；②扫地机器人（行业增速 25%，份额第三，与前二名差距大）；③传统 DVD 播放机（增速 −10%，份额第 5）；④洗碗机（增速 20%，份额第一）。用 BCG 给出资源处方。
+<details class="sol"><summary>解</summary>① 冰箱 = <b>现金牛</b>：份额第一但行业不增长——现金牛，任务是稳份额、控成本、多产奶，利润反哺新业务，而非再砸大额增长预算。② 扫地机器人 = <b>问题</b>：高增长但份额落后——先问「差异化路径与投入多少」：若能借洗碗机的渠道与技术切入，选择性加注；若只能跟随打价格战，果断收缩。③ 洗碗机 = <b>明星</b>：增速与份额双高——资源优先级最高，锁定增长窗口。④ DVD = <b>瘦狗</b>：有序退出，把渠道与产能转给洗碗机。⑤ 资金流向：③④撤 → ①产 → ②④投，组合从「吃老本」变成「有接棒人」。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>BCG 双维：行业增长率 × 相对份额；四象限各司其职。</li><li>资源纪律：现金牛输血、明星加注、问题精选、瘦狗撤退。</li><li>两个口径别用错：行业增速、相对份额。</li></ul></div>
+</section>
+
+<section id="c12s2">
+<h3>12.2　营销计划的构成</h3>
+<div class="def"><span class="lb">定义</span><b>营销计划</b>的标准骨架八段：<b>①执行摘要</b>（给老板看的半页纸）→ <b>②现状分析</b>（环境 SWOT + 生意数据）→ <b>③目标</b>（SMART：具体、可衡量、可达成、相关、有时限）→ <b>④战略 STP</b> → <b>⑤战术 4P/4C</b> → <b>⑥行动计划</b>（谁、何时、做什么、花多少）→ <b>⑦预算</b> → <b>⑧控制</b>（指标与检视节奏）。</div>
+<div class="thm"><span class="lb">原理</span><b>好计划的检验：每一步都能「上承目标、下接动作」。</b>最常见的坏结构是「数据归数据、动作归动作」——现状分析写了十页，战术却与洞察无关。检验方法：从任一战术动作倒问「这在解决 SWOT 里的哪个 O/S？」从目标正问「这些动作加起来够不够达到目标？」两头都对得上，计划才成立。目标更要用 SMART 校准：「提升品牌影响力」不是目标，「6 个月内目标城市 25–35 岁人群的复购率从 15% 提到 22%」才是。</div>
+<div class="ex"><span class="lb">例题</span>「明年把华南区销售额提高 30%」——把这句话改写成合格的 SMART 目标，并指出它仍缺什么。
+<details class="sol"><summary>解</summary>① SMAT 化：「2027 财年内，通过 focused 华南三省的连锁便利店渠道 + 私域运营，将核心单品销售额从 1.2 亿元提升至 1.56 亿元（+30%），其中复购贡献不低于 40%。」——具体（区域/渠道/单品）、可衡量（1.56 亿）、相关（复购口径锁定了健康增长）。② 仍缺的是：<b>可达成性的论证</b>（+30% 的依据是什么？渠道扩容测算、历史增速、竞品动量）——SMART 里的 A 不是拍胸脯，要用第 2、4 章的调研与市场测算支撑。③ 收尾检查：目标之后必须有预算与动作表支撑，否则只是愿望清单。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>计划八段；「现状—目标—动作」必须一条线上承下接。</li><li>SMART 目标可衡量、有时限、有达成论证。</li><li>行动计划落到「谁、何时、做什么、花多少」。</li></ul></div>
+</section>
+
+<section id="c12s3">
+<h3>12.3　营销预算与效果衡量</h3>
+<div class="def"><span class="lb">定义</span><b>营销预算</b>的制定方法四类：量入为出、销售百分比、竞争对等、<b>目标任务法</b>（定任务 → 估触达与转化 → 倒推预算——最科学）。<b>效果衡量</b>分两层：<b>营销审计</b>（定期全面体检：战略、组织、活动、效率）与<b>持续指标监控</b>（过程指标开车、结果指标算账、资产指标看远——见第 10 章三层指标）。</div>
+<div class="thm"><span class="lb">原理</span><b>衡量的难点是「归因与滞后」。</b>①归因：销量上涨可能是广告、也可能是季节或竞品失误——严谨的做法是留出<b>对照市场</b>（不投或少投），用差分估计广告净效应（实验思维，呼应第 2 章因果调研）。②滞后：品牌建设的效果在数月数年后才显现，只用短期 ROI 考核会把预算全推向促销——正确姿势是<b>「两条腿」考核：短期 ROI + 品牌资产指标（知名度、联想、NPS）</b>，按生意类型配权重。</div>
+<div class="ex"><span class="lb">例题</span>CMO 提案：砍掉品牌广告预算全部转投效果广告，理由「效果广告 ROI 可见、品牌广告测不出 ROI」。评估该提案。
+<details class="sol"><summary>解</summary>① 短期看提案「合理」：效果广告能立即产生可归因的销量。② 但结构上不可持续：效果广告吃的是「需求存量」——品牌广告负责制造「想买的人」（需求增量），停投后品牌搜索与自然流量逐步衰减，效果广告的转化率会随之下滑（有意图的人变少），ROI 逐月变差。③ 正确做法：按生意阶段配比（如新品期品牌 ： 效果 ≈ 4:6，成熟期 2:8），并给品牌广告配<b>可测的中期指标</b>——品牌搜索量、无提示知名度、NPS，而非以「测不出 ROI」为由免责。④ 结论：不是「要不要品牌广告」，是<b>「用对指标，让长短腿都量得出」</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>预算四法，目标任务法最科学：先任务后钱。</li><li>衡量两难：归因（用对照实验解）与滞后（用品牌资产指标补）。</li><li>短期 ROI 与品牌资产双轨考核，配比随阶段调。</li></ul></div>
+</section>
+
+<section id="c12s4">
+<h3>12.4　营销的社会责任与合规</h3>
+<div class="def"><span class="lb">定义</span><b>社会营销观念</b>（见第 1 章）在管理层面的落地，包括：<b>诚信传播</b>（不虚假宣传、不夸大功效）、<b>保护弱势群体</b>（儿童营销、老年营销的特殊责任）、<b>隐私合规</b>（数据收集与使用边界）、<b>产品安全与环保</b>（绿色营销）。在中国语境下，特别需要守住《广告法》《消费者权益保护法》《个人信息保护法》的红线。</div>
+<div class="thm"><span class="lb">原理</span><b>合规不是成本，是「信誉资产」的风控。</b>一次虚假宣传的短期收益，抵不过品牌资产的减值（第 5 章的账户被大额提现）与监管处罚；反过来，「少承诺多交付」长期看是复利。实务红线速记：<b>极限词不用</b>（「最好」「第一」需有据）、「功效需可证」（健康类尤其严格）、「数据要授权」（收集与画像须合法正当）、「对比要公平」（贬低竞品有法律风险）。</div>
+<div class="ex"><span class="lb">例题</span>判断以下文案各踩了什么红线：①「全国销量第一的代餐奶昔」；②「喝 7 天， 告别近视」；③「根据您在医院看过近视科，推荐这款护眼灯」。
+<details class="sol"><summary>解</summary>① 极限/绝对化用语：除非有权威统计来源并在广告中注明，否则违反《广告法》对绝对化用语的限制。② 疗效夸大：食品/普通商品宣称治疗功效，违法且对青少年健康有伦理问题——这类「功效」宣传是健康品类最高危红线。③ 数据合规：以医疗健康数据做个性化营销画像，缺乏合法授权基础，违反个人信息保护的原则（合法、正当、必要）。④ 通用结论：营销伦理与合规的检验标准不是「同行都这么写」，而是<b>「经不经得起监管审查与顾客的长期信任」</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>BCG 是资源配置的纪律，不是画图作业。</li><li>计划八段，检验法「上承目标、下接动作」。</li><li>衡量抓归因（实验）与滞后（品牌指标），双轨考核。</li><li>合规是信誉资产的风控：极限词、功效、数据三条红线。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="appA">附录A　大白话手册<small>每一章用一句人话讲透——直觉断了的时候来这里充电</small></h2>
+<section id="appA1"><h3>A.1　一句话本质速查表</h3>
+<table class="t-txt">
+<tr><th>章节</th><th>一句话本质</th></tr>
+<tr><td>第1章 本质与概念</td><td>营销 = 把别人想要的价值做出来、送到位、说清楚，顺便赚钱。</td></tr>
+<tr><td>第2章 环境与调研</td><td>先看清战场（环境），再问对人（调研），别用「我以为」代替数据。</td></tr>
+<tr><td>第3章 消费者行为</td><td>顾客不是被说服的，是走完「认知→搜索→评估→购买→购后」五个台阶的。</td></tr>
+<tr><td>第4章 STP</td><td>切蛋糕、挑蛋糕、在顾客脑子里刻一个词。</td></tr>
+<tr><td>第5章 产品与品牌</td><td>产品解决功能，品牌解决「凭什么记住你、多付钱」。</td></tr>
+<tr><td>第6章 新品与生命周期</td><td>产品会老，每个阶段换一副打法；越早验证越便宜。</td></tr>
+<tr><td>第7章 价格</td><td>价格是数字也是信号；让利之前先算贡献毛益这本账。</td></tr>
+<tr><td>第8章 渠道</td><td>中间商是外包的渠道职能；渠道档次必须与定位同穿一条裤子。</td></tr>
+<tr><td>第9章 促销与 IMC</td><td>工具可以多，主语只有一个：所有触点说同一句话。</td></tr>
+<tr><td>第10章 数字营销</td><td>流量是租的，用户资产是自己的；先补最漏的那层漏斗。</td></tr>
+<tr><td>第11章 顾客资产</td><td>满意是本金、复购是利息、推荐是滚存——不设机制，资产不生息。</td></tr>
+<tr><td>第12章 营销管理</td><td>计划—执行—控制的循环；资源配置要有纪律，合规是信誉的风控。</td></tr>
+</table></section>
+<section id="appA2"><h3>A.2　生活中的营销案例</h3>
+<div class="tip"><span class="lb">案例速览</span><b>超市动线</b>：牛奶永远在最里面——让你路过更多货架（渠道陈列学）。<b> airline 月度会员日</b>：给老客一个「固定行动理由」（第 11 章场景机制）。<b>「第二杯半价」</b>：差别定价里的「第二份折扣」——收割边际支付意愿低的那杯（第 7 章）。<b>奶茶店上新</b>：季度限定款 = 成熟期产品线「改款保鲜」（第 6 章）。<b>APP 弹「您有张优惠券即将过期」</b>：行为经济学 + CRM 的流失预警召回（第 11 章）。<b>直播间「最后 30 单」</b>：稀缺 + 从众，压缩决策五阶段成一瞬间（第 3、9 章）。每个日常现象背后都有一章的理论——这是检验学没学会的最好方式：看到营销动作，能说出它「在第几章」。</div></section>
+
+<h2 class="chapter" id="appB">附录B　防坑指南与口诀<small>考前 30 分钟：B.1 扫一遍防丢分，B.2 读两遍稳手感</small></h2>
+<section id="appB1"><h3>B.1　常见错误 TOP 12</h3>
+<table class="t-txt">
+<tr><th>#</th><th>错误</th><th>纠正</th></tr>
+<tr><td>1</td><td>「广告创造了人们的需要」</td><td>需要天生，广告塑造的是<b>欲望</b></td></tr>
+<tr><td>2</td><td>把营销等同于推销/广告</td><td>营销是价值创造全过程，推销只是末端一环</td></tr>
+<tr><td>3</td><td>满意度高 = 忠诚</td><td>满意是评价，忠诚是行为；隔着「场景与机制」</td></tr>
+<tr><td>4</td><td>细分变量随手选年龄性别</td><td>要选与购买理由<b>强相关</b>的变量（常是行为/利益）</td></tr>
+<tr><td>5</td><td>定位 = 一句广告词</td><td>定位是心智位置，4P 必须全体对齐，否则是口号</td></tr>
+<tr><td>6</td><td>打折越多越好</td><td>折扣有放大效应，还训练顾客「等打折」</td></tr>
+<tr><td>7</td><td>价格战直接跟降</td><td>先问对手为何降、自己跟不跟得起、有无非价格解法</td></tr>
+<tr><td>8</td><td>砍掉中间商 = 省钱</td><td>职能（仓储垫资陈列）转回自家，往往更贵</td></tr>
+<tr><td>9</td><td>用自家增速填 BCG 的「市场增长率」</td><td>用<b>行业</b>增速 × <b>相对</b>份额</td></tr>
+<tr><td>10</td><td>GMV 涨 = 营销做得好</td><td>要看 CAC、复购、口径——指标组合才不撒谎</td></tr>
+<tr><td>11</td><td>CRM = 买套软件</td><td>CRM 是「数据→分层→差异化」的经营机制</td></tr>
+<tr><td>12</td><td>产品线越长越好</td><td>每个品目都在分资源、模糊认知，做减法同样重要</td></tr>
+</table></section>
+<section id="appB2"><h3>B.2　记忆口诀总表</h3>
+<div class="tip"><span class="lb">口诀</span>
+<b>核心概念</b>：「需要天生欲塑造，加上钱来变成需（需求）；价值成本一相减，让渡价值定输赢」。<br>
+<b>经营观念</b>：「生产产品到推销，营销社会步步高；判断先看出发点，工厂顾客见分晓」。<br>
+<b>决策五阶段</b>：「知（问题认知）搜（搜索）评（评估）买（购买）后（购后），低介入时跳着走」。<br>
+<b>STP</b>：「细分五标量到足（可衡量、可到达、足量、可区分、可行动），选标先问购买由；定位要在心里占，四 P 全都跟你走」。<br>
+<b>产品三层次</b>：「核心利益形式载，附加服务放光彩」。<br>
+<b>定价</b>：「成本保底需顶天，竞争参考在中间；有独占期撇脂，靠规模就渗透；让利先算毛益账，九折不是九折难（保本量涨三成三）」。<br>
+<b>渠道</b>：「便利要密特殊独，冲突化解靠利益；一个顾客一套系统，全渠道才叫接力」。<br>
+<b>IMC</b>：「推给渠道拉给客，工具分岗说一话；广告知感公关信，促销临门踩一脚」。<br>
+<b>数字营销</b>：「公域租流私域养，漏斗先堵最漏方；CPA 除以毛利看，转正才能去放量」。<br>
+<b>顾客资产</b>：「CAC 对 CLV，三分以内才踏实；RFM 分层投，预警召回获客依次贵」。</div></section>
+
+<h2 class="chapter" id="appC">附录C　全书模型与公式速查<small>一页纸过完全部模型与公式——考前最后一站</small></h2>
+<table class="t-txt">
+<tr><th>模型/公式</th><th>内容</th><th>章节</th></tr>
+<tr><td>顾客让渡价值</td><td>总价值（产品+服务+人员+形象）− 总成本（货币+时间+体力+精力）</td><td>第1章</td></tr>
+<tr><td>顾客满意</td><td>满意 = 感知绩效 − 期望</td><td>第1/11章</td></tr>
+<tr><td>4P / 4C</td><td>产品、价格、渠道、促销 / 顾客、成本、便利、沟通</td><td>第1章</td></tr>
+<tr><td>PEST / SWOT</td><td>宏观四力 / 内外四格 + SO·ST·WO·WT 交叉策略</td><td>第2章</td></tr>
+<tr><td>调研流程</td><td>定问题 → 计划 → 收集 → 分析 → 结论；探索→描述→因果</td><td>第2章</td></tr>
+<tr><td>决策五阶段</td><td>问题认知 → 信息搜索 → 方案评估 → 购买 → 购后</td><td>第3章</td></tr>
+<tr><td>马斯洛五层次</td><td>生理 → 安全 → 社交 → 尊重 → 自我实现</td><td>第3章</td></tr>
+<tr><td>细分五标准</td><td>可衡量、可到达、足量、可区分、可行动</td><td>第4章</td></tr>
+<tr><td>新产品八步</td><td>创意→筛选→概念→战略→商业分析→开发→试销→上市</td><td>第6章</td></tr>
+<tr><td>采用者分类</td><td>2.5% → 13.5% → 34% → 34% → 16%</td><td>第6章</td></tr>
+<tr><td>PLC 四阶段</td><td>导入（知名度）→ 成长（份额）→ 成熟（忠诚/效率）→ 衰退（收割）</td><td>第6章</td></tr>
+<tr><td>盈亏平衡</td><td>Q<sub>BE</sub> = FC ÷ (P − VC)；目标利润：Q =（FC + 利润）÷（P − VC）</td><td>第7章</td></tr>
+<tr><td>渠道层级</td><td>零层直销 → 多层分销；五流：物流、所有权、资金、信息、促销</td><td>第8章</td></tr>
+<tr><td>推式/拉式、AIDA</td><td>推渠道拉顾客；注意→兴趣→欲望→行动</td><td>第9章</td></tr>
+<tr><td>营销漏斗</td><td>曝光→点击→加购→成交→复购；CPA = CPC ÷ 转化率</td><td>第10章</td></tr>
+<tr><td>ROAS</td><td>ROAS = 广告带来的收入 ÷ 广告花费</td><td>第10章</td></tr>
+<tr><td>CLV / CAC</td><td>CLV ≈ 毛利 × 频次 × 存续 − 维护成本；CAC &lt; CLV（约 1/3 内）</td><td>第11章</td></tr>
+<tr><td>RFM</td><td>Recency、Frequency、Monetary 三维分层</td><td>第11章</td></tr>
+<tr><td>BCG 矩阵</td><td>行业增长率 × 相对份额：明星/现金牛/问题/瘦狗</td><td>第12章</td></tr>
+<tr><td>SMART</td><td>具体、可衡量、可达成、相关、有时限</td><td>第12章</td></tr>
+</table>
+
+<h2 class="chapter" id="appD">附录D　术语中英对照表<small>读英文教材、看国际案例不慌——核心术语一网打尽</small></h2>
+<table class="t-txt">
+<tr><th>中文</th><th>英文</th><th>中文</th><th>英文</th></tr>
+<tr><td>市场营销</td><td>marketing</td><td>需要/欲望/需求</td><td>need / want / demand</td></tr>
+<tr><td>顾客让渡价值</td><td>customer delivered value</td><td>营销近视症</td><td>marketing myopia</td></tr>
+<tr><td>营销组合</td><td>marketing mix (4Ps)</td><td>社会营销观念</td><td>societal marketing concept</td></tr>
+<tr><td>市场细分</td><td>market segmentation</td><td>目标市场选择</td><td>targeting</td></tr>
+<tr><td>市场定位</td><td>positioning</td><td>差异化</td><td>differentiation</td></tr>
+<tr><td>产品生命周期</td><td>product life cycle (PLC)</td><td>撇脂/渗透定价</td><td>skimming / penetration pricing</td></tr>
+<tr><td>盈亏平衡点</td><td>break-even point (BEP)</td><td>贡献毛益</td><td>contribution margin</td></tr>
+<tr><td>密集/选择性/独家分销</td><td>intensive / selective / exclusive distribution</td><td>垂直营销系统</td><td>vertical marketing system (VMS)</td></tr>
+<tr><td>整合营销传播</td><td>integrated marketing communications (IMC)</td><td>销售促进</td><td>sales promotion</td></tr>
+<tr><td>公共关系</td><td>public relations (PR)</td><td>人员推销</td><td>personal selling</td></tr>
+<tr><td>营销漏斗</td><td>marketing funnel</td><td>获客成本</td><td>customer acquisition cost (CAC)</td></tr>
+<tr><td>顾客终身价值</td><td>customer lifetime value (CLV)</td><td>净推荐值</td><td>net promoter score (NPS)</td></tr>
+<tr><td>客户关系管理</td><td>customer relationship management (CRM)</td><td>服务修复</td><td>service recovery</td></tr>
+<tr><td>全渠道</td><td>omni-channel</td><td>私域流量</td><td>private-domain traffic</td></tr>
+<tr><td>品牌资产</td><td>brand equity</td><td>品牌延伸</td><td>brand extension</td></tr>
+<tr><td>钱包份额</td><td>share of wallet</td><td>营销审计</td><td>marketing audit</td></tr>
+</table>
+
+<h2 class="chapter" id="ch13">第十三章　实战应用：跨境电商、DTC 独立站与亚马逊<small>把 12 章理论搬进真实战场：亚马逊的流量飞轮、DTC 的品牌复利、跨境的市场进入</small></h2>
+<p>前十二章的框架——STP 定方向、4P 打执行、顾客资产做沉淀——在跨境电商领域不但适用，而且被平台与数据的放大镜照得更清楚：亚马逊用算法替你执行定位一致性，独立站把第 10 章的漏斗与私域变成必修课，跨境业务则把第 2 章的环境分析升级为「跨国版本」。本章把理论逐一落位，让你看到每个动作背后的章节出处。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 4 章 STP、第 5 章品牌、第 7 章定价、第 10 章数字营销、第 11 章顾客资产。<b>为什么排第十三</b>：这是全书的「实弹演习」——所有工具在同一盘生意里同时开火。<b>实战地位</b>：亚马逊卖家、DTC 创业者、跨境品牌操盘手的日常工作，本质上就是在执行本章。</div>
+<div class="tip"><span class="lb">大白话</span>三种模式一句话：<b>亚马逊 = 开在超级商场里的柜台</b>——人流量现成（平台流量），但货架位置要竞价、商场规矩多、顾客记住的是商场不是你；<b>DTC 独立站 = 自己开的品牌专卖店</b>——顾客记住的是你，复利在你手里，但没人流，得自己拉客（内容+广告）；<b>跨境 = 去别的国家开店</b>——前两样技能之外，还要懂当地的语言、物流、合规与消费习惯。三者的营销学内核完全一致，<b>变的只是流量来源与品牌沉淀方式</b>。</div>
+
+<section id="c13s1">
+<h3>13.1　亚马逊：站内流量逻辑与运营飞轮</h3>
+<div class="def"><span class="lb">定义</span><b>亚马逊运营 = 在平台算法规则内做营销组合。</b>核心构件：<b>Listing</b>（详情页 = 产品整体概念的线上化：标题与主图管点击、五点描述与 A+ 页面管转化）、<b>关键词与流量入口</b>（自然搜索、广告搜索、关联流量、站外deal），<b>广告体系</b>（SP 商品广告、SB 品牌广告、SD 展示广告），<b>飞轮效应</b>：销量 → 排名上升 → 更多自然流量 → 更多销量——第 10 章公域买流量、第 5 章品牌资产的动态版。</div>
+<div class="thm"><span class="lb">原理</span><b>平台算法的本质是「把最好卖的放最前面」，而「最好卖」由点击率×转化率×复购与评价共同定义。</b>这逼着卖家把 4P 做成一体：<b>产品</b>（Listing 图片文案 = 第 5 章包装与附加层的战场）、<b>价格</b>（第 7 章定价与 Buy Box 竞争）、<b>渠道</b>（FBA 物流 = 第 8 章渠道职能外包给平台）、<b>促销</b>（站内广告 = 第 9 章拉式策略的算法化）。飞轮起点是「单款爆品」：先用精准关键词广告（低竞争长尾词）把转化率做到类目前列，排名起飞后自然流量占比上升，ACOS（广告销售占比）随之下降——<b>这就是第 10.3 节「单位经济模型 → 素材优化 → 放量」在平台内的重演</b>。评论（Review）是平台内的品牌资产：每一次好的购后体验都在充值（第 11 章满意度账户）。</div>
+<div class="ex"><span class="lb">例题</span>一款新品瑜伽袜，上架 4 周：曝光高、点击率 0.2%（类目均值 0.4%）、转化率 8%（类目均值 10%）、ACOS 高达 60%。用本章工具诊断并提出调整顺序。
+<details class="sol"><summary>解</summary>① 漏斗定位（第 10.1 节）：点击率偏低 = <b>主图/标题/价格带</b>在搜索结果页没打赢；转化率略低 = Listing 内页有摩擦。② 先修点击（补最漏的层）：主图换成场景实拍+差异化卖点前置（第 5 章包装「3 秒信息」），标题核心词前置。③ 再修转化：五点描述按「痛点→方案→证据」重写，加 A+ 对比图与尺码表（降低评估成本，第 3 章决策五阶段的钩子）。④ 广告配合：暂停大词的泛匹配，集中预算到转化已验证的长尾词（低价快跑抢排名，第 6 章渗透逻辑）；ACOS 目标不是越低越好，新品期看「排名换利润」（第 7 章渗透定价）。⑤ 预期路径：点击率修到 ≥0.4%、转化 ≥10% 后，同等广告花费带来翻倍订单，飞轮启动、自然占比上升、ACOS 自然回落。⑥ 复盘：这道题没有任何一个动作是「新知识」——全是第 5/7/10 章的既定打法在平台规则里的排列组合。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>Listing = 产品整体概念的线上化：主图管点击、内页管转化。</li><li>飞轮 = 销量→排名→自然流量→销量；新品期用长尾词渗透启动。</li><li>ACOS 是过程指标不是目标；评论是平台内的品牌资产账户。</li></ul></div>
+</section>
+
+<section id="c13s2">
+<h3>13.2　DTC 独立站：品牌复利与私域漏斗</h3>
+<div class="def"><span class="lb">定义</span><b>DTC（Direct-to-Consumer）独立站</b>：品牌绕开平台、自建官网直接卖给消费者（Shopify 为代表）。与平台电商的本质差异：<b>流量要自己挣（无自带人流量），顾客资产归自己（数据、会员、邮件列表），品牌是唯一护城河</b>。核心公式：利润 = LTV − CAC（顾客终身价值 − 获客成本），第 11.2 节 CLV 与第 10.3 节 CPA 的实战合体。</div>
+<div class="thm"><span class="lb">原理</span><b>DTC 的营销结构是「内容种草 + 付费拉新 + 私域复购」三段引擎：</b>①<b>拉新</b>靠内容平台（TikTok/Instagram/Pinterest）的种草与付费广告——本质是第 9 章拉式策略；②<b>转化</b>靠独立站的信任设计（评价墙、退换承诺、支付方式本地化）——第 3 章降低感知风险；③<b>复购</b>靠邮件/短信/会员（私域）——第 10 章私域、第 11 章 CRM。DTC 的生死线是<b>首单能否打平（Contribution Margin ≥ CAC）或靠 LTV 回本</b>：所以选品天然偏向高毛利、高复购、可讲品牌故事（订阅、耗材、情感溢价）的品类——这正是第 4 章目标市场选择的商业版：「选一个能赢的战场」。</div>
+<div class="ex"><span class="lb">例题</span>某 DTC 精华液品牌：客单价 60 美元、毛利 70%、平均复购 2.5 次/年、留存 1.8 年，当前 Facebook 获客成本 CAC=45 美元且在缓慢上涨。①算 LTV 并判断健康度；②CAC 上涨的三层对策；③该品牌最该建什么「资产」？
+<details class="sol"><summary>解</summary>① 单客毛利 = 60×70% = 42 美元/单；LTV ≈ 42 × 2.5 × 1.8 ≈ <b>189 美元</b>；CAC/LTV = 45/189 ≈ 0.24（<1/3），模型健康但 CAC 涨势在侵蚀安全垫。② 对策三层：<b>提 LTV</b>——订阅制、组合装、会员积分（第 11 章场景机制）；<b>降 CAC</b>——素材与落地页提转化（第 10 章先内后外）、发展推荐裂变（老客带新，第 11 章）；<b>换结构</b>——加码 SEO/内容与邮件私域这类「边际成本近零」的免费复用流量（第 10 章公域租、私域养）。③ 最该建的资产：<b>邮件/短信列表与会员体系</b>——平台店铺的顾客是平台的，独立站的顾客是自己的；这是 DTC 与亚马逊模式最大的价值差，也是品牌复利的本金。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>DTC 生死线：LTV − CAC > 0；CAC 上涨靠「提 LTV + 降 CAC + 换流量结构」三路并救。</li><li>独立站三段引擎：内容拉新、信任转化、私域复购。</li><li>品牌与顾客数据是 DTC 唯一的自有资产——复利的本金。</li></ul></div>
+</section>
+
+<section id="c13s3">
+<h3>13.3　跨境电商：市场进入与本地化 4P</h3>
+<div class="def"><span class="lb">定义</span><b>跨境电商营销 = 把 STP 与 4P 搬进跨国语境。</b>新增四个变量：<b>市场选择</b>（第 4 章目标市场 + PEST 跨国版：关税、汇率、合规）、<b>本地化（localization）</b>（语言、尺寸表、节日日历、支付与物流习惯）、<b>渠道组合</b>（亚马逊/独立站/本地零售的多渠道矩阵，第 8 章全渠道）、<b>合规底线</b>（认证、税务、广告法，第 12.4 节的社会责任）。</div>
+<div class="thm"><span class="lb">原理</span><b>跨境的 STP 要「重做」而不是「翻译」：</b>第 4 章的细分变量在别国完全换样——美国按州与郊区别墅/公寓文化分，欧洲按国别与环保态度分，日本按品质敏感与包装礼俗分。同一个产品在不同市场的<b>定位属性</b>都可能不同：国内卖「性价比」，德国站要补「认证与耐用」，日本站要补「细节与包装」——<b>定位的核心属性随市场的关键购买理由而变</b>（第 4.3 节差异化三条件中的「重要」重新打分）。定价也要重算：到岸成本 = 产品 + 头程物流 + 平台佣金 + 尾程配送 + 退货损耗 + 广告，<b>先算全成本再定冠价</b>（第 7.2 节贡献毛益的跨国版），否则「定价 19.9 美元、卖一单亏一单」。</div>
+<div class="ex"><span class="lb">例题</span>某国内保温杯品牌计划进入美国市场：产品成本 4 美元，头程+尾程物流共 3.5 美元，平台佣金与退货损耗约到岸售价的 20%，目标广告费 15%。①若定价 19.9 美元，单位经济模型成立吗？②从 STP 角度给出进入策略。
+<details class="sol"><summary>解</summary>① 全成本核算：售价 19.9；佣金+退货 = 19.9×20% ≈ 3.98；广告 = 19.9×15% ≈ 2.99；合计成本 = 4 + 3.5 + 3.98 + 2.99 = 14.47；单位贡献 = 19.9 − 14.47 ≈ <b>5.4 美元</b>（毛利约 27%）——勉强为正但极薄，一次退货或汇率波动就击穿底线（第 7 章盈亏平衡的敏感度）。② 两条修正路径：<b>上移定位</b>——对标美国「车载/办公场景高端保温杯」（对标品牌 25–35 美元），加码设计与卖点（保冷 24h 数据化表达），定价 26.9 美元，毛利空间翻倍（第 4 章差异化 + 第 7 章价值导向定价）；<b>或聚焦细分</b>——主攻「越野/露营人群」做运动盖型款，避开大牌正面（第 4 章集中化）。③ 落地节奏：先亚马逊验证转化与评价，跑通后开独立站沉淀会员（第 13.2 节），节日日历对齐黑五/圣诞旺季备货。④ 复盘：这道题的每个数字都来自第 7 章，每个策略都来自第 4 章——<b>跨境没有新理论，只有更严的算术与更细的本地化</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>跨境 STP 必须重做：细分变量、定位属性、购买理由随市场而变。</li><li>定价先算到岸全成本（物流/佣金/退货/广告），再谈策略。</li><li>渠道节奏：平台验证 → 独立站沉淀 → 全渠道矩阵。</li></ul></div>
+</section>
+
+<section id="c13s4">
+<h3>13.4　整合案例：一条全链路打通 12 章</h3>
+<div class="ex"><span class="lb">例题</span>把一个「宠物冷感垫」新品从零做到年销百万美元，写出全程营销路线图（每步标注章节工具）。
+<details class="sol"><summary>解</summary>① <b>环境与调研（第 2 章）</b>：美国南部气候 + 宠物人性化消费趋势 = O；竞品评价痛点扫描（「不凉快」「狗不爱睡」）= 利益细分入口。② <b>STP（第 4 章）</b>：目标 = 南部州养大型犬的家庭犬主；定位 = 「给大狗的专业冷感，数据可验证」——差异点：降温实测 + 易清洗，避开低价白牌。③ <b>产品（第 5 章）</b>：核心利益「狗愿意躺」；形式层——抗菌面料、防滑底；附加层——可拆洗套、尺寸指南（降退货）。④ <b>定价（第 7 章）</b>：全成本 + 竞品带定价 39.9 美元（渗透中的价值感）；首月尝鲜价 34.9 有理由（新品发售）。⑤ <b>渠道（第 8 章）</b>：亚马逊起量（飞轮）→ 独立站承接品牌搜索 → 私域邮件复购（次年夏天前推「换季提醒」）。⑥ <b>传播（第 9–10 章）</b>：宠物博主开箱（PR 信任）→ SP 站内广告抢长尾词 → TikTok「狗趴上去瞬间」短视频（可观察性强，第 6 章扩散五因素）→ 评价晒单激励（社会认同）。⑪ <b>顾客资产（第 11 章）</b>：RFM 分层，头部客户推第二只折扣与猫款交叉销售；差评 24 小时服务修复。⑫ <b>管理（第 12 章）</b>：季度营销审计——ACOS、LTV/CAC、复购率三把尺；黑五预算用目标任务法反推。⑬ <b>合规（第 12.4 节）</b>：广告不宣称「治疗中暑」，认证与标签合规。⑭ 复盘一句话：百万美元生意 = 12 章工具各出一招，按顺序排在时间轴上。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>实战 = 理论工具按「调研→STP→4P→资产→管理」排列组合。</li><li>平台、独立站、跨境三种模式，营销内核一致，流量与资产归属不同。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch14">第十四章　营销定理与规则<small>压箱底的定律清单：跨行业成立的「引力常数」，与拿来就能用的心理杠杆</small></h2>
+<p>全书以「框架」为主（STP、4P、漏斗），本章补的是另一类知识：<b>跨行业、跨时代反复成立的定律与心理规则</b>。它们不是严格意义的「定理」（营销学不是数学），而是被反复验证的经验规律——帕累托法则、定位的心智阶梯、影响力六原则、AIDA 与 AARRR……记住它们，等于给全书装上「快捷键」。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：全书各章（每条定律都标注出处）。<b>使用警告</b>：定律是「默认值」不是「铁律」——先理解成立条件，再套用；违反条件地硬套定律，是新手最贵的错误之一。</div>
+<div class="tip"><span class="lb">大白话</span>这一章像「营销界的物理常数表」：<b>二八法则</b>告诉你少数客户撑起多数收入；<b>心智阶梯</b>告诉你每个品类顾客只记得住两三个名字；<b>影响力六原则</b>告诉你人为什么会说「好」；<b>AIDA/AARRR</b>告诉你顾客从看见到复购要走几步。学法则是为了<b>在正确的场合想起它</b>——所以每条都配「成立条件 + 一句话用法」。</div>
+
+<section id="c14s1">
+<h3>14.1　经典定律：帕累托、长尾、心智阶梯与飞轮</h3>
+<div class="def"><span class="lb">定律</span><b>①帕累托法则（80/20）</b>：约 80% 的结果来自 20% 的原因——80% 利润来自 20% 客户/爆款。<b>成立条件</b>：存在明显的不均匀分布（多数业务如此）。<b>用法</b>：客户分层（第 11 章 RFM）、SKU 精简（第 5 章做减法）、预算聚焦（第 12 章）。<b>②长尾理论</b>：线上渠道让大量冷门小众商品可被聚合，小众×巨大基数=可观市场。<b>成立条件</b>：边际展示/仓储成本近零（电商成立，实体店不成立——货架物理有限）。<b>用法</b>：亚马逊长尾关键词、独立站利基选品。**③心智阶梯**：顾客对每个品类只记得住极少数品牌（常提 7±2 或「数一数二」），第二名最优策略是<b>对立定位</b>而非模仿（第 4.3 节）。<b>④飞轮效应</b>：好体验→口碑→低成本获客→再投资体验——复利结构，启动最慢、后劲最大（第 11 章顾客资产、第 13.1 节平台排名）。</div>
+<div class="thm"><span class="lb">原理</span><b>定律的组合用法：二八法则找钱在哪，长尾理论找增量在哪，心智阶梯定位置，飞轮定节奏。</b>例：一家店先用二八法则盘点——发现 15% 的 SKU 贡献 70% 利润；用长尾思路把长尾 SKU 从「自建库存」改为「预售/代发」；用心智阶梯检查定位——若在主品类排第四，先切一个能进前二的子品类（如「敏感肌专用」）；用飞轮思维把利润优先投向「体验与评价」而非广告——四个定律不是四条结论，是一套<b>诊断顺序</b>。</div>
+<div class="ex"><span class="lb">例题</span>判断以下用法是否违反成立条件：①一家 30 平米社区便利店用「长尾理论」囤 2000 种冷门商品；②某品牌排名类目第四，对策是「加大广告仿照第一名」。
+<details class="sol"><summary>解</summary>① 违反：长尾成立的条件是展示与仓储成本近零，便利店的货架是稀缺资源——正确姿势是二八法则砍 SKU、把空间让给高频刚需。② 违反心智阶梯：模仿第一名=在顾客心里「确认」第一名地位；第四名的正确动作是<b>对立定位</b>或切子品类做到数一数二，再用差异化传播讲出「更」（第 4 章第二名换属性）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>80/20 找重点，长尾找增量（前提：成本近零）。</li><li>心智阶梯：进不了前二就切子品类；模仿第一名是给对手抬轿。</li><li>飞轮=体验→口碑→低成本获客的复利结构。</li></ul></div>
+</section>
+
+<section id="c14s2">
+<h3>14.2　影响力六原则与行为经济学杠杆</h3>
+<div class="def"><span class="lb">规则</span><b>西奥迪尼影响力六原则</b>（人们说「好」的六个开关）：<b>①互惠</b>——先给小恩惠（免费试用、赠品、干货内容），对方有回报冲动；<b>②承诺一致</b>——让人先做小承诺（免费试用、问卷），之后倾向保持一致（先试用后购买）；<b>③社会认同</b>——「像我们的人都这么做」（销量第一、用户评价、直播间人气）；<b>④权威</b>——专家背书、认证标志、白大褂与制服；<b>⑤喜好</b>——我们更容易答应喜欢的人（代言人、主播人设、老乡）；<b>⑥稀缺</b>——机会越少越想要（限量、限时、限定款）。行为经济学补充：<b>损失厌恶</b>（失去 100 元的痛 ≈ 得到 200 元的快乐 → 「再不买就没了」比「买了赚了」更有力）、<b>锚定效应</b>（先见 999 再见 399，第 7.3 节）、<b>默认选项的力量</b>（默认勾选的续订率远高）。</div>
+<div class="thm"><span class="lb">原理</span><b>六原则的使用纪律：真实为前提。</b>社会认同要真评价、稀缺要真限量——用假稀缺透支信任，等于烧品牌资产（第 5 章账户提现）。落地映射：免费试吃=互惠（第 9 章 SP）；「先加购后推送 5 美元券」=承诺一致+互惠；「10 万+人的选择」=社会认同；「实验室数据」=权威；主播人设=喜好；「库存仅剩 3 件」=稀缺+损失厌恶。<b>一次传播最好只按一两个开关</b>，全按一遍反而失焦（第 9 章 IMC 一致性）。</div>
+<div class="ex"><span class="lb">例题</span>用六原则+行为经济学，给一款新上市儿童护眼台灯设计一条电商详情页的说服结构（按浏览顺序）。
+<details class="sol"><summary>解</summary>① 首屏（权威+损失厌恶）：「近视率每 3 年上升 20%——孩子的台灯达标了吗？」先立风险再出方案。② 参数区（权威）：国家护眼认证 + 光学实验室照度数据。③ 场景区（喜好+社会认同）：同龄孩子书桌实拍 +「已有 12 万家庭选择」。④ 对比区（锚定）：与普通灯珠的照度对比图。⑤ 行动区（互惠+稀缺）：「30 天试戴不满意全额退（互惠），本周下单送护眼贴（稀缺：本周限量 500 套」）。⑥ 自查：全程只用真实数据与真库存——影响力开关只在<b>事实为真</b>时合法启用；任何一条造假，六原则同时变「信誉炸弹」（第 12.4 节合规红线）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>六开关：互惠、承诺一致、社会认同、权威、喜好、稀缺。</li><li>损失厌恶与锚定是定价与文案的两把常备杠杆。</li><li>真实是前提；一次只按一两个开关。</li></ul></div>
+</section>
+
+<section id="c14s3">
+<h3>14.3　流程规则：AIDA、AARRR 与营销复利</h3>
+<div class="def"><span class="lb">规则</span><b>①AIDA</b>（第 9 章）：注意→兴趣→欲望→行动——单条内容的说服骨架。<b>②AARRR 海盗指标</b>：获客（Acquisition）→激活（Activation）→留存（Retention）→收入（Revenue）→推荐（Referral）——增长团队的漏斗地图，每一步配一组指标与一队实验。<b>③营销复利法则</b>：品牌与顾客资产的回报不是线性的——广告停投当月见效（效果广告），品牌与口碑停投半年后显形（负面）；预算按「短期见效+长期复利」双轨配比（第 12.3 节）。<b>④一致性法则</b>：所有触点说同一句话——IMC 的纪律，也是品牌资产的充值纪律。</div>
+<div class="thm"><span class="lb">原理</span><b>AIDA 与 AARRR 是同一思想的两层：</b>AIDA 管「一条内容内部」的说服顺序，AARRR 管「一个用户的生命周期」的运营顺序——合起来就是「宏观用户旅程 × 微观内容骨架」。实操映射（DTC 案例）：TikTok 短视频（A：冲突开场）→ 落地页（I/D：卖点与评价）→ 首单（A：限时券）→ AARRR 的激活（开箱引导）→ 邮件复购（R）→ 推荐计划（最后一个 R）。<b>漏斗的纪律</b>（第 10.1 节）：先补最漏的一层，再放大预算——AARRR 每一步都有基准值，低于行业基线的层就是当前的主战场。</div>
+<div class="ex"><span class="lb">例题</span>某 DTC 品牌的 AARRR 数据：月 UV 10 万，注册 2 万（激活 20%），首购 2000（10%），90 天复购 600（30%），老客推荐带来新客 1200。①指出最强与最弱环节；②下一季度预算优先投哪里？
+<details class="sol"><summary>解</summary>① 逐层转化：UV→注册 20%（尚可）；注册→首购 10%（<b>最弱</b>——十分之九的注册没买东西）；复购 30%（健康）；推荐 1200 ÷ 2000 = 0.6 推荐比（<b>最强</b>——老客一人带 0.6 新客）。② 结论：激活与推荐是强项，<b>注册→首购的转化是主战场</b>——预算投向：新客首单券（互惠+损失厌恶）、落地页信任改造（第 11.3 节）、首购后的 48 小时邮件序列；同时把推荐计划制度化（老客带新双向券），把最强环节放大成增长引擎。③ 对照定律：这正是「漏斗补短板优先」（第 10 章）+「二八法则」（预算聚焦最漏层）的合并执行。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>AIDA 管内容内说服顺序，AARRR 管用户生命周期运营。</li><li>营销复利：效果广告看当月，品牌与口碑看半年——双轨配比。</li><li>定律先验条件再套用；影响力开关必须以真实为前提。</li></ul></div>
+</section>
+<h2 class="chapter" id="appE">附录E　学习资源指南<small>本教程之外往哪走：视频教程、社区论坛、知识/思路网站与推荐书单</small></h2>
+
+<p>营销学的巩固方式有三层：<b>换一个讲法再学一遍</b>（视频）、<b>把真实案例与广告拆开看</b>（网站）、<b>把疑问拿到社区验证</b>（论坛）。以下资源按用途分类，✓ 表示免费或基础功能免费。</p>
+
+<h3 id="appE1">E.1　视频课程与教程（官网 / YouTube / 公开课）</h3>
+<table>
+<tr><th style="width:26%">资源</th><th style="width:20%">类型</th><th>特点与建议用法</th></tr>
+<tr><td>① HubSpot Academy<br>academy.hubspot.com ✓</td><td>官网课程 · 英文</td><td>最系统的<b>免费数字营销认证课</b>：内容营销、SEO、邮件营销、社媒。学完本书第10章后从这里补「可操作的执行细节」，还发证书。</td></tr>
+<tr><td>② Google Skillshop / Google 数字营销课<br>skillshop.withgoogle.com ✓</td><td>官网课程 · 英文</td><td>Google 官方 Ads/Analytics 认证教程，把第10章「可测量」三个字落到点击与转化的测量上；官方出品、体系完整。</td></tr>
+<tr><td>③ Meta Blueprint<br>facebook.com/business/learn ✓</td><td>官网课程 · 英文</td><td>Meta 官方广告学习中心：受众、版位、广告系列结构。本书第13章讲投放思路，这里讲平台操作本体，两者互补。</td></tr>
+<tr><td>④ Philip Kotler《Marketing Management》配套课与讲座（YouTube）</td><td>讲座 · 英文</td><td>「现代营销学之父」科特勒的讲座与访谈，讲营销思想的<b>为什么</b>；适合读完本书后听他讲一遍营销的演变与未来。</td></tr>
+<tr><td>⑤ The Futur（YouTube）<br>thefutur.com ✓</td><td>YouTube 频道 · 英文</td><td>面向创作者与小生意的营销与品牌频道：定价、定位、品牌故事讲得极接地气，对应本书第4、5、7章的应用版。</td></tr>
+<tr><td>⑥ Marketing Week「Mini Masters in Marketing」（YouTube）✓</td><td>YouTube 系列 · 英文</td><td>知名营销评论人 Mark Ritson 的浓缩 MBA 级课程：战略优先于战术的立场鲜明，与本书第12章（战略先行）一脉相承。</td></tr>
+<tr><td>⑦ 中国大学 MOOC「市场营销学」（武汉大学等）<br>icourse163.org ✓</td><td>官网课程 · 中文</td><td>国内高校完整公开课，覆盖 4P、STP、消费者行为的标准框架，有作业与考试。想要中文课堂节奏时的首选。</td></tr>
+<tr><td>⑧ 亚马逊官方学习中心<br>advertising.amazon.com/learn · 卖家大学</td><td>官网课程 · 中英</td><td>跨境电商从业者的官方教程：广告产品、Listing 优化、品牌旗舰店。直接服务本书第13章的实战场景。</td></tr>
+</table>
+
+<h3 id="appE2">E.2　论坛与问答社区（把疑问拿出来验证）</h3>
+<table>
+<tr><th style="width:26%">社区</th><th style="width:20%">语言</th><th>特点与提问姿势</th></tr>
+<tr><td>① r/marketing · r/AskMarketing（Reddit）✓</td><td>英文</td><td>最大营销从业者社区：主版看行业讨论与案例复盘，子版提问（如「这个定位方案行不行」）回答以一线经验见长。</td></tr>
+<tr><td>② r/ecommerce · r/FulfillmentByAmazon · r/shopify（Reddit）✓</td><td>英文</td><td>跨境电商三站：亚马逊 FBA、独立站、通用电商运营。本书第13章的每个话题在这里都有真实从业者的版本。</td></tr>
+<tr><td>③ MarketingProfs · ClickZ 等营销社区<br>marketingprofs.com（部分免费）</td><td>英文</td><td>偏 B2B 与专业营销人的文章+社区，案例写作规范，适合学「怎么把营销方案写清楚」。</td></tr>
+<tr><td>④ GrowthHackers<br>growthhackers.com（存档）</td><td>英文</td><td>增长黑客（Growth Hacking）的发源地之一：AARRR 漏斗、增长实验的原始讨论都在这里，配本书第14.3节。</td></tr>
+<tr><td>⑤ 知乎「市场营销」「品牌」话题<br>zhihu.com ✓</td><td>中文</td><td>高赞回答质量参差，<b>看方法论长文 + 交叉验证</b>；搜「定位」「4P」「私域」可找到大量中文案例拆解，配本书附录A使用。</td></tr>
+<tr><td>⑥ 卖家精灵/知无不言 等跨境卖家社区<br>wssun.com 等 ✓</td><td>中文</td><td>亚马逊与跨境卖家的中文问答社区：选品、广告、站外的一线经验贴，直接对应本书第13章的中国卖家语境。</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>提问前的「三层自检」：① 我能用本书哪个模型表述这个问题（STP、4P、AARRR）？② 站内是否已有同类讨论？③ 我能否给出预算、客单、流量等真实数字？营销问题带数字问，回答质量会高一个量级。</div>
+
+<h3 id="appE3">E.3　营销知识/思路网站（持续喂料：案例、数据、视角）</h3>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:20%">类别</th><th>读什么、怎么用</th></tr>
+<tr><td>① Harvard Business Review（HBR）<br>hbr.org（部分免费）</td><td>理论与案例 · 英文</td><td>营销战略与定位思想的权威阵地：科特勒、波特、里斯的思想都在这里持续演化。每篇先猜「作者会用哪个模型」，再读论证。</td></tr>
+<tr><td>② Marketing Week<br>marketingweek.com（部分免费）</td><td>行业评论 · 英文</td><td>Mark Ritson 等人的专栏是「战略营销派」的代表：批评跟风战术、强调定位与品牌，是本书第12章的每周训练场。</td></tr>
+<tr><td>③ Nielsen / Kantar 洞察博客<br>nielsen.com · kantar.com ✓</td><td>研究报告 · 英文</td><td>消费者研究与媒介数据的权威发布方：看他们怎么把「消费者行为」（本书第3章）变成可测量的数据结论。</td></tr>
+<tr><td>④ Ad Age / Adweek<br>adage.com · adweek.com（部分免费）</td><td>广告行业 · 英文</td><td>广告与传播行业新闻：看大品牌每季度「说话」的方式，配本书第9章（IMC：对正确的人说同一句话）读。</td></tr>
+<tr><td>⑤ Social Media Examiner<br>socialmediaexaminer.com ✓</td><td>实操 · 英文</td><td>社媒与内容营销的操作手册级文章，覆盖各平台最新玩法与算法变化，是本书第10章的「每月更新包」。</td></tr>
+<tr><td>⑥ 数英网 · SocialBeta<br>digitaling.com · socialbeta.com ✓</td><td>案例库 · 中文</td><td>中文营销案例与行业资讯的集散地：数英看创意案例拆解，SocialBeta 看品牌动态与人物访谈。学「怎么拆广告」的最佳中文素材库。</td></tr>
+<tr><td>⑦ 久谦中台 · 商业评论类公众号生态<br>✓</td><td>商业分析 · 中文</td><td>深度商业与品牌分析文章的中文生态（晚点、极客视界、开柒等）：读「一家公司为什么卖得好/垮了」，练第12章的战略眼光。</td></tr>
+<tr><td>⑧ Similarweb / 生意参谋等流量与数据工具<br>similarweb.com（基础免费）</td><td>数据工具 · 中英</td><td>把「流量」变成可查的数据：竞品网站流量、渠道构成、关键词。做市场调研（本书第2章）时的第一把数字工具。</td></tr>
+</table>
+<div class="tip"><span class="lb">搭配建议</span>各挑 <b>1+1+1</b> 就够：一个课程源（如 HubSpot Academy）补操作、一个社区（如 r/marketing）丢问题、一个案例库（如数英网）每周拆一条广告或案例。资源贵在<b>拆解</b>，不在收藏多少。</div>
+
+<h3 id="appE4">E.4　推荐书籍书单（由浅入深四个阶段）</h3>
+<table>
+<tr><th style="width:24%">阶段</th><th style="width:30%">书目</th><th>说明</th></tr>
+<tr><td rowspan="3"><b>阶段一 · 入门直觉</b><br>先看见「营销无处不在」</td><td>《营销管理》<br>菲利普·科特勒（任一近期版）</td><td>营销学科的「圣经」教材：4P、STP、品牌资产等框架的出处。本书 12 章与其主线同构，可当工具书按章查阅。</td></tr>
+<tr><td>《定位》<br>里斯 & 特劳特</td><td>薄薄一册讲透「心智阶梯」：营销的战场不在货架，而在顾客脑子里。本书第4章 STP 的思想源头。</td></tr>
+<tr><td>《影响力》<br>罗伯特·西奥迪尼</td><td>六大心理杠杆（互惠、承诺、社会认同……）的行为学根基，正是本书第14.2节展开的原著。</td></tr>
+<tr><td rowspan="3"><b>阶段二 · 正经教材</b><br>把直觉升级为体系</td><td>《市场营销原理》<br>科特勒 & 阿姆斯特朗</td><td>比《营销管理》更入门的姐妹篇：案例更新、章节更短，适合零基础第一遍系统学，与本书逐章对照。</td></tr>
+<tr><td>《消费者行为学》<br>迈克尔·所罗门</td><td>把第3章扩成整本书：动机、知觉、学习、态度与社会文化因素，是读懂「顾客决策过程」的深钻版。</td></tr>
+<tr><td>《营销调研》<br>伯恩斯 & 布什</td><td>第2章（市场调研）的整书展开：问卷设计、抽样、数据分析与报告，营销里的「统计学」部分。</td></tr>
+<tr><td rowspan="2"><b>阶段三 · 视野拓展</b><br>把框架用回真实生意</td><td>《增长黑客》<br>肖恩·埃利斯 & 摩根·布朗</td><td>AARRR 漏斗与增长实验方法论的原著，数字营销（第10章）与实战篇（第13章）的进阶读物。</td></tr>
+<tr><td>《华尔街日报》/《一网打尽》类商业纪实（如贝佐斯传记《一网打尽》布拉德·斯通）</td><td>商业纪实 · 中英</td><td>读 Amazon 等公司的真实营销与增长史，检验「飞轮、顾客资产、渠道设计」在真实公司如何落地。</td></tr>
+<tr><td rowspan="2"><b>阶段四 · 思想深度</b><br>理解营销「是什么、不是什么」</td><td>《品牌思维》/《进化的品牌》（任选品牌管理进阶）</td><td>从广告走向品牌资产管理的进阶：品牌架构、品牌延伸与长期主义，配本书第5章与第11章。</td></tr>
+<tr><td>《营销想象力》<br>西奥多·莱维特（含名篇《营销短视症》）</td><td>营销思想史上的里程碑：企业到底在做「什么生意」？读完本书再读它，会对「顾客导向」四个字有根本性的理解——最适合当收官之作。</td></tr>
+</table>
+<div class="tip"><span class="lb">读法</span>教材类（科特勒、所罗门）<b>必须配合例与题</b>——每学一个框架就套一个身边品牌拆一遍；非教材类按兴趣穿插，不必按序。若只选三本：<b>《定位》→《营销管理》→《影响力》</b>，正好对应「心智 → 框架 → 撬动人」三级台阶。</div>
+
+<div class="foot">市场营销学 完整教程 · 全 14 章 + 5 附录 · 与《经济学教程》《统计学教程》同一套自学体系<br>学完的毕业考：为身边一个小生意，独立写出一页营销方案（目标 + STP + 4P + 预算 + 衡量）。</div>
+</main>
+<button id="top">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起（默认收起）
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+// 自测模式：一键展开/收起全部解答
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊广告底层逻辑 — wearesellers.com 资料整理</title>
+<style>
+  :root {
+    --primary: #e47911;
+    --dark: #232f3e;
+    --accent: #146eb4;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #2b2b2b;
+    --muted: #6b7280;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+  }
+  .layout { display: flex; max-width: 1500px; margin: 0 auto; align-items: flex-start; }
+  nav.toc {
+    position: sticky; top: 0; width: 270px; flex-shrink: 0; height: 100vh;
+    overflow-y: auto; background: var(--dark); color: #d1d5db; padding: 28px 18px 40px;
+  }
+  nav.toc .toc-title {
+    font-size: 16px; color: #fff; font-weight: 700;
+    padding-bottom: 12px; border-bottom: 2px solid var(--primary); margin-bottom: 14px;
+  }
+  nav.toc .toc-title small { display: block; font-size: 11px; color: #9ca3af; font-weight: 400; margin-top: 4px; }
+  nav.toc a {
+    display: block; color: #d1d5db; text-decoration: none; font-size: 13.5px;
+    padding: 7px 10px; border-radius: 6px; margin-bottom: 2px; border-left: 3px solid transparent;
+  }
+  nav.toc a:hover { background: rgba(255,255,255,.08); color: #fff; }
+  nav.toc a.sub { padding-left: 24px; font-size: 12.5px; color: #9ca3af; }
+  nav.toc a.sub:hover { color: #fff; }
+  nav.toc .group { margin: 12px 0 4px; font-size: 12px; color: var(--primary); font-weight: 700; letter-spacing: 1px; padding-left: 10px; }
+  main { flex: 1; min-width: 0; padding: 32px 40px 60px; }
+  header.page-head {
+    background: linear-gradient(135deg, var(--dark) 0%, #37475a 100%);
+    color: #fff; padding: 36px 32px 30px; border-radius: 12px; margin-bottom: 28px;
+  }
+  header.page-head h1 { font-size: 26px; margin-bottom: 8px; }
+  header.page-head p { color: #d1d5db; font-size: 13.5px; }
+  header.page-head p a { color: var(--primary); text-decoration: none; }
+  .summary {
+    background: #fff8ee; border-left: 4px solid var(--primary);
+    padding: 18px 22px; border-radius: 6px; margin-bottom: 32px; font-size: 15px;
+  }
+  .summary strong { color: var(--primary); }
+  h2 {
+    font-size: 21px; color: var(--dark); margin: 40px 0 18px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--primary); scroll-margin-top: 16px;
+  }
+  h2 .num {
+    background: var(--primary); color: #fff; font-size: 14px; width: 28px; height: 28px;
+    border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px;
+  }
+  .card {
+    background: var(--card); border-radius: 10px; padding: 22px 26px; margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06); scroll-margin-top: 16px;
+  }
+  .card h3 { font-size: 17px; color: var(--accent); margin-bottom: 4px; }
+  .card .link { font-size: 13px; word-break: break-all; margin-bottom: 12px; }
+  .card .link a { color: var(--accent); text-decoration: none; }
+  .card .link a:hover { text-decoration: underline; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 6px; font-size: 14.5px; }
+  li strong, p strong { color: var(--dark); }
+  .tag {
+    display: inline-block; font-size: 12px; background: #eef4fb; color: var(--accent);
+    border-radius: 12px; padding: 2px 10px; margin-left: 8px; vertical-align: middle;
+  }
+  table {
+    width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px;
+    overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.06); font-size: 14px;
+  }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  th { background: var(--dark); color: #fff; font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  td a:hover { text-decoration: underline; }
+  .conclusion {
+    background: var(--card); border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 22px 26px; margin-top: 20px;
+  }
+  .conclusion h3 { color: var(--primary); margin-bottom: 8px; }
+  .analogy {
+    background: #f0f7ff; border-left: 4px solid var(--accent);
+    padding: 12px 16px; border-radius: 6px; margin: 10px 0; font-size: 14px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0 40px; }
+  /* ---------- 章节六专用样式 ---------- */
+  .card.block-prof { border-top: 3px solid var(--primary); }
+  .card.block-plain { border-top: 3px solid var(--accent); background: #fffdf9; }
+  .prof-point, .plain-point {
+    display: flex; gap: 14px; padding: 14px 0 12px;
+    border-bottom: 1px dashed #e8e2d6;
+  }
+  .prof-point:last-child, .plain-point:last-child { border-bottom: none; padding-bottom: 2px; }
+  .prof-num {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #e47911, #f5a623); color: #fff;
+    font-weight: 700; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; box-shadow: 0 2px 5px rgba(228,121,17,.25); margin-top: 2px;
+  }
+  .plain-num {
+    flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+    background: #eef4fb; color: var(--accent); font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; border: 1.5px solid #bcd8ee; margin-top: 2px;
+  }
+  .prof-body, .plain-body { min-width: 0; }
+  .prof-body h4, .plain-body h4 {
+    font-size: 15.5px; color: var(--dark); margin-bottom: 5px; line-height: 1.5;
+  }
+  .prof-body p, .plain-body p { font-size: 14.5px; color: #374151; margin: 0; }
+  .prof-body p strong, .plain-body p strong { color: var(--dark); }
+  .term-en {
+    font-size: 11.5px; font-weight: 400; color: var(--accent);
+    background: #eef4fb; border-radius: 10px; padding: 1px 9px;
+    margin-left: 8px; vertical-align: 2px; white-space: nowrap;
+  }
+  .story-intro {
+    background: #f0f7ff; border-left: 4px solid var(--accent);
+    padding: 12px 16px; border-radius: 6px; margin: 4px 0 6px;
+    font-size: 14.5px; color: #1f3a5f;
+  }
+  .story-intro strong { color: var(--accent); }
+  .card.block-plain .plain-body p { color: #4b5563; }
+  @media (max-width: 900px) {
+    nav.toc { display: none; }
+    main { padding: 20px 16px 40px; }
+    header.page-head h1 { font-size: 22px; }
+    .card { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<nav class="toc">
+  <div class="toc-title">📑 目录<small>亚马逊广告底层逻辑 · 资料整理</small></div>
+  <a href="#summary">⭐ 综合结论</a>
+  <div class="group">一 · 核心原理</div>
+  <a class="sub" href="#c1-1">AI 捋出的底层算法原理</a>
+  <a class="sub" href="#c1-2">平台如何卖流量</a>
+  <a class="sub" href="#c1-3">两万字广告逻辑</a>
+  <div class="group">二 · 案例拆解</div>
+  <a class="sub" href="#c2-1">ACOS 优化案例</a>
+  <a class="sub" href="#c2-2">25 美金灯具老品翻新</a>
+  <a class="sub" href="#c2-3">500 美金高客单灯</a>
+  <a class="sub" href="#c2-4">自动 vs 精准结构</a>
+  <a class="sub" href="#c2-5">父体多自然位打法</a>
+  <div class="group">三 · 算法与外部来源</div>
+  <a class="sub" href="#c3-1">COSMO 完全指南</a>
+  <a class="sub" href="#c3-2">Helium 10 泼冷水</a>
+  <a class="sub" href="#c3-3">雨果网自然流量</a>
+  <a class="sub" href="#c3-4">关键词上首页实操</a>
+  <div class="group">四 · 深度长文（万字级）</div>
+  <a class="sub" href="#c4-1">底层逻辑与不同时期目的</a>
+  <a class="sub" href="#c4-2">SP 广告万字拆解</a>
+  <a class="sub" href="#c4-3">SB 品牌广告万字拆解</a>
+  <a class="sub" href="#c4-4">SD 展示型万字掌握</a>
+  <a class="sub" href="#c4-5">纯白帽广告打法</a>
+  <a class="sub" href="#c4-6">广泛匹配逻辑变动</a>
+  <a class="sub" href="#c4-7">竞价/预算/广告位 10 策略</a>
+  <div class="group">五 · AI 时代新打法</div>
+  <a class="sub" href="#c5-1">SPV + Rufus 实操</a>
+  <a class="sub" href="#c5-2">Prompts 意图广告</a>
+  <a class="sub" href="#c5-3">2026 算法变革与 WOOT</a>
+  <a class="sub" href="#c5-4">全流域广告值不值</a>
+  <a class="sub" href="#c5-5">分资金体量新品推广</a>
+  <div class="group">六 · 底层逻辑解读</div>
+  <a class="sub" href="#c6-0">专业版：算法与平台经济学</a>
+  <a class="sub" href="#c6-1">大白话版：夜市摆摊</a>
+  <a class="sub" href="#c6-2">专业术语 ↔ 人话对照表</a>
+</nav>
+
+<main>
+
+<header class="page-head">
+  <h1>亚马逊广告底层逻辑</h1>
+  <p>资料来源：<a href="https://www.wearesellers.com">知无不言跨境电商社区（wearesellers.com）</a> 及其他渠道 ｜ 整理更新：2026-12-11</p>
+</header>
+
+<div class="summary" id="summary">
+  <strong>综合结论：</strong>所有资料的底层共识高度一致——亚马逊广告的本质是<strong>平台最大化总收益（佣金 + 广告费 + 买家体验）</strong>。因此：<strong>转化率（CVR）决定长期权重，点击率（CTR）决定相关性判定，Listing 质量决定出价效率</strong>。运营上的落点是「先收录 → 精准流量卡位 → 攒评论 → 再扩关联/品牌流量」的节奏。
+</div>
+
+<h2 id="s1"><span class="num">1</span>核心原理</h2>
+
+<div class="card" id="c1-1">
+  <h3>利用 AI 研究完亚马逊官方广告文档和论文后，我把亚马逊广告的底层算法原理捋了一遍<span class="tag">最系统</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/126898">https://www.wearesellers.com/question/126898</a></p>
+  <ul>
+    <li>一次广告曝光，平台同时算<strong>三笔账</strong>：即时广告费（pCTR × CPC）、零售成交收益（pCTR × pCVR × 客单价 × 佣金）、买家体验损耗。</li>
+    <li>曝光要过<strong>三道坎</strong>：① 购物车/零售资格硬闸门（SP、SD 丢购物车曝光归零；SB 和 DSP 丢购物车<strong>仍继续扣费</strong>帮竞品引流）；② 候选池召回（PECOS 语义聚类、LTR&amp;R 行为记忆索引、ESCI 四级相关性、COSMO 常识图谱）；③ 竞拍胜出 × 预算未花光。</li>
+    <li>指标优先级：<strong>CVR 是终局底座，CTR 是相关性的即时入场券，曝光是前置阀门</strong>。</li>
+    <li>新品期广告的本质：花钱买初始行为数据，加速系统更新"后验权重"（经验贝叶斯冷启动）。</li>
+    <li>预算有限时，最优出价分配是让各定向词的<strong>边际 ROAS 相等</strong>（OPTIMUS 论文结论）。</li>
+    <li>全漏斗复利：连续投 SP 满 12 个月平均 ROAS 比首月高 11.2%；SP+SB 视频一个月广告销售额平均涨 39%；AMC 归因中 DSP+SP 受众转化率比单 SP 高 50%。</li>
+  </ul>
+</div>
+
+<div class="card" id="c1-2">
+  <h3>亚马逊是如何将流量卖给卖家的？从底层思考亚马逊广告投放思路<span class="tag">平台视角</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/93212">https://www.wearesellers.com/question/93212</a></p>
+  <ul>
+    <li><strong>流量七分法</strong>：搜索流量约 53%、详情页关联流量约 34%，二者为绝对大头；SD 更适合品牌/再定向而非打转化。</li>
+    <li><strong>底层逻辑 1：效果越好的广告位卖得越贵</strong>——热门时段竞争激烈、非热门时段可捡漏（配合分时竞价降低 ACOS）。</li>
+    <li><strong>底层逻辑 2：算法向用户推荐最匹配搜索意图的产品</strong>——COSMO 上线后，非标品打高相关长尾词性价比更高。</li>
+    <li>Listing 中加入<strong>人群 + 场景</strong>（标题、五点、图片）能提升识别速度与长尾词转化。</li>
+  </ul>
+</div>
+
+<div class="card" id="c1-3">
+  <h3>两万多字带你全面明白亚马逊广告逻辑<span class="tag">实战长文</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/126043">https://www.wearesellers.com/question/126043</a></p>
+  <ul>
+    <li>原创公式：<strong>广告表现 = Listing 质量得分 × 广告模式 × 单次竞价 × 广告权重</strong>，附 15 步自查清单。</li>
+    <li>新品前 3 个月先打搜索精准流量完成收录；评论约 <strong>100+</strong> 再开 SB、<strong>500+</strong> 再开 SD。</li>
+    <li>预算公式：第一周每天预算 = 单次竞价 × 30；之后每周按 1.1–1.4 系数递增，以周为单位调整。</li>
+    <li><strong>广告预算超支</strong>是正向信号：多开小预算活动同时超支，让系统判定链接有潜力；表现差的活动先降预算（保住超支状态）再降竞价，而非直接关停。</li>
+    <li>竞价策略分阶段：新品期 0–3 个月固定竞价 → 上升期 4–6 个月提升和降低 → 稳定期 7 个月后只降低。</li>
+    <li>先精准积累权重，再开词组、广泛——"在精准流量都啃得下的前提下，其他模式是降维打击"。</li>
+  </ul>
+</div>
+
+<h2 id="s2"><span class="num">2</span>案例拆解（实战向）</h2>
+
+<div class="card" id="c2-1">
+  <h3>ACOS 优化案例分析（官方进阶教学第九期）<span class="tag">方法论+实操</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/66850">https://www.wearesellers.com/question/66850</a></p>
+  <ul>
+    <li>核心公式推导：<strong>ACOS = 平均点击花费 ÷（客单价 × 转化率）</strong>——优化杠杆只有三个：降 CPC、提 CVR、调价格。</li>
+    <li>自动投放：高 ACOS 低转化的组减投或舍弃；手动商品投放：剔除无转化 ASIN，用 ABA 查"转化共享"，<strong>转化共享越低的 ASIN 越适合打 ASIN 广告</strong>。</li>
+    <li>关键词投放决策：数据全好→提价；部分好→参考 CPC 微调；全差→先判相关性再处理。</li>
+    <li>搜索词报告决策树 + 广告位报告：首页热门位转化最高时，对该位置竞价上浮 10%、预算倾斜。</li>
+  </ul>
+</div>
+
+<div class="card" id="c2-2">
+  <h3>从半死不活到小类第一：25 美金低客单灯具复盘（STAR 法则）<span class="tag">老品翻新</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/116385">https://www.wearesellers.com/question/116385</a></p>
+  <ul>
+    <li>起点：ACOS 100%+、TACOS 60%+、自然单仅占 20%，排名卡小类 50 名。</li>
+    <li>打法：<strong>先重塑 Listing（场景图重拍、A+ 竞品对比模块、视频拉满），再重组广告</strong>——核心大词精确匹配抢首页、挖高转化型号词、SBV 视频广告、SD/SP 竞品截流。</li>
+    <li>与排名前 5 的利润老品<strong>合并变体快速继承权重</strong>，是排名跃升的关键动作。</li>
+    <li>结果：2 个月做到小类第一，TACOS 压到 25%，自然流量占比过半。复盘要点：「先页面、再广告、重节奏」。</li>
+  </ul>
+</div>
+
+<div class="card" id="c2-3">
+  <h3>500 美金高客单专业灯：ACOS 从 65% 到 20% 的打法<span class="tag">高客单/小众</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/116667">https://www.wearesellers.com/question/116667</a></p>
+  <ul>
+    <li>小众高价产品的核心思路：<strong>窄而深的市场不做广撒网，做精准捕鱼 + 占领心智</strong>。</li>
+    <li>停掉大词和宽泛匹配，转向三类词：<strong>场景词、超长尾属性词、竞品词</strong>；配合 ASIN 定位拦截竞品详情页。</li>
+    <li>效率最高的广告来源是<strong>互补品商品定位，ACOS 长期 12%–15%</strong>，成为利润主力。</li>
+    <li>Listing 做成"技术说明书"（参数化、专业 Q&A），站外垂直 KOL 测评补信任闭环；6 个月后 ACOS 20%、TACOS 15%。</li>
+  </ul>
+</div>
+
+<div class="card" id="c2-4">
+  <h3>自动广告还是精准广告为主？一年老品的结构困惑<span class="tag">讨论帖</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/91643">https://www.wearesellers.com/question/91643</a></p>
+  <ul>
+    <li>两种打法对比：主跑自动 + 否词 + 出单词拎精准（ACOS 约 20%）；vs 自动/词组/精准组合 + 品牌视频展示辅助。</li>
+    <li>有价值的管理思路：<strong>按颜色变体拆广告组、单词单组、错开 BID 避免自己抢自己广告位</strong>；以转化率 8% 为筛选线关词。</li>
+  </ul>
+</div>
+
+<div class="card" id="c2-5">
+  <h3>关键词流量算法更新：父体下多个自然位的打法<span class="tag">算法更新</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/111787">https://www.wearesellers.com/question/111787</a></p>
+  <ul>
+    <li>秋促期间出现<strong>同一父体下不同子体同时占据多个自然位/广告位</strong>的现象，小类体量小、变体多的类目是重灾区。</li>
+    <li>应对打法：单词单组（各子体投同一个词、精准上首页、错开 CPC/BID 卡不同坑位）、单词多组（更省钱的变体渗透法）。</li>
+    <li>引入 <strong>AMC 固定人群包</strong>（搜过未买、加购未付人群）与 <strong>COSMO 意图词细化</strong>（关键词 + 型号/场景/尺寸/颜色）提升转化。</li>
+  </ul>
+</div>
+
+<h2 id="s3"><span class="num">3</span>算法专题与外部来源</h2>
+
+<div class="card" id="c3-1">
+  <h3>Amazon COSMO 完全指南（ZonGuru，英文）<span class="tag">外部来源</span></h3>
+  <p class="link">🔗 <a href="https://www.zonguru.com/blog/amazon-cosmo-guide">https://www.zonguru.com/blog/amazon-cosmo-guide</a></p>
+  <ul>
+    <li>COSMO 知识图谱规模：<strong>630 万节点、2900 万知识边、18 个大类</strong>；从 187 万"搜索-购买"对和 314 万"共买"对中提炼常识关系。</li>
+    <li>A/B 实测（约 10% 美国流量）：产品销售 +0.7%、导航交互 +8%。</li>
+    <li>重要澄清：<strong>COSMO 不是取代 A9，而是叠加其上的语义层</strong>——关键词仍决定能否进入候选池（"关键词让你被考虑，意图信号让你被推荐"）。</li>
+  </ul>
+</div>
+
+<div class="card" id="c3-2">
+  <h3>Helium 10 播客 #606：COSMO 的真相（英文）<span class="tag">外部来源</span></h3>
+  <p class="link">🔗 <a href="https://www.helium10.com/podcast/606-there-is-no-such-thing-as-the-cosmo-algorithm/">https://www.helium10.com/podcast/606</a></p>
+  <ul>
+    <li>泼冷水视角：<strong>COSMO 本质是一篇具体论文里的一个工具，被营销号泛化成了"新算法"</strong>；它代表的是持续多年的"语义搜索替代词面搜索"大趋势。</li>
+    <li>对卖家的启示不变：准确描述产品是什么、给谁用、解决什么痛点，永远好过堆砌关键词。</li>
+  </ul>
+</div>
+
+<div class="card" id="c3-3">
+  <h3>亚马逊自然流量深度解析（雨果网）<span class="tag">外部来源</span></h3>
+  <p class="link">🔗 <a href="https://www.cifnews.com/article/175949">https://www.cifnews.com/article/175949</a></p>
+  <ul>
+    <li>自然流量 = A9 关键词匹配 + COSMO 意图分发两类；<strong>自然流量订单平均转化率比广告流量高 30%–50%</strong>。</li>
+    <li>经典案例："孕妇鞋"→系统推导出"防滑鞋"；"马桶清洁剂"→推荐马桶刷/手套/清洁套装，即"用户没想到但需要"的流量。</li>
+  </ul>
+</div>
+
+<div class="card" id="c3-4">
+  <h3>广告位探讨：关键词上首页实操（AMZ123 转载自知无不言）<span class="tag">外部来源</span></h3>
+  <p class="link">🔗 <a href="https://www.amz123.com/t/yXXySFOC">https://www.amz123.com/t/yXXySFOC</a></p>
+  <ul>
+    <li>用 <strong>SPR 数值分层打词</strong>：SPR 中等的词为主投方向，SPR 低的当捡漏词；广告转化率维持在类目平均以上才能持续加权重。</li>
+    <li>用后台搜索绩效（SQR）里关键词的平台转化率对比自身广告转化率，筛出高于基准的词加投。</li>
+  </ul>
+</div>
+
+<h2 id="s4"><span class="num">4</span>深度长文推荐（万字级）</h2>
+
+<div class="card" id="c4-1">
+  <h3>亚马逊广告的底层逻辑及不同时期的目的和作用（纯文字分享）<span class="tag">体系化</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/67542">https://www.wearesellers.com/question/67542</a></p>
+  <ul>
+    <li>广告如何影响链接：<strong>曝光占比</strong>（自然位曝光固定但占比不固定，多一个广告位即曝光翻倍）→ <strong>点击率</strong>（广告位优先级天然高于自然位）→ 转化仍依托链接本身。</li>
+    <li>重要澄清：广告转化率应与广告对比、不要与自然流量混为一谈；定投竞品效果好的话，即使关掉广告链接也会<strong>永久关联</strong>在竞品下面。</li>
+    <li>成长期用广告"弯道超车"；<strong>成熟链接更需要广告做防守</strong>（位置防守 + 品牌防守）——"守大于攻"。</li>
+    <li>优化原则：<strong>降低优先、否定最后</strong>——降预算、降时间、降竞价，绝不轻易否定一个词/ASIN，因为广告表现只是一时的。</li>
+  </ul>
+</div>
+
+<div class="card" id="c4-2">
+  <h3>SP 商品广告万字拆解（广告板块 10 篇之 02，AMZ Bluesky）<span class="tag">SP 专精</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/111028">https://www.wearesellers.com/question/111028</a></p>
+  <ul>
+    <li>新品期自动广告只开<strong>紧密 + 同类</strong>两组，参考建议竞价起步，曝光不够再逐步加价。</li>
+    <li>卡首页实测法：固定竞价 + 首页溢价从高往低调，找出临界价；换"动态只降低 + 首页溢价"后最高出价 = 临界价 × (1 + 溢价)。</li>
+    <li>广告排名核心公式：<strong>最终出价 = 下一名出价 × 系数 × 下一名质量得分 ÷ 你的质量得分</strong>——上不了首页的根本原因就是出价不足或权重太低。</li>
+    <li>出价策略：精准匹配"中开高走"，广泛/商品投放"低开高走"；<strong>重点词一词一活动一组，一般词按词根分组</strong>。</li>
+  </ul>
+</div>
+
+<div class="card" id="c4-3">
+  <h3>SB 品牌广告万字拆解（广告板块 10 篇之 03）<span class="tag">SB 专精</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/111290">https://www.wearesellers.com/question/111290</a></p>
+  <ul>
+    <li>SB 三大类型（商品集 / 旗舰店焦点 / 视频）的底层架构与 SP 高度一致：都是<strong>关键词投放 + 商品投放</strong>两条线。</li>
+    <li>实用建议：SP 搭好的词库架构可<strong>原样复制到 SB/SBV</strong>，保持全店广告结构统一可管理。</li>
+  </ul>
+</div>
+
+<div class="card" id="c4-4">
+  <h3>展示型推广（SD）万字全面掌握<span class="tag">SD 专精</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/95665">https://www.wearesellers.com/question/95665</a></p>
+  <ul>
+    <li>关键归因逻辑：<strong>SD 不对关键词的点击/购买产生归因，只归因到链接绝对订单量（BSR）</strong>——SD 只能间接影响关键词排名，但对 BSR 直接起作用。</li>
+    <li>竞价方式辨析：vCPM 曝光受众最多但最泛，"转化"人群最准但基数小；标品头部适合 vCPM，泛类目需拓展上层人群。</li>
+    <li>警告：<strong>SD 的 ACOS 很漂亮不一定是好事</strong>——再营销会把本来就会买的自然单归因进来，造成"虚假繁荣"。</li>
+  </ul>
+</div>
+
+<div class="card" id="c4-5">
+  <h3>亚马逊纯白帽广告打法（万字长文）<span class="tag">冲爆款</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/101759">https://www.wearesellers.com/question/101759</a></p>
+  <ul>
+    <li>关键词按 ABA 排名三级分类：<strong>头部大词（1 万内）勇夺流量、腰部词（1–10 万）捡漏高性价比、长尾词（10 万外）低价打包测试</strong>，黑马词升级推广。</li>
+    <li>用 ABA 的<strong>点击分享 × 转化分享</strong>四象限决定打词/打 ASIN/否词；用"占位率"量化关键词与产品的相关度。</li>
+    <li>冲排名预算重点押 <strong>Top of Search</strong>（曝光量大，订单量决定自然权重）；捡漏则压商品页。</li>
+    <li>附真实 case：新品靠"强攻头部大词（占比 72%）"2 周冲到类目第 8 的完整广告结构复盘，并明确提示该打法的高资金风险。</li>
+  </ul>
+</div>
+
+<div class="card" id="c4-6">
+  <h3>关于广泛匹配底层逻辑变动的思考（劳伦斯杨杨观点讨论）<span class="tag">算法变动</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/88198">https://www.wearesellers.com/question/88198</a> ｜ 原帖：<a href="https://www.wearesellers.com/question/73554">/question/73554</a></p>
+  <ul>
+    <li>SP 广泛匹配逻辑变动：投放"A+B"会跑出"A+C"式的泛词——对照官方定义，广泛匹配是<strong>按关键字的含义 + 产品上下文</strong>扩展的语义匹配，而非词面拼接。</li>
+    <li>应对：大词慎用广泛；多加限定属性让流量更精准；<strong>埋词质量决定广泛匹配的底线</strong>，预算向绝对精准词倾斜。</li>
+  </ul>
+</div>
+
+<div class="card" id="c4-7">
+  <h3>亚马逊广告 10 大策略技巧：竞价 / 预算 / 广告位精细化<span class="tag">策略速查</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/109771">https://www.wearesellers.com/question/109771</a></p>
+  <ul>
+    <li>建议竞价区间 = 同类商品获得曝光的出价区间，区间内性价比最高；0.2/0.3 的低价出价本质是捡漏型广告定位。</li>
+    <li>三种竞价策略分场景：新开广告用<strong>固定</strong>；排名推起/稳定老品/表现差的组改<strong>只降低</strong>；很少用"提高和降低"，且与高广告位溢价叠加时最高花费 = 出价 × (1+溢价+动态提高)，容易爆 CPC。</li>
+  </ul>
+</div>
+
+<h2 id="s5"><span class="num">5</span>AI 时代新打法（2025–2026）</h2>
+
+<div class="card" id="c5-1">
+  <h3>SPV + Rufus 实操攻略：让流量更精准、转化更高<span class="tag">AI 广告实操</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/115873">https://www.wearesellers.com/question/115873</a></p>
+  <ul>
+    <li><strong>SPV（SP+Video）本质是给 AI 看的"产品说明书"</strong>：一个功能一段视频（≥7 秒），官方数据 CTR 比静态图高 9%，高客单功能复杂品转化率提升 15%–40%。</li>
+    <li>视频制作禁忌：无幻灯片拼接、无 360° 旋转、无 logo/音频/动画过渡，商品占比须超 50%；功能名 ≤3 词，描述 ≤55 字符且贴合买家搜索词。</li>
+    <li><strong>Rufus 是"买家需求翻译器"</strong>：查询"买家最关心什么/痛点/不适合人群"，反向优化 Listing 与 SPV 视频——案例中充电器调整卖点后转化率 +22%、退货率 -8%。</li>
+    <li>三阶段联动：冷启动期（0–30 天）SP 打标 + SPV 拆功能；成长期（30–90 天）开 SB、少量 SD 拦截竞品；稳定期（90 天+）SD 加预算收口，广告成本可控制在销售额 5%–10%。</li>
+    <li>含露营灯案例：3 个月自然流量占比 65%、广告成本占比 8%。</li>
+  </ul>
+</div>
+
+<div class="card" id="c5-2">
+  <h3>广告后台"Prompts"功能解析：从关键词广告走向 AI 意图广告<span class="tag">新广告形式</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/113106">https://www.wearesellers.com/question/113106</a></p>
+  <ul>
+    <li>Prompts 广告配合 Rufus 运作：<strong>不依赖关键词触发，而是"问题 + 对话"式推荐</strong>，带 Sponsored 标签出现在 AI 对话里；无需卖家设置，投 SP/SB 即自动参与。</li>
+    <li>数据在 SP 广告报告下载页新增 "Prompt" 选项（目前仅 SP）；报告中可见系统为产品匹配了哪些提示词——<strong>这是"AI 如何理解你的产品"的直接窥视窗</strong>。</li>
+    <li>关闭提示词 ≠ 问题消失：竞品会占住本属于你的赞助答案位，除非花费高转化差，否则保持开启观察。</li>
+    <li>核心启示：<strong>Listing 语义化时代来了</strong>——文案要像"人话"（卖点/人群/场景/痛点结构化），A+、品牌故事、QA 都成了 AI 学习素材；Prompt 金句可反哺标题五点和广告素材。</li>
+  </ul>
+</div>
+
+<div class="card" id="c5-3">
+  <h3>2026 年亚马逊算法变革：底层推广逻辑更新及 WOOT 高效推品案例<span class="tag">算法风向</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/120227">https://www.wearesellers.com/question/120227</a></p>
+  <ul>
+    <li>权重新标定：<strong>广告订单权重 ≈ 自然订单的 0.8 倍</strong>；促销出单权重大于日常，BD &gt; LD；广告流量在 BD 期间伴生自然流量。</li>
+    <li>新品审核前置：上线先过 <strong>CDQ 数据质量初审</strong>——信息失真、参数矛盾、变体乱挂直接限流；合规 + 转化优异的新品才拿得到 AI 推荐测试流量。</li>
+    <li>提醒：切换购物车、更换广告投放账号会连带产生权重波动，操作前要评估。</li>
+  </ul>
+</div>
+
+<div class="card" id="c5-4">
+  <h3>亚马逊全流域广告，100 美金/天起步，到底值不值？<span class="tag">全流域广告</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/126225">https://www.wearesellers.com/question/126225</a></p>
+  <ul>
+    <li>全流域广告 = 从"人管渠道"变"系统管渠道"：按买家路径三层投（上层认知→中层考虑→下层转化），系统自学最优触点组合并自动调预算；最低 <strong>100 美金/天</strong>。</li>
+    <li>考核口径变了：<strong>不是 14 天归因的短期 ROAS，而是长期销售、长期 ROAS 和新客购买数</strong>——别拿老口径评估。</li>
+    <li>扎心点："品牌新客"可能是幻觉——精铺卖家的类目互不相干时，"新客"只是过客，TACoS 涨了但没沉淀客户资产。</li>
+    <li>适合<strong>垂直爆款卖家</strong>（新客有复购/交叉购买价值）当长期投资；<strong>精铺卖家</strong>继续以单品获客成本和净利为 KPI。</li>
+    <li>结论：SP 干"验证 + 承接"的活不会被干掉，稳妥组合是 <strong>SP 承接明确需求 + 全流域管品牌触达拉新</strong>。</li>
+  </ul>
+</div>
+
+<div class="card" id="c5-5">
+  <h3>2026 年不同资金体量的亚马逊新品推广底层逻辑和实操手段<span class="tag">新品推广</span></h3>
+  <p class="link">🔗 <a href="https://www.wearesellers.com/question/116955">https://www.wearesellers.com/question/116955</a></p>
+  <ul>
+    <li>针对 Rufus 的文案实操：<strong>统计大量竞品页面上的 AI 提示小问题，在文案里做针对性回答</strong>，让 AI 收录识别、买家搜索时更易被推送。</li>
+    <li>词分类双维度：ABA 排名（1 万内大词 / 1–5 万中等词 / 5 万后长尾词）× 前台相关性（搜索结果 60%+ 类似品为强相关）。</li>
+    <li>广告节奏：第一周手动精准 + 自动紧密完成收录；第二周开广泛和自动其他匹配；标品预算结构——自动 30% + 手动精准 40% + 其他（广泛/SB/SBV/ASIN/类目）30%。</li>
+    <li>新品期（3 个月）核心指标不是 ACOS，而是<strong>"广告有没有撬动自然排名"</strong>——广告花费涨但自然流量不涨 = 只是在买短期销量。</li>
+    <li>附 AI 周复盘提示词模板：每周固定让 AI 输出流量结构变化、词的贡献与自然位沉淀、下周加价/观察/否词三分类动作。</li>
+  </ul>
+</div>
+
+<h2 id="s6"><span class="num">6</span>亚马逊广告底层逻辑解读</h2>
+
+<div class="card block-prof" id="c6-0">
+  <h3>专业版：算法机制与平台经济学——它是什么，为什么这么做</h3>
+  <div class="prof-point">
+    <div class="prof-num">1</div>
+    <div class="prof-body">
+      <h4>平台的目标函数<span class="term-en">Platform Objective</span></h4>
+      <p>亚马逊不是把广告位卖给出价最高的人，而是在解一个约束优化问题——对每次广告请求（ad request），最大化「广告收入 + 零售佣金/履约毛利 − 买家体验损耗」的<strong>长期期望收益</strong>。每个候选广告的期望价值 ≈ <strong>pCTR × CPC + pCTR × pCVR × 客单价 × take rate − 体验成本</strong>。这就是为什么一个不相关的词出 3 美元也拿不到曝光：pCTR × pCVR 太低，总期望收益反而不如一个只出 1.2 美元但转化翻倍的对手——平台算的不是你的钱包，是你的"综合贡献"。</p>
+    </div>
+  </div>
+
+  <div class="prof-point">
+    <div class="prof-num">2</div>
+    <div class="prof-body">
+      <h4>一次广告请求的完整流水线<span class="term-en">Serving Pipeline</span></h4>
+      <p>① <strong>资格过滤（Eligibility）</strong>——库存、购物车（Featured Offer）、类目合规、预算的硬闸门；② <strong>召回（Retrieval）</strong>——从亿级商品筛出千级候选，PECOS 用两层语义聚类在 280 万标签规模下实现亚毫秒推理，类目节点和核心文案模糊的商品在这一层就被剪枝；③ <strong>排序（Ranking）</strong>——深度模型预估 pCTR/pCVR，LTR&amp;R 框架把"查询-点击"历史行为作为最重要的<strong>记忆索引（memory index）</strong>，无行为数据的新品只能进"探索池"靠文本匹配碰运气；④ <strong>竞拍（Auction）</strong>——按 <strong>eCPM = Bid × pCTR × 质量因子</strong> 排序，胜出者展示；⑤ <strong>动态竞价（Dynamic Bidding / bid shading）</strong>——系统按每次曝光的成交概率实时调整出价。</p>
+    </div>
+  </div>
+
+  <div class="prof-point">
+    <div class="prof-num">3</div>
+    <div class="prof-body">
+      <h4>扣费为什么是"广义第二高价"<span class="term-en">GSP Auction</span></h4>
+      <p>实际 CPC ≈ 下一名的排名得分 ÷ 自己的质量得分 + 0.01。这是 Vickrey 第二高价拍卖思想在多槽位场景的推广，经济学上叫<strong>激励相容（incentive compatibility）</strong>：按你真实愿意付的价格报价即可，虚高没有好处、压价没有回报，拍卖效率最高；同时平台只收"刚好压过第二名"的钱，卖家体感公平，平台长期收入最大化。</p>
+    </div>
+  </div>
+
+  <div class="prof-point">
+    <div class="prof-num">4</div>
+    <div class="prof-body">
+      <h4>相关性模型从词面走向语义<span class="term-en">ESCI / COSMO</span></h4>
+      <p>ESCI 框架把"查询-商品"关系分为 Exact（精确）/ Substitute（替代）/ Complement（互补）/ Irrelevant（无关）四档——正好对应 SP 自动广告的紧密/宽泛/替代品/互补品四个匹配组。COSMO 常识图谱（SIGMOD 2024，630 万节点、2900 万知识边）从"搜索-购买""共同购买"日志中提炼 used_for_audience、used_for_event、capableOf 等常识关系，使系统从"字面匹配"升级为"意图推理"（搜"孕妇鞋"→推"防滑鞋"）。<strong>关键词决定你进不进候选池，语义意图决定你排多前</strong>。</p>
+    </div>
+  </div>
+
+  <div class="prof-point">
+    <div class="prof-num">5</div>
+    <div class="prof-body">
+      <h4>新品冷启动：贝叶斯先验与探索-利用<span class="term-en">Explore/Exploit</span></h4>
+      <p>新品没有行为数据，系统按类目和标题给一个保守的<strong>经验贝叶斯先验分</strong>；每一次真实点击和订单都在更新<strong>后验分布</strong>，表现好的链接获得指数级加大的流量配额（多臂老虎机思路：给不确定的"臂"分配探索流量）。所以新品期广告的目的不是盈利，而是<strong>购买"让算法更新信念"的样本</strong>。</p>
+    </div>
+  </div>
+
+  <div class="prof-point">
+    <div class="prof-num">6</div>
+    <div class="prof-body">
+      <h4>预算分配的最优解：边际 ROAS 相等<span class="term-en">OPTIMUS</span></h4>
+      <p>Amazon Science 的 OPTIMUS 论文用拉格朗日优化证明——在预算约束下最大化总转化量的充要条件，是每个投放渠道的<strong>边际 ROAS 相等</strong>。大词的出价存在边际递减（第 101 次溢价买来的曝光远不如第 1 次），把这部分递减溢价转移给精准长尾词和竞品详情页，总曝光和总单量更大。这是"别把钱全押大词"的数学证明。</p>
+    </div>
+  </div>
+
+  <div class="prof-point">
+    <div class="prof-num">7</div>
+    <div class="prof-body">
+      <h4>流量飞轮的本质是正反馈回路<span class="term-en">Feedback Loop</span></h4>
+      <p>广告单 → 关键词销量与 BSR 上升 → 自然排名上升 → 免费流量 → 转化历史积累 → 质量得分上升 → 同样位置的实际 CPC 下降。平台之所以故意让广告与自然排名联动，是因为卖家持续投放 = 平台持续收入，且行为数据沉淀在平台侧形成数据资产。飞轮转起来的临界点，就是从"算法猜你行"（先验）到"算法确认你行"（后验）的切换。</p>
+    </div>
+  </div>
+
+  <div class="prof-point">
+    <div class="prof-num">8</div>
+    <div class="prof-body">
+      <h4>为什么平台要这样设计<span class="term-en">Platform Economics</span></h4>
+      <p>① 亚马逊本质是<strong>抽佣的零售平台</strong>，广告是把免费搜索流量货币化的第二增长曲线（广告已是其增速最快的收入板块之一）；② <strong>双边市场效应</strong>：商品越丰富→买家越多→流量越稀缺→广告越贵，平台有动力同时扩大两端；③ 平台必须权衡<strong>短期广告收入 vs 长期买家体验（LTV）</strong>——若只看出价，搜索结果全是垃圾，买家流失、整个飞轮崩塌，因此相关性和转化率被设计成硬门槛；④ 2026 年的权重新规（广告单权重 ≈ 自然单 0.8 倍、促销单权重更高、CDQ 数据初审）表明平台在收紧"数据真实性"，让算法的信念更新建立在可信样本上。</p>
+    </div>
+  </div>
+</div>
+
+<div class="card block-plain" id="c6-1">
+  <h3>大白话版：把亚马逊广告当成"夜市摆摊"一次讲明白</h3>
+  <div class="story-intro">想象亚马逊是一个<strong>超大的夜市</strong>，你是来摆摊的卖家。下面 11 条话，保证零基础也能听懂。</div>
+
+  <div class="plain-point">
+    <div class="plain-num">1</div>
+    <div class="plain-body">
+      <h4>夜市里有两种摊位</h4>
+      <p>一种是<strong>免费摊位</strong>（自然排名），按"口碑和排队资历"分配；一种是<strong>收费摊位</strong>（广告位），谁给钱谁就能用，但——<strong>不是谁给钱多就给谁</strong>。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">2</div>
+    <div class="plain-body">
+      <h4>收费摊位怎么分？</h4>
+      <p>管理方（亚马逊）给每个想摆摊的人打分：<strong>你出多少钱 × 你的招牌多吸引人（点击率）× 进店的人买不买单（转化率）</strong>。三个相乘，总分最高的拿最好的位置。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">3</div>
+    <div class="plain-body">
+      <h4>为什么不能只看出价？</h4>
+      <p>如果只看钱，"夜宵街"的位置就会被卖手机壳的拿下。逛夜市的人被骗两次就不来了——<strong>夜市死了，摊位费也就没人交了</strong>。所以管理方宁可少赚点广告费，也要把不相关的摊主赶走。这就是你出 3 美元没曝光、别人出 1.2 美元稳坐首页的原因：他不是看谁喊得响，是看谁"来的人多、买的人多、把顾客惹毛得少"。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">4</div>
+    <div class="plain-body">
+      <h4>实际扣费不是你喊的价</h4>
+      <p>你中标后只付"刚好压过第二名"的钱（第二高价）。比如你喊 2 美元、第二名只值 0.9 美元，你大概就付 0.9 出头一点点。所以拼命加价之前先想想：<strong>真正的门槛其实是"第二名有多强"，而不是你的钱包</strong>。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">5</div>
+    <div class="plain-body">
+      <h4>广告权重 = 你的信用记录</h4>
+      <p>你在"夜宵"这个词的位置上卖得好、回头客多，管理方就会说——下次你出 0.5 美元也能站这个位置（质量得分高，同样位置花更少钱）。这就是为什么 Best Seller 出 0.3 美元就能上首页：<strong>人家的信用记录替他出了大头</strong>。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">6</div>
+    <div class="plain-body">
+      <h4>新品 = 生面孔，平台先给"试用期评分"</h4>
+      <p>你没历史，管理方不知道你是好摊主还是骗子，就先给个保守的估分，再给你一小块位置"试试摊"。每来一个真实顾客、每成交一单，你的试用期评分就被改写一次。<strong>所以新品开广告不是为了赚钱，是花钱买"让管理方改评分"的机会</strong>。评分改得越快，摊位升级越快。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">7</div>
+    <div class="plain-body">
+      <h4>飞轮 = 滚雪球</h4>
+      <p>广告带来销量 → 排名上升 → 免费客人进来 → 销量更多 → 信用记录更好 → 广告反而更便宜。<strong>前期花的每一块钱广告费，本质是在买"雪球的初速度"</strong>。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">8</div>
+    <div class="plain-body">
+      <h4>管理方同时在算三本账</h4>
+      <p>① 这个摊位的摊位费能收多少（点击费）；② 这单成交我能抽成多少（佣金）；③ 这个摊主会不会把顾客吓跑（体验损耗）。<strong>三本账加起来最划算的摊主才能拿位置</strong>——这就是所有"玄学广告问题"的答案：你不是在跟出价竞争，是在跟"三本账的总分"竞争。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">9</div>
+    <div class="plain-body">
+      <h4>预算怎么分才最聪明？</h4>
+      <p>原理一句话：<strong>当你在每个摊位上"多花 100 块能多赚回来的钱"一样多的时候，就别再挪了</strong>。大词通常先花 100 块很赚、后花 100 块亏本（边际递减）；这时候把这 100 块挪去小词、挪去竞品详情页，总单量反而更大。这就是"别把钱全押大词"的数学道理。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">10</div>
+    <div class="plain-body">
+      <h4>最新变化：夜市来了个会聊天的导购（Rufus / AI）</h4>
+      <p>以前你只要把"鞋"喊得够大声；现在顾客直接问导购"我老婆怀孕了，逛夜市该买什么鞋"，导购会带她去防滑鞋摊——<strong>哪怕那个摊主从来没喊过"孕妇鞋"这个词</strong>。所以现在的玩法是：把你的招牌、吆喝（Listing 文案）写得像人话，把"给谁用、什么场景、解决什么问题"说清楚，让导购听得懂、愿意带人来。</p>
+    </div>
+  </div>
+
+  <div class="plain-point">
+    <div class="plain-num">11</div>
+    <div class="plain-body">
+      <h4>最后一句掏心窝的话</h4>
+      <p>管理方为什么设计得这么精？不是好心，是生意——<strong>顾客留得住，摊位费和抽成才能一直收下去</strong>。你的一切运营动作，只要顺着"帮平台留住顾客"的方向走，平台就会多分你流量；逆着走，出多少钱都没用。</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="c6-2">
+  <h3>专业术语 ↔ 人话对照表</h3>
+  <table>
+    <tr><th style="width:30%">专业术语</th><th style="width:35%">人话（夜市版）</th><th>运营落点</th></tr>
+    <tr><td>pCTR（预估点击率）</td><td>系统猜"多少人看到招牌会进店"</td><td>主图、价格标签决定</td></tr>
+    <tr><td>pCVR（预估转化率）</td><td>猜"进店的人有几个掏钱"</td><td>Listing、评论、价格决定</td></tr>
+    <tr><td>eCPM 排名得分 = Bid × pCTR × 质量分</td><td>出价 × 招牌吸引力 × 信用分的总分</td><td>别只加价，先提质量分</td></tr>
+    <tr><td>GSP 广义第二高价扣费</td><td>只付"刚好压过第二名"的钱</td><td>卡位前先看对手有多强</td></tr>
+    <tr><td>资格过滤（Eligibility）</td><td>没货、没招牌的摊不许开张</td><td>盯购物车和库存，比调价重要</td></tr>
+    <tr><td>召回 / 候选池（Retrieval）</td><td>第一轮海选，货不对板直接淘汰</td><td>类目节点、埋词写清楚</td></tr>
+    <tr><td>ESCI 四级相关性</td><td>正主 / 平替 / 搭着买 / 毫无关</td><td>硬塞无关大词 = 被判无关</td></tr>
+    <tr><td>COSMO 常识图谱</td><td>导购听懂"你为什么买"</td><td>人群 + 场景写进文案</td></tr>
+    <tr><td>经验贝叶斯先验 → 后验</td><td>试用期评分，做单才转正</td><td>新品广告是买"改评分的机会"</td></tr>
+    <tr><td>Explore/Exploit（探索-利用）</td><td>给新摊位试吃机会，但摊位有限</td><td>新品期接受高 ACOS 换数据</td></tr>
+    <tr><td>边际 ROAS 相等（OPTIMUS）</td><td>每个摊位"最后 100 块"的回报一样多才停手</td><td>大词加到边际递减就转移预算</td></tr>
+    <tr><td>动态竞价（Dynamic Bidding）</td><td>系统帮你砍价：机会好多出点，机会差少出点</td><td>新品用固定，稳定期用只降低</td></tr>
+    <tr><td>流量飞轮（Feedback Loop）</td><td>滚雪球：广告→销量→排名→免费流量</td><td>看自然位有没有被撬动</td></tr>
+    <tr><td>TACOS（广告费/总销售额）</td><td>整盘生意的买客成本</td><td>长期健康度看它，不只看 ACOS</td></tr>
+  </table>
+  <div class="analogy">
+    💡 <strong>一图记住全部</strong>：夜市（平台）要留住顾客（体验），所以只把黄金摊位（广告位）给"出价合理 + 招牌吸引人 + 顾客买单"的摊主（目标函数）；新手先拿试用小摊（先验分），用真实成交换转正（后验更新）；转正后滚雪球（飞轮），最后在你"每 100 块回报一样多"的地方停下（边际 ROAS 相等）——这就是亚马逊广告的全部底层逻辑。
+  </div>
+</div>
+
+<div class="conclusion">
+  <h3>📌 综合结论</h3>
+  <p>亚马逊广告的本质是<strong>平台在每次曝光上最大化"佣金 + 广告费 + 买家体验"的总收益</strong>。由此推出运营铁律：</p>
+  <ul>
+    <li><strong>转化率</strong>决定长期权重与竞价底价，CVR 差的链接会被算法降权；</li>
+    <li><strong>点击率</strong>是系统判定"你的产品与这个词相关"的即时证据；</li>
+    <li><strong>Listing 质量与页面承接</strong>决定同等出价下系统能给你多少坑位；</li>
+    <li>落地节奏：<strong>先收录 → 精准搜索流量卡位 → 攒评论 → 再扩关联/品牌/展示流量</strong>；</li>
+    <li>AI 时代新变量：<strong>语义化 Listing、SPV 视频、Rufus/Prompts 意图流量</strong>正在改写"关键词广告"的定义，文案要写给 AI 和人一起看。</li>
+  </ul>
+</div>
+
+<footer>
+  本文档由资料整理自动生成 ｜ 内容源自 wearesellers.com 等公开帖子，版权归原作者所有
+</footer>
+
+</main>
+
+</div>
+
+</body>
+</html>

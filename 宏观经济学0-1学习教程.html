@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏观经济学 0→1 学习教程</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:none;margin:18px 18px 26px;padding:38px 72px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 👉大白话/要点 🧪例题 💡提示 */
+.def .lb::before{content:"📘 "}
+.ex .lb::before{content:"例 "}
+.tip .lb::before{content:"💡 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+::selection{background:#bfe0f5}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">宏观经济学 · 目录</p>
+<div class="toc-body"></div>
+</nav>
+<main>
+<header class="banner">
+<h1>宏观经济学 0→1 学习教程 <small style="font-size:13px;background:#e66100;border-radius:10px;padding:2px 10px;vertical-align:middle">v2026-12-05</small></h1>
+<p class="sub">从零开始理解整体经济的运行逻辑：第 0 课傻瓜式入门 + 15 章完整体系（GDP、通胀、失业 → IS-LM → AD-AS → 政策与增长）</p>
+<p class="use"><b>颜色约定：</b><b>蓝色📘</b>=定义，<b>绿色🧪</b>=例题，<b>黄色💡</b>=要点提醒，<b>灰色「式」</b>=公式。扫一眼图标就知道这块要不要精读。</p>
+</header>
+
+<div class="tip" style="margin-top:14px"><span class="lb">三步学习法（照做就能学会）</span><b>第 1 步 · 建立直觉</b>：每章先读正文引入段和💡要点框，用生活例子把直觉建立起来，不懂术语也能看懂。<b>第 2 步 · 定义配模型</b>：读📘定义时问「它在定义什么」，每学一个模型（收入-支出 → IS-LM → AD-AS）都问「这一章在前面模型上放松了哪个假设」。<b>第 3 步 · 动手算与画</b>：把每章的公式代入数字算一遍，看懂图后用「冲击 → 曲线怎么动 → 结果」三步复述政策新闻。<b>节奏</b>：一次学一节，卡壳超过 10 分钟就先标记跳过，读完下一节常会豁然开朗。</div>
+
+<section>
+<h2 class="chapter" id="ch0">第0课 傻瓜式入门</h2>
+
+<h3>0.1 先记住一句话</h3>
+<div class="def"><span class="lb">定义</span><b>微观 = 盯着一棵树看，宏观 = 坐飞机看整片森林。</b></div>
+<ul>
+  <li><b>微观经济学</b>研究：张三要不要买奶茶、奶茶店该定价 15 块还是 18 块。</li>
+  <li><b>宏观经济学</b>研究：<b>整个国家</b>今年赚了多少、物价是不是在疯涨、找不到工作的人多不多。</li>
+</ul>
+<p>就这么多。宏观不玄乎，它就是<b>给整个国家做体检</b>。</p>
+
+<h3>0.2 给国家做体检：三个数就够了</h3>
+<div class="def"><span class="lb">定义</span><b>GDP</b>：想象一个村子，住着种地的、养猪的、开面馆的。年底村长问："咱们村今年一共生产了多少东西？"把猪肉、粮食、面条全加起来，折成钱——这就是这个村的 GDP。国家一样：<b>GDP = 一国人民一年内生产的所有东西的总价</b>。</div>
+<ul>
+  <li>GDP 涨得快 → 经济红火，新闻说"增长 5%"；</li>
+  <li>GDP 不涨反跌 → 日子难过了，就是"经济衰退"。</li>
+</ul>
+<div class="def"><span class="lb">定义</span><b>通胀率</b>：去年一碗面 10 块，今年同样一碗面 12 块。面没变，是<b>钱不值钱了</b>。物价整体持续上涨，就叫通货膨胀。</div>
+<div class="tip"><span class="lb">要点</span>温和涨价（每年 2~3%）→ 正常，甚至是好事；疯狂涨价（一天一个价）→ 灾难，存折上的钱在蒸发。</div>
+<div class="def"><span class="lb">定义</span><b>失业率</b>：这个最好懂——<b>想找工作的人里，有多少还没找到</b>。越高越糟。</div>
+
+<h3>0.3 三个数连起来，就是一部"国家天气预报"</h3>
+<table>
+  <tr><th>体检结果</th><th>相当于</th><th>新闻里的说法</th></tr>
+  <tr><td>GDP 涨 + 物价稳 + 失业少</td><td>🌤 天晴</td><td>经济繁荣</td></tr>
+  <tr><td>GDP 跌 + 失业飙升</td><td>🌨 寒潮</td><td>经济衰退 / 危机</td></tr>
+  <tr><td>物价狂飙</td><td>🌡 高烧</td><td>通货膨胀失控</td></tr>
+</table>
+
+<h3>0.4 政府是"司机"</h3>
+<div class="def"><span class="lb">定义</span>经济是那辆车，有时开太猛（物价飞涨），有时熄火（衰退失业）。宏观经济学 90% 的内容，就是在回答一个问题：<b>司机（政府）该踩刹车还是踩油门？什么时候踩？踩多深？</b></div>
+<table>
+  <tr><th>动作</th><th>踩油门（刺激经济）</th><th>踩刹车（给经济降温）</th></tr>
+  <tr><td>财政政策（政府出手）</td><td>多花钱搞基建、发消费券、减税</td><td>少花钱、多收税</td></tr>
+  <tr><td>货币政策（央行出手）</td><td>降利息 → 借钱便宜 → 大家敢消费敢投资</td><td>加利息 → 借钱变贵 → 疯狂的花销冷静下来</td></tr>
+</table>
+<div class="tip"><span class="lb">要点</span>以后看新闻，只要看到"降准、降息、发国债、发消费券"，就问自己一句：<b>这是油门还是刹车？</b>——恭喜，您已经在用宏观经济学思考了。</div>
+
+<h3>0.5 第 0 课小测（先自己想，再点开答案）</h3>
+<ol>
+  <li>村里王婶把去年买的二手房卖给邻居，这笔交易<b>算不算</b>今年 GDP？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>不算。</b>二手房是"去年生产的东西"，只有今年<b>新生产</b>的东西才计入今年 GDP（买卖产生的中介费倒是要算——那是今年提供的新服务）。这也是为什么"炒股赚的钱"不计入 GDP：没生产新东西，只是钱换了口袋。</p></details>
+<ol start="2">
+  <li>央行降利息，这是踩<b>油门</b>还是踩<b>刹车</b>？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>油门。</b>利息降了 → 存钱不划算、借钱变便宜 → 大家更愿意花钱和投资 → 经济被刺激。反过来，加息就是刹车，专门用来给"物价狂飙"的经济降温。</p></details>
+<ol start="3">
+  <li>物价整体下跌（钱越来越值钱）听起来挺好，为什么政府反而害怕？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>因为"今天更便宜"会让人<b>推迟消费</b>：明天再买更划算，何必今天买？大家都不买 → 企业卖不出去 → 降薪裁员 → 更没人敢花钱 → 恶性循环，这叫<b>通货紧缩</b>。历史证明它比通胀更难治（日本"失去的三十年"就是例子），所以政府宁可要 2~3% 的温和通胀，也不要物价下跌。</p></details>
+
+<div class="sum"><span class="lb">本课要点</span>① 宏观=看整片森林；② 体检三指标：GDP（赚多少）、通胀（钱毛没毛）、失业率（有没有活干）；③ 政府是司机：财政 + 货币两个踏板；④ 看新闻先问一句：油门还是刹车？——带着这个问题进入第 1 章。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch1">第 1 章 导论：什么是宏观经济学</h2>
+
+<h3>1.1 微观与宏观的区别</h3>
+<p>经济学分为两大分支：<b>微观经济学</b>研究单个经济主体（消费者、企业、单个市场）的决策行为，好比观察一棵棵树木；<b>宏观经济学</b>（Macroeconomics）则把经济当作一个整体来研究，关注总量指标与整体运行规律，好比俯瞰整片森林。</p>
+<div class="def"><span class="lb">定义</span><b>宏观经济学</b>：研究一个经济体的总体运行——总产出、总体价格水平、总就业量，以及政府的财政、货币政策如何影响整体经济。</div>
+
+<h3>1.2 宏观经济学关心的核心问题</h3>
+<ol>
+  <li><b>长期看</b>：为什么有些国家富裕、有些国家贫穷？经济如何增长？</li>
+  <li><b>短期看</b>：为什么经济会有繁荣与衰退的波动（经济周期）？</li>
+  <li><b>为什么会有失业</b>？为什么物价会持续上涨（通货膨胀）？</li>
+  <li><b>政府能做什么</b>：财政政策和货币政策在什么情况下、如何稳定经济？</li>
+  <li><b>开放条件下</b>：汇率、贸易、资本流动如何影响一国经济？</li>
+</ol>
+
+<h3>1.3 宏观经济学的三大主题</h3>
+<table>
+  <tr><th>主题</th><th>关注的问题</th><th>核心指标</th></tr>
+  <tr><td>产出（增长）</td><td>经济生产了多少？增长多快？</td><td>GDP 及其增长率</td></tr>
+  <tr><td>物价</td><td>总体价格水平是否稳定？</td><td>CPI、通货膨胀率</td></tr>
+  <tr><td>就业</td><td>想工作的人是否都能找到工作？</td><td>失业率</td></tr>
+</table>
+
+<div class="tip"><span class="lb">要点</span>宏观经济学的历史起点通常被认为是 1936 年凯恩斯出版《就业、利息和货币通论》。在此之前，"大萧条"使传统理论无法解释大规模、长期的失业，凯恩斯由此开创了以总量分析为特征的宏观经济学。</div>
+
+<h3>1.4 宏观经济学的基本分析方法</h3>
+<ul>
+  <li><b>流量 vs 存量</b>：流量是单位时间内发生的量（如每年的 GDP、每月的收入）；存量是某一时点上的量（如一国的资本存量、居民的存款余额）。二者关系：存量是流量的积累结果。</li>
+  <li><b>短期 vs 长期</b>：短期分析假设价格（工资、物价）调整缓慢，需求变化主要影响产量；长期分析假设价格充分调整，经济回到潜在产出水平。</li>
+  <li><b>均衡分析</b>：寻找各市场（产品、货币、劳动、外汇）同时出清或调整的条件。</li>
+</ul>
+
+<h3>1.5 傻瓜式精讲：体检报告上的两组黑话</h3>
+<div class="def"><span class="lb">定义</span><b>流量 vs 存量 = 水龙头 vs 水缸</b>。流量是"每分钟从水龙头流进多少水"——今年的 GDP、你每个月的工资，都带时间戳；存量是"水缸里现在有多少水"——你家现在有多少存款、全国现在有多少机器厂房。流量不断往存量里灌（今年的收入灌进你的存款），所以<b>看一个国家家底厚不厚，看存量；日子过得好不好，看流量</b>。</div>
+<div class="def"><span class="lb">定义</span><b>短期 vs 长期 = 感冒 vs 身高</b>。短期分析管的是"这周感冒了怎么办"——生病时价格工资都来不及调整，需求一垮产量立刻垮，所以要靠政策救急；长期分析管的是"能长多高"——价格工资早晚会调整到位，最后拼的是产能和技术。记住课程的总纲：<b>短期看需求，长期看供给</b>。</div>
+<div class="tip"><span class="lb">要点</span>为什么这个区分重要？因为<b>一半的宏观争论都是两人各说各话</b>：一个在讲短期（ stimulus 能救命），一个在讲长期（滥发货币会毁掉经济）——两人可能都对，只是站在不同的时间尺度上。学后面章节时，先问一句："现在是短期还是长期？"就再也不会被绕晕。</div>
+<ol>
+  <li>你家"现在存款 20 万"是流量还是存量？"你今年攒下 5 万"呢？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>存款 20 万是<b>存量</b>（水缸里现有的水，某一时点的量）；今年攒下 5 万是<b>流量</b>（这一年水龙头净灌进来的水，带时间维度）。同样的道理：公债总额是存量、财政赤字是流量；机器厂房是存量、今年投资是流量。国家体检报告里，GDP 和增长率永远是流量，家底永远是存量。</p></details>
+<ol start="2">
+  <li>"央行放水救经济"是短期还是长期的招？长期这么干会怎样？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>是<b>短期</b>的招——趁工资价格还来不及调整时刺激需求、保住产量和就业。但长期反复这么干，价格会涨上来（通胀），产出回到潜在水平，等于白忙一场还留下通胀后遗症。所以教科书总纲：短期靠需求管理救命，长期靠技术和制度长高。</p></details>
+
+</section>
+
+<section>
+<h2 class="chapter" id="ch2">第 2 章 三大经济指标：GDP、CPI 与失业率</h2>
+
+<h3>2.1 GDP：经济总产出的度量</h3>
+<div class="def"><span class="lb">定义</span><b>GDP（国内生产总值）</b>：一个国家或地区在<b>一定时期内</b>生产的所有<b>最终</b>产品与服务的<b>市场价值</b>总和。</div>
+<p>理解 GDP 要抓住四个关键词：</p>
+<ul>
+  <li><b>一定时期内</b>：GDP 是流量，只计算本期新生产的，不含往年生产的二手商品交易。</li>
+  <li><b>最终产品</b>：只算最终卖给使用者的产品，不计入中间品（如面粉卖给面包厂），否则会重复计算。</li>
+  <li><b>市场价值</b>：用货币衡量，按市场价格加总。</li>
+  <li><b>地域原则</b>：在一国领土内生产就算，无论生产者是本国人还是外国人（区别于 GNP 国民生产总值，后者按"国民"归属计算）。</li>
+</ul>
+
+<h3>2.2 GDP 的三种核算方法</h3>
+<p>理论上三种方法结果相同（因为总产出 = 总收入 = 总支出）：</p>
+<table>
+  <tr><th>方法</th><th>思路</th><th>公式/构成</th></tr>
+  <tr><td>支出法（最常用）</td><td>加总对最终产品的各类支出</td><td>GDP = C + I + G + NX</td></tr>
+  <tr><td>收入法</td><td>加总生产要素获得的收入</td><td>工资 + 利息 + 租金 + 利润 + 间接税净额 + 折旧</td></tr>
+  <tr><td>生产法（增加值法）</td><td>各行业增加值之和</td><td>总产值 − 中间投入，逐行业加总</td></tr>
+</table>
+<span class="f">GDP = C（消费）+ I（投资）+ G（政府购买）+ NX（净出口 = 出口 − 进口）</span>
+<div class="tip"><span class="lb">要点</span>这里的 <b>I（投资）</b>指新增资本品：企业固定资产投资、住宅投资、<b>存货投资</b>。注意日常说的"买股票/基金"是金融资产转移，<b>不算</b>GDP 中的投资。</div>
+
+<div class="ex"><span class="lb">例子</span>某国一年内：居民消费 60 万亿、企业投资 20 万亿、政府购买 15 万亿、出口 10 万亿、进口 5 万亿。则 GDP = 60 + 20 + 15 + (10 − 5) = <b>100 万亿</b>。</div>
+
+<h3>2.3 名义 GDP 与实际 GDP</h3>
+<ul>
+  <li><b>名义 GDP</b>：按<b>当期价格</b>计算的 GDP，包含价格变动的干扰。</li>
+  <li><b>实际 GDP</b>：按<b>不变基期价格</b>计算的 GDP，剔除价格因素，反映真实产出变化。<b>衡量经济增长要看实际 GDP。</b></li>
+</ul>
+<span class="f">GDP 平减指数 = 名义 GDP ÷ 实际 GDP × 100<br>通货膨胀率（平减指数法）= (平减指数本期 − 上期) ÷ 上期 × 100%</span>
+
+<h3>2.4 CPI 与通货膨胀率</h3>
+<div class="def"><span class="lb">定义</span><b>CPI（消费者价格指数）</b>：衡量普通家庭购买的一篮子消费品与服务价格水平随时间的变化。</div>
+<span class="f">CPI = (本期一篮子商品按当期价格的成本 ÷ 按基期价格的成本) × 100<br>通货膨胀率 π = (本期CPI − 上期CPI) ÷ 上期CPI × 100%</span>
+<div class="tip"><span class="lb">要点</span><b>CPI 与 GDP 平减指数的区别</b>：① CPI 只含消费品类，平减指数覆盖全部生产的产品；② CPI 用固定篮子（拉氏指数），平减指数篮子随产出结构变化（帕氏指数）；③ CPI 包含进口消费品价格，平减指数只含本国产品。</div>
+
+<h3>2.5 失业率与劳动力市场</h3>
+<div class="def"><span class="lb">定义</span><b>失业率</b> = 失业人数 ÷ 劳动力总数 × 100%。其中劳动力 = 就业者 + 积极求职的失业者；全日制学生、退休者、放弃求职的"灰心丧气者"属于<b>非劳动力</b>。</div>
+<div class="ex"><span class="lb">例子</span>总人口 1000 万：就业 550 万，失业 50 万，其余（学生、退休等）400 万。失业率 = 50 ÷ (550+50) = <b>8.3%</b>。</div>
+<p>三类常见失业：</p>
+<ol>
+  <li><b>摩擦性失业</b>：换工作、找第一份工作过程中的暂时性失业，不可避免。</li>
+  <li><b>结构性失业</b>：技能或地区与岗位需求不匹配（如产业转型中被淘汰的岗位）。</li>
+  <li><b>周期性失业</b>：经济衰退、总需求不足造成的失业——这是宏观政策主要想消除的。</li>
+</ol>
+<div class="def"><span class="lb">定义</span><b>自然失业率</b>：摩擦性与结构性失业存在时的正常失业率；此时经济处于"充分就业"状态，对应的产出即<b>潜在 GDP</b>。奥肯定律：失业率每比自然率高 1 个百分点，实际 GDP 大约比潜在水平低 2%。</div>
+
+<h3>2.6 傻瓜式精讲：GDP 是怎么数出来的——村长的三本账</h3>
+<p>年底村长要报 GDP，他准备了<b>三本账</b>，神奇的是：三本账数到最后，<b>数字必须一模一样</b>（因为你花的每一块钱，都是别人赚到的钱，也都是有人生产出来的）。</p>
+<div class="def"><span class="lb">定义</span><b>第一本账 · 支出法 = 数"买"</b>：全村这一年买所有东西花的钱——村民吃喝（C）+ 厂房机器（I）+ 村政府开销（G）+ 卖给外村的减去从外村买的（NX）。这就是 <b>GDP = C + I + G + NX</b>，全世界通用的记账公式。</div>
+<div class="def"><span class="lb">定义</span><b>第二本账 · 收入法 = 数"赚"</b>：这些买卖的钱最后去哪了？变成了大家的收入——打工的工资、房东的租金、借出去的利息、老板的利润。加起来也是同一个数。</div>
+<div class="def"><span class="lb">定义</span><b>第三本账 · 生产法 = 数"新增"</b>：每家厂子只算"卖价减去进价"的<b>新增价值</b>。面粉厂 2 元买的麦子磨成面粉卖 3 元 → 只算新增的 3 元；面包厂 3 元买面粉做成面包卖 5 元 → 只算新增的 2 元。麦子→面粉→面包，加起来正好是 5 元的面包，<b>一分别重复数</b>。</div>
+<div class="tip"><span class="lb">要点</span>三个最常见的坑：①<b>二手房</b>不算（去年生产的东西，只是今年换主人）；②<b>炒股票赚钱</b>不算（钱换了口袋，没生产新东西）；③<b>发养老金</b>不算政府购买 G（那是转移支付，政府没换来任何东西和服务）。</div>
+<div class="ex"><span class="lb">例子</span><b>名义 vs 实际：村长的脸红了</b>。去年村里卖 100 碗面 × 10 元 = GDP 1000 元；今年还是只卖了 100 碗，但涨价到 12 元 = 1200 元。名义 GDP 涨了 20%，村长很高兴——可村里人<b>一碗面都没多吃</b>！所以看经济增长，必须用<b>实际 GDP</b>：把价格固定在去年，只数"碗数"有没有变多。涨价带来的虚胖，叫<b>名义增长</b>；把涨价扣掉，才是真增长。</div>
+<ol>
+  <li>面包厂花 3 元买面粉，做成面包卖 5 元，GDP 增加多少？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>2 元（增加值）。</b>面粉的 3 元是"中间品"，已经在小麦环节算过了，再算就重复。GDP 数的是<b>新增</b>价值，不是卖价。</p></details>
+<ol start="2">
+  <li>新闻说"今年名义 GDP 增长 10%，通胀也是 10%"，经济真的变好了吗？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>没有。</b>涨的全是价格，产量没动——实际 GDP 增长 = 0。这就是"名义"和"实际"的区别：名义是虚胖，实际才是真长肉。</p></details>
+
+</section>
+
+<section>
+<h2 class="chapter" id="ch3">第 3 章 国民收入的决定：简单收入-支出模型</h2>
+
+<h3>3.1 基本假设</h3>
+<p>本章是<b>短期分析</b>的起点（凯恩斯交叉图模型）：假设价格和工资在短期内<b>固定不变</b>，利率也固定，产出的多少由<b>总需求（总支出）</b>决定——总需求决定产量。</p>
+
+<h3>3.2 消费函数与储蓄函数</h3>
+<div class="def"><span class="lb">定义</span><b>消费函数</b>：消费 C 是可支配收入 Y<sub>d</sub> 的增函数：<br><span class="f">C = a + b·Y<sub>d</sub><br>a：自发消费（与收入无关的最低消费）<br>b：边际消费倾向（MPC），收入每增加 1 元用于消费的比例，0 &lt; b &lt; 1</span></div>
+<p>与之对应的是<b>储蓄函数</b>：S = Y<sub>d</sub> − C = −a + (1−b)·Y<sub>d</sub>，其中 (1−b) 为<b>边际储蓄倾向（MPS）</b>。恒有 MPC + MPS = 1。</p>
+<div class="ex"><span class="lb">例子</span>C = 100 + 0.8Y：收入为 0 时也要消费 100；收入每增加 100 元，消费增加 80 元，储蓄增加 20 元。</div>
+
+<h3>3.3 均衡产出的决定（凯恩斯交叉图）</h3>
+<p>两部门经济（只有居民消费 C 和企业投资 I）中，均衡要求<b>总产出 = 总支出</b>：</p>
+<span class="f">Y = AE = C + I = a + I + bY&nbsp;&nbsp;⟹&nbsp;&nbsp;均衡产出 Y* = (a + I) ÷ (1 − b)</span>
+<ul>
+  <li>若实际产出高于均衡产出，出现<b>非计划存货积压</b>，企业减产，产出回落；反之存货减少，企业增产。存货调整机制使经济自动趋向均衡。</li>
+  <li>三部门再加政府：Y = C + I + G；四部门再加外贸：Y = C + I + G + NX。</li>
+</ul>
+
+<h3>3.4 乘数原理</h3>
+<div class="def"><span class="lb">定义</span><b>支出乘数</b>：自发支出每增加 1 单位，均衡产出增加的倍数。两部门下 <b>k = 1/(1−MPC)</b>。</div>
+<div class="ex"><span class="lb">例子</span>MPC = 0.8 时乘数为 5：政府购买增加 100 亿，第一轮变成居民收入 → 居民消费 80 亿又变成他人收入 → 再消费 64 亿……总产出增加 100 × 1/(1−0.8) = <b>500 亿</b>。</div>
+<div class="tip"><span class="lb">要点</span>加入税收和进口会"漏出"，使乘数变小；税收乘数为 −MPC/(1−MPC)，转移支付乘数为 MPC/(1−MPC)，均小于政府购买乘数（平衡预算乘数情形下产出仍按 1 倍同额扩大）。</div>
+
+<h3>3.5 �傻瓜式精讲：乘数就是钱的"传花游戏"</h3>
+<p>先搞懂一个人性规律，乘数就懂了一半：</p>
+<div class="def"><span class="lb">定义</span><b>人赚了钱，只会花掉一部分</b>。赚 10 块花 8 块、存 2 块——这个"多赚的钱里花掉的比例"就是<b>边际消费倾向 MPC</b>。MPC = 0.8，意思是每多赚 10 块，花掉 8 块。</div>
+<div class="ex"><span class="lb">例子</span><b>100 万的旅行</b>：政府给村里修桥，付给工人 100 万。工人们拿到钱，按 MPC = 0.8 的习惯，花掉 80 万买了村里的货 → 卖货的商家赚了 80 万，又按习惯花掉 64 万 → 又有人赚了 64 万，再花 51.2 万……<b>钱像传花游戏一样，在村里一圈圈传下去</b>。把每轮加起来：100 + 80 + 64 + 51.2 + … = 100 ÷ (1 − 0.8) = <b>500 万</b>。政府只花了 100 万，全村总收入却涨了 500 万——这个放大倍数就是<b>乘数</b>。</div>
+<div class="tip"><span class="lb">要点</span>为什么不能无限传下去？因为每传一轮都有<b>水漏掉</b>：存进银行的部分、交税的部分、买进口货（钱流出村外）的部分。漏得越多，下一轮传的越少，乘数越小。<b>MPC 越大 → 漏得越少 → 乘数越大</b>（这就是乘数公式 k = 1/(1−MPC) 的全部秘密）。</div>
+<ol>
+  <li>MPC = 0.5，乘数是多少？政府发 1 亿消费券，总收入最终涨多少？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>乘数 k = 1/(1−0.5) = <b>2</b>；总收入最终涨 1 亿 × 2 = <b>2 亿</b>。MPC = 0.5 意味着每轮只有一半的钱传下去，衰减很快，所以放大效果远不如 MPC = 0.8 的 5 倍。</p></details>
+<ol start="2">
+  <li>经济衰退时政府想刺激经济，把钱直接发给富人还是发给普通人效果更大？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>发给普通人效果更大。</b>富人有的是钱，拿到 1 万块不会多花多少（MPC 低，钱大多漏进储蓄）；普通人拿到钱会立刻花掉大部分（MPC 高），传花游戏转得更快。这就是危机时各国发"消费券""现金补贴"给民众的经济学逻辑。</p></details>
+
+</section>
+
+<section>
+<h2 class="chapter" id="ch4">第 4 章 货币与银行体系</h2>
+
+<h3>4.1 货币的定义与职能</h3>
+<div class="def"><span class="lb">定义</span><b>货币</b>：被普遍接受的、能作为支付手段的资产。三大职能：<b>交易媒介</b>（买卖不用以物易物）、<b>价值尺度</b>（标价单位）、<b>价值贮藏</b>（把购买力存到未来）。</div>
+<p>衡量货币供应量的常用口径（中国央行口径）：</p>
+<ul>
+  <li><b>M0</b>：流通中的现金；</li>
+  <li><b>M1</b> = M0 + 企业活期存款（狭义货币，反映交易活跃度）；</li>
+  <li><b>M2</b> = M1 + 定期存款、储蓄存款等准货币（广义货币，最常用）。</li>
+</ul>
+
+<h3>4.2 货币需求：为什么人们想持有货币</h3>
+<p>凯恩斯的<b>流动性偏好理论</b>：人们持有货币（不生息）的三大动机——</p>
+<ol>
+  <li><b>交易动机</b>：日常支付需要，随收入上升；</li>
+  <li><b>谨慎（预防）动机</b>：应对意外支出，随收入上升；</li>
+  <li><b>投机动机</b>：等待更好的投资机会，随利率上升而<b>下降</b>（利率高→持币机会成本高→少持币）。</li>
+</ol>
+<span class="f">实际货币需求 L = k·Y − h·r&nbsp;&nbsp;（Y 为收入，r 为利率）</span>
+<p>货币供给 M<sup>s</sup> 由中央银行控制（外生变量）。<b>均衡利率</b>由货币供给曲线（垂直线）与货币需求曲线的交点决定——这就是<b>流动性偏好利率理论</b>。</p>
+
+<h3>4.3 银行体系与存款创造</h3>
+<p>中央银行——发行货币、监管银行、执行货币政策；商业银行——吸收存款、发放贷款。部分准备金制度下，银行只需按<b>法定准备金率 r</b> 留存一部分存款，其余可以放贷。</p>
+<div class="ex"><span class="lb">例子</span>准备金率 10%，某人存入央行新发的现金 1000 元：银行留 100、贷出 900 → 借款人又存入 → 再留 90 贷 810……最终新增存款总额 = 1000 ÷ 10% = <b>10000 元</b>。</div>
+<span class="f">简单存款创造乘数 = 1 / 法定准备金率 r<br>货币供给 M = 货币乘数 m × 基础货币 B（B = 现金 + 银行准备金，即"高能货币"）</span>
+<div class="tip"><span class="lb">要点</span>现实乘数小于 1/r：银行可能超额准备金、人们可能持现，都减弱创造链条。央行正是通过控制基础货币 B 来影响货币供给 M 的。</div>
+
+<h3>4.4 傻瓜式精讲：银行是"钱的魔术师"</h3>
+<div class="def"><span class="lb">定义</span><b>货币的本质 = 大家都认的欠条</b>。纸币本身不值钱，值钱的是"所有人都愿意收它"这份信任。银行则是<b>管欠条的二道贩子</b>：左手收大家的存款（付利息），右手放贷款（收更高的利息），赚利差。</div>
+<div class="ex"><span class="lb">例子</span><b>1000 块的奇幻漂流</b>：央行新印了 1000 块发到你手上 → 你存进银行 → 银行按 10% 准备金率留 100 块"压箱底"，把 900 块贷给老王 → 老王花掉 900，收钱的人又存回银行 → 银行再留 90、贷出 810……<b>你那 1000 块像滚雪球一样，一圈一圈转，最后全村存款变成 1000 ÷ 10% = 10000 元</b>。钱"变多"了——但注意，没人凭空偷钱，只是同一笔钱被反复借出、反复记账。这就是<b>存款创造</b>，倍数 = 1/准备金率。</div>
+<div class="tip"><span class="lb">要点</span><b>央行的三个旋钮</b>（货币魔术师的魔术师）：<br>① <b>公开市场操作</b>——央行进场买国债 = 往市场塞钱（油门），卖国债 = 抽走钱（刹车），最常用最灵活；<br>② <b>准备金率</b>——调低 = 魔术师胆子变大、钱滚得更多；威力巨大，很少动；<br>③ <b>政策利率</b>——央行借给银行的钱便宜了，银行放贷就便宜，全市场跟着便宜。<br>新闻里的"降准 0.5 个百分点""MLF 降息"，说的全是这三个旋钮。</div>
+<ol>
+  <li>准备金率是 20%，存款创造乘数是多少？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>5 倍</b>（1 ÷ 20%）。准备金率越高，银行每轮要留的钱越多、能贷出去的越少，钱滚的圈越小。所以"降准"是强力的油门。</p></details>
+<ol start="2">
+  <li>银行突然变得很胆小，就算拿到存款也不肯放贷，会发生什么？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>货币创造的链条断了。</b>央行塞进来的基础货币躺在银行"压箱底"（超额准备金），乘数失灵——这就是为什么金融危机时央行拼命放水、钱却流不到实体经济，货币政策会"失灵"，最后只能靠财政政策顶上（2008 年、2020 年都是这个剧本）。</p></details>
+
+</section>
+
+<section>
+<h2 class="chapter" id="ch5">第 5 章 IS-LM 模型：产品市场与货币市场</h2>
+
+<h3>5.1 IS 曲线：产品市场均衡</h3>
+<div class="def"><span class="lb">定义</span><b>IS 曲线</b>：使产品市场均衡（I = S，即 Y = C + I + G）的<b>利率 r 与收入 Y</b>的所有组合。利率下降 → 投资上升 → 均衡产出增加，因此 IS 曲线<b>向右下方倾斜</b>。</div>
+<span class="f">投资函数 I = e − d·r（利率越高，投资越少）<br>IS：Y = C(Y) + I(r) + G&nbsp;&nbsp;（由凯恩斯交叉图 + 投资的利率敏感性推出）</span>
+<p>IS 曲线的<b>斜率</b>取决于投资的利率敏感度 d 与边际消费倾向 b：投资对利率越敏感，IS 越平坦。<b>财政政策</b>（G、T 变动）使 IS 曲线<b>平移</b>：G 增加，IS 右移。</p>
+
+<h3>5.2 LM 曲线：货币市场均衡</h3>
+<div class="def"><span class="lb">定义</span><b>LM 曲线</b>：使货币市场均衡（货币供给 = 货币需求）的 r 与 Y 的所有组合。收入上升 → 货币需求上升 → 在货币供给不变时利率必须上升，因此 LM 曲线<b>向右上方倾斜</b>。</div>
+<span class="f">M/P = L(Y, r) = k·Y − h·r</span>
+<p><b>货币政策</b>使 LM 曲线平移：央行增加货币供给，LM 右移（利率下降）。</p>
+
+<h3>5.3 同时均衡与政策效果</h3>
+<p>IS 与 LM 的交点决定了产品市场与货币市场<b>同时</b>均衡时的收入与利率。两种极端情形：</p>
+<table>
+  <tr><th>情形</th><th>形状</th><th>财政政策（IS 移动）</th><th>货币政策（LM 移动）</th></tr>
+  <tr><td>流动性陷阱</td><td>LM 水平</td><td>效果最强（无挤出）</td><td>完全无效</td></tr>
+  <tr><td>古典区域</td><td>LM 垂直</td><td>完全无效（全被挤出）</td><td>效果最强</td></tr>
+</table>
+<div class="def"><span class="lb">定义</span><b>挤出效应</b>：政府支出增加 → 收入上升 → 货币需求上升 → 利率上升 → <b>私人投资被挤出</b>。财政扩张越强，挤出越多；在流动性陷阱中挤出效应消失。</div>
+
+<h3>5.4 从 IS-LM 推出总需求曲线</h3>
+<p>让价格 P 变动：P 上升 → 实际货币供给 M/P 下降 → LM 左移 → 利率上升、产出下降。由此得到"P 越高、Y 越低"的关系，即<b>总需求（AD）曲线</b>——它是第 6 章的基础。</p>
+
+<h3>5.5 傻瓜式精讲：IS-LM 是两个市场的"拔河"</h3>
+<p>第 5 章把很多人吓退。换个说法：村里其实同时发生着<b>两桩买卖</b>——大家在<b>产品市场</b>买卖东西，在<b>货币市场</b>买卖"钱"（借钱要付的价格就是利率）。IS-LM 就是把这两个市场画在同一张图上，看它们在哪里互相妥协（交点）。</p>
+<div class="def"><span class="lb">定义</span><b>IS 曲线 = 买东西那本账</b>。利率越低 → 借钱越便宜 → 厂商敢贷款扩张、家庭敢借钱买房 → 买的东西多 → 全村收入越高。所以 IS 说的是：<b>"收入高的时候，利率往往低"</b>——一条向右下倾的线。</div>
+<div class="def"><span class="lb">定义</span><b>LM 曲线 = 借钱那本账</b>。收入越高 → 大家手里要留的现金越多（做生意、发工资）→ 钱变得紧俏 → 借钱的价格（利率）被抬高。所以 LM 说的是：<b>"收入高的时候，利率往往高"</b>——一条向右上倾的线。</div>
+<p>两条线一交叉，得到唯一一组"两个市场同时舒服"的利率和收入。<b>政策就是拽这两条线</b>：政府修桥花钱 → 拉着 IS 向右跑；央行放水 → 拉着 LM 向右跑。两条线每动一次，新的交点就是新的收入和利率。</p>
+<div class="tip"><span class="lb">要点</span><b>挤出效应</b>：政府大把借钱花钱 → 货币市场上"借钱的人"暴增 → 利率被抬高 → 私人老板一看借钱太贵，不敢投资了。政府花了钱，<b>挤掉</b>了私人投资——像公交车上胖子挤占座位。但有一个例外：<b>流动性陷阱</b>（利率已低到地板）时，利率没法再跌，挤出效应消失，此时财政政策威力最大、货币政策像"推一根绳子"毫无用处。</div>
+<ol>
+  <li>央行降息放水，动的是哪条线、往哪边动？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>LM 向右移。</b>央行放水 = 市场里钱变多 = 借钱不再紧俏 = 利率下降 = 收入增加。IS 不动（政府没多花钱），只是沿着 IS 滑到一个"利率更低、收入更高"的新位置。</p></details>
+<ol start="2">
+  <li>为什么利率已经接近零时，印再多钱也没人理会？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>这就是<b>流动性陷阱</b>：利率低到地板，持有现金几乎没损失，大家宁愿攥着钱也不花（预期"明天可能更糟"）。央行放再多水，就像<b>推一根绳子</b>——钱在银行体系里空转，进不了实体。此时必须靠财政政策（政府直接下场花钱）。</p></details>
+
+</section>
+
+<section>
+<h2 class="chapter" id="ch6">第 6 章 AD-AS 模型：总需求与总供给</h2>
+
+<h3>6.1 总需求曲线（AD）</h3>
+<div class="def"><span class="lb">定义</span><b>AD 曲线</b>：每一价格水平上经济对产品与服务的<b>总需求量</b>，向右下方倾斜。</div>
+<p>向下倾斜的三个原因（区别于微观中单产品的需求曲线）：</p>
+<ul>
+  <li><b>财富效应（庇古效应）</b>：物价下降 → 存款等资产的实际购买力上升 → 消费增加；</li>
+  <li><b>利率效应（凯恩斯效应）</b>：物价下降 → 实际货币量增加 → 利率下降 → 投资增加；</li>
+  <li><b>汇率效应</b>：物价下降 → 本币相对贬值 → 净出口增加。</li>
+</ul>
+
+<h3>6.2 总供给曲线（AS）</h3>
+<div class="def"><span class="lb">定义</span><b>AS 曲线</b>：每一价格水平上企业愿意提供的<b>总产出量</b>。</div>
+<table>
+  <tr><th>形态</th><th>适用情形</th><th>含义</th></tr>
+  <tr><td>水平（凯恩斯 AS）</td><td>严重萧条、资源大量闲置</td><td>需求扩张只增加产出，不推高物价</td></tr>
+  <tr><td>向右上倾斜（常规短期 AS）</td><td>短期内工资价格黏性</td><td>需求扩张既增产出也抬物价</td></tr>
+  <tr><td>垂直（长期/古典 AS）</td><td>价格充分调整</td><td>产出固定在潜在 GDP，需求扩张只抬高物价</td></tr>
+</table>
+
+<h3>6.3 AD-AS 均衡与政策含义</h3>
+<ul>
+  <li><b>需求冲击</b>（如政府支出、消费信心变化）：AD 移动。在短期 AS 下，产出与物价同向变化；长期看经济回到潜在产出，只剩物价变化。</li>
+  <li><b>供给冲击</b>（如石油涨价）：AS 移动。不利的供给冲击使物价上升、产出下降——<b>滞胀</b>（通胀与衰退并存）的典型解释。</li>
+  <li>宏观经济波动可理解为 AD 与 AS 的移动：短期用政策管理总需求，长期靠提升潜在产出（增长政策）。</li>
+</ul>
+<div class="tip"><span class="lb">要点</span>AD-AS 是把前面所有章节串起来的"总框架"：IS-LM 在固定价格下决定需求，AD-AS 则把价格水平引入，解释产出与物价的同时决定。</div>
+
+<h3>6.4 傻瓜式精讲：全村的一笔大买卖</h3>
+<p>IS-LM 研究的是"钱和利率"，AD-AS 把<b>物价</b>请回舞台中央。想象菜市场只有一个巨大的摊位——全村所有的产品都摆在这卖：</p>
+<div class="def"><span class="lb">定义</span><b>AD（总需求）= 全村人愿意买走的总量</b>。摊位上标价越贵，大家买得越少——所以 AD <b>向下倾</b>。为什么贵了就买得少？三个直觉：①存款实际能买的东西变少（财富缩水）；②央行会跟着加息（借钱贵）；③国产货比外国货贵了（出口难）。</div>
+<div class="def"><span class="lb">定义</span><b>AS（总供给）= 全村厂子愿意卖的总量</b>。关键在时间：<b>短期</b>，涨价厂子就多卖（工资来不及涨，多卖多赚）→ AS 向上倾；<b>长期</b>，机器、工人就那么多，价格再高产能也上不去 → AS 变成一条竖线（潜在 GDP）。</div>
+<div class="ex"><span class="lb">例子</span><b>萧条时 AS 是平的</b>：大萧条时机器停着、工人闲着，多接一倍订单也<b>不用涨价</b>就能多生产（闲置的产能白放着也是浪费）。所以萧条时政府放水刺激需求，只会长产量、不会推物价——凯恩斯最爱的情形。反过来，经济火热、机器全开时再刺激需求，产量加不上去，只会把物价顶起来——<b>这就是"过热"一词的由来</b>。</div>
+<div class="tip"><span class="lb">要点</span><b>滞胀 = 最恶心的组合</b>：石油突然暴涨 → 所有厂子的成本跟着涨 → AS 整条向左移 → 产量跌（衰退）+ 物价涨（通胀）<b>同时发生</b>。这时候政府左右为难：踩油门压失业会更通胀，踩刹车压通胀会更失业。1970 年代美国就被这种情况打得措手不及。</div>
+<ol>
+  <li>政府发消费券，动的是 AD 还是 AS、往哪边？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>AD 向右移</b>（需求侧）。消费券让大家更愿意花钱。结果取决于当时的经济状态：萧条时（AS 平缓）主要变成更多产量；过热时（AS 陡峭）主要变成更高物价——同一个政策，效果完全看经济处于哪个阶段。</p></details>
+<ol start="2">
+  <li>石油暴涨后政府降息救经济，为什么可能越救越糟？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>石油冲击是<b>供给端</b>的问题（AS 左移），降息只能刺激<b>需求</b>（AD 右移）。两条曲线对着干：产量可能回一点，但物价被两边同时往上顶，通胀恶化。治本的办法是解决供给（找替代能源、压成本），而不是无脑放水。</p></details>
+
+</section>
+
+<section>
+<h2 class="chapter" id="ch7">第 7 章 通货膨胀与失业</h2>
+
+<h3>7.1 通货膨胀的类型与成本</h3>
+<p>按成因分类：</p>
+<ol>
+  <li><b>需求拉动型</b>：总需求过旺（AD 右移），"太多的钱追逐太少的商品"；</li>
+  <li><b>成本推动型</b>：工资、原材料上涨使 AS 左移（如 1970 年代石油危机）；</li>
+  <li><b>结构型</b>：部门间需求转移、价格黏性导致的总体物价上行。</li>
+</ol>
+<p>通胀的经济成本：鞋底成本（频繁跑银行）、菜单成本（改价目）、相对价格扭曲、<b>财富再分配</b>（利于债务人、损于债权人；未预期通胀对固定收入者不利）。温和通胀（如 2%）普遍被央行视为可接受目标。</p>
+
+<h3>7.2 菲利普斯曲线：通胀与失业的短期权衡</h3>
+<div class="def"><span class="lb">定义</span><b>菲利普斯曲线</b>：短期内通货膨胀率与失业率之间存在<b>交替（此消彼长）</b>关系——想压低失业就要容忍更高通胀，想压低通胀就要忍受更高失业。</div>
+<span class="f">π = π<sup>e</sup> − β(u − u<sub>n</sub>)&nbsp;&nbsp;（π 通胀率，π<sup>e</sup> 预期通胀率，u 失业率，u<sub>n</sub> 自然失业率）</span>
+<div class="tip"><span class="lb">要点</span>长期看，预期会调整（π<sup>e</sup> 跟上实际通胀），菲利普斯曲线变为<b>垂直线</b>：长期不存在通胀与失业的权衡，扩张政策只会带来更高通胀而失业回到自然率——这正是 1970 年代"滞胀"击穿的短期关系。附加预期的菲利普斯曲线是理解现代货币政策的关键。</div>
+
+<h3>7.3 治理思路</h3>
+<ul>
+  <li><b>压需求</b>：紧缩性财政/货币政策降低总需求，代价是短期失业上升（牺牲率）；</li>
+  <li><b>管预期</b>：央行可信的通胀目标制 + 政策独立性，低通胀预期本身有助于降低通胀成本；</li>
+  <li><b>改供给</b>：提高劳动市场弹性、放松管制等供给侧措施降低自然失业率与成本压力。</li>
+</ul>
+
+<h3>7.4 傻瓜式精讲：通胀和失业是一块跷跷板（但只有短期是）</h3>
+<div class="def"><span class="lb">定义</span><b>短期：跷跷板</b>。通胀和失业坐在跷跷板两端——压下一头，另一头翘起来：想让大家都有工作（失业低），就得忍受物价上涨；想把物价摁住，就得有人失业。为什么？<b>因为工资是"黏"的</b>：多印钱刺激经济 → 东西卖得动 → 老板先多雇人（失业降）→ 过一阵子才轮到涨价和涨工资（通胀升）——中间的时间差，就是跷跷板能玩的空间。</div>
+<div class="def"><span class="lb">定义</span><b>长期：跷跷板断了</b>。大家被骗一次后会学乖：预期"要通胀了" → 工人提前要求涨工资、老板提前涨价 → 成本和价格一起涨 → 企业并不多雇人 → <b>失业回到原位，只剩通胀</b>。所以在长期，跷跷板变成一根<b>竖线</b>：不管通胀多高，失业都停在"自然率"。</div>
+<div class="tip"><span class="lb">要点</span><b>央行的"信用"是值钱的</b>。央行说"我坚决不滥印钱"：① 大家<b>信</b> → 工人不闹涨薪、商家不急着涨价 → 跷跷板稳、通胀天然就低（治理几乎零成本）；② 大家<b>不信</b> → 人人抢先把通胀打进合同 → 还没等央行动手，物价已经飞了。所以全世界的央行都拼命装"铁面无私"：独立、透明、说话算数——<b>信誉本身就是低通胀的门票</b>。这也是为什么央行行长宁可承受骂名也要加息：一次心软，几十年信誉扫地。</div>
+<ol>
+  <li>为什么 1970 年代"多印钱换就业"的把戏突然失灵了？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>因为大家<b>被玩过一次就学乖了</b>：60 年代靠"意外通胀"压低失业的招数，到 70 年代人人都预期通胀、提前涨薪涨价，短期跷跷板消失，结果通胀和失业<b>双双飙升</b>（滞胀）。这就是"附加预期的菲利普斯曲线"取代原始版本的教科书故事。</p></details>
+<ol start="2">
+  <li>通胀已经 5%，央行宣布"目标 2%"但只加息一点点，为什么反而更糟？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>因为<b>说了不做等于教大家不信</b>。市场会想："央行嘴上 2%，身体很诚实"——于是按更高的通胀签合同、定价格，通胀预期像雪球越滚越大，央行日后要用更大的代价（更深衰退、更高失业）才能重新买回信誉。宁可一次把息加够，也别挤牙膏式的失信。</p></details>
+
+</section>
+
+<section>
+<h2 class="chapter" id="ch8">第 8 章 财政政策与货币政策</h2>
+
+<h3>8.1 财政政策：政府的收支工具</h3>
+<div class="def"><span class="lb">定义</span><b>财政政策</b>：政府通过改变<b>支出（G、转移支付）</b>和<b>税收（T）</b>来调节总需求的政策。</div>
+<ul>
+  <li><b>扩张性财政政策</b>（经济衰退时）：增支出、减税 → AD 右移 → 产出上升；代价是财政赤字扩大。</li>
+  <li><b>紧缩性财政政策</b>（经济过热时）：减支出、增税 → AD 左移 → 抑制通胀。</li>
+  <li><b>自动稳定器</b>：累进所得税、失业救济等制度在无新决策时自动逆周期调节——衰退时税收自动减少、转移支付自动增加。</li>
+  <li><b>赤字与公债</b>：赤字是流量（当年支出 > 收入），公债是存量（历年赤字累积）。适度公债可平滑跨期负担，过高则推高利率、挤压私人投资、约束政策空间。</li>
+</ul>
+
+<h3>8.2 货币政策：中央银行的工具</h3>
+<div class="def"><span class="lb">定义</span><b>货币政策</b>：中央银行通过调节货币供给与利率来影响总需求的政策。三大传统工具：</div>
+<ol>
+  <li><b>公开市场操作</b>：央行买卖国债。买入国债 → 投放基础货币（最常用、最灵活）；</li>
+  <li><b>法定准备金率</b>：下调 → 货币乘数变大 → 货币供给扩张（威力大，少用）；</li>
+  <li><b>再贴现率/政策利率</b>：降低央行对银行的贷款利率 → 银行融资成本下降 → 信贷扩张。中国的常用工具还包括中期借贷便利（MLF）等。</li>
+</ol>
+<div class="tip"><span class="lb">要点</span>货币政策传导链条：货币供给↑ → 利率↓ → 投资与消费↑ → AD 右移 → 产出↑。与传统财政政策相比，货币政策内部时滞短、操作灵活，但在流动性陷阱（利率已近零）中失效——此时依赖财政政策（2008 年后各国普遍遇到这一组合）。</div>
+
+<h3>8.3 两种政策的比较与搭配</h3>
+<table>
+  <tr><th>维度</th><th>财政政策</th><th>货币政策</th></tr>
+  <tr><td>决策主体</td><td>政府（需立法程序，时滞长）</td><td>中央银行（相对独立、灵活）</td></tr>
+  <tr><td>直接作用对象</td><td>政府支出、居民可支配收入</td><td>货币供给、利率</td></tr>
+  <tr><td>对利率的影响（扩张时）</td><td>推高利率（有挤出效应）</td><td>压低利率</td></tr>
+  <tr><td>典型搭配</td><td colspan="2">"松财政 + 稳货币"促增长；"紧财政 + 松货币"调结构控通胀</td></tr>
+</table>
+
+<h3>8.4 傻瓜式精讲：司机的左右脚——政府怎么踩踏板</h3>
+<div class="def"><span class="lb">定义</span><b>财政政策 = 家长直接掏钱包</b>。政府花钱修路、发消费券、减税——钱直接进到经济里，简单粗暴。缺点：得开会走程序（时滞长），花多了还欠债。<b>货币政策 = 央行调"借钱的价格"</b>。降息、放水——不直接给你钱，而是让"借钱"变得便宜，勾着你自己去花。优点：灵活、随调随用；缺点：利率低到地板后就失效（流动性陷阱）。</div>
+<div class="ex"><span class="lb">例子</span><b>自动稳定器 = 安全气囊</b>：经济一衰退，大家收入降 → 累进税自动少交（本来就赚得少嘛）、失业救济自动多发（失业的人变多了）——<b>不用开任何会，政府的手就自动松了钱袋</b>。反过来经济过热时它自动收钱降温。它力度不够大，但永远在线、永远不出错。</div>
+<div class="tip"><span class="lb">要点</span><b>两种政策经常混搭</b>：衰退严重时"松财政 + 松货币"双管齐下（2008、2020 都是这样）；通胀失控时"紧财政 + 紧货币"一起踩刹车。最怕的是<b>方向拧巴</b>：一边加息抗通胀，一边政府拼命花钱——左脚刹车右脚油门，车只会原地打滑。</div>
+<ol>
+  <li>经济过热、物价狂飙，政府具体该做哪几件事？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>踩刹车三连</b>：①政府少花钱、必要时增税（紧财政）；②央行加息、卖国债回笼货币（紧货币）；③管住信贷别让它乱扩张。目的只有一个：把总需求压下来，让物价冷静。代价是经济会减速——所以叫"壮士断腕"。</p></details>
+<ol start="2">
+  <li>同样是给民众 1000 块，"减税 1000"和"直接发现金 1000"，效果一样吗？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>不太一样。</b>减税是按收入比例减，高收入者减得多，而富人不太会多花（MPC 低）；直接发定额现金，普通人拿到就花，转化成消费的比例更高。第 3 章的乘数逻辑在这里 again 生效：<b>钱给到最愿意花的人手里，乘数才最大</b>。</p></details>
+</section>
+
+<section>
+<h2 class="chapter" id="ch9">第 9 章 开放经济：汇率与国际收支</h2>
+
+<h3>9.1 国际收支账户</h3>
+<ul>
+  <li><b>经常账户</b>：商品与服务贸易（净出口 NX）、要素收入、转移支付——记录"实体经济"的对外交易；</li>
+  <li><b>资本与金融账户</b>：跨境投资、借贷等资本流动；</li>
+  <li>国际收支<b>总余额 = 经常账户 + 资本金融账户 + 储备资产变动</b>。经常账户顺差通常对应资本输出或外汇储备增加。</li>
+</ul>
+<div class="tip"><span class="lb">要点</span>国民收入恒等式在开放经济下：Y = C + I + G + NX，移项得 NX = S − I（净出口 = 国民储蓄 − 国内投资）。贸易顺差本质上意味着"本国储蓄多于本国投资，多余部分借给了外国"。</div>
+
+<h3>9.2 汇率及其决定</h3>
+<div class="def"><span class="lb">定义</span><b>名义汇率</b>：两种货币的兑换比率。<b>实际汇率</b> = 名义汇率 × (外国价格 ÷ 本国价格)，衡量国际竞争力；<b>购买力平价（PPP）</b>：长期中汇率趋于使同一篮子商品跨国价格相等。</div>
+<ul>
+  <li><b>汇率制度</b>：固定汇率（央行需入市买卖外汇维持平价，丧失货币自主权）、浮动汇率（由市场供求决定）、中间形态（有管理的浮动，中国现行制度）。</li>
+  <li><b>利率平价</b>：高利率货币在预期上趋于贬值，套利使两国利率差与汇率预期变动相抵。</li>
+  <li>本币贬值 → 出口更便宜、进口更贵 → 净出口增加（受进出口弹性约束，即"马歇尔-勒纳条件"，短期还可能出现 J 曲线效应：先恶化后改善）。</li>
+</ul>
+
+<h3>9.3 蒙代尔-弗莱明："不可能三角"</h3>
+<div class="def"><span class="lb">定义</span><b>开放经济的不可能三角</b>：一国不能同时拥有①固定汇率、②资本自由流动、③独立货币政策——三者只能取其二。</div>
+<div class="ex"><span class="lb">例子</span>香港：资本自由流动 + 联系汇率（固定汇率），因此放弃独立货币政策（利率紧跟美国）。中国内地过去：管制资本流动，换取汇率稳定与货币政策的独立性。</div>
+
+<h3>9.4 傻瓜式精讲：和外村做生意的规矩</h3>
+<div class="def"><span class="lb">定义</span><b>汇率 = 外村钱的价格</b>。1 美元换 7 �人民币，就是"外村钱"的标价。它跟白菜价一样由供求决定：全世界都想买中国货 → 大家都得先换人民币 → 人民币需求大 → 人民币升值。所以<b>汇率走强，常常是全世界在给你投票</b>。</div>
+<div class="ex"><span class="lb">例子</span><b>贬值听起来惨， exporters 偷着乐</b>：人民币从 6 块/美元贬到 7 块/美元——美国老板掏 1000 美元，以前只能换 6000 块付货款，现在能换 7000 块。中国货在他眼里<b>瞬间打了 85 折</b> → 订单来了，出口商笑开花。但代价：进口的石油、芯片变贵 → 国内物价被顶起来；出国旅游留学的人肉疼。所以<b>贬值有利于出口商，升值有利于消费者</b>——没有绝对的好坏，只有利益的分配。</div>
+<div class="tip"><span class="lb">要点</span><b>贸易顺差 = 变相借钱给外国</b>：顺差是"卖给外村的比买的多"，村里收回来一堆外村的钱。这些钱放着不能花（只能在外国花），最后多半买了美国国债——<b>等于把省下来的东西借给外国人，等他们以后还</b>。这就是"顺差国其实是债权国"的直觉。另外记住<b>不可能三角</b>：汇率稳、钱自由进出、货币政策自己说了算——三个愿望最多满足两个，就像"钱多、事少、离家近"不可兼得。</div>
+<ol>
+  <li>人民币升值，国内哪家企业最惨、哪类人最高兴？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>最惨：出口厂</b>——外国老板用同样美元只能换更少人民币，等于中国货涨价，订单流失。<b>最高兴：进口商和留学生</b>——同样的美元成本/学费，换算成人民币变便宜了。升值是国家"变有钱"的信号，但好坏要看你是卖货的还是买货的。</p></details>
+<ol start="2">
+  <li>为什么说"资本自由流动 + 固定汇率"的国家，央行管不住自己家的利率？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>套利太容易了：本国利率哪怕比外国高一点点，热钱立刻蜂拥而入 → 钱太多把利率压回去、顺便把汇率顶上去 → 央行想维持汇率就得无限买外汇。最后利率只能<b>跟着外国走</b>。这就是"不可能三角"的机制版：要稳汇率、又要钱自由进出，利率就再也不是自己说了算。</p></details>
+</section>
+
+<section>
+<h2 class="chapter" id="ch10">第 10 章 经济增长与经济周期</h2>
+
+<h3>10.1 经济增长：长期视角</h3>
+<div class="def"><span class="lb">定义</span><b>经济增长</b>：潜在产出（实际 GDP）的持续上升，通常用实际 GDP 增长率衡量。复利的力量：年增速 7% 约 10 年翻一番（"70 法则"：翻倍年数 ≈ 70 ÷ 年增长率）。</div>
+<p><b>增长核算</b>把增长分解为要素投入与效率：</p>
+<span class="f">产出增长 = α×劳动增长 + (1−α)×资本增长 + 全要素生产率（TFP）增长</span>
+<p>经典理论脉络：</p>
+<ol>
+  <li><b>哈罗德-多马模型</b>：强调储蓄率与资本-产出比，储蓄率越高增长越快；</li>
+  <li><b>索洛模型（新古典）</b>：资本积累有<b>边际收益递减</b>，若无技术进步，经济收敛于稳态；<b>长期人均增长的唯一源泉是技术进步（TFP）</b>；储蓄率决定水平而非长期增速；</li>
+  <li><b>内生增长理论</b>：知识、人力资本、研发具有外溢和规模递增特性，政策与制度能长期影响增长率。</li>
+</ol>
+<div class="tip"><span class="lb">要点</span>制度、产权保护、教育、开放程度是跨国贫富差距的关键解释变量——这解释了为什么同样储蓄率下，各国增长表现差异巨大。</div>
+
+<h3>10.2 经济周期：短期波动</h3>
+<div class="def"><span class="lb">定义</span><b>经济周期</b>：总产出围绕潜在水平的波动，经历<b>繁荣 → 衰退（连续两个季度实际 GDP 负增长为技术性衰退）→ 谷底 → 复苏</b>四个阶段，周而复始但不完全规则。</div>
+<ul>
+  <li><b>领先指标</b>：采购经理指数（PMI）、新订单、消费者信心——预示未来走向；</li>
+  <li><b>同步指标</b>：GDP、工业增加值、就业；</li>
+  <li><b>滞后指标</b>：失业率（衰退后仍居高）、 CPI 等。</li>
+</ul>
+<p>对波动成因的两大解释传统：<b>需求侧</b>（凯恩斯：投资与信心的"动物精神"波动 + 价格黏性放大为产出波动）与<b>供给侧</b>（实际经济周期理论：技术/生产率冲击本身引起波动）。政策上的共识是：短期用宏观政策熨平剧烈波动，长期靠增长因素与制度建设。</p>
+
+<h3>10.3 傻瓜式精讲：长高的秘密与心跳的节奏</h3>
+<div class="def"><span class="lb">定义</span><b>增长 = 复利雪球</b>。每年涨一点点，几十年就是天壤之别。快速口算：<b>70 法则</b>——70 ÷ 年增速 = 翻倍年数。年增 7%？10 年翻一番；年增 3.5%？20 年才翻一番。50 年下来，7% 的国家是 3.5% 国家富裕程度的 <b>4 倍</b>。这就是为什么"增长率差一两个点"是国运级的大事。</div>
+<div class="def"><span class="lb">定义</span><b>长高靠什么？三选一：人多、机器多、脑子好</b>。人口和机器（资本）都有天花板——机器加到一定程度，再加一台也多产不出多少东西（<b>边际收益递减</b>，就像给一块地施肥，加到第五袋增产寥寥）。<b>唯一没有天花板的发动机是技术进步</b>：同样一亩地，从人工到拖拉机到无人机——这叫全要素生产率（TFP），长期增长的一切秘密。</div>
+<div class="ex"><span class="lb">例子</span><b>周期 = 心电图，不是死刑</b>：经济有起有伏像心电图波动，这是正常的。衰退就像感冒——难受但会好；政府要做的不是消灭波动（消灭不了），而是<b>别让小感冒拖成大病</b>（衰退演变成大萧条）。最怕的反而是"讳疾忌医"：衰退时舍不得踩油门，等雪球滚大了再救，代价翻十倍。</div>
+<div class="tip"><span class="lb">要点</span><b>为什么有的国家穷有的国家富？</b>资源和人口都不是决定性的（资源丰富的非洲 vs 资源贫瘠的日本）。真正拉开差距的是：<b>技术</b>（会不会生产）和<b>制度</b>（愿不愿意好好生产）——产权有没有保护、干了活能不能拿到回报、市场是否公平开放。制度差的国度，聪明人忙着钻营；制度好的国度，聪明人忙着创新。这就是"增长的制度地基"。</div>
+<ol>
+  <li>某国 GDP 年增速 10%，多少年翻一番？另一个 3.5% 的呢？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>7 年</b>（70÷10）和 <b>20 年</b>（70÷3.5）。增速差不到 3 倍，翻倍速度差近 3 倍——复利之下差距会指数级拉开，这就是"经济增长率是国运之争"的原因。</p></details>
+<ol start="2">
+  <li>某国拼命盖厂房攒机器，为什么增长还是会慢下来？</li>
+</ol>
+<details class="sol"><summary>解</summary><p><b>边际收益递减</b>：机器越多，新机器的用处越小——不是所有问题都能用"再多一台机器"解决。突破天花板的唯一路径是<b>技术进步</b>（同样的机器产出更多）和提升<b>全要素生产率</b>。攒机器是"搬砖式增长"，有天花板；技术进步是"发动机式增长"，没有上限。只攒机器不搞创新的国家，都会撞上"中等收入"那堵墙。</p></details>
+</section>
+
+<section>
+<h2 class="chapter" id="ch11">第 11 章 主要宏观经济学流派</h2>
+
+<h3>11.1 为什么会有流派之争</h3>
+<p>核心分歧集中在两点：①<b>市场自我调节能力</b>——价格工资能否快速调整、经济是否自动回到充分就业；②<b>政府干预的角色</b>——宏观政策能否稳定经济、还是反而制造波动。不同立场衍生出各流派。</p>
+
+<table>
+  <tr><th>流派</th><th>代表人物</th><th>核心观点</th><th>政策立场</th></tr>
+  <tr><td>古典学派</td><td>李嘉图、萨伊等</td><td>价格充分伸缩，市场自动出清，供给决定产出（萨伊定律）</td><td>自由放任，反对干预</td></tr>
+  <tr><td>凯恩斯主义</td><td>凯恩斯</td><td>价格工资黏性，需求不足导致失业，均衡可长期偏离充分就业</td><td>积极财政政策熨平周期</td></tr>
+  <tr><td>货币主义</td><td>弗里德曼</td><td>通胀本质是货币现象；短期有效、长期中性的政策；强调规则</td><td>单一货币增长规则，小政府</td></tr>
+  <tr><td>新古典宏观（RBC）</td><td>卢卡斯、普雷斯科特等</td><td>理性预期下市场基本出清，波动源于技术等实际冲击</td><td>政策基本无效论，反对相机抉择</td></tr>
+  <tr><td>新凯恩斯主义</td><td>曼昆、斯蒂格利茨等</td><td>用微观基础（菜单成本、交错定价）解释价格黏性，承认预期</td><td>支持有规则的需求管理</td></tr>
+</table>
+
+<div class="tip"><span class="lb">要点</span>现代主流教材（如曼昆、布兰查德）的框架是<b>新凯恩斯主义的综合</b>：短期接受凯恩斯式的黏性与需求管理，长期接受古典/新古典的充分调整与增长理论——本教程第 5-7 章的短期模型与第 10 章的长期增长理论正对应这一"短期凯恩斯、长期古典"的分界。</div>
+
+<h3>11.2 傻瓜式精讲：流派 = 司机顾问团的吵架史</h3>
+<p>别被一串流派名字吓住。想象国家这辆车请了一群顾问，他们对两个问题的答案不同，就分成了门派：<b>①车会不会自己修好？②司机该不该乱踩踏板？</b></p>
+<div class="def"><span class="lb">定义</span><b>古典学派</b>：车是自行车，倒了自然会平衡（市场自我修复），司机别瞎扶。<b>凯恩斯</b>：1929 年大萧条证明车会翻进沟里出不来，司机必须下车推（政府花钱）。<b>货币主义（弗里德曼）</b>：推车可以，但别老乱拧油门——通胀就是油门踩过头，油要匀速加（货币规则）。<b>新古典/RBC</b>：车其实一直在正常行驶，颠簸是路不平（技术冲击），司机管不了。<b>新凯恩斯</b>：车确实会自己修，但修得太慢（价格黏性），司机踩踏板<b>短期内有用</b>。</div>
+<div class="ex"><span class="lb">例子</span><b>用一次危机看懂全部门派</b>：经济衰退了——古典派说"等等就好"；凯恩斯派说"政府赶紧花钱"；货币派说"别花太多，稳住货币增速就行"；新古典说"衰退是技术冲击，政策没用"；新凯恩斯派（当今主流）说"短期该刺激，但要守规则、管预期"。2008 年和 2020 年各国政府的操作，基本是新凯恩斯剧本：短期猛踩油门 + 长期守通胀目标。</div>
+<div class="tip"><span class="lb">要点</span>学习流派不用背时间线，抓住一条主线就够：<b>分歧全在"市场修车的速度"</b>上。修得快 → 政府少插手（古典、RBC）；修得慢 → 政府得救场（凯恩斯、新凯恩斯）；折中结论是现代共识：<b>短期凯恩斯、长期古典</b>——这正是本教程第 5-7 章和第 10 章的分界线。看懂这条线，你再读任何一本教材都不会迷路。</div>
+<ol>
+  <li>央行行长说"我们不搞刺激，专注把通胀摁回 2%"，他更像哪个门派？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>更像<b>货币主义 + 新古典</b>的混血：相信长期中货币只影响物价、刺激救不了经济，所以宁可忍受短期阵痛也要守规则、管预期。这套"通胀目标制"表面是新凯恩斯框架的运行规则，骨子里装着货币主义的灵魂——现实中没人纯种，都是杂交实用主义。</p></details>
+<ol start="2">
+  <li>为什么说凯恩斯和古典派"可能都对"？</li>
+</ol>
+<details class="sol"><summary>解</summary><p>因为他们说的是<b>不同时间尺度</b>（第 1 章 1.5 的精髓）：短期里工资价格黏着、需求确实决定产量——凯恩斯对；长期里价格充分调整、经济回到潜在产出——古典派对。所谓"流派之争"，一半是时间尺度之争。记住：短期凯恩斯、长期古典，争论自动和解。</p></details>
+
+</section>
+
+<section>
+<h2 class="chapter" id="ch12">第 12 章 学习路径建议</h2>
+
+<h3>12.1 知识地图（一条主线）</h3>
+<p><b>GDP/物价/就业三大指标（第2章）→ 短期需求决定收入（第3-4章）→ 引入利率：IS-LM（第5章）→ 引入价格：AD-AS（第6章）→ 短期权衡：菲利普斯曲线（第7章）→ 政策应用（第8章）→ 开放扩展（第9章）→ 长期：增长（第10章）→ 思想史（第11章）</b>。学新章节时先问自己：这一章在前面模型上放松了哪个假设？</p>
+
+<h3>12.2 建议的进阶书目</h3>
+<ol>
+  <li><b>入门</b>：曼昆《经济学原理》宏观分册（案例多、门槛低）——最适合第一本；</li>
+  <li><b>初级教材</b>：曼昆《宏观经济学》、布兰查德《宏观经济学》（中级，本教程的框架即来自这一层次）；</li>
+  <li><b>进阶</b>：罗默《高级宏观经济学》（动态优化、DSGE，需微积分与概率基础）；</li>
+  <li><b>通俗补充</b>：《置身事内》（兰小欢，结合中国财政实践）、《就业、利息和货币通论》选读（看懂源头思想）。</li>
+</ol>
+
+<h3>12.3 学习方法与自测清单</h3>
+<ul>
+  <li><b>动手算</b>：每学一个模型，代入数字算一遍（乘数、货币乘数、均衡收入）；</li>
+  <li><b>画图说故事</b>：看懂 IS-LM、AD-AS 图后，用"冲击 → 曲线怎么动 → 结果"三步复述政策新闻；</li>
+  <li><b>联系现实</b>：跟踪央行的利率决议、政府的财政预算报告，用模型解释"为什么要这么做"；</li>
+  <li><b>自测问题</b>：能不看书画出 AD 向下倾斜的三个效应吗？能解释为什么长期菲利普斯曲线垂直吗？能说明"不可能三角"为什么不可兼得吗？——若都能，本书目标已达成。</li>
+</ul>
+
+<div class="ex"><span class="lb">例子</span>检验综合理解：2020 年疫情冲击属于 AD 冲击还是 AS 冲击？各国降息与大规模财政补贴分别通过哪个渠道起作用？为什么随后出现通胀？——试着用第 6、7、8 章的工具写出完整分析链条。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch13">第 13 章 进阶知识专题（拓展视野）</h2>
+<p>以下内容是中级宏观课程中常见、但对理解现实经济非常有帮助的专题，作为前 12 章的延伸。</p>
+
+<h3>13.1 货币数量论与古典二分法</h3>
+<span class="f">MV = PY&nbsp;&nbsp;（货币数量方程：M 货币量，V 流通速度，P 价格，Y 实际产出）</span>
+<p>若流通速度 V 与产出 Y 稳定，则货币供给增速 ≈ 通胀增速——这是货币主义"通胀是货币现象"的理论根基。与之相关的重要区分：<b>古典二分法</b>（名义变量与实际变量在长期中互不影响）与<b>货币中性</b>（长期中货币量只影响名义变量、不影响实际产出）。</p>
+
+<h3>13.2 消费理论的新发展</h3>
+<ul>
+  <li><b>生命周期假说（莫迪利亚尼）</b>：人们根据一生总收入平滑消费——年轻时借贷、中年储蓄、老年负储蓄；</li>
+  <li><b>永久收入假说（弗里德曼）</b>：消费取决于长期平均的"永久收入"而非当期收入，因而<b>暂时性</b>减税对消费刺激有限（对财政政策效果有重要含义）；</li>
+  <li><b>消费的随机游走假说（霍尔）</b>：理性预期下消费不可预测，后续实证发现"过度敏感性"与"过度平滑性" puzzle，催生了流动性约束等修正。</li>
+</ul>
+
+<h3>13.3 时间不一致性与规则 vs 相机抉择</h3>
+<div class="def"><span class="lb">定义</span><b>时间不一致性（基德兰德-普雷斯科特，2004 年诺奖）</b>：事前宣布的最优政策，到执行时点可能不再最优。央行若"相机抉择"，会宣布低通胀目标、事后却制造意外通胀刺激就业，结果只是得到更高的通胀而就业不变——<b>通胀偏差</b>。</div>
+<p>解决办法：<b>承诺与规则</b>（如通胀目标制、泰勒规则）、<b>央行独立性</b>。这解释了为什么全球主要央行都强调"可信度"与"独立性"。泰勒规则：政策利率 = 通胀缺口与产出缺口的线性函数。</p>
+
+<h3>13.4 DSGE：现代宏观研究的工作台</h3>
+<p>当代央行与学术界的波动分析普遍采用<b>DSGE（动态随机一般均衡）模型</b>：把家庭、企业、政府的行为写成跨期最优化问题 + 随机冲击 + 一般均衡求解。它是 IS-LM 思想的"微观基础化"升级版。新凯恩斯 DSGE 的三块基石：</p>
+<ol>
+  <li><b>动态 IS 曲线</b>：由跨期消费的欧拉方程导出；</li>
+  <li><b>新凯恩斯菲利普斯曲线</b>：由价格黏性（如卡尔德定价）导出，通胀随预期与边际成本变动；</li>
+  <li><b>货币政策规则</b>：如泰勒规则，替代直接的货币供给控制。</li>
+</ol>
+<div class="tip"><span class="lb">要点</span>2008 年金融危机后，宏观研究增加了对<b>金融摩擦</b>（信贷约束、杠杆周期）和<b>异质性主体（HANK 模型）</b>的关注——了解这一方向有助于读懂当代政策辩论。</div>
+
+<h3>13.5 中国宏观经济分析的常用框架</h3>
+<ul>
+  <li><b>三驾马车</b>：支出法 GDP 的 C、I、NX 视角，分析季度增长动能的标准框架；</li>
+  <li><b>央行货币政策工具</b>：政策利率（7 天逆回购、MLF）、存款准备金率、公开市场操作、结构性货币政策工具（再贷款等）；</li>
+  <li><b>社会融资规模与 M2</b>：观察信用扩张的主线指标；</li>
+  <li><b>财政体制</b>：中央-地方财政关系、专项债、政策性金融，是理解中国周期波动的重要制度背景。</li>
+</ul>
+</section>
+
+<section>
+<h2 class="chapter" id="ch14">第 14 章 学习资源大全</h2>
+
+<h3>14.1 权威官网与免费课程平台</h3>
+<table>
+  <tr><th>资源</th><th>类型</th><th>说明</th></tr>
+  <tr><td><a href="https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/" target="_blank">MIT OCW 14.02 宏观经济学原理</a></td><td>免费官网课程</td><td>Caballero 教授 2023 春季学期，25 讲视频 + 讲义 + 习题与考试卷，质量极高</td></tr>
+  <tr><td><a href="https://www.khanacademy.org/economics-finance-domain/macroeconomics" target="_blank">Khan Academy 宏观经济学</a></td><td>免费官网课程</td><td>零基础友好，短小视频 + 练习题，覆盖 GDP、AD-AS、IS-LM 全主题</td></tr>
+  <tr><td><a href="https://higher.smartedu.cn/" target="_blank">国家高等教育智慧教育平台</a></td><td>官方慕课平台</td><td>多所高校宏观经济学课程（如湖南财政经济学院、河海大学版），免费注册学习</td></tr>
+  <tr><td><a href="https://www.icourse163.org/" target="_blank">中国大学 MOOC（爱课程）</a></td><td>慕课平台</td><td>入门推荐西南财经大学《宏观经济学》；进阶推荐西南财大《中级宏观经济学》（DSGE 框架）</td></tr>
+  <tr><td><a href="https://open.163.com/" target="_blank">网易公开课</a></td><td>公开课平台</td><td>收录国内外名校经济学公开课，含中文字幕</td></tr>
+  <tr><td><a href="https://www.openstax.org/details/principles-macroeconomics-3e" target="_blank">OpenStax《Principles of Macroeconomics 3e》</a></td><td>免费英文教材</td><td>可免费在线阅读/下载 PDF 的正规教科书，配套 YouTube 讲解丰富</td></tr>
+</table>
+
+<h3>14.2 视频课程（YouTube / B站）</h3>
+<table>
+  <tr><th>课程</th><th>平台</th><th>特点</th></tr>
+  <tr><td>MIT 14.02 Principles of Macroeconomics (Spring 2023)</td><td><a href="https://www.youtube.com/playlist?list=PLUl4u3cNGP62EXoZ4B3_Ob7lRRwpGQxkb" target="_blank">YouTube 播放列表</a></td><td>25 讲全英文，体系与本书前 12 章几乎一一对应，可开自动字幕</td></tr>
+  <tr><td>Khan Academy 宏观经济学系列</td><td><a href="https://www.youtube.com/@khanacademy" target="_blank">YouTube 频道</a></td><td>GDP、AD-AS、IS-LM、货币体系等分主题播放列表，每个 5-15 分钟</td></tr>
+  <tr><td>西南财经大学《宏观经济学》公开课（曾志远等）</td><td><a href="https://www.bilibili.com/video/BV1k64y127zS" target="_blank">B站</a></td><td>83 节中文全集，按马工程/高鸿业教材讲解，考研与期末都适用，播放量 260 万+</td></tr>
+  <tr><td>北京大学《宏观经济学》全集（光华在线）</td><td><a href="https://www.bilibili.com/video/BV1F24y1Y7hz" target="_blank">B站</a></td><td>25 节 1080P，简洁清晰，适合快速过完体系</td></tr>
+  <tr><td>武汉大学《宏观经济学》全 111 集 / 浙江大学叶航 84 课</td><td>B站</td><td>长篇中文课程，适合系统跟学</td></tr>
+  <tr><td>《十分钟经济学》（曼昆 36 集）</td><td>B站</td><td>每集 10 分钟讲透曼昆教材一章，通勤碎片时间友好</td></tr>
+</table>
+
+<h3>14.3 论坛与社区</h3>
+<ul>
+  <li><b>知乎</b>：搜索"宏观经济学学习路径""IS-LM 怎么理解"等关键词，有大量高质量科普与答疑帖；</li>
+  <li><b>Stack Exchange (Economics)</b>：英文问答社区，学术性问题质量最高；</li>
+  <li><b>r/macroeconomics、r/economics（Reddit）</b>：英文讨论社区，跟踪热点分析；</li>
+  <li><b>经济 wellbeing类公众号/播客</b>：如"中国宏观经济论坛 CMF"解读、各国央行行 长演讲（行长讲话是理解货币政策意图的第一手材料）；</li>
+  <li><b>B站评论区/知识区</b>：上述课程评论区常有勘误与讨论，可互动提问。</li>
+</ul>
+
+<h3>14.4 宏观数据来源（练手必备）</h3>
+<table>
+  <tr><th>数据源</th><th>网址/入口</th><th>内容</th></tr>
+  <tr><td>国家统计局</td><td>stats.gov.cn</td><td>中国 GDP、CPI、PMI、失业率官方数据与月度公报</td></tr>
+  <tr><td>中国人民银行</td><td>pbc.gov.cn</td><td>货币供给（M0/M1/M2）、社会融资、政策利率与货币政策执行报告</td></tr>
+  <tr><td>世界银行</td><td>data.worldbank.org</td><td>各国 GDP、通胀、失业等跨国可比数据，免费下载</td></tr>
+  <tr><td>FRED（圣路易斯联储）</td><td>fred.stlouisfed.org</td><td>全球最强大的免费宏观数据库，可画图、下载数据</td></tr>
+  <tr><td>IMF WEO / OECD</td><td>imf.org / oecd.org</td><td>世界经济展望报告与各国预测数据</td></tr>
+</table>
+<div class="tip"><span class="lb">要点</span>推荐练习：每月跟踪一次国家统计局 CPI/PPI 与 PMI 数据发布，用第 6、7 章的 AD-AS + 菲利普斯曲线框架写 3 句话点评——坚持半年，宏观语感会显著提升。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch15">第 15 章 推荐书单</h2>
+
+<h3>15.1 入门层（零基础首选）</h3>
+<table>
+  <tr><th>书名</th><th>作者</th><th>特点</th></tr>
+  <tr><td>《经济学原理（宏观分册）》</td><td>格里高利·曼昆</td><td>全球销量最大的经济学入门书，案例丰富、几乎不用数学，最适合第一本</td></tr>
+  <tr><td>《经济学（宏观部分）》（马工程教材）</td><td>《西方经济学》编写组</td><td>国内高校标准教材，考研与课程考试的官方依据，配套中文课程多</td></tr>
+  <tr><td>《西方经济学（宏观部分）》</td><td>高鸿业 等</td><td>国内经典教材，体系完整，中文表述严谨，配套习题解析多</td></tr>
+  <tr><td>Principles of Macroeconomics 3e</td><td>OpenStax</td><td>免费英文教科书，可与 Khan Academy 视频配套使用</td></tr>
+  <tr><td>《薛兆丰经济学讲义》</td><td>薛兆丰</td><td>通俗向，培养经济学直觉，不含复杂数学</td></tr>
+</table>
+
+<h3>15.2 中级层（学完本教程后进阶）</h3>
+<table>
+  <tr><th>书名</th><th>作者</th><th>特点</th></tr>
+  <tr><td>《宏观经济学》</td><td>格里高利·曼昆</td><td>最经典的中级教材，IS-LM/AD-AS/增长/开放经济体系完整，难度适中</td></tr>
+  <tr><td>《宏观经济学》</td><td>奥利维尔·布兰查德</td><td>MIT 课程配套教材，"短期-中期-长期"三段式结构，与 MIT 14.02 视频高度配套</td></tr>
+  <tr><td>《宏观经济学》</td><td>斯蒂芬·威廉森</td><td>偏现代方法（微观基础、DSGE 视角），西南财大中级慕课指定教材</td></tr>
+  <tr><td>《宏观经济学：现代观点》</td><td>罗伯特·巴罗</td><td>新古典视角的中级教材，逻辑严密</td></tr>
+  <tr><td>《宏观经济学》（多恩布什等）</td><td>多恩布什、费希尔、斯塔兹</td><td>传统经典中级教材，政策分析详实</td></tr>
+</table>
+
+<h3>15.3 高级层（研究生/研究向）</h3>
+<table>
+  <tr><th>书名</th><th>作者</th><th>特点</th></tr>
+  <tr><td>《高级宏观经济学》</td><td>戴维·罗默</td><td>高级宏观标准教材：索洛/RCK/内生增长/新凯恩斯，需较扎实的数学</td></tr>
+  <tr><td>《经济动态的递归方法》</td><td>萨金特、斯塔基</td><td>动态规划工具书，DSGE 研究的数学基础</td></tr>
+  <tr><td>《动态随机一般均衡（DSGE）及其应用》</td><td>中文教材若干</td><td>配合 Dynare 软件动手建模，央行研究者常用路径</td></tr>
+</table>
+
+<h3>15.4 通俗与现实向（穿插阅读保持兴趣）</h3>
+<ul>
+  <li><b>《置身事内：中国政府与经济发展》</b>（兰小欢）——理解中国地方财政、政府投资与增长模式的现象级读物；</li>
+  <li><b>《债务危机》</b>（瑞·达利欧）——以历史案例讲解债务周期的宏观机制；</li>
+  <li><b>《就业、利息和货币通论》</b>（凯恩斯）——选读第 12 章"长期预期"等名篇，感受源头思想；</li>
+  <li><b>《通胀螺旋》《美国货币史》</b>（弗里德曼、施瓦茨）——理解通胀史与货币主义的经典；</li>
+  <li><b>《小岛经济学》</b>（彼得·希夫）——用寓言讲透生产、信贷与货币，最适合完全零基础预热。</li>
+</ul>
+
+<div class="tip"><span class="lb">要点</span>推荐阅读顺序：《小岛经济学》或曼昆《经济学原理》预热 → 本教程 + B站课程建立体系 → 曼昆/布兰查德中级教材深化 → 《置身事内》《债务危机》联系现实 → 视兴趣进入罗默或 DSGE 方向。</div>
+</section>
+
+<div class="foot">宏观经济学 0→1 学习教程 · 与《心理学教程》《经济学教程》同一套自学体系<br>学完的毕业考：用 AD-AS + 菲利普斯曲线，向朋友完整讲清一次「央行加息为什么能压通胀、代价是什么」。</div>
+</main>
+</div>
+<button id="top">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 自动构建分组目录：h2.chapter 为章，其后 h3 为小节
+const tocBody=document.querySelector('#toc .toc-body');
+let curGrp=null,sec=0;
+document.querySelectorAll('main h2.chapter, main h3').forEach(el=>{
+  if(el.tagName==='H2'){
+    if(!el.id)el.id='grp'+(document.querySelectorAll('#toc .ch').length+1);
+    const d=document.createElement('div');d.className='ch';
+    const a=document.createElement('a');a.href='#'+el.id;a.textContent=el.textContent;
+    d.appendChild(a);tocBody.appendChild(d);
+    curGrp=document.createElement('div');curGrp.className='grp open';tocBody.appendChild(curGrp);
+    sec=0;
+  }else if(curGrp){
+    if(!el.id)el.id='sec'+(++sec)+'_'+document.querySelectorAll('#toc .ch').length;
+    const a=document.createElement('a');a.href='#'+el.id;a.textContent=el.textContent;
+    curGrp.appendChild(a);
+  }
+});
+// 分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=ch.nextElementSibling;
+  const cnt=document.createElement('span');cnt.className='cnt';
+  cnt.textContent=(grp?grp.children.length:0)+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return;
+    if(grp&&grp.classList.contains('grp'))grp.classList.toggle('open'); });
+});
+// 移动端：目录为顶部细条，点按标题展开/收起
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMC 整合营销传播 0→1 教程</title>
+<style>
+  :root { --accent:#7c3aed; --bg:#f5f3ff; --card:#ffffff; --text:#1e293b; --muted:#64748b; --sidebar-w:270px; }
+  * { box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:var(--text); margin:0; line-height:1.75; }
+  nav.toc { position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh; overflow-y:auto; background:#1e1b4b; color:#cbd5e1; padding:28px 18px 40px; }
+  nav.toc h2 { color:#fff; font-size:1.05rem; margin:0 0 14px; padding-bottom:10px; border-bottom:1px solid #312e81; }
+  nav.toc a { display:block; color:#c7d2fe; text-decoration:none; font-size:.88rem; padding:5px 10px; border-radius:6px; }
+  nav.toc a:hover { background:#312e81; color:#fff; }
+  nav.toc a.active { background:#7c3aed; color:#fff; }
+  nav.toc .grp { margin:14px 0 6px; font-size:.72rem; letter-spacing:.12em; color:#818cf8; text-transform:uppercase; padding-left:10px; }
+  .wrap { max-width:1180px; margin-left:calc(var(--sidebar-w) + 40px); padding:36px 40px 80px; }
+  @media (max-width:1000px) { nav.toc { position:static; width:auto; height:auto; } .wrap { margin-left:0; max-width:100%; padding:20px; } }
+  header.hero { background:linear-gradient(135deg,#4c1d95,#7c3aed); color:#fff; border-radius:16px; padding:44px 40px; margin-bottom:32px; }
+  header.hero h1 { margin:0 0 8px; font-size:2.1rem; }
+  header.hero p { margin:0; opacity:.85; }
+  section { background:var(--card); border:1px solid #e2e8f0; border-radius:12px; padding:30px 36px; margin-bottom:24px; scroll-margin-top:20px; }
+  h2.sec { font-size:1.4rem; border-left:5px solid var(--accent); padding-left:12px; margin:0 0 16px; }
+  h3 { font-size:1.08rem; margin:22px 0 8px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:.95rem; }
+  th,td { border:1px solid #e2e8f0; padding:8px 12px; text-align:left; vertical-align:top; }
+  th { background:#ede9fe; }
+  blockquote { margin:12px 0; padding:10px 16px; background:#f5f3ff; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; color:#5b21b6; }
+  ul,ol { padding-left:22px; }
+  .tag { display:inline-block; background:#ede9fe; color:#5b21b6; font-size:.78rem; padding:2px 10px; border-radius:999px; margin-right:6px; }
+  .case { background:#f1f5f9; border-radius:8px; padding:14px 18px; margin:10px 0; }
+  .case b { color:#0f172a; }
+  .steps li { margin-bottom:8px; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:16px; }
+  code { background:#f5f3ff; padding:1px 6px; border-radius:4px; font-size:.9em; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:800px){ .grid2{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="toc">
+<h2>📑 目录</h2>
+<div class="grp">第一部分 · 基础篇</div>
+<a href="#s1">1. 什么是 IMC</a>
+<a href="#s2">2. IMC 发展史与理论基础</a>
+<a href="#s3">3. 传播模型与消费者旅程</a>
+<a href="#s4">4. 营销组合：4P 与 4C</a>
+<a href="#s5">5. 品牌定位与信息策略</a>
+<a href="#s6">6. 目标受众与消费者洞察</a>
+<div class="grp">第二部分 · 渠道篇</div>
+<a href="#s7">7. 渠道全景：Paid / Owned / Earned</a>
+<a href="#s8">8. 广告投放</a>
+<a href="#s9">9. 公关 PR</a>
+<a href="#s10">10. 促销策略 SP</a>
+<a href="#s11">11. 直复营销与 EDM</a>
+<a href="#s12">12. 内容营销</a>
+<a href="#s13">13. 社媒营销</a>
+<a href="#s14">14. KOL / 红人营销</a>
+<a href="#s15">15. SEO 与 SEM</a>
+<a href="#s16">16. 事件与体验营销</a>
+<div class="grp">第三部分 · 整合篇</div>
+<a href="#s17">17. IMC 整合策划全流程</a>
+<a href="#s18">18. 预算分配与媒介计划</a>
+<a href="#s19">19. 效果衡量与归因</a>
+<a href="#s20">20. 品牌一致性与识别系统</a>
+<a href="#s21">21. 全渠道整合（OMO）</a>
+<a href="#s22">22. CRM 与忠诚度运营</a>
+<div class="grp">第四部分 · 操盘篇</div>
+<a href="#s23">23. 年度营销日历与节奏</a>
+<a href="#s24">24. 完整案例拆解</a>
+<a href="#s25">25. 危机公关实战</a>
+<div class="grp">第五部分 · 进阶篇</div>
+<a href="#s26">26. 数据驱动与 MarTech</a>
+<a href="#s27">27. AI 在 IMC 中的应用</a>
+<a href="#s28">28. 常见误区与避坑清单</a>
+<a href="#s29">29. 工具与资源清单</a>
+<a href="#s30">30. 90 天落地行动计划</a>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+<h1>IMC 整合营销传播 0→1 教程</h1>
+<p>从基础概念 → 渠道打法 → 整合策略 → 实战操盘 → 数据进阶，一本书打通 Integrated Marketing Communications</p>
+</header>
+
+<!-- ================= 第一部分：基础篇 ================= -->
+
+<section id="s1">
+<h2 class="sec">1. 什么是 IMC（整合营销传播）</h2>
+<p><b>IMC（Integrated Marketing Communications，整合营销传播）</b>由美国西北大学教授 Don Schultz 于 20 世纪 80 年代系统提出，核心定义是：</p>
+<blockquote>把品牌的所有传播活动——广告、公关、促销、直复营销、社交媒体、内容、活动——当作一个<b>整体</b>来规划和管理，用<b>同一个声音（One Voice）</b>对消费者说话，最终以消费者为中心，影响其认知、态度与购买行为。</blockquote>
+
+<h3>1.1 一句话理解</h3>
+<p>不整合的营销 = 十个人朝十个方向开枪；IMC = 十个人朝同一个靶心同时开枪。<b>方向统一 &gt; 渠道数量。</b></p>
+
+<h3>1.2 IMC 的四大支柱</h3>
+<table>
+<tr><th>支柱</th><th>含义</th><th>落地要点</th></tr>
+<tr><td><b>以消费者为中心</b></td><td>从"我们想说什么"转向"消费者想听什么、在哪里听"</td><td>先做受众画像和旅程地图，再定渠道与信息</td></tr>
+<tr><td><b>统一的品牌信息</b></td><td>所有触点传递一致的价值主张、调性、视觉</td><td>建立品牌信息屋（Message House）与视觉规范</td></tr>
+<tr><td><b>全渠道协同</b></td><td>各渠道不是各干各的，而是互相接力、互相放大</td><td>按消费者旅程分配渠道角色（种草/转化/留存）</td></tr>
+<tr><td><b>效果可测量</b></td><td>用数据闭环评估每次传播的贡献</td><td>统一 KPI 体系与归因逻辑（见第 19 章）</td></tr>
+</table>
+
+<h3>1.3 不做整合的典型症状</h3>
+<ul>
+<li>广告说 A 卖点、详情页说 B 卖点、客服话术说 C 卖点，消费者记不住任何一点；</li>
+<li>投放部只看 ROI，内容部只看播放量，两边预算互相抢、互相打架；</li>
+<li>大促时各渠道信息不同步，消费者在站外看到 5 折、进站发现是 8 折，信任崩塌。</li>
+</ul>
+<div class="case">💼 <b>反面对照：</b>某品牌在 TikTok 用"搞笑整活"人设投流，落地页却是严肃的工厂直供画风，TikTok 广告 CTR 很高但转化率不到 0.5%——不是流量问题，是<b>传播链条断裂</b>，没有用同一个声音说话。</div>
+</section>
+
+<section id="s2">
+<h2 class="sec">2. IMC 发展史与理论基础</h2>
+<h3>2.1 四个发展阶段</h3>
+<table>
+<tr><th>阶段</th><th>时期</th><th>核心逻辑</th><th>代表理论/人物</th></tr>
+<tr><td>① 单点传播时代</td><td>1950s 前</td><td>广告=告知，谁嗓门大谁赢</td><td>USP 理论（Rosser Reeves）</td></tr>
+<tr><td>② 品牌形象时代</td><td>1950s–1980s</td><td>卖认知与情感，塑造品牌溢价</td><td>品牌形象论（David Ogilvy）、定位论（Ries &amp; Trout）</td></tr>
+<tr><td>③ 整合传播时代</td><td>1980s–2000s</td><td>多渠道出现，必须"一个声音"</td><td><b>IMC（Don Schultz，西北大学）</b></td></tr>
+<tr><td>④ 数字整合时代</td><td>2010s–今</td><td>数据驱动、实时优化、千人千面</td><td>MarTech、全域增长、内容电商</td></tr>
+</table>
+
+<h3>2.2 必懂的 5 个经典理论</h3>
+<ol class="steps">
+<li><b>USP（独特销售主张）</b>：广告必须给消费者一个"独特、且打动人"的购买理由（如 M&amp;M's：只溶在口，不溶在手）。</li>
+<li><b>定位理论</b>：营销的战场在消费者心智，目标是让品牌 = 品类的第一联想。</li>
+<li><b>AIDA 模型</b>：Attention → Interest → Desire → Action，一切传播物料都应服务于漏斗的某一级。</li>
+<li><b>6W2H 传播框架</b>：Who(对谁) Why(目的) What(说什么) Which(渠道) When(时机) Where(场景) How(方式) How much(预算)。</li>
+<li><b>接触点理论（Touchpoint）</b>：品牌与消费者的每一次接触都是传播，包装、客服、物流短信皆是媒介。</li>
+</ol>
+<blockquote>📌 Schultz 的核心洞见：20 世纪是"厂商主导的传播"，21 世纪是"消费者主导的传播"。IMC 的本质是从<b>由内向外</b>（我想说什么）切换到<b>由外向内</b>（消费者如何接收、如何决策）。</blockquote>
+</section>
+
+<section id="s3">
+<h2 class="sec">3. 传播模型与消费者旅程</h2>
+<h3>3.1 从 AIDA 到现代消费者旅程</h3>
+<p>经典漏斗（AIDA → 转化漏斗）在数字时代进化为<b>循环旅程</b>：</p>
+<table>
+<tr><th>阶段</th><th>消费者状态</th><th>营销任务</th><th>主力渠道</th></tr>
+<tr><td><b>认知 Awareness</b></td><td>不知道你存在</td><td>破圈、种草、建立品类联想</td><td>短视频投流、KOL、PR、户外</td></tr>
+<tr><td><b>兴趣 Interest</b></td><td>开始关注、搜索</td><td>提供有价值的内容与证据</td><td>内容营销、SEO、测评、社媒</td></tr>
+<tr><td><b>考虑 Consideration</b></td><td>货比三家</td><td>消除疑虑：对比、口碑、保障</td><td>详情页、UGC 评论、EDM 序列</td></tr>
+<tr><td><b>转化 Conversion</b></td><td>准备下单</td><td>临门一脚：优惠、紧迫感、低摩擦</td><td>促销、再营销广告、购物车提醒</td></tr>
+<tr><td><b>留存 Retention</b></td><td>已购买</td><td>超预期体验 + 持续价值</td><td>CRM、会员、社群、售后触点</td></tr>
+<tr><td><b>推荐 Advocacy</b></td><td>愿意替你说话</td><td>激励分享、口碑裂变</td><td>Referral 计划、UGC 活动、联盟</td></tr>
+</table>
+
+<h3>3.2 循环飞轮视角</h3>
+<p>旅程不是漏斗而是<b>飞轮</b>：老用户推荐带来新用户，成本越来越低。IMC 操盘手的目标 = 把每一环的"泄漏率"降到最低，并让推荐环转起来。</p>
+
+<h3>3.3 一个工具：旅程 × 渠道地图</h3>
+<div class="case">🛠 <b>做法（第一章作业）：</b>画一张表，横轴是 6 个旅程阶段，纵轴是你可以用的所有渠道。每个格子填三件事：① 该渠道在此阶段承担什么任务；② 用什么信息；③ 用什么指标衡量。填完后，<b>空着的格子是机会，重复打架的格子是浪费</b>——这就是你整合策略的底稿。</div>
+</section>
+
+<section id="s4">
+<h2 class="sec">4. 营销组合：4P 与 4C</h2>
+<p>IMC 不是孤立做传播——传播的是"整个营销组合"。产品、价格、渠道本身就是最大的传播素材。</p>
+<table>
+<tr><th>4P（厂商视角）</th><th>4C（消费者视角）</th><th>传播含义</th></tr>
+<tr><td>Product 产品</td><td>Customer 顾客价值</td><td>卖点/差异点 = 传播信息的原子核</td></tr>
+<tr><td>Price 价格</td><td>Cost 顾客成本</td><td>价格带决定品牌档次与调性语言</td></tr>
+<tr><td>Place 渠道</td><td>Convenience 便利性</td><td>"在哪能买到你"影响所有广告的行动指令</td></tr>
+<tr><td>Promotion 促销</td><td>Communication 沟通</td><td>从"促销活动"升级为"持续对话"——正是 IMC</td></tr>
+</table>
+<blockquote>💡 4P → 4C 的转变，就是 IMC 的世界观转变：<b>把每一次促销都当成与消费者的沟通，把每一次沟通都当成建立关系的机会。</b></blockquote>
+<h3>4.1 Price–Promotion 联动的铁律</h3>
+<ul>
+<li>频繁打折 = 训练消费者等打折，品牌资产被稀释；</li>
+<li>用<b>赠品/会员积分/内容权益</b>替代直接降价，把让利变成沟通机会；</li>
+<li>大促节奏必须全渠道同步（见第 23 章营销日历）。</li>
+</ul>
+</section>
+
+<section id="s5">
+<h2 class="sec">5. 品牌定位与信息策略（Message House）</h2>
+<h3>5.1 定位三问</h3>
+<ol class="steps">
+<li><b>你为谁存在？</b>（目标人群，越窄越好）</li>
+<li><b>你在哪个品类里竞争？</b>（心智赛道）</li>
+<li><b>凭什么是你？</b>（差异点，要有支撑证据 RTB）</li>
+</ol>
+<h3>5.2 信息屋（Message House）——IMC 的核心工具</h3>
+<div class="case">
+🏠 <b>结构：</b><br>
+<b>屋顶 = 核心主张</b>（一句话，全渠道唯一，如"三秒发热，户外人的第二条命"）<br>
+<b>支柱 = 3 条支撑卖点</b>（每条配证据：数据/专利/口碑）<br>
+<b>地基 = RTB</b>（信任状：检测报告、销量、名人背书、保障政策）<br><br>
+规则：所有渠道物料——投流素材、详情页、KOL brief、EDM 标题、客服话术——<b>都必须能追溯到屋顶或某根支柱</b>。这就是"一个声音"的工程化落地。
+</div>
+<h3>5.3 调性（Tone of Voice）规范</h3>
+<p>为品牌写一页"说话方式说明书"：用词偏好、禁忌词、人称、emoji 使用、幽默尺度。新人接手任何渠道文案前先读它，确保 TikTok 和 Email 里是"同一个人在说话"。</p>
+</section>
+
+<section id="s6">
+<h2 class="sec">6. 目标受众与消费者洞察</h2>
+<h3>6.1 画像 ≠ 骚扰级细分，而是三层结构</h3>
+<table>
+<tr><th>层级</th><th>内容</th><th>用途</th></tr>
+<tr><td><b>人群层</b></td><td>人口属性 + 场景 + 触媒习惯</td><td>选渠道、定投放定向</td></tr>
+<tr><td><b>动机层</b></td><td>购买动机、顾虑、决策顺序</td><td>写信息屋支柱、编内容选题</td></tr>
+<tr><td><b>语言层</b></td><td>他们自己的原话（评论、Reddit、客服记录）</td><td>直接用作标题与素材文案</td></tr>
+</table>
+<h3>6.2 洞察（Insight）与观察（Observation）的区别</h3>
+<blockquote>观察：用户说想要更便宜的洗脸巾。<br>洞察：她们买一次性洗脸巾其实是出厶旅行场景，怕的是"酒店的毛巾不知道洗没洗过"——真正卖的是<b>安全感</b>，不是便宜。<br>洞察 = 真相 + 紧张感（用户自己说不出来，但听到会拍大腿）。</blockquote>
+<h3>6.3 低成本洞察采集法</h3>
+<ul>
+<li>扒竞品评论区 1 星和 5 星（1 星=痛点，5 星=买点）；</li>
+<li>Reddit / 知乎搜品类关键词，看用户用什么词、吐槽什么；</li>
+<li>客服/售后对话记录逐月汇总 Top 10 疑问；</li>
+<li>给老客户发 3 个问题的短问卷（满分 NPS + 最惊喜/最失望的点）。</li>
+</ul>
+<p>➡️ 至此基础篇完成。你已经知道：IMC 是什么（1）、从哪来（2）、对谁说什么（3–6）。接下来进入渠道篇：话从哪说、钱往哪花。</p>
+</section>
+
+<!-- ================= 第二部分：渠道篇 ================= -->
+
+<section id="s7">
+<h2 class="sec">7. 渠道全景：Paid / Owned / Earned</h2>
+<h3>7.1 三类媒体资产</h3>
+<table>
+<tr><th>类型</th><th>定义</th><th>例子</th><th>特点</th></tr>
+<tr><td><b>Paid 付费媒体</b></td><td>花钱买来的曝光</td><td>Meta/Google/TikTok 广告、KOL 付费合作、户外</td><td>起量快、可控、停了就没</td></tr>
+<tr><td><b>Owned 自有媒体</b></td><td>自己拥有的阵地</td><td>独立站、EDM 列表、社媒账号、App、包装</td><td>成本低、复用强、需长期养</td></tr>
+<tr><td><b>Earned 赢得媒体</b></td><td>别人免费替你传播</td><td>UGC、媒体报道、口碑、评测、转发</td><td>信任度最高、不可控、需经营</td></tr>
+</table>
+<h3>7.2 三者的接力关系（整合思维核心）</h3>
+<ol class="steps">
+<li><b>Paid 点火</b>：投放 + KOL 制造初始声量与素材；</li>
+<li><b>Owned 承接</b>：流量进独立站/账号/邮件列表，沉淀为资产；</li>
+<li><b>Earned 放大</b>：满意的用户与媒体自发传播，反哺下一次 Paid 的信任与转化率。</li>
+</ol>
+<blockquote>💡 健康的 IMC 飞轮 = Paid 占比逐年下降、Owned/Earned 占比上升（同等 GMV 下）。如果广告一停销量归零，说明只是买量，不是品牌。</blockquote>
+<h3>7.3 渠道选择三问</h3>
+<ul>
+<li>我的目标人群<b>聚集在哪</b>？（触媒习惯）</li>
+<li>该渠道的<b>基因</b>适合我卖什么？（展示型商品 vs 高决策成本商品）</li>
+<li>我有没有能力<b>持续产出</b>该渠道要的内容？（能力匹配，宁精勿多）</li>
+</ul>
+</section>
+
+<section id="s8">
+<h2 class="sec">8. 广告投放（Paid）</h2>
+<h3>8.1 数字广告两大底层逻辑</h3>
+<ul>
+<li><b>搜索广告（SEM）</b>：捕获显性需求。用户带着问题来找答案，关键词=需求表达。</li>
+<li><b>信息流/社媒广告</b>：创造隐性需求。用户刷内容，广告打断并激发兴趣。</li>
+</ul>
+<h3>8.2 账户结构标准三件套</h3>
+<div class="case">
+🧱 <b>Campaign（定目标与预算）→ Ad Set（定人群/版位/出价）→ Ad（定创意）</b><br>
+铁律：<b>预算服务于旅程阶段</b>——认知层跑视频种草素材，转化层跑再营销与促销素材。不要用一个 Campaign 既拉新又收割。
+</div>
+<h3>8.3 素材（Creative）是最大的变量</h3>
+<table>
+<tr><th>素材类型</th><th>适用漏斗层</th><th>要点</th></tr>
+<tr><td>痛点钩子短视频</td><td>认知</td><td>前 3 秒点出人群+痛点，不要先出产品</td></tr>
+<tr><td>UGC 风测评</td><td>兴趣/考虑</td><td>像真人分享，不像广告；用画像里的"语言层"原话</td></tr>
+<tr><td>卖点对比图</td><td>考虑</td><td>一张图讲一根信息屋支柱</td></tr>
+<tr><td>促销/紧迫素材</td><td>转化</td><td>限时限量 + 明确 CTA</td></tr>
+</table>
+<h3>8.4 IMC 视角的投放纪律</h3>
+<ul>
+<li>投放素材里的主张必须出自信息屋，禁止"素材部自由发挥"；</li>
+<li>再营销要接住上层渠道的话茬：用户看完 KOL 种草视频，追投的广告应延续同一卖点与视觉；</li>
+<li>每个渠道只考核它承担的旅程任务（认知层看触达与互动，转化层看 ROAS），跨层追问 ROAS 是整合失败的常见根源。</li>
+</ul>
+</section>
+
+<section id="s9">
+<h2 class="sec">9. 公关 PR</h2>
+<h3>9.1 PR 在 IMC 中的角色</h3>
+<p>PR 不只是发新闻稿，它负责三件事：<b>① 建立可信背书</b>（第三方说好比自己说一百句强）；<b>② 经营舆论环境</b>；<b>③ 危机防火墙</b>。</p>
+<h3>9.2 0→1 可执行的 PR 动作</h3>
+<ol class="steps">
+<li>梳理媒体/垂类博主清单（30–50 家），按影响力分级；</li>
+<li>给每家准备一个"值得报道的理由"：新品类数据、创始人故事、消费趋势报告；</li>
+<li>写标准新闻稿模板（标题、导语、引言、事实、关于我们）；</li>
+<li>小步测试：先攻垂类中小媒体，有了"被报道过"的资质再攻大媒体；</li>
+<li>把每篇报道做成素材复用：官网"媒体报道"栏、广告信任状、EDM 内容。</li>
+</ol>
+<h3>9.3 PR 与其他渠道的联动</h3>
+<div class="case">📎 <b>整合示范：</b>媒体评测 → 截取金句做成投流素材（Paid）→ 官网放 logo 墙（Owned）→ KOL 转发报道（Earned）。一篇 PR 的价值 = 报道本身 × 后续渠道复用次数。</div>
+</section>
+
+<section id="s10">
+<h2 class="sec">10. 促销策略 SP（Sales Promotion）</h2>
+<h3>10.1 促销的四类杠杆</h3>
+<table>
+<tr><th>杠杆</th><th>形式</th><th>适用场景</th></tr>
+<tr><td>价格类</td><td>折扣、满减、秒杀</td><td>清库存、冲量节点（慎用，见 4.1）</td></tr>
+<tr><td>价值加赠类</td><td>赠品、买赠、延长保修</td><td>保住价格体系又给理由</td></tr>
+<tr><td>资格类</td><td>会员价、老客专享、订阅价</td><td>分层运营、提升留存</td></tr>
+<tr><td>游戏类</td><td>抽奖、签到、裂变券</td><td>拉新裂变、活跃社群</td></tr>
+</table>
+<h3>10.2 促销必须回答的四个问题</h3>
+<ol class="steps">
+<li>这次促销<b>对谁</b>？（新客拉首单？老客提客单？）</li>
+<li><b>为什么现在</b>？（节日、上新、清库存——给一个正当理由）</li>
+<li><b>与其他渠道是否同步</b>？（站外广告、EDM、社媒、客服口径统一）</li>
+<li><b>怎么衡量</b>？（增量销量 vs 自然销量，别把日常单算成促销功劳）</li>
+</ol>
+<blockquote>💡 IMC 视角：促销不是"降价"这一个动作，而是一场<b>有主题的沟通活动</b>。同样的 8 折，包装成"周年庆回馈会员"，比"8 折促销"多了情感与理由——这就是整合的力量。</blockquote>
+</section>
+
+<section id="s11">
+<h2 class="sec">11. 直复营销与 EDM</h2>
+<h3>11.1 为什么直复营销是 IMC 的脊梁</h3>
+<p>它是唯一<b>直接可测量、可一对一、可反复触达</b>的渠道。广告买的流量会流失，邮件/短信列表是自己的资产。</p>
+<h3>11.2 0→1 最小可用体系（五封邮件起步）</h3>
+<ol class="steps">
+<li><b>欢迎邮件</b>（订阅后立刻发）：欢迎 + 品牌故事 + 首单券，打开率最高的一封；</li>
+<li><b>弃购挽回</b>（1h / 24h / 72h 三段）：提醒 → 解决顾虑（运费/退换）→ 小额激励；</li>
+<li><b>下单确认+物流</b>：把事务性邮件当品牌触点经营；</li>
+<li><b>售后关怀</b>（收货后 7 天）：使用指导 + 邀请评价 + 关联推荐；</li>
+<li><b>周期性内容</b>（每周/双周）：内容 8 + 卖点 2 的配比，别只发促销。</li>
+</ol>
+<h3>11.3 关键指标与基准</h3>
+<table>
+<tr><th>指标</th><th>健康线（跨境 DTC 参考）</th><th>对策</th></tr>
+<tr><td>打开率</td><td>25–35%+</td><td>改标题/发件人名，清理死号</td></tr>
+<tr><td>点击率</td><td>2–5%</td><td>减少链接数，强化单一 CTA</td></tr>
+<tr><td>流失/退订</td><td>&lt;0.5%/封</td><td>降频、分群、提内容价值</td></tr>
+<tr><td>EDM 收入占比</td><td>成熟期 15–30%</td><td>补自动化流与分群活动</td></tr>
+</table>
+<p>（更完整的 EDM/CRM 深度可参见本目录下《DTC 独立站 EDM 从 0 到 1 操盘教程》，与本章互为补充。）</p>
+</section>
+
+<section id="s12">
+<h2 class="sec">12. 内容营销</h2>
+<h3>12.1 内容的三种商业角色</h3>
+<table>
+<tr><th>角色</th><th>目的</th><th>例子</th></tr>
+<tr><td><b>获客型</b></td><td>被搜索/被推荐，带来新流量</td><td>SEO 文章、爆款短视频、榜单攻略</td></tr>
+<tr><td><b>转化型</b></td><td>消除疑虑，加速决策</td><td>对比测评、使用教程、买家秀合集、FAQ</td></tr>
+<tr><td><b>留存型</b></td><td>持续给价值，养关系</td><td>newsletter、会员内容、社群干货</td></tr>
+</table>
+<h3>12.2 内容支柱模型（Content Pillars）</h3>
+<p>与品牌信息屋对齐，设 3–4 个内容支柱（如：场景解决方案 / 用户故事 / 行业知识 / 品牌人格），每个支柱占一定比例。发布前自问：<b>这篇属于哪根支柱、服务哪段旅程、解决什么疑虑？</b>三问答不上来就不发。</p>
+<h3>12.3 一鱼多吃（内容复用是整合的日常形态）</h3>
+<div class="case">🐟 一场用户访谈 → 长文（官网博客）→ 3 条短视频切片（社媒）→ 数据金句做投流素材（Paid）→ 摘录进 EDM → 金句给 KOL 当口播。一次采集，六处分发，口径一致——这就是教科书式的 IMC 复用。</div>
+</section>
+
+<section id="s13">
+<h2 class="sec">13. 社媒营销</h2>
+<h3>13.1 平台选择：先看基因再看人群</h3>
+<table>
+<tr><th>平台</th><th>内容基因</th><th>擅长承载</th></tr>
+<tr><td>TikTok</td><td>娱乐、算法分发、低粉爆款机会</td><td>认知破圈、种草、话题</td></tr>
+<tr><td>Instagram</td><td>视觉美学、生活方式</td><td>品牌调性、橱窗式种草、再营销</td></tr>
+<tr><td>YouTube</td><td>长视频、搜索+订阅</td><td>深度测评、教程、信任建设</td></tr>
+<tr><td>Facebook</td><td>社群+精准投放</td><td>人群运营、Group、复购触达</td></tr>
+<tr><td>X / Reddit</td><td>话题与真实讨论</td><td>口碑监测、极客人群、PR</td></tr>
+</table>
+<h3>13.2 账号运营的 4:1 节奏</h3>
+<p>内容配比：4 条价值/娱乐内容 + 1 条产品内容。用户关注的是"这个人/账号有意思"，而不是每天看你打广告。品牌人格化（创始人出镜/固定人设）是冷启动最省钱的路径。</p>
+<h3>13.3 社媒在整合链路中的位置</h3>
+<ul>
+<li><b>上游</b>：接住投放与 KOL 的流量，主页=第二详情页；</li>
+<li><b>中游</b>：评论区是公开的客服与口碑现场，务必运营；</li>
+<li><b>下游</b>：沉淀私域（Group/WhatsApp/DM 列表），导向 EDM 与复购。</li>
+</ul>
+</section>
+
+<section id="s14">
+<h2 class="sec">14. KOL / 红人营销</h2>
+<h3>14.1 金字塔组合</h3>
+<table>
+<tr><th>层级</th><th>粉丝量</th><th>作用</th><th>预算占比建议</th></tr>
+<tr><td>头部</td><td>100w+</td><td>声量、背书、破圈</td><td>≤20%</td></tr>
+<tr><td>腰部</td><td>5–100w</td><td>精准触达、种草主力</td><td>40%</td></tr>
+<tr><td>尾部长尾</td><td>&lt;5w</td><td>真实口碑、素材量产、性价比</td><td>40%</td></tr>
+</table>
+<h3>14.2 合作流程 SOP</h3>
+<ol class="steps">
+<li><b>筛</b>：粉丝画像匹配 &gt; 粉丝量；查互动质量（评论区真人比例）；</li>
+<li><b>谈</b>：明示信息屋要点（必须传达的 3 个卖点），但留创作自由度；</li>
+<li><b>签</b>：授权二次投流（Whitelisting/Spark Ads）——这是 KOL 与 Paid 整合的关键条款；</li>
+<li><b>放</b>：多矩阵同时上线，测出高转化素材；</li>
+<li><b>放</b>：表现好的素材拿去做付费放大，跑成最优的 KOL 内容继续追投；</li>
+<li><b>养</b>：数据好的 KOL 转长期 ambassador，成本低、口碑滚雪球。</li>
+</ol>
+</section>
+
+<section id="s15">
+<h2 class="sec">15. SEO 与 SEM</h2>
+<h3>15.1 搜索 = 需求的雷达</h3>
+<p>社媒制造"想了解"的冲动，搜索承接"去确认"的动作。用户被种草后一定会搜你——<b>搜索结果页就是你的第二详情页</b>。</p>
+<h3>15.2 三层搜索布局</h3>
+<ol class="steps">
+<li><b>品牌词</b>：自己的域名、社媒主页、评测必须霸屏品牌词，防截流；</li>
+<li><b>品类词</b>：SEO 博客 + 站内品类页优化（long-tail：best / vs / how to）；</li>
+<li><b>场景词</b>：内容支柱对应的场景问题（如 "hot towel for travel"），流量在决策早期，便宜且高意向。</li>
+</ol>
+<h3>15.3 与其他渠道的整合点</h3>
+<ul>
+<li>KOL 视频标题与描述埋品牌词 → 占领搜索结果；</li>
+<li>投放高峰前 2–4 周开始布局品牌词内容，吃住搜索增量；</li>
+<li>SEM 品牌词广告对竞品词截流做防御（视预算取舍）。</li>
+</ul>
+</section>
+
+<section id="s16">
+<h2 class="sec">16. 事件与体验营销</h2>
+<h3>16.1 两类事件</h3>
+<ul>
+<li><b>借势</b>：黑五网一、节日、社会话题、平台活动（成本低的确定性流量）；</li>
+<li><b>造势</b>：新品发布、周年庆、挑战赛、快闪/线下体验（制造自己的话题）。</li>
+</ul>
+<h3>16.2 事件营销 IMC 打法（以新品发布为例）</h3>
+<div class="case">🗓 <b>T-14 天</b>：PR 预热稿件 + KOL 寄样（Earned/Paid 蓄水）<br>
+<b>T-7 天</b>：社媒倒计时 + 悬念内容（Owned 起势）<br>
+<b>T-0</b>：发布日全渠道同步：直播/短视频、EDM 首发、投放全面加码、落地页大改版（同一视觉主题）<br>
+<b>T+7 天</b>：UGC 征集 + 评测二次传播 + 再营销收割（Earned 放大）<br>
+
+<!-- ================= 第三部分：整合篇 ================= -->
+
+<section id="s17">
+<h2 class="sec">17. IMC 整合策划全流程（六步法）</h2>
+<ol class="steps">
+<li><b>Step 1 情境分析</b>：生意目标 → 营销目标（SMART）→ 竞品传播盘点 → 自身 SWOT；</li>
+<li><b>Step 人群与洞察</b>：三层画像 + 核心洞察（第 6 章），落到一句话："人群 X 在场景 Y 中需要 Z，因为___"；</li>
+<li><b>Step 策略主张</b>：定核心信息（信息屋）、调性与传播主题（Big Idea）；</li>
+<li><b>Step 渠道编排</b>：旅程×渠道地图，为每个渠道分配角色、信息、KPI；</li>
+<li><b>Step 预算与排期</b>：预算切分逻辑 + 时间轴（甘特图），明确每个渠道的启动/加码/收割窗口；</li>
+<li><b>Step 度量与复盘</b>：上线前定好 KPI 与归因口径，结束后统一复盘（防止各渠道各说各话）。</li>
+</ol>
+<div class="case">📐 <b>产出物清单（一次完整 IMC 策划应交付）：</b>一页策略简报（Brief）· 信息屋 · 旅程渠道地图 · 排期甘特图 · 预算表 · KPI 看板模板。齐了这六件，才叫"整合策划"，否则只是"渠道点子合集"。</div>
+</section>
+
+<section id="s18">
+<h2 class="sec">18. 预算分配与媒介计划</h2>
+<h3>18.1 预算切分的三种逻辑</h3>
+<table>
+<tr><th>方法</th><th>做法</th><th>适用</th></tr>
+<tr><td>目标倒推法</td><td>GMV 目标 ÷ 各渠道转化率 → 反推所需流量与花费</td><td>有历史数据后的主流方法</td></tr>
+<tr><td>比例法</td><td>收入固定比例（DTC 常见 15–30%）</td><td>快速基线</td></tr>
+<tr><td>竞对/份额法</td><td>对标竞品声量预算</td><td>抢占市场阶段</td></tr>
+</table>
+<h3>18.2 70-20-10 组合原则</h3>
+<p><b>70%</b> 给已验证有效的渠道（养流量底盘），<b>20%</b> 给有潜力的新渠道（扩面），<b>10%</b> 给实验性尝试（找未来）。每季度滚动再平衡——这就是预算层面的"既保守又进化"。</p>
+<h3>18.3 新老客预算之争</h3>
+<blockquote>健康线参考：拉新预算 ≥ 总预算 60%。用"新客占比"而非总 ROI 考核投放，防止投放团队用再营销刷出好看的 ROAS 却不做增长。</blockquote>
+</section>
+
+<section id="s19">
+<h2 class="sec">19. 效果衡量与归因</h2>
+<h3>19.1 分层 KPI 体系（每个渠道只背自己层的 KPI）</h3>
+<table>
+<tr><th>漏斗层</th><th>核心指标</th><th>辅助指标</th></tr>
+<tr><td>认知</td><td>触达、播放量、CPM</td><td>品牌搜索量增量（最重要）</td></tr>
+<tr><td>兴趣</td><td>互动率、主页关注、内容完播</td><td>搜索点击率</td></tr>
+<tr><td>考虑</td><td>详情页浏览、加购率、SEO 流量</td><td>跳出率、停留时长</td></tr>
+<tr><td>转化</td><td>CVR、ROAS、CAC</td><td>弃购挽回率</td></tr>
+<tr><td>留存/推荐</td><td>复购率、LTV、NPS、EDM 收入占比</td><td>UGC 数量、Referral 率</td></tr>
+</table>
+<h3>19.2 归因的现实主义态度</h3>
+<ul>
+<li>单渠道归因（last-click）会低估上层渠道；<b>全链路归因</b>至少要看：直接流量变化、品牌词搜索量、调查问卷"你从哪听说我们"三件套；</li>
+<li>营销组合建模（MMM）轻量版：记录每周各渠道花费 + 总销量，积累 26 周后做回归，即可粗略估算各渠道边际贡献；</li>
+<li>归因口径必须<b>全公司统一并写进制度</b>，这是防止渠道内讧的制度建设。</li>
+</ul>
+<h3>19.3 品牌搜索量：被低估的北极星</h3>
+<p>所有上层传播的最终成果，都汇成一个可测的数——<b>品牌词搜索量</b>。它难被归因污染、跨渠道可比，建议作为 IMC 的北极星指标之一（用 Google Trends / Keyword Planner 周度追踪）。</p>
+</section>
+
+<section id="s20">
+<h2 class="sec">20. 品牌一致性与识别系统</h2>
+<h3>20.1 一致性 ≠ 千篇一律</h3>
+<p>一致性针对<b>内核</b>：核心主张、价值承诺、调性、主视觉元素；可以变化的是<b>表达形式</b>：TikTok 用梗、EDM 用长文、详情页用证据。像同一个人在不同场合说话方式不同，但价值观不变。</p>
+<h3>20.2 品牌资产手册（Brand Guidelines）必含清单</h3>
+<ul>
+<li>Logo 规范与最小尺寸/安全距离；</li>
+<li>色板（主色+辅色 HEX）、字体层级；</li>
+<li>调性说明书（见 5.3）；</li>
+<li>信息屋与禁用语表；</li>
+<li>素材模板：投流图、EDM 头图、社媒封面、详情页首屏。</li>
+</ul>
+<h3>20.3 一致性巡检机制</h3>
+<p>每月一次"声音审计"：抽查所有在投素材、页面、邮件、客服记录，对照信息屋打分。不一致处记整改——<b>漂移是常态，巡检是刹车</b>。</p>
+</section>
+
+<section id="s21">
+<h2 class="sec">21. 全渠道整合（OMO）</h2>
+<h3>21.1 线上线下信息必须同源</h3>
+<p>消费者会线上种草→线下体验→线上下单，也可能反过来。任何一条链路上的信息不一致（价格、活动规则、会员权益）都会摧毁信任。</p>
+<h3>21.2 全渠道整合检查表</h3>
+<table>
+<tr><th>维度</th><th>检查项</th></tr>
+<tr><td>价格</td><td>各渠道价格与促销规则是否同步？谁先谁后？</td></tr>
+<tr><td>会员</td><td>积分/权益是否跨渠道通用？</td></tr>
+<tr><td>库存</td><td>线下看到的线上有没有？活动商品会不会断货打脸？</td></tr>
+<tr><td>数据</td><td>各触点 ID 是否打通（邮箱/手机号为主键）？</td></tr>
+<tr><td>服务</td><td>客服话术与最新活动信息是否同步更新？</td></tr>
+</table>
+</section>
+
+<section id="s22">
+<h2 class="sec">22. CRM 与忠诚度运营</h2>
+<h3>22.1 用户分层的经典模型：RFM</h3>
+<p>按 <b>R（最近一次购买）F（频次）M（金额）</b>分 8 群，至少先做 4 群运营：新客（首购引导）、活跃客（复购推荐）、沉睡客（唤醒活动）、VIP（专属权益）。</p>
+<h3>22.2 忠诚度计划的两种货币</h3>
+<ul>
+<li><b>硬通货</b>：积分、折扣——促复购；</li>
+<li><b>软通货</b>：身份、优先权、社区归属——促情感绑定（往往更便宜且更有效）。</li>
+</ul>
+<h3>22.3 与 IMC 的整合点</h3>
+<p><p>CRM 数据反哺全渠道：<b>分群结果决定广告定向</b>（沉睡客做唤醒再营销）、<b>决定 EDM 内容</b>、<b>决定促销资格</b>。没有 CRM 数据的 IMC 是盲的；有了它，"以消费者为中心"才从口号变成查询语句。</p>
+</section>
+
+<!-- ================= 第四部分：操盘篇 ================= -->
+
+<section id="s23">
+<h2 class="sec">23. 年度营销日历与节奏</h2>
+<h3>23.1 三层节奏</h3>
+<table>
+<tr><th>层级</th><th>周期</th><th>内容</th></tr>
+<tr><td>大节奏</td><td>季度</td><td>2–3 个传播战役（Campaign），含一个大促节点</td></tr>
+<tr><td>中节奏</td><td>月</td><td>内容支柱排期、PR/KOL 批次、预算复盘</td></tr>
+<tr><td>小节奏</td><td>周</td><td>社媒日更、EDM 周报、投放数据周会</td></tr>
+</table>
+<h3>23.2 年度日历搭建步骤</h3>
+<ol class="steps">
+<li>先铺固定节点：黑五网一、圣诞、Prime Day、平台大促、行业展会；</li>
+<li>再插自有节点：周年庆、新品窗口、会员日；</li>
+<li>给每场战役留"蓄水期"（提前 2–4 周的内容与种草）；</li>
+<li>标出静默期（不打折的月份），保护价格体系；</li>
+<li>把预算与人力按日历预排，避免"临时想活动"。</li>
+</ol>
+<div class="case">🗓 操盘纪律：<b>日历一旦定稿，全渠道共享同一张表</b>——投放、内容、EDM、客服、供应链看到的档期、主题、口径完全一致。这份"一致性"本身就是 IMC 最大的执行红利。</div>
+</section>
+
+<section id="s24">
+<h2 class="sec">24. 完整案例拆解（模拟）</h2>
+<div class="case">
+🧩 <b>背景：</b>跨境 DTC 品牌新出旅行一次性洗脸巾，客单 $19，目标 90 天内做到月销 5,000 单。<br><br>
+<b>① 洞察：</b>目标人群为 25–40 岁女性差旅人群，真实顾虑是"酒店毛巾脏"（见 6.2）。<br>
+<b>② 信息屋：</b>屋顶="酒店毛巾的干净替代"；支柱=一次性卫生 / 压缩便携 / 湿水即用；地基=检测报告 + 10 万+ 好评。<br>
+<b>③ 渠道编排：</b>TikTok/IG 种草（认知）→ 独立站对比内容+SEO（考虑）→ Meta 转化投放（转化）→ EDM 五件套 + 会员积分（留存）→ UGC 晒单活动（推荐）。<br>
+<b>④ 预算：</b>70% Paid（其中 30% 给 KOL 素材追投）、20% KOL 矩阵（腰尾部为主）、10% PR 与内容制作。<br>
+<b>⑤ 结果逻辑：</b>第 1 月靠 Paid 冷启动 + 尾部 KOL 量产素材；第 2 月高转化素材沉淀、SEO 品牌词起量、EDM 占收入 18%；第 3 月 UGC 飞轮转动，CAC 环比降 22%。<br><br>
+🎓 <b>复盘要点：</b>全程只有一句核心主张；每个渠道只背本层 KPI；素材全部出自信息屋。没有一项打法是孤立的——这就是整合。
+</div>
+</section>
+
+<section id="s25">
+<h2 class="sec">25. 危机公关实战</h2>
+<h3>25.1 黄金原则</h3>
+<ol class="steps">
+<li><b>快</b>：24 小时内首次表态（哪怕只是"已关注、正在核实"）；</li>
+<li><b>诚</b>：只说已核实的事实，不猜、不甩锅、不删评（删评是火上浇油）；</li>
+<li><b>统</b>：全渠道统一口径，一份 Q&A 发给客服、社媒、物流伙伴；</li>
+<li><b>改</b>：给出具体整改动作与时间表，事后公开结果闭环。</li>
+</ol>
+<h3>25.2 危机分级响应</h3>
+<table>
+<tr><th>级别</th><th>示例</th><th>响应</th></tr>
+<tr><td>L1 轻度</td><td>个别差评、物流吐槽</td><td>客服/评论区一对一解决</td></tr>
+<tr><td>L2 中度</td><td>社媒小范围发酵、博主负面评测</td><td>公开回应+私域沟通双线处理</td></tr>
+<tr><td>L3 重度</td><td>产品安全问题、大规模舆情</td><td>启动预案：暂停广告、官方声明、高层出面、复盘公告</td></tr>
+</table>
+<blockquote>💡 预防大于救火：平时维护好 Earned 声量与媒体关系（第 9 章），危机时才有人愿意先听你说话。</blockquote>
+</section>
+
+<blockquote>🌍 跨境营销合规与本地化提醒（跨境必读）：<ul><li>各国广告法差异大：美国 FTC 要求 KOL 合作必须披露 #ad；欧盟对健康宣称（如"医美级"）限制严格；</li><li>隐私合规是 EDM 与再营销的地基：GDPR（欧盟）要求 Cookie 同意与邮件订阅双确认；美国各州（如 CCPA）另有退订/删除要求；</li><li>数据合规不只是法务问题——GA4 + 服务端埋点 + 邮件授权记录，是归因可信的前提（呼应第 19 章）。</li></ul></blockquote>
+</section>
+
+<section id="s26">
+<h2 class="sec">26. 数据驱动与 MarTech</h2>
+<h3>26.1 IMC 技术栈分层</h3>
+<table>
+<tr><th>层</th><th>作用</th><th>典型工具</th></tr>
+<tr><td>数据采集</td><td>埋点、CDP、统一 ID</td><td>GA4、GTM、Shopify Pixel、CDP</td></tr>
+<tr><td>自动化触达</td><td>EDM/短信/推送编排</td><td>Klaviyo、Mailchimp、HubSpot</td></tr>
+<tr><td>投放管理</td><td>跨平台账户与素材管理</td><td>各平台 Ads Manager、第三方投放工具</td></tr>
+<tr><td>分析归因</td><td>看板、MMM、A/B</td><td>Looker Studio、Triple Whale、自建 BI</td></tr>
+<tr><td>内容生产</td><td>素材、评论管理、UGC</td><td>Canva、社媒管理工具、UGC 平台</td></tr>
+</table>
+<h3>26.2 数据驱动的工作节奏</h3>
+<p>周会看三层：① 北极星（品牌词搜索量、新客占比）② 渠道 KPI 异常 ③ 实验进度。每个优化动作都注册为一次<b>实验</b>（假设→对照→结论→沉淀），避免"拍脑袋式运营"。</p>
+</section>
+
+<section id="s27">
+<h2 class="sec">27. AI 在 IMC 中的应用</h2>
+<ul>
+<li><b>洞察</b>：用 LLM 批量归类评论区/客服记录，提炼痛点与"语言层"原话（第 6 章）；</li>
+<li><b>内容</b>：信息屋约束下批量生成多版本文案（投放 A/B 起手式），但事实与合规必须人工审核；</li>
+<li><b>素材</b>：AI 图像/视频生成做场景图与本地化变体，成本降一个量级；</li>
+<li><b>分群</b>：AI 辅助 RFM 细分与预测（流失预测、复购概率）；</li>
+<li><b>监测</b>：舆情与竞品传播的自动摘要日报。</li>
+</ul>
+<blockquote>⚖️ 边界：AI 放大的是你的策略，不是替代策略。信息屋、洞察、KPI 体系这些"人的判断"仍是 IMC 的骨架——AI 负责让骨架上的肌肉更多、更快。</blockquote>
+</section>
+
+<section id="s28">
+<h2 class="sec">28. 常见误区与避坑清单</h2>
+<table>
+<tr><th>误区</th><th>正确做法</th></tr>
+<tr><td>把 IMC 理解为"投放的平台越多越好"</td><td>先统一信息与旅程分工，宁精勿多</td></tr>
+<tr><td>每个渠道各背 GMV，互相抢功劳</td><td>分旅程分 KPI + �一归因口径（第 19 章）</td></tr>
+<tr><td>只看 ROI，砍掉"带不来直接单"的上层传播</td><td>追踪品牌搜索量等中长程指标</td></tr>
+<tr><td>素材文案让执行同学自由发挥</td><td>一切物料可追溯到信息屋</td></tr>
+<tr><td>促销无理由、无节奏，全年打折</td><td>营销日历 + 给折扣一个"正当理由"</td></tr>
+<tr><td>数据分散在各平台，没人看全貌</td><td>一张统一看板 + 周会制度</td></tr>
+</table>
+</section>
+
+<section id="s29">
+<h2 class="sec">29. 工具与资源清单</h2>
+<h3>29.1 工具速查</h3>
+<table>
+<tr><th>用途</th><th>入门款</th><th>进阶款</th></tr>
+<tr><td>EDM/自动化</td><td>Mailchimp</td><td>Klaviyo、HubSpot</td></tr>
+<tr><td>建站+分析</td><td>Shopify + GA4</td><td>+ GTM 服务端、CDP</td></tr>
+<tr><td>看板</td><td>Looker Studio</td><td>Triple Whale / 自建 BI</td></tr>
+<tr><td>设计</td><td>Canva</td><td>Figma（团队协作）</td></tr>
+<tr><td>社媒管理</td><td>平台原生工具</td><td>Buffer / Hootsuite 类</td></tr>
+<tr><td>舆情监测</td><td>平台通知 + 手动搜索</td><td>Google Alerts、社媒监听工具</td></tr>
+</table>
+<h3>29.2 延伸阅读</h3>
+<ul>
+<li>Don Schultz《Integrated Marketing Communications》——IMC 原典；</li>
+<li>Al Ries &amp; Jack Trout《定位》——心智战略；</li>
+<li>Byron Sharp《How Brands Grow》——实证视角修正对忠诚度的迷信；</li>
+<li>本目录下《GTM 从 0 到 1 操盘教程》《DTC 独立站 EDM 从 0 到 1 操盘教程》《Meta / Google / TikTok 广告学习手册》——与本书渠道篇互相衔接。</li>
+</ul>
+</section>
+
+<section id="s30">
+<h2 class="sec">30. 90 天落地行动计划</h2>
+<h3>第 1–30 天：打地基</h3>
+<ul>
+<li>完成三层用户画像 + 3 条核心洞察（第 6 章方法）；</li>
+<li>写出信息屋与调性说明书；</li>
+<li>搭好旅程×渠道地图，砍掉重复打架的渠道；</li>
+<li>统一 KPI 定义与归因口径（哪怕先用表格）。</li>
+</ul>
+<h3>第 31–60 天：跑起来</h3>
+<ul>
+<li>上线 EDM 五件套自动化流；</li>
+<li>启动 1 场小战役：一个主题 + 3 个渠道 + 一个复盘会；</li>
+<li>签 5–10 个尾部 KOL，测素材与卖点；</li>
+<li>建立周会看板（北极星 + 渠道 KPI + 实验记录）。</li>
+</ul>
+<h3>第 61–90 天：形成飞轮</h3>
+<ul>
+<li>用数据复跑预算 70-20-10，重新分配；</li>
+<li>把高转化素材与 KOL 内容追投放大；</li>
+<li>发起第一场 UGC/推荐活动，激活 Earned 层；</li>
+<li>做第一次"声音审计"+ 全链路复盘，输出下一季度日历。</li>
+</ul>
+<blockquote>🎓 结语：IMC 的门槛不在渠道技巧，而在<b>克制与一致性</b>。当你能忍住"什么渠道都做"的冲动，坚持用一个声音、一张地图、一套口径说话时，你已经超过 90% 的操盘手了。</blockquote>
+</section>
+
+<footer>IMC 整合营销传播 0→1 教程 · 与本目录其他 0→1 教程配套使用 · 2026-12-11</footer>
+
+</div>
+</body>
+</html>

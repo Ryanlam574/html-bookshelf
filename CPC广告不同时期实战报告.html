@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CPC 广告分期实战报告 · 阅读优化版</title><style>
+:root{
+  --ink:#172b3a;--muted:#647583;--line:#e2e8ec;--bg:#f3f6f8;
+  --teal:#087e80;--soft:#eef7f7;--navy:#102d3e;--orange:#bd641f;
+  --shadow:0 1px 2px rgba(16,45,62,.05),0 10px 28px rgba(16,45,62,.07);
+  --shadow-lift:0 2px 4px rgba(16,45,62,.06),0 14px 34px rgba(16,45,62,.11);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.95 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--teal);text-decoration:none}
+button{font:inherit;cursor:pointer}
+button,a,summary{touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:3px solid #eea55d;outline-offset:4px}
+::selection{background:#bee8e5}
+.skip{position:fixed;left:20px;top:-100px;z-index:200;background:white;padding:12px;box-shadow:var(--shadow)}
+.skip:focus{top:12px}
+.reading-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#1ba6a0,#0d7fb8);width:0;z-index:150}
+.topbar{position:sticky;top:0;z-index:100;background:#ffffffee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);height:73px;display:flex;align-items:center;gap:28px;padding:0 max(28px,calc((100vw - 1456px)/2))}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);white-space:nowrap}
+.brand b{background:linear-gradient(135deg,#164b63,#102d3e);color:white;border-radius:8px;padding:2px 9px;letter-spacing:1px;font-size:17px;box-shadow:0 2px 6px rgba(16,45,62,.25)}
+.brand span{font-size:16px;font-weight:650}
+.top-meta{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:13px}
+.top-meta i{width:3px;height:3px;background:#9aabb4;border-radius:50%}
+.top-actions{margin-left:auto;display:flex;gap:10px}
+.top-actions button{border:1px solid var(--line);background:white;color:#405665;border-radius:7px;padding:6px 12px;font-size:14px;transition:background .15s,border-color .15s,box-shadow .15s}
+.top-actions button:hover{background:var(--soft);border-color:#8abfbb;box-shadow:0 1px 4px rgba(8,126,128,.12)}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:42px;max-width:1456px;margin:auto;padding:34px 28px 60px}
+aside{position:sticky;top:105px;align-self:start;height:calc(100vh - 132px);display:flex;flex-direction:column}
+.side-title{display:flex;align-items:center;justify-content:space-between;padding:0 12px 16px;font-size:14px;font-weight:650;color:#314e60}
+.side-title span{font:12px/1.5 ui-monospace,monospace;color:var(--teal);font-variant-numeric:tabular-nums}
+aside nav{overflow-y:auto;scrollbar-width:thin;min-height:0;padding-right:6px}
+.nav-group{margin-bottom:20px}
+.nav-group p{color:#7c8b95;font-size:12px;letter-spacing:1.5px;margin:0 12px 9px}
+.nav-group a{display:flex;gap:11px;align-items:baseline;font-size:14px;line-height:1.5;color:#536571;padding:9px 12px;border-radius:7px;margin:2px 0;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav-num{font-size:11px;font-family:ui-monospace,monospace;color:#8c9ba4;transition:color .15s}
+.nav-group a.active{background:#e2efef;color:#066a6d;border-color:#d2e5e5;font-weight:650}
+.nav-group a.active .nav-num{color:var(--teal)}
+.nav-group a:hover{background:#e9eff2}
+.side-foot{font-size:12px;color:#7b8b96;border-top:1px solid var(--line);padding:16px 12px 0;margin-top:auto}
+main{min-width:0}
+.hero{background:linear-gradient(135deg,#123f56 0%,var(--navy) 55%,#0b2431 100%);border-radius:16px;color:white;padding:42px 44px 28px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero::after{content:'CPC';position:absolute;right:24px;top:10px;font-size:135px;font-weight:800;line-height:1;color:#ffffff05;letter-spacing:-10px;pointer-events:none}
+.eyebrow{font:11px/1.6 ui-monospace,"Microsoft YaHei",monospace;letter-spacing:1.8px;color:var(--teal);font-weight:600}
+.hero .eyebrow{color:#7fc7c5}
+.hero h1{font-size:36px;line-height:1.5;letter-spacing:1px;font-weight:650;margin:21px 0 16px}
+.hero h1 span{font-size:28px;color:#f1f5f7;font-weight:500}
+.hero-desc{font-size:15px;line-height:1.9;color:#bdccd6;margin:0 0 24px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap}
+.hero-tags span{font-size:12px;border:1px solid #ffffff24;border-radius:5px;padding:4px 10px;color:#deebef;background:#ffffff08}
+.source{font-size:11px;line-height:1.8;color:#91a8b6;border-top:1px solid #ffffff16;padding-top:18px;margin:24px 0 0}
+.roadmap-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px;gap:12px}
+.roadmap-head h2{font-size:16px;margin:0;font-weight:650}
+.roadmap-head a{font-size:13px}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.roadmap a{background:white;border:1px solid var(--line);border-radius:10px;padding:18px 17px;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
+.roadmap a:hover{transform:translateY(-3px);border-color:#87babb;box-shadow:var(--shadow-lift)}
+.roadmap span{font-size:11px;color:var(--teal);margin-bottom:5px}
+.roadmap strong{font-size:16px;color:var(--ink)}
+.roadmap small{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.8}
+.part-label{display:flex;align-items:center;gap:16px;margin:44px 0 20px}
+.part-label span{font-size:14px;font-weight:650;color:#304a5d;white-space:nowrap}
+.part-label p{margin:0;font-size:12px;color:var(--muted)}
+.part-label:after{content:'';height:1px;flex:1;background:#dbe3e8}
+.chapter{background:white;border:1px solid var(--line);border-radius:14px;padding:32px;margin-bottom:26px;scroll-margin-top:94px;box-shadow:var(--shadow)}
+.chapter-head{padding-bottom:23px;border-bottom:1px solid var(--line);margin-bottom:25px}
+.chapter-head h2{font-size:24px;line-height:1.6;margin:8px 0 10px;font-weight:650;letter-spacing:.2px}
+.chapter-head p{margin:0;font-size:14px;color:var(--muted)}
+p{margin:0 0 17px}
+strong{font-weight:650;color:#203e50}
+ul,ol{padding-left:25px;margin:10px 0 22px}
+li{padding-left:6px;margin:12px 0}
+li::marker{color:var(--teal)}
+li>strong:first-child{color:#125b67}
+.chapter-intro>ul>li,.module-body>ul>li,.module-body>ol>li{padding:12px 10px 12px 6px;margin:0;border-bottom:1px solid #eef1f3}
+.module-body>ul>li:last-child,.module-body>ol>li:last-child{border-bottom:0}
+.module-body>ul>li>strong:first-child{display:block;margin-bottom:5px;font-size:16px}
+.module{border:1px solid var(--line);border-radius:10px;margin:18px 0;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.module:hover{border-color:#c4d8dc;box-shadow:0 2px 10px rgba(16,45,62,.06)}
+.module:last-child{margin-bottom:0}
+.module summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 22px;background:#f8fafb;transition:background .15s}
+.module summary:hover{background:#eef3f5}
+.module summary::-webkit-details-marker{display:none}
+.module summary h3{font-size:17px;line-height:1.7;margin:0;font-weight:650}
+.chevron{width:8px;height:8px;border-right:1.5px solid #729098;border-bottom:1.5px solid #729098;transform:rotate(45deg);margin:0 3px 4px auto;flex-shrink:0;transition:transform .25s}
+.module[open] .chevron{transform:rotate(225deg);margin-bottom:-4px}
+.module[open] summary{border-bottom:1px solid var(--line)}
+.module-body{padding:23px}
+.module-body>:last-child{margin-bottom:0}
+.note,.warn,.tip,.case{padding:20px 22px;margin:20px 0;border-radius:8px;background:#f4f7fa;border:1px solid #e3e9ee;font-size:15px;line-height:2.05;box-shadow:0 1px 3px rgba(16,45,62,.04)}
+.warn{background:#fff8ee;border-color:#f3e2cc;border-left:3px solid #d59643}
+.tip{background:#edf7f4;border-color:#d7ebe3;border-left:3px solid #3c987a}
+.case{background:#f0f5fb;border-color:#dce6f2;border-left:3px solid #668fb4}
+.warn:before,.tip:before,.case:before{display:block;font-size:11px;font-weight:650;letter-spacing:1px;margin-bottom:9px;color:#a76b27;content:'避坑提醒'}
+.tip:before{content:'关键要点';color:#24795e}
+.case:before{content:'案例复盘';color:#527a9b}
+.rule-break{display:block;content:'';margin-top:12px}
+.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:18px 0 23px;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.9;text-align:left}
+th{font-size:12px;color:#557081;font-weight:600;background:#edf3f5;padding:14px 16px;white-space:nowrap}
+td{padding:17px 16px;vertical-align:top;border-top:1px solid var(--line);min-width:85px;transition:background .15s}
+td:first-child{font-weight:600;color:#315c6e;width:18%;background:#fbfcfd}
+tr:nth-child(even) td:not(:first-child){background:#fcfdfe}
+tbody tr:hover td{background:#f2f8f9}
+tbody tr:hover td:first-child{background:#ecf4f5}
+.wide{min-width:650px}
+.step-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.step-card{padding:23px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.step-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.step-card h4{font-size:17px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #e3ecec;color:#086c71}
+.field{margin-top:15px;font-size:14px;line-height:1.95}
+.field>span{display:block;font-size:11px;color:#7b8b95;margin-bottom:4px}
+.field>div{overflow-wrap:anywhere}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{display:grid;grid-template-columns:65px 1fr;gap:22px;position:relative;margin:0;padding:0 0 25px}
+.timeline li:after{content:'';position:absolute;left:76px;top:12px;bottom:-12px;width:1px;background:#dae7e8}
+.timeline li:before{content:'';position:absolute;left:72px;top:11px;width:7px;height:7px;background:#188c8d;border:2px solid white;border-radius:50%;z-index:1;box-shadow:0 0 0 3px rgba(24,140,141,.15)}
+.timeline li:last-child:after{display:none}
+.timeline li:last-child{padding-bottom:0}
+.timeline time{font:14px/2 ui-monospace,monospace;color:#247c80}
+.timeline li>div{padding-left:12px;font-size:15px}
+.mobile-toc{display:none}
+footer{text-align:center;color:#80909a;font-size:12px;padding:15px 0 20px}
+#backtop{position:fixed;right:22px;bottom:24px;background:var(--navy);color:white;border:0;width:42px;height:42px;border-radius:10px;font-size:20px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s,box-shadow .2s;box-shadow:var(--shadow)}
+#backtop:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+#backtop.show{opacity:1;pointer-events:auto}
+aside nav::-webkit-scrollbar,.table-scroll::-webkit-scrollbar{width:8px;height:8px}
+aside nav::-webkit-scrollbar-thumb,.table-scroll::-webkit-scrollbar-thumb{background:#c3d2d9;border-radius:4px}
+aside nav::-webkit-scrollbar-thumb:hover,.table-scroll::-webkit-scrollbar-thumb:hover{background:#a5bac3}
+aside nav::-webkit-scrollbar-track,.table-scroll::-webkit-scrollbar-track{background:transparent}
+@media(min-width:1600px){.layout{gap:52px}}
+@media(max-width:1100px){.layout{gap:24px;grid-template-columns:210px minmax(0,1fr);padding:25px 20px}.chapter{padding:26px}.module-body{padding:20px}.hero{padding:32px}.hero h1{font-size:32px}.hero h1 span{font-size:25px}.top-meta{display:none}.roadmap{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.layout{display:block;max-width:780px;padding:20px}aside{display:none}.mobile-toc{display:block;border:1px solid var(--line);border-radius:10px;background:white;margin:24px 0}.mobile-toc>summary{padding:12px 18px;cursor:pointer;font-size:14px;color:#2b5966}.mobile-toc>summary span{font-size:12px;color:#8a9aa4;margin-left:12px}.mobile-toc nav{max-height:50vh;overflow:auto;padding:12px}.topbar{padding:0 20px}.chapter-head h2{font-size:22px}}
+@media(max-width:540px){body{font-size:16px}.topbar{height:auto;min-height:68px;gap:12px;padding:12px 16px;flex-wrap:wrap}.brand span{font-size:14px}.brand b{font-size:14px}.top-actions{gap:6px}.top-actions button{font-size:12px;padding:5px 7px}.top-actions button:first-child{display:none}.layout{padding:16px 12px 40px}.hero{padding:28px 23px 23px;border-radius:12px}.hero h1{font-size:29px;margin-top:17px}.hero h1 span{font-size:22px;display:inline-block;margin-top:4px}.hero-desc{font-size:14px}.hero-desc br{display:none}.hero-tags{gap:6px}.hero-tags span{font-size:10px;padding:3px 7px}.hero .eyebrow{font-size:9px;letter-spacing:1.3px}.roadmap{gap:9px}.roadmap a{padding:14px}.roadmap-head h2{font-size:15px}.roadmap-head a{font-size:12px}.part-label{margin-top:30px;gap:12px}.part-label p{font-size:11px}.chapter{padding:23px 18px;margin-bottom:20px}.chapter-head{margin-bottom:20px;padding-bottom:20px}.chapter-head h2{font-size:21px}.chapter-head p{font-size:13px}.step-grid{grid-template-columns:1fr;gap:12px}.step-card{padding:20px}.field{font-size:15px}.module summary{padding:16px}.module summary h3{font-size:16px}.module-body{padding:18px 15px;font-size:15px}.note,.warn,.tip,.case{padding:18px 16px;font-size:15px;margin:18px 0}.table-scroll{margin-left:0;margin-right:0}table{min-width:520px}td{padding:14px}ul,ol{padding-left:20px}.timeline li{grid-template-columns:50px 1fr;gap:17px}.timeline li:after{left:60px}.timeline li:before{left:56px}.timeline li>div{padding-left:8px}.source{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media print{.topbar,aside,.mobile-toc,#backtop,.reading-progress,.roadmap,.roadmap-head{display:none}.layout{display:block;padding:0;max-width:none}body{background:white;font-size:11pt}.hero{background:#eee;color:#172b3a;box-shadow:none}.hero h1 span,.hero-desc,.hero .eyebrow,.source,.hero-tags span{color:#172b3a}.chapter{border:0;padding:20px 0;break-before:page;box-shadow:none}.module{overflow:visible;break-inside:auto;box-shadow:none}.module:hover{border-color:var(--line);box-shadow:none}.module-body{display:block!important}.module summary{break-after:avoid}.table-scroll{overflow:visible}.wide,table{min-width:0}.step-card,tr,.note,.tip,.case,.warn{break-inside:avoid;box-shadow:none}.part-label{break-after:avoid}}
+</style></head><body><a class="skip" href="#main">跳至正文</a><div class="reading-progress" aria-hidden="true"></div><header class="topbar"><a class="brand" href="#"><b>CPC</b><span>广告实战手册</span></a><span class="top-meta">学习报告 <i></i> 15 个章节</span><div class="top-actions"><button id="collapse">收起全部模块</button><button id="expand">展开全部模块</button></div></header><div class="layout"><aside><div class="side-title">阅读目录 <span id="chapter-count">01 / 15</span></div><nav aria-label="章节目录"><div class="nav-group"><p>实战路径</p><a href="#s1"><span class="nav-num">01</span><span>核心流量词六步法</span></a><a href="#s2"><span class="nav-num">02</span><span>积累订单基数</span></a><a href="#s3"><span class="nav-num">03</span><span>自动广告与测词</span></a><a href="#s4"><span class="nav-num">04</span><span>手动广告换词逻辑</span></a><a href="#s5"><span class="nav-num">05</span><span>上升期卡位</span></a><a href="#s6"><span class="nav-num">06</span><span>稳定期与分时调控</span></a><a href="#s7"><span class="nav-num">07</span><span>40 天广告日志</span></a><a href="#s8"><span class="nav-num">08</span><span>分期打法总结</span></a></div><div class="nav-group"><p>进阶方法</p><a href="#s9"><span class="nav-num">09</span><span>CPC 底层逻辑与归因</span></a><a href="#s10"><span class="nav-num">10</span><span>五阶段与广告位布局</span></a><a href="#s11"><span class="nav-num">11</span><span>分时调价与利润保护</span></a><a href="#s12"><span class="nav-num">12</span><span>压低 CPC 五大对策</span></a><a href="#s13"><span class="nav-num">13</span><span>CPC 全阶运营框架</span></a></div><div class="nav-group"><p>广告矩阵与大促</p><a href="#s14"><span class="nav-num">14</span><span>SB / SBV / SD 广告矩阵</span></a><a href="#s15"><span class="nav-num">15</span><span>大促 CPC 三段式打法</span></a></div></nav><div class="side-foot">按阶段阅读，也可随时查阅方法</div></aside><main id="main"><header class="hero"><div class="eyebrow">AMAZON ADVERTISING / 实操学习笔记</div><h1>站内 CPC 广告<br><span>不同推广时期的实战打法</span></h1><p class="hero-desc">从上架前的词库准备，到稳定期的精准卡位。<br>沿着一次完整实操，理解每个阶段的目标、动作和调整依据。</p><div class="hero-tags"><span>40 天实操日志</span><span>美甲灯 nail lamp 案例</span><span>含竞价与预算参数</span></div><p class="source">资料来源：《50 页广告打法——不同推广时期的站内 CPC 广告实战打法》.pdf 及原文补充资料</p></header><div class="roadmap-head"><h2>先看路径，再读细节</h2><a href="#s8">查看全周期总结</a></div><div class="roadmap"><a href="#s1"><span>准备</span><strong>建好词库</strong><small>关键词分层与页面准备</small></a><a href="#s2"><span>启动</span><strong>积累与测词</strong><small>订单基数 · 自动广告</small></a><a href="#s4"><span>承接</span><strong>手动投放</strong><small>换词逻辑 · 上升期卡位</small></a><a href="#s6"><span>稳定</span><strong>精细化管理</strong><small>精准卡位 · 分时调控</small></a></div><details class="mobile-toc"><summary>章节目录 <span>选择要阅读的内容</span></summary><nav><div class="nav-group"><p>实战路径</p><a href="#s1"><span class="nav-num">01</span><span>核心流量词六步法</span></a><a href="#s2"><span class="nav-num">02</span><span>积累订单基数</span></a><a href="#s3"><span class="nav-num">03</span><span>自动广告与测词</span></a><a href="#s4"><span class="nav-num">04</span><span>手动广告换词逻辑</span></a><a href="#s5"><span class="nav-num">05</span><span>上升期卡位</span></a><a href="#s6"><span class="nav-num">06</span><span>稳定期与分时调控</span></a><a href="#s7"><span class="nav-num">07</span><span>40 天广告日志</span></a><a href="#s8"><span class="nav-num">08</span><span>分期打法总结</span></a></div><div class="nav-group"><p>进阶方法</p><a href="#s9"><span class="nav-num">09</span><span>CPC 底层逻辑与归因</span></a><a href="#s10"><span class="nav-num">10</span><span>五阶段与广告位布局</span></a><a href="#s11"><span class="nav-num">11</span><span>分时调价与利润保护</span></a><a href="#s12"><span class="nav-num">12</span><span>压低 CPC 五大对策</span></a><a href="#s13"><span class="nav-num">13</span><span>CPC 全阶运营框架</span></a></div><div class="nav-group"><p>广告矩阵与大促</p><a href="#s14"><span class="nav-num">14</span><span>SB / SBV / SD 广告矩阵</span></a><a href="#s15"><span class="nav-num">15</span><span>大促 CPC 三段式打法</span></a></div></nav></details><div class="part-label"><span>实战路径</span><p>从准备到稳定出单</p></div><section id="s1" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 01</div><h2>产品上架前：核心流量词六步法</h2><p>先把关键词分层，再决定埋什么词、投什么词。</p></header><div class="chapter-intro"><div class="step-grid"><article class="step-card"><h4>① 反查</h4><div class="field"><span>操作</span><div>反查 BSR 榜单里 TOP10 以内的同类产品</div></div><div class="field"><span>要点</span><div>获取有广告排名/AMZ Choice/BSR 标签的反查词数据（至少 5 份）</div></div></article><article class="step-card"><h4>② 找根词</h4><div class="field"><span>操作</span><div>根据高频词确定根词</div></div><div class="field"><span>要点</span><div>不可或缺的词（如 nail、gel）；根词特点：<strong>2–3 个单词组成 + 高频出现</strong>；根词间两两组合（nail lamp / nail uv / gel lamp / gel light / gel led…）</div></div></article><article class="step-card"><h4>③ 整理长尾词</h4><div class="field"><span>操作</span><div>分别整理根词下的长尾词</div></div><div class="field"><span>要点</span><div>构建完整词库</div></div></article><article class="step-card"><h4>④ 分析搜索量</h4><div class="field"><span>操作</span><div>根词下所有词的总搜索量分层</div></div><div class="field"><span>要点</span><div>高搜索量词埋进 Listing；<strong>打造爆款选高搜索量的词；预算有限选低搜索量的词</strong>（案例：nail lamp 210w 中等先打；gel light 690w 高搜索量埋 listing）</div></div></article><article class="step-card"><h4>⑤ 验证标签</h4><div class="field"><span>操作</span><div>看对标竞品在这些词上是否含有标签或广告排名</div></div><div class="field"><span>要点</span><div>有才把词敲定</div></div></article><article class="step-card"><h4>⑥ 参考竞价</h4><div class="field"><span>操作</span><div>根据参考竞价设置基础竞价 + 广告位布局</div></div><div class="field"><span>要点</span><div>并参考竞品撰写 Listing（标题/卖点/描述A+/售价/图片）</div></div></article></div></div></section><section id="s2" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 02</div><h2>上架初期：积累订单基数</h2><p>围绕订单基数，梳理上架初期的准备与投放动作。</p></header><div class="chapter-intro"><p>广告的前提是先有基础销量信号。上架初期四件套：</p><ul>
+    <li><strong>站外促销码 100 个</strong>（10 个/天，分期放出）</li>
+    <li><strong>真人测评 ×10</strong>（一天放 1–2 单；测评关键词为标题中埋的大词）</li>
+    <li><strong>QA ×5</strong></li>
+    <li><strong>开启手动-商品投放广告</strong>：挑选有价格优势、排名靠前的竞品——商品投放测试到的客户群体即使没有 review 也愿意购买</li>
+  </ul><div class="case">效果（5 月 17–20 日）：订单 9 → 4 → 4，库存 320→303。站外促销每天 2–6 单 + 测评 1–3 单 + 广告订单 1–3 单，稳步积累。</div></div></section><section id="s3" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 03</div><h2>自动广告：增加收录、测词、监控排名</h2><p>拆开看目标、初始参数、排名监控和日常调整。</p></header><details class="module" open id="s3-m1"><summary><h3>1. 上架初期广告目标：增加亚马逊收录词数</h3><span class="chevron"></span></summary><div class="module-body"><p>自动广告的三个作用：①从搜索词检测 listing 埋词是否有问题；②帮 listing 拓展收录词；③配合排名监控，为手动广告选词做准备。</p></div></details><details class="module" open id="s3-m2"><summary><h3>2. 初始设置</h3><span class="chevron"></span></summary><div class="module-body"><div class="table-scroll" tabindex="0" role="region" aria-label="自动广告：增加收录、测词、监控排名 数据表"><table class="">
+    <tr><th scope="col">参数</th><th scope="col">设置</th><th scope="col">理由</th></tr>
+    <tr><td>基础竞价</td><td>0.3</td><td>关键词调研建议竞价约 1 左右，<strong>新品前期没有权重，竞价要足够</strong></td></tr>
+    <tr><td>广告位</td><td>搜索结果页首页顶部 <strong>400%</strong></td><td>快速拿曝光</td></tr>
+    <tr><td>竞价策略</td><td>动态调整（提高或降低）</td><td>初期要曝光</td></tr>
+    <tr><td>预算</td><td>20（测试预算）</td><td>自动广告阶段要让预算烧完</td></tr>
+  </table></div></div></details><details class="module" open id="s3-m3"><summary><h3>3. 自定义关键词监控排名（本课独门技巧）</h3><span class="chevron"></span></summary><div class="module-body"><div class="note">选词标准：<br class="rule-break">①包含核心大词；<br class="rule-break">②搜索量适中；<br class="rule-break">③竞品在此词上有 BSR/CHOICE 标签/广告排名；<br class="rule-break">④自动广告跑出的搜索词不断添加监控。<strong>目的：自动广告中有排名的词放到手动广告打，手动会延续自动的效果，更快提高关键词广告排名。</strong>（效果：17 个监控关键词排名进前 3 页 → 后续 26 个长尾词排名进前 2 页）</div></div></details><details class="module" open id="s3-m4"><summary><h3>4. 每日数据优化：竞价组合的动态调整</h3><span class="chevron"></span></summary><div class="module-body"><div class="note">每天下午 3–4 点看昨日数据。初始数据：点击率 5.37% 很高（主图、售价没问题），CPC $1.98 太高——广告刚开启需要曝光暂不下调。后续调整：<strong>首页顶部 400% → 150%；动态提高或降低 → 仅降低</strong>——换方向降 CPC。之后视情况在&quot;提高预算/降低广告位竞价&quot;之间调整。</div></div></details></section><section id="s4" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 04</div><h2>手动广告：从大词教训到换词逻辑</h2><p>从大词试错中，理解手动广告的选词与承接。</p></header><details class="module" open id="s4-m1"><summary><h3>1. 第一次尝试：选大词翻车</h3><span class="chevron"></span></summary><div class="module-body"><p>评论即将显示时，选了 5 个大词（自动广告有出单的搜索词）开手动广告：广泛匹配、预算 20、基础竞价 0.3、首页 400%、仅降低。<strong>结果预算 2 小时用完</strong>——原因：投放词搜索量太大（20w+），大词在新品阶段容易出现<strong>高曝光、低转化、烧预算</strong>的现象。</p></div></details><details class="module" open id="s4-m2"><summary><h3>2. 换词三标准</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>搜索量适中</strong>（2 万左右）</li>
+    <li><strong>在自动广告期间已经有排名</strong>——手动广告会延续自动广告的成果，起来的速度更快</li>
+    <li><strong>含有重要词根</strong>（lamp / uv / gel / nail）</li>
+  </ul><div class="tip">换词后排名略升（对比图：只开自动 vs 手动后的排名）；其中一个词 &quot;gel uv lamp&quot; 搜索量更高、排名更靠前，重点测评。晚上 11 点核查：两个关键词排名都靠前，<strong>竞价 $1 左右合理</strong>。同时暂停站外促销、开启 10% off coupon——<strong>站内 coupon 权重高，站外权重低</strong>。</div></div></details><details class="module" open id="s4-m3"><summary><h3>3. 暂停商品投放的三个理由</h3><span class="chevron"></span></summary><div class="module-body"><div class="warn">商品投放活动暂停：①对比竞品已经没有优势；②广告效果一般且不稳定（30+ 点击不出单）；③ASIN 广告不会帮助关键词收录——预算要让位给关键词广告。</div></div></details></section><section id="s5" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 05</div><h2>上升期：有效控制核心词排名与突发处理</h2><p>结合核心词排名、库存与异常情况做调整。</p></header><details class="module" open id="s5-m1"><summary><h3>1. 关键词配合测评</h3><span class="chevron"></span></summary><div class="module-body"><div class="note">&quot;gel UV lamp&quot; 开始配合测评——<strong>一天一单、连续 7 天</strong>，把该词的广告和自然排名稳定推上去。</div></div></details><details class="module" open id="s5-m2"><summary><h3>2. Coupon 随库存动态调整</h3><span class="chevron"></span></summary><div class="module-body"><p>连续两天十多单后算账：平均每天 15 单，库存只够卖 17 天左右——<strong>断货对链接影响很大</strong>。动作：10% off coupon 下降至 $2.00 off，同时申请补货（收录词都是主要核心收录词、点击转化不错、市场需求大——同款对手月销 600+，产品需定制交期长，值得补）。</p></div></details><details class="module" open id="s5-m3"><summary><h3>3. 突发状况处理：订单突然下降</h3><span class="chevron"></span></summary><div class="module-body"><div class="warn">5 月 27 日订单降到 6 单，三个原因：<strong></strong><br class="rule-break"><strong>①4 个 review 掉了 </strong><br class="rule-break"><strong>②广告预算花不完 </strong><br class="rule-break"><strong>③购物车丢失——广告失效、排名消失</strong>。应对：<br class="rule-break">①Listing 恢复销售后提高竞价与预算，保证广告排名；<br class="rule-break">②保证测评频率稳定上评，保护 listing 防恶意差评影响链接。次日即恢复：订单 14、广告订单 12。</div></div></details></section><section id="s6" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 06</div><h2>稳定期：精准卡位、分时调控与持续优化</h2><p>按关键词、广告位和时段分别管理竞价与预算。</p></header><details class="module" open id="s6-m1"><summary><h3>1. 精准卡位策略</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li>开精准投放广告活动：把广泛广告活动中表现好的词放到精准投放中</li>
+    <li>卡位参数：<strong>高竞价（0.9）[建议竞价 0.8] + 低广告位（0）+ 预算 30</strong></li>
+    <li>卡位节奏：每半小时提价 0.2 左右，提高并稳住关键词排名；不同关键词卡不同位置，看周围竞争情况</li>
+    <li><strong>平衡竞价寻找法</strong>：一小时微下调竞价看排名，5 小时后排名降了再提升点价——目的找到竞价的平衡点：哪个价格适中，又能占到想占的位置</li>
+  </ul></div></details><details class="module" open id="s6-m2"><summary><h3>2. 预算的有效控制与分时段调控</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li>订单稳定 10+ 单/天、库存即将不足 → <strong>逐步下调竞价与预算</strong></li>
+    <li>精准投放活动过早用完预算 → <strong>分时调价，延长广告运行时长</strong></li>
+    <li><strong>分时段调控</strong>：根据高峰订单统计——1–5 点降低竞价，5 点后恢复竞价</li>
+  </ul></div></details><details class="module" open id="s6-m3"><summary><h3>3. 广告持续优化：按广告位表现分流</h3><span class="chevron"></span></summary><div class="module-body"><div class="note">广告重心移到手动广告（自动广告用优化规则管理）。自动广告积累数据后找到规律：<strong>商品页面无竞价但转化率一直稳定 → 逐渐提升出价；TOS 有竞价但转化率不稳定且低 → 逐渐下降</strong>。同时不断添加新词推广（排名监控里高搜索量词开始有排名；周围竞品显示当前位置不够精准，加入精准投放到更合适位置）。稳定期数据：6 月 2 日 21 单（广告 13+自然 8）、6 月 3 日 24 单（广告 15+自然 9）。</div></div></details></section><section id="s7" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 07</div><h2>40 天广告日志时间线（复盘日历）</h2><p>沿日期回看关键动作，串联整个实操过程。</p></header><div class="chapter-intro"><ol class="timeline"><li><time>5.17</time><div>商品投放广告开启；开始积累订单基数（站外码+测评+QA）</div></li><li><time>5.20</time><div>自动广告开启；开始关键词排名监控；添加调研后的关键词与自动搜索词进行监控</div></li><li><time>5.24</time><div>review 展示；开启手动广告-广泛匹配；商品投放暂停，让预算到关键词投放上</div></li><li><time>5.26</time><div>有断货风险，降低 coupon 力度</div></li><li><time>5.27</time><div>Listing 被禁止显示（图片问题）、被删词；订单下滑</div></li><li><time>5.28</time><div>着手测评；掉评影响销量 → coupon 恢复力度；修改主图</div></li><li><time>5.30</time><div>有断货风险，再降 coupon</div></li><li><time>5.31</time><div>转化率降低、重点大词掉出首页 → 提高基础竞价+广告位、恢复 coupon 保证转化率、开精准投放</div></li><li><time>6.02</time><div>稳定出单 20+；精准卡位（高竞价 0.9 + 低广告位）</div></li><li><time>6.10</time><div>库存不足，低开广告</div></li><li><time>6.19</time><div>库存到位，恢复广告力度；添加新词；广告词卡位</div></li></ol></div></section><section id="s8" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 08</div><h2>分期打法总结：一张表看懂全周期</h2><p>把各阶段的目标、动作与参数放在一起对照。</p></header><div class="chapter-intro"><div class="step-grid"><article class="step-card"><h4>上架前</h4><div class="field"><span>核心目标</span><div>词库与页面准备</div></div><div class="field"><span>广告动作</span><div>反查 TOP10 竞品 → 根词 → 长尾词库 → 搜索量分层（高搜埋词/低搜打广告）</div></div><div class="field"><span>关键参数</span><div>至少 5 份反查数据</div></div></article><article class="step-card"><h4>上架初期</h4><div class="field"><span>核心目标</span><div>积累订单基数 + 增加收录</div></div><div class="field"><span>广告动作</span><div>站外码+测评+QA+商品投放；自动广告（宽泛跑词）</div></div><div class="field"><span>关键参数</span><div>竞价 0.3、首页 400%、动态提高或降低、预算 20、每天 20+ 点击</div></div></article><article class="step-card"><h4>词承接期</h4><div class="field"><span>核心目标</span><div>手动广告接棒</div></div><div class="field"><span>广告动作</span><div>自动有排名的词 → 手动广泛；大词翻车后换<strong>搜索量适中+已有排名+含词根</strong>的词</div></div><div class="field"><span>关键参数</span><div>竞价 0.3 起步调到 $1 合理；暂停商品投放</div></div></article><article class="step-card"><h4>上升期</h4><div class="field"><span>核心目标</span><div>控制核心词排名</div></div><div class="field"><span>广告动作</span><div>核心词配合测评（一天一单连续 7 天）；coupon 随库存动态调整；突发状况三应对</div></div><div class="field"><span>关键参数</span><div>10% off → $2 off</div></div></article><article class="step-card"><h4>稳定期</h4><div class="field"><span>核心目标</span><div>精准卡位 + 控 ACOS</div></div><div class="field"><span>广告动作</span><div>表现好的词转精准卡位（高竞价低广告位）；分时调价（1–5 点降价）；商品页加价/TOS 降价</div></div><div class="field"><span>关键参数</span><div>卡位竞价 0.9、预算 30、每半小时 +0.2</div></div></article></div><div class="tip"><strong>全周期三条铁律</strong>：<br class="rule-break">①上架前把词库分层做好（埋什么、打什么、避什么在开广告前就定好）；<br class="rule-break">②自动广告负责&quot;收录与找词&quot;，手动广告负责&quot;打排名&quot;——<strong>自动有排名的词转手动，起速更快</strong>；<br class="rule-break">③广告不是孤立系统——coupon 力度跟库存联动、测评跟关键词联动、突发状况（掉评/丢购物车/禁止显示）当天响应，用广告日志全程记录复盘。</div></div></section><div class="part-label"><span>进阶方法</span><p>理解机制与优化效率</p></div><section id="s9" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 09</div><h2>CPC 底层逻辑——竞价机制、质量得分与归因</h2><p>理解排序、扣费、ACOS 与数据归因的关系。</p></header><details class="module" open id="s9-m1"><summary><h3>1. AdRANK 排序与 CPC 扣费公式</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li>亚马逊广告系统遍历能触发关键词的广告后按 <strong>AdRANK</strong> 排序——影响因素：<strong>点击率（CTR）、转化率（CR）、广告质量得分</strong></li>
+    <li><strong>实际 CPC 扣费 =（下一名出价 × 下一名质量得分）÷ 自己的广告质量得分 + $0.01</strong>——扣费通常比你的 bid 低；质量得分越高，扣费越低。这就是&quot;提升 CTR/CVR 本身就是在降 CPC&quot;的机制根源</li>
+    <li>动态竞价：转化可能性高时系统提价（最高 100%），可能性低时降价甚至降为 0</li>
+    <li>质量得分受 CTR、转化率、关键词与产品相关性、广告历史表现影响——<strong>历史表现差的新品要先花钱买数据重建质量分</strong></li>
+  </ul></div></details><details class="module" open id="s9-m2"><summary><h3>2. ACOS 公式与三条改善路径</h3><span class="chevron"></span></summary><div class="module-body"><div class="note"><strong>ACOS = CPC ÷（转化率 × 客单价）</strong>——想降 ACOS 只有三条路：降 CPC、提转化率、提客单价。很多卖家上来就压竞价，这是最常见也最致命的误区（压价丢曝光 → 数据变差 → 质量分下降 → CPC 反而更高）。</div></div></details><details class="module" open id="s9-m3"><summary><h3>3. 归因机制：别被最新数据骗了</h3><span class="chevron"></span></summary><div class="module-body"><div class="warn">SP 销售归因窗口为 <strong>7 天</strong>（点击后 7 天内订单计入），销售数据最多需 12 小时才能完全更新；<strong>转化归因到&quot;点击发生的小时&quot;而非&quot;购买发生的小时&quot;</strong>。因此：最近 24–48 小时的广告数据极不可靠，做任何基于小时/日数据的调整决策前，应排除最近 3 天的数据，用&quot;成熟数据集&quot;判断。</div></div></details></section><section id="s10" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 10</div><h2>五阶段论与广告位阶梯布局</h2><p>按生命周期与广告位置，梳理投放布局。</p></header><details class="module" open id="s10-m1"><summary><h3>1. 产品生命周期五阶段与广告策略（应如是）</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>新品扶持的真实含义</strong>：不是送流量——同样转化 1 单，老品权重 +5%，新品 +10%（形象解释）。所以新品期最重要的是<strong>用广告找到适合的流量入口，维持出单连续性</strong>（影响 deal 推荐资格）</li>
+    <li><strong>新品期两个提醒</strong>：①自动广告跑得好的词拎出来打精准，效果常大打折扣——<strong>自动与手动的广告位竞争环境不同，自动的转化数据有偶然性</strong>；②评价不足时贸然打首页顶部/商品页，转化差强人意</li>
+    <li><strong>成长期</strong>：推搜索权重（亚马逊本质是搜索电商）+ 关联权重（只有服装等类目关联更重要）。<strong>关键词自然排名增长的两大要素</strong>：placement 的点击转化要大部分集中在&quot;顶部搜索和其余位置&quot;（商品页面的转化无法直接促进搜索排名）；search term 要与所打关键词关联一致（打 Bluetooth speaker 但点击转化都是 white bluetooth speaker → 后者排名才涨）</li>
+    <li><strong>ASIN/类目广告跑 top search 的技巧</strong>：CPC 低很多（尤其类目广告），缺点是无法定向特定关键词持续曝光——适合成长期降 ACOS</li>
+    <li><strong>数据方差</strong>：跑搜索页转化可观后要保持持续性（起码一周以上）——方差越低对自然排名促进越大；<strong>备货跟不上 → 被动缩减广告 → 方差增加 → 推广腰斩</strong>，货到了又得重头来过</li>
+    <li><strong>LD/7D 是搜索权重催化剂</strong>：只有广告+大 coupon 远不如 deal+广告；周期性 LD（月 3 次）配合广告跑搜索位，争取 7D 推荐（参考同款竞对拿 7D 时的类目排名区间反推，通常持续 2 周的排名位置即可）</li>
+    <li><strong>CPC 峰值与数据积累</strong>：同一个词精准匹配，新品没数据时首页顶部 CPC 要 $4–5；数据积累后（该词广告转化上百次、点击上千次）用&quot;小幅度、多频率&quot;原则测试，可能 <strong>$2 就能稳稳拿下首页顶部</strong></li>
+    <li><strong>稳定期</strong>：大词排名前两行后，广告方向转向 SBV/SB/SD/SDV/DSP——SDV 可触达评论位置、五点下方、购物车下方三个新视频坑位；上层漏斗的目的是品牌营销&quot;润物细无声&quot;，为排名稳定性奠基</li>
+  </ul></div></details><details class="module" open id="s10-m2"><summary><h3>2. 广告位阶梯布局（一味君：dash cam 4k 案例）</h3><span class="chevron"></span></summary><div class="module-body"><p>新品直接硬打三个位置都会亏：<strong>直接打首页顶部</strong> → CPC $3+、转化率 &lt;3% → ACOS = 3 ÷ 3% ÷ 50 = <strong>200% 爆表</strong>；<strong>直接打商品页面</strong> → CPC $1 但转化 &lt;2%，ACOS 100%，且新品出现在不相关商品页会被系统收录为&quot;四不像&quot;，无法打标签。</p><div class="table-scroll" tabindex="0" role="region" aria-label="五阶段论与广告位阶梯布局 数据表"><table class="wide">
+    <tr><th scope="col">阶段</th><th scope="col">广告活动</th><th scope="col">设置</th><th scope="col">目标</th></tr>
+    <tr><td>活动一</td><td>打&quot;其余位置&quot;（搜索结果第 2–3 页）</td><td>只放 1 个词精准匹配 + 固定竞价 + BID 加成 100%+；基础 CPC 按公式推出 0.75（ACOS 30% ÷ CVR 5% × 客单 50 反推）</td><td>关键词广告位稳在前 3 页（第 2 页）</td></tr>
+    <tr><td>活动二</td><td>打首页顶部</td><td>基础 CPC = 0.75 × 50% ≈ 0.375，<strong>BID 加成 500%+</strong>；预算按&quot;稳首页所需订单量&quot;计算，不大额烧</td><td>自然排名从第 2/3 页稳到第 1 页</td></tr>
+    <tr><td>活动三</td><td>打商品页面</td><td>关键词自然排名稳定第 1 页、亚马逊已给产品打好标签后再开；精准匹配 + BID 500%+</td><td>系统匹配到单录+4k 的精准商品页——曝光降、点击率转化率升，此时打商品页性价比最高</td></tr>
+  </table></div><div class="tip"><strong>架构原则</strong>：ABA 排名 10 万以内的词，&quot;一个广告活动、一个广告组、一个关键词、一种广告位&quot;——精准高效可控；ABA 高于 50 万的词才合并多词。新品竞价策略直接用<strong>固定竞价</strong>（可控），秒杀/促销时启动提降，稳定期再用仅降低。</div></div></details><details class="module" open id="s10-m3"><summary><h3>3. 三种广告类型的分阶段预算分配</h3><span class="chevron"></span></summary><div class="module-body"><div class="table-scroll" tabindex="0" role="region" aria-label="五阶段论与广告位阶梯布局 数据表"><table class="wide">
+    <tr><th scope="col">阶段</th><th scope="col">SP</th><th scope="col">SB/SBV</th><th scope="col">SD/SDV</th></tr>
+    <tr><td>新品期</td><td>70%</td><td>10%</td><td>20%</td></tr>
+    <tr><td>成长期</td><td>55%</td><td>40%（含 SBV）</td><td>5%</td></tr>
+    <tr><td>稳定期</td><td>55%</td><td>25%</td><td>20%（再营销 ROAS 最高）</td></tr>
+  </table></div></div></details></section><section id="s11" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 11</div><h2>分时调价、边际效益与利润保护</h2><p>区分调竞价、调预算、启停，再讨论利润边界。</p></header><details class="module" open id="s11-m1"><summary><h3>1. 分时调价的三种动作（先分清再动手）</h3><span class="chevron"></span></summary><div class="module-body"><div class="table-scroll" tabindex="0" role="region" aria-label="分时调价、边际效益与利润保护 数据表"><table class="wide">
+    <tr><th scope="col">做法</th><th scope="col">改变什么</th><th scope="col">适合</th><th scope="col">副作用</th></tr>
+    <tr><td>分时调竞价</td><td>时段出价 → 广告位置与 CPC</td><td>某时段转化差、点击贵，但想保留曝光</td><td>降太多掉出首页，曝光出单一起减</td></tr>
+    <tr><td>分时调预算</td><td>时段最多花多少</td><td>预算中午前花完、晚上高峰没钱</td><td>只管&quot;花多少&quot;，不管&quot;花在哪&quot;</td></tr>
+    <tr><td>分时启停</td><td>时段是否在线</td><td>明显亏钱点击又多的时段</td><td>该时段完全无曝光，可能拖累销量排名</td></tr>
+  </table></div><div class="warn"><strong>亚马逊后台自带的时段规则只能&quot;往上加&quot;不能&quot;往下减&quot;</strong>（2023 年 11 月起上线竞价规则/预算规则）——低效时段降竞价、停投需要手动、API 或第三方工具。<strong>分时四道闸</strong>（都满足才值得做）：<br class="rule-break">①活动每月点击量足够（每时段几十次以上）<br class="rule-break">②最好与最差时段转化率差距 ≥20–25% <br class="rule-break">③按站点本地时间看数据（美西 0 点预算重置=北京夏令时 15:00/冬令时 16:00，别把&quot;美国深夜&quot;误读成&quot;我们下午&quot;）<br class="rule-break">④至少连续 14 天稳定数据。</div></div></details><details class="module" open id="s11-m2"><summary><h3>2. 小时级热力图与分层竞价</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>黄金时段</strong>（CVR 排名前 20%）：果断提价 30–50%，最大化展示份额</li>
+    <li><strong>平峰时段</strong>（CVR 平均水平）：维持基准竞价</li>
+    <li><strong>低谷时段</strong>（CVR 后 20%）：大幅降价 30–50%，用最低成本维持曝光</li>
+    <li><strong>预算节奏与高峰同步</strong>：数据显示高峰在晚 7–10 点而预算下午 4 点用完，就错失了最大的蛋糕——用预算规则在上午放缓花费，为晚上储备&quot;弹药&quot;</li>
+    <li><strong>归因延迟的&quot;冷却期&quot;原则</strong>：长转化时间的产品（高客单、重决策），上午低转化时段的点击可能是买家研究决策的关键环节——<strong>低谷时段降竞价比直接暂停更明智</strong></li>
+  </ul><div class="case"><strong>Marco 案例</strong>：厨房配件卖家，凌晨 1–6 点每天花 $42、ACOS 高达 71%；上午 11 点–晚 9 点 ACOS 只有 24%。设置分时投放暂停深夜时段后，<strong>三周内整体 ACOS 从 38% 降到 27%</strong>——他没做任何其他优化，只是不再为从来不赚钱的时段付费。</div></div></details><details class="module" open id="s11-m3"><summary><h3>3. 边际效益：CPC 的均衡值在哪</h3><span class="chevron"></span></summary><div class="module-body"><div class="note"><strong>边际效益 = 边际成本</strong>时 CPC 达到均衡——再加价不划算、再减价错失可赚的钱。三个常见失衡：<br class="rule-break">①<strong>高价抢首页首位</strong>：竞价翻倍曝光并不翻倍，超门槛后新增点击多是低意向流量，单位转化成本飙升，还可能引发类目竞价战（囚徒困境）；<br class="rule-break">②<strong>TACOS 侵蚀利润</strong>：广告 ACOS 高于产品毛利率时，广告卖一单亏一单；<br class="rule-break">③<strong>广告依赖症</strong>：核心人群覆盖完后继续加预算只能触达转化率更低的人群。</div><div class="tip"><strong>利润保护机制</strong>：<br class="rule-break">①盈亏平衡 ACOS = 产品毛利率，作为红线——连续超线触发降价或停投；<br class="rule-break">②最高 CPC = 单品利润 × 目标 ACOS × 转化率（例：单品利润 $5、目标 ACOS 20%、转化率 10% → 每点击 bid 不应高于 $0.5）；<br class="rule-break">③关键词三层分层管理：核心词（SKAG 单词单组高预算）/ 长尾词（低竞价广泛覆盖）/ 探索词（广泛+自动，严格预算上限）；<br class="rule-break">④TACOS 监控预警（如超 20% 即分析）；<br class="rule-break">⑤同时算广告 ACOS 和总 ACOS，全面衡量广告依赖度——<strong>转化率提升本身就是降 CPC</strong>（Listing 质量和评价优化，让同样的点击带来更高转化）。</div></div></details></section><section id="s12" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 12</div><h2>压低 CPC 实现投产比最大化（五大根因与对策）</h2><p>从根因出发，逐项检查竞价与投放结构。</p></header><div class="chapter-intro"><p>来源：《揭秘亚马逊广告竞价最优解——压低 CPC 实现投产比最大化》。开篇五问：为什么 CPC 越给越高曝光转化还下降？为什么跑得好的搜索词加入精准后表现变差？为什么竞价很高广告位依旧在商品页面？广告出单成本比售价还高怎么解决？老品的 CPC 该怎么降？——<strong>90% 的卖家有超过 50% 的广告费是浪费的</strong>。</p></div><details class="module" open id="s12-m1"><summary><h3>1. CPC 过高的五大根因</h3><span class="chevron"></span></summary><div class="module-body"><ol>
+    <li>广告账号&quot;杀熟&quot;（价格歧视）</li>
+    <li>广告 CVR、CTR 差</li>
+    <li>自我内卷抬价（同账户内投放词互相竞争）</li>
+    <li>竞价策略和广告位加价使用错误</li>
+    <li>只使用单一匹配方式或单一类型广告</li>
+  </ol><div class="note"><strong>两个底层认知</strong>：<br class="rule-break">①亚马逊站内广告是<strong>被动触发</strong>的广告（暗投竞争广告位），非主动触发；<br class="rule-break">②<strong>建议竞价的本质</strong>——建议竞价（低）= 最低获取广告位的价格（一般为商品页面广告位）；建议竞价（高）= TOS 位置的价格。选词要挑&quot;被投放几率大的准词&quot;：按订单数或点击次数倒序排列，样本 5–10 个，查看竞价范围。</div></div></details><details class="module" open id="s12-m2"><summary><h3>2. 根因一：广告系统的&quot;价格歧视&quot;（杀熟）</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>判断是否被杀熟</strong>：用有爬取建议竞价功能的工具对比；注意投放词竞价在投放前后会改变，<strong>以实际投放后为准</strong></li>
+    <li><strong>避免杀熟三原则</strong>：<br class="rule-break">①新品推广期竞价就以建议竞价范围为标准——<strong>低竞价用于商品投放、中位数用于关键词竞价、高竞价用于搜索结果头部</strong>；<br class="rule-break">②维持正常转化率——过低转化率会使账户广告竞价被提高（及时加否定、做好测品测款）；<br class="rule-break">③搜索结果头部不盲目加价，合理使用竞价策略和 TOS 加价</li>
+    <li><strong>已被杀熟的账号如何调低竞价</strong>：<br class="rule-break">①低转化导致的高竞价 → 主要提高转化率，添加否定词、报活动、广告位调价；<br class="rule-break">②盲目出价导致的高竞价 → <strong>重开广告活动，逐步转移投放词到新活动</strong>，新投放词正常曝光后逐步关停原活动；<br class="rule-break">③批量慢慢降低同活动投放词竞价，<strong>每天下调不超过 5%</strong></li>
+  </ul></div></details><details class="module" open id="s12-m3"><summary><h3>3. 根因二：广告竞价内卷（同账户自我抬价）</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>内卷三个来源</strong>：①基准竞价过高（最广范围投放的竞价）；②重复投放互相抬价——<strong>广告系统最细颗粒度无法区分单复数和虚词，广泛匹配不同词序效果相同</strong>；③不同匹配方式之间大幅加价</li>
+    <li><strong>自我内卷四查</strong>：<br class="rule-break">①检查重复投放——广泛匹配注意词序颠倒重复、单复数重复、介词插入重复；<br class="rule-break">②检查竞价序列是否为<strong>自动 &lt; 广泛 &lt; 词组 &lt; 精准</strong>（高层次广告不加价算作无效投放）；<br class="rule-break">③检查不同层级间加价是否过高——<strong>合理区间 20~40%</strong>；<br class="rule-break">④检查基准竞价是否符合建议竞价范围</li>
+  </ul></div></details><details class="module" open id="s12-m4"><summary><h3>4. 根因三：竞价策略与 TOS 加价的正确用法</h3><span class="chevron"></span></summary><div class="module-body"><div class="note"><strong>实际 bid = 出价 bid × 竞价策略 × 广告位加价</strong>。曝光位置原理：SP 关键词广告的搜索头部/商品页/其余位置无法细分购买，只能捆绑购买；捆绑曝光量：<strong>商品页面 &gt; 其余位置 &gt; 搜索结果头部</strong>。</div><div class="table-scroll" tabindex="0" role="region" aria-label="压低 CPC 实现投产比最大化（五大根因与对策） 数据表"><table class="wide">
+    <tr><th scope="col">竞价策略</th><th scope="col">机制</th><th scope="col">应用建议</th></tr>
+    <tr><td>只降低（Down only）</td><td>系统认为表现差（点击率/转化率差，<strong>不代表投产比差</strong>）时主动降竞价；作用于各搜索词的各广告位，不作用于投放词</td><td>已平稳、想降低花费或 CPA 的广告</td></tr>
+    <tr><td>提高和降低（Up and down）</td><td>首页顶部提价不超 100%（$1→$2），其他广告位不超 50%（$1→$1.5）；<strong>表现正常的广告位会被加 50%~100%——最终跑出的 CPC 会是出价的 150%~200%</strong></td><td>确定整体竞价后再开启，适用于表现稳定的广告活动；<strong>出价按正常出价 ÷ 1.5</strong></td></tr>
+    <tr><td>固定竞价（Fixed bids）</td><td>亚马逊不干预出价，最大控制权</td><td><strong>最适合没有任何历史的新广告活动</strong>（持续收集有参考价值的数据），累积足够数据后再决定是否换策略；要开广告位加价试探 TOS，建议用固定竞价</td></tr>
+  </table></div><div class="tip"><strong>基础出价策略组合</strong>：正常出价 + 只降低/固定 + 不加价——这是压低 CPC 的安全底座，验证有效后再逐层叠加策略。</div></div></details><details class="module" open id="s12-m5"><summary><h3>5. 在现有账户基础上降低整体竞价（四条路径）</h3><span class="chevron"></span></summary><div class="module-body"><ol>
+    <li><strong>杀熟机制</strong>：检查账户内建议竞价是否高于空白账号的建议竞价范围（用工具对比）——是则重开广告活动，提高转化率，逐步转移投放词到新活动，保持低竞价</li>
+    <li><strong>账户内互相竞争</strong>：关闭重复投放，或降低高竞价投放</li>
+    <li><strong>竞价策略和 TOS 加价</strong>：停止使用高出价抢 TOS，更改竞价策略或用 TOS 加价灵活搭配</li>
+    <li><strong>尝试不同广告类型结合</strong>：SP、SBV、SB、SD 都是<strong>单独的竞价系统</strong>——换系统就换了一个竞争池</li>
+  </ol></div></details></section><section id="s13" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 13</div><h2>CPC 全阶运营思维导图（全景框架）</h2><p>将算法、选词、报表与活动搭建串成完整框架。</p></header><div class="chapter-intro"><p>来源：《CPC全阶运营思维导图》.pdf（单页大幅思维导图）。这是前两份资料的&quot;总纲视图&quot;——把广告的全阶运营串成一张图。以下按分支整理。</p></div><details class="module" open id="s13-m1"><summary><h3>1. A9 算法与广告排名原理</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>A9 算法宗旨</strong>：买家最大化收益；<strong>核心</strong>：相关性、转化率 CR、留存率（复购/好评）</li>
+    <li><strong>广告不好只有两个方面</strong>：①钱花不出去 ②花出去回不来</li>
+    <li><strong>广告排名原理 = 质量分 QS × Bid 出价</strong>。举例：A 质量分 10 分、Bid $1.5 → 排名分 15；B 质量分 8 分、Bid $1.8 → 14.4；C 质量分 5 分、Bid $2.0 → 10——<strong>排名顺序 A &gt; B &gt; C</strong>（出价高的不一定排前面）</li>
+    <li><strong>实际收费 = 下一位 Bid 出价 × 下一位 QS ÷ 自己 QS + 0.01</strong>。举例：A 的 QS=10、Bid $1.5；B 的 QS=8、Bid $1.8 → A 实际扣费 = 1.8×8/10+0.01 = <strong>$1.45</strong>；B 实际扣费 = 2×5/8+0.01 = <strong>$1.26</strong></li>
+    <li>当质量分（CTR/CR）不高时排名低，此时实际 PPC 付费会很高——<strong>也就是&quot;钱花不出去&quot;的机制根源</strong>。质量分的影响因素：<strong>★点击率 CTR（权重较大）、★转化率 CR</strong>。由于质量分我们不知道，可以以 CTR+CR 方面刷单：选准广告词、直接高价刷 CPC 提高质量分数，占住坑位后 PPC 价格也会降低</li>
+    <li><strong>展示位</strong>：一般买家在搜索前 3 页完成购买——头条广告（Headline：需品牌备案、不能选词、费用相对 PPC 较高）、搜索框前三、搜索框底部、搜索框右边</li>
+    <li><strong>触发机制</strong>：广告启动 → 关键词曝光 → 客户点击广告；<strong>收费模式</strong>：广告质量分 × Bid 出价 + 上述扣费公式</li>
+  </ul></div></details><details class="module" open id="s13-m2"><summary><h3>2. 如何分析 keyword（四象限）</h3><span class="chevron"></span></summary><div class="module-body"><div class="table-scroll" tabindex="0" role="region" aria-label="CPC 全阶运营思维导图（全景框架） 数据表"><table class="">
+    <tr><th scope="col">类型</th><th scope="col">特征</th><th scope="col">判断</th></tr>
+    <tr><td>有效 keyword</td><td>有 CR，直观的有效词</td><td>重点保留加码</td></tr>
+    <tr><td>无效 keyword</td><td>无关联，无/低 CR 或 CTR 又极低</td><td>否定</td></tr>
+    <tr><td>自动广告中的 ASIN</td><td>customer search term 里出现 ASIN——通过关联/其他渠道触发的点击</td><td>按表现处理</td></tr>
+    <tr><td>CTR 很高但不出单</td><td>该 listing 的 QS 很高</td><td><strong>有潜力</strong>——继续观察与优化</td></tr>
+  </table></div></div></details><details class="module" open id="s13-m3"><summary><h3>3. 广告报表的分析及优化（带具体阈值的操作）</h3><span class="chevron"></span></summary><div class="module-body"><div class="note"><strong>自动广告的优化</strong>：<br class="rule-break">①将<strong>曝光 &gt;1000、CTR &gt;0.5%、订单为 0 的词</strong>，和有出单的词全部加入手动广告（做三种手动广告），自动和手动分别互相否定，防止内部竞争；<br class="rule-break">②将<strong>曝光 &gt;1000、CTR &lt;0.5%、订单为 0 的词</strong>，在自动和手动广告分别否定精准。</div><div class="note"><strong>手动广告的优化五条</strong>：<br class="rule-break">①曝光 &gt;1000、CTR &gt;0.5%、订单为 0 的词和有出单的词全部加入手动；<br class="rule-break">②将点击量 &gt;10、订单 = 0 的自动词，放到手动三组里面否定；<br class="rule-break">③将<strong>订单量 &gt;3 的词</strong>挑出来，单独建立命名为&quot;子 ASIN-手动-卡位&quot;的精准广告，同时在其他广告组里精准否定；<br class="rule-break">④<strong>ACOS &lt; 自然订单毛利率 → 对应 keyword 竞价 +0.1 美金；ACOS &gt; 自然订单毛利率 → 竞价 −0.1 美金</strong>；<br class="rule-break">⑤保证广告活动预算充足。<br><strong>节奏建议</strong>：一个词一个词地做；资金较少时先从小词做起再到热词。</div></div></details><details class="module" open id="s13-m4"><summary><h3>4. 快速抢占流量坑位（刷广告：CTR + CR）</h3><span class="chevron"></span></summary><div class="module-body"><p>四个目的：①获取和识别优质 keyword；②利用 CPC 关键词卡位，快速提升销量；③利用 CPC 巩固销售排名；④利用站外精准流量迅速提升关键词排名。</p><div class="warn"><strong>占坑位四条（含&quot;亏钱也要占&quot;的逻辑）</strong>：<br class="rule-break">①主词/大词流量最大但竞价高——资金允许可用短时冲刺冲到首页，稳住坑位后 QS 很高，可逐渐降低竞价，销量和排名基本稳定；<br class="rule-break">②小词/长尾词流量虽小但长期可观，可占住坑位，大词稳定后向这边发展；<br class="rule-break">③<strong>没有转化的关键词有一种情况可以保留：虽不出单但占据了首页/首位坑位，其他竞争对手无法上坑——侧面打压了竞争对手</strong>；<br class="rule-break">④有些 keyword 必定亏损但不能放——占坑位不给对手机会，占据后可再去开发新领域。<strong>首页首位时若能做到双第一（自然第一 + 广告第一），首页大部分是自己的产品，就可以操控市场价格——很多大卖都这么做</strong>。</div></div></details><details class="module" open id="s13-m5"><summary><h3>5. ROI 投资回报分析公式组（7 条）</h3><span class="chevron"></span></summary><div class="module-body"><div class="table-scroll" tabindex="0" role="region" aria-label="CPC 全阶运营思维导图（全景框架） 数据表"><table class="">
+    <tr><th scope="col">公式</th><th scope="col">内容</th></tr>
+    <tr><td>自然订单利润</td><td>销售额 − 产品采购成本 − 包装成本 − 头程运费 − 亚马逊销售佣金 − FBA 操作及处理费 − FBA 仓储费</td></tr>
+    <tr><td>自然订单毛利率</td><td>自然订单利润 ÷ 销售额（<strong>≥40% 为正常</strong>）</td></tr>
+    <tr><td>ACOS</td><td>广告花费 ÷ 销售额</td></tr>
+    <tr><td>广告毛利率</td><td>自然订单毛利率 − ACOS</td></tr>
+    <tr><td>广告利润</td><td>销售额 × 广告毛利率</td></tr>
+    <tr><td><strong>广告最高出价</strong></td><td><strong>产品售价 × 转化率 × 自然订单利润</strong></td></tr>
+  </table></div></div></details><details class="module" open id="s13-m6"><summary><h3>6. 广告启动前准备（四件套）</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>①建立 keyword 词库</strong>：关键词入口反查工具 merchantwords.com；竞争对手流量入口工具 surtime</li>
+    <li><strong>②Listing 埋词</strong>：优质文案很重要，对链接的 QS 和关联性精准度影响较大，<strong>对后期是滚雪球式的效应</strong>，同时影响 CR；标题、卖点、描述、review、QA 里埋相关词汇；search term 中可放关联其他词，无需重复上述位置的词</li>
+    <li><strong>③新品快速安全做 review</strong>：新品建议测评、少刷单（有差评也不怕——有利于产品改进，避免竞品大量出单囤货）；老品可刷单、少测评（为提升口碑集中资源；测评不一定好，不确定因素较多）</li>
+    <li><strong>④站外</strong>：PPC 到一定程度会停在&quot;天花板&quot;无法继续向上——此时为更好的销售/best seller 可以做站外，目的是提高 CR，可刷带有 keyword 的链接（注意时间戳）。亚马逊认定的可靠买家（优质刷单买家）特征：真实信用卡支付、购买轨迹可靠、Prime 会员（学生的 prime 会员便宜很多）；工具：查询关联流量用反查，找差评用逗比论坛插件</li>
+  </ul></div></details><details class="module" open id="s13-m7"><summary><h3>7. 广告活动的创建：参数表与否定层级</h3><span class="chevron"></span></summary><div class="module-body"><div class="table-scroll" tabindex="0" role="region" aria-label="CPC 全阶运营思维导图（全景框架） 数据表"><table class="">
+    <tr><th scope="col"></th><th scope="col">自动广告</th><th scope="col">手动广告</th></tr>
+    <tr><td>命名规则</td><td>子 ASIN-自动</td><td>子 ASIN-手动；广告组：子 ASIN-手动-广泛1 / -词组1 / -精准1</td></tr>
+    <tr><td>目的</td><td>获取更多有效 keyword</td><td>系统推荐 + 前期文案积累 + 关键词工具 + 竞品流量入口</td></tr>
+    <tr><td>预算 / 出价</td><td>预算 10 美金；默认出价 0.75 美金/系统建议出价</td><td>预算 20 美金；默认出价 1.5 美金/系统建议出价</td></tr>
+    <tr><td>周期</td><td>持续 30 天之后降低默认出价</td><td>持续 45 天之后降低默认出价</td></tr>
+    <tr><td>形式</td><td>自动</td><td>广泛、词组、精准</td></tr>
+  </table></div><div class="note"><strong>否定层级规则</strong>：campaign 里否定（否定无效词、避免内部竞争）与 group 里否定分层设置——自动里否定&quot;广泛&quot;+词组+精准；广泛里否定&quot;词组&quot;+精准；词组里否定&quot;精准&quot;。<strong>变体注意</strong>：如果有变体，每个变体单独创建一个广告活动（变体过多的公司可酌情简化）。<strong>权重提醒</strong>：广告暂停后，权重会保持一段时间然后下降，同时 QS 下降。</div><div class="warn"><strong>买家做 CPC 的常见 10 大误区</strong>：<br class="rule-break">①所有 ASIN 创建到一个广告中；<br class="rule-break">②竞价太高的 keyword 不做；<br class="rule-break">③预算调很低省钱；<br class="rule-break">④ACOS 太高的 keyword 都不做；<br class="rule-break">⑤简单开个自动广告等出单；<br class="rule-break">⑥广告根本没用，做了广告也没带来几个流量；<br class="rule-break">⑦自动广告出单多比手动广告效果好；<br class="rule-break">⑧觉得出价（Bid）越高展示就越靠前；<br class="rule-break">⑨没有转化的 keyword 一律停掉；<br class="rule-break">⑩广告创建好了就不管了。</div></div></details></section><div class="part-label"><span>广告矩阵与大促</span><p>拓展渠道与活动节奏</p></div><section id="s14" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 14</div><h2>SB/SBV/SD——SP 之外的广告矩阵</h2><p>分别理解品牌、视频与展示广告的角色。</p></header><div class="chapter-intro"><p>SP 负责转化、SB 负责品牌曝光、SD 负责拉新和召回——三者逻辑是：SD 先把潜在客户引进来 → SB 建立品牌认知 → SP 完成最终转化。</p></div><details class="module" open id="s14-m1"><summary><h3>1. SB 三件套：各司其职</h3><span class="chevron"></span></summary><div class="module-body"><div class="step-grid"><article class="step-card"><h4>SB 品牌头条</h4><div class="field"><span>定位</span><div>品牌词防守，截获品牌搜索流量</div></div><div class="field"><span>关键设置</span><div>投放品牌词+变体（含拼写错误）+核心品类词；动态竞价&quot;仅降低&quot;，出价设建议竞价 50–70%；素材 Logo 清晰+口号+3 个热销品（C 位留转化率最高的产品）</div></div></article><article class="step-card"><h4>SBV 视频广告</h4><div class="field"><span>定位</span><div>搜索顶部抢位，展示场景价值</div></div><div class="field"><span>关键设置</span><div>3–5 个高搜索量品类词+场景化长尾；动态&quot;提高和降低&quot;，出价建议竞价 60–80%；预算 $15–25/天，观察 14 天再调</div></div></article><article class="step-card"><h4>SB 商品集</h4><div class="field"><span>定位</span><div>多 SKU 联合曝光，提升店内跳转</div></div><div class="field"><span>关键设置</span><div>场景词（gifts for dad / kitchen essentials）；组合 3–4 个互补 SKU（咖啡机+咖啡豆+杯子）；出价建议竞价 30–50%</div></div></article></div></div></details><details class="module" open id="s14-m2"><summary><h3>2. SBV 视频制作规范与实测数据</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>官方数据</strong>：前 3 秒内出现人物的视频，CTR 可提高 <strong>12%</strong>；15–30 秒最佳；品牌 Logo 在屏幕上保持一半以上时间</li>
+    <li><strong>静音设计</strong>（70% 买家静音浏览）：3–4 条、每条 4–6 词的文字叠加，每条停留 2 秒，与背景强对比；结尾 2–3 秒干净的产品特写落版（不说&quot;立即购买&quot;——政策限制）</li>
+    <li><strong>每个广告活动测试 3 支素材</strong>：定向相同的广告组拆分测试，胜出素材 CTR 往往高出落败者 2–3 倍</li>
+    <li><strong>实测案例</strong>：同产品同时投 SP 和 SBV 一个月——SBV 的 CTR 高 2 倍、订单多 3 倍、ACOS 高 8%；A/B 测试新视频（从展示功能转向展示优势和使用技巧、TikTok 达人形式、23 秒、第一秒出现人物）→ <strong>转化率 +21%、ACOS −27%、CTR +0.10%</strong></li>
+    <li><strong>NTB 品牌新客指标</strong>：SBV 是少数报告 NTB（过去 12 个月没买过你品牌的买家）订单的形式；<strong>NTB 占比低于 30%，说明你的 SBV 只是在从自己的品牌词 SP 广告那里抢单</strong>。NTB 订单价值约为复购订单的 4–6 倍——NTB 占比 50%、ACOS 32% 的活动，比 NTB 5%、ACOS 22% 的更有价值。SBV 目标 ACOS 可比整体目标略微上浮（综合 25% → SBV 允许 28–32%）</li>
+    <li><strong>7 天循环法</strong>：Day1 搜索词报告（点击 10+ 零单 → 否定候选）→ Day2 调竞价（ACOS 低于目标 30%+ 上调 15–20%；高于目标 30%+ 下调 15–25%；14 天没花费上调 25%）→ Day3 关键词拓展（前 5–10 个转化词精准加入新组）→ Day4 素材表现（21 天后对比暂停最弱的）</li>
+  </ul></div></details><details class="module" open id="s14-m3"><summary><h3>3. SD 展示型推广：归因逻辑与分阶段使用</h3><span class="chevron"></span></summary><div class="module-body"><div class="warn"><strong>SD 的归因逻辑（先搞懂再投放）</strong>：SD 的内容定向和受众定向<strong>都不会对关键词的点击和购买产生归因留存</strong>，只对链接绝对订单量（BSR）产生归因——SD 只能间接影响关键词排名，但对 BSR 排名起直接作用。<strong>&quot;吃归因&quot;三种原因</strong>：<br class="rule-break">①新活动点击归因未记录（跑一个月再说）；<br class="rule-break">②时间因素——SD 归因 14 天 vs SP 7 天，窗口重叠时订单会被记给 SD（数据好看但没增量，是坏事）；<br class="rule-break">③vCPM 曝光计费误判。老活动数据炸裂但怀疑吃归因的：降预算观察 1–2 周，确保订单基础上尽量降成本；不记录站内归因的广告果断关闭。</div><ul>
+    <li><strong>三种优化方案的本质</strong>：曝光受众人数 vCPM &gt; 点击 &gt; 转化；人群精准度 转化 &gt; 点击 &gt; vCPM。<strong>标品头部优势品用 vCPM</strong>（让搜索此类目的人都看到）；大而泛的类目用点击/转化</li>
+    <li><strong>再营销口诀</strong>：客单价越高效果越好、回溯周期越短数据越好——<strong>50 美金以下商品建议 7–14 天回溯，以上最长不超 30 天</strong>（服务商动不动 30/60/90 是为了多花你的钱）</li>
+    <li><strong>IM/LS 受众</strong>：场内客群 = 过去 30 天搜索/浏览/点击特定标签人群；兴趣生活方式 = 过去 12 个月多次行为人群。人群基数巨大以品宣为目的，KPI 由 ACOS 改为&quot;新客点击&quot;，头部品牌用 vCPM 覆盖全部人群</li>
+    <li><strong>分阶段使用</strong>：小类前 100 → 内容定向 ASIN + 本品浏览再营销（低单价 7 天、50 美金以上 14–30 天）；前 50/20 → 类目收割 + 相似品常开 + <strong>品牌防守</strong> + 竞品浏览再营销；类目第一 → 补类目收割 + 新品引流打法 + IM/LS 测试</li>
+    <li><strong>&quot;同一品线&quot;定义与类目收割</strong>：和自己产品相同类目节点、相仿外观、近似功能、相同价格区间、高度可替代性的竞品——收割只打同一品线的 ASIN，找对竞品目标非常重要</li>
+  </ul></div></details><details class="module" open id="s14-m4"><summary><h3>4. SB+SD 组合的预算分配与 ACOS 目标</h3><span class="chevron"></span></summary><div class="module-body"><div class="table-scroll" tabindex="0" role="region" aria-label="SB/SBV/SD——SP 之外的广告矩阵 数据表"><table class="wide">
+    <tr><th scope="col">阶段</th><th scope="col">SB 预算占比</th><th scope="col">SD 预算占比</th><th scope="col">核心目标</th></tr>
+    <tr><td>新品期（0–30 天）</td><td>15%</td><td>10%</td><td>积累品牌认知+测试受众</td></tr>
+    <tr><td>成长期（1–3 个月）</td><td>20%</td><td>20%</td><td>SB 品牌词防守 + SD 竞品截流</td></tr>
+    <tr><td>稳定期（3 个月+）</td><td>15–20%</td><td>25–30%</td><td>SD 再营销召回为主，ROAS 最大化</td></tr>
+    <tr><td>活动期（Prime/黑五）</td><td>25%</td><td>30%</td><td>SB 视频抢搜索顶部 + SD 全量召回</td></tr>
+  </table></div><div class="tip"><strong>组合 ACOS 公式</strong> =（SB 花费+SD 花费）÷（SB 销售额+SD 销售额+<strong>SP 间接增量销售额</strong>）——开启 SB+SD 后，关联 SP 广告的转化率平均提升 8–15%，计算时要把间接增量算进分母。<strong>目标 ACOS 参考</strong>：毛利 40%+ 品类 ≤22%；25–40% ≤15%；低于 25% 的品类 SB+SD 预算不超总预算 30%、组合 ACOS ≤12%；新品期前 30 天允许高于目标值 50–100%。</div></div></details></section><section id="s15" class="chapter"><header class="chapter-head"><div class="eyebrow">CHAPTER 15</div><h2>大促 CPC 三段式打法（Prime Day / 黑五网一）</h2><p>按预热、爆发与长尾阶段安排预算和动作。</p></header><details class="module" open id="s15-m1"><summary><h3>1. 三段式的卡点完全不同</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>预热期卡的是排名</strong>：流量已涨、转化未到峰值——把 listing 推到搜索前排，为爆发日蓄势</li>
+    <li><strong>爆发期卡的是&quot;断预算&quot;</strong>：不是断货，是断预算——广告一停，最贵的几个小时直接消失（预算耗尽即下架，等次日 0 点重置）</li>
+    <li><strong>长尾期卡的是二次收割</strong>：活动结束不把预算一刀砍回去——大促带来大量&quot;看过没买&quot;的人，SD 再营销继续回收</li>
+  </ul><div class="warn"><strong>两条官方机制决定爬坡必须自己排</strong>：<br class="rule-break">①日预算按自然月摊算，<strong>单日最多比日均预算多花 25%</strong>——指望后台自己翻几倍不可能；<br class="rule-break">②预算规则两种：按日程（提前排爆发日预算，支持小时粒度）+ 按绩效（如 ROAS 达 5 自动上调预算 20%）。排法建议：预热用&quot;手动递增+按日程规则&quot;打底，爆发日用按日程一次拉到位，再叠绩效规则兜底。</div></div></details><details class="module" open id="s15-m2"><summary><h3>2. 竞价溢价：三层叠加，先动位置溢价</h3><span class="chevron"></span></summary><div class="module-body"><p>实际出价 = 基础竞价 × 动态竞价策略 × 位置溢价。<strong>位置溢价比拉高基础竞价更可控</strong>——位置溢价只在竞争该位置时生效（定向砸首页顶部），基础竞价一提全场生效、钱漏进商品页。官方旺季口径：<strong>Top of search 溢价 +200% 或更高</strong>；SB 高绩效活动 CPC/vCPM 至少提 30%（限含大促 ASIN 的活动）；<strong>NTB 新客定向出价 +100% → NTB 订单 2 倍</strong>。</p></div></details><details class="module" open id="s15-m3"><summary><h3>3. 大促排期表（爆发日为 D 日，基线预算记 100%）</h3><span class="chevron"></span></summary><div class="module-body"><div class="table-scroll" tabindex="0" role="region" aria-label="大促 CPC 三段式打法（Prime Day / 黑五网一） 数据表"><table class="wide">
+    <tr><th scope="col">阶段</th><th scope="col">时间</th><th scope="col">日预算</th><th scope="col">TOS 溢价</th><th scope="col">动作重点</th></tr>
+    <tr><td>蓄水</td><td>D-14 ~ D-8</td><td>100%</td><td>维持现状</td><td>跑数据、清否定词、定爆发日打词清单</td></tr>
+    <tr><td>预热</td><td>D-5 ~ D-1</td><td>每天 +20~30% 递增</td><td>逐步上调</td><td>抢排名，盯广告位占比（官方：活动前 3–5 天按 20–30% 逐步递增，不是前一天拉满）</td></tr>
+    <tr><td>爆发</td><td>D 日</td><td>按日程规则一次到位 + 绩效规则兜底</td><td>+200% 或更高</td><td>只盯断预算与断货两件事</td></tr>
+    <tr><td>长尾</td><td>D+1 ~ D+7</td><td>分 3~4 天阶梯回落，不一刀切</td><td>逐步回调</td><td>SD 再营销回收犹豫用户</td></tr>
+    <tr><td>复盘</td><td>D+8 起</td><td>回到新基线</td><td>常态值</td><td><strong>结算真实 ACOS</strong>（大促订单带来后续自然排名和复购，只看当期会低估投产）</td></tr>
+  </table></div></div></details><details class="module" open id="s15-m4"><summary><h3>4. Q4 十二周备战时间表与预算公式</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>12–9 周</strong>（9 月上旬）：PPC 审计——夏天 CPC $0.85 跑得好的活动，到 11 月 $1.80 会溃败（底层转化率不够硬）；9 月中旬前锁定 Listing（弱 listing 在 4 倍流量下是预算吸尘器）</li>
+    <li><strong>8–6 周</strong>：关键词扩展——Q4 搜索更宽泛偏长尾（&quot;送给喜欢露营的老公的礼物&quot;取代&quot;露营杯&quot;）；加季节性否定（free / diy / homemade / alternative to）</li>
+    <li><strong>5–3 周</strong>（10 月中旬）：<strong>竞价先上调 10–15%——先提价后提预算</strong>（提前 3 周锁定便宜曝光，别等 11 月 25 日付市场最高价）；确定冲顶期 ACOS 目标 = 平时目标 +30~50%（常规 22% → 黑五按 30–33% 跑——大促带来的自然排名提升和评论增速整个 1 月回本）</li>
+    <li><strong>2–1 周</strong>：搭建专门的黑五/网一广告活动（与常青结构分开，防异常数据污染全年）；确认库存——<strong>断货后广告还会展示几小时，ACOS 冲向无穷大</strong></li>
+    <li><strong>Q4 预算公式</strong> = Q3 日均花费 S × 2.5 × 92 天，按乘数：10 月爬坡 1.2× / 11.1–23 峰值前 2.0× / <strong>Cyber Week 4–5×</strong> / 12.1–23 礼品期 2.5× / 收尾 1.5×。示例：Q3 月花 $5,000 的卖家 Q4 合计约 $31,300（平常的 5.2 倍）——重要的是花费曲线的形状不是绝对金额</li>
+  </ul></div></details><details class="module" open id="s15-m5"><summary><h3>5. Cyber Week 每日清单与竞价纪律</h3><span class="chevron"></span></summary><div class="module-body"><div class="note"><strong>竞价策略切换</strong>：Cyber Week 期间把主推 ASIN 的 TOS 加成拉到 50–100%；从未在商品页拿到转化的活动把商品页加成降到 0%（Q4 流量是搜索驱动不是浏览驱动）；<strong>Cyber Week 窗口期切换为固定竞价</strong>——&quot;动态只降低&quot;在高 CPC 环境的降价反应会把甩出你想赢的竞拍。<strong>竞价上限纪律</strong>：$40 售价、利润率 35% → 盈亏平衡 ACOS 35%，12% 转化率下绝对竞价上限约 $1.68——超过这个数，就算网一的账也算不过来。<br><strong>每日清单</strong>：周四（感恩节）竞价不动，留意中午前烧完预算的活动；<strong>黑五</strong>在 10 点/14 点/20 点三次检查（ACOS 超冲顶目标 15% → 竞价降 10%；下午 2 点预算消耗不足 30% → 竞价加 10%；当天不改活动结构）；周末转化日 ROAS 最好，设置不动盯库存；<strong>网一</strong>午间竞价清扫（花费超 $30 零转化词暂停；晚 8 点预算集中到前 20 个转化关键词）；12 月 1 日复盘校准 12 月所有活动。</div></div></details><details class="module" open id="s15-m6"><summary><h3>6. 黑五网一实测数据复盘（2026）</h3><span class="chevron"></span></summary><div class="module-body"><div class="table-scroll" tabindex="0" role="region" aria-label="大促 CPC 三段式打法（Prime Day / 黑五网一） 数据表"><table class="wide">
+    <tr><th scope="col">阶段</th><th scope="col">日均花费</th><th scope="col">ACOS</th><th scope="col">CVR</th><th scope="col">单均花费</th></tr>
+    <tr><td>平时</td><td>$153 万</td><td>19.20%</td><td>9.09%</td><td>$10.27</td></tr>
+    <tr><td>预热（7 天）</td><td>$185 万</td><td>20.85%（↑）</td><td>9.51%</td><td>$9.85</td></tr>
+    <tr><td><strong>黑五</strong></td><td>$248 万</td><td><strong>15.91%（全期最低）</strong></td><td><strong>10.93%</strong></td><td><strong>$9.15（全期最低）</strong></td></tr>
+    <tr><td>周末</td><td>$245 万</td><td>18.13%</td><td>9.47%</td><td>$10.32</td></tr>
+    <tr><td>网一</td><td>$253 万（最高）</td><td>17.76%</td><td>9.84%</td><td>$10.31</td></tr>
+  </table></div><div class="case"><strong>核心发现</strong>：黑五花费不是最高（网一花得更多），但黑五的订单增长明显跑赢花费——订单增量拆解显示<strong>黑五有 37.4% 的订单增量来自转化率提升</strong>，而预热/周末/网一的增量 78–89% 靠点击增加。四条建议：<br class="rule-break">①预热期别按日历机械加预算（先查客单价和转化率——本例预热 ACoS 反而涨，主因是客单价从 $53.50 降到 $47.24）；<br class="rule-break">②黑五重点做下午至夜间的预算承接；<br class="rule-break">③<strong>网一不要照搬黑五的分时策略</strong>（凌晨效率正常就不收缩）；<br class="rule-break">④大促验收看账户分布，不只看总盘——整体 ACOS 改善背后可能有大量恶化账户。</div></div></details><details class="module" open id="s15-m7"><summary><h3>7. 大促前准备与期间动作（知无不言万字版）</h3><span class="chevron"></span></summary><div class="module-body"><ul>
+    <li><strong>目标反推法</strong>：不按时间节点拆任务，先想&quot;大促到来时链接应该处于什么状态&quot;（足够库存、足够排名、足够转化承接力），再反推准备工作</li>
+    <li><strong>价格政策</strong>：大促折扣价须比过去 30 天最低价低 5% 以上、等于或低于 60 天最低价——<strong>提前 30–60 天&quot;养价格&quot;</strong>，避免折扣被系统限制被迫打更深折</li>
+    <li><strong>促销排期</strong>：BD 冷冻期 21 天——大促前促销不能随便排；优先级 <strong>BD &gt; PED &gt; LD</strong>；组合方式：BD+日常促销+大促 BD（BD 爆发型类目）或 BD+日常+大促 PED+大促后 BD（流量涨幅不大的类目）</li>
+    <li><strong>折扣叠加三查</strong>：设置完成后一次、开始前 2 天一次、开始前 2 小时一次——把所有可能叠加的促销拉出来核对</li>
+    <li><strong>期间广告六动作</strong>：<br class="rule-break">①动态加预算（$5–10 起步按 CPA 比例增；同 20 美金 10 分钟跑完 vs 30 分钟跑完 → 给前者降 bid 拉长持续时间）；<br class="rule-break">②不盲目提 bid（用 ACOS=CPC÷CR÷客单价 判断——CPC 翻倍换 CVR 从 10%→15% 未必划算）；<br class="rule-break">③新增大促专属广告（自动/类目/大词广泛&quot;瀑布流&quot;低成本补量，提高和降低策略+低出价，不动主推框架）；<br class="rule-break">④新增关键词广泛组抓大促流量放大的长尾词；<br class="rule-break">⑤SD 预算转 SP（SD 对关键词排名促进不明显）；<br class="rule-break">⑥捡漏广告承接大促溢出流量（盈利型，出一单赚一单）</li>
+  </ul></div></details></section><footer>报告内容与案例参数沿用原文 · 重新整理阅读层级与版式</footer></main></div><button id="backtop" aria-label="返回顶部">↑</button><script>const modules=[...document.querySelectorAll('.module')];
+document.querySelector('#collapse').addEventListener('click',()=>modules.forEach(d=>d.open=false));
+document.querySelector('#expand').addEventListener('click',()=>modules.forEach(d=>d.open=true));
+document.querySelector('#backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+const chapters=[...document.querySelectorAll('.chapter')],navLinks=[...document.querySelectorAll('nav a')];
+let pending=false;
+function update(){
+ const top=window.scrollY,total=document.documentElement.scrollHeight-innerHeight;
+ document.querySelector('.reading-progress').style.width=(total>0?top/total*100:0)+'%';
+ document.querySelector('#backtop').classList.toggle('show',top>600);
+ let current=chapters[0];for(const section of chapters){if(section.getBoundingClientRect().top<=160)current=section;else break}
+ navLinks.forEach(a=>{const active=a.hash==='#'+current.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ document.querySelector('#chapter-count').textContent=current.id.slice(1).padStart(2,'0')+' / 15';pending=false;
+}
+addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener('resize',update);
+document.querySelectorAll('.mobile-toc a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.mobile-toc').open=false));
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',update));
+addEventListener('beforeprint',()=>{modules.forEach(d=>{d.dataset.wasOpen=d.open?'1':'0';d.open=true})});
+addEventListener('afterprint',()=>modules.forEach(d=>d.open=d.dataset.wasOpen==='1'));
+update();
+</script></body></html>

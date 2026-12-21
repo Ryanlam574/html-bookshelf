@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消费行为学 完整教程（第1章–第14章 · 从入门到操盘）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 手绘风核心图形 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+
+<nav id="toc">
+<p class="tt">消费行为学 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：消费行为学怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 导论：什么是消费行为学</a></div>
+<a href="#c1s1">1.1 定义、研究对象与三大母学科</a>
+<a href="#c1s2">1.2 发展简史与四大流派</a>
+<a href="#c1s3">1.3 为什么运营者必须学它</a>
+<div class="ch"><a href="#ch2">第二章 知觉与注意：消费者如何看见世界</a></div>
+<a href="#c2s1">2.1 感觉、知觉与注意的三级漏斗</a>
+<a href="#c2s2">2.2 知觉的选择性组织与解释</a>
+<a href="#c2s3">2.3 阈限、JND 与差异化感知</a>
+<a href="#c2s4">2.4 注意力经济与画面抢注意</a>
+<div class="ch"><a href="#ch3">第三章 学习与记忆：消费行为的塑造</a></div>
+<a href="#c3s1">3.1 经典条件反射与品牌联想</a>
+<a href="#c3s2">3.2 操作性条件反射与复购强化</a>
+<a href="#c3s3">3.3 记忆三阶段与联想网络</a>
+<a href="#c3s4">3.4 品牌资产：记忆的复利</a>
+<div class="ch"><a href="#ch4">第四章 动机与需要：购买的发动机</a></div>
+<a href="#c4s1">4.1 需要的层次与买点翻译</a>
+<a href="#c4s2">4.2 内在 vs 外在动机、卷入度</a>
+<a href="#c4s3">4.3 冲突型动机与营销解法</a>
+<a href="#c4s4">4.4 场景唤醒：把需要变成需求</a>
+<div class="ch"><a href="#ch5">第五章 个性、自我与生活方式</a></div>
+<a href="#c5s1">5.1 个性特质与品牌人格</a>
+<a href="#c5s2">5.2 自我概念与象征性消费</a>
+<a href="#c5s3">5.3 生活方式：AIO 与 VALS2</a>
+<a href="#c5s4">5.4 用人群画像统合个性与生活方式</a>
+<div class="ch"><a href="#ch6">第六章 态度与说服：改变想法的技术</a></div>
+<a href="#c6s1">6.1 态度的 ABC 模型</a>
+<a href="#c6s2">6.2 ELM 精细加工可能性模型</a>
+<a href="#c6s3">6.3 说服武库：信源、信息与恐惧诉求</a>
+<a href="#c6s4">6.4 认知失调与购后安抚</a>
+<div class="ch"><a href="#ch7">第七章 消费者决策五阶段</a></div>
+<a href="#c7s1">7.1 决策三类型与介入度矩阵</a>
+<a href="#c7s2">7.2 五阶段全流程拆解</a>
+<a href="#c7s3">7.3 评估标准与权衡表</a>
+<a href="#c7s4">7.4 购后行为：满意、抱怨与复购</a>
+<div class="ch"><a href="#ch8">第八章 行为经济学：决策偏差与助推</a></div>
+<a href="#c8s1">8.1 理性人假设的崩塌</a>
+<a href="#c8s2">8.2 八大偏差：锚定、损失厌恶等</a>
+<a href="#c8s3">8.3 心理账户与价格感受</a>
+<a href="#c8s4">8.4 Nudge 助推与选择架构</a>
+<div class="ch"><a href="#ch9">第九章 群体与社会影响</a></div>
+<a href="#c9s1">9.1 参照群体与影响三机制</a>
+<a href="#c9s2">9.2 意见领袖、KOL 与口碑传播</a>
+<a href="#c9s3">9.3 从众、规范与稀缺信号</a>
+<a href="#c9s4">9.4 家庭生命周期与决策角色</a>
+<div class="ch"><a href="#ch10">第十章 文化、亚文化与社会阶层</a></div>
+<a href="#c10s1">10.1 文化价值观与消费仪式</a>
+<a href="#c10s2">10.2 亚文化与圈层营销</a>
+<a href="#c10s3">10.3 社会阶层与符号消费</a>
+<a href="#c10s4">10.4 跨文化与本土化</a>
+<div class="ch"><a href="#ch11">第十一章 数字时代的消费者行为</a></div>
+<a href="#c11s1">11.1 消费者旅程与触点矩阵</a>
+<a href="#c11s2">11.2 算法、推荐与注意力争夺</a>
+<a href="#c11s3">11.3 行为设计：Fogg 模型与 Hook 上瘾</a>
+<a href="#c11s4">11.4 评价体系、信任与私域</a>
+<div class="ch"><a href="#ch12">第十二章 消费者研究方法</a></div>
+<a href="#c12s1">12.1 定性方法：深访、焦点小组、观察</a>
+<a href="#c12s2">12.2 定量方法：问卷与抽样</a>
+<a href="#c12s3">12.3 行为数据：埋点、漏斗与留存</a>
+<a href="#c12s4">12.4 A/B 测试与实验思维</a>
+<div class="ch"><a href="#ch13">第十三章 操盘：从洞察到增长</a></div>
+<a href="#c13s1">13.1 STP：定位是所有操盘的起点</a>
+<a href="#c13s2">13.2 定价心理学实操</a>
+<a href="#c13s3">13.3 促销、页面与转化设计</a>
+<a href="#c13s4">13.4 复购体系：会员、CRM 与 LTV</a>
+<div class="ch"><a href="#ch14">第十四章 操盘：案例、工具与 90 天路线</a></div>
+<a href="#c14s1">14.1 完整案例：一款新品从 0 到 1</a>
+<a href="#c14s2">14.2 工具箱与指标看板</a>
+<a href="#c14s3">14.3 90 天从入门到操盘路线图</a>
+<a href="#c14s4">14.4 常见坑与纠错清单</a>
+<div class="ch"><a href="#appA">附录A 术语中英对照表</a></div>
+<div class="ch"><a href="#appB">附录B 大白话速查与口诀</a></div>
+</div>
+</nav>
+
+<main>
+<div class="banner" id="top0">
+<h1>消费行为学 完整教程</h1>
+<p class="sub">第 1 章 – 第 14 章 · 从基础入门到精通与操盘 · 你的 0-1 教程书</p>
+<p class="use">使用方法：📖 左侧目录可跳转、可折叠；蓝📘=定义、🏛=原理、💪=案例、💡=提醒/大白话、💡=要点总结、📄=自测题（点开看解答）。读完一章做一章自测，第二遍再练操作章节。</p>
+</div>
+<h2 class="chapter" id="map">知识地图：消费行为学怎么串起来 <small>先看这张图，再进章节</small></h2>
+<p>消费行为学（Consumer Behavior）回答一个问题：<b>人为什么买、怎么买、买完之后怎么样？</b>全书内容可以串成一条链：</p>
+<div class="flow">
+<span class="fnode">输入：刺激物<small>产品/价格/广告/他人/文化</small></span><span class="farr">→</span>
+<span class="fnode">黑箱：消费者内部<small>知觉→学习记忆→动机→态度</small></span><span class="farr">→</span>
+<span class="fnode">输出：决策与行为<small>买什么/何时买/复购/口碑</small></span><span class="farr">→</span>
+<span class="fnode last">操盘：反向设计<small>定位/定价/转化/复购</small></span>
+</div>
+<details class="tip"><summary class="lb" style="font-size:14px">一句话框架</summary><div class="c"><b>前六章讲"黑箱内部"</b>（知觉、记忆、动机、个性、态度）；<b>七、八章讲"黑箱如何输出决策"</b>（五阶段、偏差）；<b>九、十章讲"黑箱外部的环境"</b>（群体、文化）；<b>十一、十二章讲"数字时代的新玩法与研究方法"</b>；<b>十三、十四章讲"操盘"</b>——把所有理论反向设计成生意。</div></details>
+<p class="tip">一个真实的例子贯穿全书：同样是买一瓶 30 元的洗面奶，油皮男生搜"控油"是<b>信息搜索</b>；被闺蜜安利是<b>参照群体影响</b>；被"第 2 件半价"打动是<b>心理账户与价格感受</b>；买完发小红书是<b>购后行为与口碑</b>。学完本书，你要能对任何一个购买行为，说出它背后的机制。</p>
+
+<h2 class="chapter" id="ch1">第一章 导论：什么是消费行为学 <small>建立学科观：它研究什么、怎么研究、为什么值得学</small></h2>
+
+<h3 id="c1s1">1.1 定义、研究对象与三大母学科</h3>
+<div class="def"><span class="lb">定义</span><b>消费行为学</b>：研究个人或群体<b>获取、使用、处置</b>产品、服务、体验与观念的整个过程，以及影响这一过程的心理与环境因素的科学。注意：它不只研究"买"那一刻，还包括买前（想、搜、比）和买后（用、评、扔、荐）。</div>
+<div class="thm"><span class="lb">原理</span>消费行为学是一门<b>交叉学科</b>，三大母学科各贡献一块拼图：</div>
+<table class="t-txt">
+<tr><th>母学科</th><th>贡献的问题</th><th>典型概念</th></tr>
+<tr><td>心理学</td><td>个体内部发生了什么</td><td>知觉、记忆、动机、态度、个性</td></tr>
+<tr><td>社会学 / 人类学</td><td>人与环境如何互动</td><td>群体、文化、阶层、仪式、口碑</td></tr>
+<tr><td>经济学 / 决策科学</td><td>人如何做选择</td><td>效用、权衡、偏差、助推</td></tr>
+</table>
+<p class="tip">👉 大白话：心理学告诉你"他脑子里在想什么"，社会学告诉你"他身边的人在干什么"，经济学告诉你"他兜里的钱怎么分配"。消费行为学把它们合在一起，回答"他为什么会下单"。</p>
+
+<h3 id="c1s2">1.2 发展简史与四大流派</h3>
+<p>20 世纪 50 年代前，营销界只研究"商品怎么卖"；霍华德（1960s）与恩格尔、科拉特、布莱克威尔提出的 <b>EKB 模型</b>首次把"消费者决策过程"作为研究对象，消费行为学正式独立成科。此后形成了四条研究路线，本书按"流派—代表概念—实操价值"整理：</p>
+<table class="t-txt">
+<tr><th>流派</th><th>核心观点</th><th>代表概念</th><th>操盘价值</th></tr>
+<tr><td>认知信息加工派</td><td>消费者是"理性的问题解决者"</td><td>决策五阶段、信息搜索、ELM</td><td>优化决策路径、页面信息架构</td></tr>
+<tr><td>行为主义派</td><td>消费者是"被刺激塑形的反应者"</td><td>条件反射、强化、重复曝光</td><td>广告重复、促销节奏、复购设计</td></tr>
+<tr><td>情绪与体验派</td><td>消费是感性的体验</td><td>享乐消费、心流、感官营销</td><td>氛围、包装、直播、情绪价值</td></tr>
+<tr><td>行为经济学派</td><td>人是"可预测的非理性者"</td><td>锚定、损失厌恶、助推</td><td>定价、默认选项、文案框架</td></tr>
+</table>
+
+<h3 id="c1s3">1.3 为什么运营者必须学它</h3>
+<div class="ex"><span class="lb">案例</span>同一款保温杯，三种卖点写法：A）"316 不锈钢，保温 24 小时"（产品语言）；B）"冬天给孩子带的粥到中午还是热的"（场景语言）；C）"办公室同事都问你链接的那种保温杯"（社交语言）。面向不同动机的人群，三种写法的转化率可以差 3-5 倍。<b>消费行为学教你的，就是判断"此刻这群人吃哪一种"。</b></div>
+<div class="ex"><span class="lb">案例</span><b>健身房年卡的"办卡不用"</b>：消费者办卡时买的是"理想自我"（第 5 章预告），头部健身房把销售环节设计成"今天办卡立减 2000"（第 8 章损失厌恶），再靠"坚持打卡就把钱赚回来了"的心理维持出勤。同一个年卡行为，三层理论各管一段——导论的意义就是让你有"地图意识"，知道眼前的事该用哪章的工具。</div>
+<div class="ex"><span class="lb">案例</span><b>会员制超市的"逆向选品"</b>：传统卖场研究"顾客想买什么"，会员制超市研究"顾客不该买什么"——用 4000 个 SKU 对比大卖场的 2 万个，替消费者完成初筛，把"做选择"的成本降到最低。它卖的不是商品，是"替你筛选"的信任。这说明：同一学科，可以用来"多卖货"，也可以用来"替用户省决策成本"，两种路线都能成立。</div>
+<div class="sum"><span class="lb">本章要点</span>① 消费行为学覆盖"获取—使用—处置"全流程，不止购买瞬间；② 三大母学科：心理（个体）、社会（环境）、经济（决策）；③ 四大流派各有用武之地：认知派管路径、行为派管强化、体验派管氛围、行为经济派管定价与文案；④ 学科终极用途：从"猜用户"变成"推用户"。</div>
+<div class="ex"><span class="lb">自测</span><details class="sol"><summary>点击展开：消费行为学和"消费心理学"是一回事吗？</summary><div>不是一回事，但高度重叠。消费心理学偏个体内部心理过程（知觉、动机、态度），是它的核心子集；消费行为学范围更宽，还包括群体与文化环境、决策与行为数据、以及处置（二手、回收）环节。学的时候以消费心理学为"内核"，以行为学为"外壳"。</div></details></div>
+<h2 class="chapter" id="ch2">第二章 知觉与注意：消费者如何看见世界 <small>买之前，先得"看见"你</small></h2>
+
+<h3 id="c2s1">2.1 感觉、知觉与注意的三级漏斗</h3>
+<div class="def"><span class="lb">定义</span><b>感觉（Sensation）</b>是感官对刺激的原始接收（看见颜色、听见声音）；<b>知觉（Perception）</b>是大脑对感觉信息进行组织与解释、赋予意义的过程（"这是高级感"）；<b>注意（Attention）</b>是认知资源分配给某些刺激、忽略其余刺激的过程。三者构成一道漏斗：<b>刺激 → 感觉（被接收）→ 知觉（被解释）→ 注意（被留下）</b>，每层都大量流失。</div>
+<div class="thm"><span class="lb">原理</span>人的感官每秒接收约 1100 万比特信息，而意识处理能力约 50 比特——99.99% 的信息在进入意识前就被过滤了。营销的第一战场不在货架上，而在<b>过滤层</b>：你的产品信息能不能穿过消费者的"知觉防御"。</div>
+
+<h3 id="c2s2">2.2 知觉的选择性组织与解释</h3>
+<p>即使信息进入大脑，消费者也会"歪着理解"。知觉有三条组织规律，每条都是机会也是坑：</p>
+<table class="t-txt">
+<tr><th>规律</th><th>表现</th><th>营销应用 / 风险</th></tr>
+<tr><td>选择性接触</td><td>人主动看想看的、回避反感的</td><td>广告投给兴趣人群；硬广会被直接划走</td></tr>
+<tr><td>选择性扭曲</td><td>信息被既有态度"扭曲着解读"</td><td>大品牌的新品容易被往好处想；小品牌打折容易被怀疑"是不是快过期"</td></tr>
+<tr><td>选择性记忆</td><td>只记住符合自己立场的部分</td><td>复购者的好评被记住，竞品的优势被淡化</td></tr>
+</table>
+<p class="tip">💡 大白话：消费者不是镜子，是滤镜。同一张详情页，路人看到的是参数，粉丝看到的是信任，黑子看到的是挑刺。改变"滤镜"比改变"信息"更省力——这就是品牌的作用。</p>
+
+<h3 id="c2s3">2.3 阈限、JND 与差异化感知</h3>
+<div class="def"><span class="lb">定义</span><b>绝对阈限</b>：能被感官察觉的最小刺激量。<b>差别阈限（JND, Just Noticeable Difference）</b>：能被察觉的最小<b>变化量</b>。韦伯定律：JND 与原刺激量的比值大致恒定（K 值）。</div>
+<div class="f">ΔS / S = K&nbsp;&nbsp;&nbsp;(变化量 / 原刺激量 = 常数)</div>
+<div class="ex"><span class="lb">案例</span>两种用法方向相反：<b>① 想被察觉的变化要超过 JND</b>——降价促销、新包装、改配方都要"改得够狠"，降 5% 价格没人发现；<b>② 不想被察觉的变化要压在 JND 之下</b>——涨价、减量（缩水式通胀）、配料调整，分多次小幅进行。德国巧克力长期"涨价不涨量"就是后者的经典应用。</div>
+
+<h3 id="c2s4">2.4 注意力经济与画面抢注意</h3>
+<div class="thm"><span class="lb">原理</span>吸引注意的五个杠杆（按可控性排序）：<b>① 大小</b>（大字报逻辑）、<b>② 颜色与对比</b>（热色系更抓眼）、<b>③ 位置</b>（视线热区：中上、左侧、人脸注视处）、<b>④ 新颖性</b>（违反预期的画面）、<b>⑤ 相关性</b>（个人化信息自带钩子，如出现自己城市名）。</div>
+<div class="ex"><span class="lb">案例</span><b>可乐盲测的"品牌滤镜"</b>：盲测时大量受访者更喜欢某平价可乐，但一旦看到商标，偏好立刻倒向大牌——信息一样，商标改变了知觉解释。这正是选择性扭曲的教科书案例：品牌知觉能直接改写味觉体验，所以大牌新品"先信品牌再尝味道"，小品牌则要回避正面硬碰，改打"盲测赢大牌"的对比框架。</div>
+<div class="ex"><span class="lb">案例</span><b>面包店的"香味护城河"</b>：连锁面包店开业前 30 分钟开炉烘焙，让香气飘到过道；商场中庭的爆米花摊、咖啡店的现磨香味同理——嗅觉刺激绕过理性防线直达情绪区，是"绝对阈限之下、记忆之上"的知觉武器。线上做不了香味，就用"刚出炉 30 秒"的视觉与音效（掰开面包的酥脆声）做感官代偿。</div>
+<div class="sum"><span class="lb">本章要点</span>① 漏斗：刺激→感觉→知觉→注意，每层都在流失；② 消费者用滤镜看世界（选择性接触/扭曲/记忆），品牌是预装滤镜；③ 韦伯定律 K=ΔS/S：想被看见就大幅变，想偷偷改就小幅变；④ 抢注意五杠杆：大小、对比、位置、新颖、相关。</div>
+<div class="ex"><span class="lb">自测</span><details class="sol"><summary>点击展开：主图点击率低，先改哪个？</summary><div>先做"注意漏斗诊断"：① 缩略图 200px 大小下，主信息还看得清吗（大小/对比）；② 场景里有没有人脸或高对比色块（位置/颜色）；③ 文案是不是品类通用词而非差异词（新颖性）；④ 前 3 秒有没有目标人群的个人相关信息（相关性）。多数低点击的主图死在①：字太多、主体太小、和同类竞品长得一样。</div></details></div>
+<h2 class="chapter" id="ch3">第三章 学习与记忆：消费行为的塑造 <small>品牌不是想出来的，是"练"出来的</small></h2>
+
+<h3 id="c3s1">3.1 经典条件反射与品牌联想</h3>
+<div class="def"><span class="lb">定义</span><b>经典条件反射（Classical Conditioning）</b>：将一个中性刺激（品牌）与一个已能引发反应的刺激（愉悦场景）反复配对，最终品牌本身也能引发同样积极反应的学习方式。巴甫洛夫的狗听到铃声就流口水——消费者看到"全家福+火锅+笑容"就想起某腊肉品牌。</div>
+<div class="thm"><span class="lb">原理</span>配对学习三条件：① <b>前置</b>——品牌先出现，情绪刺激紧随；② <b>重复</b>——单次配对无效，需持续曝光；③ <b>一致</b>——联想必须始终指向同一形象，频繁换调性等于清零重练。</div>
+
+<h3 id="c3s2">3.2 操作性条件反射与复购强化</h3>
+<div class="def"><span class="lb">定义</span><b>操作性条件反射（Operant Conditioning）</b>：行为的后果反过来塑造行为。消费后获得奖励（划算感、赠品、积分、他人点赞），购买行为被强化、更可能重复。</div>
+<table class="t-txt">
+<tr><th>强化策略</th><th>机制</th><th>商业应用</th></tr>
+<tr><td>固定比例强化</td><td>每 N 次购买给一次奖励</td><td>"集 10 个章免 1 单"咖啡卡</td></tr>
+<tr><td>变动比例强化</td><td>不可预期的奖励</td><td>盲盒、抽奖、"随机立减"——抗衰减最强，最上瘾</td></tr>
+<tr><td>负强化/惩罚</td><td>中断奖励导致行为消退</td><td>会员断了等级掉级→流失；注意"沉默惩罚"最伤留存</td></tr>
+</table>
+<p class="tip">💡 大白话：经典条件反射管"喜欢你"，操作性条件反射管"离不开你"。前者做品牌，后者做复购。</p>
+
+<h3 id="c3s3">3.3 记忆三阶段与联想网络</h3>
+<p>记忆分三段：<b>感觉记忆</b>（毫秒级）→ <b>短时/工作记忆</b>（容量约 7±2，几秒）→ <b>长时记忆</b>（网络状存储）。广告能做的往往只有第一段；要进入长时记忆，必须复述（重复）或与<b>已有知识网络</b>挂钩。</p>
+<div class="thm"><span class="lb">原理</span><b>联想网络记忆模型（Associative Network）</b>：记忆以节点+连接存储。"可口可乐"节点连着"红色、碳酸、美国、快乐、聚会"。当任一节点被激活，能量沿连接扩散——所以<b>记忆的入口越多，品牌被想起的概率越大</b>。营销叫"可及性（Accessibility）"：购买情境出现时，你的品牌是不是第一个冒出来的（第一提及率 Top of Mind）。</div>
+
+<h3 id="c3s4">3.4 品牌资产：记忆的复利</h3>
+<div class="def"><span class="lb">定义</span><b>品牌资产（Brand Equity）</b>：品牌联想网络在消费者脑中积累出的差异化价值，表现为<b>知名度（想起你）—联想质量（想起你的好）—忠诚（只想起你）</b>三层。它使同样产品能收更高溢价、渠道更愿进货、广告更省成本。</div>
+<div class="ex"><span class="lb">案例</span>同样一瓶水，贴牌卖 2 元，贴上大牌联名标卖 5 元——多出的 3 元不在水里，在消费者的联想网络里："设计感、身份、更干净的水源地故事"。品牌资产就是<b>把记忆变成利润率的会计科目</b>。</div>
+<div class="ex"><span class="lb">案例</span><b>"怕上火"的联想劫持</b>：在凉茶品牌绑定火锅场景之前，"吃辣→上火"的联想网络早已存在，品牌只是把自己的节点插进了这条现成的网络里——这不叫创造记忆，叫<b>挂靠记忆</b>。新品牌做不起广告时，可以先问：我的品类旁边，已经有一条现成的高流量联想链路吗？有，就挂靠（节庆→送礼→白酒；加班→提神→咖啡）。</div>
+<div class="ex"><span class="lb">案例</span><b>"砍一刀"的强化陷阱</b>：变动比例强化让人上瘾（第 3.2 节），但"永远差 0.01%"的空奖励会让强化迅速失效，转为负强化——用户带着被欺骗的记忆离开，还会告诉别人。对比另一家电商"随机立减"：真金白银、金额不一、可复购验证。结论：<b>变动奖励必须是真奖励，上瘾机制不做兑现就是自毁机制。</b></div>
+<div class="sum"><span class="lb">本章要点</span>① 经典条件反射造品牌联想（前置、重复、一致）；② 操作性条件反射造复购（变动比例强化最持久）；③ 记忆是联想网络，入口多=可及性高；④ 品牌资产=记忆的复利，溢价就是它的利息。</div>
+
+<h2 class="chapter" id="ch4">第四章 动机与需要：购买的发动机 <small>需要不产生购买，被唤醒的需要才会</small></h2>
+
+<h3 id="c4s1">4.1 需要的层次与买点翻译</h3>
+<div class="def"><span class="lb">定义</span><b>需要（Need）</b>是缺乏感（生理或心理）；<b>欲望（Want）</b>是满足需要的具体形式（饿→想吃火锅）；<b>需求（Demand）</b>是购买力支持的欲望。营销管理的本质：把需要翻译成欲望，再用价格把欲望变成需求。</div>
+<p>马斯洛五层需要的<b>营销翻译表</b>（每一层都对应一批高频品类与文案钩子）：</p>
+<table class="t-txt">
+<tr><th>层次</th><th>核心诉求</th><th>品类示例</th><th>文案钩子</th></tr>
+<tr><td>生理</td><td>活下去、舒服</td><td>食品、床垫、空调</td><td>"秒入睡""0 添加"</td></tr>
+<tr><td>安全</td><td>不出错、有保障</td><td>保险、刹车、母婴</td><td>"24h 客服""运费险"</td></tr>
+<tr><td>归属</td><td>被接纳、有陪伴</td><td>宠物、礼物、社群</td><td>"送 TA 就懂了"</td></tr>
+<tr><td>尊重</td><td>被认可、有面子</td><td>腕表、汽车、职场穿搭</td><td>"进会议室的气场"</td></tr>
+<tr><td>自我实现</td><td>成为想成为的人</td><td>课程、乐器、马拉松装备</td><td>"给自己的一堂课"</td></tr>
+</table>
+
+<h3 id="c4s2">4.2 内在 vs 外在动机、卷入度</h3>
+<div class="def"><span class="lb">定义</span><b>内在动机</b>因活动本身愉悦而做（玩相机拍照很爽）；<b>外在动机</b>为结果而做（买相机为了涨粉接单）。<b>卷入度（Involvement）</b>= 消费者对对象的关注程度与相关度，分高/低、认知/情绪，构成四象限：高认知（买房）、高情绪（婚戒）、低认知（纸巾）、低情绪（口香糖）。</div>
+<p class="tip">💡 大白话：卷入度决定"该讲多少话"。高卷入品类详情页可以长、对比表可以全；低卷入品类 3 秒讲不完差异就死了，靠货架视觉+重复曝光取胜。<b>低卷入产品的广告目标不是说服，是"被想起"。</b></p>
+
+<h3 id="c4s3">4.3 冲突型动机与营销解法</h3>
+<div class="thm"><span class="lb">原理</span>三大动机冲突及经典解法：① <b>趋避冲突</b>（想要甜又怕胖）→ 0 糖、代糖、"好吃不长肉"；② <b>双趋冲突</b>（两件都想要、钱只够一件）→ 分期、"都要"的组合装；③ <b>双避冲突</b>（贵和差二选一）→ 以旧换新、订阅制，把"损失"摊薄。</div>
+
+<h3 id="c4s4">4.4 场景唤醒：把需要变成需求</h3>
+<div class="ex"><span class="lb">案例</span>凉茶本来是"需要"层面不存在焦虑的品类。王老吉把它放进"吃火锅"场景——"怕上火喝王老吉"，硬生生在饮料里划出一个新需求。同样的手法：饭后一根绿箭（社交场景）、困了累供应东鹏特饮（开车场景）。<b>场景=需要的定时闹钟：把低频购买改造成高频唤醒。</b></div>
+<div class="ex"><span class="lb">案例</span><b>小酒的"情绪账户"</b>：某小瓶白酒把 20 元定位在"告别桌"上——加班到深夜、失恋、毕业散伙。酒是旧的，账户是新的：它绕开"宴请面子"的贵价竞争，开了一个叫"给自己的情绪仪式"的新心理账户。品类没有创新，账本创新了。</div>
+<div class="ex"><span class="lb">案例</span><b>瑜伽裤的三层人群分层</b>：同一条裤子，专业跑者要"高投入面料"（高卷入、中心路径说服）、都市白领要"通勤也能穿的仪式感"（情绪动机）、小白女生要"闺蜜都有的那件"（归属需要）。品牌用三条内容线分别打三层动机，客单价与场景互不干扰——<b>一个产品卖三层需要，是动机理论的直接应用。</b></div>
+<div class="sum"><span class="lb">本章要点</span>① 需要→欲望→需求，缺购买力只到欲望为止；② 马斯洛五层各自有对应品类与钩子，卖点要"翻译"到正确层次；③ 卷入度决定信息量与策略：高卷入说服、低卷入重复；④ 冲突动机是产品创新的金矿（0 糖、分期、订阅）；⑤ 场景是唤醒需要的闹钟。</div>
+<div class="ex"><span class="lb">自测</span><details class="sol"><summary>点击展开：你的产品是高卷入还是低卷入？怎么判断、策略差在哪？</summary><div>三个判据：单价占收入比重、出错风险、与自我形象相关度——三项都高则高卷入。高卷入：重信息（参数对比、评测、对比页）、长决策周期、信任建设优先；低卷入：重曝光（货架/信息流重复触达）、包装即广告、促销驱动试用、习惯性复购。常见错误：拿低卷入产品写长详情页（没人看），拿高卷入产品只投促销（说服不动）。</div></details></div>
+<h2 class="chapter" id="ch5">第五章 个性、自我与生活方式 <small>消费者买的，是"我是谁"的证明</small></h2>
+
+<h3 id="c5s1">5.1 个性特质与品牌人格</h3>
+<div class="def"><span class="lb">定义</span><b>个性（Personality）</b>是个体稳定的心理特征组合，决定其对外界的独特反应方式。营销常用<b>大五人格</b>（开放性、尽责性、外向性、宜人性、神经质）做人群分层。<b>品牌人格（Brand Personality）</b>：把品牌拟人化的特质组合（（如 Aaker 五维度）：真诚、刺激、胜任、教养、坚韧）。</div>
+<div class="thm"><span class="lb">原理</span><b>自我一致理论（Self-Congruity）</b>：消费者偏好与<b>自己人格（或理想人格）一致</b>的品牌。购买在某种程度上是人格匹配。所以先画"目标人群的人格画像"，再让品牌人格与之互补或同构——户外品牌选"坚韧"，母婴品牌选"真诚"，游戏品牌选"刺激"。</div>
+
+<h3 id="c5s2">5.2 自我概念与象征性消费</h3>
+<div class="def"><span class="lb">定义</span><b>自我概念（Self-Concept）</b>是个体对"我是谁"的信念总和，分<b>现实自我</b>（我实际是）与<b>理想自我</b>（我想成为）。<b>象征性消费</b>：产品作为符号，帮消费者表达或逼近理想自我。</div>
+<div class="ex"><span class="lb">案例</span>买跑鞋的人多数不跑步——买的不是运动功能，而是"我是自律的人"这个理想自我的一条腿。健身环、笔记本电脑贴纸、 挂在墙上的吉他，都是"理想自我道具"。营销写法：不写"鞋底回弹率"，写"下一次 5 公里，从这双开始"。</div>
+
+<h3 id="c5s3">5.3 生活方式：AIO 与 VALS2</h3>
+<div class="def"><span class="lb">定义</span><b>生活方式（Lifestyle）</b>是个体在活动（Activity）、兴趣（Interest）、观点（Opinion）上的组合，即 <b>AIO 框架</b>。<b>VALS2</b> 是经典分层模型，按"资源多少 × 心理动机"把消费者分八类：创新者、思考者、信仰者、成就者、奋斗者、体验者、制造者、生存者。</div>
+<table class="t-txt">
+<tr><th>VALS2 类型</th><th>动机/资源</th><th>消费特征</th><th>营销打法</th></tr>
+<tr><td>创新者/成就者</td><td>资源多</td><td>重品质与地位符号</td><td>品质+稀缺+服务</td></tr>
+<tr><td>奋斗者</td><td>资源中、想上行</td><td>在意他人评价，追潮流</td><td>明星/KOL、支付门槛（分期）</td></tr>
+<tr><td>体验者</td><td>资源中、求新鲜</td><td>追新、享乐、社交展示</td><td>新品节奏、颜值、UGC</td></tr>
+<tr><td>信仰者/生存者</td><td>资源少、求稳</td><td>认熟悉的品牌，价格敏感</td><td>大促、基础款、信任背书</td></tr>
+</table>
+
+<h3 id="c5s4">5.4 用人群画像统合个性与生活方式</h3>
+<p>实操模板（直接套用）：目标人群 = <b>人口统计</b>（年龄/城市/收入）+ <b>人格与理想自我</b>（TA 想成为谁）+ <b>AIO 生活方式</b>（日常做什么、聊什么、在意什么）+ <b>购买角色</b>（决策者/使用者/影响者）。四格齐了，才叫画像；只填第一格叫"标签"，不叫"人"。</p>
+<div class="ex"><span class="lb">案例</span><b>电动车车主的"极客人设"</b>：买某电动车的车主自组织做改装、晒能耗截图、剪"提车 vlog"——车是道具，"我是懂科技、懂生活的人"是剧本。品牌官方只做一件事：给剧本供物料（能耗海报生成器、车主社群、展览邀请）。<b>理想自我是用户自己演的，品牌负责发戏服。</b></div>
+<div class="ex"><span class="lb">案例</span><b>用 VALS2 反推定价带</b>：同一款保温杯，"成就者"买 399 的联名款送商务礼，"生存者"只买 39 元大容量款。前者要克制、耐磨、低调的叙事，后者要"一次买对、三年不坏"的叙事。用"资源×动机"分层后再定价，两档产品互不打架——这不是做两条产品线，是<b>用一套材料讲两套人格故事</b>。</div>
+<div class="sum"><span class="lb">本章要点</span>① 品牌人格要与人的人格匹配（自我一致理论）；② 象征性消费卖的是理想自我的道具；③ VALS2 给出"资源×动机"的八类分法，直接用于定价与渠道选择；④ 画像四格：人口统计、理想自我、AIO、购买角色。</div>
+
+<h2 class="chapter" id="ch6">第六章 态度与说服：改变想法的技术 <small>从"不感兴趣"到"下单"，中间隔着态度的改造</small></h2>
+
+<h3 id="c6s1">6.1 态度的 ABC 模型</h3>
+<div class="def"><span class="lb">定义</span><b>态度（Attitude）</b>是对对象的习得性评价倾向，由三成分构成（ABC）：<b>Affect 情感</b>（喜欢与否）、<b>Behavior 行为</b>（买不买）、<b>Cognition 认知</b>（知道什么、相信什么）。三种成分可以不一致：嘴上嫌弃（情感）但身体下单（行为）——"真香定律"。</div>
+<div class="thm"><span class="lb">原理</span><b>层级假说</b>决定说服顺序：高卷入走"认知→情感→行为"（先讲清楚再打广告）；低卷入走"行为→情感→认知"（先试用试吃，喜欢了再找理由）；体验型走"情感→行为→认知"（先心动再了解）。<b>劝一个人买贵的东西，先给他知识；劝一个人买便宜的东西，先给他体验。</b></div>
+
+<h3 id="c6s2">6.2 ELM 精细加工可能性模型</h3>
+<div class="def"><span class="lb">定义</span><b>ELM（Elaboration Likelihood Model）</b>：说服有两条路径——<b>中心路径</b>（认真处理论据，态度牢固难变）与<b>边缘路径</b>（凭外围线索：代言人、背景音乐、销量数字，态度易变）。走哪条路取决于<b>动机（重不重视）与能力（看得懂吗）</b>。</div>
+<div class="flow">
+<span class="fnode">动机高+能力高<small>→ 中心路径：摆论据、对比表、测评</small></span><span class="farr">‖</span>
+<span class="fnode">动机低或能力低<small>→ 边缘路径：明星、爆款标签、"10万+人在用"</small></span>
+</div>
+<p class="tip">💡 大白话：同一张详情页，要同时服务两种人——给较真的人看参数区（中心路径），给划着走的人看信任标签区（边缘路径）。只做一种，永远丢一半人。</p>
+
+<h3 id="c6s3">6.3 说服武库：信源、信息与恐惧诉求</h3>
+<table class="t-txt">
+<tr><th>要素</th><th>规律</th><th>应用</th></tr>
+<tr><td>信源可信度</td><td>专业性+可靠性；第三方>自己夸自己</td><td>检测报告、专家出镜、素人实测</td></tr>
+<tr><td>信源吸引力</td><td>相似性对低卷入有效，专业对高卷入有效</td><td>母婴选"宝妈"不说"明星"</td></tr>
+<tr><td>单双面信息</td><td>受过教育/已持反对态度者→双面更有说服力</td><td>"缺点是贵，但……"式文案</td></tr>
+<tr><td>恐惧诉求</td><td>中强度最有效；必须配"解决方案"否则引发回避</td><td>恐惧（牙黄被嫌弃）+解法（这支牙膏）</td></tr>
+<tr><td>重复</td><td>低卷入靠重复曝光；过度重复致"广告疲劳"</td><td>变着形式重复同一卖点</td></tr>
+</table>
+
+<h3 id="c6s4">6.4 认知失调与购后安抚</h3>
+<div class="def"><span class="lb">定义</span><b>认知失调（Cognitive Dissonance）</b>：决策后发现自己的选择有缺点时产生的心理不适。高价、多选一、可退可不退的品类最明显。消费者的自愈方式是"找理由"，聪明的品牌会<b>递上理由</b>。</div>
+<div class="ex"><span class="lb">案例</span>苹果包装的"开箱仪式"、特斯拉提车短信、酒店"感谢选择我们"的欢迎卡、快递里那张"相信你选得对"的小卡片——都是购后安抚：让买家在付出大额后立刻获得确认感，减少退货与差评。<b>下单不是营销的终点，是"售后说服"的起点。</b></div>
+<div class="ex"><span class="lb">案例</span><b>高端茶的"大师手作"信源</b>：懂茶的消费者天然怀疑广告（反宣传态度），品牌不喊"最好喝"，而是拍大师凌晨采茶、记录窑温误差、公示检测报告——用<b>过程透明</b>重建可信度。对高卷入人群，可信度=可验证的具体细节，形容词越少越可信。</div>
+<div class="ex"><span class="lb">案例</span><b>母婴产品敢写"缺点"的双面文案</b>："我方奶瓶贵，但不涨奶瓶综合征（中耳炎）风险相关话术"改成更真实的写法："这款奶瓶贵 40%，优点只有两个：防胀气结构（有专利号）、耐摔（实测视频）。如果只看价格，请选别家。"——先替对方说出反对意见，再给数据，比全篇夸自己更能赢得受过教育的高卷入父母。</div>
+<div class="sum"><span class="lb">本章要点</span>① 态度=情感+行为+认知，三者可分离；② 层级假说定说服顺序：高卷入先讲理，低卷入先给体验；③ ELM 双路径：论据给较真人，线索给划走人；④ 恐惧诉求必须配解法；⑤ 购后认知失调要主动安抚，它是复购与差评的分水岭。</div>
+<div class="ex"><span class="lb">自测</span><details class="sol"><summary>点击展开：新品上市，中心路径和边缘路径的素材各做哪些？</summary><div>中心路径素材：参数对比表、第三方检测/测评、使用教程、常见问题 FAQ；边缘路径素材：主图信任标签（销量、认证、代言）、开箱视频的氛围剪辑、评价区置顶的真实好评、"XX 万人的选择"社会证明。发布节奏：先边缘路径拉流量（划走的人多），详情页深处与追评体系做中心路径（到手的较真者）。</div></details></div>
+<h2 class="chapter" id="ch7">第七章 消费者决策五阶段 <small>全学科最核心的一条主流程</small></h2>
+
+<h3 id="c7s1">7.1 决策三类型与介入度矩阵</h3>
+<div class="def"><span class="lb">定义</span>按介入度与品牌间差异，购买决策分三型：<b>拓展型决策</b>（首次买贵重品，全面搜集信息）、<b>有限型决策</b>（买过的品类换牌子，少量比较）、<b>习惯型/名义型决策</b>（几乎不思考，拿惯用的就走）。营销策略必须先判断自己面对的是哪一型，再决定投入。</div>
+<div class="flow">
+<span class="fnode">高介入+品牌差异大<small>拓展型：复杂决策</small></span><span class="farr">→</span>
+<span class="fnode">高介入+差异小<small>如汽油、银行：先破除无差异（石油、银行：制造差异）</small></span><span class="farr">‖</span>
+<span class="fnode">低介入+差异大<small>饼干、饮料：求多样性</small></span><span class="farr">→</span>
+<span class="fnode">低介入+差异小<small>习惯型：盐、纸巾</small></span>
+</div>
+
+<h3 id="c7s2">7.2 五阶段全流程拆解</h3>
+<div class="flow">
+<span class="fnode">①问题识别<small>缺货/新需要/被唤起</small></span><span class="farr">→</span>
+<span class="fnode">②信息搜索<small>内部记忆+外部渠道</small></span><span class="farr">→</span>
+<span class="fnode">③方案评估<small>评估标准+权衡</small></span><span class="farr">→</span>
+<span class="fnode">④购买决策<small>地点/时机/支付</small></span><span class="farr">→</span>
+<span class="fnode">⑤购后行为<small>满意/抱怨/复购/口碑</small></span>
+</div>
+<table class="t-txt">
+<tr><th>阶段</th><th>消费者在干嘛</th><th>营销介入点</th></tr>
+<tr><td>问题识别</td><td>产生缺乏感或焦虑</td><td>场景广告、内容种草唤起需要</td></tr>
+<tr><td>信息搜索</td><td>翻记忆（内部）+搜评价/问人（外部）</td><td>SEO/SEM、评价体系、KOL 内容占位</td></tr>
+<tr><td>方案评估</td><td>形成候选集，按标准打分</td><td>进"考虑集"是前提；详情页对标竞品</td></tr>
+<tr><td>购买决策</td><td>可能被干扰或推迟</td><td>促销时机、库存与物流、分期降低门槛</td></tr>
+<tr><td>购后行为</td><td>评估预期 vs 实际</td><td>购后安抚、售后触达、评价引导</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>考虑集（Consideration Set）</b>是决策的生死线：消费者不会比较全世界的品牌，只会在脑中唤起的 3-5 个候选里挑。营销第一 KPI 不是转化率，是<b>"你的品牌在不在这个人的候选名单里"</b>。</div>
+
+<h3 id="c7s3">7.3 评估标准与权衡表</h3>
+<p>消费者按少数几条<b>评估标准（Evaluative Criteria）</b>打分。两条实操规律：① 标准分"<b>搜索属性</b>"（价格、尺寸，买前可知）与"<b>体验属性</b>"（口感、耐用，用后才知道）——体验属性高的品类要靠评测与口碑代偿；② 消费者不是加权算分的计算机，常用<b>启发式</b>：排除法（不要低于 4.7 分）、<b>补偿式 vs 非补偿式</b>（一项硬性不达标直接出局，比如必须 4A 级防晒）。</p>
+<div class="ex"><span class="lb">案例</span>详情页里做一张"我 vs 竞品"的权衡表，故意把竞品的强项也列上（诚实展示），再用自己的一项独特标准（如"含 2% 烟酰胺"）把比较拉回自己的主场——这叫<b>设立评估标准</b>：让消费者用你的尺子量所有人。</div>
+
+<h3 id="c7s4">7.4 购后行为：满意、抱怨与复购</h3>
+<div class="def"><span class="lb">定义</span><b>满意度 = 感知绩效 − 预期</b>。高于预期→满意→复购与口碑；低于预期→不满→抱怨、退货、负面口碑。<b>注意分子分母两头都能动</b>：提升绩效难，管理预期容易——过度承诺是差评的第一来源。</div>
+<div class="ex"><span class="lb">案例</span><b>买显卡的"排除法"时刻</b>：装机用户不逐项打分，而是先划掉"矿卡风险高"的品牌（非补偿式排除），再在剩余 3 个品牌里看价格与保修（补偿式权衡）。显卡品牌该做的不是把总分做最高，而是<b>确保自己不踩进任何一条"硬性排除线"</b>——供货渠道、保修口碑、二手残值，任何一项塌方就直接出局。</div>
+<div class="ex"><span class="lb">案例</span><b>家电旗舰店的"考虑集拦截"</b>：某中烟机品牌发现用户搜"油烟机怎么选"的量远大于搜品牌名的量，于是把内容重心从品牌页转向 30 篇选购攻略（含竞品客观评测），在"信息搜索"阶段完成拦截，把一个不知名品牌塞进用户的候选集。三个月后品牌词搜索量翻了 4 倍——<b>先被想到，才谈得上被选中。</b></div>
+<div class="sum"><span class="lb">本章要点</span>① 先判断决策类型，再配策略；② 五阶段各有介入点，别只盯"购买"那一刻；③ 考虑集是生死线，进不了候选名单一切白搭；④ 设立评估标准=用自己的尺子量对手；⑤ 满意=绩效−预期，两头都可管理。</div>
+<div class="ex"><span class="lb">自测</span><details class="sol"><summary>点击展开：新品冷启动，五阶段里最该砸资源的是哪一环？</summary><div>通常不是"购买"（那只是结果），而是<b>②信息搜索</b>——消费者搜品类词、搜"XX 推荐"时你不在场，就永远进不了考虑集。做法：评测/种草内容占位搜索场景词，评价体系先做到前 20 条高质量带图好评，再配少量促销完成④的临门一脚。</div></details></div>
+
+<h2 class="chapter" id="ch8">第八章 行为经济学：决策偏差与助推 <small>人不是理性人，是"可预测的非理性人"</small></h2>
+
+<h3 id="c8s1">8.1 理性人假设的崩塌</h3>
+<p>传统经济学假设人会算净现值、选最优。卡尼曼与特沃斯基的<b>前景理论（Prospect Theory）</b>证明：人按"参照点"评估得失，且对损失的痛感远大于同等收益的快感。这套理论拿了诺贝尔奖，也是现代定价与文案科学的基石。</p>
+<div class="f">价值感 ≈ Σ [ 得：√x 的凹增长 | 失：λ·(−x) 的陡峭损失，λ≈2~2.5 ]</div>
+
+<h3 id="c8s2">8.2 八大偏差：锚定、损失厌恶等</h3>
+<table class="t-txt">
+<tr><th>偏差</th><th>一句话机制</th><th>商业应用</th></tr>
+<tr><td>锚定效应</td><td>先看到的数字成为参照点</td><td>划线价、奢华店当"门面锚"、套餐里放高价"锚品"</td></tr>
+<tr><td>损失厌恶</td><td>失去的痛≈两倍获得的爽</td><td>"错过再等一年"、限时库存、免费试用 7 天（到期=失去）</td></tr>
+<tr><td>禀赋效应</td><td>拿在手里就高估</td><td>无理由退货反而降低退货率（先拥有）</td></tr>
+<tr><td>框架效应</td><td>同一事实换个说法感受全变</td><td>"90% 成活率" vs "10% 死亡率"；"含脂 5%" vs "95% 脱脂"</td></tr>
+<tr><td>沉没成本谬误</td><td>已投入的不甘心继续</td><td>会员体系积累的等级/里程让人不敢换品牌</td></tr>
+<tr><td>现状偏差</td><td>默认选项被大多数保留</td><td>默认勾选续费（注意合规）、"推荐配置"</td></tr>
+<tr><td>诱饵效应</td><td>引入不对称选项改变偏好</td><td>爆米花定价：小 3 / 大 7 / 特大 7.5 → 都买"特大"</td></tr>
+<tr><td>社会证明</td><td>拿不准时看别人</td><td>销量数字、"回购率 40%"、排队效应</td></tr>
+</table>
+
+<h3 id="c8s3">8.3 心理账户与价格感受</h3>
+<div class="def"><span class="lb">定义</span><b>心理账户（Mental Accounting）</b>：人把不同来源、不同用途的钱分放在不同"账户"里，各有各的松紧。工资里的 1000 元和年终奖里的 1000 元花法不同；"给孩子的教育"账户永远比"给自己"的松。</div>
+<div class="ex"><span class="lb">案例</span>价格感受三招：① <b>拆分 vs 打包</b>——好处要分开说（"立减 50 再送运费险"），成本要合并收（"包邮价"）；② <b>相对优惠</b>——2000 元商品降 300 没感觉，配一句"省下的一顿火锅钱"立刻有感；③ <b>支付摩擦</b>——刷卡、扫码、月付都在稀释付款痛感，订阅制把大额年费拆成"每天一杯咖啡钱"。</div>
+
+<h3 id="c8s4">8.4 Nudge 助推与选择架构</h3>
+<div class="def"><span class="lb">定义</span><b>助推（Nudge）</b>：不禁止任何选项、不显著改变经济激励的前提下，通过调整<b>选择架构</b>改变人的行为。核心工具：<b>默认选项</b>、<b>顺序与呈现</b>、<b>简化与突出</b>、<b>提醒与承诺机制</b>。</div>
+<div class="ex"><span class="lb">案例</span><b>9.9 元咖啡的"锚点重置"</b>：当头部连锁把美式打到 9.9 元并长期供应，全行业的参照点被重置——你原来的 29 元锚定失效了。应对不是跟降（毛利崩盘），而是<b>换参照系</b>：讲"每杯豆子的产地成本""一杯=半杯奶茶钱的健康度"，把比较对象从"别家美式"换成"别的下午茶选项"。锚定被别人设置时，正确动作是换尺子而不是跟着量。</div>
+<div class="ex"><span class="lb">案例</span><b>会员费为什么"看起来亏"</b>：某仓储会员超市把利润主要来源设计成会员费而非商品差价，商品以近成本价出售。会员年年续费的理由正是第 8 章三件套：付过 299 的<b>沉没成本</b>让人"得多买才回本"（行为投资），低价商品对比大卖场的差价是天天发生的"损失回避"证据，会员身份本身成了<b>现状偏差</b>的默认选项。续费率 90%+ 不是服务好那么简单，是选择架构设计得好。</div>
+<div class="sum"><span class="lb">本章要点</span>① 人按参照点评估得失，损失感约两倍于收益；② 八大偏差里，锚定、损失厌恶、诱饵、社会证明是运营最常用的四件套；③ 心理账户决定"同样的钱不同的松紧"，定价要选对账户；④ 助推不改变选项、只改变架构，默认选项的力量最大。<b>合规红线：默认续费、虚构原价、虚假销量属于欺骗性设计，禁止使用。</b></div>
+<div class="ex"><span class="lb">自测</span><details class="sol"><summary>点击展开：想推中间档套餐，怎么用诱饵效应设计价格表？</summary><div>三档结构：低档（功能少、价低，当参照）、中档（主推）、高档（贵很多、只多一点点功能的"锚/诱饵"）。高档的存在让中档显得"只贵 20 元就多这么多功能"，性价比感受被拉高。要点：高档必须真实可买，且与中档差异设计成"小增量大价差"。</div></details></div>
+<h2 class="chapter" id="ch9">第九章 群体与社会影响 <small>人买什么，先看"别人买什么"</small></h2>
+
+<h3 id="c9s1">9.1 参照群体与影响三机制</h3>
+<div class="def"><span class="lb">定义</span><b>参照群体（Reference Group）</b>：个体用来对照、比较并影响其态度与行为的群体。分<b>会员型</b>（自己在其中：同事、班级）、<b>向往型</b>（想加入：明星、精英玩家圈）、<b>规避型</b>（不想像他们：老一辈、外行）。</div>
+<div class="thm"><span class="lb">原理</span>参照群体通过三条机制影响消费：① <b>信息性影响</b>——提供信息（群友说这耳机好）；② <b>规范性影响</b>——怕被惩罚而跟随（同事都用苹果，你敢用小众吗）；③ <b>价值表达性影响</b>——通过购买表达"我属于谁"（穿球队球衣）。<b>公有消费品（别人看得见）受群体影响大，私有消费品（家里用的）受个人偏好影响大</b>——这决定广告打"身份"还是打"功能"。</div>
+
+<h3 id="c9s2">9.2 意见领袖、KOL 与口碑传播</h3>
+<div class="def"><span class="lb">定义</span><b>意见领袖（Opinion Leader）</b>：在特定品类上有信息优势且被同伴信任的人。传播学<b>两级流动理论</b>：信息常"媒体→意见领袖→大众"，而非直达。KOL（关键意见领袖）与 KOC（关键意见消费者）是其商业化形态。</div>
+<table class="t-txt">
+<tr><th>角色</th><th>特点</th><th>投放建议</th></tr>
+<tr><td>头部 KOL</td><td>声量大、信任成本高</td><td>打认知、造势，不指望直接转化</td></tr>
+<tr><td>垂类 KOL</td><td>专业、粉丝精准</td><td>打说服，给足对比素材</td></tr>
+<tr><td>KOC/素人</td><td>真实、便宜、批量</td><td>打社会证明，铺"身边人都在用"感</td></tr>
+<tr><td>差评反 KOＣ</td><td>负面口碑扩散更快</td><td>舆情监控+48小时响应机制</td></tr>
+</table>
+<p class="tip">💡 大白话：口碑是唯一"免费且最贵"的媒介——免费在投放，贵在产品必须真的行。产品不行时买口碑，等于给差评加流量。</p>
+
+<h3 id="c9s3">9.3 从众、规范与稀缺信号</h3>
+<div class="thm"><span class="lb">原理</span>阿希实验证明：面对群体一致的错误答案，约 1/3 的人会跟着说错。<b>从众</b>不是愚蠢，是低信息环境下的理性。营销利用：榜单、"已售 10 万+"、"大家都在看"；反向利用："限量 100""非主流人群专属"——<b>稀缺和不从众本身也是卖点</b>（独特性需求理论）。</div>
+
+<h3 id="c9s4">9.4 家庭生命周期与决策角色</h3>
+<p>购买决策中一人常分饰多角：<b>发起者—影响者—决策者—购买者—使用者</b>。儿童食品：使用者是娃，决策者常是妈，影响者可能是育儿博主；懂角色的 marketers 不对使用者喊话。家庭生命周期阶段（单身→新婚→满巢→空巢→鳏寡）预测品类需求：满巢期母婴家电，空巢期旅行保健。</p>
+<div class="ex"><span class="lb">案例</span><b>美妆新品牌的"KOC 铺量"打法</b>：初创美妆买不起头部代言人，改用"1 篇头部测评 + 20 篇垂类对比 + 500 篇素人真实笔记"的金字塔结构，把搜索页和种草页铺满"身边的普通人都在用"的信号。原理上这是把第 9.2 节的两级传播做成了<b>规模化采购</b>：信任感不在名人嘴里，在"和我不一样的人也买了"里。</div>
+<div class="ex"><span class="lb">案例</span><b>一辆车打开五个钱包</b>：家庭购车里，孩子是发起者（要空间大），岳母是影响者（安全口碑），妻子是决策者（预算与配置），丈夫是购买者（办手续），全家是使用者。品牌把试驾邀请发给"决策者+影响者"组合、把儿童安全测试拍成内容、把首付方案讲给购买者——<b>对使用者喊话的广告花的是决策者的钱</b>，这是家庭营销最常犯的错。</div>
+<div class="sum"><span class="lb">本章要点</span>① 三种参照群体、三条影响机制；看得见的产品打身份，看不见的打功能；② 两级传播：KOL 打认知、垂类打说服、KOC 打证明；③ 从众与稀缺是同一枚硬币的两面；④ 五种购买角色分清，钱花在决策者眼前。</div>
+
+<h2 class="chapter" id="ch10">第十章 文化、亚文化与社会阶层 <small>最深的那层水：你以为的"个人喜好"，多半是文化预设</small></h2>
+
+<h3 id="c10s1">10.1 文化价值观与消费仪式</h3>
+<div class="def"><span class="lb">定义</span><b>文化</b>是一个群体共享的价值观念、习俗与物质产物的总和，是影响消费的<b>最外层、最隐形</b>的因素。<b>消费仪式</b>：围绕消费品的固定化行为序列（下午茶、年夜饭、双十一零点抢购）——仪式让产品从"物"升格为"意义载体"。</div>
+<div class="ex"><span class="lb">案例</span>钻石从"硬石头"变成"爱情的必需品"，是戴比尔斯用"钻石恒久远"把产品绑进婚姻仪式的文化工程。中国的"平替"文化、"不焦虑"叙事、乡村振兴题材的爆火，都是文化价值观在给品类重新定价。</div>
+
+<h3 id="c10s2">10.2 亚文化与圈层营销</h3>
+<div class="def"><span class="lb">定义</span><b>亚文化</b>：大文化下因地域、年龄、宗教、兴趣等形成的子群体文化（国潮、二次元、露营、汉服、电竞）。亚文化成员的消费有强烈的<b>圈内符号</b>（黑话、装备、入门成本）。</div>
+<p class="tip">💡 圈层营销三原则：① <b>先做圈内人</b>——用黑话 说错一句就出圈成事故；② <b>尊重圈内规范</b>——恰饭方式要合乎圈子惯例；③ <b>让圈内人有利可图</b>——给社交货币（晒单素材、限定款），而不是只给折扣。</p>
+
+<h3 id="c10s3">10.3 社会阶层与符号消费</h3>
+<div class="def"><span class="lb">定义</span><b>社会阶层</b>：按职业、教育、收入、声望划分的同质性群体。阶层影响消费的三个维度：品类选择（住房、教育、休闲）、信息渠道（媒介偏好）、审美语言（符号与风格）。<b>凡勃仑效应</b>：部分奢侈品价格越高需求越大——因为价格本身就是身份信号（炫耀性消费）。</div>
+<p class="tip">⚠ 注意：阶层不是收入线。高收入的"新钱"与"旧钱"审美可以完全不同；下沉市场也自有分层。<b>把阶层当"文化人群"看，比当"收入档位"看更准。</b></p>
+
+<h3 id="c10s4">10.4 跨文化与本土化</h3>
+<div class="thm"><span class="lb">原理</span><b>霍夫斯泰德文化维度</b>可用于预判市场差异：个人主义 vs 集体主义（美国强调"做自己"，东亚强调"为了家人"）、不确定性规避（高规避市场吃"认证/保险"话术）、长期导向（储蓄与耐用性诉求）。本土化 ≠ 翻译：<b>颜色、数字、手势、幽默都可能踩雷</b>，需本地团队复核。</div>
+<div class="ex"><span class="lb">案例</span><b>平价奶茶的"自来水"亚文化</b>：一家平价连锁的洗脑主题曲先在 B 站被鬼畜二创、再被大学生当成"土到极致就是潮"的社交货币翻唱——品牌当年只花了极低的制作成本，<b>圈内人主动接过了传播权</b>。亚文化营销的正确姿势不是"买通圈子"，是"留一个可以被圈内人玩坏的钩子"，然后忍住不介入。</div>
+<div class="ex"><span class="lb">案例</span><b>老字号的"国潮翻译"</b>：某百年药企推出草本气泡水、香囊文创与联名彩妆，把"苦、老、仪式感"翻译成"酷、好玩、可晒图"——核心文化资产（药草信任状）不变，符号外壳全部重做。跨代际/跨圈层做文化翻译时，要动的是表达，绝不能动的是信任状：<b>信任状一旦市场化过度，老客户与新客户同时流失。</b></div>
+<div class="sum"><span class="lb">本章要点</span>① 文化是最外层的隐形手，仪式是升格产品的文化杠杆；② 亚文化营销先当圈内人，再谈卖货；③ 凡勃仑效应说明价格本身可以是价值；④ 跨文化营销先查维度、再避符号雷区。</div>
+<div class="ex"><span class="lb">自测</span><details class="sol"><summary>点击展开：为什么同一款产品，城里卖"颜值"，下沉市场卖"实惠"还都能成？</summary><div>因为审美与价值观是分层的（阶层与文化资本差异），但"值得感"是普适的。同一产品在不同圈层激活的心理账户与符号意义不同：都市青年买的可能是"生活方式入场券"，小镇家庭买的是"耐用可靠不花冤枉钱"。策略上：产品核心一致，<b>符号外壳与证据链按人群重做</b>——这正是"同品不同市"的操盘逻辑。</div></details></div>
+<h2 class="chapter" id="ch11">第十一章 数字时代的消费者行为 <small>决策链路被拆碎、重组，但人性没变</small></h2>
+
+<h3 id="c11s1">11.1 消费者旅程与触点矩阵</h3>
+<div class="def"><span class="lb">定义</span><b>消费者旅程（Customer Journey）</b>：数字时代把经典五阶段拆到多个平台与时间点上——刷短视频被种草（问题识别）、搜测评（信息搜索）、进直播间下单（购买）、社群晒单（购后）。<b>触点（Touchpoint）</b>是旅程中每个接触瞬间。旅程越长越碎，<b>归因越难，内容占位越重要</b>。</div>
+<div class="flow">
+<span class="fnode">触达<small>短视频/信息流/搜索</small></span><span class="farr">→</span>
+<span class="fnode">种草<small>测评/口碑/直播间</small></span><span class="farr">→</span>
+<span class="fnode">转化<small>店铺/详情/客服</small></span><span class="farr">→</span>
+<span class="fnode">留存<small>私域/会员/复购</small></span><span class="farr">→</span>
+<span class="fnode">扩散<small>晒单/推荐/UGC</small></span>
+</div>
+
+<h3 id="c11s2">11.2 算法、推荐与注意力争夺</h3>
+<div class="thm"><span class="lb">原理</span>推荐算法改变了"看见"的方式：货架逻辑（人找货）变成内容逻辑（货找人）。算法的核心指标是<b>完播、互动、转粉</b>——本质是在测量你的内容能否抓住知觉与注意（第二章的数字版）。实操含义：① 前三秒钩子=绝对阈限的争夺；② 完成记忆任务（品牌名+品类词绑定）才算有效曝光；③ 纯促销内容在算法里天然吃亏，<b>内容先提供价值（有用/有趣），交易信息后置</b>。</div>
+<p class="tip">💡 大白话：算法不认识"好产品"，只认识"好内容"。数字时代的营销，是先做一个值得看的媒体，再顺便卖货。</p>
+
+<h3 id="c11s3">11.3 行为设计：Fogg 模型与 Hook 上瘾</h3>
+<div class="def"><span class="lb">定义</span><b>Fogg 行为模型</b>：行为发生 = 动机（Motivation）× 能力（Ability）× 提示（Prompt），三者缺一不可。设计转化时：动机不足就加钩子，能力不足就简化流程，提示缺失就加提醒。<b>Hook 上瘾模型</b>：触发 → 行动 → 多变的奖励 → 投入，四步循环，用于设计 App 与私域的留存闭环。</div>
+<table class="t-txt">
+<tr><th>环节</th><th>用户心理</th><th>设计要点</th></tr>
+<tr><td>触发</td><td>注意到你</td><td>推送时机贴场景，标题抢注意</td></tr>
+<tr><td>行动</td><td>最低成本完成</td><td>一键下单、减字段、免注册</td></tr>
+<tr><td>多变奖励</td><td>不可预期的爽感</td><td>随机红包、新内容、社交点赞（呼应第三章变动比例强化）</td></tr>
+<tr><td>投入</td><td>沉没成本+数据资产</td><td>填资料、攒等级、建收藏夹——投入让下次回来更容易</td></tr>
+</table>
+<p class="tip">⚠ 伦理边界：行为设计可用于"帮用户轻松完成本来想要的事"（好的助推），也可滑向成瘾诱导。静默扣费、故意隐藏取消入口是违规设计，不能用。</p>
+
+<h3 id="c11s4">11.4 评价体系、信任与私域</h3>
+<p>数字时代的信任从"品牌背书"转向"<b>陌生人背书</b>"：评价、买家秀、问答区、追评。运营上：<b>① 前 20 条评价决定转化</b>（长尾产品的冷启动期）；② 差评的回复质量被未来买家阅读，回复即内容；③ 问答区（"有人知道吗"）是决策前的最后关口，要主动布置内容。私域（社群、企业微信）的本质：把一次性流量变成可反复触达的"自有媒介"，用 Hook 模型维持关系温度，最终降低重复获客成本。</p>
+<div class="ex"><span class="lb">案例</span><b>直播间的"内容外壳"</b>：某农产品直播间不喊"上链接"，先做"助农探访+厨艺教学"的内容，主播用 40 分钟讲一颗橙子的产地故事，峰值在线反而更高、转化更好。算法给的是"停留与互动"，内容先喂饱算法，交易后置完成——<b>把直播间当媒体经营，货是节目的彩蛋。</b></div>
+<div class="ex"><span class="lb">案例</span><b>咖啡品牌的私域"温度管理"</b>：某咖啡连锁的企业微信社群不发硬广，每天固定时点发"今日天气+一句提醒+一张领券图"（触发），每周三做 9.9 元尝新（多变奖励），会员等级与勋章墙（投入）层层递进。同样的优惠券，短信发送几乎无人领取、社群里核销率高出数倍——差别不在券，在<b>触发的时机与关系的温度</b>。</div>
+<div class="sum"><span class="lb">本章要点</span>① 旅程碎片化，内容占位与归因比单点转化更重要；② 算法测量的是知觉与注意的数字代理指标；③ Fogg：行为=动机×能力×提示，转化漏斗逐层对症下药；④ Hook 四步造留存，投入环节制造回访理由；⑤ 评价体系是数字时代的第一信任基建。</div>
+
+<h2 class="chapter" id="ch12">第十二章 消费者研究方法 <small>先别猜，去测：洞察的产出方式</small></h2>
+
+<h3 id="c12s1">12.1 定性方法：深访、焦点小组、观察</h3>
+<div class="def"><span class="lb">定义</span>定性方法回答"为什么"：<b>深度访谈</b>（1对1，挖动机与故事，30-60 分钟）、<b>焦点小组</b>（6-8 人同题讨论，看群体互动激发的观念）、<b>观察法/伴随日志</b>（看真实使用现场，言行差距最大的地方）。定性产出<b>假设与洞察</b>，不产出百分比。</div>
+<div class="ex"><span class="lb">案例</span>问卷问"你会为环保多付 10 元吗"，80% 说会；实际购买率不足 10%——<b>言行差距（say-do gap）</b>是消费研究第一大坑。解法：问过去的具体行为（"上一次为环保多花钱是什么时候买的什么"），不问未来的假设意愿。</div>
+
+<h3 id="c12s2">12.2 定量方法：问卷与抽样</h3>
+<div class="thm"><span class="lb">原理</span>定量回答"有多少"。问卷设计四戒：① 一题一问（别问"你喜欢且会买吗"）；② 避免引导（"像大多数人一样……"）；③ 量表统一（李克特 5 级为主）；④ 先小样本预调研再放量。抽样比样本量更重要：<b>300 个对的随机样本 &gt; 3000 个错的便利样本</b>（比如只在自己粉丝群发问卷）。</div>
+
+<h3 id="c12s3">12.3 行为数据：埋点、漏斗与留存</h3>
+<table class="t-txt">
+<tr><th>工具</th><th>回答什么</th><th>常用指标</th></tr>
+<tr><td>埋点/事件分析</td><td>用户具体做了什么</td><td>点击率、加购率、跳失</td></tr>
+<tr><td>漏斗分析</td><td>哪一步流失最多</td><td>浏览→加购→下单→支付 各级转化</td></tr>
+<tr><td>留存分析</td><td>用了还回来吗</td><td>次留、7留、30留、复购率</td></tr>
+<tr><td>同群组（Cohort）</td><td>不同批次用户质量差异</td><td>按首购月份/渠道分组的 LTV 曲线</td></tr>
+<tr><td>RFM 分层</td><td>谁最值得运营</td><td>最近一次消费 R、频次 F、金额 M</td></tr>
+</table>
+<p class="tip">💡 大白话：态度数据（问卷）说"他怎么说"，行为数据（埋点）说"他怎么做"。两者打架时，先信行为，再用态度解释行为。</p>
+
+<h3 id="c12s4">12.4 A/B 测试与实验思维</h3>
+<div class="def"><span class="lb">定义</span><b>A/B 测试</b>：把流量随机分成两组，各看一个版本，用统计显著性判断优劣。四个纪律：① <b>一次只变一个变量</b>；② 样本量要预先估算，别开跑两小时就下结论；③ 别用多重比较"偷"显著性（测 20 个指标总有一个"显著"）；④ 显著≠重要——0.1% 的提升可能没有商业意义。</div>
+<div class="ex"><span class="lb">案例</span><b>"新可乐"式失败：口味测试问错了什么</b>：当年某可乐巨头的两万人盲测显示新配方大胜，上市却被全美消费者抗议，最终撤回。盲测只测了"味觉偏好"，没测"这罐糖水承载的身份与记忆"——问法的边界就是结论的边界。<b>做研究前先问：我这个方法，测的到底是不是我真正想测的变量？</b></div>
+<div class="ex"><span class="lb">案例</span><b>主图 A/B 的"反直觉"结果</b>：某厨房用品店铺测试主图：A 版精修白底产品图，B 版"油污厨房实拍+使用中场景"。直觉说 A 点击更高，实测 B 高出 27%——因为目标人群的痛点是"收拾厨房烦"，实拍场景完成了"这懂我"的相关性唤醒（第 2 章注意杠杆）。教训：<b>测试的意义就是允许自己被反直觉打脸，前提是样本量和周期给足。</b></div>
+<div class="sum"><span class="lb">本章要点</span>① 定性出洞察，定量出规模，行为数据出真相；② 言行差距是研究第一大坑，问过去不问未来；③ 抽样质量大于样本量；④ RFM+留存+漏斗是运营者的日常三件套；⑤ A/B 测试讲纪律，别跑成抽卡。</div>
+<div class="ex"><span class="lb">自测</span><details class="sol"><summary>点击展开：老板说"做个调研看看用户喜不喜欢"，你第一步做什么？</summary><div>先反问三件事把需求钉死：① 要做的<b>决策</b>是什么（换包装？涨价？）——没有决策的调研是浪费；② 这个决策缺的是"为什么"还是"有多少"（定定性还是定量）；③ 结论将由谁在什么场景下使用。然后先看现有行为数据（往往免费且最快），不够再做定性访谈，最后才考虑定量问卷。</div></details></div>
+<h2 class="chapter" id="ch13">第十三章 操盘：从洞察到增长 <small>把前面十二章的理论，反向设计成生意</small></h2>
+
+<h3 id="c13s1">13.1 STP：定位是所有操盘的起点</h3>
+<div class="def"><span class="lb">定义</span><b>S 分市场（Segmentation）→ T 选目标（Targeting）→ P 定位（Positioning）</b>。分市场用第 5、10 章的人群与生活方式变量；选目标看市场大小、竞争强度与自身匹配度；定位=在目标人群心智中占有一个差异化词（呼应考虑集与联想网络）。</div>
+<div class="f">定位句式：对于 [目标人群] 来说，[品牌] 是 [品类] 中 [差异化价值] 的那一个，因为 [信任状/理由]。</div>
+<div class="ex"><span class="lb">案例</span>"对于经常加班的都市女性，我们是方便健康餐中 10 分钟出餐还不将就的那一个，因为 0 油配方+米其林主厨把关。"——人群（加班都市女性）、品类（方便健康餐）、差异（快且不将就）、信任状（0 油+主厨）四要素齐活，详情页、投流素材、直播间话术都从这句话拆出来，<b>定位一句话，物料一整年</b>。</div>
+
+<h3 id="c13s2">13.2 定价心理学实操</h3>
+<table class="t-txt">
+<tr><th>技术</th><th>机制</th><th>用法</th></tr>
+<tr><td>尾数定价 9.9</td><td>左位数效应，知觉降档</td><td>日常品、流量品；高端品反而用整数（9999 显专业不显便宜）</td></tr><tr><td>锚定价</td><td>先见贵再见便宜</td><td>划线价、店庆高价套装、竞品对照</td></tr><tr><td>诱饵档</td><td>不对称选项拉性价比</td><td>三档结构（见第 8 章自测）</td></tr><tr><td>捆绑定价</td><td>合并支付稀释痛感</td><td>套装、年费订阅、"全家桶"</td></tr><tr><td>分期/日均化</td><td>把大额拆进心理账户</td><td>"每天 3 元"话术，月付替代年付</td></tr><tr><td>免费试用</td><td>禀赋效应+损失厌恶</td><td>7 天退全款、先用后付</td></tr>
+</table>
+<p class="tip">💡 提价与降价的 JND 应用：想涨价，一次涨 3%-5% 或涨在低敏感 SKU 上；想搞大促销，就一步到位越过知觉阈限，"小促无人知，大促才有声"。</p>
+
+<h3 id="c13s3">13.3 促销、页面与转化设计</h3>
+<p>详情页的经典结构（每一段对应一个理论）：<b>首屏</b>抢注意与自我一致（第 2、5 章）→ <b>信任区</b>中心路径论据+边缘路径标签（第 6 章）→ <b>对比区</b>设立评估标准（第 7 章）→ <b>促销区</b>损失厌恶+诱饵（第 8 章）→ <b>下单区</b>降能力门槛（Fogg，第 11 章）→ <b>评价区</b>社会证明（第 9 章）。促销节奏遵循操作性条件反射：固定大促建立预期（双 11 心智），穿插随机奖励（会员日闪降）保持新鲜（第 3 章）。</p>
+
+<h3 id="c13s4">13.4 复购体系：会员、CRM 与 LTV</h3>
+<div class="def"><span class="lb">定义</span><b>LTV（生命周期价值）</b>：一个客户在整个关系周期里贡献的毛利总和。粗算：LTV ≈ 客单价 × 年购买次数 × 年限 × 毛利率。CAC（获客成本）必须显著低于 LTV，健康线常取 LTV ≥ 3×CAC。</div>
+<div class="thm"><span class="lb">原理</span>复购体系三层：① <b>产品复购</b>（消耗品设计：套装、订阅、自动补货）；② <b>关系复购</b>（会员等级、积分、沉没成本资产，第 8 章现状偏差）；③ <b>习惯复购</b>（场景绑定+提醒，第 4 章场景唤醒）。CRM 按 RFM 分层运营：高价值客做专属权益，沉睡客做唤醒（变动比例强化），新客做首购转化后的第二次购买引导——<b>第二次购买率是生意的隐形生死线</b>。</div>
+<div class="ex"><span class="lb">案例</span><b>精品速溶的定位四要素拆解</b>：某精品速溶品牌——对"想喝好咖啡又没设备的年轻人"，是"速溶里最接近手冲的那一杯"，因为"冻干锁香+精品豆定制"。人群、品类、差异、信任状各就各位，随后的详情页（手冲对比视频=中心路径）、价格带（月订阅=心理账户拆分）、复购（空盒提醒=场景唤醒）全部从这一句话里长出来。<b>定位句是压缩包，解压后是整套操盘方案。</b></div>
+<div class="ex"><span class="lb">案例</span><b>会员制的"第二次购买"扳机</b>：某宠物食品店在首单后第 10 天（估算吃完前 3 天）推送一份"换粮过渡指南"+小额优惠券，把"第二次购买率"从 12% 拉到 23%。它没有做任何大促，只是在对的时间给了对的理由——<b>复购体系的第一块拼图不是会员制度，是第二次购买的那次触达。</b></div>
+<div class="sum"><span class="lb">本章要点</span>① STP 定位句四要素：人群、品类、差异、信任状；② 定价技术全部能在第 8 章找到原理，正着用是定价，反着防坑是合规；③ 详情页六区结构=全书理论的一页总装；④ LTV≥3×CAC 是增长的健康线；⑤ 复购三层：产品、关系、习惯；盯住"第二次购买率"。</div>
+
+<h2 class="chapter" id="ch14">第十四章 操盘：案例、工具与 90 天路线 <small>从"学过"到"会用"的最后一公里</small></h2>
+
+<h3 id="c14s1">14.1 完整案例：一款新品从 0 到 1</h3>
+<p>背景：某新品即溶咖啡进电商市场。用全书知识走一遍：</p>
+<table class="t-txt">
+<tr><th>阶段</th><th>动作</th><th>理论出处</th></tr>
+<tr><td>洞察</td><td>深访 12 个白领+问卷 500 份，发现"办公室速溶=难喝"的心智与"没时间手冲"的冲突</td><td>第 12 章；第 4 章趋避冲突</td></tr>
+<tr><td>定位</td><td>"对赶时间的咖啡控，是速溶里最接近手冲的那一杯，因为冻干锁香技术"</td><td>第 13 章 STP</td></tr>
+<tr><td>信任</td><td>第三方检测+百位 KOC 实测笔记占位搜索</td><td>第 6 章双路径；第 9 章两级传播</td></tr>
+<tr><td>转化</td><td>详情页六区结构；三档价格（单盒/七连包/月订阅，订阅为诱饵转化的主推）</td><td>第 13 章；第 8 章诱饵与心理账户</td></tr>
+<tr><td>复购</td><td>喝完即空盒的"补货仪式"+第 21 天推送提醒+会员积分换限定杯</td><td>第 4 章场景唤醒；第 3 章强化；第 11 章 Hook</td></tr>
+<tr><td>验证</td><td>主图 A/B（场景图 vs 产品图），以加购率为北极星，7 天周期 2 组各 5 万曝光</td><td>第 12 章实验纪律</td></tr>
+</table>
+
+<h3 id="c14s2">14.2 工具箱与指标看板</h3>
+<div class="flow">
+<span class="fnode">认知层<small>曝光/完播/搜索指数</small></span><span class="farr">→</span>
+<span class="fnode">转化层<small>点击率/加购率/支付转化</small></span><span class="farr">→</span>
+<span class="fnode">留存层<small>复购率/次留30留</small></span><span class="farr">→</span>
+<span class="fnode">价值层<small>LTV/CAC/NPS</small></span>
+</div>
+<p>常用工具族：问卷（腾讯问卷/问卷星）、行为分析（埋点平台/生意参谋）、A/B（平台内测工具）、舆情与口碑（评论区+问答区监控）、RFM 与分群（表格即可起步）。<b>工具不重要，指标口径与看板纪律重要</b>：每周固定时间看同一组数，趋势大于单点。</p>
+
+<h3 id="c14s3">14.3 90 天从入门到操盘路线图</h3>
+<table class="t-txt">
+<tr><th>阶段</th><th>目标</th><th>动作</th></tr>
+<tr><td>第 1-30 天<br>打地基</td><td>吃透"黑箱"理论</td><td>精读第 1-8 章；每周用"知觉/记忆/动机/态度"框架拆解 3 个你遇到的真实购买（记入笔记）</td></tr>
+<tr><td>第 31-60 天<br>接环境</td><td>看懂人群与文化</td><td>精读第 9-12 章；选一个品牌完整复盘它的旅程与触点；用第 12 章方法做一次 20 人小访谈</td></tr>
+<tr><td>第 61-90 天<br>上手操盘</td><td>产出你的第一套方案</td><td>精读第 13-14 章；为一个真实产品（自己的或朋友的）写定位句+定价方案+详情页六区结构，并做一次小预算 A/B，跑出第一组数据</td></tr>
+</table>
+
+<h3 id="c14s4">14.4 常见坑与纠错清单</h3>
+<p>全书十二条高频错误，逐条自查：</p>
+<p class="tip">① 把卖点当买点（说参数不说场景利益）；② 只盯转化率，不管考虑集进没进；③ 详情页只有边缘线索没有论据（或反之）；④ 用问卷"未来意愿"当真实需求；⑤ 便利样本当全量结论（粉丝群调研）；⑥ A/B 没跑够样本就喊单；⑦ 过度承诺拉高预期，差评率暴涨；⑧ 涨价想"悄悄涨"却越过 JND；⑨ 默认勾选、虚构原价等欺骗性设计（违规且伤品牌）；⑩ 促销只做固定折扣，没有随机奖励，用户等大促不日常买；⑪ 私域只发广告，没有 Hook 的多变奖励，沦为静默群；⑫ 把 LTV/CAC 挂嘴边却从不分层运营（新人、活跃、沉睡一锅端）。</p>
+<div class="ex"><span class="lb">案例</span><b>一次失败复盘：网红餐具的 90 天</b>：某新锐餐具品牌重投达人种草、首月冲到品类前十，随后三个月自然衰减直至清仓。复盘发现：详情页只有氛围没有论据（中心路径素材缺失）、复购几乎为零（餐具低频却没做场景扩展——"一顿一换"的搭配装）、大促前涨价再划线被平台判为虚假促销。<b>三层漏损叠加：说服层、留存层、合规层——每一层单看都不致命，叠起来就是生死。</b></div>
+<div class="ex"><span class="lb">案例</span><b>把教科书"用"一遍：超市改货架的实验</b>：某社区超市按本书框架做了一次改造：把儿童零食从 1.4 米（成人视线）降到 0.9 米（儿童视线，注意与相关），把 "健康零食" 组合装放在收银动线（决策末段的低卷入时刻），用三周 A/B 对比。改造区销售提升 18%——<b>理论不神秘，神秘的是很多人经营十年从没把货架当"选择架构"看过。</b></div>
+<div class="ex"><span class="lb">毕业自测</span><details class="sol"><summary>点击展开：终极题——用 10 个理论名词，分析你最近一次超过 500 元的消费。</summary><div>示例框架（买一台 800 元的人体工学椅）：刷到测评视频唤起久坐腰痛的<b>需要</b>（问题识别/场景唤醒）→ 参考了 3 篇<b>垂类 KOL</b> 评测与同事款（信息搜索/参照群体）→ 在 2 个品牌间用"腰托可调"作为硬标准淘汰一家（评估标准/非补偿式）→ 划线价锚定+尾数 799 下单（锚定/左位数效应）→ 收货开箱体验（操作性强化的仪式）→ 三个月后推荐给同事（满意度→口碑）。能完整走通这条链，本书就毕业了。</div></details></div>
+<h2 class="chapter" id="appA">附录A 术语中英对照表 <small>读外文资料、听课时对得上号</small></h2>
+<table class="t-txt">
+<tr><th>中文</th><th>英文</th><th>中文</th><th>英文</th></tr>
+<tr><td>消费行为学</td><td>Consumer Behavior</td><td>知觉</td><td>Perception</td></tr>
+<tr><td>差别阈限</td><td>Just Noticeable Difference (JND)</td><td>卷入度</td><td>Involvement</td></tr>
+<tr><td>经典/操作性条件反射</td><td>Classical / Operant Conditioning</td><td>联想网络</td><td>Associative Network</td></tr>
+<tr><td>品牌资产</td><td>Brand Equity</td><td>自我概念</td><td>Self-Concept</td></tr>
+<tr><td>态度</td><td>Attitude (ABC Model)</td><td>精细加工可能性模型</td><td>Elaboration Likelihood Model (ELM)</td></tr>
+<tr><td>认知失调</td><td>Cognitive Dissonance</td><td>考虑集</td><td>Consideration Set</td></tr>
+<tr><td>前景理论</td><td>Prospect Theory</td><td>损失厌恶</td><td>Loss Aversion</td></tr>
+<tr><td>锚定效应</td><td>Anchoring Effect</td><td>心理账户</td><td>Mental Accounting</td></tr>
+<tr><td>助推</td><td>Nudge</td><td>参照群体</td><td>Reference Group</td></tr>
+<tr><td>意见领袖</td><td>Opinion Leader / KOL</td><td>社会证明</td><td>Social Proof</td></tr>
+<tr><td>炫耀性消费</td><td>Conspicuous Consumption</td><td>生命周期价值</td><td>Customer Lifetime Value (LTV)</td></tr>
+<tr><td>获客成本</td><td>Customer Acquisition Cost (CAC)</td><td>净推荐值</td><td>Net Promoter Score (NPS)</td></tr>
+</table>
+
+<h2 class="chapter" id="appB">附录B 大白话速查与口诀 <small>考前、上线前扫一眼</small></h2>
+<div class="sum"><span class="lb">一句话本质</span>
+① 知觉：消费者带滤镜看世界；② 记忆：品牌是联想网络的复利；③ 动机：需要要靠场景唤醒；④ 个性：人买"理想自我"的道具；⑤ 态度：给较真人论据，给划走人线索；⑥ 决策：先进候选名单，再谈转化；⑦ 偏差：参照点定一切感受；⑧ 群体：看得见的打身份，看不见的打功能；⑨ 文化：仪式让产品升格为意义；⑩ 数字：算法只认识好内容，不认识好产品；⑪ 研究：问过去不问未来；⑫ 操盘：定位一句话，物料一整年。
+</div>
+<div class="sum"><span class="lb">口诀</span>
+「知觉过滤要抢眼，JND 大小两相宜；<br>
+条件反射造品牌，变动奖励锁复购；<br>
+动机冲突藏金矿，场景一到需求来；<br>
+高卷讲理低卷试，中心边缘两条路；<br>
+五段决策先进集，尺子要用自己的；<br>
+锚定损失加诱饵，参照点上看价格；<br>
+群体两级传口碑，圈层黑话别乱猜；<br>
+洞察先看行为数，言行差距要提防；<br>
+定位一句话说完，LTV 三倍 CAC 才健康。」
+</div>
+<div class="foot">📚 消费行为学 完整教程（第 1-14 章）· 从入门到操盘<br>建议配合第二遍实操：每章选一个真实商品做拆解，比多读三本书更有效。</div>
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+const allSol=document.querySelectorAll('details.sol');
+tocEl.insertAdjacentHTML('beforeend','<div style="margin:14px 0 0"><button class="qbtn" id="btnOpen">🔓 展开全部解答</button><button class="qbtn" id="btnClose">🔒 收起全部</button></div>');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

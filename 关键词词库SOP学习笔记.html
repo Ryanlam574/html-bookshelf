@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关键词词库数据处理 SOP - 学习笔记</title>
+<style>
+  :root {
+    --primary: #1a5fb4;
+    --accent: #e66100;
+    --bg: #f8f9fb;
+    --card: #ffffff;
+    --border: #e3e6ec;
+    --text: #2b3138;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.hero {
+    background: linear-gradient(135deg, #1a5fb4, #2f8f6b);
+    color: #fff; border-radius: 14px; padding: 32px 28px; margin-bottom: 28px;
+  }
+  header.hero h1 { font-size: 26px; margin-bottom: 8px; }
+  header.hero p { opacity: .92; font-size: 14px; }
+  nav.toc {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+  nav.toc ol { padding-left: 22px; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  section.card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 26px; margin-bottom: 24px;
+  }
+  section.card h2 {
+    font-size: 20px; color: var(--primary);
+    border-left: 5px solid var(--accent); padding-left: 12px; margin-bottom: 16px;
+  }
+  section.card h3 { font-size: 17px; color: var(--text); margin: 18px 0 8px; }
+  p, li { font-size: 15px; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  .tag { display: inline-block; background: #eef4fc; color: var(--primary);
+         border-radius: 6px; padding: 2px 10px; font-size: 13px; margin-right: 6px; }
+  .tip {
+    background: #fff8ec; border-left: 4px solid var(--accent);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .warn {
+    background: #fdeaea; border-left: 4px solid #d64545;
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: #eef4fc; color: var(--primary); }
+  tr:nth-child(even) td { background: #fafbfc; }
+  code, pre {
+    font-family: Consolas, "Courier New", monospace; font-size: 13px;
+  }
+  pre {
+    background: #2d2d2d; color: #e8e8e8; padding: 12px 16px;
+    border-radius: 8px; overflow-x: auto; margin: 8px 0 14px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: #f4f7fb; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .mini-card b { color: var(--primary); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>关键词词库数据处理 SOP</h1>
+  <p>来源：<a style="color:#ffd9a0" href="https://mp.weixin.qq.com/s/hsO4AJ9rb-h383zoi7Cwjg" target="_blank">微信公众号原文《关键词词库处理 SOP：从词库到链接优化与广告投放的完整流程》</a>（作者：必胜哥666 · AMZ卖家成长营） · 案例产品：可降解育苗盆（泥炭盆）</p>
+</header>
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#s1">关键词词库处理的目的（四大产出）</a></li>
+    <li><a href="#s2">快速获得词库初稿（Sif AI 工具 + 三次人工确认）</a></li>
+    <li><a href="#s3">词库数据处理八步法</a></li>
+    <li><a href="#s4">总结：核心逻辑</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s1">
+  <h2>一、关键词词库处理的目的</h2>
+  <p>拿到词库（含搜索量、ABA 排名、建议竞价、转化率、Top3 点击集中度等几百个词）后，处理的真正目的是把每个词归入以下四类之一：</p>
+  <div class="grid-2">
+    <div class="mini-card"><b>① 主推词</b><br>进入标题、五点、Search Terms、SP 广告、品牌广告，是冲自然位和拉转化的主力。</div>
+    <div class="mini-card"><b>② 测试词（扩量词）</b><br>不一定非常精准但与产品相关，成长期放进 SP 广告补量、挖长尾。</div>
+    <div class="mini-card"><b>③ 否词（垃圾词）</b><br>搜索量高但意图不匹配 / 尺寸不符 / 品牌冲突 / 材质冲突，不提前否定会浪费广告费、拖累权重。</div>
+    <div class="mini-card"><b>④ 埋后台词</b><br>相关但不适合前台文案或主力投放，放 Search Terms 补充埋词，让 Rufus 抓取。</div>
+  </div>
+  <div class="tip">💡 检验标准：处理完一张词库，如果每个词都能归入这四类之一，才算处理到位。</div>
+</section>
+
+<section class="card" id="s2">
+  <h2>二、快速获得词库初稿（Sif AI 关键词调研）</h2>
+  <p>打开 Sif AI 工具 → 关键词调研 → 输入 ASIN。AI 自动完成挖掘、竞品拓展、相关性判断和词库生成，中间需要 <span class="tag">三次人工确认</span>：</p>
+  <h3>第 1 次确认：精准自然流量词是否准确</h3>
+  <ul>
+    <li>判断哪些词是真实核心流量词，哪些不匹配、是泛词或偏差词（删除）。</li>
+    <li>作用：校准词根——后续所有拓展都基于这批词，第一步不准，整个词库都会偏。</li>
+  </ul>
+  <h3>第 2 次确认：拓展的竞品是否高度相关</h3>
+  <ul>
+    <li>警惕：同词不同品类、同需求不同形态、流量相关但产品不相关、大词带来的泛竞品混入。</li>
+    <li>作用：把「词的相关性」落实到「品的相关性」，竞品池够准，词库才有参考价值。</li>
+  </ul>
+  <h3>第 3 次确认：设置关键词相关性参数</h3>
+  <ul>
+    <li>按运营目标调整：追求精准转化 → 门槛更高；流量拓展 → 适当放宽。新品期 / 成熟期 / 广告期 / SEO 期容忍度不同。</li>
+  </ul>
+  <p>三次确认后即可下载<b>关键词词库初稿</b>（2 个子表，后续所有处理只针对「高、中、低相关」子表，「不相关」子表不用）。</p>
+  <div class="tip">📎 延伸阅读（原文推荐，Sif AI 关键词调研详细使用教程）：<a href="https://mp.weixin.qq.com/s?__biz=Mzk0MjYzMTEzNA==&mid=2247491458&idx=1&sn=faba13e9ed0f7171a7484f69c7664f42&scene=21#wechat_redirect">《AI不能代替所有工作，但能完成关键词调研最累的80%》</a></div>
+</section>
+
+<section class="card" id="s3">
+  <h2>三、词库数据处理八步法</h2>
+
+  <h3>步骤 1：新增 8 个辅助列</h3>
+  <p>原始字段（相关性、周搜索量、ABA 排名、24h 归因点击转化率、建议竞价低/中/高、Top3 点击/转化集中度、Top4/8/16/32/48 占位率）只是原始数据，不是执行结论。需新增：</p>
+  <p><span class="tag">一级词根</span><span class="tag">产品意图</span><span class="tag">属性匹配</span><span class="tag">品牌风险</span><span class="tag">投放建议</span><span class="tag">优先级</span><span class="tag">风险备注</span><span class="tag">最终动作</span></p>
+  <div class="tip">📎 表格模版获取（原文提供）：添加微信 V：shuangV2026；知识星球成员直接在星球里搜索「Sif关键词调研表格模版」。</div>
+
+  <h3>步骤 2：一级词根分类</h3>
+  <p>一级词根 = 关键词最核心的「产品身份」。逐行人工打标签，先拆出整张表的大类轮廓。</p>
+  <table>
+    <tr><th>关键词</th><th>一级词根</th></tr>
+    <tr><td>peat pots</td><td>peat（材质）</td></tr>
+    <tr><td>biodegradable seed starter pots</td><td>biodegradable（可降解）</td></tr>
+    <tr><td>jiffy pots</td><td>jiffy（品牌）</td></tr>
+    <tr><td>4 inch peat pots</td><td>size（尺寸）</td></tr>
+  </table>
+  <div class="tip">💡 拆词根的过程也是了解产品的过程。AI 可以辅助但做不到 100% 准确，不如手动拆。</div>
+
+  <h3>步骤 3：判断产品意图（最重要的一列）</h3>
+  <p>不只看相关性，要看买家搜这个词时<b>到底想买什么</b>。自问一句：如果我是买家，搜这个词点进我的链接，会不会觉得买对了？只分四种：</p>
+  <table>
+    <tr><th>等级</th><th>定义</th><th>示例</th></tr>
+    <tr><td><b>精准</b></td><td>买家大概率就是想买你这种产品</td><td>peat pots、peat pots for seedlings</td></tr>
+    <tr><td><b>较精准</b></td><td>词义接近，但比产品身份更泛</td><td>seedling pots（不带 peat 属性）</td></tr>
+    <tr><td><b>可测试</b></td><td>场景相关但形态不完全一致，可试不可主推</td><td>seed starter kit</td></tr>
+    <tr><td><b>跑偏</b></td><td>搜词的人大概率不是找你的产品</td><td>seed starter tray（盘 vs 盆）</td></tr>
+  </table>
+
+  <h3>步骤 4：属性匹配</h3>
+  <p>本案例属性集中在<b>材质和尺寸</b>。产品若是 3.15 inch 泥炭盆，明确指向 4 inch、6 inch 的词不能主推。只填三种：匹配 / 不明确 / 不匹配。</p>
+  <div class="warn">⚠️ 属性错误的流量会拉低转化，还会污染广告数据，让系统误判产品适合的人群。</div>
+
+  <h3>步骤 5：品牌风险单标</h3>
+  <p>竞品品牌词（如 jiffy pots）搜索量不错、相关性看似也高，但搜索者带有品牌偏好，点击成本高、转化未必好。只填两种：<b>是 / 否</b>。品牌词不是永远不能打，但绝不是新品期的事。</p>
+
+  <h3>步骤 6：设置关键词机会分（6 项子分相加）</h3>
+  <div class="warn">⚠️ 所有数值区间（相关性、搜索量、转化率、CPC、竞争度）都<b>必须根据自己产品调整</b>，不能照搬。</div>
+  <p><b>① 相关性分</b>（D 列 = 相关性）</p>
+  <pre>=IF(D2&gt;=80,5,IF(D2&gt;=60,4,IF(D2&gt;=40,3,IF(D2&gt;=20,2,1))))</pre>
+  <p><b>② 产品意图分</b>（S 列 = 产品意图）</p>
+  <pre>=IF(S2="精准",5,IF(S2="较精准",4,IF(S2="可测试",2,0)))</pre>
+  <p><b>③ 搜索量分</b>（E 列 = 周搜索量）</p>
+  <pre>=IF(E2&gt;=3000,5,IF(E2&gt;=1500,4,IF(E2&gt;=800,3,IF(E2&gt;=300,2,1))))</pre>
+  <p><b>④ 转化分</b>（G 列 = 24h 归因点击转化率）</p>
+  <pre>=IF(OR(G2="",ISBLANK(G2)),1,IF(G2&gt;=0.22,5,IF(G2&gt;=0.18,4,IF(G2&gt;=0.14,3,IF(G2&gt;=0.1,2,1)))))</pre>
+  <p><b>⑤ CPC 分</b>（I 列 = 建议竞价；反向思维，竞价越低分越高）</p>
+  <pre>=IF(OR(I2="",ISBLANK(I2)),3,IF(I2&lt;=0.8,5,IF(I2&lt;=0.95,4,IF(I2&lt;=1.1,3,IF(I2&lt;=1.25,2,1)))))</pre>
+  <p><b>⑥ 竞争环境分</b>（K/L 列 = Top3 点击/转化集中度，取平均值，越低竞争越小）</p>
+  <pre>=IF(OR(K2="",ISBLANK(K2),L2="",ISBLANK(L2)),3,IF(((K2+L2)/2)&lt;=0.2,5,IF(((K2+L2)/2)&lt;=0.275,4,IF(((K2+L2)/2)&lt;=0.35,3,IF(((K2+L2)/2)&lt;=0.45,2,1)))))</pre>
+  <table>
+    <tr><th>平均集中度</th><th>竞争分</th><th>含义</th></tr>
+    <tr><td>≤ 0.2</td><td>5</td><td>竞争最低</td></tr>
+    <tr><td>0.2 ~ 0.275</td><td>4</td><td>较低</td></tr>
+    <tr><td>0.275 ~ 0.35</td><td>3</td><td>中等</td></tr>
+    <tr><td>0.35 ~ 0.45</td><td>2</td><td>较高</td></tr>
+    <tr><td>&gt; 0.45</td><td>1</td><td>竞争激烈</td></tr>
+  </table>
+  <p><b>⑦ 关键词机会分 = 相关性分 + 意图分 + 搜索量分 + 转化分 + CPC 分 + 竞争环境分</b>（满分 30）</p>
+
+  <h3>步骤 7：计算优先级</h3>
+  <table>
+    <tr><th>机会分</th><th>等级</th></tr>
+    <tr><td>22 分以上</td><td>S 级</td></tr>
+    <tr><td>18 – 21 分</td><td>A 级</td></tr>
+    <tr><td>14 – 17 分</td><td>B 级</td></tr>
+    <tr><td>13 分及以下</td><td>C 级</td></tr>
+  </table>
+  <pre>=IF(OR(U2="是",T2="不匹配",S2="跑偏"),"C",IF(AB2&gt;=25,"S",IF(AB2&gt;=20,"A",IF(AB2&gt;=15,"B","C"))))</pre>
+
+  <h3>步骤 8：投放建议、最终动作、风险备注</h3>
+  <pre>=IF(AD2="主推",IF(AC2="S","标题+SP精准","五点+SP精准"),IF(AD2="测试","SP词组/广泛",IF(AD2="埋后台","Search Terms","否词")))</pre>
+  <div class="warn"><b>最容易翻车的地方：</b>有些词数据好看、分数不低（如 jiffy pots、4 inch peat pots），但存在硬伤，<b>不能进主推池</b>。硬规则——满足任意一条即不得主推：品牌风险 = 是；尺寸匹配 = 不匹配；产品意图 = 跑偏。</div>
+</section>
+
+<section class="card" id="s4">
+  <h2>四、总结：核心逻辑</h2>
+  <ul>
+    <li>重要的不是找出流量最大的词，而是<b>把每个词放到正确的位置</b>。</li>
+    <li>词根分类、意图判断、属性匹配、品牌风险、机会分打分——所有工作只为回答一件事：<b>「这个词，最终应该去哪。」</b></li>
+    <li>正确顺序：先处理词库 → 再决定 Listing 埋词、广告建组、哪些主攻 / 观察 / 尽早否掉。这时词库才是整个推品期间最有底气的依据。</li>
+  </ul>
+</section>
+
+<footer>整理自微信公众号文章《关键词词库数据处理》 · 仅供个人学习使用</footer>
+
+</div>
+</body>
+</html>

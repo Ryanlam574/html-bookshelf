@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视觉传达设计 完整教程（第1章–第14章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0;border-left-width:4px}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-size:1.05em;line-height:2}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+.ex details.sol,.sum details.sol{margin:10px 0 2px;padding-top:10px;border-top:1px dashed var(--line)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h3{font-size:18px;margin:30px 0 10px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">视觉传达设计 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：这门课怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 视觉传达设计导论</a></div>
+<a href="#c1s1">1.1 什么是视觉传达设计</a>
+<a href="#c1s2">1.2 与其他设计学科的关系</a>
+<a href="#c1s3">1.3 设计师的思维方式</a>
+<div class="ch"><a href="#ch2">第二章 视觉感知的原理</a></div>
+<a href="#c2s1">2.1 视觉认知的底层机制</a>
+<a href="#c2s2">2.2 格式塔原理</a>
+<a href="#c2s3">2.3 视觉层级与注意</a>
+<div class="ch"><a href="#ch3">第三章 设计史与风格流派</a></div>
+<a href="#c3s1">3.1 从工艺美术到包豪斯</a>
+<a href="#c3s2">3.2 现代主义之后</a>
+<a href="#c3s3">3.3 当代趋势</a>
+<div class="ch"><a href="#ch4">第四章 平面构成：点线面</a></div>
+<a href="#c4s1">4.1 点</a>
+<a href="#c4s2">4.2 线</a>
+<a href="#c4s3">4.3 面</a>
+<a href="#c4s4">4.4 构成法则</a>
+<div class="ch"><a href="#ch5">第五章 色彩设计</a></div>
+<a href="#c5s1">5.1 色彩三属性与色彩体系</a>
+<a href="#c5s2">5.2 配色方法</a>
+<a href="#c5s3">5.3 色彩心理与色彩功能</a>
+<div class="ch"><a href="#ch6">第六章 文字与字体设计</a></div>
+<a href="#c6s1">6.1 字体的基本结构</a>
+<a href="#c6s2">6.2 字体气质与选择</a>
+<a href="#c6s3">6.3 排字细节</a>
+<div class="ch"><a href="#ch7">第七章 版式与网格</a></div>
+<a href="#c7s1">7.1 网格系统</a>
+<a href="#c7s2">7.2 版式原则</a>
+<a href="#c7s3">7.3 实战排版流程</a>
+<div class="ch"><a href="#ch8">第八章 图形、图像与符号</a></div>
+<a href="#c8s1">8.1 图形语言与符号学</a>
+<a href="#c8s2">8.2 图像类型与处理</a>
+<a href="#c8s3">8.3 标志与图形创意</a>
+<div class="ch"><a href="#ch9">第九章 品牌与VI设计</a></div>
+<a href="#c9s1">9.1 品牌与品牌资产</a>
+<a href="#c9s2">9.2 VI系统的构成</a>
+<a href="#c9s3">9.3 品牌设计流程</a>
+<div class="ch"><a href="#ch10">第十章 广告与招贴设计</a></div>
+<a href="#c10s1">10.1 广告的传播逻辑</a>
+<a href="#c10s2">10.2 招贴的结构与创意</a>
+<a href="#c10s3">10.3 系列与延展</a>
+<div class="ch"><a href="#ch11">第十一章 包装设计</a></div>
+<a href="#c11s1">11.1 包装的功能与结构</a>
+<a href="#c11s2">11.2 货架逻辑与信息层级</a>
+<a href="#c11s3">11.3 材料与可持续</a>
+<div class="ch"><a href="#ch12">第十二章 UI、交互与动态视觉</a></div>
+<a href="#c12s1">12.1 屏幕端设计基础</a>
+<a href="#c12s2">12.2 设计系统</a>
+<a href="#c12s3">12.3 动态与动效</a>
+<div class="ch"><a href="#ch13">第十三章 设计流程、工具与规范</a></div>
+<a href="#c13s1">13.1 完整设计流程</a>
+<a href="#c13s2">13.2 常用工具</a>
+<a href="#c13s3">13.3 交付规范与版权</a>
+<div class="ch"><a href="#ch14">第十四章 创意方法、审美与批评</a></div>
+<a href="#c14s1">14.1 创意生成方法</a>
+<a href="#c14s2">14.2 审美修养的积累</a>
+<a href="#c14s3">14.3 设计批评与作品集</a>
+<div class="ch"><a href="#appendix">附录　术语表与书单</a></div>
+</div>
+</nav>
+<main>
+<div class="banner">
+<h1>视觉传达设计 完整教程</h1>
+<p class="sub">从认识、基础到进阶 · 第1章–第14章 · 你的 0→1 自学体系</p>
+<p class="use">📖 使用方法：① 先读「知识地图」建立整体框架；② 按章节顺序学习，📘🏛 是概念与原理，👉 是大白话，🎯 是章节要点；③ 🧪 是例子，章末自测题先自己做、再点开解答；④ 学完一章就动手做一次小练习（每章已给出），输出比输入更重要。页面右上角有阅读进度条，目录可折叠定位。</p>
+<button class="qbtn" id="btnOpen">自测模式：展开全部解答</button>
+<button class="qbtn" id="btnClose">收起全部解答</button>
+</div>
+
+<h2 class="chapter" id="map">知识地图：视觉传达设计怎么串起来</h2>
+<h3 style="border:0;padding:0">① 全课程主线：一条「看 → 懂 → 记 → 用」的线</h3>
+<p>视觉传达设计的本质是<b>用视觉的手段，把信息准确、高效、有魅力地传给观看者</b>。整门课围绕一条主线展开：</p>
+<div class="flow">
+<span class="fnode">看<br><small>视觉感知原理（第2章）</small></span><span class="farr">→</span>
+<span class="fnode">元素<br><small>点线面·色彩·文字·图形（第4–8章）</small></span><span class="farr">→</span>
+<span class="fnode">组织<br><small>版式与网格（第7章）</small></span><span class="farr">→</span>
+<span class="fnode">场景<br><small>品牌·广告·包装·UI（第9–12章）</small></span><span class="farr">→</span>
+<span class="fnode last">方法与判断<br><small>流程·创意·批评（第13–14章）</small></span>
+</div>
+<h3 style="border:0;padding:0">② 关键概念如何被后面反复使用</h3>
+<p><b>格式塔原理（2.2）</b>是后面所有章节的「语法」：版式的分组（7章）、logo的闭合与连续（8章）、货架上的相似性阵列（11章）都在用它。<b>视觉层级（2.3）</b>在招贴里叫「主标题」（10章），在包装上叫「货架三米原则」（11章），在UI里叫「首屏焦点」（12章）——同一个概念换了场景名字。<b>色彩心理（5.3）</b>直接决定品牌主色（9章）和广告情绪（10章）。</p>
+<h3 style="border:0;padding:0">③ 学完之后通向哪里</h3>
+<p>这门课是品牌设计、广告创意、UI/UX、插画商业应用、电商视觉等方向的公共地基。学完的标志不是「知道术语」，而是：<b>拿到一个传播任务，能独立走完「分析→策略→草图→执行→自检」的全流程</b>（第13章）。</p>
+<h2 class="chapter" id="ch1">第一章　视觉传达设计导论：这门学科是什么</h2>
+
+<h3 id="c1s1">1.1　什么是视觉传达设计</h3>
+<div class="def"><span class="lb">定义</span><b>视觉传达设计（Visual Communication Design）</b>：以视觉媒介（图形、文字、色彩、版式、影像、动效等）为载体，把<b>信息</b>从发送方准确、高效、有吸引力地传递给接收方的设计活动。它=「视觉艺术的表达力」+「传播学的目的性」。</div>
+<div class="thm"><span class="lb">原理</span>视觉传达 ≠ 「把画面做好看」。它有一条传播链条：<b>信息 → 编码（设计）→ 媒介 → 解码（观看者理解）→ 行为</b>。设计的成败以链条末端——观看者<b>接收到了什么、做了什么</b>——来衡量，而不是以画面本身衡量。</div>
+<div class="tip"><span class="lb">大白话</span>你设计一张海报，本质是在<b>替信息说话</b>：观众只给你 3 秒，你要让他<b>看懂、记住、愿意行动</b>。「好看」只是手段之一，「传达到」才是目的。</div>
+<p>由此推出评价一件视觉传达作品的四个层次（后续每章都在用）：</p>
+<table>
+<tr><td>层次</td><td>问题</td><td>对应能力</td></tr>
+<tr><td>吸引</td><td>观众会停下来看吗？</td><td>对比、色彩、图像冲击力（第4–5章）</td></tr>
+<tr><td>理解</td><td>3 秒内读懂主信息吗？</td><td>视觉层级、符号、版式（第2、7、8章）</td></tr>
+<tr><td>记忆</td><td>看完能记住什么？</td><td>独特概念、品牌一致性（第9章）</td></tr>
+<tr><td>行动</td><td>会买/点击/传播吗？</td><td>号召力、场景适配（第10–12章）</td></tr>
+</table>
+
+<h3 id="c1s2">1.2　与相邻学科的关系与边界</h3>
+<div class="thm"><span class="lb">原理</span>视觉传达是「平面设计」在当代的扩展版：平面设计以印刷二维载体为主，视觉传达则覆盖<b>一切以视觉为通道的传播</b>，包括屏幕、动态影像、空间导视、数据可视化等。它与 UI 设计的区别在于：<b>UI 以任务与交互效率为中心，视觉传达以信息传播与说服为中心</b>；两者在界面视觉层大量重叠。</div>
+<div class="ex"><span class="lb">例子</span>同一杯奶茶：包装上的杯贴（视觉传达·包装）、店门口立牌（招贴）、小程序点单界面（UI）、品牌logo与 VI（品牌），四者共享同一套视觉语言，但评价标准不同——包装看货架，立牌看 3 秒理解，界面看任务完成，品牌看一致性。</div>
+
+<h3 id="c1s3">1.3　设计师的思维方式：先「传」后「美」</h3>
+<div class="tip"><span class="lb">提醒</span>初学者最大的误区是「打开软件就做」。正确顺序是先回答三个问题——<b>对谁说（受众）？说什么（核心信息，最好一句话）？在哪说（媒介场景）？</b>答案决定一切视觉选择。这门课后面第 13 章会把它变成完整流程。</div>
+<div class="sum"><span class="lb">本章要点</span>① 视觉传达设计=用视觉手段完成信息传播，成败以「传达效果」衡量；② 四层评价：吸引→理解→记忆→行动；③ 视觉传达是平面设计的当代扩展，覆盖屏幕与动态；④ 先想清楚「对谁说、说什么、在哪说」，再动手。</div>
+<details class="sol"><summary>本章自测：为什么说「好看」不是视觉传达设计的评价标准？</summary><p>因为设计是传播链条中的一环，其价值由观看者一端的结果决定：是否注意到、是否看懂、是否记住、是否行动。好看的画面若让核心信息被淹没（观众只记住了插画没记住品牌），传播就是失败的。美感是提高注意与好感的手段，而非目的本身。</p></details>
+<h2 class="chapter" id="ch2">第二章　视觉感知的原理：观众的眼和脑如何看</h2>
+
+<h3 id="c2s1">2.1　视觉认知的底层机制</h3>
+<div class="fig">
+<svg viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg">
+<text x="70" y="18" class="lbl">接近性</text>
+<circle cx="20" cy="50" r="7" fill="#2e86c1"/><circle cx="38" cy="50" r="7" fill="#2e86c1"/><circle cx="56" cy="50" r="7" fill="#2e86c1"/>
+<circle cx="92" cy="50" r="7" fill="#2e86c1"/><circle cx="110" cy="50" r="7" fill="#2e86c1"/><circle cx="128" cy="50" r="7" fill="#2e86c1"/>
+<text x="14" y="90" class="sub2">间距造分组：两组各3个点</text>
+<text x="230" y="18" class="lbl">相似性</text>
+<circle cx="240" cy="50" r="7" fill="#2e86c1"/><circle cx="258" cy="50" r="7" fill="#d0655f"/><circle cx="276" cy="50" r="7" fill="#2e86c1"/>
+<circle cx="294" cy="50" r="7" fill="#d0655f"/><circle cx="312" cy="50" r="7" fill="#2e86c1"/><circle cx="330" cy="50" r="7" fill="#d0655f"/>
+<text x="236" y="90" class="sub2">同色被归为一类</text>
+<text x="388" y="18" class="lbl">闭合性</text>
+<circle cx="420" cy="50" r="22" fill="none" stroke="#2e86c1" stroke-width="2.4" stroke-dasharray="7 7"/>
+<text x="398" y="90" class="sub2">脑补出完整圆形</text>
+</svg>
+<div class="cap"><b>图2-1</b> 格式塔三原理示意：人脑自动把靠近、相似、残缺的元素组织成整体</div>
+</div>
+<div class="thm"><span class="lb">原理</span>人看画面不是「匀速扫描」，而是<b>先整体轮廓、后细节</b>：视线以「扫视（saccade）+停留（fixation）」的方式跳跃，先被<b>对比最强、面积最大、面孔与文字</b>吸引，形成第一印象（约 50 毫秒）。设计首先要控制「视线第一站落在哪里」。</div>
+<div class="def"><span class="lb">定义</span><b>视觉层级（Visual Hierarchy）</b>：通过大小、色彩、对比、位置、留白等手段，安排画面中各信息的<b>被注意顺序</b>——第一眼看什么、第二眼看什么、最后看什么。层级清晰的画面=观众按设计师规划的顺序读信息。</div>
+<div class="tip"><span class="lb">提醒</span>做任何版面，先问自己：「我希望观众<b>第一眼</b>看到什么？」如果答案是「都挺重要的」，那观众的眼睛将没有落点，什么也记不住。</div>
+
+<h3 id="c2s2">2.2　格式塔原理：整体先于部分</h3>
+<div class="def"><span class="lb">定义</span><b>格式塔（Gestalt）原理</b>：人脑倾向于把零散视觉元素<b>自动组织成整体</b>，「整体大于部分之和」。它是视觉传达里使用频率最高的「语法」。</div>
+<table class="t-txt">
+<tr><th>原理</th><th>含义</th><th>设计中的典型用法</th></tr>
+<tr><td>接近性</td><td>靠近的元素被看作一组</td><td>用间距代替线框分组信息（UI卡片、价目表）</td></tr>
+<tr><td>相似性</td><td>相似的（同色/同形）被归为一类</td><td>同类按钮同色；货架陈列的系列感</td></tr>
+<tr><td>连续性</td><td>沿平滑路径的元素被连成线</td><td>引导视线的信息流、曲线上的logo排列</td></tr>
+<tr><td>闭合性</td><td>不完整图形被脑补完整</td><td>负空间 logo（如隐藏在 logo 里的箭头）</td></tr>
+<tr><td>图底关系</td><td>前景与背景可互换</td><td>正负形海报、留白中的隐藏形象</td></tr>
+<tr><td>共同命运</td><td>同向运动的元素被看成一组</td><td>动效中同时位移的元素归为一组</td></tr>
+</table>
+<div class="ex"><span class="lb">例子</span>表单设计：标签与它的输入框间距 8px，与下一组间距 32px——<b>不需要任何分隔线</b>，接近性自动让每组成型。这就是「留白即分组」。</div>
+
+<h3 id="c2s3">2.3　注意、扫视路径与「3秒法则」</h3>
+<div class="thm"><span class="lb">原理</span>观众的典型阅读动线：屏幕端近似 <b>F 型</b>（先横扫顶部，再纵扫左侧），印刷海报近似 <b>Z 型</b>。设计师用「F/Z 起点」放置最重要的信息，并用视觉重量制造<b>动线锚点</b>：大标题→图像→副文→行动按钮。</div>
+<div class="tip"><span class="lb">提醒</span>控制层级只用五根杠杆：<b>尺寸、色彩对比、位置、密度（留白）、字形粗细</b>。一次只突出 1 个焦点；两个焦点=没有焦点。</div>
+<div class="sum"><span class="lb">本章要点</span>① 视线先整体后细节，第一站由最大对比决定；② 视觉层级是设计的第一技能，五根杠杆：尺寸/对比/位置/留白/字重；③ 格式塔六原理（接近、相似、连续、闭合、图底、共同命运）是贯穿全课的语法；④ 动线遵循 F 型/Z 型，把关键信息放在起点。</div>
+<details class="sol"><summary>本章自测：一张海报主标题、主图、二维码都想「突出」，怎么破？</summary><p>建立层级而非平均用力：主标题作为第一焦点（最大/最强对比），主图作为第二层（与标题互补而非竞争，如图形化处理或降低饱和度），二维码是行动入口只需可扫即可（够大、高对比、留白包围）。可再用动线（标题→图→码）与格式塔（把码与一句话号召接近排列）把三者组织成有顺序的整体。</p></details>
+<h2 class="chapter" id="ch3">第三章　设计史与风格流派：今天的语言从哪来</h2>
+
+<h3 id="c3s1">3.1　从工艺美术到包豪斯：现代设计的奠基</h3>
+<div class="thm"><span class="lb">原理</span>设计史的主线是「<b>装饰 → 功能</b>」的钟摆：每次矫枉过正，都留下了一笔可复用的遗产。记史不是为了背年代，而是为了<b>认出风格语言、避免重复踩坑</b>。</div>
+<table class="t-txt">
+<tr><th>流派（约年代）</th><th>主张</th><th>视觉特征</th><th>留下什么</th></tr>
+<tr><td>工艺美术运动（1860s–）</td><td>反对机器粗制滥造，回归手工艺</td><td>自然纹样、手工质感</td><td>「设计与人」的伦理起点</td></tr>
+<tr><td>新艺术运动（1890s–）</td><td>让艺术进入生活</td><td>蜿蜒曲线、花卉藤蔓（穆夏海报）</td><td>插画化海报传统</td></tr>
+<tr><td>装饰艺术（1920s–）</td><td>机械时代的奢华</td><td>几何对称、放射线、金色</td><td>高级感与仪式感的图形语言</td></tr>
+<tr><td>包豪斯（1919–1933）</td><td>艺术与技术新统一，形式追随功能</td><td>几何抽象、原色构成、无衬线字</td><td>现代设计教育体系与构成课（→第4章）</td></tr>
+<tr><td>瑞士国际主义（1950s–）</td><td>客观、秩序、理性传达</td><td>网格、大量留白、无衬线（Helvetica）</td><td>网格系统与版式规范（→第7章）</td></tr>
+</table>
+<div class="tip"><span class="lb">大白话</span>包豪斯回答「怎么做」，瑞士风格回答「怎么做得有秩序、能批量」。今天你看到的几乎所有「简洁、留白、系统化」的设计，祖师爷都是这两家。</div>
+
+<h3 id="c3s2">3.2　现代主义之后：多元的年代</h3>
+<div class="thm"><span class="lb">原理</span>1960 年代起，反叛理性的一支与延续理性的一支并行：<b>波普</b>把大众消费图像请进设计（拼贴、高饱和撞色）；<b>朋克/解构</b>故意打乱网格与字距，表达态度；<b>后现代</b>消费历史符号、玩双关；<b>日式设计</b>（无印良品、原研哉）发展出「空与留白」的东方极简。它们共同证明：<b>风格是表达语义的词汇，而非表面装饰</b>。</div>
+<div class="ex"><span class="lb">例子</span>同一张音乐节海报：瑞士风格=网格+Helvetica，传达「专业、可靠」；朋克风=错位字距+撕纸拼贴，传达「反叛、地下」。选哪种，取决于<b>活动的气质与受众</b>——这就是「风格即语义」。</div>
+
+<h3 id="c3s3">3.3　当代趋势与风格采样</h3>
+<div class="tip"><span class="lb">提醒</span>近十年的主流词汇：扁平化与 <b>2.5D/等距</b>、<b>渐变与弥散光（glassmorphism/aurora）</b>、<b>酸性设计</b>（金属铬字、荧光色）、<b>复古 Y2K</b>、<b>3D 与 AI 生成图像</b>、<b>动态主导</b>（海报会动）。趋势的正确用法是<b>采样</b>：取其一种手法解决你的具体传达问题，而不是整件作品贴一个「潮流滤镜」。</div>
+<div class="sum"><span class="lb">本章要点</span>① 主线是「装饰↔功能」的钟摆；② 包豪斯给了构成方法，瑞士风格给了网格与秩序——两者是当代设计的骨架；③ 风格=语义词汇，为传达目标选风格，而非追潮流；④ 当代趋势用作「采样」，服务具体问题。</div>
+<details class="sol"><summary>本章自测：客户要求「高级感」，你会从哪个流派取经？为什么？</summary><p>首选装饰艺术与瑞士风格的组合：装饰艺术提供对称、几何、金色等「仪式感」符号；瑞士风格提供大量留白、克制的用色与精细的字距——高级感的公式通常是「少而精 + 精确的细节」，这与堆砌装饰相反。日式极简（留白与材质感）也是可靠选项。关键是把「高级感」翻译成可执行的视觉语言：留白比例、色彩数量（≤3）、字距与对齐精度。</p></details>
+<h2 class="chapter" id="ch4">第四章　平面构成：点、线、面</h2>
+
+<h3 id="c4s1">4.1　点：最小的视觉单元</h3>
+<div class="def"><span class="lb">定义</span><b>点</b>是画面中相对渺小、无方向性的元素。「点」由<b>关系</b>决定：巨幅广告里的一架飞机是点，特写里的一粒纽扣不是点。点的核心变量是<b>位置</b>——位置改变心理感受（居中=安定，偏上=紧张上扬，边角=动态出画）。</div>
+<div class="tip"><span class="lb">提醒</span>点会「说话」：密集的点=热闹/紧张，稀疏的点=空旷/孤独；一个点+大片留白=强调与聚焦。卖点标注、星标、logo角标，都是用点做注意力锚点。</div>
+
+<h3 id="c4s2">4.2　线：方向与性格</h3>
+<div class="def"><span class="lb">定义</span><b>线</b>是拉长的点，天然带有<b>方向、速度与性格</b>。粗线有力、细线精致；直线理性、曲线感性；水平线平静，垂直线庄重，斜线动势与不安，锯齿线紧张。</div>
+<table>
+<tr><td>线型</td><td>心理感受</td><td>常见用途</td></tr>
+<tr><td>水平线</td><td>平静、辽阔</td><td>风景类海报的地平线、分区分隔</td></tr>
+<tr><td>垂直线</td><td>庄重、挺拔</td><td>建筑/地产、人物全身像</td></tr>
+<tr><td>斜线</td><td>动感、速度</td><td>促销、运动、爆炸贴</td></tr>
+<tr><td>曲线</td><td>柔美、流动</td><td>美妆、饮品、女性向品牌</td></tr>
+<tr><td>虚线</td><td>轻盈、临时感</td><td>裁切线、装饰引导</td></tr>
+</table>
+
+<h3 id="c4s3">4.3　面：体量与角色</h3>
+<div class="thm"><span class="lb">原理</span><b>面</b>是点的扩张或线的围合，承担画面的<b>体量与角色</b>：几何面（理性、工业）、有机面（自然、亲和）、偶然面（泼洒、不可控的张力）。版面构图常把元素简化为「面块」打稿：<b>几个面块的大小对比与位置关系，决定了版面的骨架</b>。</div>
+<div class="ex"><span class="lb">例子</span>海报打稿口诀：先三大面——<b>主图面</b>（最大，视觉焦点）、<b>标题面</b>（第二，信息锚点）、<b>信息面</b>（第三，细节组块），再谈风格。骨架对了，换任何风格都不会崩。</div>
+
+<h3 id="c4s4">4.4　构成法则：让元素发生关系</h3>
+<div class="thm"><span class="lb">原理</span>点线面组合的常用法则：<b>重复</b>（统一感）、<b>渐变</b>（秩序+动感）、<b>发射</b>（聚焦与爆点）、<b>近似</b>（统一中有变化）、<b>特异</b>（打破规律的焦点，画龙点睛）、<b>正负形</b>（共用轮廓的双关）。其中<b>特异</b>是最常用的高效手法：九个一样的+一个不一样的，注意力必然落在「异」上。</div>
+<div class="ex"><span class="lb">例子</span>一排灰色药丸图标中，唯一一枚红色药丸是「特异」——药品广告用这一个点讲完「解决不一样的痛」；文字排版同理：整段黑体中夹一个手写体关键词。</div>
+<div class="sum"><span class="lb">本章要点</span>① 点=位置心理学；线=方向与性格；面=体量与骨架；② 构图先打「面块骨架」：主图面→标题面→信息面；③ 六大构成法则（重复/渐变/发射/近似/特异/正负形）中，「特异」是制造焦点的第一手法；④ 点线面是抽象工具：任何具象画面都可先还原成点线面关系再分析。</div>
+<details class="sol"><summary>本章自测：为什么「九个相同+一个特异」能精准抓住注意力？</summary><p>它同时利用了格式塔的相似性（九个被自动归组）与大脑的预期违背机制：重复建立了模式，特异打破模式，大脑对「违背预测」的刺激分配更多注意资源（即第2章的视觉层级原理）。所以使用特异的前提是其余元素必须真正统一——规律越严谨，异点越有力；若整体本就杂乱，特异会被淹没。</p></details>
+<h2 class="chapter" id="ch5">第五章　色彩设计：情绪与功能的指挥棒</h2>
+
+<h3 id="c5s1">5.1　色彩三属性与色彩体系</h3>
+<div class="def"><span class="lb">定义</span>色彩的三个属性：<b>色相</b>（Hue，是什么颜色）、<b>明度</b>（Lightness，深浅）、<b>纯度/饱和度</b>（Chroma，鲜艳程度）。任何配色问题都可拆解到这三个维度上讨论；其中<b>明度对比是可读性的生命线</b>——色相不同但明度接近的搭配，文字会「糊」在一起。</div>
+<div class="thm"><span class="lb">原理</span>常用色彩体系：印刷用 <b>CMYK</b>（减色）、屏幕用 <b>RGB/HEX</b>（加色）。同一颜色在屏与印上必有色差，交付前要做色彩转换打样（→13.3）。拾色时先定<b>明度阶梯</b>（如背景/次要文字/主要文字三级），再谈色相。</div>
+
+<h3 id="c5s2">5.2　配色方法：从 harmony 到工作流</h3>
+<table class="t-txt">
+<tr><th>配色法</th><th>构成</th><th>气质与用途</th></tr>
+<tr><td>单色配色</td><td>同色相，变明度/纯度</td><td>统一、高级、安全；信息层级清晰</td></tr>
+<tr><td>邻近色</td><td>色环相邻 30°–60°</td><td>和谐自然；食品、自然主题</td></tr>
+<tr><td>对比色/互补色</td><td>色环相对 150°–180°</td><td>张力、醒目；促销、运动、警示</td></tr>
+<tr><td>分裂互补</td><td>一个主色+两侧邻色</td><td>对比但不易失控</td></tr>
+<tr><td>无彩色+点缀色</td><td>黑白灰+一抹亮色</td><td>克制高级；点缀色即视觉焦点</td></tr>
+</table>
+<div class="fig">
+<svg viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(120,95)">
+<circle cx="0" cy="-60" r="22" fill="#e74c3c"/><circle cx="52" cy="-30" r="22" fill="#f39c12"/>
+<circle cx="52" cy="30" r="22" fill="#f1c40f"/><circle cx="0" cy="60" r="22" fill="#27ae60"/>
+<circle cx="-52" cy="30" r="22" fill="#16a085"/><circle cx="-52" cy="-30" r="22" fill="#2e86c1"/>
+<circle cx="-104" cy="0" r="22" fill="#8e44ad"/><circle cx="-52" cy="-30" r="22" fill="none"/>
+<line x1="0" y1="-60" x2="0" y2="60" stroke="#2b3038" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="14" y="6" class="sub2">互补（对角）</text>
+</g>
+<g transform="translate(330,95)">
+<rect x="-70" y="-70" width="120" height="50" fill="#1a5276"/>
+<rect x="-70" y="-10" width="120" height="28" fill="#7fb3d5"/>
+<rect x="-70" y="28" width="120" height="10" fill="#e67e22"/>
+<text x="-70" y="-76" class="sub2">60% 主色 · 30% 辅助 · 10% 强调</text>
+<text x="-70" y="56" class="sub2">60–30–10 配色比例</text>
+</g>
+</svg>
+<div class="cap"><b>图5-1</b> 色环上的互补关系（左）与 60–30–10 配色比例（右）</div>
+</div>
+<div class="tip"><span class="lb">提醒</span>实用配方：<b>60–30–10 法则</b>——主色 60%（背景/大面）、辅助色 30%（次级块面）、强调色 10%（按钮/关键信息）。整版配色先定比例，再微调色相。另一个铁律：一版色相尽量 ≤3 种。</div>
+
+<h3 id="c5s3">5.3　色彩心理与色彩功能</h3>
+<div class="thm"><span class="lb">原理</span>色彩心理有文化语境但相当稳定：<b>红</b>=紧迫、食欲、警示；<b>橙黄</b>=活力、便宜、注意；<b>蓝</b>=信任、科技、冷静（金融与科技最爱）；<b>绿</b>=自然、健康、通过；<b>紫</b>=奢华、幻想；<b>黑金</b>=高端；<b>粉</b>=柔软、年轻。注意「便宜感」与「高级感」的色彩语言经常相反：高饱和多色≈促销，低饱和少色≈高级。</div>
+<div class="ex"><span class="lb">例子</span>为什么清仓海报爱用红黄、有机食品爱用绿棕、科技公司爱用蓝？因为观众在<b>读懂文字之前</b>已经用颜色完成了第一层判断——色彩是传播里最快的信息通道。</div>
+<div class="sum"><span class="lb">本章要点</span>① 三属性中明度对比决定可读性；② 配色先定明度阶梯与 60–30–10 比例，色相 ≤3；③ 互补=张力、单色=高级、无彩色+点缀=焦点；④ 色彩心理是文化稳定的「快通道」，选色=选情绪与身份；⑤ 屏印色彩不同，交付必须转换打样。</div>
+<details class="sol"><summary>本章自测：一张海报文字读不清，色相选错了还是别的问题？怎么排查？</summary><p>多数是明度问题而非色相问题。排查步骤：① 把画面转成黑白——若文字与背景立刻融合，即明度对比不足，拉开明度差；② 检查纯度过高的红/绿/蓝大面积铺底是否造成视觉振动（边缘闪烁感），可降纯度或改做底色；③ 检查彩色文字是否细小字重过轻——小字避免中高饱和彩色；④ 最后才考虑换色相。口诀：先黑白定层级，再颜色谈情绪。</p></details>
+<h2 class="chapter" id="ch6">第六章　文字与字体设计</h2>
+
+<h3 id="c6s1">6.1　字体的基本结构</h3>
+<div class="def"><span class="lb">定义</span>字体分析关键词：<b>字重</b>（粗细，Regular/Bold/Black…）、<b>字距</b>（字符间距）、<b>行距</b>（行与行基线距离）、<b>字高</b>（大写高度/x高度）、<b>衬线</b>（笔画端点的装饰短线）。中文还有<b>字怀</b>（笔画围出的内部空间）与<b>灰度</b>（整段文字远看的深浅均匀度）概念。</div>
+<div class="thm"><span class="lb">原理</span>两大字族的性格：<b>衬线体/宋体</b>=人文、传统、权威、文艺，适合长文阅读与优雅调性；<b>无衬线体/黑体</b>=现代、直接、中性，适合标题、界面与大字。这源于历史：衬线来自刻字传统，无衬线诞生于工业时代追求效率。</div>
+
+<h3 id="c6s2">6.2　字体气质与选择</h3>
+<table class="t-txt">
+<tr><th>气质</th><th>中文常用</th><th>适用场景</th></tr>
+<tr><td>权威/文化</td><td>宋体系、书法楷隶</td><td>政府、出版、茶酒、国潮</td></tr>
+<tr><td>现代/科技</td><td>黑体系（思源黑体等）</td><td>科技、互联网、企业VI</td></tr>
+<tr><td>亲和/人文</td><td>圆体、手写体</td><td>儿童、母婴、餐饮、社区</td></tr>
+<tr><td>精致/高端</td><td>细宋、细黑、衬线西文</td><td>美妆、珠宝、时装</td></tr>
+<tr><td>促销/冲击</td><td>粗黑、综艺体（谨慎用）</td><td>促销海报、电商大字报</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>一版字体 ≤2 个字族（中文一对+西文一对）；用<b>字重与字号</b>做层级，而不是加字体。中英混排时西文用西文字体渲染（避免中文内置西文），并保证 x 高度与中文字面匹配。</div>
+
+<h3 id="c6s3">6.3　排字细节：专业与业余的分水岭</h3>
+<div class="thm"><span class="lb">原理</span>排字铁律：①<b>行距 ≥ 字号×1.5</b>（长文 1.6–1.8，标题可 1.1–1.2）；②行长过长降低可读性，中文每行 <b>25–40 字</b>为宜；③<b>字距微调</b>：大字标题字距收紧，正文用默认；④标点悬挂与避头尾遵守排版规范；⑤对齐只用一种逻辑（左对齐最易读，居中只用于短句）；⑥<b>不要拉伸变形字体</b>——需要窄体就选窄体字。</div>
+<div class="ex"><span class="lb">例子</span>同样一段介绍，行距 1.2 显得拥挤廉价，行距 1.7 + 行长收窄 + 左对齐，立刻「透气」专业。新手作品集的观感差距，一半来自这些细节。</div>
+<div class="sum"><span class="lb">本章要点</span>① 用字族性格传递气质：衬线/宋=人文权威，黑体=现代直接；② 一版 ≤2 字族，层级靠字重字号；③ 行距 1.5+、行长 25–40 字、对齐逻辑统一、禁止拉伸变形；④ 中文排字看「灰度」：整段均匀、字怀清晰才算排好了。</div>
+<details class="sol"><summary>本章自测：为什么标题字距要收紧而正文不必？</summary><p>字距的视觉目的有两个：一是形成「词块」，让一组字被读成一个整体；二是控制灰度。标题字号大，字符间的空隙也随之放大，不收紧就会显得松散、不成块，视觉重量涣散；正文小字本身密度高，默认字距已能形成均匀灰度，过度收紧反而会互相粘连。原理上仍是格式塔的接近性：距离近的被归为一组。</p></details>
+<h2 class="chapter" id="ch7">第七章　版式与网格：秩序中的表达</h2>
+
+<h3 id="c7s1">7.1　网格系统</h3>
+<div class="def"><span class="lb">定义</span><b>网格（Grid）</b>：版面中不可见的对齐框架，由<b>页边距、栏、行、间距（gutter）</b>构成。常用形式：单栏（长文）、双栏、多栏（灵活组合）、模块网格（海报/画册）、<b>12 栏网格</b>（网页/UI 事实标准，可 12/6/4/3/2/1 灵活分栏）。</div>
+<div class="fig">
+<svg viewBox="0 0 480 120" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(20,20)">
+<rect x="0" y="0" width="200" height="80" fill="#eef5ff" stroke="#b9d5f2"/>
+<g fill="#2e86c1" opacity="0.55">
+<rect x="8" y="8" width="10.5" height="64"/><rect x="25.5" y="8" width="10.5" height="64"/>
+<rect x="43" y="8" width="10.5" height="64"/><rect x="60.5" y="8" width="10.5" height="64"/>
+<rect x="78" y="8" width="10.5" height="64"/><rect x="95.5" y="8" width="10.5" height="64"/>
+<rect x="113" y="8" width="10.5" height="64"/><rect x="130.5" y="8" width="10.5" height="64"/>
+<rect x="148" y="8" width="10.5" height="64"/><rect x="165.5" y="8" width="10.5" height="64"/>
+<rect x="183" y="8" width="9" height="64"/>
+</g>
+<text x="100" y="106" class="sub2">12 栏</text>
+</g>
+<g transform="translate(260,20)">
+<rect x="0" y="0" width="200" height="80" fill="#eef5ff" stroke="#b9d5f2"/>
+<g fill="#7d5ba6" opacity="0.55">
+<rect x="8" y="8" width="54" height="64"/><rect x="74" y="8" width="54" height="64"/>
+<rect x="140" y="8" width="52" height="64"/>
+</g>
+<rect x="8" y="8" width="54" height="64" fill="none" stroke="#c99a2e" stroke-width="2"/>
+<text x="100" y="106" class="sub2">同一网格下的组合（3 栏块）</text>
+</g>
+</svg>
+<div class="cap"><b>图7-1</b> 12 栏网格与组合：元素必须与栏线发生关系，橙框即「破格」的边界参照</div>
+</div>
+<div class="thm"><span class="lb">原理</span>网格的价值：①<b>一致性</b>——多页/多物料的秩序感；②<b>效率</b>——不用每次重新发明构图；③<b>表达基线</b>——破格（元素故意越出网格）之所以有力，正因底下的秩序存在。网格是骨架，不是牢笼：瑞士风格说「先服从网格」，后现代说「先懂网格再打破」。</div>
+<div class="tip"><span class="lb">大白话</span>网格之于版面，就像格律之于诗。不守格律的诗不一定差，但那得是「懂了再破」，而不是「根本不会」。</div>
+
+<h3 id="c7s2">7.2　版式四大原则</h3>
+<table class="t-txt">
+<tr><th>原则</th><th>含义</th><th>常见错误</th></tr>
+<tr><td>亲密性</td><td>相关的靠近，无关的远离</td><td>标题与正文距离大于正文与下一段</td></tr>
+<tr><td>对齐</td><td>一切元素与某条线发生关系</td><td>居中、左、右混用；元素「飘」着</td></tr>
+<tr><td>重复</td><td>同一视觉语言贯穿全篇</td><td>每页换一套色与字</td></tr>
+<tr><td>对比</td><td>差异要足够大才有层级</td><td>18px 与 20px 的「伪层级」</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>四原则里最被低估的是<b>亲密性</b>：观众靠「物理距离」理解信息从属关系（仍是格式塔接近性）。改版式的第一刀永远是调间距，而不是换字体。</div>
+
+<h3 id="c7s3">7.3　实战排版流程</h3>
+<div class="thm"><span class="lb">原理</span>可复用的六步法：① 罗列全部信息并分主次（必放/可放/删）；② 选画幅与网格；③ 定「骨架三面」（主图面/标题面/信息面，见 4.3）；④ 摆放并统一对齐线；⑤ 建立字级阶梯（一般 3–4 级字号）；⑥ 留白校验——退远看，版面最亮/最大/最孤立的块是不是你想让看的那个。全程用<b>灰块打稿</b>，最后才放图与精修字体。</div>
+<div class="ex"><span class="lb">例子</span>一张课程招生海报：主图面（讲师剪影，占 50%）→ 标题面（一句主张「学会设计，从看懂开始」，占 25%）→ 信息面（时间/地点/二维码组成的信息块，靠亲密性聚拢）→ 四周留白 ≥ 版面宽 8%。退远 3 米检查：第一眼是标题还是主图？按传播目标校正。</div>
+<div class="sum"><span class="lb">本章要点</span>① 网格=页边距/栏/间距，12 栏是屏幕端标准；② 四原则：亲密、对齐、重复、对比，第一刀先调间距；③ 六步流程：分信息→选网格→打面块→统一对齐→字级阶梯→留白校验；④ 破格是高级技巧：先有秩序，破格才有力量。</div>
+<details class="sol"><summary>本章自测：版面「说不上来的乱」，按什么顺序诊断？</summary><p>按四原则顺序查：① 亲密性——各组信息之间是否有清晰间隔节奏（组内近、组间远）；② 对齐——是否每条边都对着某条网格线，有没有飘着的元素；③ 对比——字号是否只差一两号形成伪层级，把层级拉开到明显（如 40/18/12）；④ 重复——色、字、图标是否各用一套。若以上都成立仍显乱，检查信息量是否超载：删掉「可放」级信息。诊断工具：转灰度+眯眼看明度块面。</p></details>
+<h2 class="chapter" id="ch8">第八章　图形、图像与符号</h2>
+
+<h3 id="c8s1">8.1　图形语言与符号学</h3>
+<div class="def"><span class="lb">定义</span>符号学三层次：<b>图标（icon）</b>——靠相似性的图形（照片、拟物图标）；<b>索引（index）</b>——靠因果/痕迹指向对象（烟=火，脚印=人来过）；<b>象征（symbol）</b>——靠约定俗成（红十字、鸽子=和平）。越靠象征，越需要观众「学过」；面向大众传播时，优先用相似性强的图形。</div>
+<div class="thm"><span class="lb">原理</span>图形创意的常见修辞：<b>隐喻/换置</b>（用 A 替换 B 的一部分讲双关）、<b>同构</b>（两形共用轮廓）、<b>夸张变形</b>、<b>拟人</b>、<b>悖论/矛盾空间</b>（埃舍尔式，制造记忆点）。它们与文学修辞同构——好的图形文案常常「一图胜千言」的原因，是它完成了一次<b>视觉双关</b>。</div>
+
+<h3 id="c8s2">8.2　图像类型与处理</h3>
+<table class="t-txt">
+<tr><th>类型</th><th>优势</th><th>注意</th></tr>
+<tr><td>摄影</td><td>真实、可信、细节丰富</td><td>裁切方向与视线方向要给文案留位；统一调色以保持系列感</td></tr>
+<tr><td>插画</td><td>风格化、表现现实中不可拍之物</td><td>风格需与品牌气质匹配且全案统一</td></tr>
+<tr><td>图标/信息图</td><td>高效、系统、跨语言</td><td>同套图标统一线宽、圆角与栅格</td></tr>
+<tr><td>3D/渲染</td><td>材质与光感、产品展示</td><td>注意与平面元素的透视和光源一致性</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>用图三问：这张图<b>帮助理解</b>了吗？<b>风格统一</b>吗（放全案里像一家人）？<b>有版权</b>吗（→13.3）？与文案的关系只有三种最佳：图先文后（情绪）、文先图后（说理）、图文互证（说服）——避免图文各说各话。</div>
+
+<h3 id="c8s3">8.3　标志与图形创意基础</h3>
+<div class="thm"><span class="lb">原理</span>标志（logo）三种基本形态：<b>字标</b>（wordmark，如 Google）、<b>图形标</b>（如苹果）、<b>组合标</b>（字+图）。好标志的检验：① 缩到 16px 仍可识别；② 单色（全黑/全白）仍成立；③ 与品牌名或行业有关联；④ 难被模仿（有独特记忆点）。做法上先从<b>几何栅格与负空间</b>入手，用格式塔的闭合与图底关系制造巧思，而不是堆细节。</div>
+<div class="ex"><span class="lb">例子</span>FedEx 的负空间箭头（E 与 x 之间）=「速度与精准」的索引，是「少即是多」的经典：细节越少，被发现的那一处越被津津乐道。</div>
+<div class="sum"><span class="lb">本章要点</span>① 图形三层次：图标/索引/象征，大众传播优先相似性；② 创意修辞=视觉双关：换置、同构、负空间；③ 选图先问「帮理解、够统一、有版权」；④ 标志先过四关：小尺寸、单色、有关联、难模仿。</div>
+<details class="sol"><summary>本章自测：为什么很多世界级 logo 极简单色，反而显得高级有力？</summary><p>① 认知负荷低：极简形状识别快、记忆编码短；② 适应性强：单色跨媒介（印刷、雕刻、屏幕、 favicon）稳定一致，一致性正是品牌资产的前提（→第9章）；③ 语义浓缩：减法逼着设计把品牌概念提炼成唯一符号，观众解读到的「巧思」（如负空间）会转化为好感与传播。极简是结果——先有清晰概念，再做减法，顺序反了就只剩空洞。</p></details>
+<h2 class="chapter" id="ch9">第九章　品牌与VI设计</h2>
+
+<h3 id="c9s1">9.1　品牌与品牌资产</h3>
+<div class="def"><span class="lb">定义</span><b>品牌</b>是受众对某个产品/组织全部体验的<b>联想总和</b>；<b>品牌识别（identity）</b>是品牌希望被感知的样子；<b>品牌形象（image）</b>是公众实际感知的样子。视觉传达做的是前者，并努力让后者向它靠拢。<b>品牌资产</b>的核心成分是「辨识度 × 一致性 × 联想质量」。</div>
+<div class="thm"><span class="lb">原理</span>视觉一致性之所以值钱：每次一致的出现都是一次<b>重复曝光</b>，降低识别成本、累积信任。格式塔的相似性在这里变成商业逻辑——「长得像一家人」的物料让每次传播都在为同一个记忆账户存款；而风格漂移（每次一个样）等于每次都从零开始。</div>
+
+<h3 id="c9s2">9.2　VI 系统的构成</h3>
+<table class="t-txt">
+<tr><th>层级</th><th>内容</th><th>示例</th></tr>
+<tr><td>基础系统</td><td>标志与释义、标准字、标准色、辅助图形、字体规范、最小尺寸与禁用规则</td><td>logo 网格稿、专色号（PANTONE/CMYK/RGB）</td></tr>
+<tr><td>应用系统</td><td>名片/信纸、包装、导视、车辆、工服、门店、社媒模板、PPT模板</td><td>每一项都标注用色用字与留白规则</td></tr>
+<tr><td>规范与治理</td><td>使用守则、审批流程、错误示例（negative examples）</td><td>「禁止拉伸、禁止换色、禁止加阴影」页</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>VI 手册的价值不在厚度，而在<b>可执行</b>：拿到手册的人不找设计师也能做对。务必包含「错误示范」——告诉非设计师「不要做什么」比列十条正确规则更有效。</div>
+
+<h3 id="c9s3">9.3　品牌设计流程</h3>
+<div class="flow">
+<span class="fnode">品牌策略<br><small>定位·人群·个性关键词</small></span><span class="farr">→</span>
+<span class="fnode">概念<br><small>把个性译成视觉隐喻</small></span><span class="farr">→</span>
+<span class="fnode">视觉探索<br><small>多方向草图</small></span><span class="farr">→</span>
+<span class="fnode">系统化<br><small>色·字·形规范</small></span><span class="farr">→</span>
+<span class="fnode">应用测试<br><small>小尺寸/单色/真实场景</small></span><span class="farr">→</span>
+<span class="fnode last">交付治理<br><small>VI手册·模板</small></span>
+</div>
+<div class="ex"><span class="lb">例子</span>给一个山地露营地做品牌：策略关键词「野趣而不粗糙」→ 概念隐喻「等高线与篝火」→ 字标把笔画做成等高线肌理、辅助图形是篝火同心圆 → 主色选苔绿+火橙互补（5.2）→ 测试：缝在背包织带上的单色版仍清晰 → 手册规定火橙仅用于行动信息，不超过版面 10%。</div>
+<div class="sum"><span class="lb">本章要点</span>① 品牌是联想总和，识别靠「一致」累积资产；② VI=基础系统+应用系统+治理规则，错误示范页必不可少；③ 流程从策略到概念再到视觉，先有词后有形；④ 所有视觉决定（色/字/图形）都要能追溯到品牌关键词。</div>
+<details class="sol"><summary>本章自测：客户说「logo 好像太简单了，能不能加点东西」时，如何专业地回应？</summary><p>把讨论从「审美口味」拉回「检验标准」：logo 的任务是识别而非装饰（8.3）。用四关检验给客户看——① 缩到 favicon 尺寸：加细节后是否糊掉；② 单色版（刻印/绣线场景）是否成立；③ 与品牌概念是否强关联；④ 传播中是否易记易画（电梯测试：员工能否徒手画出）。再展示加装饰后的灰度测试：焦点涣散、远看变墨团。若客户仍要「丰富感」，把表达欲导向辅助图形与应用系统——那里才是细节安家的地方。</p></details>
+<h2 class="chapter" id="ch10">第十章　广告与招贴设计</h2>
+
+<h3 id="c10s1">10.1　广告的传播逻辑</h3>
+<div class="thm"><span class="lb">原理</span>广告文案的经典结构 <b>AIDA</b>：注意（Attention）→兴趣（Interest）→欲望（Desire）→行动（Action）。对应到画面就是：<b>钩子（图像/标题）→ 卖点 → 信任与利益 → 行动指令（CTA）</b>。一切元素必须归入这个漏斗，无关元素一律删。</div>
+<div class="def"><span class="lb">定义</span><b>核心信息（key message）</b>：这则广告希望观众记住的<b>一句话</b>。先写这句话，再设计画面；画面只是这句话的放大器。检验标准：观众看完后口头复述的，就是这句话吗？</div>
+
+<h3 id="c10s2">10.2　招贴的结构与创意</h3>
+<div class="thm"><span class="lb">原理</span>招贴（海报）的「3 米法则」：3 米看懂大标题+主形象，1 米读完次级信息，0.5 米拿到行动信息（时间/地点/码）。结构上由三块组成：<b>主形象</b>（占最大体量，承载创意）、<b>主标题</b>（一句话，字号通常为版面最大文字）、<b>信息块</b>（亲密性聚拢，见 7.2）。</div>
+<div class="ex"><span class="lb">例子</span>公益控烟海报：核心信息「烟也抽你的肺」。创意用视觉双关（8.1）——把香烟滤嘴与肺叶同构。若只是放「吸烟有害健康」四个字，注意与记忆都无从谈起；创意的价值=把说教翻译成让人<b>自己看懂</b>的图像，看懂瞬间的「顿悟感」就是记忆点。</div>
+<div class="tip"><span class="lb">提醒</span>创意自检三问：① 隐藏 3 秒后观众记得的画面元素是不是核心信息？② 不看文字能否大致猜到意思？③ 有没有可以删掉的装饰？三问全过才算合格。</div>
+
+<h3 id="c10s3">10.3　系列与延展</h3>
+<div class="thm"><span class="lb">原理</span>系列海报=「<b>固定框架 + 变量模块</b>」：构图、网格、字体、色带固定（重复→品牌感），只替换创意变量（图像/双关）形成组内变化。系列的本质是用格式塔相似性造「一家人」，用变化造「看下去的欲望」。投放时还要做<b>媒介适配</b>：同一创意在电梯屏、朋友圈、地铁灯箱上的裁切、时长与字号各不相同。</div>
+<div class="sum"><span class="lb">本章要点</span>① AIDA 是画面元素的分配表；② 先写核心信息那一句话，再设计；③ 招贴三块：主形象/主标题/信息块，按 3-1-0.5 米层级组织；④ 创意=视觉双关+顿悟感，自检三问；⑤ 系列海报=固定框架+变量模块，投放须做媒介适配。</div>
+<details class="sol"><summary>本章自测：促销广告和品牌广告在视觉策略上有什么系统差异？</summary><p>促销广告目标是短期行动：高饱和对比色（5.3 的紧迫感）、大字号利益点（折扣数字最大）、斜线动势与爆炸贴（4.2 斜线的动感）、信息密度高但漏斗极短（看到即买）。品牌广告目标是长期联想：克制用色、留白多、创意概念优先于卖点、允许观众「解码」（双关），以建立记忆与好感。混淆两者的典型错误是品牌画面塞满促销信息（稀释联想），或促销画面过于含蓄（转化率崩塌）。</p></details>
+<h2 class="chapter" id="ch11">第十一章　包装设计</h2>
+
+<h3 id="c11s1">11.1　包装的功能与结构</h3>
+<div class="def"><span class="lb">定义</span>包装四功能：<b>保护</b>（运输、保质）、<b>容纳</b>（形态适配内容物）、<b>传达</b>（自述卖点与信息）、<b>增值</b>（体验、礼品感、二次利用）。包装是「最接近人手」的媒介——它同时面对<b>货架上的眼</b>和<b>手里的手</b>。</div>
+<div class="thm"><span class="lb">原理</span>结构先行：先定盒型/瓶型/袋型与拿取方式，再谈平面。展开图上的「版面分配」与印刷工艺（烫金、UV、专色、压纹）是包装的两门手艺；刀版图要预留出血与糊口，文字避开折线与裁切危险区。</div>
+
+<h3 id="c11s2">11.2　货架逻辑与信息层级</h3>
+<div class="thm"><span class="lb">原理</span>货架三米原则：<b>3 米</b>（品类与品牌被认出——靠色块阵型与独特符号）、<b>1 米</b>（看懂品名与核心卖点——正面主版面）、<b>0.3 米</b>（拿起后读背面信息——成分、用法、信任状）。正面只放三样：<b>品牌、品类名、一句话卖点</b>，其余全部退到背面与侧面。</div>
+<div class="ex"><span class="lb">例子</span>货架测试法：把自己设计的包装缩小到 3×3 cm（模拟货架远观）混入竞品截图阵列——2 秒内能否被找到？色块是否与品类领头羊形成「贴身跟随或刻意反差」的明确策略？跟随时注意法律与道德边界，反差则靠品类互补色（5.2）。</div>
+<div class="tip"><span class="lb">提醒</span>包装的信息有法定强制项（配料表、净含量、生产者信息、条码等），先查对应品类的标签法规再排版——合规信息不完整，再好看也不能上架。</div>
+
+<h3 id="c11s3">11.3　材料与可持续</h3>
+<div class="thm"><span class="lb">原理</span>当代包装两大命题：<b>减塑与可回收</b>（单一材料更易回收、留出回收标识与分类指引）、<b>体验设计</b>（开箱节奏、二次利用、可拍性）。可持续不是贴一张绿色标签（那是 5.3 色彩心理的滥用），而是材料、结构与印刷工艺的联合决策；过度包装在多地已是法规问题。</div>
+<div class="sum"><span class="lb">本章要点</span>① 包装四功能：保护/容纳/传达/增值，结构与工艺先行；② 货架 3–1–0.3 米层级，正面只有品牌+品类+一句话卖点；③ 3×3cm 缩小测试与竞品阵型策略（跟随或反差）；④ 强制标签合规是底线；⑤ 可持续=材料与结构决策，不是绿色贴纸。</div>
+<details class="sol"><summary>本章自测：为什么说包装是「最接近人手」的媒介？这对设计意味着什么？</summary><p>广告只经过眼睛，包装还要经过手：拿起、翻转、开启、倒出。这意味着设计对象不是一张平面而是「时间中的体验序列」——正面（被看见）→ 侧面/背面（被拿起后阅读）→ 开启（阻尼、撕口、声音）→ 使用中与用完（二次利用或丢弃路径）。每个环节都有情绪峰值：开箱瞬间的仪式感是礼品溢价与社交传播的来源。因此包装设计师要像导演一样编排触摸顺序，而不只是画展开图。</p></details>
+<h2 class="chapter" id="ch12">第十二章　UI、交互与动态视觉</h2>
+
+<h3 id="c12s1">12.1　屏幕端设计基础</h3>
+<div class="def"><span class="lb">定义</span>屏幕端关键概念：<b>px 与倍率</b>（设计稿以逻辑像素为准，@2x/@3x 导出）、<b>安全区</b>（刘海、手势条避让）、<b>触控热区</b>（最小约 44×44pt）、<b>响应式断点</b>（同一页面在手机/平板/桌面的重排规则）。</div>
+<div class="thm"><span class="lb">原理</span>UI 的视觉传达守则仍是老朋友：层级（2.3）、亲密性（7.2）、明度对比（5.1）——但多了一条硬约束：<b>可读性与可用性优先于风格</b>。正文对比度建议 ≥4.5:1（WCAG 无障碍标准）；状态必须不只靠颜色区分（色弱用户），辅以图标或文字。</div>
+<div class="tip"><span class="lb">提醒</span>UI 里「传达」变成「引导任务」：按钮要像按钮（可供性 affordance）、可点的要能点、当前在哪要始终可见（面包屑/高亮）。视觉传达设计师进入 UI 的最大转变：从「一稿定稿」到「一一套状态」——按钮有默认/悬停/按下/禁用四态。</div>
+
+<h3 id="c12s2">12.2　设计系统</h3>
+<div class="thm"><span class="lb">原理</span><b>设计系统（Design System）</b>=设计版的 VI（9.2）：把颜色、字体、间距（常用 8pt 基数）、圆角、阴影、组件抽象成<b>令牌（token）+组件库</b>，设计与代码共用同一套变量。价值与 VI 相同——一致性、效率、规模化协作。典型参照：Material Design、Apple HIG。</div>
+<div class="ex"><span class="lb">例子</span>把「主色 #1a5276」定义为 token `--color-primary`：换肤时只改一个变量，全站按钮、链接、图标同步更新。这相当于把「品牌一致性」从纪律变成机制。</div>
+
+<h3 id="c12s3">12.3　动态与动效</h3>
+<div class="thm"><span class="lb">原理</span>动效三用途：<b>反馈</b>（按下有回弹）、<b>引导</b>（动线指示下一步）、<b>叙事</b>（动态海报、品牌影片）。节奏参考：界面反馈 100–300ms，过渡 200–500ms；缓动曲线（ease-out 入场快收尾缓）比时长更能决定「手感」。动态海报=把招贴的 3 秒法则变成时间轴：前 1 秒给钩子，随后卖点浮现，结尾落版（品牌+CTA）。</div>
+<div class="sum"><span class="lb">本章要点</span>① 屏幕端：倍率、安全区、44pt 热区、响应式断点；② 对比度 ≥4.5:1，状态不只靠颜色；③ 设计系统=token+组件库，一致性变成机制；④ 动效三用途：反馈/引导/叙事，缓动曲线决定手感；⑤ 动态海报把 3 秒法则搬到时间轴上。</div>
+<details class="sol"><summary>本章自测：静态海报设计师转向 UI，最容易踩的三个坑是什么？</summary><p>① 把界面当海报排：追求大图与戏剧化构图，牺牲任务效率与信息密度——UI 是工具，用户来办事而非欣赏；② 忽略多状态与真实数据：只画理想态，不设计空态、加载、错误与超长文本截断；③ 无障碍与规范缺位：对比度不足、热区过小、只靠颜色表达状态。共同根源是媒介观未转换：海报是单向传播，UI 是双向交互，评价标准从「被看懂」变成「被顺利用完」。</p></details>
+<h2 class="chapter" id="ch13">第十三章　设计流程、工具与规范</h2>
+
+<h3 id="c13s1">13.1　完整设计流程</h3>
+<div class="flow">
+<span class="fnode">Brief<br><small>对谁说·说什么·在哪说</small></span><span class="farr">→</span>
+<span class="fnode">调研<br><small>受众·竞品·场景</small></span><span class="farr">→</span>
+<span class="fnode">策略<br><small>核心信息一句话</small></span><span class="farr">→</span>
+<span class="fnode">草图<br><small>多方向小稿</small></span><span class="farr">→</span>
+<span class="fnode">执行<br><small>精修·规范落地</small></span><span class="farr">→</span>
+<span class="fnode">校验<br><small>四层评价自检</small></span><span class="farr">→</span>
+<span class="fnode last">交付<br><small>文件·规范·复盘</small></span>
+</div>
+<div class="thm"><span class="lb">原理</span>两个关键习惯：① <b>草图先行</b>——在便宜的阶段（纸笔小稿，每方向 5 分钟）穷举方向，进软件前先收敛；② <b>提案讲策略</b>——向客户展示时先讲「为什么」（策略→概念），再讲「是什么」（视觉）。客户否掉的第 8 版常常是第 1 版策略就没对齐。</div>
+
+<h3 id="c13s2">13.2　常用工具地图</h3>
+<table class="t-txt">
+<tr><th>环节</th><th>主流工具</th><th>说明</th></tr>
+<tr><td>矢量与版式</td><td>Illustrator、Affinity Designer/Publisher、CorelDRAW</td><td>logo、包装展开图、印刷排版</td></tr>
+<tr><td>图像处理</td><td>Photoshop、Affinity Photo</td><td>摄影修图、合成</td></tr>
+<tr><td>UI与原型</td><td>Figma、Sketch、即时设计</td><td>组件库、协作、交付</td></tr>
+<tr><td>三维与动效</td><td>Blender、C4D、After Effects、Principle</td><td>产品渲染、动态海报、UI动效</td></tr>
+<tr><td>AI辅助</td><td>文生图、生成填充、智能扩图</td><td>灵感与素材初稿；注意版权与商用条款</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>工具按「任务」选而非按「熟悉」选：印刷交付必须用 CMYK 与出血的排版工具；多页长文档（画册）用带母版/段落样式功能的工具，手排是灾难之源。</div>
+
+<h3 id="c13s3">13.3　交付规范与版权</h3>
+<div class="thm"><span class="lb">原理</span>印刷交付清单：CMYK 色彩模式、出血 3mm、文字转曲或嵌入、图像 300dpi、黑字用单黑 K100（四色黑易套印不准）、条码与专色核对。屏显交付：sRGB、@2x/@3x 或 SVG/图标字体、切图命名规范。版权三条线：字体授权（商用≠免费）、图片授权（图库协议范围）、AI 生成物的版权与平台条款——<b>授权看合同，不看「网上都在用」</b>。</div>
+<div class="sum"><span class="lb">本章要点</span>① 流程七步，草图先行、提案先讲策略；② 工具按任务选，印刷与屏幕交付各自有清单；③ 字体/图库/生成物，版权看授权合同；④ 交付质量（转曲、出血、dpi）是职业化与业余的分界线。</div>
+<details class="sol"><summary>本章自测：客户反复改稿不停，最可能的流程根源是什么？怎么治？</summary><p>根源通常在流程前端而非前端审美：Brief 没有锁定「核心信息一句话」与验收标准，导致每版都在响应客户此刻的新念头。治理方法：① Brief 阶段用书面确认三大问题（对谁/说什么/在哪），并约定修改轮次；② 提案时先对齐策略再展示视觉，把讨论锚定在「是否达成了策略目标」；③ 每版附「对照核心信息」的自检说明。改稿若指向新策略，属于新需求，应重开 Brief——这不是态度问题，而是把讨论从口味拉回目标。</p></details>
+<h2 class="chapter" id="ch14">第十四章　创意方法、审美与批评</h2>
+
+<h3 id="c14s1">14.1　创意生成方法</h3>
+<div class="thm"><span class="lb">原理</span>创意不是等灵感，而是<b>方法化的联想</b>。三个可靠工具：① <b>强制关联</b>——随机抽取两个词（产品词 × 情绪词/场景词），逼出连接它们的视觉方案，先求数量（30 个小稿）再筛选；② <b>逆向思考</b>——写下行话的反面（「清新」→ 试「浑浊」），反向常常更醒目；③ <b>5-3-1 法</b>——5 个方向、各出 3 个变体、收敛成 1 个提案，保证「广度里的深度」。发散（divergent）与收敛（convergent）交替，是所有创意方法的节拍器。</div>
+<div class="def"><span class="lb">定义</span><b>创意简报→概念→创意</b>的翻译链：策略给方向（关键词），概念给隐喻（把品牌翻译成一个视觉双关），创意给执行（怎么画）。检验一个创意是否合格：能否用一句「__ 是 __」的比喻句说清（例：护腕是手的热气球）。</div>
+
+<h3 id="c14s2">14.2　审美修养的积累</h3>
+<div class="tip"><span class="lb">提醒</span>审美=见过+拆过+仿过。可执行的积累方案：① <b>建立灵感库</b>：每周收集 10 件作品，且每件必须写一句「它好在哪」（把收藏变成分析）；② <b>拆解练习</b>：每月把 1 件好作品拆成网格、色板、字级、构图骨架（逆向出结构，再正向重做）；③ <b>限量仿作</b>：只用 2 种颜色+2 个字重重做一张海报，感受约束下选择的滋味；④ 定期回头用本课四层标准（1.1）评自己三个月前的作品。</div>
+
+<h3 id="c14s3">14.3　设计批评与作品集</h3>
+<div class="thm"><span class="lb">原理</span>批评的标准框架即本课四层：<b>吸引/理解/记忆/行动</b>，外加一层「<b>恰当</b>」（风格是否匹配品牌与场景）。有效的批评句式是「目标—证据—问题」：「目标是 3 秒传达 X，但我的眼睛先落在 Y 上，因为 Z 的对比更强」——谈证据与目标，不谈口味。「我觉得不好看」是噪音，「没传达 X」是批评。</div>
+<div class="thm"><span class="lb">原理</span>作品集原则：<b>少而深</b>——6–8 个项目，每个讲完整故事（问题→策略→过程→结果），附被否掉的方案与理由，比 20 张成品图更有说服力。排版即自我证明：作品集本身的版式就是你的第一件作品（用上全部 1–13 章）。</div>
+<div class="sum"><span class="lb">本章要点</span>① 创意=发散与收敛的节拍：强制关联、逆向、5-3-1；② 审美靠「见-拆-仿」的循环积累，收藏必须配分析；③ 批评用「目标-证据-问题」，谈证据不谈口味；④ 作品集 6–8 个完整故事，过程与被否方案是加分项。</div>
+<details class="sol"><summary>毕业自测：拿到「为一个社区书店做开业宣传」的任务，请完整走一遍本课流程。</summary><p>① Brief：对谁说（周边 1.5km 居民/学生）、说什么（一句话核心信息，如「楼下有间会留人的书店」）、在哪说（社区海报、朋友圈、店招）。② 调研：竞品是附近咖啡馆与线上书城，差异点在「人的温度」。③ 策略：关键词「停留、温度、隔壁感」→ 概念隐喻「书店是社区的灯」；④ 视觉：主形象用橱窗暖光负空间藏书架剪影（8.1），主色暖橙+纸白（5.3 温度），主标题手写体×正文黑体（6.2），系列海报用固定框架+变量（书名金句轮换，10.3）。⑤ 包装与延展：店卡、书签、开团购立牌（11、9章）。⑥ 自检：3米看懂主标题？灰度层级？单色版成立？⑦ 交付：印刷出血与转曲清单（13.3）。若每一步你都能展开细节，这门课就毕业了。</p></details>
+<h2 class="chapter" id="appendix">附录　术语表与书单</h2>
+<h3>A.1　核心术语中英对照</h3>
+<table class="t-txt">
+<tr><th>中文</th><th>英文</th><th>释义速查</th></tr>
+<tr><td>视觉层级</td><td>Visual Hierarchy</td><td>画面信息的被注意顺序（2.3）</td></tr>
+<tr><td>格式塔原理</td><td>Gestalt Principles</td><td>大脑自动组织整体的六条法则（2.2）</td></tr>
+<tr><td>负空间</td><td>Negative Space</td><td>主体之外的空白区域，可承载图形（8.3）</td></tr>
+<tr><td>网格</td><td>Grid</td><td>版面不可见的对齐框架（7.1）</td></tr>
+<tr><td>出血</td><td>Bleed</td><td>印刷裁切预留的延展区域，通常 3mm（13.3）</td></tr>
+<tr><td>色相/明度/纯度</td><td>Hue / Value / Chroma</td><td>色彩三属性（5.1）</td></tr>
+<tr><td>专色</td><td>Spot Color (PANTONE)</td><td>预混油墨印刷的固定色号（9.2）</td></tr>
+<tr><td>衬线体/无衬线体</td><td>Serif / Sans-serif</td><td>带端点装饰/无装饰的字族（6.1）</td></tr>
+<tr><td>字重</td><td>Weight</td><td>笔画粗细等级（6.1）</td></tr>
+<tr><td>亲密性</td><td>Proximity</td><td>相关的靠近分组（7.2）</td></tr>
+<tr><td>可供性</td><td>Affordance</td><td>形态暗示使用方式（12.1）</td></tr>
+<tr><td>设计系统/令牌</td><td>Design System / Token</td><td>变量化的视觉规范库（12.2）</td></tr>
+<tr><td>无障碍对比度</td><td>Contrast Ratio (WCAG)</td><td>正文 ≥4.5:1 的可读标准（12.1）</td></tr>
+<tr><td>行动号召</td><td>Call to Action (CTA)</td><td>引导观众行动的指令元素（10.1）</td></tr>
+<tr><td>视觉识别系统</td><td>Visual Identity (VI)</td><td>品牌视觉的规范总集（9.2）</td></tr>
+</table>
+<h3>A.2　推荐书单（分类阅读地图）</h3>
+<div class="tip"><span class="lb">提醒</span>读法：<b>先读★标的基础书，再按方向分支深入</b>；每读完一本，就做本书对应章节的练习加以巩固。书是「慢变量」，配上第14章的「见-拆-仿」节律才见效。</div>
+<h4>① 入门基础（全方向必读）</h4>
+<table class="t-txt">
+<tr><th>书名（作者）</th><th>对应章节</th><th>一句话推荐</th></tr>
+<tr><td>★《写给大家看的设计书》Robin Williams</td><td>第7章</td><td>亲密/对齐/重复/对比四原则的最佳入门，读完立刻能自查版面</td></tr>
+<tr><td>★《写给大家看的色彩书》梁景红</td><td>第5章</td><td>中文语境下的色彩系统入门，配合 60–30–10 实操</td></tr>
+<tr><td>★《设计中的设计》原研哉</td><td>第3章</td><td>理解「设计是传达」的气质之书，建立问题意识</td></tr>
+<tr><td>《设计心理学》Don Norman</td><td>第2、12章</td><td>可供性与用户心智，转 UI 前的必修</td></tr>
+</table>
+<h4>② 版式·字体·网格</h4>
+<table class="t-txt">
+<tr><th>书名（作者）</th><th>对应章节</th><th>一句话推荐</th></tr>
+<tr><td>★《平面设计中的网格系统》Josef Müller-Brockmann</td><td>第7章</td><td>网格系统的方法论源头，瑞士风格原文</td></tr>
+<tr><td>《平面设计中的绘画构成》/《版式设计原理》佐佐木刚士</td><td>第7章</td><td>大量案例改稿对比，适合自查坏版式</td></tr>
+<tr><td>《西文字体》小林章</td><td>第6章</td><td>把西文排字细节讲透，中英混排必读</td></tr>
+<tr><td>《字体故事》西蒙·加菲尔德</td><td>第6章</td><td>字体史话，轻松读物，培养字体眼光</td></tr>
+</table>
+<h4>③ 色彩·图形·创意</h4>
+<table class="t-txt">
+<tr><th>书名（作者）</th><th>对应章节</th><th>一句话推荐</th></tr>
+<tr><td>《色彩与光线》James Gurney</td><td>第5章</td><td>从观察出发讲光色关系，插画与摄影通吃</td></tr>
+<tr><td>《色彩的性格》/《中国颜色》</td><td>第5.3节</td><td>色彩心理与文化语境的扩展阅读</td></tr>
+<tr><td>《图形创意》林家阳</td><td>第8章</td><td>中文原创图形创意教材，同构/换置手法系统化</td></tr>
+<tr><td>《赖声川的创意学》</td><td>第14章</td><td>创意方法的心法层面，配合 5-3-1 练习</td></tr>
+</table>
+<h4>④ 品牌·广告·包装</h4>
+<table class="t-txt">
+<tr><th>书名（作者）</th><th>对应章节</th><th>一句话推荐</th></tr>
+<tr><td>★《品牌设计法则》Alina Wheeler</td><td>第9章</td><td>VI 全流程百科，手册式工具书</td></tr>
+<tr><td>《一个广告人的自白》大卫·奥格威</td><td>第10章</td><td>广告传播逻辑与职业态度的经典</td></tr>
+<tr><td>《定位》里斯·特劳特</td><td>第9、10章</td><td>品牌策略的底层，视觉决策的「为什么」</td></tr>
+<tr><td>《包装设计》王炳南（或同类结构手册）</td><td>第11章</td><td>刀版、工艺与货架逻辑的实操参考</td></tr>
+</table>
+<h4>⑤ UI·动态·进阶认知</h4>
+<table class="t-txt">
+<tr><th>书名（作者）</th><th>对应章节</th><th>一句话推荐</th></tr>
+<tr><td>《About Face 4：交互设计精髓》</td><td>第12章</td><td>交互设计的系统大部头，选读目标导向设计部分</td></tr>
+<tr><td>《动画设计概论》/《The Illusion of Life》</td><td>第12.3节</td><td>迪士尼十二法则，UI动效的原理来源</td></tr>
+<tr><td>《艺术的故事》贡布里希</td><td>第3章</td><td>审美修养的地基，「没有艺术，只有艺术家」</td></tr>
+<tr><td>《设计中的视觉思维》Colin Ware</td><td>第2章</td><td>视觉认知科学进阶，格式塔的科学背书</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span>书单的优先级排序：<b>①全读 → ②③按当前练习方向选两本 → ④⑤按项目需要现用现读</b>。一年 6–8 本精读+练习，超过多数科班学生的积累速度。</div>
+<h3>A.3　灵感库与工具资源</h3>
+<div class="thm"><span class="lb">原理</span>灵感收集的标准（对应 14.2 的「见-拆-仿」）：<b>Behance / Dribbble</b>（作品集与项目全案）、<b>Pinterest</b>（风格采样）、<b>Fonts in Use / Type is Beautiful</b>（字体应用案例）、<b>Package Observe / 堆糖包装频道</b>（包装）、<b> Mobbin / Figma Community</b>（UI 与设计系统）。收藏必须配一句「它好在哪」的分析，否则只是囤积。</div>
+<h3>A.4　学习资源与灵感网站</h3>
+<p>资源按用途分四类，每类给出「怎么用」的建议——收藏链接不值钱，<b>带着第几章的问题去用</b>才值钱。</p>
+<div class="tip"><span class="lb">提醒</span>视频教程优先顺序：<b>官方文档 &gt; 系统课程 &gt; 碎片短视频</b>。入门期用 YouTube/B站 建立感性认识没问题，但每学一个技巧要回到第13章的流程里练一次，否则只会「看过」不会「会做」。</div>
+<table class="t-txt">
+<tr><th>类别</th><th>推荐</th><th>怎么用</th></tr>
+<tr><td rowspan="4">视频教程（YouTube）</td><td>The Futur</td><td>品牌设计与设计商业化的标杆频道，大量真实提案复盘（对应第9、13章）</td></tr>
+<tr><td>Satori Graphics</td><td>logo与图形设计技巧短课，每集一个小任务（对应第8章）</td></tr>
+<tr><td>Flux Academy</td><td>网页/UI设计与自由职业路线（对应第12章）</td></tr>
+<tr><td>Envato Tuts+ / freeCodeCamp</td><td>软件操作与系统课（工具入门，对应第13章）</td></tr>
+<tr><td rowspan="3">官方文档与课程</td><td>Figma Learn · Adobe 官方教程</td><td>工具的权威用法，比第三方教程更新更快（13.2）</td></tr>
+<tr><td>Material Design · Apple HIG</td><td>两大移动端设计规范的原文，UI 终极依据（12.1–12.2）</td></tr>
+<tr><td>Google Fonts / 思源官方页</td><td>字体的授权与配对指引（6.2）</td></tr>
+<tr><td rowspan="4">论坛与社区</td><td>Behance / Dribbble</td><td>看完整项目过程（Behance 更好）与界面切片（Dribbble）；A.3 灵感库主力</td></tr>
+<tr><td>Reddit: r/graphic_design、r/logodesign</td><td>真实从业者的批评与讨论，适合练习「目标-证据-问题」式点评（14.3）</td></tr>
+<tr><td>站酷 ZCOOL · UI中国</td><td>中文社区，看国内案例、比赛与招聘风向</td></tr>
+<tr><td>Designer Hangout（Slack）/ 即刻设计圈</td><td>提问与同行交流</td></tr>
+<tr><td rowspan="5">灵感与趋势网站</td><td>Awwwards / Site Inspire</td><td>网页视觉的年度水准（12章进阶）</td></tr>
+<tr><td>Brand New（underconsideration）</td><td>品牌换标的专业评论，学「怎么批评」的最佳教材（9、14章）</td></tr>
+<tr><td>Logo Design Love / Identity Designed</td><td>标志与识别系统案例（8.3、9章）</td></tr>
+<tr><td>Packaging of the World / The Dieline</td><td>包装案例库，按品类检索竞品（11章）</td></tr>
+<tr><td>It's Nice That / Creative Boom</td><td>当代平面与插画趋势报道（3.3）</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span>资源的使用节律建议：每周固定 1 小时逛灵感站并写入灵感库（14.2）；每月挑 1 个 Behance 完整案例做逆向拆解（网格/色板/字级）；每个新软件技巧 48 小时内在自己的练习里用掉一次。<b>资源是弹药，练习才是扳机。</b></div>
+<div class="foot">视觉传达设计 完整教程 · 从认识、基础到进阶的 0→1 自学体系<br>学完的毕业考：向朋友完整讲清一件你喜欢的海报/包装——用四层标准（吸引/理解/记忆/行动）+ 格式塔 + 色彩与字体的依据，说清「它为什么好」。</div>
+</main>
+</div>
+<button id="top">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

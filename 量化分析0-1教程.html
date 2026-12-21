@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量化分析 完整教程（基础入门 → 进阶 → 操盘实操）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 手绘风核心图形 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+th{background:#21486b;color:#fff;padding:9px 12px;text-align:left;font-weight:600}
+td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#f7fafc}
+code{background:#eef2f6;border:1px solid #dbe3ec;border-radius:5px;padding:1px 6px;font-size:.92em;font-family:Consolas,"Courier New",monospace;color:#1a5276}
+pre{background:#1f2d3d;color:#d8e8f8;border-radius:10px;padding:16px 20px;overflow-x:auto;line-height:1.7;font-size:13.5px}
+pre code{background:none;border:none;color:#d8e8f8;padding:0;font-size:1em}
+pre .cm{color:#7a9bb8}.pre .kw{color:#f0c674}
+details.sol{margin:12px 0;border:1px dashed #a9d8bc;border-radius:8px;padding:10px 16px;background:#fafcfa}
+details.sol summary{cursor:pointer;font-weight:700;color:var(--acc)}
+#top{position:fixed;right:26px;bottom:30px;width:44px;height:44px;border-radius:50%;border:none;background:#21486b;color:#fff;font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;z-index:400;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+#top.show{opacity:.92;pointer-events:auto}
+.foot{text-align:center;color:var(--muted);font-size:13.5px;margin-top:56px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:960px){
+#layout{flex-direction:column}
+#toc{position:sticky;top:0;width:100%;flex:none;height:auto;max-height:52px;overflow:hidden;padding:8px 14px;transition:max-height .3s}
+#toc .toc-body,#toc .grp{display:none}
+#toc.open{max-height:88vh;overflow-y:auto}
+#toc.open .toc-body{display:block}
+main{padding:20px 16px 60px;margin:10px 8px 20px}
+.banner{padding:20px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">量化分析 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：量化分析怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 量化分析全景：从猜到算</a></div>
+<a href="#c1s1">1.1 什么是量化分析</a>
+<a href="#c1s2">1.2 量化的决策闭环</a>
+<a href="#c1s3">1.3 量化 vs 主观交易</a>
+<a href="#c1s4">1.4 本书学习路线图</a>
+<div class="ch"><a href="#ch2">第二章 数学与统计地基</a></div>
+<a href="#c2s1">2.1 收益率：量化的通用语言</a>
+<a href="#c2s2">2.2 波动率与收益分布</a>
+<a href="#c2s3">2.3 相关系数与回归</a>
+<a href="#c2s4">2.4 假设检验：别被运气骗了</a>
+<div class="ch"><a href="#ch3">第三章 Python 量化工具链</a></div>
+<a href="#c3s1">3.1 环境搭建</a>
+<a href="#c3s2">3.2 NumPy 与 Pandas 核心操作</a>
+<a href="#c3s3">3.3 金融数据获取</a>
+<a href="#c3s4">3.4 可视化与净值曲线</a>
+<div class="ch"><a href="#ch4">第四章 金融数据实战</a></div>
+<a href="#c4s1">4.1 K线、复权与收益率计算</a>
+<a href="#c4s2">4.2 数据清洗与对齐</a>
+<a href="#c4s3">4.3 金融时间序列的特殊性</a>
+<a href="#c4s4">4.4 特征与标签工程</a>
+<div class="ch"><a href="#ch5">第五章 技术指标与因子思维</a></div>
+<a href="#c5s1">5.1 趋势类指标：MA 与 MACD</a>
+<a href="#c5s2">5.2 震荡类指标：RSI 与布林带</a>
+<a href="#c5s3">5.3 从"指标"升级到"因子"</a>
+<a href="#c5s4">5.4 四大经典 Alpha 因子族</a>
+<div class="ch"><a href="#ch6">第六章 因子检验与多因子框架</a></div>
+<a href="#c6s1">6.1 因子的第一道关：IC 与 IR</a>
+<a href="#c6s2">6.2 分组回测：单调性检验</a>
+<a href="#c6s3">6.3 因子清洗：去极值、标准化、中性化</a>
+<a href="#c6s4">6.4 多因子合成</a>
+<div class="ch"><a href="#ch7">第七章 组合理论与风险模型</a></div>
+<a href="#c7s1">7.1 均值-方差框架</a>
+<a href="#c7s2">7.2 有效前沿与分散化</a>
+<a href="#c7s3">7.3 CAPM 与因子风险模型</a>
+<a href="#c7s4">7.4 风险平价与等权组合</a>
+<div class="ch"><a href="#ch8">第八章 经典策略库（附代码）</a></div>
+<a href="#c8s1">8.1 双均线趋势策略</a>
+<a href="#c8s2">8.2 动量轮动策略</a>
+<a href="#c8s3">8.3 网格交易策略</a>
+<a href="#c8s4">8.4 配对交易（统计套利）</a>
+<a href="#c8s5">8.5 多因子选股策略</a>
+<div class="ch"><a href="#ch9">第九章 回测方法论：让历史说真话</a></div>
+<a href="#c9s1">9.1 回测引擎的工作原理</a>
+<a href="#c9s2">9.2 四大经典偏差</a>
+<a href="#c9s3">9.3 过拟合：量化的头号杀手</a>
+<a href="#c9s4">9.4 策略评估指标全解</a>
+<div class="ch"><a href="#ch10">第十章 风险管理与资金管理</a></div>
+<a href="#c10s1">10.1 仓位管理：先活下来</a>
+<a href="#c10s2">10.2 止损与止盈</a>
+<a href="#c10s3">10.3 凯利公式与下注比例</a>
+<a href="#c10s4">10.4 回撤控制与杠杆</a>
+<div class="ch"><a href="#ch11">第十一章 实盘执行与工程化</a></div>
+<a href="#c11s1">11.1 回测 → 模拟盘 → 实盘</a>
+<a href="#c11s2">11.2 交易执行：滑点与成本</a>
+<a href="#c11s3">11.3 监控、日志与故障预案</a>
+<a href="#c11s4">11.4 常用实操渠道</a>
+<div class="ch"><a href="#ch12">第十二章 操盘手修炼：复盘与迭代</a></div>
+<a href="#c12s1">12.1 策略归因：赚的到底是谁的钱</a>
+<a href="#c12s2">12.2 复盘体系：每天十分钟</a>
+<a href="#c12s3">12.3 90 天从 0 到 1 路线图</a>
+<a href="#c12s4">12.4 量化的边界与心法</a>
+<div class="ch"><a href="#appa">附录A 公式速查表</a></div>
+<div class="ch"><a href="#appb">附录B 防坑自查清单</a></div>
+<div class="ch"><a href="#appc">附录C 可复用代码模板</a></div>
+<div class="ch"><a href="#appd">附录D 学习资源与书单</a></div>
+</div>
+</nav>
+<main>
+<div class="banner">
+<h1>量化分析 完整教程</h1>
+<p class="sub">基础入门 → 进阶因子 → 操盘实操 · 从「凭感觉下单」到「用系统决策」的 0-1 学习手册</p>
+<p class="use">📖 使用方法：① 第一遍按章序学，例题和代码先遮住答案自己写；② �章末「🎯要点」框是精华，第二遍只看它；③ 第8章策略代码建议逐行敲一遍再跑；④ 附录B防坑清单在上实盘前必须过一遍。全书配自测模式（右上角按钮一键展开/收起全部解答）。</p>
+<button class="qbtn" id="btnOpen">🔓 展开全部解答</button>
+<button class="qbtn" id="btnClose">🔒 收起全部解答</button>
+</div>
+
+<h2 class="chapter" id="map">知识地图：量化分析怎么串起来<small>三段旅程：地基 → 武器 → 上战场</small></h2>
+<p>量化分析不是「一个策略」，而是一条完整的流水线。本书 12 章 + 4 个附录就是按这条流水线组织的：</p>
+<div class="fig"><svg viewBox="0 0 900 150">
+<rect x="10" y="40" width="200" height="70" rx="10" fill="#eef5ff" stroke="#2e86c1" stroke-width="2"/>
+<text x="110" y="70" text-anchor="middle" class="lbl">基础篇（1-4章）</text>
+<text x="110" y="92" text-anchor="middle" class="sub2">数学 · Python · 数据</text>
+<rect x="350" y="40" width="200" height="70" rx="10" fill="#f4f0fb" stroke="#7d5ba6" stroke-width="2"/>
+<text x="450" y="70" text-anchor="middle" class="lbl">进阶篇（5-9章）</text>
+<text x="450" y="92" text-anchor="middle" class="sub2">因子 · 组合 · 策略 · 回测</text>
+<rect x="690" y="40" width="200" height="70" rx="10" fill="#fff9e8" stroke="#c99a2e" stroke-width="2"/>
+<text x="790" y="70" text-anchor="middle" class="lbl">实操篇（10-12章）</text>
+<text x="790" y="92" text-anchor="middle" class="sub2">风控 · 实盘 · 复盘迭代</text>
+<line x1="212" y1="75" x2="346" y2="75" class="ax" marker-end="url(#arw)"/>
+<line x1="552" y1="75" x2="686" y2="75" class="ax" marker-end="url(#arw)"/>
+<text x="280" y="65" text-anchor="middle" class="sub2">会算</text>
+<text x="620" y="65" text-anchor="middle" class="sub2">会做</text>
+<defs><marker id="arw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#6a7480"/></marker></defs>
+</svg><p class="cap"><b>全书流水线</b>：数据进来 → 研究出想法 → 回测验证 → 风控加身 → 实盘运行 → 复盘迭代</p></div>
+<div class="tip"><span class="lb">一句话总纲</span>量化的本质是：<b>把「我认为涨」翻译成可计算的规则 → 在历史上严格检验 → 承认它随时会失效 → 用风控保证错了也死不了 → 用复盘让系统持续进化</b>。每一章都在给这句话加一块砖。</div>
+
+<h2 class="chapter" id="ch1">第一章 量化分析全景：从猜到算<small>基础篇 · 搞清楚「量化」到底在干什么</small></h2>
+
+<h3 id="c1s1">1.1 什么是量化分析</h3>
+<div class="def"><span class="lb">定义</span><b>量化分析（Quantitative Analysis）</b>：用<b>数学模型 + 统计方法 + 程序化执行</b>来研究金融市场、生成投资决策的方法体系。它的核心动作是把模糊的判断（「这只股票好像要涨」）翻译成可计算、可检验的规则（「过去 20 日涨幅排名前 10% 的股票，未来 5 日平均跑赢市场 0.8%，胜率 57%」）。</div>
+<p>一个判断只要做到了「可计算」，就能获得三件主观交易者永远拿不到的东西：</p>
+<table>
+<tr><th style="width:26%">能力</th><th style="width:37%">主观交易者</th><th>量化交易者</th></tr>
+<tr><td><b>可回溯</b></td><td>「这单为什么赚了？」——凭记忆，往往归因错误</td><td>同一规则在十年历史上跑一遍，赚亏都有完整记录</td></tr>
+<tr><td><b>可复制</b></td><td>状态好/坏结果差异巨大，无法教给朋友</td><td>同一段代码，任何人、任何账户跑出来都一样</td></tr>
+<tr><td><b>可证伪</b></td><td>「下次注意」——对了还是运气、错了还是失误，分不清</td><td>统计检验能回答：这个信号的赚钱能力是不是显著异于随机</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span>量化的第一性原理：<b>市场的不完美性会留下统计规律（异象/Alpha），这些规律微弱、不稳定、会被竞争削弱，但确实存在。</b>量化工作的全部内容 = 找到它（研究）→ 验证它（回测）→ 用它（实盘）→ 盯着它失效（风控与迭代）。</div>
+
+<h3 id="c1s2">1.2 量化的决策闭环</h3>
+<p>所有量化系统（不管多复杂）都是同一个闭环的放大版：</p>
+<div class="fig"><svg viewBox="0 0 900 130">
+<rect x="20" y="35" width="150" height="60" rx="9" fill="#eef5ff" stroke="#2e86c1" stroke-width="2"/><text x="95" y="60" text-anchor="middle" class="lbl">① 数据</text><text x="95" y="80" text-anchor="middle" class="sub2">行情/财务/另类</text>
+<rect x="195" y="35" width="150" height="60" rx="9" fill="#eef5ff" stroke="#2e86c1" stroke-width="2"/><text x="270" y="60" text-anchor="middle" class="lbl">② 信号/因子</text><text x="270" y="80" text-anchor="middle" class="sub2">把想法变成数</text>
+<rect x="370" y="35" width="150" height="60" rx="9" fill="#f4f0fb" stroke="#7d5ba6" stroke-width="2"/><text x="445" y="60" text-anchor="middle" class="lbl">③ 组合构建</text><text x="445" y="80" text-anchor="middle" class="sub2">买什么 · 买多少</text>
+<rect x="545" y="35" width="150" height="60" rx="9" fill="#fff9e8" stroke="#c99a2e" stroke-width="2"/><text x="620" y="60" text-anchor="middle" class="lbl">④ 执行</text><text x="620" y="80" text-anchor="middle" class="sub2">下单 · 成本控制</text>
+<rect x="720" y="35" width="160" height="60" rx="9" fill="#edf9f0" stroke="#2e9e5b" stroke-width="2"/><text x="800" y="60" text-anchor="middle" class="lbl">⑤ 风控复盘</text><text x="800" y="80" text-anchor="middle" class="sub2">错了怎么办 · 为何赚亏</text>
+<line x1="170" y1="65" x2="193" y2="65" class="ax" marker-end="url(#arw)"/><line x1="345" y1="65" x2="368" y2="65" class="ax" marker-end="url(#arw)"/><line x1="520" y1="65" x2="543" y2="65" class="ax" marker-end="url(#arw)"/><line x1="695" y1="65" x2="718" y2="65" class="ax" marker-end="url(#arw)"/>
+<path d="M 800 97 Q 800 125 445 125 Q 95 125 95 97" fill="none" stroke="#2e9e5b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arw)"/>
+<text x="445" y="119" text-anchor="middle" class="sub2">反馈：策略失效 → 迭代信号</text>
+</svg><p class="cap"><b>量化决策闭环</b>——本书第2-6章教①②，第7-8章教③，第9章教「在历史上试运行」，第10-12章教④⑤</p></div>
+<div class="tip"><span class="lb">初学者最大误区</span>新手把 90% 精力花在「②信号」（找一个神奇指标），而职业量化把 70% 精力花在「③④⑤」。决定长期生死的恰恰是组合构建、执行成本和风控复盘——这正是本书一半以上篇幅的安排理由。</div>
+
+<h3 id="c1s3">1.3 量化 vs 主观交易：不是取代，是分工</h3>
+<div class="def"><span class="lb">定义</span><b>主观交易</b>依赖人的判断整合信息（如巴菲特读财报、看管理层）；<b>量化交易</b>依赖规则化的模型处理海量信息（如统计套利同时监控 500 只股票）。两者的边界在「规则化程度」——量化的终极特征是：<b>决策在开盘前已经写好，盘中人只是执行者。</b></div>
+<table>
+<tr><th style="width:22%">维度</th><th style="width:39%">量化</th><th>主观</th></tr>
+<tr><td>信息广度</td><td>强：同时处理全市场几千个标的</td><td>深：对少数标的有超越数字的理解</td></tr>
+<tr><td>纪律性</td><td>天然强，不恐惧不贪婪</td><td>靠心性修炼，容易变形</td></tr>
+<tr><td>对黑天鹅</td><td>弱：历史规律会突然失效（模型风险）</td><td>相对灵活：人可以「闻到不对劲」减仓</td></tr>
+<tr><td>容量</td><td>策略有容量上限，拥挤后收益衰减</td><td>容量大但无法规模化复制</td></tr>
+</table>
+<div class="ex"><span class="lb">例题</span>「我每次看到成交量放两倍以上、但股价只涨 1% 就冲高回落，就知道要跌」——这算量化思维吗？<details class="sol"><summary>解答</summary>已经有一半是了：你发现了一个<b>可观测、可重复</b>的模式（放量滞涨）。量化要补的三步：① 把「冲高回落」定义清楚（比如日内回撤超过涨幅一半）；② 拿十年数据统计它出现后的 N 日收益分布，确认不是错觉；③ 定义错了怎么办（止损规则）。第 3-9 章教你把这段话完整落地。</details></div>
+
+<h3 id="c1s4">1.4 本书学习路线图</h3>
+<div class="sum"><span class="lb">要点</span>
+① <b>基础篇（第2-4章）</b>：收益率/波动率/检验 + Python + 数据处理——「会算」；② <b>进阶篇（第5-9章）</b>：指标→因子→检验→组合→策略→回测——「会做」；③ <b>实操篇（第10-12章）</b>：风控→实盘→复盘——「会活」。<br>
+⚠️ 三段缺一不可：跳过基础直接抄策略 = 不会游泳就下水；学完回测不敢实盘 = 造了车不会开。附录 D 的 90 天路线图按周给出具体任务。</div>
+
+<h2 class="chapter" id="ch2">第二章 数学与统计地基<small>基础篇 · 量化的通用语言：收益率、波动率、检验</small></h2>
+
+<h3 id="c2s1">2.1 收益率：量化的通用语言</h3>
+<div class="def"><span class="lb">定义</span>价格本身没有可比性（10 元的股票和 100 元的股票谁「涨得多」没有意义），一切分析都建立在<b>收益率</b>上。
+<b>简单收益率</b>：<span class="frac"><span>P<sub>t</sub> − P<sub>t−1</sub></span><span>P<sub>t−1</sub></span></span>；<b>对数收益率</b>：r<sub>t</sub> = ln(P<sub>t</sub> / P<sub>t−1</sub>)。</div>
+<div class="thm"><span class="lb">原理</span>为什么量化偏爱对数收益率？① <b>可加性</b>：n 期总对数收益 = 各期对数收益之和，时序统计方便；② <b>近似性</b>：小收益时 r ≈ ln(1+r)，两者几乎相等；③ <b>分布性</b>：对数收益更接近正态分布，统计工具箱才适用。工程上：做<b>统计/建模</b>用对数收益，做<b>资金/报告</b>用简单收益。</div>
+<div class="f">年化收益 ≈ 日均对数收益 × 252（A股年均交易日）　·　年化后换回简单收益：R = e<sup>r</sup> − 1</div>
+<div class="ex"><span class="lb">例题</span>某基金第 1 年赚 50%，第 2 年亏 50%，两年累计收益是多少？若改用对数收益，两年「年化 +25%」的错觉是如何被揭穿的？<details class="sol"><summary>解答</summary>简单收益累乘：(1+0.5)×(1−0.5) = 0.75，累计 <b>−25%</b>。对数收益：ln1.5 = +40.5%，ln0.5 = −69.3%，相加 = −28.8%，e<sup>−28.8%</sup> − 1 = −25% —— 完全一致。教训：<b>算术平均收益(+25% − 50%)/2 会高估真实表现</b>，几何平均（对数和）才是真实的复合增长。</details></div>
+
+<h3 id="c2s2">2.2 波动率与收益分布</h3>
+<div class="def"><span class="lb">定义</span><b>波动率 σ</b> = 收益率的标准差，是金融对「风险」最标准的度量。年化波动率 = 日波动率 × √252（根号法则来自独立日收益方差的累加）。</div>
+<div class="f">σ<sub>年</sub> = σ<sub>日</sub> × √252　　·　　样本标准差 σ = √[ Σ(r<sub>t</sub> − r̄)² / (n−1) ]</div>
+<div class="tip"><span class="lb">大白话</span>波动率是量化里最重要的「风险温度计」：年波动 15% 的沪深300 是「正常体温」，80% 的创业板小票是「发烧」，负相关的组合波动更低——第 7 章你将学到：把两个不完美的策略拼在一起，组合波动率可以<b>小于任何一个成员</b>，这是「免费午餐」分散化的数学根源。</div>
+<p><b>收益分布的四个「坏脾气」</b>（每个都在后面坑过无数模型）：</p>
+<table>
+<tr><th style="width:24%">特性</th><th style="width:38%">是什么</th><th>对量化的杀伤</th></tr>
+<tr><td><b>尖峰</b></td><td>极端收益出现的频率比正态分布高</td><td>用正态假设算的「 VaR 」「期权定价」系统性低估尾部风险</td></tr>
+<tr><td><b>肥尾</b></td><td>3σ、5σ 的日子远比理论多</td><td>「百年一遇」的行情十年三遇；止损和杠杆必须按肥尾设计（第10章）</td></tr>
+<tr><td><b>偏度</b></td><td>收益分布左右不对称（常为负偏）</td><td>「跌得快涨得慢」：拿收益均值差不多的两个策略，负偏的那个体验差得多</td></tr>
+<tr><td><b>波动聚集</b></td><td>大波动扎堆、平静期扎堆（GARCH 现象）</td><td>好消息：波动可预测 → 用波动率调节仓位（第10.4节）成为可能</td></tr>
+</table>
+<div class="ex"><span class="lb">例题</span>某策略日收益 σ = 1%，年化波动率是多少？若其年化收益 12%，简单年化「夏普」是多少？<details class="sol"><summary>解答</summary>σ<sub>年</sub> = 1% × √252 ≈ 15.9%。夏普 ≈ (12% − 无风险利率2%)/15.9% ≈ <b>0.63</b>。（严谨夏普公式见第 9.4 节：年化超额收益 / 年化波动，夏普 1 已是优秀策略，夏普 2 属于罕见的好，宣称夏普 5 的策略先怀疑回测有 bug 或过拟合。）</details></div>
+
+<h3 id="c2s3">2.3 相关系数与回归：把「关系」变成数字</h3>
+<div class="def"><span class="lb">定义</span><b>相关系数 ρ</b> 度量两个变量线性关系的方向和强度，取值 [−1, 1]：ρ = 1 完全同向，ρ = 0 不相关，ρ = −1 完全反向。
+<b>回归</b>是相关系数的升级版：y = α + βx + ε，用一条直线描述 y 如何随 x 变动，β = 协方差(x,y)/方差(x)。</div>
+<div class="thm"><span class="lb">原理</span>相关 ≠ 因果，但量化先要相关。应用三例：① <b>配对交易</b>找 ρ 高的股票对，价差偏离时做多一只做空一只（第 8.4 节）；② <b>组合构建</b>偏好 ρ 低的资产，分散化靠它实现（第 7 章）；③ <b>因子有效性</b>：因子值与未来收益的相关系数（IC）就是因子检验的核心指标（第 6 章）。</div>
+<div class="tip"><span class="lb">常见坑</span>① 相关系数只度量<b>线性</b>关系——抛物线关系 ρ 可以是 0；② 相关在<b>危机时会失效</b>：平时 ρ≈0 的资产，崩盘时一起跌向 −1，「分散化最需要它时它掉链子」；③ 小样本相关极不稳定：20 天的 ρ = 0.5 可能只是噪声，至少要看 2 年以上日频数据。</div>
+
+<h3 id="c2s4">2.4 假设检验：别被运气骗了</h3>
+<div class="def"><span class="lb">定义</span><b>假设检验</b>回答「这个现象是规律还是运气」。设零假设 H₀（无效：策略不赚钱/因子无信号），计算假设 H₀ 为真时观测到当前数据的概率（p 值）。惯例：p &lt; 5% 拒绝 H₀，称「统计显著」。</div>
+<div class="thm"><span class="lb">原理</span>量化的对应问题：策略年化 20%，可能是真本事，也可能是<b>运气</b>。判断工具是 t 统计量（对年化收益）：<span class="frac"><span>年化收益 × √年数</span><span>年化波动</span></span>（粗略式）。t &gt; 2（约等于 p&lt;5%）才算有真功夫。</div>
+<div class="ex"><span class="lb">例题</span>策略 A：年化 30%、波动 20%，运行 1 年；策略 B：年化 15%、波动 10%，运行 4 年。哪个更可信？<details class="sol"><summary>解答</summary>t<sub>A</sub> = 0.30×√1/0.20 = <b>1.5</b>（不足信）；t<sub>B</sub> = 0.15×√4/0.10 = <b>3.0</b>（很显著）。B 年化只有 A 的一半，但证据强度是 A 的四倍——<b>时间和波动比收益率本身更决定可信度</b>。这也是为什么基金经理吹嘘「去年赚了 50%」在量化眼里毫无意义。</details></div>
+<div class="tip"><span class="lb">多重检验陷阱</span>测 100 个随机策略，按 p&lt;5% 也会「发现」约 5 个显著——纯靠运气。所以：① 好的因子要讲得出<b>经济学逻辑</b>（为什么有人愿意一直当你的对手盘）；② 样本外验证（第 9.3 节）是必经程序。</div>
+<div class="sum"><span class="lb">要点</span>① 一切从收益率开始，统计用对数收益、报告用简单收益；② 波动率是风险温度计，年化要乘 √252；③ 收益分布尖峰肥尾，别信正态假设给出的「安全」杠杆；④ 相关≠因果，危机时相关性会变脸；⑤ t &gt; 2 才相信一个策略，时间长短比收益高低更重要。</div>
+
+<h2 class="chapter" id="ch3">第三章 Python 量化工具链<small>基础篇 · 量化的工地：环境、数据结构与画图</small></h2>
+
+<h3 id="c3s1">3.1 环境搭建</h3>
+<div class="def"><span class="lb">定义</span>量化标配环境：<b>Python 3.10+</b> + <b>Anaconda/Miniconda</b>（包管理）+ <b>Jupyter Notebook</b>（交互研究）+ <b>VS Code/PyCharm</b>（写正式策略）。金融数据科学栈四件套：<code>numpy</code>（数组运算）、<code>pandas</code>（时间序列表格）、<code>matplotlib</code>（画图）、<code>scipy</code>（统计检验）。</div>
+<pre><code># 创建独立环境并安装核心库（一次性操作）
+conda create -n quant python=3.11
+conda activate quant
+pip install numpy pandas matplotlib scipy jupyter
+pip install akshare        # A股免费数据接口
+pip install backtrader     # 回测框架（第9章用）</code></pre>
+<div class="tip"><span class="lb">环境纪律</span>① 每个策略项目一个独立 conda 环境，避免包版本互相打架；② 用 <code>requirements.txt</code> 锁版本，保证半年后还能跑出同样结果——<b>可复现是量化的底线</b>；③ 数据文件统一放 <code>data/</code> 目录、输出放 <code>output/</code>，别把 CSV 满桌撒。</div>
+
+<h3 id="c3s2">3.2 NumPy 与 Pandas 核心操作</h3>
+<div class="thm"><span class="lb">原理</span>量化代码 90% 的时间在做两种操作：<b>按列对齐的表运算</b>（多只股票的收益率矩阵 → pandas DataFrame）和<b>按行滚动的时间序列运算</b>（移动平均、滚动波动率 → rolling）。掌握这两类，加上向量化思维（不写 for 循环、让整列一起算），就够用了。</div>
+<pre><code>import numpy as np, pandas as pd
+
+# —— 构造示例数据：两只股票的日收盘价 ——
+idx = pd.date_range('2024-01-01', periods=6, freq='B')
+px = pd.DataFrame({'招行': [33.0,33.4,33.1,33.8,34.2,34.0],
+                   '宁王': [180.,182.,179.,185.,188.,186.]}, index=idx)
+
+# ① 收益率（对数）
+ret = np.log(px / px.shift(1)).dropna()
+
+# ② 滚动指标：5日均线 / 5日滚动波动率(年化)
+ma5   = px.rolling(5).mean()
+vol5  = ret.rolling(5).std() * np.sqrt(252)
+
+# ③ 统计：年化收益、波动、相关
+ann_ret = ret.mean() * 252          # 年化对数收益
+ann_vol = ret.std() * np.sqrt(252)  # 年化波动
+corr    = ret.corr()                # 收益相关矩阵</code></pre>
+<div class="ex"><span class="lb">例题</span><code>px.shift(1)</code> 是什么意思？为什么算收益率前必须用它？<details class="sol"><summary>解答</summary><code>shift(1)</code> 把整列数据<b>向下平移一行</b>，得到「昨天的价格」。除以它才得到「今天相对昨天」的收益。金融回测里最致命的 bug 叫<b>未来函数</b>：不小心用了当天的收盘价去生成「当天盘中」的信号——分数立刻虚高。养成习惯：任何信号计算前先问一句「这一行数据，在当时那个时点真的知道吗？」（详见第 9.2 节）。</details></div>
+
+<h3 id="c3s3">3.3 金融数据获取</h3>
+<pre><code>import akshare as ak
+
+# A股日线（前复权），参数：代码、起止日期、复权方式
+df = ak.stock_zh_a_hist(symbol="600036", period="daily",
+        start_date="20200101", end_date="20241231", adjust="qfq")
+df = df.rename(columns={'日期':'date','收盘':'close','成交量':'vol'})
+df['date'] = pd.to_datetime(df['date'])
+df = df.set_index('date').sort_index()</code></pre>
+<table>
+<tr><th style="width:20%">数据源</th><th style="width:40%">特点</th><th>适用</th></tr>
+<tr><td><b>akshare / tushare</b></td><td>免费/低付费，A股行情、财务、指数齐全</td><td>学习与研究首选</td></tr>
+<tr><td><b>yfinance</b></td><td>免费美股/全球指数，数据质量一般</td><td>美股练习</td></tr>
+<tr><td><b>聚宽/米筐/优矿</b></td><td>云端一体化：数据+回测+模拟盘</td><td>不想搭环境、直接写策略</td></tr>
+<tr><td><b>Wind/聚源/CTP</b></td><td>付费机构级/期货实时</td><td>专业实盘</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>免费数据接口经常因网站改版而失效，报错先升级库（<code>pip install -U akshare</code>）。研究阶段用免费源足够；实盘阶段行情质量直接等于钱，该花的钱不能省（第 11 章）。</div>
+
+<h3 id="c3s4">3.4 可视化与净值曲线</h3>
+<div class="thm"><span class="lb">原理</span>量化看图有铁律：<b>净值曲线必须用对数坐标画收益、画累计曲线而不是画价格</b>。价格图骗人（基点不同），净值曲线（从 1 开始的累计收益）才是策略成绩单；回撤图（净值距历史新高的跌幅）是第二张必看的图。</div>
+<pre><code>import matplotlib.pyplot as plt
+plt.rcParams['font.sans-serif'] = ['Microsoft YaHei']  # 中文显示
+
+nav = (1 + ret['招行']).cumprod()          # 净值曲线：从1开始
+dd  = nav / nav.cummax() - 1               # 回撤序列
+
+fig, ax = plt.subplots(2, 1, figsize=(10,6), sharex=True)
+nav.plot(ax=ax[0], title='净值曲线'); ax[0].axhline(1, ls='--', c='gray')
+dd.plot(ax=ax[1], title='回撤(%)', color='#c0392b')
+plt.tight_layout(); plt.show()</code></pre>
+<div class="sum"><span class="lb">要点</span>① 环境独立、版本锁定、结果可复现；② pandas 两板斧：列对齐运算 + rolling 滚动运算，全程警惕未来函数；③ 数据源免费起步、实盘升级；④ 画图只认两张：净值曲线 + 回撤曲线。</div>
+
+<h2 class="chapter" id="ch4">第四章 金融数据实战<small>基础篇 · 把脏数据变成可用的研究原料</small></h2>
+
+<h3 id="c4s1">4.1 K线、复权与收益率计算</h3>
+<div class="def"><span class="lb">定义</span><b>复权</b>：把分红、送股造成的价格跳空修正掉，使收益率连续可比。<b>前复权（qfq）</b>以当前价格为基准向前调整，<b>后复权（hfq）</b>以上市价为基准向后调整。<b>不复权</b>的原始价格在除权日会有假跳空——回测里用它就是灾难。</div>
+<div class="thm"><span class="lb">原理</span>研究用什么复权？<b>回测计算收益一律用后复权或前复权；展示当前图表用前复权。</b>前复权有一个隐患：每次新的分红都会改写全部历史价格——所以存档历史数据要用后复权（或存原始价 + 复权因子），否则半年后重跑回测结果对不上。</div>
+<div class="ex"><span class="lb">例题</span>某股昨收 20 元，今日 10 送 10 除权，开盘参考价 10 元。不复权收益率算出来是 −50%，真实吗？<details class="sol"><summary>解答</summary>不真实。股东财富没变（1 股 × 20 元 → 2 股 × 10 元）。前复权会把昨日价格调整为 10 元，今日收益 = 0。<b>凡是「价格腰斩但股数翻倍」的事件，都必须靠复权抹平</b>，否则策略会在每个除权日被假暴跌骗出假信号。</details></div>
+
+<h3 id="c4s2">4.2 数据清洗与对齐</h3>
+<p>拿到原始数据后的标准四步（研究用数据集的「洗菜」流程）：</p>
+<pre><code># ① 处理缺失：停牌日不插值填充价格！直接剔除或用ffill标记
+px = px.reindex(trading_calendar).ffill(limit=5)   # 连续停牌超5天不填
+# ② 剔除异常：一字板无成交、退市前的僵尸数据
+valid = df['vol'] > 0
+# ③ 多标的对齐：以交易日历为主表对齐所有列（停牌的股票给NaN）
+px = px.reindex(aligned_index)
+# ④ 去极值（做截面因子时）：MAD法或3倍标准差截断
+med = fac.median(); mad = (fac - med).abs().median()
+fac = fac.clip(lower=med-5*mad, upper=med+5*mad)</code></pre>
+<div class="tip"><span class="lb">最易错点</span>停牌股的「价格不变」是假象：停牌期间市场在动，复牌往往跳空补跌。给停牌日 ffill 价格，等于假设「停牌期间收益率恒为 0」——动量类回测因此严重虚高。正确做法：停牌期间该标的收益记 NaN，组合里视作无法交易。</div>
+
+<h3 id="c4s3">4.3 金融时间序列的特殊性</h3>
+<table>
+<tr><th style="width:22%">特性</th><th style="width:39%">含义</th><th>实操影响</th></tr>
+<tr><td><b>非平稳</b></td><td>均值方差随时间变（价格有漂移）</td><td>对价格建模必错；改对<b>收益率</b>建模；协整是唯一例外（8.4节）</td></tr>
+<tr><td><b>自相关弱但波动自相关强</b></td><td>收益本身难预测，波动好预测</td><td>别指望预测明天涨跌方向；波动率预测反而有戏（10.4节）</td></tr>
+<tr><td><b>结构性断点</b></td><td>制度变了规律就变（涨跌停、注册制、行业逻辑切换）</td><td>十年数据不等于十年信息；重要制度变更前后要分段检验</td></tr>
+<tr><td><b>幸存者偏差温床</b></td><td>用「今天还活着的股票」回测历史</td><td>必须用含退市股的<b>全样本点</b>（9.2节）</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span>为什么「收益难预测、波动可预测」还要做量化？因为量化的可预测对象不止方向：<b>波动率</b>（决定仓位）、<b>截面相对强弱</b>（强弱排名比单边方向稳定）、<b>风险溢价</b>（长期补偿，月年度尺度）。新手都在预测「明天涨不涨」，老手在预测「哪里比哪里强、该押多少注」。</div>
+
+<h3 id="c4s4">4.4 特征与标签工程</h3>
+<div class="def"><span class="lb">定义</span><b>特征（因子）</b> = 在 t 时刻可观测、用来预测的量；<b>标签</b> = 要预测的未来量（如未来 5 日收益）。特征工程的全部纪律浓缩为一句话：<b>任何特征在 t 时刻的取值，只能用到 t 时刻及之前的信息。</b></div>
+<pre><code># 一张标准的研究底表：t日特征 → t+5日标签
+df['mom_20']    = df['close'] / df['close'].shift(20) - 1   # 20日动量
+df['vol_20']    = df['ret'].rolling(20).std()                # 20日波动
+df['turn_mean'] = df['turnover'].rolling(5).mean()           # 5日均换手
+# 标签：未来5日收益。注意 shift(-5) 是"未来"，只能做标签不能做特征！
+df['fwd_ret_5'] = df['close'].shift(-5) / df['close'] - 1
+df = df.dropna()</code></pre>
+<div class="sum"><span class="lb">要点</span>① 复权是回测的生命线，存档用后复权；② 停牌不假插值；③ 对收益建模、不对价格建模；④ 特征只能用过去，标签才允许用未来——写代码时把 <code>shift(-n)</code> 出现的地方全部审一遍。</div>
+
+<h2 class="chapter" id="ch5">第五章 技术指标与因子思维<small>进阶篇 · 从「看图工具」到「选股武器」</small></h2>
+
+<h3 id="c5s1">5.1 趋势类指标：MA 与 MACD</h3>
+<div class="def"><span class="lb">定义</span><b>移动平均线 MA</b>：最近 N 日收盘价的平均，是「趋势」最朴素的表达。<b>金叉/死叉</b>：短期均线上穿/下穿长期均线，作为趋势启动/衰竭的信号。MACD 在双均线基础上再加一层动量差：DIF = EMA12 − EMA26，DEA = DIF 的 9 日 EMA，柱 = (DIF−DEA)×2。</div>
+<pre><code># 双均线：快慢线与金叉信号（向量化，无for循环）
+df['ma_f'] = df['close'].rolling(20).mean()   # 快线
+df['ma_s'] = df['close'].rolling(60).mean()   # 慢线
+df['signal'] = (df['ma_f'] > df['ma_s']).astype(int)      # 1持有 0空仓
+df['signal'] = df['signal'].shift(1)                       # ★昨日信号今日执行，防未来函数</code></pre>
+<div class="tip"><span class="lb">提醒</span>双均线在单边趋势里是神器，在震荡市里会被来回打脸（假金叉连出）。这不是 bug 是天性——趋势策略赚的是「少数大行情」，靠的是大赚 cover 多次小亏（胜率可能只有 40%）。</div>
+
+<h3 id="c5s2">5.2 震荡类指标：RSI 与布林带</h3>
+<div class="def"><span class="lb">定义</span><b>RSI</b>：衡量近期涨幅占比的强弱度，公式 RSI = 100 × <span class="frac"><span>U</span><span>U + D</span></span>（U/D 为近 N 日涨/跌幅均值），&gt;70 超买、&lt;30 超卖。<b>布林带</b>：中轨 = MA20，上下轨 = 中轨 ± 2 倍滚动标准差，用于度量价格相对「正常波动范围」的位置。</div>
+<div class="thm"><span class="lb">原理</span>震荡指标与趋势指标是<b>矛盾的两人组</b>：趋势策略假设「涨的会继续涨」（动量），震荡策略假设「跌多会反弹」（均值回归）。<b>同一时期只能选边站</b>——先判断市场状态（趋势/震荡，如用 ADX 或波动率状态），再选指标族，是策略设计的基本功。</div>
+<div class="ex"><span class="lb">例题</span>RSI 30 以下买入（超卖反弹），在什么市场里会亏得很惨？<details class="sol"><summary>解答</summary>在<b>强下跌趋势</b>里。趋势市中 RSI 可以在超卖区躺一个月继续跌（「钝化」），每次「超卖」都是半山腰。这正是为什么老手用 RSI 会加一个过滤条件：只在长周期无趋势（如价格贴近 200 日均线）时才启用均值回归信号。</details></div>
+
+<h3 id="c5s3">5.3 从「指标」升级到「因子」</h3>
+<div class="def"><span class="lb">定义</span><b>因子</b>：对每个股票（截面）计算的一个数值，用来解释或预测<b>未来收益的相对强弱</b>。指标是「单只股票自己看自己」，因子是「全市场站在一起比大小」——这是散户工具与机构武器的分水岭。</div>
+<div class="fig"><svg viewBox="0 0 900 110">
+<rect x="15" y="25" width="270" height="60" rx="9" fill="#eef5ff" stroke="#2e86c1" stroke-width="2"/>
+<text x="150" y="50" text-anchor="middle" class="lbl">指标思维</text>
+<text x="150" y="72" text-anchor="middle" class="sub2">这股 RSI=25 → 它要反弹了？</text>
+<rect x="615" y="25" width="270" height="60" rx="9" fill="#f4f0fb" stroke="#7d5ba6" stroke-width="2"/>
+<text x="750" y="50" text-anchor="middle" class="lbl">因子思维</text>
+<text x="750" y="72" text-anchor="middle" class="sub2">全市场按因子排序 → 每组未来收益差多少？</text>
+<path d="M 300 55 H 600" fill="none" stroke="#6a7480" stroke-width="2" marker-end="url(#arw)"/>
+<text x="450" y="47" text-anchor="middle" class="sub2">横截面化 + 可检验化</text>
+</svg><p class="cap"><b>指标 → 因子</b>：问法从「它怎么样」变成「它比其他股票好多少，这种好能不能持续」</p></div>
+
+<h3 id="c5s4">5.4 四大经典 Alpha 因子族</h3>
+<table>
+<tr><th style="width:16%">因子族</th><th style="width:34%">代表因子</th><th style="width:26%">逻辑（谁在给你送钱）</th><th>适用风格</th></tr>
+<tr><td><b>动量/反转</b></td><td>过去12个月收益(剔除最近1月)、5日反转</td><td>投资者锚定、追涨杀跌过度反应</td><td>中期动量、短期反转</td></tr>
+<tr><td><b>价值</b></td><td>EP(1/PE)、BP(1/PB)、股息率</td><td>便宜资产被系统性冷落</td><td>长周期、价值回归期</td></tr>
+<tr><td><b>质量</b></td><td>ROE、毛利率、应计项反转</td><td>优质公司长期复利、垃圾股被高估</td><td>长持、防御</td></tr>
+<tr><td><b>流动性/情绪</b></td><td>换手率、波动率、小市值</td><td>高换手=博彩偏好，长期收益率低</td><td>低波异象、择时</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span>每个存活的因子背后必须有<b>「对手盘经济学」</b>：谁、为什么、愿意长期当你的对手盘？（如：高换手博彩型投资者长期交「情绪税」→ 低换手因子有效）。讲不出逻辑的因子，大概率是数据挖掘出来的巧合，失效只是时间问题。</div>
+<div class="sum"><span class="lb">要点</span>① 趋势与震荡是两种互斥假设，先判状态再选工具；② 因子 = 指标的横截面化，比较的是相对强弱；③ 因子四大家族各有经济学根基；④ 所有信号代码都要过「shift(1) 防未来函数」这一关。</div>
+
+<h2 class="chapter" id="ch6">第六章 因子检验与多因子框架<small>进阶篇 · 用数据给因子「面试」</small></h2>
+
+<h3 id="c6s1">6.1 因子的第一道关：IC 与 IR</h3>
+<div class="def"><span class="lb">定义</span><b>IC（信息系数）</b> = 每期因子值与下期收益的<b>截面相关系数</b>。IC 均值反映预测力方向，IC 序列的均值/标准差 = <b>IR（信息比率）</b>，反映预测力的稳定性。<span class="frac"><span>|IC|</span><span>std(IC)</span></span> &gt; 0.5 或 IC 均值 &gt; 0.03 且稳定，通常认为因子可用。</div>
+<pre><code># 逐月计算IC：每月截面相关
+ic_list = []
+for dt, grp in df.groupby('month'):
+    if len(grp) < 50: continue
+    ic = grp['factor'].corr(grp['fwd_ret_5'])   # 因子值 vs 未来收益
+    ic_list.append(ic)
+ic = pd.Series(ic_list)
+print(f"IC均值={ic.mean():.3f}  ICIR={ic.mean()/ic.std():.2f}  "
+      f"IC>0占比={ (ic>0).mean():.0%}")</code></pre>
+
+<h3 id="c6s2">6.2 分组回测：单调性检验</h3>
+<div class="thm"><span class="lb">原理</span>IC 只看「整体相关性」，分组回测看「排序后收益是否单调」。把股票按因子值分 5 组（或10组），看各组未来收益：<b>严格单调</b>（第1组最差、第5组最好，依次递增）的因子最可靠；只在中段断档、或只有两端有效中间平的，要么有非线性价值，要么是噪声。</div>
+<div class="ex"><span class="lb">例题</span>某因子的分组年化收益为：G1=−2%，G2=4%，G3=9%，G4=15%，G5=8%。多头组合（买G4）年化 15% vs 空头基准 9%，看起来很赚。问题在哪？<details class="sol"><summary>解答</summary><b>不单调</b>：G5 反而回落到 8%。可能原因：因子只在「略差到略好」区间有效，极端高分组的股票往往有异常（退市风险、暴涨泡沫），因子在高分位失效。实操：放弃 G5 只用 G4，或检查 G5 成分股的特殊构成——<b>分组回测最大的价值就是逼你看见这种细节</b>。</details></div>
+
+<h3 id="c6s3">6.3 因子清洗：去极值、标准化、中性化</h3>
+<div class="def"><span class="lb">定义</span>截面因子三件套：<b>去极值</b>（MAD/分位数截断，防单只异常股污染截面）、<b>标准化</b>（z-score，统一量纲便于加权）、<b>中性化</b>（回归取残差，剔除已知风险暴露）。</div>
+<div class="thm"><span class="lb">原理</span>中性化的必要性：小市值因子的 IC 很高，但很大程度只是「牛市里小票涨得多」的行业/市值 beta。对市值、行业做中性化后还剩的预测力，才是干净的 Alpha。流程：因子值 = 行业虚拟变量 + log市值 回归的<b>残差</b> → 再算 IC。</div>
+
+<h3 id="c6s4">6.4 多因子合成</h3>
+<pre><code># 各因子截面z-score后等权相加（最简单的合成，效果通常不输复杂方法）
+factors = ['mom', 'value', 'quality', 'liq']
+for f in factors:
+    df[f] = df.groupby('month')[f].transform(lambda x: (x-x.mean())/x.std())
+df['score'] = df[factors].mean(axis=1)</code></pre>
+<div class="tip"><span class="lb">合成三原则</span>① 因子间相关性先看一遍，ρ&gt;0.7 的因子别都放（重复计票）；② 等权起步，复杂加权（IC加权、机器学习）在样本外经常不如等权；③ 合成后<b>整体再检验一遍</b>（IC、分组、回测），合成的效果应该好于最好的单因子。</div>
+<div class="sum"><span class="lb">要点</span>① 因子面试三板斧：IC/IR（准不准）、分组单调性（稳不稳）、中性化后残留（是不是真Alpha）；② ICIR &gt; 0.5 起步，IC均值 0.03+ 已是可用因子；③ 合成先等权，复杂方法留到样本外验证后。</div>
+
+<h2 class="chapter" id="ch7">第七章 组合理论与风险模型<small>进阶篇 · 买什么、买多少的学问</small></h2>
+
+<h3 id="c7s1">7.1 均值-方差框架</h3>
+<div class="def"><span class="lb">定义</span><b>马科维茨均值-方差模型</b>：给定各资产的预期收益 μ、波动 σ 与相关矩阵 ρ，求「单位风险下收益最高」的权重 w。数学形式：max w<sup>T</sup>μ − (λ/2)·w<sup>T</sup>Σw，其中 Σ 是协方差矩阵，λ 是风险厌恶系数。</div>
+<div class="thm"><span class="lb">原理</span>组合方差的展开式藏着分散化的全部秘密：σ<sub>p</sub>² = Σw<sub>i</sub>²σ<sub>i</sub>² + ΣΣw<sub>i</sub>w<sub>j</sub>ρ<sub>ij</sub>σ<sub>i</sub>σ<sub>j</sub>。当 ρ&lt;1 时，第二项（交叉项）被压缩，<b>组合波动 &lt; 成员波动的加权平均</b>——「1+1&lt;2」的风险减法，这就是分散化免费午餐的数学形式。</div>
+
+<h3 id="c7s2">7.2 有效前沿与分散化</h3>
+<div class="fig"><svg viewBox="0 0 500 240">
+<line x1="60" y1="200" x2="450" y2="200" class="ax"/><line x1="60" y1="200" x2="60" y2="20" class="ax"/>
+<text x="255" y="225" text-anchor="middle" class="sub2">风险 σ →</text><text x="35" y="110" text-anchor="middle" class="sub2" transform="rotate(-90 35 110)">收益 ↑</text>
+<path d="M 100 170 Q 180 60 330 45 Q 400 42 430 40" fill="none" stroke="#2e86c1" stroke-width="2.5"/>
+<circle cx="150" cy="120" r="5" fill="#d0655f"/><text x="150" y="110" text-anchor="middle" class="sub2">最低波动点</text>
+<circle cx="330" cy="45" r="5" fill="#7d5ba6"/><text x="330" y="35" text-anchor="middle" class="sub2">市场组合</text>
+<circle cx="200" cy="160" r="5" fill="#2e9e5b"/><text x="215" y="175" text-anchor="middle" class="sub2">低效组合(在线下方)</text>
+<text x="255" y="30" text-anchor="middle" class="sub2">曲线 = 有效前沿：同风险下收益最高的所有组合</text>
+</svg><p class="cap"><b>有效前沿</b>：给一个风险预算，前沿上的组合收益最高；前沿下方全是「白吃苦」</p></div>
+<div class="tip"><span class="lb">实操警告</span>均值-方差优化在实际中最臭名昭著的问题是<b>误差放大器</b>：预期收益的微小估计误差会让最优权重剧烈摆动（把权重全压到「估计最高」的资产上）。工程上的解法：① 限制单资产权重上限（如 ≤10%）；② 用收缩估计的协方差；③ 干脆放弃优化，用等权/风险平价（7.4节）——实践里常胜过理论最优。</div>
+
+<h3 id="c7s3">7.3 CAPM 与因子风险模型</h3>
+<div class="f">CAPM：E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub>·(E(r<sub>m</sub>) − r<sub>f</sub>)　·　β<sub>i</sub> = cov(r<sub>i</sub>, r<sub>m</sub>)/σ<sub>m</sub>²</div>
+<div class="thm"><span class="lb">原理</span>CAPM 的投资含义：承担系统性风险（β，市场整体波动）才有长期补偿；<b>非系统性风险（个股特有风险）理论上无补偿，就该被分散掉</b>。进阶版是 Fama-French 三因子/五因子模型：市场 + 规模(SMB) + 价值(HML)（+ 盈利 + 投资），用来判断一个策略赚的是「风险补偿」还是「真Alpha」——把策略收益对这些因子回归，截距项 α 显著为正才算本事。</div>
+<div class="ex"><span class="lb">例题</span>某策略年化 18%，对市场回归后 β=0.8，市场年化 12%，无风险 2%。它有 Alpha 吗？<details class="sol"><summary>解答</summary>理论收益 = 2% + 0.8×(12%−2%) = 10%。实际 18%，超额 α ≈ 8%/年。<b>有 α</b>——前提是回归残差没有混入别的已知因子（市值/动量），且统计显著（t&gt;2，样本够长）。这套路数就是第 12.1 节「策略归因」的雏形：赚钱要分清是 β（承担风险的钱）、风格暴露的钱，还是 α（真本事）。</details></div>
+
+<h3 id="c7s4">7.4 风险平价与等权组合</h3>
+<div class="def"><span class="lb">定义</span><b>风险平价（Risk Parity）</b>：不让任何单一资产主导组合风险——按「风险贡献相等」分配权重。波动大的资产少配、波动小的多配。<b>等权组合</b>是它的极简版：每份资金一样多。</div>
+<pre><code># 风险平价的简化版：按波动率倒数加权
+w = 1 / vol            # vol为各策略/资产年化波动
+w = w / w.sum()        # 归一化，如 波动[10%,20%,30%] → 权重[50%,25%,17%]</code></pre>
+<div class="tip"><span class="lb">大白话</span>为什么不等权按资金分？因为按资金等权时，高波动资产偷偷占了组合风险的 70%，一次黑天鹅全靠它扛。风险平价按「每个成员贡献一样多的风险」来分钱——桥水全天候基金的核心思想就是这个的加强版。</div>
+<div class="sum"><span class="lb">要点</span>① 分散化的本质是压缩相关矩阵的交叉项；② 均值方差优化是误差放大器，工程上加约束或用等权/风险平价替代；③ 赚钱先归因：β、风格暴露还是 α；④ 组合层面的问题（买多少）与选股问题（买什么）同样重要。</div>
+
+<h2 class="chapter" id="ch8">第八章 经典策略库（附代码）<small>进阶篇 · 五个可以上手改的策略原型</small></h2>
+<div class="tip"><span class="lb">使用说明</span>以下代码均为<b>研究级骨架</b>（省略了成本、涨跌停等细节，第9-11章补全）。学习方式：先跑通 → 改参数看敏感度 → 换标的 → 再读第9章学会「怀疑它的回测结果」。</div>
+
+<h3 id="c8s1">8.1 双均线趋势策略</h3>
+<div class="def"><span class="lb">定义</span>快线（MA20）上穿慢线（MA60）满仓买入，下穿清仓。赚「趋势启动后的一段」，亏「震荡市的多次假信号」。适合指数或强趋势个股，A股宽基指数上属「不惊人但活得久」型。</div>
+<pre><code>sig = (px['close'].rolling(20).mean() > px['close'].rolling(60).mean())
+sig = sig.shift(1).fillna(False)          # 昨日信号，今日执行
+ret = px['close'].pct_change()
+strat_ret = ret * sig.astype(int)         # 持有日享受当日收益
+nav = (1 + strat_ret).cumprod()</code></pre>
+<div class="tip"><span class="lb">调参警告</span>20/60 不是神数。改参数回测一遍年化收益翻倍，大概率是过拟合（9.3节）——正确做法是画「参数热力图」看整片区域是否都赚钱，而不是找一个最亮眼的点。</div>
+
+<h3 id="c8s2">8.2 动量轮动策略</h3>
+<div class="def"><span class="lb">定义</span>每期（如每月）在全市场/候选池中，买入过去 12 个月（剔除最近 1 个月）涨幅最高的 N 只/个行业，持有一期再重评。动量效应：强者在过去中期趋势中倾向延续。</div>
+<pre><code># 行业ETF动量轮动（月度调仓）
+mom = px_monthly / px_monthly.shift(12) - 1     # 12个月动量
+top  = mom.rank(ascending=False, axis=1) <= 3   # 每期持有前3强
+hold = top.shift(1)                              # 上月末排名，本月持有
+strat_ret = (rets * hold).sum(axis=1) / hold.sum(axis=1)</code></pre>
+<div class="ex"><span class="lb">例题</span>为什么动量周期常见「12 个月剔除最近 1 个月」？<details class="sol"><summary>解答</summary>学术发现（Jegadeesh & Titman 等）：短期（1个月内）股票呈<b>反转</b>——暴涨后常回调；中期（3-12个月）呈<b>动量</b>——强者恒强；超长期（3年后）又是反转。剔除最近 1 个月就是为了避开短期反转的干扰，把纯中期限期动量拿到手。</details></div>
+
+<h3 id="c8s3">8.3 网格交易策略</h3>
+<div class="def"><span class="lb">定义</span>在一个价格区间内等分 N 格：每跌一格买一份，每涨一格卖一份。赚的是震荡市的「来回差价」，本质是做空波动率的反向——<b>它最怕单边下跌</b>（越跌越买直到满仓被套）和单边上涨（卖飞后无仓可补）。</div>
+<div class="tip"><span class="lb">适用判据</span>网格适合<b>波动大、无长期趋势、不会死</b>的标的（宽基指数、主流币……判断「不会死」最关键）。量化改进：用历史波动率定网格宽度（波动大格距大）、用基本面/估值边界限定区间，跌破区间下沿停止买入。</div>
+
+<h3 id="c8s4">8.4 配对交易（统计套利）</h3>
+<div class="def"><span class="lb">定义</span>找两只经济上同源（同行业、同业务）的股票，其价差（spread）历史上稳定（协整）。价差扩大时：做多便宜的 + 做空贵的；价差回归时双向平仓。赚「价差均值回归」的钱，市场中性——牛熊都可能赚钱。</div>
+<div class="thm"><span class="lb">原理</span>配对的前提是<b>协整</b>（cointegration）：两个非平稳的价格序列，其线性组合是平稳的。注意区别于「相关高」：相关性高只说同涨同跌，协整才保证「价差会回家」。用 ADF 检验价差平稳性（p&lt;0.05）。</div>
+<pre><code>from statsmodels.tsa.stattools import coint, adfuller
+
+beta = (train['A'] / train['B']).mean()          # 或用OLS回归系数
+spread = train['A'] - beta * train['B']
+print('ADF p值 =', adfuller(spread)[1])          # <0.05 → 价差平稳，可做
+z = (spread - spread.mean()) / spread.std()      # 价差z-score
+# z > +2: 做空价差(空A多B)；z < -2: 做多价差；|z|<0.5 平仓</code></pre>
+<div class="tip"><span class="lb">致命风险</span>协整关系会<b>破裂</b>（两家公司基本面分化：一家重组、一家暴雷）——价差不回家反而一路走远。必须配硬止损（如 z 超过 ±4 强制平仓认亏）。配对交易赚的是「大多数时候价差会回归」，亏的是「偶尔不回归的一次大亏」——没有止损就是破产倒计时。</div>
+
+<h3 id="c8s5">8.5 多因子选股策略</h3>
+<div class="def"><span class="lb">定义</span>前两章的集大成：每月（或每周）对全市场打分（动量+价值+质量 z-score 合成），买入综合分前 50 名，等权持有，定期换仓。这是「机构量化选股」的最小可行版本。</div>
+<pre><code># 月度流程：打分 → 排序 → 等权前50 → 持有一个月
+df['score'] = df[['mom_z','val_z','qua_z']].mean(axis=1)
+pick = (df.groupby('month')
+          .apply(lambda g: g.nlargest(50, 'score')))
+port_ret = pick.groupby('month')['fwd_ret_1'].mean()   # 组合月收益
+nav = (1 + port_ret).cumprod()</code></pre>
+<div class="tip"><span class="lb">别忘了成本</span>月度换仓 50 只，年双边换手可能 300%+：按单边 0.15%（佣金+印花税+滑点）估算，一年吃掉约 0.9% 收益；周度调仓策略按 8%+ 算。因子检验时如果超额收益年化才 3%，扣完成本就是负的——<b>收益必须打过换手成本才有意义</b>。</div>
+<div class="sum"><span class="lb">要点</span>① 双均线靠大行情 cover 假信号；② 动量轮动用「12月剔除近1月」的中期窗口；③ 网格只适合「不会死」的震荡标的；④ 配对交易的前提是协整而非高相关，必须带价差止损；⑤ 多因子选股 = 打分 → 排序 → 等权 → 定期换仓，收益先过换手成本这一关。</div>
+
+<h2 class="chapter" id="ch9">第九章 回测方法论：让历史说真话<small>进阶篇 · 回测是量化的显微镜，也是哈哈镜</small></h2>
+
+<h3 id="c9s1">9.1 回测引擎的工作原理</h3>
+<div class="def"><span class="lb">定义</span><b>回测</b> = 把策略规则放进历史数据里逐日（逐笔）模拟执行，记录每笔成交与净值。事件循环骨架：取 t 日数据（仅含 t 及之前的信息）→ 生成信号 → 按 t+1 的价格撮合（考虑成交可行性）→ 更新持仓与净值 → t+1。</div>
+<pre><code># 事件驱动回测的最小骨架（向量化版的完整逻辑）
+for t in range(warmup, len(df)):
+    signal        = strategy(df.iloc[:t+1])      # ★只能看到截至t的数据
+    fill_price    = df['open'].iloc[t+1]          # ★t日信号，t+1开盘成交
+    if feasible(signal, df.iloc[t+1]):            # 涨跌停/停牌/流动性检查
+        update_position(signal, fill_price)</code></pre>
+<div class="tip"><span class="lb">自己写 vs 用框架</span>学习阶段强烈建议手写上面 10 行骨架——你会亲手撞上所有未来函数。工程阶段用 <code>backtrader</code>（灵活、免费）或聚宽/米筐（云端、数据齐全），它们替你处理撮合、成本、分红等脏活。</div>
+
+<h3 id="c9s2">9.2 四大经典偏差</h3>
+<table>
+<tr><th style="width:20%">偏差</th><th style="width:44%">是什么</th><th>怎么防</th></tr>
+<tr><td><b>未来函数</b></td><td>用了 t 时刻不可能知道的数据（当天收盘价产生当天信号、用今天才发布的财报回溯过去）</td><td>信号与执行的时序硬约束：t 日数据 → t+1 成交；财报数据按<b>发布日</b>而非报告期对齐</td></tr>
+<tr><td><b>幸存者偏差</b></td><td>股票池只含「今天还活着」的股票——退市的乐视们被悄悄剔除，选股收益凭空+1~2%/年</td><td>用含退市股的时点化股票池（point-in-time universe）</td></tr>
+<tr><td><b>成交假设乐观</b></td><td>假设涨跌停也成交、停牌也能交易、无限流动性吃掉订单</td><td>一字板不成交；成交量不超过当日 10%；小市值股打折</td></tr>
+<tr><td><b>忽略成本</b></td><td>手续费、印花税、滑点、冲击成本全部按 0 算</td><td>单边至少 0.1%~0.15% 起步；高频/高换手策略单独测算滑点</td></tr>
+</table>
+<div class="ex"><span class="lb">例题</span>一个回测里同时犯了：用当日收盘价生成当日信号 + 股票池是今天的成分股 + 零成本。它的年化 25% 可能「真实值」是多少？<details class="sol"><summary>解答</summary>无法精确算，但方向明确：未来函数+幸存者偏差虚增 3~8%/年，零成本虚增 1~2%/年，真实可交易收益可能只剩 <b>10%~15% 甚至转负</b>。经验法则：修正三大偏差后回测收益普遍打七折起步——<b>没打折的漂亮回测，先当有 bug 处理</b>。</details></div>
+
+<h3 id="c9s3">9.3 过拟合：量化的头号杀手</h3>
+<div class="def"><span class="lb">定义</span><b>过拟合</b>：策略记住的是历史的噪声而不是规律。表现为：样本内(训练集)表现极好、样本外(测试集)断崖。量化里它有无数个马甲：参数调到最优点、试了 500 个因子里挑最好的、回测 20 次挑最好那次讲给人听。</div>
+<div class="thm"><span class="lb">原理</span>防御体系四层：① <b>样本内/外切分</b>：如 2015-2022 研究、2023-2024 只许测一次；② <b>滚动前推验证（walk-forward）</b>：滚动地「用过去5年训练→下1年检验→前推」，模拟真实的研究节奏；③ <b>参数敏感性</b>：好策略的邻域参数都赚钱，孤峰式参数直接毙掉；④ <b>逻辑先验</b>：讲得出经济学逻辑的信号，过拟合空间天然小。</div>
+<div class="fig"><svg viewBox="0 0 520 200">
+<line x1="50" y1="170" x2="500" y2="170" class="ax"/><line x1="50" y1="170" x2="50" y2="15" class="ax"/>
+<path d="M 60 150 C 150 140 220 100 280 60 C 310 45 340 40 360 38" fill="none" stroke="#2e86c1" stroke-width="2.5"/>
+<path d="M 360 38 L 490 120" fill="none" stroke="#d0655f" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="200" y="70" text-anchor="middle" class="sub2" fill="#2e86c1">样本内：节节高</text>
+<text x="430" y="80" text-anchor="middle" class="sub2" fill="#d0655f">样本外：见光死</text>
+<text x="275" y="190" text-anchor="middle" class="sub2">参数越调越优 → 直到样本外现出原形</text>
+</svg><p class="cap"><b>过拟合的经典形状</b>：训练集越调越美，一进样本外就「见光死」</p></div>
+
+<h3 id="c9s4">9.4 策略评估指标全解</h3>
+<table>
+<tr><th style="width:22%">指标</th><th style="width:40%">公式</th><th>怎么读</th></tr>
+<tr><td><b>年化收益 CAGR</b></td><td>(净值终值)<sup>1/年数</sup> − 1</td><td>成绩单，但单独看毫无意义</td></tr>
+<tr><td><b>夏普比率</b></td><td>(年化收益 − rf) / 年化波动</td><td>风险调整后收益；≥1 可用，≥2 优秀（先疑过拟合）</td></tr>
+<tr><td><b>最大回撤 MDD</b></td><td>max(1 − 净值/历史峰值)</td><td>你的心理极限测试：MDD 50% 的策略你拿得住吗</td></tr>
+<tr><td><b>Calmar</b></td><td>年化收益 / |MDD|</td><td>每单位「最深伤痛」换多少收益，&gt;1 算好</td></tr>
+<tr><td><b>胜率 / 盈亏比</b></td><td>盈利笔数占比 / 平均盈利÷平均亏损</td><td>两者互补：胜率40%×盈亏比3 的策略远好于胜率80%×盈亏比0.3</td></tr>
+<tr><td><b>换手率</b></td><td>年双边成交额 / 平均持仓市值</td><td>决定成本侵蚀和策略容量</td></tr>
+</table>
+<div class="ex"><span class="lb">例题</span>策略 X：年化 15%，最大回撤 8%，夏普 1.8；策略 Y：年化 40%，最大回撤 60%，夏普 0.6。你怎么选、怎么配？<details class="sol"><summary>解答</summary>单选选 X：Calmar 1.9 vs 0.67，夏普更高，且回撤 60% 意味着净值翻倍前要先亏一半——多数人会在坑底割肉，拿不到那个 40%。更好的答案是<b>组合</b>：X 高夏普打底，用少量 Y 这类高波动策略增厚收益，通过第 7 章的组合手段压总回撤。评估永远在「收益-波动-回撤」三元里做权衡，而不是只盯年化。</details></div>
+<div class="sum"><span class="lb">要点</span>① 回测时序铁律：t 日信号 t+1 成交；② 四大偏差逐一排查，未修正的回测收益先打七折；③ 过拟合四道防线：样本外、滚动前推、参数敏感性、经济学逻辑；④ 评估指标组合拳：夏普 + MDD + Calmar + 胜率盈亏比，单独的年化收益是废话。</div>
+
+<h2 class="chapter" id="ch10">第十章 风险管理与资金管理<small>实操篇 · 决定生死的从来不是收益，而是亏损的方式</small></h2>
+
+<h3 id="c10s1">10.1 仓位管理：先活下来</h3>
+<div class="def"><span class="lb">定义</span><b>仓位管理</b>回答「押多少」：单个标的的最大暴露、组合总杠杆、留多少现金缓冲。它决定了「连续错的极端情况」下你还剩多少本金。</div>
+<div class="ex"><span class="lb">例题（必看）</span>亏 10% 需要赚 11% 回本；亏 50% 需要赚 100%；亏 90% 需要赚 900%。这个不对称性对仓位意味着什么？<details class="sol"><summary>解答</summary>回本公式：需涨 <span class="frac"><span>1</span><span>1−d</span></span> − 1（d 为回撤深度）。回撤越深，所需涨幅呈<b>超线性爆炸</b>——亏损在数学上是不对称的。因此职业风控的第一条：单标的风险暴露控制在总资金的 2%~5%，让「连错十次」只亏 20%~40%，而不是满仓连错三次就出局。<b>杠杆的本质是把这个不对称性放到最大</b>，没有大数定律支撑的杠杆就是加速器踩到底。</details></div>
+<div class="tip"><span class="lb">波动率目标法</span>通用做法：仓位 ∝ 目标波动率 / 策略实际波动率。例：目标组合年波动 15%，策略年波动 30% → 只投一半资金；策略波动降到 10% → 可加到 1.5 倍。让风险水平保持平稳，而不是让仓位保持平稳。</div>
+
+<h3 id="c10s2">10.2 止损与止盈</h3>
+<div class="def"><span class="lb">定义</span>止损类型：① <b>价格止损</b>（跌破成本 X% 离场）；② <b>技术止损</b>（跌破关键均线/前低）；③ <b>时间止损</b>（N 天不涨认错）；④ <b>逻辑止损</b>（买入理由消失即卖出）。量化里最常被忽略的是时间止损——「不涨也是错」。</div>
+<div class="thm"><span class="lb">原理</span>止损设置必须与策略类型匹配：<b>趋势策略的止损要宽</b>（给行情呼吸空间，靠盈亏比赚钱），<b>套利/均值回归策略的止损要硬</b>（价差不回归就是逻辑失效信号，立刻跑）。反过来配就两头挨打：趋势策略被频繁洗出、套利策略扛到逻辑彻底崩塌。</div>
+
+<h3 id="c10s3">10.3 凯利公式与下注比例</h3>
+<div class="f">凯利仓位：f* = p − <span class="frac"><span>1 − p</span><span>b</span></span>　（p 胜率，b 盈亏比）·　连续版本（收益率 μ，波动 σ²）：f* = μ / σ²</div>
+<div class="thm"><span class="lb">原理</span>凯利公式给出<b>长期复合增长最快</b>的下注比例。但它有两个工程修正：① 参数是估计值，误差会让 f* 严重偏高——用<b>半凯利（f*/2）</b>甚至四分之一凯利；② 收益分布肥尾时凯利会更激进，再打折。凯利超过 1（加杠杆）的建议，默认当作信号有误处理。</div>
+<div class="ex"><span class="lb">例题</span>胜率 55%、盈亏比 1.2 的策略，全凯利和半凯利仓位各是多少？<details class="sol"><summary>解答</summary>f* = 0.55 − 0.45/1.2 = 0.55 − 0.375 = <b>17.5%</b>（相对该策略的风险预算）；半凯利 ≈ <b>8.75%</b>。注意：胜率降 5 个百分点，f* 掉到 2%——凯利对胜率估计极其敏感，而胜率恰恰是回测里最不稳定的参数之一。这就是用半凯利的原因。</details></div>
+
+<h3 id="c10s4">10.4 回撤控制与杠杆</h3>
+<div class="def"><span class="lb">定义</span><b>回撤控制三闸门</b>：① 预警线（如回撤 10%：仓位减半、暂停加仓）；② 降仓线（如 15%：减到 1/4 仓）；③ 熔断线（如 20%：清仓复盘，策略重新过审才恢复）。逐级触发、书面化、执行不靠情绪。</div>
+<div class="tip"><span class="lb">杠杆使用守则</span>① 杠杆只加在「低波动、高夏普、分散化」的组合上，永远不加在单票上；② 杠杆率按最坏回撤反推：若组合历史 MDD=20%，3 倍杠杆在肥尾下意味着可能 −80%，直接出局；③ 融资融券/衍生品的<b>强制平仓线</b>是硬约束——它把「浮亏」变成「永久亏损」的机制，就是杠杆的真正危险所在。</div>
+<div class="sum"><span class="lb">要点</span>① 亏损数学不对称，单标的风险暴露 ≤5%；② 仓位随波动率反向调节（波动率目标法）；③ 止损方式与策略类型匹配；④ 凯利用半凯利，对胜率敏感；⑤ 回撤控制三闸门书面化，触发即执行，熔断后策略要重新过审。</div>
+
+<h2 class="chapter" id="ch11">第十一章 实盘执行与工程化<small>实操篇 · 从回测世界跨进真实市场</small></h2>
+
+<h3 id="c11s1">11.1 回测 → 模拟盘 → 实盘</h3>
+<div class="def"><span class="lb">定义</span><b>三段放行流程</b>：① <b>回测</b>（历史数据，检验逻辑）；② <b>模拟盘/paper trading</b>（实时数据、虚拟成交，检验代码与信号与回测的一致性，至少 1~3 个月）；③ <b>实盘小额</b>（真实成交环境，用小资金检验滑点与心态，逐步放大）。任何一段跳过，问题都会在下一段用钱教你。</div>
+<div class="ex"><span class="lb">例题</span>模拟盘三个月净值与同期回测重合度高（误差&lt;2%），一到实盘月跑输 3%。最可能的原因？<details class="sol"><summary>解答</summary><b>真实交易成本与滑点被低估</b>。模拟盘通常按「中间价瞬间成交、零费用」模拟，实盘会有：买卖价差、订单排队/撤单风险、冲击成本（尤其中小市值）、手续费。排查顺序：对账单逐笔对比成交价 vs 信号价 → 估算真实滑点 → 回测成本参数上调到实盘值 → 重新评估策略是否仍然成立。</details></div>
+
+<h3 id="c11s2">11.2 交易执行：滑点与成本</h3>
+<div class="thm"><span class="lb">原理</span>真实成本 = 显性（佣金、印花税）+ 隐性（<b>买卖价差 + 市场冲击</b>）。隐性成本常大于显性：占日成交量 1% 的订单就可能产生 0.3% 以上的冲击。降执行的三个基本招：① <b>TWAP/VWAP 拆单</b>（大单切成小单按时间/成交量分布发送）；② <b>限价单优先</b>（用等待换价格，急单才市价）；③ <b>避开开盘 15 分钟与收盘竞价</b>（除非策略就需要那时候的流动性）。</div>
+<div class="tip"><span class="lb">A股执行细节</span>① T+1 制度：当天买的不能当天卖，日内策略受限；② 涨跌停无法成交（一字板挂单也只是排队）；③ 印花税卖出单边收取，回测成本模型要按买卖不对称设置；④ 融券做空工具有限且成本高——A股策略大多天然偏多头。</div>
+
+<h3 id="c11s3">11.3 监控、日志与故障预案</h3>
+<div class="def"><span class="lb">定义</span>量化系统的运维三件套：<b>监控</b>（实盘收益 vs 回测预期的偏离度、持仓偏离、成交失败率）、<b>日志</b>（每笔信号、下单、成交、异常全留痕，可回放）、<b>预案</b>（行情中断、接口挂掉、策略异常时「手动接管」的书面流程）。</div>
+<pre><code># 最简监控心跳：每日收盘后自动生成日报
+if abs(nav_live / nav_backtest - 1) > 0.05:          # 偏离>5%告警
+    alert(f"实盘净值偏离回测: {nav_live/nav_backtest-1:.1%}")
+if today_vol_of_portfolio > 2 * avg_vol:             # 波动翻倍告警
+    alert("组合波动异常放大，检查仓位")
+# 每笔成交落库：时间/标的/方向/数量/信号价/成交价/滑点</code></pre>
+<div class="tip"><span class="lb">亲手操盘的底线</span>① 策略启动前写好「什么情况手动停止」并打印贴在桌上；② 账户密码、API 密钥不进代码仓库；③ 每天收盘后 10 分钟核对：信号、成交、持仓、现金四项对账。量化系统挂掉很正常，<b>挂掉时不知道挂成什么样才致命</b>。</div>
+
+<h3 id="c11s4">11.4 常用实操渠道</h3>
+<table>
+<tr><th style="width:22%">渠道</th><th style="width:39%">特点</th><th>适合</th></tr>
+<tr><td><b>聚宽 / 米筐 / BigQuant</b></td><td>云端研究+回测+模拟盘，数据齐全</td><td>从研究到模拟的一站式</td></tr>
+<tr><td><b>掘金 / vn.py</b></td><td>本地化框架，可接券商实盘接口</td><td>自建实盘系统</td></tr>
+<tr><td><b>券商条件单/QMT/Ptrade</b></td><td>券商提供的程序化下单通道（有门槛）</td><td>A股低频实盘</td></tr>
+<tr><td><b>加密货币交易所API</b></td><td>7×24、门槛低、风险极高</td><td>练工程能力（小资金）</td></tr>
+</table>
+<div class="sum"><span class="lb">要点</span>① 三段放行：回测 → 模拟盘（对一致性）→ 实盘小额（对滑点）；② 真实成本以隐性的价差与冲击为主，回测成本按实盘校准；③ 监控-日志-预案三件套是实盘的保险丝；④ A股执行制度细节（T+1、涨跌停、融券难）直接影响策略可行性。</div>
+
+<h2 class="chapter" id="ch12">第十二章 操盘手修炼：复盘与迭代<small>实操篇 · 策略会失效，系统要进化</small></h2>
+
+<h3 id="c12s1">12.1 策略归因：赚的到底是谁的钱</h3>
+<div class="def"><span class="lb">定义</span><b>收益归因</b> = 把策略收益分解成：市场 β + 风格暴露（市值/价值/动量…）+ 行业配置 + 真实 Alpha + 成本/运气。方法：对策略日收益做多元回归，自变量为各因子指数收益。</div>
+<div class="thm"><span class="lb">原理</span>为什么归因是操盘手的第一课？因为<b>不同来源的钱，消失的方式不同</b>：β 会均值回归（牛市赚的熊市还回去）、风格会轮动（今年小票风格明年大盘风格）、只有 α 相对持久。归因后发现自己赚的其实是「小市值风格暴露」，就该明白：这不是本事，是风格红利——红利反转的那天，你要有预案。</div>
+<div class="ex"><span class="lb">例题</span>某策略三年年化 20%。对市场、市值、动量因子回归后：β=0.5、市值暴露显著为负（持续持有小票）、α=3%（t=1.1，不显著）。怎么评价？<details class="sol"><summary>解答</summary>表面 20%，拆开后：约 6% 来自半仓 β、约 10% 来自小市值风格、α 只有 3% 且统计不显著——<b>赚钱主因是风格红利</b>。行动：① 压制市值暴露或承认这就是一个「小票增强」策略，按风格策略管理；② 小票风格拥挤度、注册制等制度变化列入监控；③ α 不显著意味着剔除风格后没有稳定超额，不要按「有 α」的预期加杠杆。</details></div>
+
+<h3 id="c12s2">12.2 复盘体系：每天十分钟</h3>
+<div class="def"><span class="lb">定义</span>职业操盘的复盘四问（每日/每周）：① <b>执行了吗</b>——实际成交与信号逐一比对，误差即滑点，误差大说明执行有问题；② <b>偏离了吗</b>——实盘净值 vs 回测同期的差在拉大吗；③ <b>为什么赚/亏</b>——当日盈亏分解到因子与个股，是设计内的钱还是运气；④ <b>假设还成立吗</b>——策略依赖的市场状态（趋势/震荡/波动水平）变了吗。</div>
+<div class="tip"><span class="lb">写下来</span>复盘必须落到书面模板（哪怕就一个表格）：日期、当日盈亏、归因、执行偏差、市场状态、明天计划。<b>不写下来的复盘不是复盘，是回忆</b>——而回忆会自动美化自己。坚持三个月，你会积累出一本「自己策略的行为说明书」，比任何外部课程都值钱。</div>
+
+<h3 id="c12s3">12.3 90 天从 0 到 1 路线图</h3>
+<table>
+<tr><th style="width:16%">阶段</th><th style="width:26%">时间</th><th>任务清单</th></tr>
+<tr><td><b>第 1 月<br>地基</b></td><td>第 1-2 周：Python+数据</td><td>装好环境；用 akshare 拉取 3 只指数 10 年数据；完成收益率/波动率/净值/回撤四个函数（第3-4章代码全部手敲）</td></tr>
+<tr><td></td><td>第 3-4 周：第一个回测</td><td>手写双均线回测骨架；做参数敏感性热力图；加上 0.15% 成本再看结果（第8.1、9.1节）</td></tr>
+<tr><td><b>第 2 月<br>进阶</b></td><td>第 5-6 周：因子工程</td><td>实现 IC/分组回测函数；对动量、低波、换手三个因子出检验报告（第5-6章）</td></tr>
+<tr><td></td><td>第 7-8 周：组合与策略</td><td>多因子合成打分选股；等权 vs 风险平价对比；样本外验证一次（第7-9章）</td></tr>
+<tr><td><b>第 3 月<br>实操</b></td><td>第 9-11 周：模拟盘</td><td>策略挂模拟盘跑 2-3 周；建监控脚本与对账模板；每日落盘复盘四问（第11-12章）</td></tr>
+<tr><td></td><td>第 12-13 周：实盘小额</td><td>用可承受亏损的金额（如 1 万）实盘；月末做首次全面归因；决定放大/暂停/迭代</td></tr>
+</table>
+<div class="tip"><span class="lb">进度心态</span>90 天的目标不是「赚钱」，是<b>跑通一次完整闭环</b>。第一次闭环的经验，比任何一次赚钱都更可复制——第二遍开始才是赚钱的起点。</div>
+
+<h3 id="c12s4">12.4 量化的边界与心法</h3>
+<div class="thm"><span class="lb">原理</span>量化解决不了的三件事：① <b>历史不保证未来</b>——所有统计规律都带「截至昨日」的过期时间；② <b>黑天鹅不在数据里</b>——模型看得到波动率，看不到制度剧变与尾部事件；③ <b>容量与拥挤</b>——好策略用的人多了就衰减（Alpha 衰减定律）。成熟量化的标志不是「找到圣杯」，而是<b>假设手里永远没有圣杯</b>。</div>
+<div class="sum"><span class="lb">全书心法</span>① 先问「赚的谁的钱」，再问「能赚多久」；② 回测收益默认打折，参数默认过拟合；③ 仓位先于收益，生存先于盈利；④ 每个策略都要写好「失效识别条件」和「失效后做什么」；⑤ 复盘写下来，系统化进化。量化的尽头不是模型，是<b>纪律</b>。</div>
+
+<h2 class="chapter" id="appa">附录A 公式速查表<small>考前 & 上盘前过一遍</small></h2>
+<table>
+<tr><th style="width:26%">名称</th><th style="width:44%">公式</th><th>备注</th></tr>
+<tr><td>简单收益 / 对数收益</td><td>R = P<sub>t</sub>/P<sub>t−1</sub> − 1　·　r = ln(P<sub>t</sub>/P<sub>t−1</sub>)</td><td>统计用 r，报告用 R</td></tr>
+<tr><td>年化收益（对数）</td><td>r<sub>年</sub> = r̄ × 252</td><td>复利换回：e<sup>r</sup>−1</td></tr>
+<tr><td>年化波动</td><td>σ<sub>年</sub> = σ<sub>日</sub> × √252</td><td>根号法则</td></tr>
+<tr><td>夏普比率</td><td>(E[R] − r<sub>f</sub>) / σ<sub>p</sub></td><td>年化口径，≥1 可用</td></tr>
+<tr><td>最大回撤</td><td>MDD = max(1 − NAV/NAV.cummax)</td><td>心理极限测试</td></tr>
+<tr><td>Calmar</td><td>CAGR / |MDD|</td><td>&gt;1 算好</td></tr>
+<tr><td>t 统计量（粗）</td><td>t ≈ 年化收益 × √年数 / 年化波动</td><td>t&gt;2 才可信</td></tr>
+<tr><td>β / α 回归</td><td>R<sub>p</sub> = α + β·R<sub>m</sub> + ε</td><td>α 显著为正才是真本事</td></tr>
+<tr><td>IC / ICIR</td><td>IC = corr(因子, 未来收益)；ICIR = IC̄/std(IC)</td><td>ICIR&gt;0.5 起步</td></tr>
+<tr><td>组合方差</td><td>σ<sub>p</sub>² = w<sup>T</sup>Σw</td><td>分散化来源在交叉项</td></tr>
+<tr><td>CAPM</td><td>E(R<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub>(E(R<sub>m</sub>)−r<sub>f</sub>)</td><td>系统性风险才有补偿</td></tr>
+<tr><td>凯利公式</td><td>f* = p − (1−p)/b　·　连续版 f* = μ/σ²</td><td>实操用半凯利</td></tr>
+<tr><td>回本涨幅</td><td>1/(1−d) − 1</td><td>亏损不对称性</td></tr>
+<tr><td>风险平价（简化）</td><td>w<sub>i</sub> ∝ 1/σ<sub>i</sub></td><td>波动率倒数加权</td></tr>
+</table>
+
+<h2 class="chapter" id="appb">附录B 防坑自查清单<small>实盘前逐项打勾，任何一项不过都暂停上盘</small></h2>
+<table>
+<tr><th style="width:20%">类别</th><th>自查项</th></tr>
+<tr><td rowspan="3"><b>数据类</b></td><td>回测用的股票池包含退市股（无幸存者偏差）？</td></tr>
+<tr><td>价格已复权；财报数据按发布日对齐（无未来数据）？</td></tr>
+<tr><td>停牌日处理正确（未用假价格插值）？</td></tr>
+<tr><td rowspan="3"><b>逻辑类</b></td><td>所有信号代码审过一遍：不存在 shift(-n) 出现在特征里？</td></tr>
+<tr><td>t 日信号 → t+1 成交的时序约束已硬编码？</td></tr>
+<tr><td>策略有明确的经济学逻辑（谁是对手盘）？</td></tr>
+<tr><td rowspan="3"><b>回测类</b></td><td>已加成本（单边≥0.1%）、涨跌停与流动性约束？</td></tr>
+<tr><td>做过样本外验证？参数邻域都赚钱（非孤峰）？</td></tr>
+<tr><td>修正偏差后收益仍为正，且过手数足够多（≥100笔）？</td></tr>
+<tr><td rowspan="3"><b>风控类</b></td><td>单标的风险暴露 ≤5%？回撤三闸门已书面化？</td></tr>
+<tr><td>杠杆率按最坏回撤反推过（含肥尾放大）？</td></tr>
+<tr><td>策略失效的识别条件与熔断流程已写好？</td></tr>
+<tr><td rowspan="2"><b>工程类</b></td><td>监控、日志、对账脚本就位？API 密钥不在代码仓库？</td></tr><tr><td>回测→模拟盘→实盘三段放行，没跳步？</td></tr>
+</table>
+
+<h2 class="chapter" id="appc">附录C 可复用代码模板<small>复制即用的研究底座</small></h2>
+<pre><code># -*- coding: utf-8 -*-
+"""量化研究通用底座：数据 → 收益 → 净值 → 回撤 → 评估报告"""
+import numpy as np, pandas as pd, matplotlib.pyplot as plt
+import akshare as ak
+
+def get_px(symbol, start='20150101', end='20241231'):
+    """拉取A股日线（前复权）并整理成 close 序列"""
+    df = ak.stock_zh_a_hist(symbol, 'daily', start, end, adjust='hfq')
+    s = df.set_index(pd.to_datetime(df['日期']))['收盘']
+    return s.rename(symbol).sort_index()
+
+def perf(returns, rf=0.02, freq=252):
+    """输入日收益序列，输出评估报告字典"""
+    nav = (1 + returns).cumprod()
+    ann = nav.iloc[-1] ** (freq / len(nav)) - 1        # 年化（复利）
+    vol = returns.std() * np.sqrt(freq)                # 年化波动
+    mdd = (nav / nav.cummax() - 1).min()               # 最大回撤
+    sharpe = (ann - rf) / vol if vol else np.nan
+    return dict(年化=f'{ann:.1%}', 波动=f'{vol:.1%}',
+                最大回撤=f'{mdd:.1%}', 夏普=f'{sharpe:.2f}')
+
+def backtest(px, signal, cost=0.0015):
+    """signal: 布尔序列(1持有0空仓)，已shift(1)！cost: 单边成本"""
+    pos = signal.astype(float).shift(1).fillna(0)      # 保险：再shift一次
+    ret = px.pct_change().fillna(0) * pos
+    turnover = pos.diff().abs().fillna(0)              # 换手→成本
+    return ret - turnover * cost
+
+# 用法示例：双均线策略一键评估
+px  = get_px('510300')                                  # 沪深300ETF
+sig = px.rolling(20).mean() > px.rolling(60).mean()
+r   = backtest(px, sig)
+print(perf(r))
+nav = (1 + r).cumprod()
+fig, ax = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
+nav.plot(ax=ax[0], title='净值'); (nav/nav.cummax()-1).plot(ax=ax[1], title='回撤', color='#c0392b')
+plt.tight_layout(); plt.show()</code></pre>
+<div class="tip"><span class="lb">扩展方向</span>底座熟练后按需加装：多标的矩阵版（把 px 换成 DataFrame）、因子 IC 函数（第6章）、backtrader 事件驱动版（撮合更精细）、Telegram/邮件告警（第11章）。</div>
+
+<h2 class="chapter" id="appd">附录D 学习资源与书单<small>三个渠道 + 四阶段书单，贵在持续不在收藏</small></h2>
+<h3>D.1 数据与平台</h3>
+<table>
+<tr><th style="width:28%">资源</th><th>用法</th></tr>
+<tr><td>① akshare / tushare（免费A股数据）</td><td>研究与练手首选；接口失效先升级库</td></tr>
+<tr><td>② 聚宽 / 米筐（云端量化平台）</td><td>不想搭环境直接写策略；自带数据与模拟盘</td></tr>
+<tr><td>③ backtrader / vn.py（开源框架）</td><td>事件驱动回测与实盘工程化的进阶工具</td></tr>
+<tr><td>④Investopedia（金融百科，英文）</td><td>概念速查；每个术语都有带例子的解释</td></tr>
+</table>
+<h3>D.2 书单四阶段</h3>
+<table>
+<tr><th style="width:22%">阶段</th><th style="width:32%">书目</th><th>说明</th></tr>
+<tr><td rowspan="2"><b>阶段一 · 建立体感</b></td><td>《解读量化投资》 詹姆斯·西蒙斯故事/《宽客》 斯科特·帕特森</td><td>先看量化江湖的故事，建立行业全景与敬畏心</td></tr>
+<tr><td>《海龟交易法则》 柯蒂斯·费思</td><td>最经典的完整策略教学：入场、出场、仓位一条龙</td></tr>
+<tr><td rowspan="2"><b>阶段二 · 打地基</b></td><td>《Python for Data Analysis》 Wes McKinney</td><td>pandas 作者亲授，数据处理的地基</td></tr>
+<tr><td>《统计学习方法》/《概率论与数理统计》</td><td>第2章的展开版，数学薄弱者先补假设检验与回归</td></tr>
+<tr><td rowspan="2"><b>阶段三 · 正经教材</b></td><td>《量化投资：以Python为工具》 蔡立耑 / 《Factor Investing》系列论文</td><td>因子投资的系统化教材</td></tr>
+<tr><td>《Active Portfolio Management》 Grinold & Kahn</td><td>机构级圣经：IR法、Alpha 递减、组合构建，偏难可后置</td></tr>
+<tr><td rowspan="2"><b>阶段四 · 实战与思想</b></td><td>《打开量化投资的黑箱》 Rishi Narang</td><td>量化系统全解剖，最贴近第1章与第11章的实景观</td></tr>
+<tr><td>《风险承受力》/《交易与自由》 范撒普等</td><td>仓位管理与交易心理，对应第10章的深化</td></tr>
+</table>
+<div class="tip"><span class="lb">搭配建议</span>若只选三本：<b>《海龟交易法则》→《打开量化投资的黑箱》→《Active Portfolio Management》</b>，正好对应「策略 → 系统 → 科学」三级台阶。学本书每一章时同步动手跑代码，比多读三本theory书有用。</div>
+
+<div class="sum" style="margin-top:48px"><span class="lb">全书完</span>
+从「把直觉变成规则」这颗种子出发，我们走完了：<b>地基（数学·Python·数据）→ 武器（因子·检验·组合·策略·回测）→ 战场（风控·执行·复盘）</b>。<br>
+<b>复习路线建议</b>：① 第一遍按章序学，代码全部手敲跑通；② 第二遍只看各章「🎯要点」框 + 重做例题；③ 上实盘前把附录 B 清单逐项打勾；④ 卡壳时回「知识地图」看这一章在流水线的哪一环。祝学习顺利，长期活下来！</div>
+
+<p class="foot">《量化分析 完整教程》· 12 章 + 知识地图 + 附录A/B/C/D · 生成于 2026-12-16 · 建议打印或浏览器全屏阅读（F11）</p>
+
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

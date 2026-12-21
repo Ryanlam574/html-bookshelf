@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>统计学 完整教程（第1章–第14章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 手绘风核心图形 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+.ex details.sol,.sum details.sol{margin:10px 0 2px;padding-top:10px;border-top:1px dashed var(--line)}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style><style>
+/* UI 优化补丁：小型表/移动端/可读性 */
+table.mini{width:auto;margin:10px auto;min-width:0;font-size:14.5px}
+table.mini td,table.mini th{padding:5px 14px}
+td,th{overflow-wrap:break-word;word-break:break-word}
+.t-txt td{text-align:left;overflow-wrap:anywhere}
+@media(max-width:960px){
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.mini{display:table;width:auto}
+  .f{overflow-x:auto}
+}
+.tip p,.tip{overflow-wrap:anywhere}
+</style>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">统计学 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：统计学怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 统计思维：数据说话的学问</a></div>
+<a href="#c1s1">1.1 总体与样本：一勺汤与整锅汤</a>
+<a href="#c1s2">1.2 描述统计 vs 推断统计</a>
+<a href="#c1s3">1.3 数据的类型：分清四类数据</a>
+<a href="#c1s4">1.4 统计的三章纪律</a>
+<div class="ch"><a href="#ch2">第二章 数据的收集</a></div>
+<a href="#c2s1">2.1 抽样方法：怎么挑才有代表性</a>
+<a href="#c2s2">2.2 抽样偏差：坏样本比没样本更可怕</a>
+<a href="#c2s3">2.3 观察还是实验：相关与因果的分水岭</a>
+<a href="#c2s4">2.4 量表与问卷设计基础</a>
+<div class="ch"><a href="#ch3">第三章 图表：数据的第一张脸</a></div>
+<a href="#c3s1">3.1 分类数据：频数表与条形/饼图</a>
+<a href="#c3s2">3.2 数值数据：直方图与茎叶图</a>
+<a href="#c3s3">3.3 时间数据：折线图</a>
+<a href="#c3s4">3.4 图表如何骗人：坐标轴的把戏</a>
+<div class="ch"><a href="#ch4">第四章 集中趋势：平均在哪</a></div>
+<a href="#c4s1">4.1 均值、中位数、众数</a>
+<a href="#c4s2">4.2 什么时候用哪个：偏态的考验</a>
+<a href="#c4s3">4.3 加权平均</a>
+<a href="#c4s4">4.4 手把手：三种平均一次算全</a>
+<div class="ch"><a href="#ch5">第五章 离散程度：数据有多散</a></div>
+<a href="#c5s1">5.1 极差、四分位差与箱线图</a>
+<a href="#c5s2">5.2 方差与标准差</a>
+<a href="#c5s3">5.3 变异系数：跨单位比较</a>
+<a href="#c5s4">5.4 z 分数：数据点在队伍第几</a>
+<div class="ch"><a href="#ch6">第六章 概率基础</a></div>
+<a href="#c6s1">6.1 概率是什么：长期频率</a>
+<a href="#c6s2">6.2 加法与乘法法则</a>
+<a href="#c6s3">6.3 条件概率与树状图</a>
+<a href="#c6s4">6.4 贝叶斯：检测阳性的真相</a>
+<div class="ch"><a href="#ch7">第七章 随机变量与常见分布</a></div>
+<a href="#c7s1">7.1 随机变量与期望</a>
+<a href="#c7s2">7.2 二项分布：次数里的规律</a>
+<a href="#c7s3">7.3 正态分布：钟形的世界</a>
+<a href="#c7s4">7.4 68–95–99.7 法则</a>
+<div class="ch"><a href="#ch8">第八章 抽样分布与中心极限定理</a></div>
+<a href="#c8s1">8.1 参数与统计量：锚与浮标</a>
+<a href="#c8s2">8.2 样本均值的抽样分布</a>
+<a href="#c8s3">8.3 中心极限定理：万能的钟形</a>
+<a href="#c8s4">8.4 标准误：推断的心跳</a>
+<div class="ch"><a href="#ch9">第九章 置信区间：估计的范围</a></div>
+<a href="#c9s1">9.1 点估计与区间估计</a>
+<a href="#c9s2">9.2 95% 置信区间怎么算</a>
+<a href="#c9s3">9.3 读懂置信区间：谁在覆盖谁</a>
+<a href="#c9s4">9.4 样本量设计：要多少人够</a>
+<div class="ch"><a href="#ch10">第十章 假设检验：证据够不够</a></div>
+<a href="#c10s1">10.1 法庭比喻：零假设与备择假设</a>
+<a href="#c10s2">10.2 p 值：凑巧的可能性</a>
+<a href="#c10s3">10.3 两类错误：冤枉与放走</a>
+<a href="#c10s4">10.4 完整流程演示（手把手）</a>
+<div class="ch"><a href="#ch11">第十一章 相关与回归</a></div>
+<a href="#c11s1">11.1 散点图与相关系数</a>
+<a href="#c11s2">11.2 一元线性回归：画一条最贴的线</a>
+<a href="#c11s3">11.3 回归怎么用与怎么读</a>
+<a href="#c11s4">11.4 相关 ≠ 因果的完整清单</a>
+<div class="ch"><a href="#ch12">第十二章 卡方、方差分析与统计陷阱</a></div>
+<a href="#c12s1">12.1 卡方拟合优度：骰子公平吗</a>
+<a href="#c12s2">12.2 独立性检验：性别与偏好有关吗</a>
+<a href="#c12s3">12.3 方差分析 ANOVA 一瞥</a>
+<a href="#c12s4">12.4 统计陷阱清单：聪明人不被骗</a>
+<div class="ch"><a href="#ch13">第十三章 实战：跨境电商、DTC 与广告投放</a></div>
+<a href="#c13s1">13.1 AB 测试：电商场景的随机对照实验</a>
+<a href="#c13s2">13.2 亚马逊广告：报表里的置信区间</a>
+<a href="#c13s3">13.3 Meta 与 Google 广告：算法是台统计机器</a>
+<a href="#c13s4">13.4 DTC 与跨境电商：日常决策中的统计</a>
+<div class="ch"><a href="#ch14">第十四章 统计学定理与规则</a></div>
+<a href="#c14s1">14.1 大数定律与均值回归</a>
+<a href="#c14s2">14.2 辛普森悖论</a>
+<a href="#c14s3">14.3 古德哈特、本福特与实战速查表</a>
+<div class="ch"><a href="#appA">附录A 大白话手册</a></div>
+<a href="#appA1">A.1 一句话本质速查表</a>
+<a href="#appA2">A.2 手算全部流程总复习</a>
+<div class="ch"><a href="#appB">附录B 防坑指南与口诀</a></div>
+<a href="#appB1">B.1 常见错误 TOP 12</a>
+<a href="#appB2">B.2 记忆口诀总表</a>
+<div class="ch"><a href="#appC">附录C 全书公式速查与 z 表用法</a></div>
+<div class="ch"><a href="#appD">附录D 术语中英对照表</a></div>
+<div class="ch"><a href="#appE">附录E 学习资源指南</a></div>
+<a href="#appE1">E.1 视频课程与教程</a>
+<a href="#appE2">E.2 论坛与问答社区</a>
+<a href="#appE3">E.3 统计学知识/思路网站</a>
+<a href="#appE4">E.4 推荐书籍书单</a>
+</div>
+</nav>
+<main>
+<header class="banner">
+<h1>统计学 完整教程</h1>
+<p class="sub">从「数据怎么说话」到「假设检验与回归」，共 14 章 + 4 个附录，零基础、每步算术都展开、附电商与广告实战篇的自学教材</p>
+<p class="use"><b>如何使用本教程：</b>每章按「直觉引入 → 定义 → 核心公式 → 例题（每一步算术都写出来）→ 本章要点」组织。颜色约定：<b>蓝色</b>=定义，<b>紫色</b>=原理/模型，<b>绿色</b>=例题，<b>黄色</b>=易错提醒，<b>红色</b>=章节总结。框上固定图标：<span style="white-space:nowrap">📘定义 · 🏛原理 · 🧪例题 · 👉大白话 · 🎯要点</span>。全书只需要四则运算——加减乘除会了，统计学就学得会。</p>
+<div style="margin-top:10px"><button class="qbtn" id="btnOpen">🔓 展开全部解答</button><button class="qbtn" id="btnClose">🙈 收起全部解答（自测模式）</button><span style="font-size:12.5px;opacity:.85;margin-left:6px">自测时点开前先自己算一遍</span></div>
+</header>
+
+<div class="tip" style="margin-top:14px"><span class="lb">零基础三步学习法</span><b>第 1 步 · 只看黄色</b>：每章开头和每节的大白话框先读，全部用生活例子（汤、称体重、法庭审案），不懂术语也能懂。<b>第 2 步 · 算一遍</b>：📘定义旁的公式都有人话翻译；🧪例题的每一步算术（包括 8÷4=2 这种）都写出来了——拿张草稿纸跟着抄一遍，胜过看十遍。<b>第 3 步 · 讲给别人</b>：学完一节，试着用一句大白话把概念讲给想象中的朋友听；讲不顺，说明没懂，回到第 1 步。<b>节奏</b>：一天一节足够，全书约 6–8 周学完，不求快，求每步落地。</div>
+
+<h2 class="chapter" id="map" style="margin-top:34px">知识地图：统计学怎么串起来<small>先学什么、谁和谁关联、为什么这样安排、学完之后通向哪里——建议先读这一节再开始正文</small></h2>
+<p>统计学的所有内容都长在一条逻辑链上：<b>先收集好数据（第1–2章）→ 把数据压缩成图和数（第3–5章）→ 用概率这门「不确定性的语法」搭桥（第6–8章）→ 从样本推断总体：估计与检验（第9–10章）→ 找变量之间的关系（第11–12章）</b>。</p>
+<div class="flow">
+<div class="fnode">第1–2章<br><small>拿数据：抽样与实验</small></div><span class="farr">→</span>
+<div class="fnode">第3–5章<br><small>看数据：图表与两组数</small></div><span class="farr">→</span>
+<div class="fnode">第6–8章<br><small>搭桥：概率→分布→抽样分布</small></div><span class="farr">→</span>
+<div class="fnode">第9–10章<br><small>推断：置信区间 + 假设检验</small></div><span class="farr">→</span>
+<div class="fnode">第11–12章<br><small>找关系：回归、卡方、ANOVA</small></div><span class="farr">→</span>
+<div class="fnode last">从数据做出正确决策</div>
+</div>
+<p>为什么中间要「搭桥」？因为你手里几乎永远只有<b>样本</b>（一部分数据），却想回答<b>总体</b>（全部对象）的问题。样本会有运气成分（sampling error），而概率论恰好能算出「运气会造成多大波动」——中心极限定理是这座桥的桥墩。前 8 章都是在为第 9–10 章的「从部分推全体」铺路，这是全书的皇冠。</p>
+
+<h2 class="chapter" id="ch1">第一章　统计思维：数据说话的学问<small>全课程的「思维地基」：不背公式，只学会让数据替人说话</small></h2>
+<p>这个世界充满「我觉得」：我觉得新药有效、我觉得这批零件没问题、我觉得用户喜欢新界面。统计学的全部使命只有一件事：<b>把「我觉得」升级为「数据显示」</b>。本章不引入任何计算，只建立四个地基概念：总体与样本、描述与推断、数据类型、统计纪律。此后每一章的每一步计算，都是在这四个概念上盖楼。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：零门槛——会加减乘除、看得懂表格即可，这是全课程起点。<b>为什么排第一</b>：总体与样本的分不清，是初学者 90% 错误的根源（比如把样本结论直接说成总体结论）；数据类型分不清，后面连「该用哪个图、哪个公式」都不知道。<b>支撑后续</b>：样本→总体的关系贯穿全书；数据类型决定第 3–5 章用什么图表、第 10–12 章用什么检验。</div>
+<div class="tip"><span class="lb">大白话</span><b>统计学 = 用一部分（样本）去猜全貌（总体）的学问。</b>像尝一锅汤：你不可能把整锅喝完（总体太大），舀一勺尝尝（样本），就敢说整锅咸不咸。统计学的两个核心问题由此而来：①<b>这一勺搅得匀不匀</b>（抽样方法，第 2 章）——汤没搅匀，勺子舀得再准也是白搭；②<b>从一勺能推到整锅多可靠</b>（推断，第 9–10 章）——这就是为什么后面要学概率：给「猜」配上误差范围和把握程度。</div>
+
+<section id="c1s1">
+<h3>1.1　总体与样本：一勺汤与整锅汤</h3>
+<div class="def"><span class="lb">定义</span><b>总体（population）</b>是研究问题涉及的<b>全部</b>个体；<b>样本（sample）</b>是从总体中实际抽出来的<b>一部分</b>。<b>普查（census）</b>是调查总体中每个个体——理论上最准，但通常太贵太慢甚至不可能。<b>参数（parameter）</b>是描述总体的数字（用希腊字母，如 μ 表示总体均值），<b>统计量（statistic）</b>是描述样本的数字（用拉丁字母，如 x̄ 表示样本均值）——<b>参数是未知的真相，统计量是我们能算到的估计</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>记住一条铁律：我们关心的永远是总体（参数），手里永远只有样本（统计量）。</b>「我想知道全国大学生的平均每天手机使用时长（总体参数 μ），但我只调查了 500 人（样本统计量 x̄）。」整门推断统计（第 9–10 章）都在处理这对关系：从 x̄ 出发，给 μ 一个带误差范围的估计。判断一个数字是参数还是统计量，只看它的<b>来源</b>：来自总体是参数，来自样本是统计量。</div>
+<div class="ex"><span class="lb">例题</span>指出下列研究中的总体与样本：①某市质检局从该市 3 万台电梯中抽检 300 台；②某主播宣布「90% 观众支持新款」（弹幕投票 2000 人）。
+<details class="sol"><summary>解</summary>① 总体 = 该市全部 3 万台电梯；样本 = 抽检的 300 台。用 300 台的合格率（统计量）估计 3 万台的合格率（参数）。② 这里要小心：<b>总体取决于你想回答谁的问题</b>——若问题是「全体观众支持率」，样本只是 2000 个弹幕投票者（且是自愿投票的活跃者，代表性存疑，见第 2.2 节）；若问题是「弹幕投票者中支持比例」，2000 人也可以是普查。③ 结论：定总体是统计分析的<b>第一步</b>，总体没说清，后面全白算。</details></div>
+<div class="fig">
+<svg viewBox="0 0 520 250" role="img" aria-label="总体与样本示意">
+<rect x="50" y="26" width="420" height="180" rx="16" fill="#f5f8fb" stroke="#6a7480" stroke-width="1.6"/>
+<text class="lbl" x="68" y="52">总体 N（整锅汤）</text>
+<g fill="#2e86c1" opacity=".45">
+<circle cx="95" cy="80" r="5"/><circle cx="135" cy="95" r="5"/><circle cx="175" cy="78" r="5"/><circle cx="215" cy="92" r="5"/><circle cx="255" cy="75" r="5"/><circle cx="295" cy="95" r="5"/><circle cx="335" cy="80" r="5"/><circle cx="375" cy="95" r="5"/><circle cx="415" cy="78" r="5"/><circle cx="440" cy="95" r="5"/>
+<circle cx="100" cy="125" r="5"/><circle cx="140" cy="140" r="5"/><circle cx="180" cy="122" r="5"/><circle cx="232" cy="138" r="5"/><circle cx="260" cy="122" r="5"/><circle cx="300" cy="140" r="5"/><circle cx="340" cy="125" r="5"/><circle cx="380" cy="140" r="5"/><circle cx="420" cy="122" r="5"/>
+<circle cx="110" cy="175" r="5"/><circle cx="150" cy="185" r="5"/><circle cx="190" cy="172" r="5"/><circle cx="230" cy="188" r="5"/><circle cx="270" cy="172" r="5"/><circle cx="310" cy="188" r="5"/><circle cx="350" cy="175" r="5"/><circle cx="390" cy="188" r="5"/><circle cx="430" cy="172" r="5"/>
+</g>
+<ellipse cx="160" cy="150" rx="56" ry="46" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="6 5"/>
+<g fill="#c0392b"><circle cx="140" cy="140" r="5"/><circle cx="180" cy="122" r="5"/><circle cx="150" cy="185" r="5"/><circle cx="190" cy="172" r="5"/><circle cx="110" cy="175" r="5"/></g>
+<text class="lbl" x="320" y="150" style="fill:#c0392b">样本 n（一勺）</text>
+<text class="sub2" x="68" y="228">蓝点 = 总体里的每个个体；红点 = 实际抽到的样本。推断的全部问题：一勺能不能代表整锅？误差多大？（第 9–10 章）</text>
+</svg>
+<p class="cap"><b>图 1-1</b>　总体与样本：参数（μ）藏在整锅里是未知真相，统计量（x̄）来自一勺、可以计算——推断就是用 x̄ 去估 μ 并给出误差范围。</p>
+</div>
+<div class="sum"><span class="lb">要点</span><ul><li>总体=全部，样本=一部分；参数（μ）在总体，统计量（x̄）在样本。</li><li>先说清总体，再谈数据——总体是研究的靶子。</li><li>推断统计的一切，都是从样本猜总体并标明误差。</li></ul></div>
+</section>
+
+<section id="c1s2">
+<h3>1.2　描述统计 vs 推断统计</h3>
+<div class="def"><span class="lb">定义</span><b>描述统计（descriptive statistics）</b>是把手里的数据<b>整理、概括、展示</b>出来：算平均、画图、找规律——只描述手中数据本身，不外推。<b>推断统计（inferential statistics）</b>是用样本数据<b>对总体下结论</b>：估计、检验、预测——回答「手里的数据能告诉我全貌什么」。</div>
+<div class="thm"><span class="lb">原理</span><b>两者的分界线一句话：是否跨出「手里的数据」。</b>「我们店这个月平均日销 200 杯」是描述；「新品上市后全部门店销量预计提升 15%」是推断。描述统计不会有「错」，只有算没算对；推断统计永远有出错的可能——所以第 9–10 章的全部功夫，都花在<b>把出错的可能控制在已知的小范围内</b>。这也是为什么概率（第 6–8 章）是推断的地基：概率就是给「可能出错」定价的工具。</div>
+<div class="ex"><span class="lb">例题</span>判断描述还是推断：①「这次月考，全班平均 82 分」；②「按这次月考，该校初二学生的数学水平约为 82 分」；③「根据 1000 名受访用户，全市约 65% 的家庭使用扫地机器人」。
+<details class="sol"><summary>解</summary>① 描述：说的就是「全班」这个已知的全部。② 推断：从「这个班」推「全校初二」——跨出了数据边界；这个推断成立与否，取决于这个班有没有代表性（重点班？随机分班？）。③ 推断：从 1000 名受访者推全市家庭——这是典型的样本→总体推断，结论要配误差范围（第 9 章）才严谨。④ 判断口诀：<b>结论里出现了「没调查过的对象」，就是推断</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>描述=整理手中数据；推断=从样本外推总体。</li><li>描述无风险，推断必有误差——给误差定价是全书主线。</li><li>看到结论涉及「没查过的对象」，自动警觉：依据在哪？</li></ul></div>
+</section>
+
+<section id="c1s3">
+<h3>1.3　数据的类型：分清四类数据</h3>
+<div class="def"><span class="lb">定义</span><b>分类数据（categorical）</b>：取值是「类别标签」——<b>定类</b>（无顺序：血型、城市）与<b>定序</b>（有顺序无精确距离：满意度「差/中/好」）。<b>数值数据（numerical）</b>：取值是数字且有大小意义——<b>离散</b>（可数：每天接单量 0、1、2…）与<b>连续</b>（可无限细分：身高、等待时间）。数值数据还能再分<b>定距</b>（加减有意义）与<b>定比</b>（乘除有意义，有真零点）。</div>
+<div class="thm"><span class="lb">原理</span><b>数据类型决定了你后面的一切操作：</b>定类数据算「平均」毫无意义（血型的「平均」是什么？）只能数频数、画条形图；定序数据能排序能取中位数但不能算均值（「差/中/好」取平均？）；数值数据四种图表和全部均值方差都可用。后续章节的选型表也由此而来：分类数据→卡方检验（第 12 章），数值数据→t 检验、回归（第 10–11 章）。<b>先认数据类型，再选工具</b>——这是统计学的第一张「路线图」。</div>
+<div class="ex"><span class="lb">例题</span>指出下列数据类型：①某app用户评分 1–5 星；②出生月份；③今天步数；④产品编号（如 A001、A002）。
+<details class="sol"><summary>解</summary>① 定序数值（星有顺序，但「4星是2星两倍好」不成立，谨慎求均值）。② 定类（月份是标签，「平均月份=6.5月」没多大意义；按月分组数人数才有用）。③ 离散数值（可数、加减有意义）。④ 看似有数字其实是<b>定类</b>——编号只是标签，A002≠A001+1。<b>警钟：</b>数据类型看「数字代表什么」，不看「长得像不像数字」。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>四大类：定类、定序、离散数值、连续数值。</li><li>数据类型决定图表与检验方法——统计学的路线图。</li><li>编号、电话号码「长得像数字」却是定类数据。</li></ul></div>
+</section>
+
+<section id="c1s4">
+<h3>1.4　统计的三章纪律</h3>
+<div class="def"><span class="lb">定义</span>统计学能建立信任，全靠三条纪律：<b>①代表性</b>——样本按规则抽取，不偏爱谁（第 2 章）；<b>②透明性</b>——方法、口径、样本量全部公开可查；<b>③不确定性声明</b>——所有推断结论都附带误差范围与把握程度，不说满话。</div>
+<div class="thm"><span class="lb">原理</span><b>统计的力量与危险同源：它是「压缩」。</b>把 100 万个数据压缩成一个平均数，方便了大脑，也销毁了细节——两个完全不同的班，平均分可以都是 82。所以统计高手的第一反应永远是：<b>问这个数字是怎么来的？压缩过程中丢了什么？</b>本教程第 2 章讲「数据从哪来」、第 3–4 章讲「压缩成什么」、第 12.4 节集中讲「压缩如何骗人」——三条纪律贯穿全书，是这门学科的「职业道德」。</div>
+<div class="ex"><span class="lb">例题</span>新闻标题：「数据显示，使用 A 网课的学生高考数学平均分高出 20 分」。用三章纪律逐条拷问。
+<details class="sol"><summary>解</summary>① <b>代表性</b>：买网课的家庭本就教育投入更高——是「网课有效」还是「买网课的人本来就强」？（混杂变量，详见 2.3）② <b>透明性</b>：样本多大？怎么抽的？「高出 20 分」的对比对象是谁、怎么匹配的？没写=存疑。③ <b>不确定性声明</b>：20 分的差距在不同抽样下稳不稳？没有区间或检验（第 9–10 章），「高出 20 分」可能只是抽样的运气。④ 结论：三条纪律过不了关的「数据说话」，不是证据，是<b>穿着证据外衣的观点</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>总体 vs 样本；参数（真相）vs 统计量（可算）。</li><li>描述统计看手中，推断统计跨边界——跨边界必带误差。</li><li>数据类型四分类，决定一切后续工具的选择。</li><li>代表性、透明性、不确定性声明——数据说话的三章纪律。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch2">第二章　数据的收集<small>垃圾进，垃圾出：抽样做错，后面算得再准也没用</small></h2>
+<p>上一章说「一勺汤代表整锅汤」，这一章讲<b>怎么舀这一勺</b>。统计学的质量上限在数据收集那一刻就被锁死了：样本没代表性，后面哪怕用最精妙的公式，得到的也是「精确的错误」。本章四节：怎么抽（方法）、会抽错成什么样（偏差）、观察与实验的天壤之别、以及问卷设计的基本功。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 1 章总体与样本、代表性纪律。<b>为什么排第二</b>：数据的「出身」决定一切——这是统计的「地基工程」。<b>支撑后续</b>：随机抽样 → 第 8 章抽样分布成立的前提（样本随机，概率规律才适用）；实验设计 → 第 11 章敢不敢说「因果」。</div>
+<div class="tip"><span class="lb">大白话</span>想尝汤的咸淡，<b>不能只舀表面的那层油</b>（网上投票=爱发言的人），<b>不能只从锅边舀</b>（街头采访=某个街区的人），<b>也不能等汤冷却了再尝</b>（回访调查=只有还愿意理你的人回答）。正确做法：<b>搅匀（随机）+ 每个部分都有机会被舀到（覆盖全）</b>。记住一句狠话：<b>坏样本比没样本更可怕</b>——没样本你不会下结论，坏样本却让你自信地下错误结论。</div>
+
+<section id="c2s1">
+<h3>2.1　抽样方法：怎么挑才有代表性</h3>
+<div class="def"><span class="lb">定义</span><b>简单随机抽样</b>：总体每个个体被抽中的机会相等（抽签、随机数表）。<b>分层抽样</b>：先把总体分成内部相似的层（如男女、年龄段），再在每层内随机抽——保证每层都有代表。<b>系统抽样</b>：按固定间隔抽（每第 10 个）。<b>整群抽样</b>：随机抽「群」（如抽学校，再查整校学生）——省钱省力。<b>方便抽样</b>：谁方便抽谁——<b>不是真抽样，是坏样本的主要来源</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>关键词是「随机」二字：随机不是随便，而是按规则给每个人公平机会。</b>随机的作用是让<b>运气</b>成为唯一的误差来源——运气有规律可算（第 8 章），而「故意偏向」没有规律可算。分层 vs 整群的选择：层内差异大、层间相似→用分层（每个年龄段都要代表）；群内相似、群间像微缩总体→用整群（省路费）。方便抽样（路边、朋友圈、粉丝群）三大毛病：<b>覆盖偏（漏人）、自选择偏（爱说话的才来）、无随机规则（误差不可算）</b>。</div>
+<div class="ex"><span class="lb">例题</span>要调查全校 6000 名学生对食堂的满意度，给出一个省钱又有代表性的抽样方案，并说明理由。
+<details class="sol"><summary>解</summary>① 方案（分层 + 整群结合）：按年级分 4 层，每层按学号随机抽 150 人，共 600 人，用问卷+食堂现场补充观察。② 理由一（分层）：不同年级用餐习惯差异大（大一在食堂多、大四外卖多），分层保证每层都有声音，避免「全校满意」实际是「低年级满意」。③ 理由二（随机）：学号随机抽，不偏向谁；每位学生被抽机会相等，误差可计算（第 8 章）。④ 理由三（成本）：600 人对 6000 人省 90% 工作量，精度对「满意度排序」这种问题足够。⑤ 反面教材：在食堂门口拦访=方便抽样——常来食堂的才被拦到，而最不满意的人可能早就不来了。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>随机=按规则给公平机会；随机使误差「可计算」。</li><li>分层保代表、整群省成本、方便抽样出坏样本。</li><li>设计抽样的两问：谁会被漏掉？谁会多被抽到？</li></ul></div>
+</section>
+
+<section id="c2s2">
+<h3>2.2　抽样偏差：坏样本比没样本更可怕</h3>
+<div class="def"><span class="lb">定义</span><b>抽样偏差（sampling bias）</b>指抽样机制系统性地偏向某些个体，使样本不能代表总体。经典类型：<b>覆盖偏差</b>（抽样名单漏掉一部分总体）、<b>无回应偏差</b>（被抽到的人不回答——不回答的人往往不一样）、<b>自选择偏差</b>（自愿者自愿报名，热情者过度代表）、<b>幸存者偏差</b>（只看到「活下来」的样本）。</div>
+<div class="thm"><span class="lb">原理</span><b>幸存者偏差的祖师爷故事：</b>二战盟军统计返航轰炸机的弹孔分布，想加固中弹多的部位。统计学家沃德指出：<b>返航的飞机就是幸存者</b>——发动机中弹的飞机根本没飞回来；应该加固的是「返航机上没有弹孔」的部位。教训公式化：<b>你看到的样本=被某种「筛选」筛过的样本；先问筛选机制是什么，再看数据</b>。「成功企业都有狼性文化」？——倒了的公司可能也有狼性文化，只是没人采访它们。</div>
+<div class="ex"><span class="lb">例题</span>指出偏差类型：「某健身 App 用户调研显示，78% 用户认为 App 显著改善了他们的健康」。
+<details class="sol"><summary>解</summary>① <b>覆盖偏差</b>：只调查了「还在用 App 的人」——放弃了、没坚持的人（可能恰恰最需要改善健康）不在样本里。② <b>自选择偏差</b>：愿意填问卷的用户多为满意者。③ 修正思路：把样本扩到「全部注册用户」（含流失），按「是否续费」分组对比健康指标，或做对照实验（见 2.3）。④ 判断口诀：问一句——<b>「没出现在这个样本里的人，会怎么回答？」</b>问题立刻现形。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>四大偏差：覆盖、无回应、自选择、幸存者。</li><li>坏样本比没样本可怕：它让错误结论显得有据。</li><li>万能拷问句：「被筛掉/不回答的人会怎么答？」</li></ul></div>
+</section>
+
+<section id="c2s3">
+<h3>2.3　观察还是实验：相关与因果的分水岭</h3>
+<div class="def"><span class="lb">定义</span><b>观察研究（observational study）</b>：只记录，不干预（问卷、历史数据）。<b>实验（experiment）</b>：研究者<b>主动施加处理</b>并随机分组——<b>实验组</b>接受处理、<b>对照组</b>不接受（或接受安慰剂），靠<b>随机分组</b>让两组在其他方面基本相同。<b>混杂变量（confounder）</b>：同时影响「原因」与「结果」的隐藏第三者。</div>
+<div class="thm"><span class="lb">原理</span><b>全书最重要的因果规则：</b>观察研究只能发现「相关」（一起变化），<b>只有随机对照实验才有资格宣称「因果」</b>。为什么随机分组这么神？因为分组前两组人各方面（老或年轻、勤或懒、信或不信）都是随机分配的——<b>混杂变量被「随机」抹平了</b>，两组的唯一系统差别就是「处理」。观察数据里的「喝咖啡的人心脏更好」，完全可能是混杂变量（喝咖啡的人收入更高、体检更勤）在表演。医学、政策评估里 costly 的随机对照试验（RCT）被称为「证据等级之王」，道理全在此。</div>
+<div class="ex"><span class="lb">例题</span>「统计发现：每天喝 2 杯咖啡的人，患糖尿病比例更低。」①这是观察还是实验？②能说「喝咖啡预防糖尿病」吗？③怎么设计实验验证？
+<details class="sol"><summary>解</summary>① 观察研究：研究者没给任何人分配咖啡，只是记录既有习惯。② 不能：混杂变量候选一大把——爱喝咖啡者可能更年轻、更瘦、收入更高、更常体检；「喝咖啡」也许只是「健康生活方式」的影子（幸存者式的相关）。③ 实验设计：把志愿者<b>随机</b>分成两组——实验组每天 2 杯咖啡，对照组喝外观相同的脱咖啡因安慰剂；数月后比较两组糖尿病指标（如空腹血糖）。④ 随机分组自动抹平两组在年龄、体重、生活习惯上的系统差异，剩下的差别只能来自咖啡本身。⑤ 若实验不便（伦理/成本），退而求其次用「匹配 + 控制混杂」的观察分析——但结论措辞必须降级为「与……相关」。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>观察=只记录；实验=随机分组 + 主动处理。</li><li>混杂变量是隐藏的第三者，随机分组是唯一的清除键。</li><li>措辞纪律：观察数据只许说「相关」，因果要实验授权。</li></ul></div>
+</section>
+
+<section id="c2s4">
+<h3>2.4　量表与问卷设计基础</h3>
+<div class="def"><span class="lb">定义</span><b>问卷两大质量指标：</b><b>信度</b>（reliability）——反复测量结果稳定一致；<b>效度</b>（validity）——测的确实是想测的东西（体温计比喻：信度=每次都显示同一个数，效度=显示的真是体温）。常用量表：李克特量表（1–5 分「非常不同意→非常同意」）。常见坏问题：诱导性问题、双重问题（一题问两件事）、模糊措辞、选项不全。</div>
+<div class="thm"><span class="lb">原理</span><b>问卷每个字都在影响数据：</b>「你是否支持减少严重的交通拥堵？」与「你是否支持收费治堵？」测的根本不是同一件事；「你对本产品满意吗？」（满意的人答「满意」）与「你对本产品不满意吗？」（不满意的人答「不满意」）统计出的满意率能差出一截。设计纪律四条：<b>①一题一事；②中性措辞；③选项穷尽且互斥；④先小范围试测（pilot）再放量</b>。试测花 10 个样本，常能救回整份问卷。</div>
+<div class="ex"><span class="lb">例题</span>指出问题并改写：「您不认为我们公司的售后服务近年来没有明显改善吗？（同意/不同意）」
+<details class="sol"><summary>解</summary>① 三重毛病：<b>诱导</b>（「不认为……没有……」双重否定把人往「同意」推）、<b>双重问题</b>（「近年来的售后」+「改善」两个维度）、<b>否定式提问</b>（读三遍才懂）。② 改写：「您对本公司目前的售后服务满意程度如何？」选项：非常不满意 / 不满意 / 一般 / 满意 / 非常满意（+ 无使用经历）。③ 进一步：若想追踪「改善」，另设一题单独问「与一年前相比：明显变好/略变好/没变/略变差/明显变差」。④ 结论：问卷的问题是「数据的出生证明」——出生证明造假，后面全体数据陪葬。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>抽样四法一陷阱：随机是底线，方便抽样是灾源。</li><li>四大偏差一个检验句：「被筛掉的人会怎么答？」</li><li>随机对照实验才配谈因果；观察只谈相关。</li><li>问卷：一题一事、中性措辞、先试测。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch3">第三章　图表：数据的第一张脸<small>先把数据「看出来」，再去计算——图形是统计学的第一语言</small></h2>
+<p>拿到一堆数据，直接算数往往一头雾水；先把数据<b>画出来</b>，形状、异常、分组差异常常一眼可见。本章把数据按第 1 章的类型对号入座：分类数据用条形图/饼图，数值数据用直方图，时间数据用折线图。最后一节专门讲「图表如何骗人」——看懂把戏，才不会被骗，也不会无意中骗了别人。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 1 章数据类型（选图路线图）。<b>为什么排第三</b>：任何计算之前先看图，是统计工作者的肌肉记忆——异常值、怪形状在图里藏不住。<b>支撑后续</b>：直方图的形状 → 第 4 章选均值还是中位数、第 7 章正态分布的直觉；箱线图 → 第 5 章离散程度。</div>
+<div class="tip"><span class="lb">大白话</span>画图的原则只有一句：<b>一眼看出谁多谁少、谁高谁低</b>。分类数据（血型、品牌）比的是「谁多」→条形图；数值数据（身高、工资）看的是「怎么分布、扎堆在哪」→直方图；时间序列（每月销量）看「涨跌趋势」→折线图。就像看人：分类图看「人群构成」，直方图看「身高分布」，折线图看「体重变化史」。</div>
+
+<section id="c3s1">
+<h3>3.1　分类数据：频数表与条形/饼图</h3>
+<div class="def"><span class="lb">定义</span><b>频数表</b>列出每类出现的次数（频数）与占比（相对频数）。<b>条形图</b>：每类一根柱子，柱高=频数（分类图柱子之间留缝，因为类别不连续）。<b>饼图</b>：整圆=全部，扇形=占比——适合看「构成」，类别一多（超过 5–6 类）就难读，条形图更稳。<b>帕累托图</b>：条形图按频数从高到低排 + 累计占比折线——「少数类别占大头」一眼可见（80/20 法则的可视化）。</div>
+<div class="thm"><span class="lb">原理</span><b>条形图 vs 饼图的取舍：</b>比较<b>相邻两类的多少</b>，条形图完胜（人眼对长度差比对角度差敏感得多）；看「整体构成中某块占多大」才用饼图。相对频数算法：<b>占比 = 该类频数 ÷ 总数 × 100%</b>。例：某班 40 人，血型 A 16 人、B 10 人、O 10 人、AB 4 人——A 的占比 = 16 ÷ 40 × 100% = 40%，AB = 4 ÷ 40 × 100% = 10%。<b>所有占比之和必须是 100%</b>（16+10+10+4=40，40÷40=100%），对不上就是算错或类别有漏。</div>
+<div class="ex"><span class="lb">例题</span>奶茶店一周记录 200 杯销量：全糖 30、半糖 80、三分糖 60、无糖 30。①做频数表；②半糖的占比是多少？③该用条形图还是饼图？
+<details class="sol"><summary>解</summary>① 频数表：<table class="mini"><tr><th>甜度</th><th>频数</th><th>占比</th></tr><tr><td>全糖</td><td>30</td><td>30÷200=15%</td></tr><tr><td>半糖</td><td>80</td><td>80÷200=40%</td></tr><tr><td>三分糖</td><td>60</td><td>60÷200=30%</td></tr><tr><td>无糖</td><td>30</td><td>30÷200=15%</td></tr><tr><td>合计</td><td>200</td><td>100%</td></tr></table>② 半糖占比 = 80 ÷ 200 × 100% = 40%。③ 严格说甜度有顺序（定序），<b>条形图按顺序排列</b>最佳（全糖→半糖→三分→无糖），趋势「越淡越主流」一眼可见；饼图看不出顺序信息。④ 若要突出「少数派」：无糖+全糖共 30+30=60 杯占 30%——店长的选品启示就藏在帕累托排序里。</details></div>
+<div class="fig">
+<svg viewBox="0 0 520 260" role="img" aria-label="条形图：奶茶甜度销量">
+<text class="sub2" x="70" y="40">杯数</text>
+<line class="ax" x1="70" y1="50" x2="70" y2="210"/>
+<line class="ax" x1="70" y1="210" x2="480" y2="210"/>
+<text class="sub2" x="48" y="214">0</text>
+<text class="sub2" x="42" y="164">30</text>
+<text class="sub2" x="42" y="114">60</text>
+<text class="sub2" x="42" y="64">90</text>
+<g fill="#2e86c1" opacity=".78">
+<rect x="110" y="160" width="56" height="50" rx="4"/>
+<rect x="210" y="77" width="56" height="133" rx="4"/>
+<rect x="310" y="110" width="56" height="100" rx="4"/>
+<rect x="410" y="160" width="56" height="50" rx="4"/>
+</g>
+<text class="sub2" x="130" y="152">30</text>
+<text class="sub2" x="230" y="69">80</text>
+<text class="sub2" x="330" y="102">60</text>
+<text class="sub2" x="430" y="152">30</text>
+<text class="sub2" x="118" y="232">全糖</text>
+<text class="sub2" x="218" y="232">半糖</text>
+<text class="sub2" x="318" y="232">三分糖</text>
+<text class="sub2" x="418" y="232">无糖</text>
+</svg>
+<p class="cap"><b>图 3-1</b>　条形图（例题数据：一周 200 杯）：柱子分开 = 类别数据；比较「半糖 vs 三分糖」这类相邻差距，条形图一眼即懂——这正是它胜过饼图的地方。</p>
+</div>
+<div class="sum"><span class="lb">要点</span><ul><li>占比 = 频数 ÷ 总数 × 100%，合计必须 100%。</li><li>比多少用条形图，看构成才用饼图，定序类按序排。</li><li>帕累托图找「少数大头」，是运营的日常武器。</li></ul></div>
+</section>
+
+<section id="c3s2">
+<h3>3.2　数值数据：直方图与茎叶图</h3>
+<div class="def"><span class="lb">定义</span><b>直方图（histogram）</b>把数值轴切成若干<b>组区间（组段）</b>，每根柱子高度 = 落在该区间的数据个数；柱子<b>紧挨着</b>（数值连续，与条形图的最大区别）。做图四步：<b>①找范围</b>（最大值−最小值=极差）→ <b>②定组距</b>（极差 ÷ 组数，组数取 5–12 个顺手）→ <b>③数频数</b>（落在每个区间几个）→ <b>④画柱</b>。<b>茎叶图（stem-and-leaf）</b>：十位当「茎」、个位当「叶」——既是图又保留原始数据，小样本神器。</div>
+<div class="thm"><span class="lb">原理</span><b>直方图的三种「体形」要看会：</b><b>对称钟形</b>（身高、误差——第 7 章正态分布的原型）、<b>右偏</b>（长尾巴拖向右边：收入、房价、等待时间——「多数人低、少数人极高」）、<b>左偏</b>（长尾拖向左：考试很简单时「多数高分、少数低分」）。形状直接决定第 4 章的选型：<b>对称用均值，偏态看中位数</b>。组距不是越小越好——太碎（每组只有 1–2 个数）噪声淹没形状；太宽（只有 2–3 组）细节全糊。可试着换两三个组距再看，形状稳定才可信。</div>
+<div class="ex"><span class="lb">例题</span>12 名工人日产量（件）：52 58 61 65 65 68 71 73 74 78 85 90。①以组距 10、从 50 开始分组做频数表并画直方图（列出每根柱高）；②判断形状。
+<details class="sol"><summary>解</summary>① 极差 = 90 − 52 = 38，取组距 10 分 4 组（50–59、60–69、70–79、80–89、90–99 共 5 组）。逐个落组：<b>50–59</b>：52、58 → 2 个；<b>60–69</b>：61、65、65、68 → 4 个；<b>70–79</b>：71、73、74、78 → 4 个；<b>80–89</b>：85 → 1 个；<b>90–99</b>：90 → 1 个。核对总数：2+4+4+1+1=12 ✓。柱高即 2、4、4、1、1。② 多数集中在 60–79，右侧 80+ 拖出小尾巴——<b>轻度右偏</b>；若这两名高产是加班明星，均值会被拉高，报告里更适合配中位数（第 4 章展开）。</details></div>
+<div class="fig">
+<svg viewBox="0 0 520 260" role="img" aria-label="直方图：右偏体形">
+<line class="ax" x1="60" y1="40" x2="60" y2="210"/>
+<line class="ax" x1="60" y1="210" x2="480" y2="210"/>
+<g fill="#2e9e5b" opacity=".55" stroke="#2e9e5b" stroke-width="1">
+<rect x="60" y="180" width="40" height="30"/>
+<rect x="100" y="135" width="40" height="75"/>
+<rect x="140" y="100" width="40" height="110"/>
+<rect x="180" y="75" width="40" height="135"/>
+<rect x="220" y="105" width="40" height="105"/>
+<rect x="260" y="140" width="40" height="70"/>
+<rect x="300" y="170" width="40" height="40"/>
+<rect x="340" y="192" width="40" height="18"/>
+<rect x="380" y="202" width="40" height="8"/>
+</g>
+<text class="sub2" x="200" y="232">峰值（众数区）</text>
+<text class="sub2" x="330" y="90" style="fill:#c0392b">右偏：长右尾</text>
+<line x1="352" y1="96" x2="362" y2="130" stroke="#c0392b" stroke-width="1.6"/>
+<text class="sub2" x="60" y="232">数值 →</text>
+</svg>
+<p class="cap"><b>图 3-2</b>　直方图：数值轴切组段、柱子紧挨成片（与条形图的区别）。先看体形——这座「山」向右拖尾（右偏），均值会被长尾拉到峰的右边（4.2 节）。</p>
+</div>
+<div class="sum"><span class="lb">要点</span><ul><li>直方图柱子紧挨（连续数值），条形图柱子分开（分类）。</li><li>三种体形：对称钟形、右偏（收入型）、左偏——形状定后续选型。</li><li>极差÷组距定分组；组数 5–12 个顺手，太碎太糊都失真。</li></ul></div>
+</section>
+
+<section id="c3s3">
+<h3>3.3　时间数据：折线图</h3>
+<div class="def"><span class="lb">定义</span><b>折线图（time plot）</b>：横轴=时间（按顺序、等间距），纵轴=指标值，点连成线。看三件事：<b>趋势</b>（长期方向）、<b>季节/周期波动</b>（规律性起伏）、<b>异常点</b>（突然的尖刺）。多序列对比可用多色线，但线一多（超过 3–4 条）就乱，改用分面小图。</div>
+<div class="thm"><span class="lb">原理</span><b>时间数据最容易被「涨跌叙事」带节奏，看图三防：</b>①防<b>断轴放大</b>：纵轴从 98 开始画「98→100」的波动，看起来像过山车；②防<b>把季节波动读成趋势</b>：冰淇淋月销量 12 月大跌不是生意垮了，是冬天（季节性）——看同比（比去年同期）而不是环比（比上月）；③防<b>外推狂想</b>：连涨 3 个月不等于永远涨（第 11 章回归外推同样谨慎）。</div>
+<div class="ex"><span class="lb">例题</span>某饮品店月销量（万杯）：1 月 10、2 月 9.8、3 月 10.2、4 月 10.1、5 月 10.3、6 月 10.2。店长看着折线惊呼「6 月环比下跌，生意要完」？评析。
+<details class="sol"><summary>解</summary>① 算环比：6 月 (10.2−10.3) ÷ 10.3 ≈ −0.97%，5 月 (10.3−10.1) ÷ 10.1 ≈ +1.98%——在 ±1% 的窄幅内抖动，是正常的随机波动。② 画图检查：六个月在 9.8–10.3 万杯间横盘，<b>无趋势</b>；若纵轴从 9.5 起画，波动被放大成「过山车」，这就是断轴把戏（下一节细讲）。③ 结论：没有下跌趋势，是噪声；正确做法是盯更长的窗口和同比数据，别被两三个点牵着走。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>折线图三看：趋势、季节、异常点。</li><li>季节性生意看同比，环比会吓死自己也骗到别人。</li><li>两三个点的「涨跌」多半是噪声，趋势要窗口。</li></ul></div>
+</section>
+
+<section id="c3s4">
+<h3>3.4　图表如何骗人：坐标轴的把戏</h3>
+<div class="def"><span class="lb">定义</span>常见图表把戏四种：<b>①断轴放大</b>——柱状图纵轴不从 0 开始，2 倍差距画成 5 倍视觉差；<b>②不等距刻度</b>——纵轴刻度忽大忽小；<b>③三维饼图</b>——透视让「朝你」的扇形显大；<b>④双轴操纵</b>——两条线用不同量纲左右轴，制造「完美同步」的错觉。</div>
+<div class="thm"><span class="lb">原理</span><b>防骗自查三问：</b>①纵轴从 0 开始了吗？（柱状图必须从 0，折线图可例外但须明示断轴）②刻度均匀吗？③这张图想让我「感觉」什么——那种感觉与数字一致吗？举例：A 公司利润 120 万、B 公司 60 万，<b>真实差距 2 倍</b>；若纵轴从 50 万起画，A 的柱子在视觉上是 B 的约 7 倍（120−50=70 vs 60−50=10，70÷10=7 倍）——数字诚实，图像撒谎。</div>
+<div class="ex"><span class="lb">例题</span>广告图：某药「治愈率提升 50%」（从 2‰ 提升到 3‰）。这个「50%」和图该怎么读？
+<details class="sol"><summary>解</summary>① 算术没错：相对提升 = (3−2) ÷ 2 × 100% = 50%。② 但绝对提升 = 3‰ − 2‰ = 1‰——每 1000 人多治愈 1 人。③ 图表把戏：只画 2‰ 与 3‰ 两根柱并断轴放大，视觉上「翻倍」的震撼感，掩盖了「千人只多一人」的微小绝对差异。④ 防骗习惯：<b>相对变化（%）与绝对变化都要问一遍</b>，再决定是否重要——这也是第 10 章「统计显著 ≠ 实际重要」的预告。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>分类→条形/饼，数值→直方图，时间→折线。</li><li>直方图三种体形（对称/右偏/左偏）决定第 4 章选型。</li><li>看图三问：从 0 了吗？刻度均匀吗？视觉感觉与数字一致吗？</li><li>相对变化与绝对变化必须一起看。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch4">第四章　集中趋势：平均在哪<small>一个数概括一群数——但选错「平均」，结论能差出一倍</small></h2>
+<p>「平均值」人人会用，但很多人不知道它有三种、且各有脾气：均值被极端值绑架，中位数只看位置，众数只认出现最多。本章教你把三种平均<b>算明白、选对、读出背后的分布形状</b>——这是描述统计的核心技能，也是后续一切推断的语言基础。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 3 章直方图形状（偏态）。<b>为什么排第四</b>：均值是第 5 章方差、第 6–7 章期望与正态分布的地基；「均值 vs 中位数」的辨析是统计素养的第一道分水岭。<b>支撑后续</b>：均值 → 第 5 章标准差（围绕均值波动）、第 7 章正态分布的钟顶；中位数 → 第 5 章四分位差。</div>
+<div class="tip"><span class="lb">大白话</span>五种 salary：5千、6千、7千、8千、<b>50万</b>（老板）。<b>均值</b>被老板拉到 10 万多，可车间里没有任何人挣 10 万——「被平均了」。<b>中位数</b>（排队站中间那位）是 7 千，更代表「普通人」。<b>众数</b>是最常出现的值。一句口诀：<b>数据里有大富豪（极端值），看中位数；分布匀称，均值最准；想知道「最受欢迎的选项」，看众数</b>。</div>
+
+<section id="c4s1">
+<h3>4.1　均值、中位数、众数</h3>
+<div class="def"><span class="lb">定义</span><b>均值（mean）</b>x̄ = 所有数据加总 ÷ 个数——用到每一个数，怕极端值。<b>中位数（median）</b>：排序后站中间的数——奇数个取正中，偶数个取中间两数的平均——只看位置，对极端值免疫。<b>众数（mode）</b>：出现次数最多的值（可没有、可多个）。</div>
+<div class="f">x̄ = (x₁ + x₂ + … + x<sub>n</sub>) ÷ n</div>
+<div class="thm"><span class="lb">原理</span><b>人话翻译：</b>均值是「平分蛋糕」——总额 ÷ 人数；中位数是「排队报数，报中间那位」；众数是「人气王」。均值的好处：用到每个数据，信息最全，且数学性质好（后面一切推断都用它）；坏处：一个 50 万就能绑架全场。中位数的好处：顽固抗极端值（房租报告爱用它）；坏处：只用到了「排序信息」，浪费数值细节。右偏分布（收入型）铁律：<b>均值 &gt; 中位数</b>；左偏则相反；对称时两者重合——这个关系反过来用，就是「从均值中位数之差猜分布形状」。</div>
+<div class="ex"><span class="lb">例题</span>6 名员工月薪（千元）：5、6、6、7、8、40。①算均值；②找中位数；③找众数；④用哪个代表「普通员工」？
+<details class="sol"><summary>解</summary>① 均值：先加总 5+6+6+7+8+40 = 72（拆步：5+6=11；11+6=17；17+7=24；24+8=32；32+40=72），再除以 6：72 ÷ 6 = 12（千元）。② 中位数：已排序，共 6 个（偶数），取第 3、4 个的平均：(6+7) ÷ 2 = 6.5（千元）。③ 众数：6 出现 2 次（最多）→ 6 千元。④ 对比：均值 12 千 vs 中位数 6.5 千——差近一倍，全因 40 的极端值。普通员工视角<b>中位数 6.5 千</b>更诚实：它正是第 3 个和第 4 个员工的水平，不被老板拉高。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>均值=加总÷个数；中位数=排序取中（偶数取中间两个的平均）；众数=出现最多。</li><li>极端值拉均值、不拉中位数——「被平均」的来源。</li></ul></div>
+</section>
+
+<section id="c4s2">
+<h3>4.2　什么时候用哪个：偏态的考验</h3>
+<div class="def"><span class="lb">定义</span><b>选型规则：</b><b>对称分布</b>（无明显极端值）→ 均值（信息最全）；<b>偏态分布</b>（收入、房价、等待时间、故障寿命）→ 中位数；<b>分类或定序数据</b> → 众数（定序也可用中位数）；<b>报告「典型值」给大众听</b> → 均值中位数并排给出最诚实。</div>
+<div class="thm"><span class="lb">原理</span><b>「均值 − 中位数」是分布形状的体温计：</b>两者接近 → 大体对称；均值明显大于中位数 → 右偏（少数大值拉动）；均值明显小于中位数 → 左偏。举例：某小区房价中位数 300 万、均值 420 万——均值高出 40%，说明少数豪宅把均值抬走，<b>典型房源其实是 300 万那一档</b>。媒体爱报均值（数字大、好听），买房人该看中位数。</div>
+<div class="ex"><span class="lb">例题</span>两个快递站的派件时长（分钟）：A 站均值 28、中位数 27；B 站均值 28、中位数 22。各自的分布形状说明什么？
+<details class="sol"><summary>解</summary>① A 站：均值 ≈ 中位数（28 ≈ 27）→ 大体<b>对称</b>——大多数件 25 分钟上下送达，稳定可预期。② B 站：均值 28 明显高于中位数 22 → <b>右偏</b>——一半的件 22 分钟内就送到（挺快），但少数件拖到 40、50 分钟，把均值拖高。③ 服务含义不同：A 站「都还行」，B 站「多数快、少数奇慢」——后者要查的就是那批慢件的原因（远距离？积压？）。④ 同一个均值 28，中位数一对比，<b>两个站的「性格」完全不同</b>——这就是为什么报告永远成对给出。</details></div>
+<div class="fig">
+<svg viewBox="0 0 520 250" role="img" aria-label="右偏分布：均值被长尾拖向右边">
+<line class="ax" x1="60" y1="200" x2="480" y2="200"/>
+<path class="cur" d="M 90 199 C 130 199, 150 90, 200 85 C 240 85, 258 120, 290 150 C 330 180, 390 195, 450 199" stroke="#1a5276"/>
+<line x1="230" y1="200" x2="230" y2="118" stroke="#2e9e5b" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="265" y1="200" x2="265" y2="112" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text class="sub2" x="196" y="222" style="fill:#2e9e5b">中位数</text>
+<text class="sub2" x="248" y="222" style="fill:#c0392b">均值</text>
+<text class="sub2" x="330" y="160" style="fill:#c0392b">长尾拖拽 →</text>
+<text class="sub2" x="90" y="222">峰（众数）</text>
+</svg>
+<p class="cap"><b>图 4-1</b>　右偏分布的「体温计」：长尾把<b>均值</b>拉到<b>中位数</b>右边——均值离峰越远，分布越偏，此时报中位数更诚实（收入、房价皆如此）。</p>
+</div>
+<div class="sum"><span class="lb">要点</span><ul><li>对称用均值，偏态用中位数，分类用众数。</li><li>均值 − 中位数 = 形状体温计：差得多=偏，同侧定偏向。</li><li>均值中位数并排报，是统计诚实的表现。</li></ul></div>
+</section>
+
+<section id="c4s3">
+<h3>4.3　加权平均</h3>
+<div class="def"><span class="lb">定义</span><b>加权平均</b>：各数据重要性不同时，先乘权重再加总、最后除以权重和：</div>
+<div class="f">加权均值 = (w₁x₁ + w₂x₂ + … + w<sub>n</sub>x<sub>n</sub>) ÷ (w₁ + w₂ + … + w<sub>n</sub>)</div>
+<div class="thm"><span class="lb">原理</span><b>人话翻译：</b>普通均值假设「每人一票」；加权均值是「有的票值好几票」。三种典型场景：①<b>算总平均</b>：两科平均分不同人数（权重=人数）；②<b>成绩构成</b>：期末 60%、期中 40%（权重=比例，此时权重和=1，直接乘加即可）；③<b>分组均值合并</b>：<b>分组均值的平均必须用各组人数加权</b>——这是最常见的错误点：A 组 100 人均值 90，B 组 2 人均值 60，正确总平均 ≈ (90×100 + 60×2) ÷ 102 ≈ 89.4，<b>绝不是</b> (90+60) ÷ 2 = 75。</div>
+<div class="ex"><span class="lb">例题</span>某课程成绩：期中占 30%（得 80 分）、期末占 50%（得 72 分）、作业占 20%（得 90 分）。①算总评；②若期末提到 60%，总评变多少？
+<details class="sol"><summary>解</summary>① 权重和 = 0.3+0.5+0.2 = 1，直接乘加：0.3×80 = 24；0.5×72 = 36；0.2×90 = 18；总评 = 24+36+18 = <b>78 分</b>。② 新权重 0.3/0.2/0.5？不对——期末 60%、期中 30%、作业 10%（合计须为 1）：0.3×80 = 24；0.6×72 = 43.2；0.1×90 = 9；总评 = 24+43.2+9 = <b>76.2 分</b>。③ 对比：期末权重从 50%→60%，总分从 78→76.2——因为期末(72)低于总平均，权重往低分科目移，总分就降。加权平均的敏感性，全在权重里。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>加权均值 = Σ(权重×值) ÷ Σ权重；权重和=1 时直接乘加。</li><li>合并分组均值必须按人数加权，绝不能简单平均。</li></ul></div>
+</section>
+
+<section id="c4s4">
+<h3>4.4　手把手：三种平均一次算全</h3>
+<div class="ex"><span class="lb">例题</span>10 名顾客在超市的停留时间（分钟）：12、18、22、22、25、27、30、35、45、60。①求均值；②求中位数；③求众数；④均值与中位数差异说明了什么形状？⑤若把 60 改成 600（录错了），各指标变多少？
+<details class="sol"><summary>解</summary>① 均值：加总 12+18=30；30+22=52；52+22=74；74+25=99；99+27=126；126+30=156；156+35=191；191+45=236；236+60=296。均值 = 296 ÷ 10 = <b>29.6 分钟</b>。② 中位数：已排序，第 5、6 个数是 25、27 → (25+27) ÷ 2 = <b>26 分钟</b>。③ 众数：<b>22 分钟</b>（出现 2 次）。④ 均值 29.6 &gt; 中位数 26 → 右偏——少数长停留顾客（45、60）把均值拉高，<b>「典型顾客」其实是 26 分钟档</b>。⑤ 录错成 600：总和 = 296 − 60 + 600 = 836；均值 = 836 ÷ 10 = 83.6 分钟（<b>暴涨</b>，完全失真）；中位数 = (25+27)÷2 = 26（<b>纹丝不动</b>）；众数仍 22。⑥ 结论：数据里有一个录入错误的极端值，中位数稳如泰山、均值崩坏——这就是「先画直方图找异常值，再选平均」的工作流。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>三种平均各有脾气：均值怕极端、中位数看位置、众数看人气。</li><li>均值−中位数=形状体温计；偏态数据默认看中位数。</li><li>合并分组均值必须加权；录错一个数均值就崩，先查异常再算平均。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch5">第五章　离散程度：数据有多散<small>只会算「平均」远远不够——「波动多大」才是风险与稳定的语言</small></h2>
+<p>两个班平均分都是 80：一个班人人 78–82，另一个班 20 分到满分都有——「平均」一样，「性格」天差地别。本章给「散」定价：极差看全距，四分位差看中间一半，方差标准差是正主，z 分数看个人在队伍里的位置。学完本章，「均值 + 标准差」这对搭档将陪你走完全书。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 4 章均值与中位数（波动围绕谁定义）。<b>为什么排第五</b>：标准差是第 7 章正态分布的「宽度旋钮」、第 8 章标准误的原料、第 9–10 章一切区间与检验的分母——它是全书的「硬通货」。<b>支撑后续</b>：z 分数 → 第 7 章正态查表；箱线图 → 第 12 章异常值诊断。</div>
+<div class="tip"><span class="lb">大白话</span>「平均」告诉你队伍站多高，「离散」告诉你队伍拉多长。衡量「散」最直观的土办法是<b>极差</b>（最长减最短），但它只看两个极端，中间发生什么全不知道——两个胖子吵架能带偏全村。正主是<b>标准差</b>：「每个数离平均平均差多远」。标准差小=大家都挤在均值附近（稳）；标准差大=七零八落（险）。投资、品控、天气预报，说的全是它。</div>
+
+<section id="c5s1">
+<h3>5.1　极差、四分位差与箱线图</h3>
+<div class="def"><span class="lb">定义</span><b>极差（range）</b>= 最大值 − 最小值。<b>四分位数</b>：排序后切成四等份的三个切点 Q1（25% 位）、Q2（=中位数）、Q3（75% 位）；<b>四分位差（IQR）</b>= Q3 − Q1——「中间一半数据」的宽度，抗极端值。<b>箱线图（boxplot）</b>：画 Q1、中位数、Q3 成箱，须延伸到 1.5×IQR 范围内的最远数据点，之外打成异常点标记。<b>异常值判定规则</b>：低于 Q1 − 1.5×IQR 或高于 Q3 + 1.5×IQR。</div>
+<div class="thm"><span class="lb">原理</span><b>为什么需要 IQR：</b>极差只用两个数（最大最小），一个坏点就能毁掉它；IQR 用的是「中间一半」，再离谱的极端值也动不了它——所以箱线图用 IQR 定「正常范围」，把「正常范围之外」的明明白白标出来。手算四分位数（本教程用简化法）：排序后 Q1 取前半段的中位数、Q3 取后半段的中位数（n 为奇数时中位数本身不参与两半）。考试若有指定教材公式，以教材为准——重要的是「IQR=中间一半的宽度」这层含义不变。</div>
+<div class="ex"><span class="lb">例题</span>11 名学生作业用时（分钟）：20、25、28、30、30、32、33、35、36、40、120。①求 Q1、Q3、IQR；②判异常值；③画箱线图的五数概括。
+<details class="sol"><summary>解</summary>① 已排序，n=11，中位数=第 6 个=32。前半段（不含中位数）：20,25,28,30,30 → Q1=28；后半段：33,35,36,40,120 → Q3=36。IQR = 36 − 28 = 8。② 异常值界限：上界 = Q3 + 1.5×IQR = 36 + 12 = 48；下界 = Q1 − 12 = 16。检查：120 &gt; 48 → <b>120 是异常值</b>；其余全部在 16–48 内正常。③ 五数概括：最小 20、Q1=28、中位 32、Q3=36、最大（正常范围内）40；120 单独打点标为异常。④ 解读：作业用时中间一半人在 28–36 分钟之间（很整齐），那位 120 分钟的同学需要的是帮助，而不是平均。</details></div>
+<div class="fig">
+<svg viewBox="0 0 520 250" role="img" aria-label="箱线图解剖：五数概括">
+<line class="ax" x1="60" y1="150" x2="480" y2="150"/>
+<line x1="80" y1="150" x2="140" y2="150" stroke="#1a5276" stroke-width="2"/>
+<line x1="300" y1="150" x2="380" y2="150" stroke="#1a5276" stroke-width="2"/>
+<rect x="140" y="115" width="160" height="70" rx="6" fill="#2e86c1" opacity=".22" stroke="#1a5276" stroke-width="1.8"/>
+<line x1="210" y1="115" x2="210" y2="185" stroke="#c0392b" stroke-width="3"/>
+<line x1="80" y1="135" x2="80" y2="165" stroke="#1a5276" stroke-width="2"/>
+<line x1="380" y1="135" x2="380" y2="165" stroke="#1a5276" stroke-width="2"/>
+<circle cx="420" cy="150" r="5" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text class="sub2" x="70" y="205">最小值</text>
+<text class="sub2" x="128" y="205">Q1</text>
+<text class="sub2" x="186" y="105" style="fill:#c0392b">中位数</text>
+<text class="sub2" x="288" y="205">Q3</text>
+<text class="sub2" x="366" y="205">最大值</text>
+<text class="sub2" x="404" y="130" style="fill:#c0392b">离群点</text>
+<line x1="140" y1="216" x2="300" y2="216" stroke="#6a7480" stroke-width="1.4"/>
+<text class="sub2" x="188" y="234">IQR = 中间 50%</text>
+</svg>
+<p class="cap"><b>图 5-1</b>　箱线图：五根「柱础」= 五数概括（最小、Q1、中位数、Q3、最大）。箱体越宽数据越散；须外的孤立点就是离群点——一个坏点毁掉极差，但毁不掉 IQR。</p>
+</div>
+<div class="sum"><span class="lb">要点</span><ul><li>IQR = Q3 − Q1 = 中间一半的宽度，抗极端值。</li><li>异常值界限：Q1−1.5IQR 与 Q3+1.5IQR 之外。</li><li>箱线图五数：最小、Q1、中位、Q3、最大（正常范围内）。</li></ul></div>
+</section>
+
+<section id="c5s2">
+<h3>5.2　方差与标准差</h3>
+<div class="def"><span class="lb">定义</span><b>方差（variance）</b>= 各数据与均值之差的平方的平均；<b>标准差（standard deviation，s 或 σ）</b>= 方差的算术平方根——<b>「典型数据点离均值有多远」</b>。样本公式：</div>
+<div class="f">s² = Σ(x<sub>i</sub> − x̄)² ÷ (n − 1)　　s = √s²</div>
+<div class="thm"><span class="lb">原理</span><b>三层人话：</b>①为什么不直接算「离均差的平均」（Σ|x<sub>i</sub>−x̄|÷n）？因为<b>离均差之和恒等于 0</b>（比均值高的差正好抵消比均值低的差）——先平方把负号灭掉。②为什么开平方？平方后单位变成「分钟²」这种怪单位，开根号把单位拉回来。③为什么除 (n−1) 不除 n？样本方差用 n 会<b>系统性偏小</b>（样本总是围绕自己的均值转，转得更紧），除 (n−1) 修正后才能公平估计总体——(n−1) 叫「自由度」，第 9 章还会遇到它。计算套路口诀：<b>「一求均、二求差、三平方、四加总、五除 (n−1)、六开方」</b>。</div>
+<div class="ex"><span class="lb">例题</span>5 位客服的响应时长（分钟）：2、4、6、8、10。①求标准差（逐步）；②若全部加 5 分钟（6、9、11、13、15），标准差变吗？③算两组的均值验证。
+<details class="sol"><summary>解</summary>① 第一步均值：x̄ = (2+4+6+8+10) ÷ 5 = 30 ÷ 5 = 6。第二步求差：2−6=−4；4−6=−2；6−6=0；8−6=2；10−6=4。第三步平方：16、4、0、4、16。第四步加总：16+4+0+4+16 = 40。第五步除 (n−1)=4：s² = 40 ÷ 4 = 10。第六步开方：s = √10 ≈ <b>3.16 分钟</b>。② 平移不改变「散的程度」：新组均值 = 45 ÷ 5 = 9（每组加 5，均值加 5）；新离差 = 6−9=−3，7−9=−2……与旧离差<b>完全相同</b>（−4、−2、0、2、4），所以 s 仍 ≈ 3.16——<b>数据整体平移，标准差不变</b>。③ 结论：均值随平移走（+5），标准差纹丝不动；标准差只关心「围绕均值的散布」，不关心「站哪」。</details></div>
+<div class="fig">
+<svg viewBox="0 0 520 250" role="img" aria-label="同均值、不同标准差的两个分布">
+<line class="ax" x1="60" y1="200" x2="460" y2="200"/>
+<path class="cur" d="M 150 199 C 195 199, 215 55, 250 55 C 285 55, 305 199, 350 199" stroke="#1a5276"/>
+<path class="cur" d="M 110 199 C 180 199, 215 135, 250 135 C 285 135, 320 199, 390 199" stroke="#c0392b"/>
+<line x1="250" y1="200" x2="250" y2="48" stroke="#6a7480" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text class="sub2" x="236" y="224">同一均值 μ</text>
+<text class="sub2" x="262" y="70" style="fill:#1a5276">σ 小：数据紧凑</text>
+<text class="sub2" x="300" y="150" style="fill:#c0392b">σ 大：数据分散</text>
+</svg>
+<p class="cap"><b>图 5-2</b>　标准差是「数据的散开半径」：两座山同样高（均值相同），矮胖的那座 σ 大、更不可预测。标准差大 = 同样的均值，赌性翻倍。</p>
+</div>
+<div class="sum"><span class="lb">要点</span><ul><li>六步套路：均→差→平方→加总→÷(n−1)→开方。</li><li>离均差之和恒为 0，所以要平方；单位要还原所以开方。</li><li>数据整体加减常数：均值跟着走，标准差不变。</li></ul></div>
+</section>
+
+<section id="c5s3">
+<h3>5.3　变异系数：跨单位比较</h3>
+<div class="def"><span class="lb">定义</span><b>变异系数（CV）</b>= 标准差 ÷ 均值（×100%）——「相对波动率」，无单位，专门比较<b>单位不同</b>（分钟 vs 千克）或<b>量级悬殊</b>（工资 5000 vs 50000）的两组数据的散布。</div>
+<div class="thm"><span class="lb">原理</span><b>为什么需要它：</b>直接比标准差会欺负「量级小的组」。月薪 5 万的岗位间差 2000 元微不足道，月薪 5000 的岗位差 2000 元就是天壤——<b>绝对标准差一样（都是 2000），相对波动差 10 倍</b>：CV₁ = 2000 ÷ 50000 = 4%，CV₂ = 2000 ÷ 5000 = 40%。规则一句话：<b>量级不同不可直接比 s，先除以各自均值「归一化」</b>。</div>
+<div class="ex"><span class="lb">例题</span>A 生产线包装重量：均值 500 g、标准差 5 g；B 生产线：均值 200 g、标准差 4 g。哪条线更稳定？
+<details class="sol"><summary>解</summary>① 直接比标准差：5 &gt; 4，好像 B 稳——但两线量级不同，不公平。② 算变异系数：CV_A = 5 ÷ 500 × 100% = 1%；CV_B = 4 ÷ 200 × 100% = 2%。③ 结论：<b>A 线相对更稳定</b>（波动只有自身的 1%，B 是 2%）——虽然 B 的绝对误差小。④ 品控含义：若行业标准要求 CV ≤ 1.5%，B 线不达标，需要整改的正是 B。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>CV = s ÷ x̄ × 100%，跨单位跨量级比较的唯一公平尺。</li><li>量级不同，直接比 s 必错。</li></ul></div>
+</section>
+
+<section id="c5s4">
+<h3>5.4　z 分数：数据点在队伍第几</h3>
+<div class="def"><span class="lb">定义</span><b>z 分数</b>（标准分数）= 数据点离均值有多少个标准差：</div>
+<div class="f">z = (x − x̄) ÷ s</div>
+<div class="thm"><span class="lb">原理</span><b>人话翻译：</b>z 是「排队位置换算器」。z = +2 意思是「比平均高 2 个标准差」（队伍很靠前）；z = −1 是「低于平均 1 个标准差」。它解决跨班比较问题：数学考 85（全班均值 70、s=10）与英语考 90（全班均值 80、s=15），谁更突出？数学 z = (85−70) ÷ 10 = <b>1.5</b>；英语 z = (90−80) ÷ 15 ≈ <b>0.67</b>——数学更突出，虽然英语绝对分高。<b>经验法则：</b>|z| ≤ 2 的数据点在绝大多数分布里属正常范围；|z| ≥ 3 已是百里挑一的极端（正态分布下精确概率第 7 章给出）。</div>
+<div class="ex"><span class="lb">例题</span>小明的数学 85 分（班均值 70、s=10），英语 90 分（班均值 80、s=15），语文 82 分（班均值 74、s=4）。哪科相对最强？哪科相对最弱？
+<details class="sol"><summary>解</summary>① 数学：z = (85−70) ÷ 10 = 15 ÷ 10 = <b>+1.5</b>。② 英语：z = (90−80) ÷ 15 = 10 ÷ 15 ≈ <b>+0.67</b>。③ 语文：z = (82−74) ÷ 4 = 8 ÷ 4 = <b>+2.0</b>。④ 排序：语文(+2.0) &gt; 数学(+1.5) &gt; 英语(+0.67)。答案反直觉但合理：语文班上大家都在 74 附近（s 只有 4），小明 82 分是「领先全班两个身位」；英语班上普遍 80+，90 分只领先三分之一个身位。⑤ 总结句：<b>绝对分看卷子，z 分数看队伍</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>极差怕坏点，IQR 稳如山；1.5×IQR 定异常。</li><li>标准差六步手算：均→差→平方→加总→÷(n−1)→开方。</li><li>跨量级比 CV（s÷均值），跨班级比 z（(x−均值)÷s）。</li><li>「均值+标准差」从此成对出现：一个定位、一个定宽。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch6">第六章　概率基础<small>不确定性的语法：给「可能」定价的数学</small></h2>
+<p>掷硬币前你不知道哪面朝上，但掷一万次你敢赌「正面约占一半」——<b>单个事件不可预测，大量重复却有稳定规律</b>，这个规律就是概率。第 1 章说过：推断统计永远可能出错，而概率就是给「出错的可能」定价的工具。本章学概率的三条基本运算，最后用贝叶斯解决一个反直觉的经典难题：「检测阳性」到底有多大概率真的有病。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 1 章不确定性声明、分数与百分比。<b>为什么排第六</b>：概率是「桥」的第一段——分布（第 7 章）、抽样分布（第 8 章）、p 值（第 10 章）全部用概率的语言写成。<b>支撑后续</b>：乘法法则 → 第 7 章二项分布；条件概率 → 贝叶斯与第 10 章假设检验的整个逻辑。</div>
+<div class="tip"><span class="lb">大白话</span>概率就是「长远的份额」：抛硬币一次可能全是运气，抛一万次正面次数 ÷ 总次数会稳稳趋向 1/2——这不是玄学，是大数定律（天冷了地上的雪总有一天化，但哪片先化说不准）。概率用 0 到 1 表示：0 = 不可能，1 = 必然，0.5 = 一半对一半。<b>所有概率运算只有两件事：什么时候「加」（或的关系），什么时候「乘」（且的关系）</b>。</div>
+
+<section id="c6s1">
+<h3>6.1　概率是什么：长期频率</h3>
+<div class="def"><span class="lb">定义</span><b>概率</b>是 0 到 1 之间的数，度量事件发生的可能性。三种视角殊途同归：<b>①古典概率</b>——结果等可能时，P(A) = 事件 A 包含的结果数 ÷ 全部结果数（掷骰子 P(偶数) = 3÷6 = 0.5）；<b>②频率视角</b>——大量重复中事件出现的比例趋向的稳定值；<b>③主观概率</b>——基于经验的置信度（「明天下雨的概率 70%」）。<b>大数定律</b>：重复次数越多，样本比例越接近真概率——赌场不怕你赢一晚，只怕你玩一万晚。</div>
+<div class="thm"><span class="lb">原理</span><b>两条铁律：</b>①<b>所有可能结果的概率加起来必须等于 1</b>——「下雨 0.7、不下雨 0.4」必然有一处算错（0.7+0.4=1.1>1）；②<b>对立事件</b>：P(不发生 A) = 1 − P(A)。「至少一次」类问题几乎都用对立事件解：「至少中一次」的概率 = 1 − P(一次都没中)。例：连掷两次硬币至少一次正面的概率 = 1 − P(两次都反面) = 1 − 0.25 = 0.75——比直接数「正面」快得多。</div>
+<div class="ex"><span class="lb">例题</span>一个口袋 3 红球 5 白球 2 黑球，随机摸一球。①P(红)；②P(非黑)；③「P(红)=0.3」用频率视角人话解释一遍。
+<details class="sol"><summary>解</summary>① 总球数 = 3+5+2 = 10；P(红) = 3 ÷ 10 = 0.3。② 黑的对立是非黑：P(非黑) = 1 − P(黑) = 1 − 2/10 = 0.8（验算：红+白 = 8 ÷ 10 = 0.8 ✓）。③ 人话：如果这样摸球一万次（每次放回），大约有 3000 次摸到红球——<b>不是保证正好 3000 次，而是「长期占比趋向 30%」</b>；摸 3 次全是白球完全可能，概率大数定律要大量重复才显形。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>概率 = 长期频率的稳定值，范围 0–1，全事件加和为 1。</li><li>对立事件 P(非A) = 1 − P(A)；「至少一次」用对立事件解。</li><li>单次靠运气，大量重复见规律（大数定律）。</li></ul></div>
+</section>
+
+<section id="c6s2">
+<h3>6.2　加法与乘法法则</h3>
+<div class="def"><span class="lb">定义</span><b>加法法则</b>（「A 或 B」）：P(A 或 B) = P(A) + P(B) − P(A 且 B)——减去重复计算的部分。<b>互斥</b>（不可能同时发生，如「掷出 1 点」与「掷出 6 点」）时：P(A 或 B) = P(A) + P(B)。<b>乘法法则</b>（「A 且 B」）：P(A 且 B) = P(A) × P(B|A)；<b>独立</b>（A 发不发生不影响 B）时：P(A 且 B) = P(A) × P(B)。</div>
+<div class="thm"><span class="lb">原理</span><b>两个词决定用加还是乘：</b>题目里出现「或/至少其中之一」→ 加法；出现「且/都/接连」→ 乘法。乘法前必须先问一句「<b>独立吗？</b>」——放回抽样独立（第一次结果不影响第二次），不放回抽样不独立（第一次摸走红球，第二次红球的池子变了）。互斥与独立是两回事，初学最容易混：<b>互斥</b>说的是「不同时发生」，<b>独立</b>说的是「互不影响」——互斥的事件绝不独立（一个发生另一个必不发生，影响大得很）。</div>
+<div class="ex"><span class="lb">例题</span>一副 52 张牌（无王）抽一张：①P(红桃 或 K)；②从该副牌连抽两张（不放回），两张都是 A 的概率？
+<details class="sol"><summary>解</summary>① 加法：P(红桃) = 13÷52 = 0.25；P(K) = 4÷52；P(红桃且K) = 1÷52（红桃K一张）。P = 13/52 + 4/52 − 1/52 = 16/52 ≈ <b>0.31</b>。② 乘法（不放回，不独立，用条件）：第一张是 A 的概率 = 4÷52；第一张抽走 A 后，剩 51 张里只有 3 张 A → P(第二张是A | 第一张是A) = 3÷51。两张都 A = (4÷52) × (3÷51) = 12 ÷ 2652 ≈ <b>0.0045</b>。③ 若是「放回」抽样：4÷52 × 4÷52 ≈ 0.0059——放不放回，答案不一样，<b>动手前先问清</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>「或」用加法（互斥才能直接加）；「且」用乘法（独立才能直接乘）。</li><li>不放回抽样：第二次的概率是「条件概率」，分母变小。</li><li>互斥≠独立：互斥是不同时发生，独立是互不影响。</li></ul></div>
+</section>
+
+<section id="c6s3">
+<h3>6.3　条件概率与树状图</h3>
+<div class="def"><span class="lb">定义</span><b>条件概率</b> P(B|A)（读「在 A 发生的条件下 B 的概率」）= 把已知 A 发生当作<b>新的全部世界</b>重新算 B 的概率：</div>
+<div class="f">P(B|A) = P(A 且 B) ÷ P(A)</div>
+<p><b>树状图</b>是条件概率的可视化神器：每层分叉代表一步的不确定性，沿着分支把概率<b>相乘</b>到叶子，同类叶子<b>相加</b>——多步不确定问题画一棵树，答案自动浮出。</p>
+<div class="thm"><span class="lb">原理</span><b>条件概率的本质是「信息改变世界」：</b>P(下雨) 和 P(下雨|乌云密布) 是两个数——后者把「乌云」这个新信息计入后重新分配了可能性。计算纪律：P(B|A) 的分母永远是「条件 A」的概率（新世界的全部），分子是「A 且 B」（新世界里属于 B 的那部分）。多步问题（先分组再选择、先检测再复检）一律推荐树状图，比公式不易错。</div>
+<div class="ex"><span class="lb">例题</span>某工厂两条产线：甲线产 60%（次品率 1%），乙线产 40%（次品率 3%）。①画树状图；②随机取一件产品，是次品的概率？③已知这件是次品，它来自乙线的概率？
+<details class="sol"><summary>解</summary>① 树状图：第一层 [甲 0.6 / 乙 0.4]；第二层 [好 / 次]：甲下次 0.99、甲次 0.01；乙下次 0.97、乙次 0.03。四个叶子：甲好 = 0.6×0.99 = 0.594；甲次 = 0.6×0.01 = 0.006；乙好 = 0.4×0.97 = 0.388；乙次 = 0.4×0.03 = 0.012。核对：0.594+0.388+0.006+0.012 = 1 ✓。② P(次品) = 所有「次」叶子相加 = 0.006 + 0.012 = <b>0.018</b>（全厂平均次品率 1.8%，被高产线的低次品率拉低）。③ P(乙|次) = P(乙且次) ÷ P(次) = 0.012 ÷ 0.018 = <b>2/3</b>。④ 直觉核对：乙线只占 40% 的产量，却贡献了 2/3 的次品（0.012 ÷ 0.018）——「次品信息」把乙线的嫌疑放大了，这正是贝叶斯的灵魂（下一节）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>条件概率 = 缩小世界重算：分子「A且B」，分母「A」。</li><li>多步问题画树状图：沿枝相乘、同叶相加、总和验 1。</li><li>「已知结果反推来源」就是条件概率，也是下一节的贝叶斯。</li></ul></div>
+</section>
+
+<section id="c6s4">
+<h3>6.4　贝叶斯：检测阳性的真相</h3>
+<div class="def"><span class="lb">定义</span><b>贝叶斯定理</b>是「由果溯因」的数学：已知结果（检测阳性），反过来更新各原因的可能性：</div>
+<div class="f">P(A|B) = P(B|A) × P(A) ÷ P(B)</div>
+<div class="thm"><span class="lb">原理</span><b>医学检测悖论（必须彻底搞懂的一道题）：</b>某病患病率 1%，检测灵敏度 99%（有病者 99% 呈阳性），误报率 5%（健康者 5% 呈阳性）。<b>阳性结果的人真有病的概率只有约 1/6</b>——直觉暴击。原因：患病者极少（基数 1%），即使漏诊很少，健康者基数太大（99%），5% 的误报乘出来是 0.0495，比「真阳性」0.0099 还大 5 倍。<b>树状图解法（推荐记法）</b>：设 10000 人——有病 100 人（100 × 0.99 = 99 真阳性）；无病 9900 人（9900 × 0.05 = 495 假阳性）；阳性总数 = 99 + 495 = 594；P(有病|阳性) = 99 ÷ 594 ≈ 16.7%。教训：<b>「检测很准」和「阳性很可怕」是两回事——基础率（患病率）才是天平上最重的那块砝码</b>。</div>
+<div class="ex"><span class="lb">例题</span>同上检测，若改为检测「高危人群」（患病率 20%），阳性者真有病的概率是多少？并点评。
+<details class="sol"><summary>解</summary>① 设 10000 人：有病 2000 人，真阳性 = 2000 × 0.99 = 1980；无病 8000 人，假阳性 = 8000 × 0.05 = 400。② 阳性总数 = 1980 + 400 = 2380；P(有病|阳性) = 1980 ÷ 2380 ≈ <b>83%</b>。③ 对比：同样的检测，患病率 1% 时阳性可信度仅 17%，患病率 20% 时高达 83%——<b>检测没变，变的是基础率</b>。④ 现实含义：这就是医生「先问症状、先做初筛、阳性再复查」的原因——把人筛进高基础率群体，检测结果才有意义。贝叶斯思维一句话：<b>新证据不是全部，新证据要乘上「原来有多可能」</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>概率运算两件事：「或」加、「且」乘；乘之前先问独立。</li><li>多步不确定画树状图：沿枝乘、同叶加。</li><li>贝叶斯 = 用新证据更新旧信念；基础率低时，阳性≠患病。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch7">第七章　随机变量与常见分布<small>给所有可能结果排队编号——二项管次数，正态管天下</small></h2>
+<p>掷一次骰子的结果是 1–6 中的一个；明天店里的顾客数是 0、1、2……中的一个；你的身高是某个区间里的一个数。这些「实验前未知、实验后确定」的数值就是<b>随机变量</b>；把它们所有取值和对应概率列出来，就是<b>概率分布</b>——随机世界的「成绩单」。本章学两个最重要的分布：<b>二项分布</b>（数成功次数）与<b>正态分布</b>（钟形，全书的颜值担当），以及解锁正态分布的万能钥匙「68–95–99.7 法则」。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 6 章概率运算（乘法法则直接长成二项分布）。<b>为什么排第七</b>：分布是概率的「说明书」——知道了分布，不用实验就能算出各种结果的概率。<b>支撑后续</b>：正态分布 → 第 8 章中心极限定理、第 9 章置信区间、第 10 章检验统计量，全部在钟形曲线上工作。</div>
+<div class="tip"><span class="lb">大白话</span><b>分布 = 所有结果的「分家单」。</b>掷骰子六家平分（每家 1/6）；考试分数正态分布（中间大一两头小，像一座山）。<b>二项分布</b>管「重复 N 次成功几次」：投篮 10 次进几个、100 个客户成交几个——只要每回合成功率和「独立重复」成立，分家单就长一个样。<b>正态分布</b>管「大量小因素叠加的测量值」：身高、体重、误差——钟形曲线，中间高两头低，对称得像座山。</div>
+
+<section id="c7s1">
+<h3>7.1　随机变量与期望</h3>
+<div class="def"><span class="lb">定义</span><b>随机变量</b>是「取值由随机实验决定」的变量：离散（可数：骰子点数）与连续（区间：身高）。<b>期望值 E(X)</b>是「长期平均」：每种结果乘上它的概率再加总——本质上就是第 4 章的加权平均，权重是概率：</div>
+<div class="f">E(X) = Σ x<sub>i</sub> × P(x<sub>i</sub>)</div>
+<div class="thm"><span class="lb">原理</span><b>期望 ≠ 「最可能的结果」，而是「长期反复的平均」。</b>彩票：花 2 元，P(中 1000 元) = 0.001，P(不中) = 0.999——期望 = 1000×0.001 + 0×0.999 − 2 = 1 − 2 = <b>−1 元</b>：买一注两次平均亏 1 元。单次结果天注定，长期必然被期望收割——赌场、保险、彩票的商业模式全建在「正的期望」上。解读纪律：期望是长期大量重复的平均，<b>对单次决策只有参考意义</b>（「期望为正」的生意单次照样可能全亏）。</div>
+<div class="ex"><span class="lb">例题</span>游戏摊：花 10 元转盘一次，30% 概率奖 20 元、10% 概率奖 50 元、60% 概率无奖。①期望收益？②长期玩会怎样？
+<details class="sol"><summary>解</summary>① 奖金期望 = 20×0.3 + 50×0.1 + 0×0.6 = 6 + 5 + 0 = 11 元；净收益 = 11 − 10 = <b>+1 元/次</b>。② 长期玩：每玩一次平均赚 1 元，玩 1000 次期望净赚约 1000 元——这是个「玩家占优」的摊位（现实中不存在，摊主必设负期望）。③ 反过来：保险对保险公司就是「正期望生意」——保费×不出的概率 − 赔付×出的概率 &gt; 0；你买保险是花钱消除「灾难性单次损失」，不是赚期望。④ 结论：期望决定长期，风险（第 5 章标准差的思想）决定你能不能活到长期。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>期望 = 结果 × 概率 加总 = 概率加权的平均。</li><li>期望管长期，不保证单次；赌场与保险靠正期望吃饭。</li></ul></div>
+</section>
+
+<section id="c7s2">
+<h3>7.2　二项分布：次数里的规律</h3>
+<div class="def"><span class="lb">定义</span><b>二项分布</b>描述「n 次独立重复、每次成功概率恒为 p」的实验中<b>成功次数 X</b> 的分布。四个成立条件（四问自查）：<b>①次数固定</b> n；②每次结果<b>只有两种</b>（成功/失败）；③<b>成功概率 p 恒定</b>；④各次<b>相互独立</b>。记号 X ~ B(n, p)。概率公式与期望方差：</div>
+<div class="f">P(X = k) = C(n,k) · pᵏ · (1−p)ⁿ⁻ᵏ　　E(X) = np　　SD(X) = √(np(1−p))</div>
+<div class="thm"><span class="lb">原理</span><b>公式的人话拆解：</b>要「n 次里恰好成功 k 次」，先选哪 k 次成功（C(n,k) 种选法——排列组合的「选位置」），每次成功贡献 p、每次失败贡献 (1−p)，全部相乘。均值 np 直觉好懂：10 次投篮命中率 50%，长期平均进 5 个。<b>不用背 C(n,k) 的展开，考试重点是「认出二项场景」+ 用均值方差做推断</b>——精确概率交给软件和统计表。判断口诀：场景里出现「n 次独立重复、每次成/败、概率不变」，就是它。</div>
+<div class="ex"><span class="lb">例题</span>客服电话接通后转化率 20%（独立来电）。①今接 10 个电话，期望成交几个？标准差多少？②「10 个全没成交」可能吗，直觉上多常见？③经理看到「10 个电话 0 成交」就骂员工，公道吗？
+<details class="sol"><summary>解</summary>① X ~ B(10, 0.2)：E(X) = 10 × 0.2 = <b>2 个</b>；SD = √(10×0.2×0.8) = √1.6 ≈ <b>1.26 个</b>。② P(全没成交) = 0.8¹⁰ ≈ 0.107——约 10.7%，<b>每 10 次班就有一班全军覆没</b>。③ 不公道：0 成交在 B(10, 0.2) 下是「十分之一常态」的事件，与员工努力关系不大；若 100 个电话 0 成交（期望 20，差 20 个标准差以上）才是铁证「不对劲」——<b>波动要对照分布来评判</b>，这正是第 10 章假设检验的全部精神。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>二项四条件：次数固定、两种结果、p 恒定、独立。</li><li>E(X)=np、SD=√(np(1−p))；「选位置」思想理解 C(n,k)。</li><li>评判极端结果要对照分布：波动多少算正常，分布说了算。</li></ul></div>
+</section>
+
+<section id="c7s3">
+<h3>7.3　正态分布：钟形的世界</h3>
+<div class="def"><span class="lb">定义</span><b>正态分布（normal distribution）</b>：对称钟形的连续分布，由均值 μ（定位置）和标准差 σ（定宽度）完全确定，记 N(μ, σ²)。<b>三大特征</b>：①关于 μ 对称；②均值=中位数=众数（三点重合）；③曲线下总面积恒为 1，概率=对应区间的面积。无数独立小因素叠加的量（身高、测量误差、考试成绩）都近似正态——第 8 章的中心极限定理会告诉你为什么它如此普遍。</div>
+<div class="thm"><span class="lb">原理</span><b>把 z 分数（第 5 章）接上正态分布，就得到了查表能力：</b>任何正态变量先标准化 z = (x − μ) ÷ σ，再在标准正态表（附录 C）里查面积。三个常用坐标：z=1.96 覆盖中间 95%（两侧各余 2.5%）；z=1.645 单侧余 5%；z=2.576 覆盖中间 99%。这几个「魔法数字」会在第 9 章置信区间里反复出现，现在先混个脸熟。人话理解：<b>z 是把所有正态分布（高矮胖瘦不同）都拉直成同一把标准尺子，表只需要背一张</b>。</div>
+<div class="ex"><span class="lb">例题</span>成人身高近似 N(170, 8²)（均值 170cm，标准差 8cm）。①178cm 以上约占几成？②154–186cm 之间约占几成？③「超过 190cm」算极端吗？
+<details class="sol"><summary>解</summary>① z = (178−170) ÷ 8 = 8 ÷ 8 = 1.0——比均值高 1 个标准差，查表约 84% 的人比它矮（即该身高以上约占 <b>16%</b>）。② 15cm 与 186 的 z = (186−170)÷8 = 2；154 的 z = (154−170)÷8 = −2——z 在 ±2 之间，按 95% 法则约占 <b>95%</b>。③ z = (190−170) ÷ 8 = 20 ÷ 8 = 2.5——超出 2 个标准差，尾部概率约 0.6%（千分之六），<b>属极端身高但人群中必然存在</b>（1 万人里有约 60 个）。④ 通用流程：正态题三步走——<b>算 z → 查表得概率 → 用对立事件补齐</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>正态分布：μ 定位置、σ 定宽度、对称钟形、面积=概率。</li><li>标准化 z=(x−μ)/σ 把一切正态拉成同一把尺。</li><li>z=1.96 ↔ 95%、z=2.576 ↔ 99%，第 9–10 章的常客。</li></ul></div>
+</section>
+
+<section id="c7s4">
+<h3>7.4　68–95–99.7 法则</h3>
+<div class="def"><span class="lb">定义</span><b>经验法则（68–95–99.7）</b>：任何正态分布中，数据落在均值 ±1σ 内约 <b>68%</b>、±2σ 内约 <b>95%</b>、±3σ 内约 <b>99.7%</b>。反过来，|z|&gt;3 的只占 0.3%——「三个标准差之外」几乎就是「极端事件」的同义词。</div>
+<div class="thm"><span class="lb">原理</span><b>为什么这条法则值钱：</b>它让你<b>不用查表就能心算</b>任何正态场景。拆解技巧：68% → 两半各 34%；95% → 两半各 47.5%（每侧尾部 2.5%）；99.7% → 每侧尾部 0.15%。例：IQ ~ N(100, 15²)，IQ 在 85–115（±1σ）占 68%，115 以上占 (100−68) ÷ 2 = 16%，130（+2σ）以上占 2.5%——门萨「前 2%」的门槛 132 分，正是 2 个标准差之外。这套心算在第 9 章理解「95% 置信」、第 10 章判断 p 值大小时，会反复救你。</div>
+<div class="ex"><span class="lb">例题</span>某设备电池寿命 ~ N(500, 30²)（小时）。①490 小时上下 30 小时（470–510？注意区间）——正确区间应是 470–530，占多少？②寿命超过 560 的比例？③厂家宣称「不合格（&lt;440）的不到 0.3%」，用法则验证。
+<details class="sol"><summary>解</summary>① ±1σ 区间 = 500±30 = [470, 530]，占 <b>68%</b>（注意别把 490 附近与 ±30 区间混淆——先看它是不是「均值±k 个标准差」的形状）。② 560 = 500 + 2×30 = +2σ → 单侧尾部 = (100% − 95%) ÷ 2 = <b>2.5%</b>。③ 440 = 500 − 2×30 = −2σ → 低于 −2σ 的比例 = 2.5%，<b>远大于 0.3%</b>——宣称不成立（要 &lt;0.3% 得低到 −3σ = 410 以下）。④ 流程固化：把阈值换算成「均值 ± k·σ」→ 套 68–95–99.7 → 单侧除二。三分钟内完成，草稿纸都不用。</details></div>
+<div class="fig">
+<svg viewBox="0 0 520 290" role="img" aria-label="正态分布经验法则 68-95-99.7">
+<path class="cur" d="M 40 200 C 140 195, 200 55, 260 55 C 320 55, 380 195, 480 200" stroke="#1a5276"/>
+<line class="ax" x1="40" y1="200" x2="480" y2="200"/>
+<line x1="260" y1="55" x2="260" y2="200" stroke="#6a7480" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="190" y1="80" x2="190" y2="200" stroke="#6a7480" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="330" y1="80" x2="330" y2="200" stroke="#6a7480" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="120" y1="120" x2="120" y2="200" stroke="#6a7480" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="400" y1="120" x2="400" y2="200" stroke="#6a7480" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="50" y1="160" x2="50" y2="200" stroke="#6a7480" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="470" y1="160" x2="470" y2="200" stroke="#6a7480" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text class="sub2" x="252" y="222">μ</text>
+<line x1="190" y1="225" x2="330" y2="225" stroke="#c0392b" stroke-width="2"/>
+<text class="sub2" x="222" y="243" style="fill:#c0392b">±1σ ≈ 68.3%</text>
+<line x1="120" y1="243" x2="400" y2="243" stroke="#2e9e5b" stroke-width="2"/>
+<text class="sub2" x="228" y="261" style="fill:#2e9e5b">±2σ ≈ 95.4%</text>
+<line x1="50" y1="261" x2="470" y2="261" stroke="#c99a2e" stroke-width="2"/>
+<text class="sub2" x="228" y="279" style="fill:#8a6d1f">±3σ ≈ 99.7%</text>
+</svg>
+<p class="cap"><b>图 7-1</b>　经验法则：正态分布里 ±1σ 装下约 68%、±2σ 约 95%、±3σ 约 99.7%——不用查表就能心算一切正态场景，「三西格玛」质检（12 章前传）的底层依据。</p>
+</div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>期望 = 概率加权平均；期望管长期，标准差管波动。</li><li>二项四条件（固定次数、两种结果、p 恒定、独立），E=np。</li><li>正态题三步：算 z → 查表/用 68–95–99.7 → 对立补齐。</li><li>±1σ=68%、±2σ=95%、±3σ=99.7%——心算神器，全书通用。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch8">第八章　抽样分布与中心极限定理<small>全书的桥：为什么「一小勺」能可靠地代表「一整锅」</small></h2>
+<p>前七章你学了描述数据（3–5 章）和概率（6–7 章），本章把两拨人汇合。核心问题只有一个：<b>样本均值 x̄ 也是个随机变量</b>——换一批样本它就变一变，那它「变动的规律」是什么？答案（中心极限定理）是统计学的奇迹：<b>不管总体长什么样，样本均值的分布都趋向钟形</b>。这一章是第 9–10 章一切推断的地基——学懂它，置信区间和 p 值就不再是咒语，而是自然结论。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 5 章标准差、第 6 章概率、第 7 章正态分布。<b>为什么排第八</b>：它是「从样本推总体」的桥——桥修好，第 9 章的区间和第 10 章的检验才能通行。<b>支撑后续</b>：标准误 → 置信区间的宽度、检验统计量的分母，全靠它。</div>
+<div class="tip"><span class="lb">大白话</span>从同一锅汤里反复舀勺，每勺咸淡都略有不同——<b>样本统计量天生会抖</b>。关键发现：把这些「勺子读数」堆起来看，它们围着真值（总体均值 μ）对称地散开，而且<b>勺子越大（样本量 n 越大），抖得越小</b>——散开的宽度按 1/√n 缩水。更神的是：就算总体分布歪歪扭扭，勺子读数的分布也近似钟形（只要 n 够大）。<b>这就是「一小勺能代表一整锅」的数学担保</b>。</div>
+
+<section id="c8s1">
+<h3>8.1　参数与统计量：锚与浮标</h3>
+<div class="def"><span class="lb">定义</span><b>参数</b>是总体的固定真相（μ、σ、p），<b>统计量</b>是样本算出的估计（x̄、s、p̂）。统计量随样本而变，是随机变量——它的分布叫<b>抽样分布（sampling distribution）</b>：想象从同一总体反复抽无数次样本、每次算一个 x̄，这堆 x̄ 的分布。</div>
+<div class="thm"><span class="lb">原理</span><b>三个「分布」别再混：</b>①<b>总体分布</b>——每个个体的数据怎么分布（往往歪、往往未知）；②<b>样本数据分布</b>——你手里那 n 个数怎么分布（总体的小画像）；③<b>抽样分布</b>——「样本均值」这个统计量在反复抽样下怎么分布（几乎总是钟形！）。初学最大的坑就是把它们搅成一团。比喻：<b>总体是海面，样本是一瓢水，抽样分布是「每次舀一瓢、舀一亿次」的读数天气图</b>。要给抽样分布做实验也不难：拿骰子总体（均匀 1–6），每次掷 30 个取平均，重复几百次——这些平均数的直方图，就是你亲手造出的钟形。</div>
+<div class="ex"><span class="lb">例题</span>判断下列各属于哪个分布：①全厂灯泡寿命的直方图；②「抽 64 个灯泡算平均寿命」重复 500 次得到的 500 个平均数的直方图；③一次抽样的 64 个寿命数据。
+<details class="sol"><summary>解</summary>① 总体分布（对象=每个灯泡的寿命）。② <b>样本均值的抽样分布</b>（对象=「64 个的均值」这个统计量，重复 500 次的分布）。③ 样本数据分布（一次抽样的小画像）。④ 关键区分口诀：<b>看直方图上的每个点「是什么」</b>——是一个个体的值→总体/样本分布；是「一批的平均」→抽样分布。第 9–10 章所有公式里，起作用的是第③个。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>参数=总体真相（固定），统计量=样本估计（随样本抖）。</li><li>抽样分布=统计量的分布（想象重复抽样无数次）。</li><li>三种分布看「点是什么」：个体值 vs 批次均值。</li></ul></div>
+</section>
+
+<section id="c8s2">
+<h3>8.2　样本均值的抽样分布</h3>
+<div class="def"><span class="lb">定义</span>若总体均值为 μ、标准差为 σ，从其中抽容量 n 的随机样本，则样本均值 x̄ 的抽样分布满足：</div>
+<div class="f">E(x̄) = μ　　　SD(x̄) = σ ÷ √n　（标准误，standard error）</div>
+<div class="thm"><span class="lb">原理</span><b>两条性质，全书最值钱：</b>①<b>不偏不倚</b>：x̄ 的平均就是 μ——样本均值「瞄准的靶心」正是总体均值，所以它是好估计。②<b>√n 缩水律</b>：样本翻 4 倍，标准误才减半（σ÷√(4n) = σ÷(2√n)）——精度按 <b>平方根</b>定价！想把误差减半，样本要翻 4 倍；减到 1/3，翻 9 倍。这解释了两件事：为什么「多问 10 个人」远不如「问对 10 个人」划算（第 2 章），以及为什么第 9.4 节算样本量时总在「精度 vs 成本」间谈判。<b>标准误 SE ≠ 标准差 σ</b>：σ 是个体的散布，SE 是「平均数」的散布——平均数的抖动比个体小 √n 倍，因为平均把个体的高低相互抵消了。</div>
+<div class="ex"><span class="lb">例题</span>总体 σ=16（形状未知）。①n=64 时标准误多少？②n 从 64 加到 256，标准误变多少？③想把标准误压到 1，n 要多大？
+<details class="sol"><summary>解</summary>① SE = 16 ÷ √64 = 16 ÷ 8 = <b>2</b>。② √256 = 16，SE = 16 ÷ 16 = <b>1</b>——样本翻了 4 倍（64→256），标准误只减半（2→1），√n 缩水律亲自演示。③ 要 SE=1：16 ÷ √n = 1 → √n = 16 → n = 256。若想 SE=0.5：√n = 32 → n = 1024——<b>误差每砍半，样本翻四倍</b>。④ 预算谈判到此为止：第 9.4 节的样本量公式，就是这道题的反着写。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>E(x̄)=μ（不偏）；SE = σ/√n（平均数抖得比个体小 √n 倍）。</li><li>精度按平方根定价：误差减半，样本翻四倍。</li><li>SE（均值的标准差）≠ σ（个体的标准差），别混。</li></ul></div>
+</section>
+
+<section id="c8s3">
+<h3>8.3　中心极限定理：万能的钟形</h3>
+<div class="def"><span class="lb">定义</span><b>中心极限定理（CLT）</b>：不管总体分布是什么形状（均匀、歪斜、双峰都行），只要<b>样本量 n 足够大</b>，样本均值 x̄ 的抽样分布就近似<b>正态分布</b> N(μ, σ²/n)。经验门槛：总体不太偏时 n≥30 相当稳；总体本身接近正态时任意 n 都行；比例问题 p̂ 需要 np≥5 且 n(1−p)≥5。</div>
+<div class="thm"><span class="lb">原理</span><b>为什么说它是统计学的奇迹：</b>总体可以是任何鬼样子——收入右偏、等待时间歪斜、骰子均匀——但「平均一批」这个动作本身，就把个体的高低相互抵消，剩下的波动天然对称成钟形。<b>我们几乎从不需要知道总体长什么样，就能对样本均值做概率计算</b>——这就是整个推断统计得以运转的原因。没有 CLT，第 9 章的「95% 区间」无从谈起（谁也不知道估计误差的概率规律）；有了 CLT，钟形曲线成为全书的万能背景板。实践纪律：用 CLT 前确认<b>样本随机</b>（第 2 章的地基）——再美的定理也救不了坏样本。</div>
+<div class="ex"><span class="lb">例题</span>某小区单次网购金额的分布严重右偏（多数小额、少数大单），均值 μ=80 元、σ=40 元。①单笔金额超过 200 元的概率好算吗？②随机抽 100 笔，平均金额 x̄ 超过 88 元的概率大概多少？③为什么②能算而①不能？
+<details class="sol"><summary>解</summary>① 不好算：单笔分布形状未知（右偏但偏成什么样不知道），没有概率规律可用。② 用 CLT：x̄ 近似 N(80, 40²/100)，SE = 40 ÷ √100 = 4；z = (88 − 80) ÷ 4 = 2 → 概率 ≈ <b>2.5%</b>（单侧尾部，68–95–99.7 法则）。③ 因为②的对象是「100 笔的平均」——CLT 保证它近似正态，z 分数查表即可；①的对象是「单笔」，受总体形状支配，无表可查。<b>「平均化」是通往钟形的门票</b>。④ 实践含义：审计抽查 100 笔、平均金额异常高 2 个标准误，就该立案细查——这正是第 10 章假设检验的雏形。</details></div>
+<div class="fig">
+<svg viewBox="0 0 520 260" role="img" aria-label="中心极限定理：任意总体到钟形">
+<line class="ax" x1="60" y1="200" x2="230" y2="200"/>
+<path class="cur" d="M 70 199 C 100 199, 115 120, 145 115 C 175 115, 185 150, 210 170 C 220 180, 228 190, 232 197" stroke="#c0392b"/>
+<text class="sub2" x="70" y="60">总体（任意形状，可右偏）</text>
+<text class="sub2" x="80" y="222">μ, σ</text>
+<text class="sub2" x="244" y="135" style="fill:#1a5276">反复抽样，每次取均值 →</text>
+<line class="ax" x1="290" y1="200" x2="470" y2="200"/>
+<path class="cur" d="M 290 199 C 330 199, 360 70, 380 70 C 400 70, 430 199, 470 199" stroke="#1a5276"/>
+<text class="sub2" x="318" y="60">x̄ 的分布 ≈ 钟形</text>
+<text class="sub2" x="356" y="222">μ，σ/√n</text>
+</svg>
+<p class="cap"><b>图 8-1</b>　中心极限定理：不管总体长得多歪（左），样本均值的分布都收敛成钟形（右），中心不变、宽度缩为 σ/√n——推断统计的桥墩。</p>
+</div>
+<div class="sum"><span class="lb">要点</span><ul><li>CLT：n 够大时 x̄ 的分布 ≈ N(μ, σ²/n)，与总体形状无关。</li><li>门槛：均值 n≥30；比例 np、n(1−p) ≥ 5。</li><li>单笔看总体形状（未知就算不了）；「平均」才能上钟形快车。</li></ul></div>
+</section>
+
+<section id="c8s4">
+<h3>8.4　标准误：推断的心跳</h3>
+<div class="def"><span class="lb">定义</span><b>标准误（SE）</b>= 统计量抽样分布的标准差，度量「换个样本，统计量会抖动多大」。均值的标准误 SE = σ/√n；总体 σ 未知时用样本 s 代替（第 9 章引入 t 分布补救）。比例的标准误 SE = √(p(1−p)/n)。</div>
+<div class="thm"><span class="lb">原理</span><b>标准误是连接「样本」与「总体」的汇率。</b>第 9 章的置信区间：估计值 ± z×SE；第 10 章的检验统计量：z = (估计值 − 假设值) ÷ SE——<b>分子是「观察到多远」，分母 SE 是「运气本该有多远」</b>。整个推断统计就是这两句话：给估计标误差（SE 进区间），给差异定运气（SE 进 z）。记一个工作流：拿到推断题，第一反应写三行——<b>「总体参数是谁？统计量是谁？SE 是多少？」</b>这三行写完，第 9–10 章所有题目只剩代入公式。</div>
+<div class="ex"><span class="lb">例题</span> polls：甲媒体抽样 400 人，支持率 55%；乙媒体抽样 900 人，支持率 58%。p=0.5 附近波动（SE=√(0.25/n)）。①各自 SE？②乙的支持率高 3 个百分点，算是「真的高」吗？
+<details class="sol"><summary>解</summary>① SE甲 = √(0.25/400) = √0.000625 = <b>0.025</b>（2.5 个百分点）；SE乙 = √(0.25/900) = √0.000278 ≈ <b>0.0167</b>（1.7 个百分点）。② 差 = 3 个百分点；两次独立调查之差的标准误 ≈ √(2.5² + 1.67²) = √(6.25+2.79) ≈ 3.0 个百分点 → z = 3 ÷ 3.0 = 1.0——<b>1 个标准误的差距，运气完全能造出来</b>（约 30% 概率）。③ 结论：不能宣称乙真的更高；除非差距超过 2 倍合并标准误（约 6 个百分点），才值得起疑——这句「超过 2 倍 SE 才可疑」，就是第 10 章假设检验的预告片。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>标准误 = 统计量的「抖动宽度」：SE=σ/√n。</li><li>推断公式两个模板：区间=估计±z·SE；检验 z=(估计−假设)÷SE。</li><li>样本随机是 CLT 的前提——坏样本没有汇率。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch9">第九章　置信区间：估计的范围<small>从「平均是 24.8」到「平均在 23–26 之间，把握 95%」——给猜测配上标尺</small></h2>
+<p>第 8 章的桥修好了：样本均值 x̄ 围着总体均值 μ 抖动，抖动宽度是标准误 SE。本章把这一发现兑换成实战工具：<b>置信区间</b>——不再给一个孤零零的点估计，而是给出一个「合理范围」并声明把握程度。新闻里的「支持率 52%，误差 ±3 个百分点」，就是一个 95% 置信区间。学完本章，你将能自己算出这个 ±3 是怎么来的、样本量该多少。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 8 章标准误 SE 与中心极限定理（本章公式只有一个：估计 ± z·SE）。<b>为什么排第九</b>：推断统计的「第一只手」——估计；「第二只手」检验在第 10 章，两者共享 SE 这颗心脏。<b>支撑后续</b>：置信区间与第 10 章检验一体两面（区间不含假设值 ⟺ 检验显著）。</div>
+<div class="tip"><span class="lb">大白话</span>点估计像「报路费」：「大概 100 块」；置信区间像「报路费+误差」：「100 块，上下差 10 块，我有九五成把握」。<b>为什么不能只报一个数？</b>因为样本有运气：你抽到的 400 人支持率 52%，换一批人可能 49%、55%——单点数字假装精确，区间才诚实。<b>95% 的含义</b>（下节细讲）：如果用这套方法重复抽样一百次，约 95 次算出的区间会罩住真值。区间宽窄的两难：越宽越稳但越没用（「平均身高在 0–300cm 之间」绝对真、绝对废话），越窄越准但越险——<b>样本量和置信水平就是这场谈判的两个旋钮</b>。</div>
+
+<section id="c9s1">
+<h3>9.1　点估计与区间估计</h3>
+<div class="def"><span class="lb">定义</span><b>点估计</b>：用统计量一个数估计参数（x̄ 估 μ）——简单但假装精确。<b>区间估计</b>：给出一个范围 [估计值 − 边际误差, 估计值 + 边际误差]，并声明覆盖真值的置信水平（常用 90%、95%、99%）。<b>边际误差（margin of error）</b>= z·SE，是「运气的合理半径」。</div>
+<div class="thm"><span class="lb">原理</span><b>置信水平的诚实读法：</b>「95% 置信区间」<b>不是</b>「真值有 95% 概率落在这个具体区间里」（真值是固定数，不是随机变量），<b>而是</b>「这个<b>方法</b>长期来看 95% 的次数能罩住真值」——像射击：95% 置信描述的是「这支枪 + 这个射手」的命中率，不是某一发子弹中了没中。三个旋钮：①<b>置信水平 ↑</b> → z 变大 → 区间变宽（99% 比 95% 宽约三成）；②<b>样本量 n ↑</b> → SE 变小 → 区间变窄；③<b>总体波动 σ ↑</b> → SE 变大 → 区间变宽——数据天生越「散」，估得越难准。</div>
+<div class="ex"><span class="lb">例题</span>判断正误并纠错：「我们计算出总体均值 μ 的 95% 置信区间是 (23.1, 26.9)，所以 μ 落在该区间的概率是 95%。」
+<details class="sol"><summary>解</summary>① 不严格。μ 是固定常数（虽然未知），它要么在 (23.1, 26.9) 里、要么不在——对这个<b>已经算出的具体区间</b>谈概率没有意义。② 正确读法：这句话描述的是<b>方法</b>——「重复抽样并按此流程构造区间，约 95% 的区间会包含 μ」；至于手头这一个，我们不知道它是不是那 95% 里的一员。③ 更口语但可接受的表述：「我们有 95% 的信心说 μ 在 23.1–26.9 之间」——「信心」落在方法上，不落在单个区间上。④ 面试/考试判卷点就在这：概率属于<b>流程</b>，不属于<b>成品</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>区间估计 = 点估计 ± z·SE；边际误差是运气的合理半径。</li><li>95% 描述方法的命中率，不是单个区间的概率。</li><li>三旋钮：置信↑变宽、n↑变窄、σ↑变宽。</li></ul></div>
+</section>
+
+<section id="c9s2">
+<h3>9.2　95% 置信区间怎么算</h3>
+<div class="def"><span class="lb">定义</span>均值的大样本置信区间（σ 已知或 n≥30 用 s 代替）：</div>
+<div class="f">x̄ ± z·(σ/√n)　　95% 时 z=1.96（约 2）；99% 时 z=2.576；90% 时 z=1.645</div>
+<p>比例的置信区间：p̂ ± z·√(p̂(1−p̂)/n)，要求 np̂ 与 n(1−p̂) 都 ≥5。</p>
+<div class="thm"><span class="lb">原理</span><b>公式的来历只有一句话（第 8 章已证明）：</b>x̄ 近似正态 N(μ, SE²) → 95% 的样本均值落在 μ ± 1.96·SE 内 → 反过来说，<b>95% 的样本均值距离 μ 不超过 1.96·SE</b> → 从 x̄ 出发向两侧铺 1.96·SE，就有 95% 把握罩住 μ。手算流程四步：<b>①算 x̄；②算 SE=σ/√n；③选 z（95% 用 1.96）；④区间 = x̄ ± 1.96×SE</b>。报告规范：必须写清「置信水平 + 区间」，只报 95% 不报区间的新闻都是耍流氓；σ 未知且 n&lt;30 时换 t 分布（自由度 n−1，形状稍胖的钟形，查 t 表，逻辑完全相同）。</div>
+<div class="ex"><span class="lb">例题</span>随机抽 64 位顾客，人均消费 x̄=48 元，已知总体 σ=16 元。①算 μ 的 95% 置信区间（每一步展开）；②99% 区间是多少？③解读。
+<details class="sol"><summary>解</summary>① 第一步 SE = 16 ÷ √64 = 16 ÷ 8 = 2。第二步边际误差 = 1.96 × 2 = 3.92。第三步区间：48 − 3.92 = 44.08；48 + 3.92 = 51.92 → <b>(44.1, 51.9) 元</b>。② 99%：z=2.576，边际误差 = 2.576×2 = 5.152 → 区间 (42.8, 53.2)——<b>更宽</b>（要多 1.2 个百分点的把握，代价是范围扩大 31%）。③ 解读：95% 信心说全体顾客人均消费在 44.1–51.9 元之间；若餐厅决策「客单价是否过 50 元线」，区间上界 51.9 &gt; 50——证据不足以断定低于 50，需要更大样本再议（区间没罩住的边界值，正是第 10 章检验的主战场）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>四步手算：x̄ → SE=σ/√n → ×1.96 → x̄±边际误差。</li><li>置信水平↑ → 区间宽；n↑ → 区间窄，天下皆然。</li><li>σ 未知且 n 小：换 t 分布（自由度 n−1），套路不变。</li></ul></div>
+</section>
+
+<section id="c9s3">
+<h3>9.3　读懂置信区间：谁在覆盖谁</h3>
+<div class="def"><span class="lb">定义</span>读区间的四板斧：<b>①看位置</b>——区间是否覆盖「无差别值」（0 差异、50% 平局）？②<b>看宽度</b>——宽 = 证据虚（样本小或波动大）；③<b>看两区间是否重叠</b>——比较两组时的快速判断；④<b>看实际意义</b>——统计上再稳，效果量微不足道也是白搭。</div>
+<div class="thm"><span class="lb">原理</span><b>区间与检验一体两面（提前剧透第 10 章）：</b>μ 的 95% 区间 (44.1, 51.9) 不包含 50？严格说包含了（51.9>50>44.1）——那么「μ=50」这个假设就<b>不能被拒绝</b>；若算出区间 (45.2, 48.8)，50 在区间外——「μ=50」被 95% 显著性拒绝。<b>「假设值在不在区间内」与「检验是否显著」永远给出一致结论</b>。另外警惕两连跳：①区间宽（±10 个百分点）的支持率对比没有任何信息量；②区间窄但效果只有 0.1%——显著不等于重要（12.4 节再收网）。</div>
+<div class="ex"><span class="lb">例题</span>A 药有效率的 95% 区间 (0.62, 0.74)，B 药 (0.60, 0.76)（独立样本）。①能说 A 优于 B 吗？②A 区间 (0.62, 0.74) vs B 区间 (0.55, 0.66) 呢？③若「有效性需 ≥70% 才值得上市」，对 A 怎么判？
+<details class="sol"><summary>解</summary>① 两区间大面积重叠——证据不足以区分，结论「无法判断孰优」（不是「一样好」，是「这数据分不出」）。② 部分重叠、且 A 的下界 0.62 高于 B 的下界 0.55——倾向 A 更高但需正式检验（重叠区间只是快筛，不是判决）。③ 上市线 70% 在 A 的区间 (0.62, 0.74) <b>之内</b>——「有效率 ≥70%」的假设无法拒绝也无法确认，证据悬置；需扩大样本把区间收窄，看 70% 落在哪一侧。④ 结论：区间读法三连——罩没罩住关键值、宽不宽、和对手重不重叠。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>关键值（0、50%、及格线）在不在区间内，是第一判断。</li><li>区间重叠快筛两组差异；正式结论交给检验。</li><li>宽区间=没证据；窄区间小效果=显著但不重要。</li></ul></div>
+</section>
+
+<section id="c9s4">
+<h3>9.4　样本量设计：要多少人够</h3>
+<div class="def"><span class="lb">定义</span>想要边际误差不超过 m、置信水平 95%（z=1.96≈2），反解第 8 章的 SE 即得样本量公式：</div>
+<div class="f">均值：n = (z·σ ÷ m)²　　比例（最保守取 p=0.5）：n = (z ÷ 2m)² = 0.25·z² ÷ m²</div>
+<div class="thm"><span class="lb">原理</span><b>这是第 8.2 节「√n 缩水律」的反向运用：</b>想让边际误差减半，样本翻四倍——公式把这笔账直接算给你看。比例调查的工程经验：<b>95% 置信下，m=5 个百分点需要 n≈384（保守值 400），m=3 个点需要 n≈1067，m=1 个点需要 n≈9604</b>——这就是全国性民调「约 1000 人、误差 ±3%」的来历。注意三点：①样本量看的是<b>绝对数量</b>，「占总体 1%」毫无意义（n=400 对 10 万人的总体与 1 亿人的总体，精度一样）；②算出的小数一律<b>向上取整</b>；③预估的 p 越接近 0.5，需要的样本越大——最保守就用 0.5。</div>
+<div class="ex"><span class="lb">例题</span>①想以 95% 置信、误差 ±3 个百分点估计某app满意度比例，至少抽多少人？②若要求 ±1.5 个百分点呢？③点评「我们调查了总体 0.5% 的用户，够大了吧」。
+<details class="sol"><summary>解</summary>① n = 0.25 × 1.96² ÷ 0.03² = 0.25 × 3.8416 ÷ 0.0009 = 0.9604 ÷ 0.0009 ≈ 1067 → <b>1068 人</b>（向上取整）。② m 减半：n = 0.9604 ÷ 0.000225 ≈ 4269 → <b>4269 人</b>——误差砍半，样本翻四倍（1068×4≈4270），√n 定律再现实锤。③「占总体比例」不是合格证：0.5% 的十亿总体 = 500 万人（远超需要）；0.5% 的一万人总体 = 50 人（远不够）——<b>决定精度的是样本绝对量 n，不是占比</b>。预算谈判收尾：先定「可接受误差 m」，再让公式告诉你掏多少钱。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>区间 = 点估计 ± z·SE；95% 描述方法命中真值的长期频率。</li><li>假设值在区间外 ⟺ 检验显著——区间与检验一体两面。</li><li>样本量 n=(z·σ/m)²；误差减半样本翻四倍；精度看 n 绝对值不看占比。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch10">第十章　假设检验：证据够不够<small>推断统计的「第二只手」：先立靶子，再问数据够不够把它射倒</small></h2>
+<p>现实问题往往以「是非题」出现：新药更有效吗？新页面转化率变高了吗？这批零件合格吗？假设检验是回答是非题的标准化流程：<b>先假设「没变化」（零假设），再问「数据若纯粹是运气，长成这样的可能性有多大」</b>——可能性太小，我们才敢说「真的有变化」。本章用法庭比喻搭起完整框架，并手把手走一遍全流程。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 8 章标准误、第 9 章区间（一体两面）。<b>为什么排第十</b>：它是推断统计的皇冠，也是被误解最多的一章（p 值十冤）——学懂它，你就拥有了审读一切「研究表明」的能力。<b>支撑后续</b>：检验逻辑 → 第 11–12 章回归系数、卡方、ANOVA 全是同一套流程换了统计量。</div>
+<div class="tip"><span class="lb">大白话</span><b>假设检验 = 法庭审案。</b><b>零假设 H₀</b> = 「被告无罪」（没变化、没效果）；<b>备择假设 H₁</b> = 「有罪」（有效果）。程序正义：先假定无罪，<b>要「证据过分明显」才能改判</b>——证据 = 数据，明显程度 = p 值。p 值 0.03 的意思是：<b>假如被告真的无罪（H₀ 真），出现这么极端的证据，100 次里只有 3 次纯属运气</b>——这么巧的事发生了，要么运气爆表，要么「无罪」不成立。判「证据足够」的门槛通常是 0.05（显著性水平 α）。</div>
+
+<section id="c10s1">
+<h3>10.1　法庭比喻：零假设与备择假设</h3>
+<div class="def"><span class="lb">定义</span><b>零假设 H₀</b>：「无效果、无差异、无变化」的现状假设，含等号（如 μ=50、p₁=p₂）；<b>备择假设 H₁</b>：研究者想证明的（μ≠50 双侧、μ&gt;50 或 μ&lt;50 单侧）。<b>显著性水平 α</b>：能接受的「冤枉（错杀）」概率上限，常用 0.05。<b>检验统计量</b>：z = (统计量 − H₀值) ÷ SE——「观察到的差异 ÷ 运气本该有的差异」。</div>
+<div class="thm"><span class="lb">原理</span><b>举证责任与假设写法的两条纪律：</b>①<b>H₀ 永远是「没有事发生」</b>——新药检验写「H₀：新药不比安慰剂好」，绝不写反（法庭默认无罪，不默认有罪）；②<b>想证明什么，就把它放 H₁</b>——数据永远「不足以拒绝 H₀」，而不是「证明 H₀ 为真」：证据不够只能「证据不足释放」（无法拒绝），绝不能宣布「无罪实锤」。<b>接受 H₀ 是禁语，正确说法是「没有足够证据拒绝 H₀」</b>——本案证据不足，不等于清白证明书。</div>
+<div class="ex"><span class="lb">例题</span>写出下列情形的 H₀ 与 H₁：①检验新教学法是否<b>改变</b>了平均成绩；②检验新疗法是否<b>提高</b>了治愈率；③检验硬币是否<b>不均匀</b>。
+<details class="sol"><summary>解</summary>① H₀：μ = 旧均值（教学法无影响）；H₁：μ ≠ 旧均值（有改变，双侧——涨跌都不预设）。② H₀：p ≤ 旧治愈率（不提高）；H₁：p &gt; 旧治愈率（单侧——只想证明「提高」，「降低」不在控方指控内）。③ H₀：p = 0.5（公平）；H₁：p ≠ 0.5（双侧）。④ 共同点：等号永远在 H₀ 身上；单双侧取决于<b>研究问题是否预设方向</b>——「是否更好」双侧，「是否提高」单侧。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>H₀=无事发生（含等号），H₁=想证明的。</li><li>结论只会是「拒绝 H₀」或「证据不足、无法拒绝」——永不说「接受 H₀」。</li><li>单双侧看研究问题有无预设方向。</li></ul></div>
+</section>
+
+<section id="c10s2">
+<h3>10.2　p 值：凑巧的可能性</h3>
+<div class="def"><span class="lb">定义</span><b>p 值</b> = 在 H₀ 为真的前提下，观察到「现有数据或更极端数据」的概率——<b>「纯属运气能造出眼前这一幕」的概率</b>。决策规则：p ≤ α（0.05）→ 拒绝 H₀，称「统计显著」；p &gt; α → 证据不足，不拒绝。<b>审判基准（第 8.4 节的续集）</b>：z ≥ 2（粗略）≈ p &lt; 0.05（双侧）——差异超过 2 个标准误，才够格谈显著。</div>
+<div class="thm"><span class="lb">原理</span><b>p 值三大冤案，逐个平反：</b>①<b>p 值 ≠ H₀ 为真的概率</b>——p=0.03 不是「H₀ 只有 3% 概率真」（贝叶斯说：还得看先验，第 6.4 节的教训）；②<b>p 值 ≠ 效果大小</b>——样本够大时 0.1% 的差异也能显著，p 小只说明「运气解释不了」，不说明「效果大」；③<b>p=0.06 与 p=0.04 没有本质鸿沟</b>——都是「运气解释力中等偏低」，报出具体 p 值与效果量，比只喊「显著/不显著」诚实得多。④ 附加陷阱：<b>反复偷看数据</b>（做 20 次检验总有 1 次 p&lt;0.05——0.05²⁰ 下几乎必中）——显著性水平 α 只对「做一次」有保障。</div>
+<div class="ex"><span class="lb">例题</span>两个研究都发现新广告提升转化率：研究 A 差异 +0.5%，p=0.001；研究 B 差异 +3%，p=0.20。①各自怎么解读？②哪个更有实用价值？
+<details class="sol"><summary>解</summary>① A：差异小但 p 极小——「提升真的存在，但只有 0.5 个点」（可能样本巨大，运气解释力被彻底排除）。B：差异可观但 p=0.20——「20% 的概率纯运气也能造出这差距，证据不足以确认提升存在」（可能样本太小）。② 实用价值：<b>B 的方向更诱人但证据不合格；A 证据扎实但效果微小</b>——决策上 A 可以放心执行（虽小却真），B 值得加样本复测（可能很大但未证实）。③ 结论句：p 值管「真假」，效果量管「大小」——两把尺一起量，才是完整的证据。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>p 值 = H₀ 为真时看到现有或更极端数据的概率。</li><li>p ≤ α 拒绝 H₀；p 不是 H₀ 的概率、不是效果大小。</li><li>p 与效果量并报；禁止反复偷看数据凑显著。</li></ul></div>
+</section>
+
+<section id="c10s3">
+<h3>10.3　两类错误：冤枉与放走</h3>
+<div class="def"><span class="lb">定义</span><b>第一类错误 α</b>：H₀ 为真却拒绝了——<b>错杀</b>（无辜者被判有罪）。<b>第二类错误 β</b>：H₀ 为假却没拒绝——<b>放走</b>（真凶逍遥法外）。<b>功效（power）= 1 − β</b>：真有效果时，检验把它抓出来的能力。判决矩阵（2×2）：</div>
+<table class="mini"><tr><th></th><th>H₀ 为真</th><th>H₀ 为假</th></tr><tr><td><b>拒绝 H₀</b></td><td>第一类错误 α（错杀）</td><td>正确（抓到真凶）</td></tr><tr><td><b>不拒绝 H₀</b></td><td>正确（无罪释放）</td><td>第二类错误 β（放走）</td></tr></table>
+<div class="thm"><span class="lb">原理</span><b>两类错误是跷跷板：</b>把 α 从 0.05 收紧到 0.01（更谨慎、少错杀），审判门槛抬高，真凶更容易逃过——β 上升；反过来放宽 α，抓人更凶，错杀增多。<b>唯一的两全法是增加样本量</b>（证据更足，既少错杀又不放走）——α、β、n 三者的权衡贯穿一切实验设计。实务约定：α 定 0.05；药物审批等高风险场景更防错杀（α=0.01 甚至更严）；安全筛查宁可有漏网也要多抓疑点（压 β）。功效的工程数字：设计实验时常要求功效 ≥80%——「真有效时，八成把握能测出来」，由此反推需要的样本量。</div>
+<div class="ex"><span class="lb">例题</span>①安检场景（H₀：旅客无违禁品）中，两类错误各是什么？各对应什么后果？②为何安检宁可「错杀」？③「提高检出率」最专业的手段是什么？
+<details class="sol"><summary>解</summary>① 第一类错误：旅客清白却被拦下开箱（错杀）——误工抱怨；第二类错误：违禁品蒙混过关（放走）——安全事故。② 后果不对称：错杀只损失几分钟，放走可能损失惨重——<b>选择让 α 偏大、β 偏小</b>的审判姿态。③ 专业手段不是无脑调 α，而是<b>加证据</b>：提高仪器精度、增加抽检密度（等效于增大样本量）——α 与 β 同时下降，这是唯一不付代价的进步。④ 通用教训：α 与 β 此消彼长，但样本量是那个「买大」的公共按钮。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>α=错杀无辜（拒真），β=放走真凶（纳伪），功效=1−β。</li><li>α 与 β 跷跷板；加样本量是唯一两全按钮。</li><li>α 的选择看后果不对称性：药审从严，安检放宽。</li></ul></div>
+</section>
+
+<section id="c10s4">
+<h3>10.4　完整流程演示（手把手）</h3>
+<div class="def"><span class="lb">定义</span><b>五步流程（背下来）：</b>①<b>假设</b>——写清 H₀、H₁（等号在 H₀）；②<b>定标准</b>——选 α（常 0.05）与检验类型；③<b>算统计量</b>——z = (统计量 − H₀ 值) ÷ SE；④<b>定 p 值 / 临界值</b>；⑤<b>下结论</b>——对照 α 决断，并回到实际问题措辞（含效果量）。</div>
+<div class="ex"><span class="lb">例题</span>某连锁店宣称其门店平均等待时间 ≤5 分钟。消费者协会抽查 36 家，平均 5.8 分钟，总体 σ=2.4 分钟（α=0.05）。完整走五步。
+<details class="sol"><summary>解</summary>① <b>假设</b>：H₀：μ = 5（宣称成立）；H₁：μ &gt; 5（比宣称慢——单侧，因为质疑方向明确）。② <b>标准</b>：α = 0.05，单侧检验；临界值 z = 1.645。③ <b>统计量</b>：SE = σ/√n = 2.4 ÷ √36 = 2.4 ÷ 6 = 0.4；z = (5.8 − 5) ÷ 0.4 = 0.8 ÷ 0.4 = <b>2.0</b>。④ <b>p 值</b>：z=2.0 的单侧尾部 ≈ 0.023（68–95–99.7 法则：±2σ 占 95%，单侧尾 2.5%，精确 2.3%）——p = 0.023 &lt; 0.05。⑤ <b>结论</b>：拒绝 H₀——数据与「平均 ≤5 分钟」的宣称不符（统计显著，实际超出 0.8 分钟）。给消费者协会的措辞：「以 95% 置信，真实平均等待超过 5 分钟；估计区间 (5.0, 6.6)（5.8 ± 1.645×0.4 ≈ 5.8±0.66）。」⑥ 复盘：整个过程里 SE=0.4 是心脏——没有第 8 章的 √n，就没有这颗心脏；如果只有 9 家样本，SE=0.8，z 只剩 1.0，p≈0.16——<b>同一组数字，样本量改变判决</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>五步流程：假设 → 定 α → 算 z → 对 p → 措辞结论。</li><li>z = 观察差异 ÷ 运气差异（SE）；|z|≥2 才可疑。</li><li>拒绝 H₀ = 证据有效；不拒绝 = 证据不足——从不说「证明 H₀」。</li><li>结论必附实际差异（效果量），p 小不等于事大。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch11">第十一章　相关与回归<small>两个变量的双人舞：一起动叫相关，谁带动谁叫回归</small></h2>
+<p>前十章研究「一个变量」：平均多高、多散、均值是不是 50。现实问题常常牵扯<b>两个</b>变量：广告花得多，销量也高吗？学习时长与分数什么关系？本章先量化「一起动」（相关系数），再画出那条「谁带动谁」的直线（回归方程），最后给出「相关 ≠ 因果」的完整防骗清单——这是统计思维在现实中最锋利、也最常被卖假药的一把刀。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 5 章标准差、z 分数（相关系数就是「z 分数配对平均」）。<b>为什么排第十一</b>：单变量搞定后才有资格跳双人舞；回归是第 10 章检验框架的第一次「多变量实弹演习」。<b>支撑后续</b>：第 12 章的卡方与 ANOVA 是同一套「假设检验」思想在分类、多组场景的换装。</div>
+<div class="tip"><span class="lb">大白话</span><b>散点图</b>是双人舞的照片：一个点 = 一个人在两个变量上的坐标（x=广告费，y=销量）。点云往右上斜——正相关（一起涨）；往右下——负相关（一个涨一个跌）；乱成一团——不相关。<b>相关系数 r</b> 把「照片」压缩成一个数：r=1 完美同涨、r=0 毫无关系、r=−1 完美反着走。<b>回归线</b>是给点云配的一条「平均走势线」：广告每多花 1 万元，销量<b>平均</b>多几杯——它回答的是「带动比例」，而不是「关系有无」（那是 r 的事）。</div>
+
+<section id="c11s1">
+<h3>11.1　散点图与相关系数</h3>
+<div class="def"><span class="lb">定义</span><b>散点图</b>：每条数据一个点（x, y）。<b>相关系数 r</b>（皮尔逊）度量两变量的<b>线性</b>关系强度与方向，取值 −1 到 +1：</div>
+<div class="f">r = [Σ (z<sub>x</sub> · z<sub>y</sub>)] ÷ (n − 1)　（z<sub>x</sub>、z<sub>y</sub> 是两变量的 z 分数）</div>
+<div class="thm"><span class="lb">原理</span><b>读 r 的四条人话：</b>①<b>方向</b>：正号同涨同跌，负号反着走；②<b>强度</b>：|r| 越近 1 点越贴直线，0.9 强、0.3 弱（经验谱：|r|&lt;0.3 弱、0.3–0.6 中、&gt;0.6 强——按领域习惯浮动）；③<b>r=0 只排除线性关系</b>——曲线关系（如 U 形：压力太低太高都不好、中等最好）r 可以是 0，<b>先画散点图再信 r</b>；④<b>r 对极端点极敏感</b>：一个 (100, 100) 的离谱点能把 r 从 0.2 拉到 0.8——高杠杆点先查证再下结论。</div>
+<div class="ex"><span class="lb">例题</span>5 家门店的广告费 x（万元）与销量 y（千杯）：x=1,2,3,4,5；y=2,3,5,4,6。①画散点（脑中列点）；②手算 r；③解读。
+<details class="sol"><summary>解</summary>① 点：(1,2)(2,3)(3,5)(4,4)(5,6)——整体向右上走。② 手算：x̄ = (1+2+3+4+5) ÷ 5 = 3；ȳ = (2+3+5+4+6) ÷ 5 = 20 ÷ 5 = 4。离差：x−3 = −2,−1,0,1,2；y−4 = −2,−1,1,0,2。乘积和：(−2)(−2)+(−1)(−1)+0×1+1×0+2×2 = 4+1+0+0+4 = 9。s_x = √(10÷4) ≈ 1.58（Σ(x−x̄)² = 4+1+0+1+4 = 10）；s_y = √(10÷4) ≈ 1.58。r = 9 ÷ (5−1) ÷ (1.58×1.58) = 2.25 ÷ 2.5 = <b>0.9</b>。③ r=0.9 → 强正相关：广告费高的店销量确实高。④ 但注意 n=5 太小且有个「歪点」(3,5)——先画图查过再信，别让一个店带节奏。</details></div>
+<div class="fig">
+<svg viewBox="0 0 520 260" role="img" aria-label="散点图与回归线">
+<line class="ax" x1="60" y1="40" x2="60" y2="210"/>
+<line class="ax" x1="60" y1="210" x2="480" y2="210"/>
+<line x1="70" y1="195" x2="450" y2="20" stroke="#1a5276" stroke-width="2.2"/>
+<g fill="none" stroke="#c0392b" stroke-width="2.4">
+<circle cx="100" cy="175" r="5"/>
+<circle cx="180" cy="140" r="5"/>
+<circle cx="260" cy="70" r="5"/>
+<circle cx="340" cy="105" r="5"/>
+<circle cx="420" cy="35" r="5"/>
+</g>
+<text class="sub2" x="66" y="232">广告费 x（万元）→</text>
+<text class="sub2" x="20" y="30">销量 y</text>
+<text class="sub2" x="300" y="60">最贴的一条线：竖直距离²之和最小</text>
+</svg>
+<p class="cap"><b>图 11-1</b>　散点图与回归线（例题数据）：每家门店一个点，r ≈ 0.9 表示点子紧密抱团成斜线；回归线回答「广告费每多 1 万元，销量平均多几」。</p>
+</div>
+<div class="sum"><span class="lb">要点</span><ul><li>r ∈ [−1, 1]：符号管方向、绝对值管强度；只测<b>线性</b>关系。</li><li>r=0 不代表没关系（可能是曲线）；先画散点图。</li><li>r 是 z 分数配对的平均——本质是「标准化后的协同波动」。</li></ul></div>
+</section>
+
+<section id="c11s2">
+<h3>11.2　一元线性回归：画一条最贴的线</h3>
+<div class="def"><span class="lb">定义</span><b>回归直线</b>ŷ = a + b·x：让所有点的「竖直距离平方和」最小的那条线（最小二乘法）。<b>斜率 b</b> = 「x 每加 1 个单位，y 平均变化 b 个单位」——回归的全部灵魂在这一个数；<b>截距 a</b> = x=0 时 y 的基准值（x=0 无意义时别过度解读 a）。计算公式：</div>
+<div class="f">b = r · (s<sub>y</sub> ÷ s<sub>x</sub>)　　a = ȳ − b · x̄</div>
+<div class="thm"><span class="lb">原理</span><b>为什么用「竖直距离」、为什么用平方：</b>竖直距离=「给定 x，预测 y 的误差」——回归回答的问题就是「知道 x 后猜 y」；用平方（最小二乘）既消灭正负抵消，又让大误差付出大代价。两个必懂推论：①<b>回归线必过 (x̄, ȳ)</b>——均值的中心永远在线上，所以画线至少要过这个「重心」；②<b>r 与 b 的分工</b>：r 管「关系有多铁」，b 管「带动多少」——r=0.9 但 s_y 很小时 b 可以很小，两个数互相不能替代。</div>
+<div class="ex"><span class="lb">例题</span>接上例（x̄=3，ȳ=4，r=0.9，s_x=s_y≈1.58）：①求回归线；②解读斜率与截距；③预测广告费 6 万元时的销量，并点出这种预测的隐患。
+<details class="sol"><summary>解</summary>① b = r × (s_y ÷ s_x) = 0.9 × 1 = <b>0.9</b>；a = 4 − 0.9×3 = 4 − 2.7 = <b>1.3</b>。回归线：ŷ = 1.3 + 0.9x。② 斜率：广告费每多 1 万元，销量平均多 <b>0.9 千杯</b>（900 杯）；截距：广告费为 0 时平均销量 1.3 千杯（若 0 元广告在数据范围外，解读要小心）。③ x=6：ŷ = 1.3 + 0.9×6 = 1.3 + 5.4 = <b>6.7 千杯</b>。④ 隐患：6 在数据范围 [1,5] 之外——<b>外推</b>。数据没告诉你「加大广告后关系还线性」：可能饱和（边际递减），可能失真；回归只担保「观测范围内」的走势。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>最小二乘 = 竖直误差平方和最小；线必过重心 (x̄, ȳ)。</li><li>斜率 b = 「x 加一单位，y 平均变 b」；r 管铁不铁，b 管带动多少。</li><li>内插可以、外推危险——线只担保观测范围。</li></ul></div>
+</section>
+
+<section id="c11s3">
+<h3>11.3　回归怎么用与怎么读</h3>
+<div class="def"><span class="lb">定义</span>回归报告三件套：<b>①斜率 + 区间</b>——「每多 1 单位 x，y 平均变 b（95% 区间 [b₁, b₂]）」（区间跨 0 = 关系不显著，第 10 章同一套流程）；<b>②R²</b> = r² ——y 的波动中能被 x「解释」的比例；<b>③残差图</b>——预测误差的散点图，应无规律乱散，出现弯曲或喇叭形说明模型没设对。</div>
+<div class="thm"><span class="lb">原理</span><b>R² 的人话：</b>销量有高有低（总波动），知道广告费后能解释掉多少？r=0.9 → R²=0.81——<b>81% 的销量波动可由广告费解释</b>，剩 19% 归于其他因素（选址、季节、运气）。解读纪律：①R² 高 ≠ 因果（x 可能只是替真凶「站台」）；②R² 低 ≠ 没用（若预测重要，弱关系也有价值）；③「被解释的方差」永远是统计陈述，不是机制证明。预测三步走：<b>代入方程 → 报点预测 → 加区间（预测永远带误差棒）</b>。</div>
+<div class="ex"><span class="lb">例题</span>回归结果：销量 ŷ = 1.3 + 0.9x，r=0.9，n=5 家店。①R² 是多少？怎么解读？②老板想「把 R² 提到 1.0」，可能吗？该往哪想？③若斜率的 95% 区间是 (0.3, 1.5)，对「广告有效」下什么结论？
+<details class="sol"><summary>解</summary>① R² = 0.9² = 0.81——广告费解释了 81% 的店间销量差异。② 不可能也不必要：R²=1 意味着销量完全由广告决定（现实必有噪声）；正确思路是<b>找剩余 19% 的来源</b>（选址、竞争、新品）——加变量进模型（多元回归的思想）。③ 区间 (0.3, 1.5) 不含 0 → 「广告与销量正相关」经得起 95% 检验（第 10 章流程）；但「每 1 万元带来 0.3–1.5 千杯」的跨度太宽——<b>方向可信、幅度存疑</b>，加样本收窄区间才是正经事。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>R² = r² = x 解释掉的 y 波动比例；高 R² ≠ 因果。</li><li>斜率区间跨 0 = 关系不显著；区间宽 = 幅度未知。</li><li>残差有规律 = 模型没设对，别硬解读。</li></ul></div>
+</section>
+
+<section id="c11s4">
+<h3>11.4　相关 ≠ 因果的完整清单</h3>
+<div class="def"><span class="lb">定义</span>两个变量一起动（r 显著），至少有五种解释：<b>①因果（x→y）</b>：真带动；<b>②反向因果（y→x）</b>：其实是销量带动广告预算；<b>③混杂变量</b>：隐藏第三者同时推高两者（连锁店规模大→广告多且销量高）；<b>④巧合</b>：n 小或反复偷看下的假相关；<b>⑤选择偏差</b>：样本筛选造出虚假同步（幸存者偏差，第 2.2 节）。</div>
+<div class="thm"><span class="lb">原理</span><b>经典假相关宝库（多记一个，少信一篇文）：</b>冰淇淋销量与溺水人数强正相关（混杂：夏天）；消防员越多火灾损失越大（反向+混杂：火越大）；巧克力消费量高的国家诺贝尔奖多（混杂：富裕）；「鞋码大的孩子阅读更好」（混杂：年龄！年龄同时推高鞋码与阅读）。<b>核实因果的等级表</b>（由强到弱）：随机对照实验（王）→ 自然实验/工具变量（贵）→ 匹配与控制混杂（尽力）→ 裸相关（只配提「相关」）。写结论时的措辞纪律：<b>观察数据只许用「与…相关/伴随」；「导致、提升、带来」必须有随机实验背书</b>。</div>
+<div class="ex"><span class="lb">例题</span>「数据：上网课时长与考试成绩 r=0.65，故上网课能提高成绩。」用五解释清单逐条拷问，并给出正确的验证设计。
+<details class="sol"><summary>解</summary>① 因果（x→y）：可能，但未证明。② 反向：不太像（成绩好→上网更多？少见但存在——学霸补课意愿高）。③ <b>混杂（头号嫌疑）</b>：自名单科成绩弱的学生被家长安排更多网课——「成绩弱」同时推高网课时长与……（若是这样 r 应为负）；更典型的混杂是「家庭投入度」：投入高的家庭既买网课又抓成绩。④ 巧合：r=0.65 且样本不小的话，纯巧合概率低，但要看 n 与是否反复挑了多个相关系数（多重比较陷阱）。⑤ 选择偏差：只统计了「坚持上完课」的学生——退课者被筛掉。⑥ 正确设计：<b>随机分组实验</b>——同批学生随机分「网课组/对照组」，期末比较两组成绩（z 或 t 检验）；混杂被随机性抹平，剩下唯一系统差异就是网课。⑦ 结论句：r=0.65 只授权你说「上网课时长与成绩正相关」。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>r 量关系、b 量带动、R² 量解释力——三把尺各管一摊。</li><li>相关至少五种解释：因果、反向、混杂、巧合、选择偏差。</li><li>因果的金标准是随机实验；裸相关只许说「相关」。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch12">第十二章　卡方、方差分析与统计陷阱<small>收官：分类数据的检验、多组比较，以及聪明人的防骗清单</small></h2>
+<p>最后一块拼图：数据是<b>分类</b>的怎么办（骰子点数、性别×偏好）？比较<b>三组以上</b>怎么办（三种包装的销量）？本章给出两件趁手工具（卡方、ANOVA），再用一节把全书 12 章的「防骗技巧」串成清单——学完你不仅会算，还知道别人在哪儿算给你下套。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 10 章五步检验流程（本章只是换统计量：χ²、F）；第 1 章数据类型（分类数据对号入座）。<b>收官定位</b>：t 检验（均值 vs 假设值）、卡方（分类独立性）、ANOVA（多组均值）——同一法庭流程，三种案由。</div>
+<div class="tip"><span class="lb">大白话</span><b>卡方检验</b>：把「实际数」和「该有的数（期望）」摆在一起比——差得远=有关系/不公平；<b>ANOVA</b>：三组以上比均值，不能两两打补丁（多比几次必「碰」出假显著），一次 F 检验问「组间差是不是普遍大于组内噪声」。<b>统计陷阱</b>：把前 11 章的「黄色警报框」收集成一页，防身用。</div>
+
+<section id="c12s1">
+<h3>12.1　卡方拟合优度：骰子公平吗</h3>
+<div class="def"><span class="lb">定义</span><b>卡方拟合优度检验</b>：检验分类数据的实际频数是否符合某个理论分布。统计量：</div>
+<div class="f">χ² = Σ (O − E)² ÷ E　（O=实际频数，E=期望频数）</div>
+<div class="thm"><span class="lb">原理</span><b>人话翻译：</b>每个类别算一笔「实际 − 期望」的账，平方后除以期望（消除量纲），全部加总——χ² 越大，实际离理论越远。<b>流程五步</b>（第 10 章同款）：①H₀：分布符合理论（骰子公平，每面 1/6）；H₁：不符合；②定 α=0.05，自由度 = 类别数 − 1；③算 χ²；④查 χ² 表得临界值（df=5、α=0.05 时临界值 11.07）；⑤χ² &gt; 临界值 → 拒绝 H₀。<b>两个纪律</b>：①所有期望频数 ≥5（太小则 χ² 不稳）；②数据必须是<b>频数</b>（个数），不能拿百分比硬算。</div>
+<div class="ex"><span class="lb">例题</span>掷一颗骰子 60 次，点数 1–6 分别出现 6、12、10、8、14、10 次。①期望频数？②算 χ²（逐步）；③骰子公平吗（df=5，临界 11.07）？
+<details class="sol"><summary>解</summary>① H₀ 公平 → 每面期望 E = 60 ÷ 6 = <b>10 次</b>。② 逐面算 (O−E)² ÷ E：面1：(6−10)²÷10 = 16÷10 = 1.6；面2：(12−10)²÷10 = 0.4；面3：(10−10)²÷10 = 0；面4：(8−10)²÷10 = 0.4；面5：(14−10)²÷10 = 1.6；面6：0。χ² = 1.6+0.4+0+0.4+1.6+0 = <b>4.0</b>。③ 4.0 &lt; 11.07 → <b>不能拒绝 H₀</b>：这些波动在公平骰子的运气范围内（60 次里 14 次与 6 次的差别，纯属正常抖动）。④ 直觉校验：χ²=4 对 df=5 来说「远不到关门线」——和第 10 章一样，<b>波动要对照分布评判</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>χ² = Σ(实际−期望)²/期望；大 = 离理论远。</li><li>自由度 = 类别数 − 1；期望频数必须 ≥5。</li><li>流程与第 10 章完全同款，只是换了统计量。</li></ul></div>
+</section>
+
+<section id="c12s2">
+<h3>12.2　独立性检验：性别与偏好有关吗</h3>
+<div class="def"><span class="lb">定义</span><b>卡方独立性检验</b>：处理<b>两个分类变量</b>的列联表（contingency table），检验两者是否独立。期望频数公式（每个格子）：</div>
+<div class="f">E = 行合计 × 列合计 ÷ 总数　　df = (行数 − 1) × (列数 − 1)</div>
+<div class="thm"><span class="lb">原理</span><b>「独立」的期望怎么来：</b>若性别与饮品偏好完全无关，那么「喜欢奶茶的比例」在男女中应该一样——每个格子的期望频数就按「行比例 × 列比例」摊。χ² 把整张表所有格子的 (O−E)²/E 加总，自由度 = (r−1)(c−1)（只数「能自由变的格子」）。结论措辞纪律：拒绝 H₀ = 「两变量<b>不独立</b>（有关联）」——依然<b>不等于因果</b>（第 11.4 节的五解释全部适用）。</div>
+<div class="ex"><span class="lb">例题</span>调查 200 人饮品偏好：男 80 人中 48 人选咖啡；女 120 人中 42 人选咖啡。①造列联表并算每个格子的期望；②χ²=?（df=1，临界 3.84）③结论？
+<details class="sol"><summary>解</summary>① 列联表：选咖啡 [男48 / 女42]，不选 [男32 / 女78]；行合计 80/120，列合计 90/110，总 200。期望：E(男,咖啡) = 80×90÷200 = <b>36</b>；E(女,咖啡) = 120×90÷200 = <b>54</b>；E(男,不选) = 80×110÷200 = 44；E(女,不选) = 120×110÷200 = 66。② χ² = (48−36)²÷36 + (42−54)²÷54 + (32−44)²÷44 + (78−66)²÷66 = 144/36 + 144/54 + 144/44 + 144/66 = 4.0 + 2.67 + 3.27 + 2.18 ≈ <b>12.1</b>。③ 12.1 &gt; 3.84 → 拒绝 H₀：<b>性别与饮品偏好显著相关</b>（男生选咖啡比例 48/80=60%，女生 42/120=35%）。④ 措辞纪律：只能说「有关联」；「男生爱咖啡」的因果表述还需排除混杂（如年龄结构、消费习惯）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>期望 = 行合计 × 列合计 ÷ 总数；df=(r−1)(c−1)。</li><li>拒绝 H₀ =「有关联」，不是「有因果」。</li><li>结论落点在「比例差」上：把格子比例算出来讲人话。</li></ul></div>
+</section>
+
+<section id="c12s3">
+<h3>12.3　方差分析 ANOVA 一瞥</h3>
+<div class="def"><span class="lb">定义</span><b>方差分析（ANOVA）</b>：比较<b>三组及以上</b>均值是否相等的检验（两组用第 10 章的 t 即可）。H₀：各组均值全相等；统计量 <b>F = 组间波动 ÷ 组内波动</b>——「组与组的差别」相对「组内部的噪声」大多少倍。</div>
+<div class="thm"><span class="lb">原理</span><b>为什么不两两 t 检验：</b>三组两两比要做 3 次、四组 6 次——每次 5% 的「错杀率」乘出来，整套流程冤枉至少一组的概率飙升到 14%、26%（多重比较陷阱，0.05 的互补事件 0.95³≈0.857→错杀率≈14%）。ANOVA 一次总检：F 大 → 「至少有一组不同」；<b>再</b>做事后两两比较（用修正过的门槛）找出是谁。<b>前提三查</b>：各组独立、近似正态、方差差不多。直觉版：三组均值 82、85、91，若组内标准差 2（组间差远大于组内噪声）→ F 大、显著；若组内标准差 10（组内本来就乱成一锅）→ 同样的均值差混在噪声里，F 小、不显著。</div>
+<div class="ex"><span class="lb">例题</span>三种包装各测 30 家店销量，均值 82 / 85 / 91 件。①为什么不能直接两两比较？②ANOVA 显著后下一步做什么？③若组内标准差高达 20，还显著吗？
+<details class="sol"><summary>解</summary>① 两两 3 次 t 检验，多重比较把整体错杀率推高到约 14%——「至少一个假显著」几乎是四五个 inspect 里必中一次；规范做法是一次 ANOVA 总检。② 显著只说「有组不同」，<b>事后检验（如 Tukey）</b>找具体哪两组、并配效果量。③ 组内噪声 s=20 时，均值差 3、6、9 件都埋在噪声里，F 会很小——<b>大概率不显著</b>：不是包装没差别，是这次实验的分辨率不够（加样本量、控噪声，回到第 10.3 节的 α-β-样本量三角）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>三组以上比均值 → 一次 ANOVA，绝不两两硬比。</li><li>F = 组间/组内；显著后再做事后两两比较。</li><li>组内噪声大，真差别也测不出来——分辨率靠样本量。</li></ul></div>
+</section>
+
+<section id="c12s4">
+<h3>12.4　统计陷阱清单：聪明人不被骗</h3>
+<div class="def"><span class="lb">定义</span>把全书的黄色警报收拢成一张「防骗清单」，每条附上「出自哪章、一句破解」：</div>
+<table class="t-txt">
+<tr><th>陷阱</th><th>破解</th><th>出处</th></tr>
+<tr><td>坏样本（方便抽样、幸存者偏差）</td><td>问「被筛掉的人会怎么答」</td><td>第2章</td></tr>
+<tr><td>观察数据说因果</td><td>只认随机对照实验；观察只说「相关」</td><td>第2/11章</td></tr>
+<tr><td>断轴图表放大差异</td><td>纵轴从 0 了吗？相对+绝对一起看</td><td>第3章</td></tr>
+<tr><td>偏态数据只报均值</td><td>「被平均」；要中位数成对出场</td><td>第4章</td></tr>
+<tr><td>极端值污染结论</td><td>先画箱线图查异常（1.5×IQR）</td><td>第5章</td></tr>
+<tr><td>基础率被无视（阳性≠患病）</td><td>贝叶斯：证据要乘先验</td><td>第6章</td></tr>
+<tr><td>p 值当效果大小</td><td>p 管真假，效果量管大小，并报</td><td>第10章</td></tr>
+<tr><td>多重比较凑显著</td><td>检验次数×α；ANOVA/事后检验替代</td><td>第12章</td></tr>
+<tr><td>区间宽如海却不提</td><td>不报区间的估计是半成品</td><td>第9章</td></tr>
+<tr><td>「样本占总体 X%」唬人</td><td>精度看 n 绝对量，不看占比</td><td>第9章</td></tr>
+<tr><td>外推到数据范围外</td><td>回归只担保观测范围</td><td>第11章</td></tr>
+<tr><td>显著 = 重要？</td><td>显著≠效果大；问清实际意义</td><td>第10章</td></tr>
+</table>
+<div class="ex"><span class="lb">例题</span>综合题：某新闻称「研究显示，常喝咖啡者寿命更长，每天 3 杯最佳」。用全章工具设计你的「拷问清单」（至少 5 问）。
+<details class="sol"><summary>解</summary>① <b>样本</b>：谁被研究、怎么抽的？（坏样本？只活下来的人才被随访？——第2章）② <b>设计</b>：观察还是随机实验？（几乎必是观察——喝咖啡分配不了；混杂：喝咖啡者更年轻/更健康/收入高——第2.3节）③ <b>曲线关系</b>：他们怎么处理「3 杯最佳」这个 U 形？（不喝者的健康差可能因为「医生叮嘱戒咖啡的病人」——选择偏差进样本，第11章）④ <b>区间与 p</b>：寿命差异多大？区间宽吗？「每天多活 0.3 年且区间 (−1, +1.6)」与「多活 2 年」是两个世界（第9–10章）。⑤ <b>压缩</b>：平均是否被极端值/亚组驱动？分年龄段看还成立吗？（第4–5章）⑥ <b>结论措辞</b>：观察数据只许「与长寿相关」——新闻若写「延寿」，降级处理。这份清单就是本教程的毕业礼：<b>见到任何「数据显示」，五问之内见真章</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>卡方：分类数据的期望 vs 实际；独立性与拟合优度两种用法。</li><li>ANOVA：多组均值一次总检，事后检验找具体差异。</li><li>防骗清单 12 条随身带：问来源、问设计、问区间、问效果量。</li></ul></div>
+</section>
+<h2 class="chapter" id="appA">附录A　大白话手册<small>每一章用一句人话讲透——直觉断了的时候来这里充电</small></h2>
+<section id="appA1"><h3>A.1　一句话本质速查表</h3>
+<table class="t-txt">
+<tr><th>章节</th><th>一句话本质</th></tr>
+<tr><td>第1章 统计思维</td><td>用一部分（样本）猜全貌（总体），并把「猜」的误差标清楚。</td></tr>
+<tr><td>第2章 数据收集</td><td>随机抽样是地基；坏样本比没样本更可怕；观察谈相关，实验谈因果。</td></tr>
+<tr><td>第3章 图表</td><td>分类看条形、数值看直方、时间看折线；先看图再算数。</td></tr>
+<tr><td>第4章 集中趋势</td><td>均值怕极端、中位数看位置、众数看人气——偏态数据看中位数。</td></tr>
+<tr><td>第5章 离散程度</td><td>标准差=「典型数据离均值多远」；均值+标准差从此成对出现。</td></tr>
+<tr><td>第6章 概率</td><td>「或」加、「且」乘、条件缩世界；证据要乘先验（贝叶斯）。</td></tr>
+<tr><td>第7章 分布</td><td>二项管次数、正态管天下；±2σ 覆盖 95%——心算神器。</td></tr>
+<tr><td>第8章 抽样分布</td><td>「平均」让钟形出现（CLT）；SE=σ/√n 是推断的心跳。</td></tr>
+<tr><td>第9章 置信区间</td><td>估计 ± z·SE：给猜测配误差棒；假设值在不在区间内是第一判断。</td></tr>
+<tr><td>第10章 假设检验</td><td>先立「没事发生」，数据超 2 个 SE 才可疑；p 管真假、效果量管大小。</td></tr>
+<tr><td>第11章 相关回归</td><td>r 管关系铁不铁、斜率管带动多少；裸相关只许说「相关」。</td></tr>
+<tr><td>第12章 卡方/ANOVA</td><td>分类用卡方、多组用 F；防骗清单随身带。</td></tr>
+</table></section>
+<section id="appA2"><h3>A.2　手算全部流程总复习</h3>
+<div class="tip"><span class="lb">一条龙演练（建议拿计算器走一遍）</span>情景：抽查 25 名学生每日手机使用时长（分钟），x̄=150，s=36。<b>①描述</b>：标准差 36 说明「多数人在均值 ±36 分钟内晃」；若再算得中位数 140 &lt; 均值 150 → 轻度右偏（少数重度使用者拉动）。<b>②找异常</b>：若某生记录 600 分钟，z = (600−150) ÷ 36 = 12.5 → 远超 3 个标准差，先查是不是录入错误。<b>③区间</b>：SE = 36 ÷ √25 = 36 ÷ 5 = 7.2；95% 区间 = 150 ± 1.96×7.2 = 150 ± 14.1 → <b>(135.9, 164.1) 分钟</b>。<b>④检验</b>：校方宣称「平均 2 小时（120 分钟）以内」——H₀：μ=120，H₁：μ&gt;120；z = (150−120) ÷ 7.2 = 30 ÷ 7.2 ≈ 4.2 → p 远小于 0.0001 → 拒绝 H₀，宣称不实（实际超出约 30 分钟）。<b>⑤相关</b>：若同时记录「每日作业时长」x 与「手机时长」y 的 r = −0.4——中等负相关：作业越多玩手机越少，但因果（谁带动谁、有无混杂）需实验证据。<b>⑥复盘</b>：这条链「描述→查异常→区间→检验→关系」，就是任何一批数据的完整处理流程。</div></section>
+
+<h2 class="chapter" id="appB">附录B　防坑指南与口诀<small>考前 30 分钟：B.1 扫一遍防丢分，B.2 读两遍稳手感</small></h2>
+<section id="appB1"><h3>B.1　常见错误 TOP 12</h3>
+<table class="t-txt">
+<tr><th>#</th><th>错误</th><th>纠正</th></tr>
+<tr><td>1</td><td>把样本统计量说成总体参数</td><td>样本只能「估计」总体，且必须带误差范围</td></tr>
+<tr><td>2</td><td>「样本占总体 90%，够大」</td><td>精度看 n 的绝对量；n=90 对 100 人总体的精度依然低</td></tr>
+<tr><td>3</td><td>方便抽样（朋友圈问卷）当随机</td><td>随机=按规则给每人公平机会</td></tr>
+<tr><td>4</td><td>把「编号」当数值算平均</td><td>数据类型看含义：编号是定类</td></tr>
+<tr><td>5</td><td>偏态数据只报均值</td><td>收入/等待时间类要报中位数（抗极端）</td></tr>
+<tr><td>6</td><td>标准差除以 n 而不是 (n−1)</td><td>样本方差除自由度 n−1，否则系统性偏小</td></tr>
+<tr><td>7</td><td>互斥当独立（或反之）</td><td>互斥=不同时发生；独立=互不影响</td></tr>
+<tr><td>8</td><td>「95% 区间=μ 有 95% 概率在里面」</td><td>95% 是方法命中真值的长期频率</td></tr>
+<tr><td>9</td><td>「p=0.03 → H₀ 只有 3% 概率真」</td><td>p 是「H₀ 真时看到此数据的概率」，别倒置</td></tr>
+<tr><td>10</td><td>「不拒绝 H₀」写成「证明 H₀」</td><td>证据不足≠清白证明书</td></tr>
+<tr><td>11</td><td>r 大就说因果</td><td>五解释清单：因果/反向/混杂/巧合/选择偏差</td></tr>
+<tr><td>12</td><td>两组比较做多次两两 t 检验</td><td>多重比较膨胀错杀率；ANOVA 一次总检</td></tr>
+</table></section>
+<section id="appB2"><h3>B.2　记忆口诀总表</h3>
+<div class="tip"><span class="lb">口诀</span>
+<b>总体样本</b>：「参数藏总体，统计量在样；一勺尝全锅，先搅汤再尝」。<br>
+<b>数据类型</b>：「标签是定类，排序是定序，可数叫离散，能量是连续」。<br>
+<b>抽样</b>：「随机不是随便抽，覆盖要全偏要防；坏样一本正经错，不如无样空着仓」。<br>
+<b>集中趋势</b>：「偏态数据看中位，对称才把均值给；老板工资五十万，均值瞬间变魔鬼」。<br>
+<b>标准差</b>：「一均二差三平方，四和五除 n 减一，六再开方就完毕；加减常数 s 不变」。<br>
+<b>概率</b>：「或用加来且用乘，动手之前问独立；至少一次用对立，一万减它就完事」。<br>
+<b>正态法则</b>：「一σ六八二σ九五，三σ九七（99.7）要记牢；z 等于（x 减均）除以 s，两秒之外算极端」。<br>
+<b>标准误</b>：「个体抖动是 σ，均值抖动除根 n；误差减半钱四倍，平方根下好谈判」。<br>
+<b>置信区间</b>：「估计上下铺 z 乘 SE；九五就把两点（1.96）乘，假设值在不在，一眼定乾坤」。<br>
+<b>假设检验</b>：「零假设是没事，等号永远在它身；z 超二才可疑，p 小只当运气论；拒绝可以证明不可，效果大小另过秤」。<br>
+<b>相关回归</b>：「r 管铁不铁，斜率管带动；R 平方解释力，外推千万别逞能；相关永远非因果，随机实验才作证」。</div></section>
+
+<h2 class="chapter" id="appC">附录C　全书公式速查与 z 表用法<small>一页纸过完全部公式——考前最后一站</small></h2>
+<table class="t-txt">
+<tr><th>公式</th><th>内容</th><th>章节</th></tr>
+<tr><td>古典概率</td><td>P(A) = A 包含结果数 ÷ 全部结果数</td><td>第6章</td></tr>
+<tr><td>加法/乘法</td><td>P(A或B)=P(A)+P(B)−P(A且B)；独立时 P(A且B)=P(A)P(B)</td><td>第6章</td></tr>
+<tr><td>条件概率</td><td>P(B|A) = P(A且B) ÷ P(A)</td><td>第6章</td></tr>
+<tr><td>贝叶斯</td><td>P(A|B) = P(B|A)·P(A) ÷ P(B)</td><td>第6章</td></tr>
+<tr><td>期望</td><td>E(X) = Σ x·P(x)</td><td>第7章</td></tr>
+<tr><td>二项分布</td><td>E = np；SD = √(np(1−p))；条件：固定次数/两种结果/p 恒定/独立</td><td>第7章</td></tr>
+<tr><td>标准化</td><td>z = (x − μ) ÷ σ；经验法则 68–95–99.7</td><td>第5/7章</td></tr>
+<tr><td>标准误</td><td>SE(均值) = σ/√n；SE(比例) = √(p(1−p)/n)</td><td>第8章</td></tr>
+<tr><td>均值的置信区间</td><td>x̄ ± z·(σ/√n)；95% 用 z=1.96；小样本 σ 未知用 t(n−1)</td><td>第9章</td></tr>
+<tr><td>比例的置信区间</td><td>p̂ ± z·√(p̂(1−p̂)/n)，要求 np̂、n(1−p̂)≥5</td><td>第9章</td></tr>
+<tr><td>样本量</td><td>均值：n=(z·σ/m)²；比例（保守 p=0.5）：n=0.25z²/m²</td><td>第9章</td></tr>
+<tr><td>检验统计量</td><td>z = (统计量 − H₀ 值) ÷ SE；|z|≥1.96 ↔ 双侧 p≤0.05</td><td>第10章</td></tr>
+<tr><td>相关系数</td><td>r = Σ(z_x·z_y)/(n−1)，取值 [−1,1]；R² = r²</td><td>第11章</td></tr>
+<tr><td>回归直线</td><td>ŷ = a + bx；b = r·(s_y/s_x)；a = ȳ − b·x̄；线过 (x̄, ȳ)</td><td>第11章</td></tr>
+<tr><td>卡方</td><td>χ² = Σ(O−E)²/E；df：拟合优度=类别−1；独立性=(r−1)(c−1)；E=行合计×列合计÷总数</td><td>第12章</td></tr>
+<tr><td>方差分析</td><td>F = 组间波动 ÷ 组内波动；显著后做事后两两比较</td><td>第12章</td></tr>
+</table>
+<div class="tip"><span class="lb">标准正态表用法三步</span>①把 x 化成 z = (x−μ)/σ；②查 |z| 对应的「中间面积」（z=1.96 → 中间 95%；z=2.58 → 99%）；③要尾部就 1 − 中间面积，要单侧再除以 2。无表时的粗糙替身：68–95–99.7 法则覆盖 z=1、2、3 三个整数点，考试心算够用。</div>
+
+<h2 class="chapter" id="appD">附录D　术语中英对照表<small>读英文教材、看国际报告不慌——核心术语一网打尽</small></h2>
+<table class="t-txt">
+<tr><th>中文</th><th>英文</th><th>中文</th><th>英文</th></tr>
+<tr><td>总体 / 样本</td><td>population / sample</td><td>参数 / 统计量</td><td>parameter / statistic</td></tr>
+<tr><td>描述 / 推断统计</td><td>descriptive / inferential statistics</td><td>普查</td><td>census</td></tr>
+<tr><td>简单随机抽样</td><td>simple random sampling</td><td>分层 / 整群抽样</td><td>stratified / cluster sampling</td></tr>
+<tr><td>抽样偏差</td><td>sampling bias</td><td>幸存者偏差</td><td>survivorship bias</td></tr>
+<tr><td>混杂变量</td><td>confounding variable</td><td>随机对照实验</td><td>randomized controlled trial (RCT)</td></tr>
+<tr><td>频数表</td><td>frequency table</td><td>直方图 / 箱线图</td><td>histogram / boxplot</td></tr>
+<tr><td>均值 / 中位数 / 众数</td><td>mean / median / mode</td><td>方差 / 标准差</td><td>variance / standard deviation</td></tr>
+<tr><td>四分位差</td><td>interquartile range (IQR)</td><td>变异系数</td><td>coefficient of variation (CV)</td></tr>
+<tr><td>z 分数</td><td>z-score</td><td>异常值</td><td>outlier</td></tr>
+<tr><td>互斥 / 独立</td><td>mutually exclusive / independent</td><td>条件概率</td><td>conditional probability</td></tr>
+<tr><td>期望值</td><td>expected value</td><td>二项分布</td><td>binomial distribution</td></tr>
+<tr><td>正态分布</td><td>normal distribution</td><td>中心极限定理</td><td>central limit theorem (CLT)</td></tr>
+<tr><td>标准误</td><td>standard error (SE)</td><td>置信区间</td><td>confidence interval</td></tr>
+<tr><td>零假设 / 备择假设</td><td>null hypothesis H₀ / alternative H₁</td><td>p 值</td><td>p-value</td></tr>
+<tr><td>第一类 / 第二类错误</td><td>Type I / Type II error</td><td>功效</td><td>power</td></tr>
+<tr><td>相关系数</td><td>correlation coefficient (r)</td><td>回归 / 最小二乘</td><td>regression / least squares</td></tr>
+<tr><td>决定系数</td><td>coefficient of determination (R²)</td><td>卡方检验</td><td>chi-square test</td></tr>
+<tr><td>方差分析</td><td>analysis of variance (ANOVA)</td><td>列联表</td><td>contingency table</td></tr>
+</table>
+
+<h2 class="chapter" id="ch13">第十三章　实战应用：跨境电商、DTC 与广告投放中的统计学<small>把 12 章工具搬进生意现场：AB 测试、广告显著性、Meta/Google 的统计内核与常见坑</small></h2>
+<p>前 12 章的每个工具在电商与广告战场都有直接对应物：AB 测试就是随机对照实验（第 2 章），广告报表里的「±2%」就是置信区间（第 9 章），「提升是否显著」就是假设检验（第 10 章），ROI 波动要对照分布评判（第 6–7 章）。本章把四大战场——跨境电商、DTC 独立站、亚马逊广告、Meta/Google 广告——逐一拆开，让你看清每张报表背后的统计骨架。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 2 章实验设计、第 9 章置信区间、第 10 章假设检验、第 11 章相关回归。<b>实战地位</b>：这是全书的「实弹演习」——广告优化师、独立站操盘手每天的工作就是本章例题。</div>
+<div class="tip"><span class="lb">大白话</span>广告后台里的统计无处不在：<b>「转化率 3%±0.5%」是置信区间</b>（第 9 章）；<b>「B 版素材比 A 版好」要过显著性检验</b>（第 10 章）；<b>「昨天 ROI 掉了」可能只是抽样噪声</b>（第 6 章波动规律）；<b>「这个广告组表现好的国家多投」要防辛普森悖论</b>（第 14 章预告）。一句话：<b>看广告报表，永远先问「样本多大、运气多大概率能造出这个数」</b>。</div>
+
+<section id="c13s1">
+<h3>13.1　AB 测试：电商场景的随机对照实验</h3>
+<div class="def"><span class="lb">定义</span><b>AB 测试</b>是把流量<b>随机</b>分成 A、B 两组，各自看不同版本（主图、价格、落地页），比较核心指标（转化率、客单价）。它是第 2.3 节随机对照实验的商业化身：随机分组抹平混杂（新老客、设备、时段），剩下的差异只能来自版本本身。完整流程五步：<b>①定指标与 MDE（最小可检测差异）→ ②算样本量 → ③随机分流 → ④按计划跑完 → ⑤检验下结论</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>AB 测试最贵的三个错误全是统计错误：</b>①<b>偷看提前停</b>（peeking）：每天看一次 p 值，p&lt;0.05 就停——相当于重复检验 20 次，错杀率从 5% 飙到 30%+（第 10.2 节多重比较）；正确做法是先算好样本量、跑满再判。②<b>样本太小</b>：转化率 2% 的页面，每组没上千访问，±1 个百分点的波动都罩不住（第 9 章区间宽如海）；③<b>多指标乱翻</b>：同时看 10 个指标总有一个「显著」——要么预设唯一主指标，要么用 Bonferroni 式的门槛修正（α÷检验次数）。</div>
+<div class="ex"><span class="lb">例题</span>独立站落地页 AB 测试：A 版 2000 访问 40 单（2.0%），B 版 2000 访问 58 单（2.9%）。①差异约 0.9 个百分点，能下结论吗？②粗算需要多少样本才有 95% 把握检出「从 2% 提到 2.9%」？
+<details class="sol"><summary>解</summary>① 两比例之差的标准误：SE ≈ √(p̄(1−p̄)×(1/n₁+1/n₂))，p̄=(40+58)÷4000≈0.0245，SE≈√(0.0245×0.9755×(2÷2000))≈√0.0000239≈0.0049；z=(0.029−0.020)÷0.0049≈1.84——<b>差 1.84 个标准误，p≈0.066（双侧）</b>，还不到 0.05 的判线：方向可喜、证据不足，不该全量切换。② 样本量直觉：要把 2%→2.9% 的差异测到显著，每组约需 <b>4000+ 访问</b>（按比例检验的样本量公式，MDE=0.9 个百分点、基线 2%）；现在每组只有 2000——难怪不显著。③ 决策建议：继续跑到样本量足够，或换更大的改动幅度（MDE 更大，样本更省）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>AB 测试 = 随机对照实验；跑满预定样本量，禁止偷看提前停。</li><li>差异 ÷ 合并标准误 = z；不到 2 个 SE 别急着换版本。</li><li>MDE 越小需要的样本越大——先谈清「值得检出的最小改动」。</li></ul></div>
+</section>
+
+<section id="c13s2">
+<h3>13.2　亚马逊广告：报表里的置信区间与飞轮</h3>
+<div class="def"><span class="lb">定义</span><b>亚马逊广告的统计骨架：</b>每个广告位的数据都是<b>抽样</b>（展示给谁有随机性），报表数字天然带抖动。三个高频统计动作：<b>①判断一款表现差异是不是运气</b>（第 10 章检验：两个广告组 CTR 之差 ÷ 合并标准误）；<b>②搜索词报告的薄数据陷阱</b>——曝光 30 次的搜索词「转化率 33%」毫无意义（3 单里的 1 单，第 9 章宽区间）；<b>③预算分配</b>——把广告费从「显著更差」的组挪到「显著更好」的组，而不是 chasing 单日波动。</div>
+<div class="thm"><span class="lb">原理</span><b>薄数据是平台报表的第一杀手：</b>一个搜索词 20 次点击 0 单，转化率 0%——但 20 次点击 0 单在真实转化率 5% 下的概率是 0.95²⁰≈0.36，<b>纯属常态</b>；直接否词就是用噪声做决策。正确姿势：给每个判断设「最低数据门槛」（如点击 ≥30–50 次才评判转化），或者用置信区间——转化率 1/30=3.3% 的 95% 区间宽得离谱（约 0.6%–17%），<b>报表里的点估计是演员，区间才是真相</b>。另一个平台特有噪声：亚马逊归因窗口（7 天/14 天）会「迟到计账」——昨天的差报表可能在补记后变好，看趋势要看 7 天滚动窗口而非单日。</div>
+<div class="ex"><span class="lb">例题</span>两个广告组各 30 天数据：组 A 5000 次点击 200 单（4.0%），组 B 800 次点击 18 单（2.25%）。主管要求「砍掉 B 组，把钱给 A」。用统计眼光评估。
+<details class="sol"><summary>解</summary>① 合并比例 p̄ = 218 ÷ 5800 ≈ 0.0376；SE = √(0.0376×0.9624×(1/5000+1/800)) ≈ √(0.0362×0.00145) ≈ √0.0000525 ≈ 0.00725。② z = (0.040−0.0225) ÷ 0.00725 ≈ 1.75 ÷ 1 = <b>z ≈ 2.41</b> → p≈0.016 &lt; 0.05——差异<b>统计显著</b>，B 确实更弱（不是运气）。③ 但决策前补两问：B 组的<b>置信区间</b>（2.25%，n=800 → 95% 区间约 1.3%–3.5%）与 A 仍可能重叠在实操层面；若 B 是刚起的新组（历史权重低、展示位差），「显著更差」≠「永久更差」——先降预算观察，别一刀切。④ 结论：统计上支持「B 更弱」，运营上支持「降而非砍」——<b>显著性告诉你差异是真的，不告诉你该怎么改</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>搜索词/广告组评判设最低数据门槛；薄数据的点估计是演员。</li><li>0 clicks≠0% 转化率：先算「真实转化率下 0 单的概率」。</li><li>平台归因有迟到计账，看 7 天滚动趋势，别被单日骗。</li></ul></div>
+</section>
+
+<section id="c13s3">
+<h3>13.3　Meta 与 Google 广告：算法是台「统计机器」</h3>
+<div class="def"><span class="lb">定义</span><b>Meta（Facebook/Instagram）广告的统计内核</b>：算法按「预估转化概率」竞价，而预估来自<b>历史数据的回归模型</b>（第 11 章）——学习期（learning phase）就是模型在攒样本；每周约 50 次转化才让模型「学稳」（等效于第 8 章的样本量门槛）。<b>Google Ads</b> 同理：智能出价（tCPA/tROAS）是回归预测 + 实时竞价；关键词报表的搜索词 Impression share、Quality Score 全是统计量的点估计。<b>受众定向</b>的本质是条件概率：算法在算 P(转化 | 人群×素材×时段)。</div>
+<div class="thm"><span class="lb">原理</span><b>用统计学理解广告算法的三个行为：</b>①<b>学习期抖动</b>：改预算/改素材会重置学习期——因为模型的条件概率分布变了，旧样本作废（第 8 章抽样分布重新累积）；②<b>受众疲劳</b>：同一素材对同一人群的 CTR 随曝光次数衰减——不是算法变笨，是「曝光次数」这个混杂变量在起作用（第 2.3 节），对策是素材轮换与频次上限；③<b>广撒网的方差红利</b>：单组每天 10 单的账户，日与日之间 ROI 波动巨大（泊松式的相对波动 ≈ 1/√10≈32%），账户越大波动越小——<b>小账户看周趋势、大账户看日趋势</b>。</div>
+<div class="ex"><span class="lb">例题</span>Meta 广告：素材 A 跑 7 天花 $700、成交 35 单（CPA $20）；素材 B 跑 2 天花 $200、成交 12 单（CPA $16.7）。运营要求「立刻全量切 B」。统计上评估。
+<details class="sol"><summary>解</summary>① B 的样本太薄：12 单的 CPA，95% 区间极宽（泊松近似：成交数 ±1.96×√12 ≈ 12±6.8 → CPA 区间约 $11–27）——<b>$16.7 与 $20 的差距完全罩在运气范围内</b>。② A 的 $20 基于更厚的样本，更可信；B 的「更好」目前是<b>点估计的幻觉</b>。③ 正确流程：让 B 继续跑到至少 30–50 单（与 A 可比的量级），再检验（两个 CPA 差异 ÷ 合并标准误）；期间别动预算结构（避免重置学习期）。④ 额外检查：B 的 2 天是否覆盖了 A 的 7 天里的同类时段（周末效应是混杂）。⑤ 结论：<b>方向允许试验，资源暂不搬家</b>——这就是「显著性门槛」在广告运营里的日常形态。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>广告算法 = 回归模型 + 实时竞价；学习期 = 模型攒样本。</li><li>12 单的 CPA 区间宽到罩住一切——薄数据不做资源决策。</li><li>素材疲劳是混杂变量问题：轮换素材 + 频次上限。</li></ul></div>
+</section>
+
+<section id="c13s4">
+<h3>13.4　DTC 与跨境电商：把统计装进日常决策</h3>
+<div class="def"><span class="lb">定义</span>DTC 与跨境业务的四个高频统计场景：<b>①单位经济模型</b>——CPA、AOV（客单价）、LTV 全是统计量，都要带区间看（第 9、11 章）；<b>②季节性与同环比</b>——黑五、Prime Day 的脉冲必须与基线分离（第 3.3 节季节性）；<b>③退货率与库存</b>——退货率是比例统计量，小样本类目要配区间；<b>④市场选择</b>——「哪个国家好卖」用多组比较的思想（第 12 章 ANOVA 的框架），而不是挑最好看的那张报表。</div>
+<div class="thm"><span class="lb">原理</span><b>「报表择优」是跨境卖家的头号统计陷阱：</b>同时看 20 个国家/10 个广告组/12 个月的报表，等于做了几百次比较——总有几个格子「显著好」，但那多半是运气（第 10.2 节多重比较）。破解三件套：<b>①预设假设</b>——先说清为什么这个市场应该好（人口、竞品、季节），再看数据验证；<b>②要复现</b>——连着 2–3 个周期同方向才算数；<b>③看绝对量</b>——转化率 20% 的市场可能只卖 50 单，基数与区间一起看（第 9.3 节宽区间=没证据）。统计思维在此处的价值不是算得复杂，而是<b>让人少为噪声付钱</b>。</div>
+<div class="ex"><span class="lb">例题</span>某跨境卖家复盘：德站本月转化率 3.2%（上月 2.8%），法站 1.8%（上月 3.1%）。主管结论：「德国策略成功、法国策略失败，下月预算全撤法国。」用统计思维逐条拷问。
+<details class="sol"><summary>解</summary>① <b>样本量未问</b>：法站月单量若只有几百，1.8% vs 3.1% 的差异可能罩在区间里（第 9 章）——先算两月各自的区间再说话。② <b>季节/混杂未控</b>：法站是否受竞品促销、物流评分下滑、汇率影响？（混杂变量，第 2.3 节）转化率从来不是孤立的。③ <b>多重比较</b>：同时盯 5 个站点 × 多个指标，总有一两个「大幅波动」——这正是「策略成功/失败」叙事的高发地。④ <b>预设立场</b>：结论（撤法站）在先、数据在后——典型的先射箭后画靶（第 10.1 节的镜像）。⑤ 修正建议：给法站设定「再观察一个周期 + 最低单量门槛」，若连续两个周期显著低于基线再撤——<b>用流程防情绪</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>报表择优 = 多重比较陷阱：先预设假设，要复现，看绝对量。</li><li>季节脉冲与基线分离：同比看趋势，别把旺季当实力。</li><li>统计思维的价值：让人少为噪声付钱。</li></ul></div>
+</section>
+<h2 class="chapter" id="ch14">第十四章　统计学定理与规则<small>压箱底的定律清单：大数定律、均值回归、辛普森悖论、古德哈特定律……看懂世界为什么总在骗你</small></h2>
+<p>全书学的都是「怎么算」，本章补「怎么想」：几条跨领域成立的统计定律与规则。它们是商业分析、新闻报道、广告复盘里的「照妖镜」——很多看似深刻的现象，用其中一条一照就现了原形。每条都配「成立逻辑 + 生活例 + 商业用法」，最后一节收拢成速查表。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第 6 章概率（大数定律）、第 8 章抽样分布（均值回归）、第 11 章相关回归（辛普森悖论）。<b>使用警告</b>：定律是思维透镜不是口号——每条都先懂「为什么成立」，再谈「用在哪」。</div>
+<div class="tip"><span class="lb">大白话</span>这些定律的共同主题只有一句：<b>波动与筛选会伪装成趋势与规律</b>。运气会均值回归（第 14.2 节），筛选会造出假相关（辛普森悖论），指标一旦成为目标就会被人玩坏（古德哈特），而大数定律站在你这边——样本越大，真相越站得住。</div>
+
+<section id="c14s1">
+<h3>14.1　大数定律与均值回归：运气的两副面孔</h3>
+<div class="def"><span class="lb">定律</span><b>大数定律（LLN）</b>：重复次数越多，样本比例/均值越接近真实期望——「长期频率趋向概率」。<b>均值回归（regression to the mean）</b>：极端表现之后的一次测量，往往向均值方向回落——<b>极端值 = 真实水平 + 运气偏离，而运气不一定会再来</b>。这个名字正是「回归分析」的由来（高尔顿研究父子身高时发现）。</div>
+<div class="thm"><span class="lb">原理</span><b>均值回归是「因果错觉」的头号工厂：</b>股价暴跌后「抄底成功」、球员封官后表现下滑（体育封面魔咒：上封面=上赛季表现极好，之后回落=回归，跟杂志无关）、批评比表扬「更有效」（极差表现后随便怎么教都会变好，表扬反而「看起来没用」）。商业里的对应：<b>上季度业绩最差的团队换个新经理就改善</b>——多半是回归，不是管理奇迹。识别方法：<b>先问这个极端值里有多少是运气成分（方差大的过程运气占比大），再看干预是否真的改变了机制</b>——对照组（第 2 章）是唯一的照妖镜。</div>
+<div class="ex"><span class="lb">例题</span>某门店「金牌导购」上月业绩全店第一，这个月垫底，店长准备批评他「飘了」。用本章定律分析，并给出公平的评估方法。
+<details class="sol"><summary>解</summary>① 均值回归的怀疑：上月第一 = 高水平 + 正运气；本月回落很可能只是运气离场（销售行业单月波动极大）。② 判断依据：看他的<b>长期均值</b>——若近 12 个月稳定在前 20%，本月垫底更像向下运气 + 均值回归，批评没有依据。③ 公平方法：<b>拉长窗口</b>（滚动 3 个月均值）、<b>加对照</b>（与同店同班次可比导购比，而非全店含旺铺岗）、<b>看过程指标</b>（接待量、转化动作）而非纯结果。④ 结论句：<b>单月极端排名几乎不携带因果信息</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>大数定律：样本越大越接近真相——它是全书一切「样本量纪律」的根源。</li><li>均值回归：极端之后向均值回落，别把运气回落当因果变化。</li><li>评估人/店/广告组：拉长窗口 + 对照组，拒绝单月排名定生死。</li></ul></div>
+</section>
+
+<section id="c14s2">
+<h3>14.2　辛普森悖论：分组看反了，合并更反</h3>
+<div class="def"><span class="lb">定律</span><b>辛普森悖论（Simpson's paradox）</b>：分组比较时 A 优于 B，合并后却变成 B 优于 A——当分组变量本身与「选择哪个组」相关时，合并会颠倒了结论。</div>
+<div class="thm"><span class="lb">原理</span><b>经典案例（伯克利录取数据）：</b>全校看，男生录取率高于女生 → 像歧视；但逐系看，大多数院系女生录取率<b>更高</b>——真相是女生更倾向申请「录取率低」的难进院系，<b>「申请哪个系」这个混杂变量</b>把合并数据扭曲了。商业里的对应：<b>「新版本整体转化率更高，但每个国家内都更低」</b>——因为新版流量更多来自高转化国家（结构性变化），不是版本更好。识别与处理：<b>发现合并与分组结论相反时，说明存在强混杂变量</b>——此时该信分组的，还是信合并的？原则：<b>看哪个变量是「因果上该控的」</b>（如院系、国家、流量结构），对该变量分层或加权后再比较（第 2.3 节混杂、第 11.4 节五解释）。</div>
+<div class="ex"><span class="lb">例题</span>两款广告素材合并数据：A 素材总转化率 5%（100/2000），B 素材 8%（80/1000）——B 好；但分国家看：美国 A 6% vs B 5.5%、欧洲 A 4% vs B 3.5%——<b>每个国家内 A 都更好</b>。怎么回事？怎么办？
+<details class="sol"><summary>解</summary>① 拆结构：A 的 2000 次展示里美国占大头（假设 1600），B 的 1000 次里欧洲占大头（假设 800）——高转化国家的流量结构性流入了 A。② 验算（分层加权）：按各自国家占比加权后，A 的「公平总转化率」高于 B——<b>合并数据被「国家结构」混杂了</b>。③ 处理：按国家分层比较（A 优于 B）或按统一流量结构标准化再加总；决策按「同结构下谁好」来定。④ 系统性预防：AB 测试必须<b>随机分流</b>（两国流量结构相同），悖论根本没机会出现——随机化的价值在这里再次显形。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>合并与分组结论打架 = 有强混杂变量在搅局。</li><li>解决：按因果上该控的变量分层/标准化；随机分流预防。</li></ul></div>
+</section>
+
+<section id="c14s3">
+<h3>14.3　古德哈特、本福特与实战速查表</h3>
+<div class="def"><span class="lb">定律</span><b>①古德哈特定律（Goodhart's law）</b>：「当一个指标变成目标，它就不再是好指标」——KPI 被考核的那一刻，人们开始为指标而非目的优化（客服为「通话时长短」提前挂断；卖家为「好评率」刷好评）。<b>对策</b>：多指标制衡（数量×质量并考）+ 定期轮换指标 + 抽查真实性。<b>②本福特定律</b>：自然产生的数据集里，首位数字是 1 的比例约 30.1%、2 约 17.6%、……9 仅 4.6%（P(d)=log₁₀(1+1/d)）——财务造假、刷单数据的首位分布常明显偏离，被审计与海关用作初筛。<b>③小样本定律（戏称）</b>：n 小则一切皆可能——任何「3 个客户反馈」「试吃 5 人」的结论都按第 9 章宽区间对待。</div>
+<div class="thm"><span class="lb">原理</span><b>把定律串成一张「照妖镜速查表」：</b>①看到「极端好/差的成绩」→ 想均值回归（14.1）；②看到「整体与分组结论打架」→ 想辛普森悖论（14.2）；③看到「指标全绿但业务没变好」→ 想古德哈特（14.3）；④看到「数据太干净/首位分布奇怪」→ 想本福特（造假初筛）；⑤看到「样本小但结论响」→ 想第 9 章宽区间；⑥看到「分组结论与合并不一致」之外的任何相关 → 想第 11.4 节五解释。每条定律的本质都一样：<b>波动、筛选与激励，是数据的三大化妆师</b>。</div>
+<div class="ex"><span class="lb">例题</span>运营月报：「本季度客服满意度 4.9/5（上季 4.5）、平均通话时长降 30%、处理量提升 25%，三箭齐发。」用本章定律逐条照一照。
+<details class="sol"><summary>解</summary>① 古德哈特警报：满意度、通话时长、处理量同时「全面变好」——最可能的机制是<b>指标被优化而非服务被优化</b>（话术诱导好评、秒接秒挂、单据批量关单）。② 验证动作：抽查录音/工单真实性；看「一次性解决率」「30 天重复来电率」这类<b>难操纵的下游指标</b>——若它们没变好甚至变差，即坐实古德哈特。③ 均值回归检查：上季 4.5 是否本来就是异常低点（换系统/换班表的季度）？④ 本福特式体检（若怀疑刷评）：好评文本相似度、评价时间分布是否异常均匀。⑤ 结论：三箭齐发反而最可疑——<b>健康的业务通常是有短板的</b>；多指标制衡 + 下游指标验证，才是放心的证据链。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>大数定律保你信大样本，均值回归防你信极端值。</li><li>辛普森悖论：合并与分组打架时，按因果该控的变量分层。</li><li>古德哈特：指标成为目标就失真——多指标制衡+下游验证。</li><li>本福特：自然数据的首位分布有规律，异常即造假信号。</li></ul></div>
+</section>
+<!--PART-->
+<h2 class="chapter" id="appE">附录E　学习资源指南<small>本教程之外往哪走：视频教程、社区论坛、知识/思路网站与推荐书单</small></h2>
+
+<p>统计学的巩固方式有三层：<b>换一个讲法再学一遍</b>（视频）、<b>把真实数据亲手算一遍</b>（网站/数据源）、<b>把疑问拿到社区验证</b>（论坛）。以下资源按用途分类，✓ 表示免费或基础功能免费。</p>
+
+<h3 id="appE1">E.1　视频课程与教程（官网 / YouTube / 公开课）</h3>
+<table>
+<tr><th style="width:26%">资源</th><th style="width:20%">类型</th><th>特点与建议用法</th></tr>
+<tr><td>① Khan Academy（可汗学院）<br>khanacademy.org/math/statistics-probability ✓</td><td>官网课程 · 英文</td><td>最标准的统计与概率入门视频库，覆盖本书第4–10章全部主题，每段几分钟配练习题。第一遍学习时的对照材料。</td></tr>
+<tr><td>② StatQuest with Josh Starmer（YouTube）✓</td><td>YouTube 频道 · 英文</td><td>以<b>把每个概念拆到最直白</b>著称：置信区间、p 值、回归、卡方都有专门一期，「Folding Statistics」等创意动画把直觉讲透。看不懂教材时来这里找「人话版」。</td></tr>
+<tr><td>③ MIT OpenCourseWare 18.05 Introduction to Probability and Statistics<br>ocw.mit.edu ✓</td><td>官网课程 · 英文</td><td>MIT 真实课堂：讲义、习题、R 语言实验齐全。想检验第9–11章是否真学懂，用它课后题自测。</td></tr>
+<tr><td>④ 3Blue1Brown（YouTube）<br>3blue1brown.com ✓</td><td>YouTube 频道 · 英文</td><td>可视化神级频道：中心极限定理、贝叶斯、正态分布的动态演示，把本书第6–8章「看」出来而非算出来。</td></tr>
+<tr><td>⑤ CrashCourse Statistics（YouTube）✓</td><td>YouTube 频道 · 英文</td><td>38 集轻快速览，从描述统计到假设检验、AB 测试，适合通勤时当「预习片」；深度不及本书，胜在快与广。</td></tr>
+<tr><td>⑥ 中国大学 MOOC / 学堂在线<br>icourse163.org · xuetangx.com ✓</td><td>官网课程 · 中文</td><td>搜「统计学」「概率论与数理统计」可找到浙大、人大、清华的完整公开课，有作业与考试。想要中文课堂节奏时的首选。</td></tr>
+<tr><td>⑦ OpenIntro Statistics（官网 + YouTube）<br>openintro.org ✓</td><td>官网课程 · 英文</td><td>免费开源教材配套视频与习题数据集，其教科书质量堪比付费教材，与本书第9–11章（区间、检验、回归）编排相近，可互相印证。</td></tr>
+<tr><td>⑧ Google「数据统计基础」等从业者课程<br>grow.google · Coursera（可旁听）</td><td>从业者课程 · 英文</td><td>偏应用的统计思维课（含 AB 测试、数据素养）。读完全书第13章（广告与电商实战）后延伸，把统计用回生意现场。</td></tr>
+</table>
+
+<h3 id="appE2">E.2　论坛与问答社区（把疑问拿出来验证）</h3>
+<table>
+<tr><th style="width:26%">社区</th><th style="width:20%">语言</th><th>特点与提问姿势</th></tr>
+<tr><td>① Cross Validated（Stack Exchange）<br>stats.stackexchange.com ✓</td><td>英文</td><td>最严肃的统计学问答站，回答常附文献与推导。提概念问题（如「p 值到底是不是犯错的概率」）命中率高；先搜历史提问，经典问题早已高质量讨论过。</td></tr>
+<tr><td>② r/statistics · r/AskStatistics（Reddit）✓</td><td>英文</td><td>主版看论文与行业讨论，子版 r/AskStatistics 提问友好、门槛低，适合「这个检验用对了吗」类实际困惑。</td></tr>
+<tr><td>③ r/ABtesting · r/datascience（Reddit）✓</td><td>英文</td><td>偏应用：AB 测试的样本量、分流、多重比较等一线争论，直接对应本书第13章；看从业者怎么在真实约束下做统计决策。</td></tr>
+<tr><td>④ Stack Overflow（R/Python 标签）<br>stackoverflow.com ✓</td><td>英文</td><td>不是统计概念站，而是「怎么算」站：公式懂了但代码报错、想要某个分布的抽样模拟，来这找答案。</td></tr>
+<tr><td>⑤ 知乎「统计学」话题<br>zhihu.com ✓</td><td>中文</td><td>中文社区高赞回答质量参差，<b>只看高赞 + 交叉验证</b>；搜「p 值」「中心极限定理」等术语找通俗解释素材，配本书附录A使用。</td></tr>
+<tr><td>⑥ 中国统计网 · 数据分析论坛类社区<br>（微信公众号生态）✓</td><td>中文</td><td>偏业务向的数据分析文章集散地，案例多来自互联网运营与电商，与第13章场景同源，当「应用灵感」读。</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>提问前的「三层自检」：① 我能用本书哪一章的工具表述这个问题（检验类型、数据结构）？② 站内是否已有同类问题？③ 我能否给出数据或复现步骤？三层都过，得到好回答的概率会显著提高。</div>
+
+<h3 id="appE3">E.3　统计学知识/思路网站（持续喂料：数据、文章、视角）</h3>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:20%">类别</th><th>读什么、怎么用</th></tr>
+<tr><td>① Seeing Theory（布朗大学）<br>seeing-theory.brown.edu ✓</td><td>交互可视化 · 英文/多语</td><td>把概率与推断做成可拖动的交互页面，点几下就把中心极限定理「玩」出来——本书第6–8章的最佳可视化伴侣。</td></tr>
+<tr><td>② Guess the Correlation / Anscombe 站<br>guessthecorrelation.com ✓</td><td>交互小游戏 · 英文</td><td>用游戏训练「看散点图估相关系数」的眼力，并直观展示本书反复强调的：<b>相关≠因果</b>，图不看就下结论会出事。</td></tr>
+<tr><td>③ FiveThirtyEight<br>fivethirtyeight.com（存量文章）</td><td>数据新闻 · 英文</td><td>用统计模型做选举与体育预测的标杆媒体。读它看「概率语言如何写新闻」：不说「谁会赢」，说「赢面 63%」。</td></tr>
+<tr><td>④ Significance Magazine（英国皇家统计学会）<br>rss.org.uk/significancemagazine</td><td>应用文章 · 英文</td><td>统计学家写给普通人看的杂志：医疗、体育、公共政策里的统计应用与翻车案例，是「防坑思维」的持续训练场。</td></tr>
+<tr><td>⑤ FlowingData / Our World in Data<br>flowingdata.com · ourworldindata.org ✓</td><td>数据可视化 · 英文</td><td>学第3章图表后常逛：同一数据怎么画才诚实，哪些图在视觉上骗人。Our World in Data 每张图附数据源与方法。</td></tr>
+<tr><td>⑥ 国家统计局 · 中国人民银行<br>stats.gov.cn · pbc.gov.cn ✓</td><td>官方数据 · 中文</td><td>一手中文数据源：CPI、社零、PMI、社融。拿真实数据走一遍「描述→画图→区间→检验」全流程（本书毕业考）。</td></tr>
+<tr><td>⑦ Kaggle Datasets · UCI Machine Learning Repository<br>kaggle.com/datasets · archive.ics.uci.edu ✓</td><td>数据集 · 英文</td><td>找练手数据的地方：从咖啡销量到广告点击。挑 30–300 行的小数据集，用本书工具手动完成一次完整分析。</td></tr>
+<tr><td>⑧ Google Trends · 微指数<br>trends.google.com ✓</td><td>搜索数据 · 中英</td><td>把「公众兴趣」变成时间序列：练季节性、趋势与异常点识别（第14章均值回归的现实素材）。</td></tr>
+</table>
+<div class="tip"><span class="lb">搭配建议</span>各挑 <b>1+1+1</b> 就够：一个视频课（如 StatQuest）换讲法复习、一个社区（如 Cross Validated）丢问题、一个数据源（如国家统计局/Kaggle）每周亲手算一条。资源贵在<b>动手</b>，不在收藏多少。</div>
+
+<h3 id="appE4">E.4　推荐书籍书单（由浅入深四个阶段）</h3>
+<table>
+<tr><th style="width:24%">阶段</th><th style="width:30%">书目</th><th>说明</th></tr>
+<tr><td rowspan="3"><b>阶段一 · 入门直觉</b><br>先让数据「说人话」，不碰公式</td><td>《统计数字会撒谎》<br>达莱尔·哈夫</td><td>半个多世纪常销不衰的防坑小书：不完整的图、有偏的样本、误导的平均数——本书附录B的「原产地」。</td></tr>
+<tr><td>《赤裸裸的统计学》<br>查尔斯·惠伦</td><td>零公式讲清均值回归、相关与因果、检验思想，读完再学本书第9–10章会非常顺。</td></tr>
+<tr><td>《女士品茶》<br>戴维·萨尔斯伯格</td><td>用「统计学的诸位先贤如何解决一个个问题」讲学科史，读起来像小说，把整门学科的人物与来龙去脉串起来。</td></tr>
+<tr><td rowspan="3"><b>阶段二 · 正经教材</b><br>系统打底，配习题吃透</td><td>《统计学的世界》<br>穆尔 & 诺茨</td><td>公认最好的<b>文科友好型统计教材</b>：几乎不含公式推导，专攻概念、图表与判断，与本书「先直觉后算术」的路线同源。</td></tr>
+<tr><td>《统计学习方法》之外的首选：<br>《概率论与数理统计》（浙大版）</td><td>国内最通用的标准教材，符号规范、推导完整，适合把本书展开的算术「接回」严格的数学体系，配第6–10章。</td></tr>
+<tr><td>OpenIntro Statistics<br>(Diez, Çetinkaya-Rundel, Barr) ✓</td><td>免费开源教材，理论与真实数据并重，每章配实验；与本书第9–11章编排相近，可做平行的英文对照教材。</td></tr>
+<tr><td rowspan="2"><b>阶段三 · 视野拓展</b><br>把统计用回真实世界</td><td>《赤裸裸的真相：大数据时代的数据分析》/《信号与噪声》<br>纳特·西尔弗</td><td>FiveThirtyEight 创办人写的「预测的艺术」：从天气、地震到选举，讲清<b>不确定性与过度自信</b>，呼应第9、14章。</td></tr>
+<tr><td>《黑天鹅》<br>纳西姆·塔勒布</td><td>正态分布之外的世界：极端事件、肥尾与「用平均思维应对非常规风险」的代价——读完会更敬畏「二项管次数，正态管天下」的边界。</td></tr>
+<tr><td rowspan="2"><b>阶段四 · 思想深度</b><br>统计推断的哲学与陷阱</td><td>《女士品茶》之后进阶：<br>《统计革命》/《改变世界的统计学家》<br>戴维·萨尔斯伯格</td><td>讲统计学如何用 100 年改变了科学：显著性的发明、贝叶斯与频率派之争，理解你所用工具的「思想出处」。</td></tr>
+<tr><td>《数据、模型与决策》/《驯服随机性》<br>（任选决策类进阶）</td><td>从推断走向决策：置信区间的商业用法、期望与风险、多重比较的代价，适合与本书第12–13章的「陷阱清单」连读。</td></tr>
+</table>
+<div class="tip"><span class="lb">读法</span>教材类（穆尔、浙大版）<b>必须做题</b>——遮住解答自己算；非教材类按兴趣穿插，不必按序。若只选三本：<b>《统计数字会撒谎》→《统计学的世界》→《信号与噪声》</b>，正好对应「防坑直觉 → 系统工具 → 真实预测」三级台阶。</div>
+
+<div class="foot">统计学 完整教程 · 全 14 章 + 5 附录 · 与《经济学教程》《市场营销学教程》同一套自学体系<br>学完的毕业考：拿到一份真实数据集（哪怕 30 行），独立完成「描述→画图→区间→检验」全流程并写出带误差范围的结论。</div>
+</main>
+</div>
+<button id="top">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起（默认收起）
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+// 自测模式：一键展开/收起全部解答
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心理学 完整教程（第1章–第17章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 手绘风核心图形 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+.ex details.sol,.sum details.sol{margin:10px 0 2px;padding-top:10px;border-top:1px dashed var(--line)}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">心理学 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：心理学怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 心理学导论</a></div>
+<a href="#c1s1">1.1 心理学是什么</a>
+<a href="#c1s2">1.2 历史：从哲学到科学</a>
+<a href="#c1s3">1.3 当代心理学的分支</a>
+<a href="#c1s4">1.4 研究方法与伦理</a>
+<div class="ch"><a href="#ch2">第二章 心理的生理基础</a></div>
+<a href="#c2s1">2.1 神经元：信息的传递者</a>
+<a href="#c2s2">2.2 神经系统：中枢与外周</a>
+<a href="#c2s3">2.3 大脑的分区与功能</a>
+<a href="#c2s4">2.4 内分泌系统与遗传</a>
+<div class="ch"><a href="#ch3">第三章 感觉</a></div>
+<a href="#c3s1">3.1 感觉的通用流程</a>
+<a href="#c3s2">3.2 视觉</a>
+<a href="#c3s3">3.3 听觉与平衡觉</a>
+<a href="#c3s4">3.4 味觉、嗅觉与皮肤觉</a>
+<a href="#c3s5">3.5 感觉适应与联觉</a>
+<div class="ch"><a href="#ch4">第四章 知觉</a></div>
+<a href="#c4s1">4.1 知觉的组织原则</a>
+<a href="#c4s2">4.2 深度知觉与线索</a>
+<a href="#c4s3">4.3 物体恒常性</a>
+<a href="#c4s4">4.4 自上而下知觉与知觉定势</a>
+<a href="#c4s5">4.5 注意</a>
+<div class="ch"><a href="#ch5">第五章 意识</a></div>
+<a href="#c5s1">5.1 意识的层次与状态</a>
+<a href="#c5s2">5.2 睡眠与梦</a>
+<a href="#c5s3">5.3 催眠</a>
+<a href="#c5s4">5.4 冥想与意识改变</a>
+<div class="ch"><a href="#ch6">第六章 学习</a></div>
+<a href="#c6s1">6.1 经典条件作用</a>
+<a href="#c6s2">6.2 操作条件作用</a>
+<a href="#c6s3">6.3 观察学习</a>
+<a href="#c6s4">6.4 认知学习</a>
+<div class="ch"><a href="#ch7">第七章 记忆</a></div>
+<a href="#c7s1">7.1 记忆的三大加工</a>
+<a href="#c7s2">7.2 记忆系统</a>
+<a href="#c7s3">7.3 遗忘：原因与机制</a>
+<a href="#c7s4">7.4 记忆的增强与重构</a>
+<div class="ch"><a href="#ch8">第八章 思维与语言</a></div>
+<a href="#c8s1">8.1 概念与表象</a>
+<a href="#c8s2">8.2 问题解决</a>
+<a href="#c8s3">8.3 决策与判断偏差</a>
+<a href="#c8s4">8.4 语言的结构与获得</a>
+<a href="#c8s5">8.5 语言与思维</a>
+<div class="ch"><a href="#ch9">第九章 智力</a></div>
+<a href="#c9s1">9.1 智力的定义与测量</a>
+<a href="#c9s2">9.2 智力的理论</a>
+<a href="#c9s3">9.3 影响智力的因素</a>
+<div class="ch"><a href="#ch10">第十章 人格</a></div>
+<a href="#c10s1">10.1 人格的概念与测量</a>
+<a href="#c10s2">10.2 精神分析理论</a>
+<a href="#c10s3">10.3 特质理论</a>
+<a href="#c10s4">10.4 人本主义与社会认知</a>
+<div class="ch"><a href="#ch11">第十一章 情绪</a></div>
+<a href="#c11s1">11.1 情绪的成分</a>
+<a href="#c11s2">11.2 情绪的经典理论</a>
+<a href="#c11s3">11.3 基本情绪与面部表情</a>
+<a href="#c11s4">11.4 情绪与压力</a>
+<div class="ch"><a href="#ch12">第十二章 动机</a></div>
+<a href="#c12s1">12.1 动机的类型与理论</a>
+<a href="#c12s2">12.2 饥饿与口渴</a>
+<a href="#c12s3">12.3 性动机与成就动机</a>
+<a href="#c12s4">12.4 生物节律</a>
+<div class="ch"><a href="#ch13">第十三章 毕生发展</a></div>
+<a href="#c13s1">13.1 发展的基本议题</a>
+<a href="#c13s2">13.2 道德发展</a>
+<a href="#c13s3">13.3 认知发展：皮亚杰</a>
+<a href="#c13s4">13.4 社会性情感发展</a>
+<a href="#c13s5">13.5 成年与衰老</a>
+<div class="ch"><a href="#ch14">第十四章 社会心理</a></div>
+<a href="#c14s1">14.1 社会认知与归因</a>
+<a href="#c14s2">14.2 态度与态度改变</a>
+<a href="#c14s3">14.3 群体影响</a>
+<a href="#c14s4">14.4 攻击与亲社会行为</a>
+<div class="ch"><a href="#ch15">第十五章 心理健康与治疗</a></div>
+<a href="#c15s1">15.1 如何界定心理障碍</a>
+<a href="#c15s2">15.2 焦虑与心境障碍</a>
+<a href="#c15s3">15.3 人格障碍与精神分裂症</a>
+<a href="#c15s4">15.4 心理治疗的流派</a>
+<div class="ch"><a href="#ch16">第十六章 消费心理学与跨境电商实战</a></div>
+<a href="#c16s1">16.1 决策漏斗与六大触发器</a>
+<a href="#c16s2">16.2 定价心理学：锚定、诱饵与痛感</a>
+<a href="#c16s3">16.3 亚马逊：Listing、评论与信任栈</a>
+<a href="#c16s4">16.4 DTC 独立站：落地页到复购</a>
+<a href="#c16s5">16.5 其它分支速查与伦理边界</a>
+<div class="ch"><a href="#ch17">第十七章 应用分支地图</a></div>
+<div class="ch"><a href="#appendix">附录　学习资源、灵感网站与书单</a></div>
+<a href="#c17s1">17.1 教育与学习科学</a>
+<a href="#c17s2">17.2 积极心理学</a>
+<a href="#c17s3">17.3 健康心理学与应激</a>
+<a href="#c17s4">17.4 工效学与人因</a>
+<a href="#c17s5">17.5 法证心理学</a>
+<a href="#c17s6">17.6 网络与 AI 心理学</a>
+<div class="ch"><a href="#appA">附录A 大白话手册</a></div>
+<a href="#appA1">A.1 每章一句话本质</a>
+<a href="#appA2">A.2 生活中的心理学</a>
+<div class="ch"><a href="#appB">附录B 防坑指南与口诀</a></div>
+<a href="#appB1">B.1 常见误区 TOP 12</a>
+<a href="#appB2">B.2 记忆口诀总表</a>
+<div class="ch"><a href="#appC">附录C 核心实验与人物速查</a></div>
+<div class="ch"><a href="#appD">附录D 术语中英对照表</a></div>
+<div class="ch"><a href="#appE">附录E 经典争议案例集</a></div>
+</div>
+</nav>
+<main>
+<header class="banner">
+<h1>心理学 完整教程</h1>
+<p class="sub">从「心理学是什么」到「消费心理学实战」再到「应用分支地图与争议案例」，共 17 章 + 知识地图 + 5 个附录，零基础循序渐进的 0→1 自学教材</p>
+<p class="use"><b>如何使用本教程：</b>每章按「直觉引入 → 大白话 → 定义 → 原理/理论 → 例题与经典实验（含完整分析步骤）→ 本章要点」组织。颜色约定：<b>蓝色</b>=定义，<b>紫色</b>=原理/理论，<b>绿色</b>=例题/实验分析，<b>黄色</b>=易错提醒/大白话，<b>红色</b>=章节总结。每类框都有固定图标：<span style="white-space:nowrap">📘定义 · 🏛原理 · 🧪例题 · 👉大白话 · 🎯要点</span>，扫一眼图标就知道这块要不要精读。心理学不靠死算，靠<b>「概念辨析 + 经典实验 + 生活套用」</b>三件套，全书例题都是这种结构。</p>
+<div style="margin-top:10px"><button class="qbtn" id="btnOpen">🔓 展开全部解答</button><button class="qbtn" id="btnClose">🙈 收起全部解答（自测模式）</button><span style="font-size:12.5px;opacity:.85;margin-left:6px">自测时点开前先自己写答案</span></div>
+</header>
+
+<div class="tip" style="margin-top:14px"><span class="lb">三步学习法（照做就能学会）</span><b>第 1 步 · 只看黄色</b>：每章开头读「大白话」框，用生活例子把直觉建立起来，不懂术语也能看懂。<b>第 2 步 · 蓝紫配对</b>：读📘定义问「它到底在定义什么」，读🏛原理问「为什么这个理论这样解释」——书里都给了经典实验证据，跟着问下去即可。<b>第 3 步 · 绿框动手</b>：例题先遮住「🔓 解」自己写分析，再逐行对照；卡住就回第 1 步重读大白话。<b>节奏</b>：一次学一节，学完一节看一眼🎯要点自测；心理学概念密集，卡壳超过 10 分钟就先标记跳过，读完下一节常会豁然开朗。</div>
+
+<h2 class="chapter" id="map" style="margin-top:34px">知识地图：心理学怎么串起来<small>先学什么、谁和谁关联、为什么这样安排、学完之后通向哪里——建议先读这一节再开始正文</small></h2>
+
+<h3 style="border:0;padding:0">① 全课程主线：一条「刺激 → 加工 → 行为」的线</h3>
+<p>15 章看起来话题分散，其实是 <b>一条主线 + 三个板块</b>，全部长在心理学最基础的公式上：<b>刺激（输入）→ 心理加工（黑箱）→ 行为与体验（输出）</b>：</p>
+<ul>
+<li><b>主线：心理是怎么发生的（第1–5章，「硬件+输入层」）</b>——先搞清楚心理学作为一门科学长什么样、用什么方法（第1章）；再钻进大脑这个「硬件」看神经元的电信号（第2章）；然后看外界信息如何变成感觉（第3章）并被组织成有意义的知觉（第4章）；最后看这套加工何时被「调暗」——睡眠、催眠等意识状态（第5章）。</li>
+<li><b>板块一：核心心理过程（第6–9章，「软件层」）</b>——信息进来后如何被利用：学习把经验固化（第6章），记忆把信息存取（第7章），思维语言把存下的东西组织运用（第8章），智力衡量这种运用能力的上限（第9章）。这是全书最核心、考点最密集的部分。</li>
+<li><b>板块二：动机人格与情绪（第10–12章，「驱动层」）</b>——同样的刺激为什么不同人反应不同？人格决定「稳定的你」（第10章），情绪给行为加上「温度计」（第11章），动机提供「发动机」（第12章）。三者互为因果，是理解人类行为的钥匙。</li>
+<li><b>板块三：走向他人、走向一生、走向异常（第13–15章，「应用层」）</b>——把前面的工具用在三种尺度上：一个人从小到大怎么变（第13章毕生发展）、人与人之间如何相互影响（第14章社会心理）、心理功能失守时什么是障碍、怎么治（第15章）。</li>
+</ul>
+
+<h3 style="border:0;padding:0">② 关键概念是怎么被后面反复需要的</h3>
+<table>
+<tr><th>概念</th><th>首次出现</th><th>在后面哪里被反复用到</th></tr>
+<tr><td>条件作用（经典/操作）</td><td>第6章</td><td>第14章恐惧传播与广告说服、第15章系统脱敏疗法的原理</td></tr>
+<tr><td>强化物与强化程序</td><td>第6章</td><td>第12章成就动机、第15章行为治疗的代币制</td></tr>
+<tr><td>记忆编码/提取</td><td>第7章</td><td>第14章虚假证词与目击者错误、第15章记忆重建疗法</td></tr>
+<tr><td>认知偏差（启发式/框架）</td><td>第8章</td><td>第14章归因偏差与社会判断、第15章认知行为治疗的靶子</td></tr>
+<tr><td>自我概念与人格特质</td><td>第10章</td><td>第11章情绪体验的个体差异、第13章自我同一性、第14章人际吸引</td></tr>
+<tr><td>情绪的认知评价</td><td>第11章</td><td>第12章动机的情绪面孔、第15章情绪调节与障碍治疗</td></tr>
+<tr><td>依恋模式</td><td>第13章</td><td>第14章亲密关系、第15章人格障碍的早期根源</td></tr>
+<tr><td>社会促进/从众/服从</td><td>第14章</td><td>第15章理解「正常人在情境中作恶」——米尔格拉姆实验是全书最重要的实验之一</td></tr>
+</table>
+
+<h3 style="border:0;padding:0">③ 学完之后通向哪里</h3>
+<p>① 想继续深入：<b>实验心理学、认知神经科学、发展心理学、社会心理学</b>等方向课，本书每章的「前置与关联」框都标了出口；② 想应用：营销说服（第6、14章）、教育与学习（第6–9、13章）、管理激励（第10、12、14章）、健康行为（第11、12、15章）都能直接套；③ 想自查：附录B的误区表先扫一遍，你会发现很多「常识」其实站不住脚。<b>全书建议 3–4 周读完</b>：每天 1 章 + 重做当日例题，周末用附录A做回顾。</p>
+
+<h2 class="chapter" id="ch1">第一章　心理学导论：什么是心理学<small>全课程的「地图」：搞清楚心理学不是读心术，而是一门研究行为与心理过程的实证科学</small></h2>
+<p>很多人对心理学的全部认知是「读心术」「算命」「MBTI」——本章的任务就是把这些印象拆掉，重建一幅准确的地图：<b>心理学研究什么、怎么研究、研究出了哪些流派、今天分成哪些分支</b>。此后 14 章的每一个结论，都是「用这一章讲的方法做出来的」——方法含糊，后面所有实验你都会觉得「这也能叫证据？」。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：零门槛，这是全课程起点。<b>为什么排第一</b>：第6–14章每个「经典实验」框里出现的独立变量、被试、双盲、相关与因果，全部来自本章 1.4 节；第15章区分「心理问题」与「心理障碍」也依赖本章的科学态度。<b>支撑后续</b>：研究方法 → 全书所有实验；流派史 → 第10章精神分析、第6章行为主义、第8章认知语言学的来龙去脉。</div>
+<div class="tip"><span class="lb">大白话</span><b>心理学 = 用科学方法研究「人为什么会这样想、这样做」的学问。</b>它不是算命（不预测你个人命运），不是读心（不靠直觉猜你在想什么），而是像物理学家一样：提假设 → 做实验 → 看数据 → 下结论。记住三件事：① 心理学研究<b>行为 + 心理过程</b>两样东西；② 它的核心方法是<b>实验</b>，实验的灵魂是<b>控制变量</b>；③ 相关不等于因果——这是全书反复出现的「防坑第一式」。</div>
+
+<section id="c1s1">
+<h3>1.1　心理学是什么</h3>
+<div class="def"><span class="lb">定义</span><b>心理学（Psychology）</b>：研究<b>行为（behavior）</b>与<b>心理过程（mental processes）</b>的科学。行为 = 可观察的动作（说话、点击、逃跑）；心理过程 = 看不见的内部活动（感觉、知觉、记忆、思维、情绪、动机）。</div>
+<div class="thm"><span class="lb">原理</span><b>可证伪性（falsifiability）</b>：一个主张只有「原则上可能被证据推翻」才配叫科学。占星术、相面术的预测模糊到永远无法被推翻（「说你最近压力大，你肯定觉得准」），所以是<b>不可证伪</b>的，不属于科学。心理学的结论都必须能被新数据否定，这是它与「江湖心理学」的分水岭。</div>
+<div class="def"><span class="lb">定义</span><b>心理学的两大传统</b>：① <b>行为主义传统</b>只研究可观察行为，认为「黑箱」不可知（第6章 Skinner）；② <b>认知传统</b>主张用科学方法研究内部心理过程（第8章起）。今天的心理学是两者的合流：行为是证据，心理过程是要解释的对象。</div>
+<div class="ex"><span class="lb">例1</span>判断下列研究问题是否属于心理学，并说明理由：①「咖啡因摄入是否缩短反应时间」②「某公司下季度销量是否增长」③「童年依恋类型是否预测成年恋爱满意度」④「星座如何影响性格」。<details class="sol"><summary>解</summary>
+① <b>是</b>：研究行为（反应时间）及其心理机制，且可实验、可证伪。<br>
+② <b>否</b>：这是商业/经济学问题（除非研究的是购买决策心理）。<br>
+③ <b>是</b>：研究长期发展的心理过程，可用追踪研究检验。<br>
+④ <b>否</b>：星座与性格的预测不可证伪（见可证伪性），属伪科学。关键判别标准不是「话题是否关于人」，而是<b>方法是否可检验、结论是否可被数据推翻</b>。</details></div>
+</section>
+
+<section id="c1s2">
+<h3>1.2　历史：从哲学到科学</h3>
+<p>心理学的想法源自哲学（柏拉图、亚里士多德都讨论过灵魂与记忆），但作为<b>科学</b>只有 150 多年。1879 年，冯特（W. Wundt）在德国莱比锡建立第一个心理学实验室，被公认为<b>心理学诞生之年</b>。此后几代人在「用什么方法、研究什么」上吵出了主要流派：</p>
+<table>
+<tr><th>流派</th><th>代表人物</th><th>核心主张</th><th>研究手段</th><th>一句话评价</th></tr>
+<tr><td><b>构造主义</b></td><td>冯特、铁钦纳</td><td>心理由基本元素组成，心理学要找出这些「心理原子」</td><td>内省（introspection）</td><td>开创性但方法不可靠——不同人内省结果对不上</td></tr>
+<tr><td><b>机能主义</b></td><td>詹姆斯、杜威</td><td>不问心理由什么组成，问心理<b>有什么用</b>（适应环境）</td><td>内省 + 功能分析</td><td>把视野从实验室拉到生活，影响教育、工业心理</td></tr>
+<tr><td><b>精神分析</b></td><td>弗洛伊德</td><td>行为受<b>潜意识</b>冲突驱动，童年经验塑造人格</td><td>临床个案、自由联想</td><td>概念极其有洞察力（见第10章），但多数主张难以检验</td></tr>
+<tr><td><b>行为主义</b></td><td>华生、斯金纳</td><td>只研究<b>可观察行为</b>；行为=刺激的反应，一切行为可被条件作用解释</td><td>动物实验（巴甫洛夫狗、斯金纳箱）</td><td>方法论最严格，是第6章的主体；缺点是彻底否定内部过程</td></tr>
+<tr><td><b>格式塔</b></td><td>韦特海默、苛勒</td><td>「整体大于部分之和」，知觉与思维有<b>顿悟</b>结构</td><td>知觉实验</td><td>第4章组织原则、第8章顿悟思维的源头</td></tr>
+<tr><td><b>认知革命</b></td><td>米勒、西蒙、乔姆斯基</td><td>1950s 起重新接纳<b>内部心理过程</b>，把人脑比作信息处理器</td><td>实验 + 计算模型</td><td>今天的心理学主流框架（第7–9章都属认知系）</td></tr>
+<tr><td><b>人本主义</b></td><td>马斯洛、罗杰斯</td><td>强调<b>自我实现</b>、自由与主观体验，反对把人像动物</td><td>临床 + 质性研究</td><td>第10章人本主义人格观；贡献了「以人为本」的治疗取向</td></tr>
+<tr><td><b>神经科学视角</b></td><td>当代跨学科</td><td>心理过程 = <b>大脑神经活动</b>，用脑成像等技术直接观察</td><td>fMRI、EEG、单细胞记录</td><td>第2章的延伸，正成为解释心理现象的第一语言</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>多视角互补</b>：同一现象常有多套解释，且<b>通常都对一半</b>。例：失眠——生物视角（昼夜节律紊乱）、认知视角（「明天还有会」的焦虑思维）、行为视角（睡前刷手机形成条件）、进化视角（警觉性提高的适应遗留）。成熟的心理学会同时给出多视角解释，这正是第15章「生物-心理-社会模型」的雏形。</div>
+<div class="ex"><span class="lb">例2</span>「人只是被童年创伤驱动的机器，意识里的想法都是假象」——这段话最接近哪个流派？它的科学弱点是什么？<details class="sol"><summary>解</summary>
+最接近<b>弗洛伊德式精神分析</b>（潜意识决定论）+ 一点行为主义色彩（人被环境「驱动」）。科学弱点：① 「潜意识冲突」难以操作化测量，主张<b>不可证伪</b>（否认的人会被解释为「防御机制在起作用」——永远无法被推翻）；② 临床个案无对照组，无法排除其他解释。注意区分：精神分析的<b>概念</b>（如防御机制、口期固着）在人格与治疗领域影响巨大，但其<b>实证基础</b>是薄弱的——考试常考这种「贡献大但证据弱」的辨析。</details></div>
+</section>
+
+<section id="c1s3">
+<h3>1.3　当代心理学的分支</h3>
+<div class="def"><span class="lb">定义</span><b>心理学的主要分支</b>（按研究对象划分）：</div>
+<table>
+<tr><th>分支</th><th>研究什么</th><th>对应本书章节</th></tr>
+<tr><td>实验心理学 / 认知心理学</td><td>知觉、注意、记忆、思维等基本过程</td><td>第3–9章</td></tr>
+<tr><td>发展心理学</td><td>从胎儿到死亡的心理发展规律</td><td>第13章</td></tr>
+<tr><td>社会心理学</td><td>个体在他人存在下的思想、情感与行为</td><td>第14章</td></tr>
+<tr><td>人格心理学</td><td>个体间稳定的行为与思维差异</td><td>第10章</td></tr>
+<tr><td>临床与健康心理学</td><td>心理障碍的诊断、治疗与心理健康</td><td>第15章、第11章</td></tr>
+<tr><td>生物心理学 / 神经科学</td><td>行为的生物学基础</td><td>第2章</td></tr>
+<tr><td>工业与组织心理学</td><td>工作中的招聘、绩效、领导力、动机</td><td>第12、14章的应用</td></tr>
+<tr><td>教育心理学</td><td>教与学的规律</td><td>第6–9章的应用</td></tr>
+</table>
+<p>分支之间<b>没有壁垒</b>：一个研究「为什么人们相信谣言」的课题，会同时用到社会心理（群体影响）、认知（启发式判断）与进化（威胁警觉）的工具。</p>
+</section>
+
+<section id="c1s4">
+<h3>1.4　研究方法与伦理</h3>
+<div class="def"><span class="lb">定义</span><b>三种描述性方法</b>：① <b>个案法</b>——深入研究一个人（如脑损伤患者 H.M. 揭示了记忆系统分离，见第7章）；② <b>相关研究</b>——测两个变量的共同变化，算<b>相关系数 r</b>（-1 到 +1，0=无线性相关）；③ <b>自然观察/调查</b>——在自然情境观察或发问卷（自我报告，注意<b>社会期望偏差</b>：人倾向于答得让自己好看）。</div>
+<div class="def"><span class="lb">定义</span><b>实验法</b>：操纵<b>自变量（IV）</b>，观察<b>因变量（DV）</b>，控制<b>额外变量</b>，从而推断<b>因果</b>。实验的三大技术保障：<b>随机分配</b>（把被试随机分进实验组/对照组，让两组除 IV 外尽可能一样）、<b>控制组</b>（不接受处理的参照组）、<b>双盲</b>（被试和施测者都不知道谁在实验组，防安慰剂效应与观察者偏差）。</div>
+<div class="thm"><span class="lb">原理</span><b>相关≠因果（全书防坑第一式）</b>：X 与 Y 相关只有三种可能：① X 导致 Y；② Y 导致 X；③ 第三变量 Z 同时导致 X 和 Y。例：「冰淇淋销量与溺水人数正相关」——因果方向是③，共同原因是夏天天气热。看到新闻说「研究发现 X 与 Y 相关」，先问：<b>这是实验还是相关？有没有第三变量？</b></div>
+<div class="ex"><span class="lb">例3</span>某研究者想检验「背景音乐是否提高记忆成绩」。请设计实验：写出 IV、DV、控制变量、随机化方式，并说明如何避免「志愿者效应」。<details class="sol"><summary>解</summary>
+<b>IV</b>：背景音乐的有无（两个水平：有/无）——注意 IV 要「操纵」，即研究者主动安排，不是让被试自己选。<br>
+<b>DV</b>：记忆测试得分（必须可测量、可量化）。<br>
+<b>控制变量</b>：音乐类型/音量（若保留音乐组则两组同曲同音量）、测试材料、时间、被试的基线成绩（可先测一次）、环境噪音等。<br>
+<b>随机分配</b>：用随机数表把被试分入两组，保证两组平均能力无系统差异。<br>
+<b>志愿者效应</b>：自愿参加者往往更外向/更爱尝试，会污染结果——解决办法是<b>从大样本中随机抽样</b>而非招募志愿者，或对参与动机做测量控制。<br>
+<b>加分点</b>：若担心「知道有音乐」本身影响表现，可让对照组听「无声录音」并告诉两组都在测试「声音对记忆的影响」（双盲思想）。</details></div>
+<div class="tip"><span class="lb">伦理五原则</span>心理学研究必须遵守：① <b>知情同意</b>（被试了解研究性质并自愿）；② <b>无害</b>（身心风险最小化）；③ <b>隐私保密</b>；④ <b>事后告知</b>（有欺骗时实验后解释真相并消除影响——著名的米尔格拉姆实验见第14章，事后做了充分 debrief）；⑤ <b>动物保护</b>。考辨析题时，「用欺骗但事后 debrief」通常<b>不违反</b>伦理，关键看是否必要、是否消除影响。</div>
+<div class="sum"><span class="lb">本章要点</span>① 心理学 = 用科学方法研究行为与心理过程；② 1879 冯特实验室 = 诞生标志，主要流派各有「贡献+弱点」，多视角互补；③ 分支按研究对象划分且互相渗透；④ 三大描述方法 + 实验法；⑤ 实验的灵魂：操纵 IV、随机分配、控制组；⑥ <b>相关≠因果</b>，第三变量是头号陷阱；⑦ 伦理：知情同意、无害、保密、事后告知。</div>
+</section>
+
+<h2 class="chapter" id="ch2">第二章　心理的生理基础<small>「硬件」说明书：所有心理活动最终都发生在这台 1.4 公斤的器官里</small></h2>
+<p>这一章钻进大脑。它回答一个问题：<b>想法、情绪、记忆——这些「软」东西，凭什么能发生在「硬」的脑组织里？</b>答案分四层：神经元怎么传信号（2.1）→ 神经系统的总体布线（2.2）→ 大脑各分区各管什么（2.3）→ 激素与基因怎么参与（2.4）。本章是全书「解释的根基」：后面讲记忆为什么分系统（第7章）、情绪为什么和身体有关（第11章）、精神障碍为什么用药治（第15章），都要回到这里的神经递质和脑区。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1章（知道心理学是实证科学）。<b>为什么排第二</b>：从第3章感觉开始，每一个「体验」背后都要问「哪个脑区、哪种递质在工作」。<b>支撑后续</b>：神经元/突触 → 第6章学习的神经基础、第15章药物作用原理；脑区损伤案例 → 第7章记忆双系统、第8章语言中枢；HPA 轴 → 第11章压力。</div>
+<div class="tip"><span class="lb">大白话</span><b>大脑 = 一台靠电信号+化学信使运转的超级计算机</b>，约 860 亿个神经元，每个平均连 7000 个同伴。神经元像「单线电缆」：信号只能从胞体流向轴突末梢，一个接一个传递；电缆之间靠「化学信使」（神经递质）跨沟传送，这就像快递跨河。精神类药物、毒品、咖啡因全都在「篡改快递内容」。记住两个核心词：<b>动作电位</b>（电线里的电流，全或无）和<b>神经递质</b>（河上的快递）。</div>
+
+<section id="c2s1">
+<h3>2.1　神经元：信息的传递者</h3>
+<div class="def"><span class="lb">定义</span><b>神经元（neuron）</b>：神经系统的基本细胞，由<b>树突</b>（接收信号，像天线）、<b>胞体</b>（加工厂）、<b>轴突</b>（输出线，常外包<b>髓鞘</b>——绝缘层，提速 50 倍）、<b>轴突末梢</b>（释放递质的终端）组成。<b>突触（synapse）</b>：两个神经元之间的间隙（约 20–40 纳米），信号在此从电信号转为化学信号再转回电信号。</div>
+<div class="def"><span class="lb">定义</span><b>动作电位（action potential）</b>：沿轴突传播的短暂电信号，遵循<b>全或无定律</b>——刺激达到阈值就发出标准强度的一发，达不到就没有；信号强弱不靠「电压高低」，而靠<b>发放频率</b>和<b>参与的神经元数量</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>递质决定「方向」</b>：神经递质分两类作用——<b>兴奋性</b>（让下一个神经元更容易发放）和<b>抑制性</b>（让它更难发放）。关键脑递质速记：<b>乙酰胆碱</b>（肌肉收缩、注意与记忆）、<b>多巴胺</b>（奖赏、动机、运动控制——帕金森病=缺失）、<b>5-羟色胺/血清素</b>（情绪、睡眠、食欲——抑郁与 SSRI 靶点）、<b>GABA</b>（主要的抑制性递质，抗焦虑药靶点）、<b>谷氨酸</b>（主要的兴奋性递质）、<b>内啡肽</b>（内源性镇痛，「跑者高潮」）。</div>
+<div class="ex"><span class="lb">例1（经典脑损伤/药物情境）</span>① 帕金森病患者手部不自主震颤，补充哪种递质有效？② 抗抑郁药 SSRI 阻断哪种递质的「回收」，从而让它留得更久？③ 苯二氮䓬类抗焦虑药增强哪种递质的作用？<details class="sol"><summary>解</summary>
+① <b>多巴胺</b>。基底神经节中多巴胺能神经元死亡 → 运动控制回路失衡 → 震颤、僵硬、运动迟缓（补充左旋多巴可部分恢复）。<br>
+② <b>5-羟色胺（血清素）</b>。SSRI（选择性 5-HT 再摄取抑制剂）挡住回收泵，突触间隙血清素浓度升高 → 情绪调节改善，起效约需 2–4 周。<br>
+③ <b>GABA</b>。增强这个「刹车递质」的作用 → 全脑兴奋度下降 → 镇静抗焦虑（也解释了为什么它有成瘾和嗜睡副作用）。<br>
+<b>通用解题框架</b>：症状/药物 → 找到对应递质 → 说清「多了还是少了、在哪被改变」。</details></div>
+<div class="fig">
+<svg viewBox="0 0 560 240" role="img" aria-label="神经元与突触">
+  <circle cx="90" cy="120" r="34" fill="none" stroke="#2e86c1" stroke-width="2.4"/>
+  <text class="sub2" x="76" y="124">胞体</text>
+  <line class="ax" x1="56" y1="100" x2="20" y2="60"/>
+  <line class="ax" x1="52" y1="112" x2="12" y2="92"/>
+  <line class="ax" x1="52" y1="132" x2="12" y2="150"/>
+  <line class="ax" x1="58" y1="142" x2="26" y2="186"/>
+  <text class="sub2" x="8" y="44">树突（接收）</text>
+  <rect x="124" y="112" width="230" height="16" fill="none" stroke="#2e86c1" stroke-width="2.2"/>
+  <rect x="150" y="108" width="26" height="24" fill="#dbe8f5"/>
+  <rect x="210" y="108" width="26" height="24" fill="#dbe8f5"/>
+  <rect x="270" y="108" width="26" height="24" fill="#dbe8f5"/>
+  <text class="sub2" x="190" y="96">髓鞘（绝缘提速）</text>
+  <text class="sub2" x="150" y="152">轴突（输出）</text>
+  <path d="M354 108 q14 0 18 12 q4 -12 18 -12" fill="none" stroke="#7d5ba6" stroke-width="2.2"/>
+  <circle cx="372" cy="118" r="3" fill="#7d5ba6"/>
+  <circle cx="382" cy="112" r="3" fill="#7d5ba6"/>
+  <circle cx="392" cy="120" r="3" fill="#7d5ba6"/>
+  <text class="sub2" x="352" y="146">轴突末梢：释放神经递质</text>
+  <line class="ax" x1="420" y1="90" x2="420" y2="152" stroke-dasharray="4 4"/>
+  <path d="M426 120 q10 -26 34 -26" fill="none" stroke="#2e9e5b" stroke-width="2.2"/>
+  <path d="M426 120 q10 26 34 26" fill="none" stroke="#2e9e5b" stroke-width="2.2"/>
+  <text class="sub2" x="440" y="112">下一神经元</text>
+  <text class="lbl" x="404" y="80">突触间隙</text>
+  <text class="sub2" x="500" y="124">→</text>
+  <text class="sub2" x="20" y="222">电 → 化学 → 电；递质被回收或分解，信号才「停」</text>
+</svg>
+<p class="cap"><b>图 2-1　神经元与突触传递</b>：髓鞘分段包裹轴突，信号「跳站」式传导；突触处递质跨间隙结合受体。</p>
+</div>
+</section>
+
+<section id="c2s2">
+<h3>2.2　神经系统：中枢与外周</h3>
+<div class="def"><span class="lb">定义</span><b>中枢神经系统（CNS）</b> = 脑 + 脊髓（「总司令部」，整合信息）；<b>外周神经系统（PNS）</b> = 脊髓以外的全部神经（「电缆」，连接司令部与四肢百骸）。PNS 又分：① <b>躯体神经系统</b>——控制随意肌（你能主动动的）；② <b>自主神经系统（ANS）</b>——控制内脏与腺体（你动不了的），ANS 再分两支：<b>交感神经</b>（「战斗或逃跑」：心跳加速、瞳孔放大、出汗、血糖升高，动员能量应对威胁）与<b>副交感神经</b>（「休息与消化」：心跳放缓、促进消化，日常节能状态）。</div>
+<div class="thm"><span class="lb">原理</span><b>交感/副交感是拮抗配对</b>：同一器官上两支神经作用相反，身体在「油门（交感）与刹车（副交感）」之间动态平衡。应激状态下交感占上风；长期高压 = 油门常踩不松 = 高血压、免疫下降（第11章压力与健康的基础）。注意常见误读：<b>交感神经不只「紧张时才工作」</b>——走路、进食、说话都同时有交感和副交感参与，它们是持续的动态平衡，不是非此即彼的开关。</div>
+<div class="ex"><span class="lb">例2</span>描述你上台演讲前 10 分钟身体的变化，并指出哪些属于自主神经系统的哪一支，哪些受躯体神经控制。<details class="sol"><summary>解</summary>
+<b>交感神经激活</b>（不可自主控制）：心跳加快、血压升高、手心出汗、瞳孔放大、口干、胃肠蠕动减慢（可能「心里一紧」）、肾上腺释放肾上腺素。<br>
+<b>躯体神经系统</b>（可主动控制）：握紧话筒、深呼吸（主动加深）、吞咽。<br>
+<b>副交感表现</b>：一般被压制，但「紧张到想上厕所」是交感抑制了部分副交感主导的消化/膀胱功能后的失衡结果。<br>
+<b>辨析点</b>：题目陷阱常把「出汗」说成躯体神经（✗，汗腺属自主神经），把「深呼吸」说成交感神经（✗，呼吸运动本身由躯体/脑干控制，可主动调节）。</details></div>
+</section>
+
+<section id="c2s3">
+<h3>2.3　大脑的分区与功能</h3>
+<div class="def"><span class="lb">定义</span><b>脑干</b>：最古老的部分，负责生命维持（呼吸、心跳、睡眠觉醒）——中脑还参与注意与运动。<b>小脑</b>：协调精细运动与平衡（酒醉走路画龙、钢琴家手抖多与此有关）。<b>间脑</b>：含<b>丘脑</b>（感觉中继站，除嗅觉外所有感觉先过这里）和<b>下丘脑</b>（「身体的 thermostat」：调节饥渴、体温、内分泌、情绪反应，并指挥自主神经与垂体）。</div>
+<div class="def"><span class="lb">定义</span><b>边缘系统</b>：脑干上方一圈与<b>情绪、动机、记忆</b>相关的结构：<b>杏仁核</b>（恐惧与警觉的「警报器」，秒级识别威胁）、<b>海马体</b>（把短期记忆巩固为长期记忆——双侧损伤后无法形成新记忆，见第7章）、<b>扣带皮层</b>（注意力与情绪调节）。</div>
+<div class="def"><span class="lb">定义</span><b>大脑皮层</b>：最外层褶皱薄层（约 2–4 mm），高级功能的所在。四大叶：<b>额叶</b>（计划、决策、抑制冲动、语言产生——布洛卡区）、<b>顶叶</b>（躯体感觉整合、空间）、<b>枕叶</b>（视觉）、<b>颞叶</b>（听觉、语言理解——韦尼克区、面孔识别）。左右半球经<b>胼胝体</b>连接，功能<b>侧化</b>：语言多在左半球，空间/音乐多在右半球（但约 70% 右利手者语言优势半球在左，左利手者差异更大）。</div>
+<div class="thm"><span class="lb">原理</span><b>大脑可塑性（neuroplasticity）</b>：大脑并非「成年即定型」——学习、训练、损伤后（胼胝体切开或一侧损伤后，功能可部分转移到另一半），神经连接的数量与强度都会改变。证据：伦敦出租车司机海马体更大（空间记忆训练）；中风后康复训练可重建回路；成年小鼠也能长出新神经元（海马体）。这是「学习改变大脑」的硬件依据，也是第6–7章学习记忆的生理学出口。</div>
+<div class="thm"><span class="lb">原理</span><b>用「损伤证据」推断功能的方法论</b>：脑科学认识功能的主要途径是<b>病灶法</b>——某脑区损伤后出现特定缺陷 → 推断该区功能。三个必考案例：① <b>H.M.</b>（双侧海马损伤 → 无法形成新的陈述性记忆，但程序性记忆完好）→ 证明记忆系统分离（第7章）；② <b>布洛卡</b>（左额叶损伤 → 能听懂但说不出完整句子，「电报式语言」）；③ <b>韦尼克</b>（左颞叶损伤 → 能说流利句子但内容无意义，听不懂自己说的话）。②③合称「失语症双雄」，一个产出受损、一个理解受损。</div>
+<div class="ex"><span class="lb">例3</span>患者 P 损伤后：能听懂对话，但说话极其缓慢、费力，只能蹦词（「我……想……吃饭」）。患者 Q 损伤后：说话流利、语法完整，但内容混乱（「自行车的翅膀飞进厨房」），且听不懂指令。分别判断损伤部位与症状名称，并说明 H.M. 的案例证明了什么。<details class="sol"><summary>解</summary>
+<b>患者 P</b>：左额叶<b>布洛卡区</b>损伤 → <b>表达性/运动性失语症</b>（Broca's aphasia）——理解保留、产出受损。<br>
+<b>患者 Q</b>：左颞叶<b>韦尼克区</b>损伤 → <b>感受性/感觉性失语症</b>（Wernicke's aphasia）——产出流利但空洞、理解受损（「语义杂拌」word salad 是其典型表现）。<br>
+<b>H.M.</b>（Henry Molaison）：为治癫痫切除双侧海马 → 术后无法记住新近事件（陈述性记忆），但<b>搭木块塔的手艺进步</b>（程序性记忆）→ 证明<b>陈述性记忆与程序性记忆由不同系统支撑</b>，海马负责前者而不负责后者（第7章核心结论的源头）。<br>
+<b>解题口诀</b>：「听懂说不出 → 布洛卡（额）」；「说得多听不进 → 韦尼克（颞）」。</details></div>
+<div class="fig">
+<svg viewBox="0 0 560 300" role="img" aria-label="大脑主要分区">
+  <ellipse cx="280" cy="150" rx="230" ry="118" fill="none" stroke="#2e86c1" stroke-width="2.4"/>
+  <path d="M120 90 Q 180 30 260 44 Q 340 16 400 52 Q 470 84 492 150" fill="none" stroke="#dbe8f5" stroke-width="10"/>
+  <path d="M110 160 Q 160 140 190 165 Q 225 190 265 168" fill="none" stroke="#dbe8f5" stroke-width="8"/>
+  <text class="lbl" x="150" y="98">额叶（计划/决策/产出语言）</text>
+  <text class="lbl" x="330" y="80">顶叶（感觉整合）</text>
+  <text class="lbl" x="408" y="130">枕叶（视觉）</text>
+  <text class="lbl" x="330" y="180">颞叶（听觉/理解语言）</text>
+  <line class="ax" x1="280" y1="32" x2="280" y2="268" stroke-dasharray="5 5"/>
+  <text class="sub2" x="288" y="262">左右半球（胼胝体连接）</text>
+  <ellipse cx="252" cy="212" rx="26" ry="14" fill="none" stroke="#7d5ba6" stroke-width="2.2"/>
+  <text class="sub2" x="196" y="244">海马（记忆巩固）</text>
+  <circle cx="292" cy="216" r="10" fill="none" stroke="#d0655f" stroke-width="2.2"/>
+  <text class="sub2" x="290" y="248">杏仁核（恐惧）</text>
+  <circle cx="316" cy="196" r="7" fill="none" stroke="#c99a2e" stroke-width="2.2"/>
+  <text class="sub2" x="330" y="206">下丘脑</text>
+  <path d="M330 262 q30 26 84 18" fill="none" stroke="#2e9e5b" stroke-width="2.2"/>
+  <text class="sub2" x="352" y="292">小脑（运动协调）</text>
+  <path d="M180 268 q-20 18 -56 12" fill="none" stroke="#6a7480" stroke-width="2.2"/>
+  <text class="sub2" x="60" y="292">脑干（生命维持）</text>
+</svg>
+<p class="cap"><b>图 2-2　大脑主要分区（侧面+俯视混合示意）</b>：皮层四叶 + 边缘系统三大件 + 皮层下结构；损伤证据是推断功能的主要方法。</p>
+</div>
+</section>
+
+<section id="c2s4">
+<h3>2.4　内分泌系统与遗传</h3>
+<div class="def"><span class="lb">定义</span><b>内分泌系统</b>：腺体分泌<b>激素</b>直接进入血液，作用于靶器官——与神经信号相比：慢（秒~小时级）但持久（分钟~天级）。<b>下丘脑—垂体轴</b>是神经与内分泌的接口：下丘脑指挥垂体，垂体再指挥甲状腺、肾上腺等。<b>HPA 轴</b>（下丘脑-垂体-肾上腺）：应激时最终促使肾上腺皮质分泌<b>糖皮质激素（皮质醇）</b>——短期动员能量，长期高水平则损害海马、削弱免疫（第11章压力的生理通路）。</div>
+<div class="def"><span class="lb">定义</span><b>双生子研究法</b>：比较<b>同卵双生子</b>（基因 100% 相同）与<b>异卵双生子</b>（基因平均 50% 相同）在某特征上的相似度，估算<b>遗传力</b>（heritability，该特征方差中可归因于基因的比例）。注意：遗传力描述的是<b>群体中的差异来源</b>，不能直接套到个人头上（「我 70% 的智力来自基因」是误读）。</div>
+<div class="thm"><span class="lb">原理</span><b>基因×环境交互</b>：基因设定<b>反应范围</b>（reaction range），环境决定落在范围何处。经典例子：唐氏综合征智力范围约 50–70，教育丰富的个体接近上端。双生子研究的一般结论：智力遗传力约 0.5（成年后更高），人格约 0.4–0.5，且<b>共享家庭环境</b>对成年的解释力往往小于预期——共同长大的兄弟成年后未必比陌生人更像（第9、10章的伏笔）。</div>
+<div class="ex"><span class="lb">例4</span>某双生子研究发现：同卵双生子在「焦虑量表」上的相关 r=0.60，异卵双生子 r=0.25，且分开抚养的同卵双生子仍有中等相关。请估算遗传力并说明「分开抚养仍相关」说明了什么。<details class="sol"><summary>解</summary>
+<b>Falconer 公式</b>：遗传力 ≈ 2×(r_同卵 − r_异卵) = 2×(0.60−0.25) = <b>0.70</b>。<br>
+「分开抚养仍相关」说明：同卵双生子即使<b>家庭环境不同</b>依然相似，这种相似只能来自<b>基因</b>——这是基因贡献「硬证据」的关键设计（分开抚养双生子研究是行为遗传学的黄金标准）。<br>
+<b>易错</b>：不能把 0.70 说成「焦虑 70% 由基因决定」——它描述的是<b>群体差异</b>中基因解释的比例；也不能说「基因决定焦虑」（✗，还有非共享环境等 0.30 的空间）。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 神经元：树突收、胞体算、轴突发（髓鞘提速）、末梢释放递质；动作电位<b>全或无</b>，强弱靠频率与数量；② 六大脑递质各司其职（多巴胺=奖赏运动、5-HT=情绪、GABA=刹车、乙酰胆碱=注意记忆肌肉、谷氨酸=油门、内啡肽=镇痛）；③ CNS=脑+脊髓，PNS 分躯体/自主，自主神经=交感（油门）vs 副交感（刹车）；④ 脑分区：脑干（活命）、小脑（协调）、丘脑（中继）、下丘脑（调节）、杏仁核（恐惧）、海马（记忆）、皮层四叶（额计划/顶感觉/枕视觉/颞听觉语言）；⑤ 病灶法推断功能，布洛卡 vs 韦尼克是高频考点；⑥ 大脑可塑性：学习=改变连接；⑦ 激素慢而持久，HPA 轴管压力；⑧ 遗传力用双生子法估算，描述群体不描述个人。</div>
+</section>
+
+<h2 class="chapter" id="ch3">第三章　感觉<small>「输入层」：物理世界怎么变成你的体验——能量转换的流水线</small></h2>
+<p>感觉（sensation）回答一个最基础的问题：<b>光线、声波、气味分子这些「物理 stuff」，怎么就变成了「看见红色」「听见 C 调」「闻到咖啡」这些「心理体验」？</b>本章先给出一条所有感觉共用的流水线（3.1），再逐个拆解视觉（3.2）、听觉与平衡觉（3.3）、味觉嗅觉皮肤觉（3.4），最后讲两个容易混淆的现象：感觉适应与联觉（3.5）。第4章知觉要在这批「原材料」上深加工，所以本章的术语（阈值、换能、暗适应）是下一章的地基。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（神经元、动作电位、脑区）。<b>为什么排第三</b>：第4章知觉、第5章注意都建立在「感觉提供了什么材料」之上。<b>支撑后续</b>：换能与阈值 → 韦伯定律的应用（第8章判断）；暗/明适应 → 第5章意识状态变化；耳蜗损伤 vs 神经损伤 → 第15章耳聋类型与治疗。</div>
+<div class="tip"><span class="lb">大白话</span><b>感觉 = 感官把物理信号「翻译」成神经信号的工序。</b>就像手机摄像头把光变成电信号再渲染成画面：眼睛是镜头+传感器，但「画面」要到大脑才出来。三个关键词：<b>换能（transduction）</b>= 能量转换（光→电）；<b>绝对阈值</b>= 刚好能察觉的最小刺激（50% 概率能察觉）；<b>差别阈值</b>= 刚好能察觉的「差别」（韦伯定律：差别/原刺激 = 常数）。记住：感觉是「翻译」，知觉才是「理解」——看见三个圆点 vs 看出「这是一串省略号」，前者感觉，后者知觉。</div>
+
+<section id="c3s1">
+<h3>3.1　感觉的通用流程</h3>
+<div class="def"><span class="lb">定义</span><b>感觉（sensation）</b>：感觉器官接收<b>适宜刺激</b>（每种感受器只对特定类型的能量最敏感，如视网膜只对光敏感）并<b>换能</b>为神经信号的过程。<b>换能（transduction）</b>：物理/化学能量 → 动作电位的转换。</div>
+<div class="def"><span class="lb">定义</span><b>绝对阈值（absolute threshold）</b>：个体有 <b>50%</b> 概率能察觉到刺激的最弱强度（取 50% 而非 100%，因为察觉有波动，50% 是统计上稳定的切点）。<b>差别阈值 / 最小可觉差（JND, just noticeable difference）</b>：两个刺激之间刚好能被察觉为「不同」的最小差异。</div>
+<div class="thm"><span class="lb">原理</span><b>韦伯定律（Weber's Law）</b>：差别阈值与原刺激强度成正比——<b>ΔI/I = K</b>（K 为韦伯分数，随感觉通道而异）。含义：<b>你能否察觉差异，取决于相对差，不是绝对差</b>。例：100g 与 105g 分得清，10kg 与 10.05kg 分不出（相对差都是 5%，但 5% 对 10kg 只有 0.5g 太小时……实际举重韦伯分数约 1/100，10kg 需差 100g 才觉出）。推论：<b>费希纳定律</b>把韦伯定律积分，得到「心理量（感受强度）与物理量（刺激强度）成对数关系」——刺激加倍，感受只增加一个固定量（这就是为什么手机音量旋钮拧到一半时，实际功率可能只增加了 1%）。</div>
+<div class="ex"><span class="lb">例1（韦伯定律计算）</span>某人举重的韦伯分数 K=1/50。他举 50kg 时，最小可觉差 ΔI 是多少？若要让他觉出 1kg 的差别，基准重量至少要多少？<details class="sol"><summary>解</summary>
+<b>第一问</b>：ΔI = K×I = (1/50)×50kg = <b>1kg</b> → 50kg 与 51kg 他刚好能觉出差别。<br>
+<b>第二问</b>：要觉出 ΔI=1kg，需 I = ΔI/K = 1÷(1/50) = <b>50kg</b>。<br>
+<b>反向应用</b>（考试更爱考）：若他举 100kg，JND = 100×(1/50) = 2kg → 加 1kg 他<b>觉不出</b>，要加 2kg 才行。<br>
+<b>要点</b>：韦伯定律说「相对恒定、绝对增长」——刺激越大，要察觉同样的差别需要加得越多。</details></div>
+<div class="def"><span class="lb">定义</span><b>感觉适应（sensory adaptation）</b>：对<b>恒定不变</b>的刺激，感受性逐渐下降（「入芝兰之室，久而不闻其香」）。适应速度因通道而异：嗅觉/触觉秒级适应，视觉暗适应要 30–60 分钟。意义：适应让神经系统把有限带宽留给<b>变化</b>——变化才是信息，恒定只是背景。</div>
+</section>
+
+<section id="c3s2">
+<h3>3.2　视觉：最发达的感觉</h3>
+<div class="def"><span class="lb">定义</span><b>视觉通路</b>：光 → <b>角膜</b>（聚焦）→ <b>瞳孔</b>（光圈，虹膜调节大小）→ <b>晶状体</b>（微调聚焦，<b>调节</b>）→ 玻璃体 → <b>视网膜</b>。视网膜有三层感光/处理细胞，信号流向（注意是「反直觉」的）：<b>光感受器（视杆/视锥）→ 双极细胞 → 视网膜神经节细胞</b>，神经节细胞的轴突汇成<b>视神经</b> → 外侧膝状体（丘脑中继）→ <b>枕叶初级视觉皮层（V1）</b>。大部分神经纤维在<b>视交叉</b>处交叉：<b>左眼视野的左半 → 右脑</b>，右半 → 左脑（即每只眼的视野被拆给两边大脑处理）。</div>
+<div class="def"><span class="lb">定义</span><b>视杆细胞（rod）</b>：约 1.2 亿个，集中分布在外周，<b>极敏感</b>（暗视觉/ twilight 视觉）、无色觉、分辨率低——夜间视物全靠它。<b>视锥细胞（cone）</b>：约 600 万，集中在<b>中央凹</b>（fovea，中央凹处只有视锥），负责<b>明视觉与色觉</b>，分辨率高。色觉三原色说：<b>红、绿、蓝</b>三类视锥分别对应不同波长峰值，混出全部颜色。<b>盲点</b>：视神经出口处无感光细胞 → 每只眼有一个看不见的小点（两眼互补所以察觉不到）。</div>
+<div class="thm"><span class="lb">原理</span><b>色觉的两套解释</b>：① <b>三原色说（Young-Helmholtz）</b>——视网膜层用红绿蓝三通道混色（能解释混色、色盲类型：红绿盲最常见=缺少一种视锥）；② <b>对立过程说（Hering）</b>——双极/神经节细胞层按对立通道编码：<b>红-绿、蓝-黄、黑-白</b>，一对兴奋另一对抑制。两说<b>不矛盾，分工不同</b>：视网膜层=三原色，之后各级=对立过程。证据：<b>负后像</b>（盯红色 30 秒再看白纸 → 看到绿色）——红色通道疲劳，对立通道绿占上风，这是三原色解释不了的、对立过程的直接证据。</div>
+<div class="def"><span class="lb">定义</span><b>暗适应/明适应</b>：<b>暗适应</b>= 从亮处到暗处，感受性逐渐提高（视杆细胞恢复敏感，约 30–60 分钟；维生素 A 是视紫红质的原料，缺乏 → 夜盲症）；<b>明适应</b>= 从暗处到亮处，感受性迅速降低（约 1 分钟，靠瞳孔缩小 + 视锥接管）。</div>
+<div class="ex"><span class="lb">例2</span>① 色盲患者最常见的是哪种？从三原色说解释其成因。② 为什么「盯着红灯 30 秒后闭眼看到绿斑」证明了对立过程说？③ 人从户外走进电影院，先什么都看不见，几分钟后看清——描述其中经历的适应过程。<details class="sol"><summary>解</summary>
+① <b>红绿色盲</b>最常见（X 连锁隐性，男性多发）。成因：三类视锥中<b>红或绿视锥缺失/异常</b>，三色混合系统少了一角 → 红绿两色无法区分。<br>
+② 盯红灯 → 红通道细胞疲劳 → 移开刺激看白纸（含全部波长的「全刺激」），红通道应报「无」，而对立的<b>绿通道无人对抗、占上风</b> → 看到绿色负后像。若只有三原色说（独立通道），红疲劳应看到「偏蓝」而非绿色——<b>负后像的「对立色」性质</b>正是对立过程说的证据。<br>
+③ <b>暗适应</b>：瞳孔放大（秒级）→ 视杆细胞视紫红质再生、敏感度回升（数分钟）→ 中央凹视锥先恢复（明视觉），外周视杆最后接管（ twilight 视觉）；全程感受性<b>升高</b>（与明适应相反，别答反）。</details></div>
+</section>
+
+<section id="c3s3">
+<h3>3.3　听觉与平衡觉</h3>
+<div class="def"><span class="lb">定义</span><b>听觉通路</b>：声波 → <b>外耳</b>（耳廓集音、外耳道）→ <b>鼓膜</b>（振动）→ <b>中耳三块听小骨</b>（锤砧镫，放大振动）→ <b>耳蜗</b>（内耳，蜗牛状）：耳蜗内<b>基底膜</b>上的<b>毛细胞</b>是真正的听觉感受器，<b>位置理论</b>——不同频率在基底膜不同位置引起最大振动（高频近入口、低频深处），毛细胞换能 → 听觉神经 → 丘脑 → <b>颞叶听觉皮层</b>。</div>
+<div class="def"><span class="lb">定义</span><b>音的属性与心理对应</b>：<b>频率（Hz）→ 音调（pitch）</b>（高音=高频）；<b>振幅 → 响度（loudness）</b>；<b>波形（泛音结构）→ 音色（timbre）</b>（为什么钢琴和小提琴奏同一个音听起来不同）。<b>听觉绝对阈值</b>约 20Hz–20000Hz（20 岁前），随年龄<b>高频先聋</b>（所以老人先听不清电话铃声、鸟鸣这类高频声）。</div>
+<div class="def"><span class="lb">定义</span><b>平衡觉</b>：内耳<b>半规管</b>（三个互相垂直的环，感知<b>旋转加速度</b>）+ <b>前庭/耳石器官</b>（感知<b>直线加速度与头部倾斜</b>）→ 前庭神经 → 脑干/小脑。晕车/晕船 = 前庭信号与视觉信号<b>冲突</b>（身体感觉在动，眼睛看车内是静止的）——信号不一致 → 大脑误判「中毒」→ 恶心。</div>
+<div class="ex"><span class="lb">例3</span>① 解释为什么 70 岁老人比 20 岁青年更难听清电话铃声。② 晕车的人「盯着窗外」会减轻症状吗？用信号冲突理论解释。③ 听小骨骨折（中耳损伤）与耳蜗毛细胞损伤（感音神经性损伤）在性质上有何不同？<details class="sol"><summary>解</summary>
+① 衰老使耳蜗<b>高频区毛细胞先退化</b>，而铃声、助听器报警音多为高频（2000–4000Hz 以上）→ 高频听力下降，表现为「听不见铃但听得清人脸前的说话」（人声能量集中在低频）。<br>
+② <b>能减轻</b>。晕车核心是<b>前庭（说在动）与视觉（说没动）冲突</b>；盯着窗外 = 让眼睛也看到「在动」（与身体一致），信号冲突消失 → 症状缓解。反之看手机（静止画面）加重冲突。<br>
+③ 听小骨骨折 = <b>传导性耳聋</b>（机械传导链断了，声音能量传不进耳蜗）——通常可手术修复（如人工鼓膜）；毛细胞损伤 = <b>感音神经性耳聋</b>（感受器/神经本身坏了，信号根本没产生）——哺乳动物毛细胞<b>不能再生</b>，基本不可逆，可用助听器/人工耳蜗绕过。辨析词根：「传导」vs「感音」。</details></div>
+</section>
+
+<section id="c3s4">
+<h3>3.4　味觉、嗅觉与皮肤觉</h3>
+<div class="def"><span class="lb">定义</span><b>味觉（gustation）</b>：舌上味蕾感受<b>五种基本味</b>——<b>甜、酸、咸、苦、鲜（umami）</b>（鲜=谷氨酸，味精、酱油的「鲜」，2000 年前后确立为第五基本味）。味觉分子必须<b>溶入唾液</b>才能被尝到 → 感冒鼻塞时「吃什么都没味道」，其实主要是<b>嗅觉罢工</b>（见下）。<b>嗅觉（olfaction）</b>：气味分子溶解于鼻腔黏液，结合<b>嗅觉受体</b> → 嗅觉神经（唯一一对直接从大脑发出的脑神经，<b>不经过丘脑</b>直达嗅觉皮层和杏仁核/海马）→ 这就是为什么气味能瞬间唤起强烈记忆与情绪（「普鲁斯特效应」）。</div>
+<div class="thm"><span class="lb">原理</span><b>嗅觉的进化逻辑</b>：嗅觉信号绕过丘脑直达边缘系统（杏仁核=情绪、海马=记忆），这是「古老捷径」——闻到天敌气味时不需要「先想后怕」，直接触发恐惧。这也是嗅觉适应极快（几秒就闻不到自己的气味）+ 嗅觉记忆却极持久的原因组合：适应让背景气味不占带宽，直达边缘系统让危险气味「终身难忘」。</div>
+<div class="def"><span class="lb">定义</span><b>皮肤觉（体感）</b>：皮肤感受器四类——<b>触觉（轻压）</b>（迈斯纳/梅氏小体，分辨力高， fingertips 最密）、<b>压觉（持续压力）</b>（环层小体）、<b>温觉</b>（冷/温感受器分开，各管各的——「温」不是「少冷的」，是独立通道）、<b>痛觉</b>（伤害性感受器，传导分快慢两路：<b>快痛</b>=锐痛，Aδ 纤维，定位准；<b>慢痛</b>=灼烧钝痛，C 纤维，弥漫）。<b>门控理论（gate control theory of pain）</b>：脊髓背角有个「闸门」——粗纤维（触觉）传入信号<b>关闭闸门</b>抑制痛觉，细纤维（痛觉）传入<b>打开闸门</b>；所以揉一揉伤处、按摩能减轻痛感（触觉输入关闸）。</div>
+<div class="def"><span class="lb">定义</span><b>本体觉（proprioception）与内脏觉</b>：本体觉 = 不靠眼睛知道四肢位置（闭眼也知道手在哪，来自肌肉肌腱关节的感受器）；内脏觉 = 感知内脏状态（饿、胀、渴）——第12章饥饿调节的传感器。</div>
+<div class="ex"><span class="lb">例4</span>① 为什么感冒鼻塞时「吃饭像嚼蜡」？② 解释「门控理论」如何说明「拍一下摔疼的膝盖反而没那么疼」。③ 设计一个实验证明「温觉是独立通道而非冷觉的减弱」。<details class="sol"><summary>解</summary>
+① 食物的「味道」= 味觉（20%）+ <b>嗅觉（80%）</b>。咀嚼时气味分子经咽部上行到鼻腔（「鼻后嗅觉」）；鼻塞 = 这条通道堵死 → 只剩基本味，食物显得寡淡。<br>
+② 拍打 = 大量<b>触觉（粗纤维）</b>输入 → 脊髓「闸门」关闭 → 痛觉（细纤维）上传被抑制 → 痛感减轻。门控理论把「情绪、揉按、分心止痛」统一解释为：<b>非痛觉输入竞争性关闭闸门</b>（注意：这是脊髓层面的闸门，大脑认知评价也能在高级层面调节痛感，两者并存）。<br>
+③ 经典证据——<b>同时异速现象</b>：把左手放冷水、右手放温水，几秒后把两手都放进<b>同一盆中性温水</b>，左手觉得<b>热</b>（冷感受器停止发放 + 温感受器相对占优），右手觉得<b>冷</b>（温感受器适应/停止发放）。若「温」只是「少冷的」，两只手在同一水温下应有相同感受——实际上<b>感受相反</b>，证明冷/温由两套独立感受器分别编码，感受取决于两通道<b>相对活动差</b>。</details></div>
+</section>
+
+<section id="c3s5">
+<h3>3.5　感觉适应与联觉</h3>
+<div class="def"><span class="lb">定义</span><b>联觉（synesthesia）</b>：一种感觉通道自动触发另一种感觉通道的体验（约 1–4% 人群）——听到音符「看见」颜色（声-色联觉）、数字「带有」情绪色彩（数字-色彩联觉）。特点：<b>自动的、一致的</b>（同一个数字每次同色）、<b>非自愿</b>（无法抑制）。神经基础：相邻皮层区之间的<b>异常连接/串扰</b>（如听觉区与颜色区 V4 的交叉激活），属正常变异而非疾病。</div>
+<div class="tip"><span class="lb">适应 vs 习惯化 vs 疲劳</span>三个常混概念：<b>感觉适应</b>=感受器对恒定刺激反应下降（生理层，如鼻子闻不惯香）；<b>习惯化（habituation）</b>=神经系统对重复<b>无害</b>刺激不再反应（学习的最简单形式，第6章：新生儿对固定响声的转头反应消退）；<b>感觉疲劳</b>=高强度刺激下感受器「电量耗尽」（短时间高强度用后下降，恢复快）。考试辨析：「久居闹市不觉吵」= 适应（也可能叠加习惯化）；「耳机开太大之后觉得声音变小」= 疲劳。</div>
+<div class="sum"><span class="lb">本章要点</span>① 感觉 = 适宜刺激 → 换能 → 神经信号；绝对阈值 = 50% 察觉，差别阈值 = 最小可觉差；② 韦伯定律 ΔI/I=K（相对恒定）→ 费希纳：心理量∝物理量的对数；③ 视觉：角膜-瞳孔-晶状体-视网膜，视杆（暗/外周）vs 视锥（明/色觉/中央凹），负后像证明对立过程说，暗适应慢明适应快；④ 听觉：外耳-鼓膜-听小骨-耳蜗毛细胞，频率→音调/振幅→响度/波形→音色，高频先聋；平衡觉=半规管+耳石，晕车=信号冲突；⑤ 味觉五种（甜酸咸苦鲜）+ 嗅觉绕丘脑直达边缘系统（普鲁斯特效应）；⑥ 痛觉快慢两路 + 门控理论（触觉关闸止痛）；⑦ 温觉是独立通道（同时异速实验）；⑧ 联觉 = 皮层串扰，正常变异。</div>
+</section>
+
+<h2 class="chapter" id="ch4">第四章　知觉<small>「理解层」：大脑不是照相机——它用规则和记忆把感觉碎片「猜」成有意义的画面</small></h2>
+<p>感觉给大脑的是<b>碎片</b>（视网膜上一摊明暗斑），知觉交付的是<b>世界</b>（「门口站着一个人」）。本章讲大脑怎么完成这个飞跃：组织原则（4.1）把碎片拼成对象，深度线索（4.2）把二维拍平成三维，恒常性（4.3）让世界在刺激变化时保持「同一」，自上而下加工（4.4）展示经验如何改写「你看见的东西」，最后落到注意（4.5）——没有注意，以上一切都不会发生。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章（视网膜、换能、适应）。<b>为什么排第四</b>：第5章注意、第8章思维、第14章社会知觉（第一印象、刻板印象）都在用本章的工具。<b>支撑后续</b>：格式塔原则 → 第8章概念组织；自上而下知觉 → 第14章刻板印象如何「看见」；注意 → 第7章工作记忆、第8章推理的资源限制。</div>
+<div class="tip"><span class="lb">大白话</span><b>知觉 = 大脑的「有根据的猜测」</b>。相机只记录光，大脑在「读心」：它带着过去的经验（自上而下）和几条整理规则（格式塔），把模糊的输入补全、解释、稳定化。后果有三个，都反直觉：① 你会「看见」并不存在的东西（错觉、把云看成兔子）；② 刺激变了你照样认得（恒常性——硬币在桌上滚成一「条」你还是认出是圆币）；③ 你之前相信什么，就会看见什么（自上而下）——「我以为他是警察」之后，他举手的动作就被看成「拦我」而不是「挠头」。知觉不是被动接收，是<b>主动建构</b>。</div>
+
+<section id="c4s1">
+<h3>4.1　知觉的组织原则</h3>
+<div class="def"><span class="lb">定义</span><b>知觉（perception）</b>：对感觉信息进行<b>组织、解释并赋予意义</b>的过程。格式塔（Gestalt）学派提出，整体先于部分、组织有规律，核心原则（各配经典例子）：</div>
+<table>
+<tr><th>原则</th><th>内容</th><th>例子</th></tr>
+<tr><td><b>图形-背景</b></td><td>知觉自动把刺激分成「图形」（突出、有边界、小面积、居中、对称）与「背景」（其余）</td><td>鲁宾之杯：同一轮廓，一会儿是杯子一会儿是两张脸——图形与背景可以<b>瞬间翻转</b></td></tr>
+<tr><td><b>接近律</b></td><td>空间上靠近的元素被归为一组</td><td>字幕里「你好 / 世界」的间距 > 字间距 → 分成两词；点阵按间距分组</td></tr>
+<tr><td><b>相似律</b></td><td>颜色/形状/亮度相似的元素被归为一组</td><td>棋盘格：黑子是一组、白子是一组，尽管间距相同</td></tr>
+<tr><td><b>连续律（良好连续）</b></td><td>沿平滑路径的元素被看成一条线</td><td>「井」字的横线竖线交叉时，你看到的是两条直线穿过，不是四个断点</td></tr>
+<tr><td><b>闭合律</b></td><td>残缺的轮廓被自动补全为完整图形</td><td>虚线圆仍看成圆；卡通简笔脸仍是「一张脸」</td></tr>
+<tr><td><b>共同命运</b></td><td>朝同一方向运动的元素被归为一组</td><td>鸟群中同向飞行的小鸟被看成「一群」；雨幕里同向斜落的雨丝成一条线</td></tr>
+</table>
+<div class="ex"><span class="lb">例1</span>用格式塔原理解释：① 为什么霓虹灯牌上「HOTEL」五个字母之间留大间距、字母内部笔画连笔，人们仍能一眼读出？② 为什么点阵实验中，水平排列的三组点（组内间距 1cm、组间间距 4cm）被知觉成「三条线」而不是 15 个孤立点？<details class="sol"><summary>解</summary>
+① 多原则协同：字母内部笔画<b>接近+连续</b> → 归成一个字母（图形）；字母之间大间距 → <b>接近律</b>把组间切分开（背景）；「HOTEL」整体居中、有边界 → <b>图形-背景</b>让它从墙面背景中凸出。注意：这是<b>自上而下</b>（你知道英文单词）与<b>自下而上</b>（间距、笔画）共同作用——考试常要求同时点出两条通路。<br>
+② 主导原则是<b>接近律</b>：组内 1cm &lt; 组间 4cm，距离成为分组的唯一线索 → 每组三点连成一条「线」（叠加连续律）。<b>关键</b>：不是「15 个点」——如果间距全部相等（组内=组间），分组就消失，说明分组由<b>相对</b>间距决定，不是绝对值。</details></div>
+</section>
+
+<section id="c4s2">
+<h3>4.2　深度知觉与线索</h3>
+<div class="def"><span class="lb">定义</span><b>深度知觉（depth perception）</b>：从二维视网膜图像恢复三维结构的能力。线索分两大类：</div>
+<table>
+<tr><th>类别</th><th>线索</th><th>说明</th></tr>
+<tr><td rowspan="4"><b>双眼线索</b>（需两只眼）</td><td><b>视差（binocular disparity）</b></td><td>两眼位置不同 → 同一物体在两眼视网膜上的落点略有差异，大脑用差值算深度（立体感来源；3D 电影=人为制造视差）</td></tr>
+<tr><td><b>会聚（convergence）</b></td><td>看近物时两眼内转角度大、看远物角度小——眼外肌张力本身提供距离信号（&lt;10m 有效）</td></tr>
+<tr><td colspan="2" style="color:var(--muted)">（双眼线索只在近距离精确，远距离退化为单眼线索）</td></tr>
+<tr><td><b>单眼线索</b>（一眼也够用）</td><td>① <b>线性透视</b>：平行线远端「汇聚」（铁轨）；② <b>相对大小</b>：同物近大远小 → 小者远；③ <b>遮挡（interposition）</b>：挡住别人的物体更近；④ <b>纹理梯度</b>：近处纹理密而粗、远处密而细；⑤ <b>高度/位置</b>：画面上方的物体远（地平线效应）；⑥ <b>运动视差</b>：自运动时近物「反向快速」、远物「同向慢速」（开车看树与山）；⑦ <b>光照与阴影</b>：阴影方向暗示凸起/凹陷</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>深度知觉是先天还是习得？（经典争论）</b>：Gibson 的<b>视觉悬崖</b>实验——玻璃板下画「浅侧（近处花纹）/深侧（远处花纹）」，8–14 个月已会爬的婴儿<b>拒绝爬过深侧</b>，且哺乳动物普遍如此 → 支持<b>先天倾向</b>。但完全先天说站不住：被<b>单眼剥夺</b>（出生即一眼缝合）的猴子，成年后打开，能学会用单眼线索但<b>双眼立体视差无法恢复</b>，说明立体深度知觉需要<b>发育关键期</b>内的双眼经验。结论：深度知觉 = 先天机制 + 经验校准（又是基因×环境交互，呼应第2章）。</div>
+<div class="def"><span class="lb">定义</span><b>双眼视觉的临床意义</b>：<b>弱视/斜视</b>儿童若不在关键期（约 8 岁前）矫正，立体视差通道可能永久受损（大脑「放弃」了一只眼的信号）——这是「发育关键期」概念在知觉上的标准案例。</div>
+</section>
+
+<section id="c4s3">
+<h3>4.3　物体恒常性</h3>
+<div class="def"><span class="lb">定义</span><b>知觉恒常性（perceptual constancy）</b>：当<b>刺激</b>（视网膜图像）改变时，<b>知觉</b>保持稳定的倾向。三种主要恒常性：<b>大小恒常性</b>（门从关到开，门上像从「整面墙」缩到「巴掌大」，你仍觉得门没变——因为<b>距离线索</b>校正了大小）、<b>形状恒常性</b>（硬币滚成「条」仍知觉为圆）、<b>颜色恒常性</b>（白纸在黄昏黄光下仍知觉为白，而非黄色——大脑用环境光「白平衡」）。</div>
+<div class="thm"><span class="lb">原理</span><b>大小恒常性的机制：大小-距离不变量（size-distance invariant）</b>：视网膜像大小 = f(实际大小, 距离)。当距离线索告诉你「它变远了」，大脑就把「像变小」归因于距离而非物体缩小 → 恒常。反证：制造<b>距离线索缺失</b>时恒常性崩溃——<b>缪勒-莱尔错觉</b>（等长两线段加箭头，箭尾朝外者显得更长）与<b>庞佐错觉</b>（铁轨上「远处」的小车显得比「近处」的大车更大——即使两者等大）都证明：一旦深度线索参与，<b>知觉被线索「骗」走，而非忠实复制视网膜像</b>。</div>
+<div class="ex"><span class="lb">例2</span>用大小-距离不变量解释庞佐错觉，并说明「为什么把庞佐图旋转 90°（铁轨竖起来）错觉会减弱」。再解释：为什么黄昏下拍的照片里白纸偏黄，但你当时肉眼看到的还是白？<details class="sol"><summary>解</summary>
+<b>庞佐错觉</b>：铁轨透视线索告诉大脑「上面的小车更远」→ 按大小-距离不变量，「远却产生同样的像大小」→ 推断小车实际更大 → 知觉上小车 > 大车。<b>旋转 90°</b>后，「上下」不再对应「远近」（竖直方向没有地平线透视惯例），距离线索失效 → 恒常性校正不启动 → 错觉减弱。<br>
+<b>颜色恒常性</b>：黄昏环境光整体偏黄，视网膜上所有物体都偏黄 → 大脑做<b>色彩对比/白平衡</b>（用场景整体色温推断光源颜色并「扣除」），白纸相对环境仍最亮最中性 → 知觉为白。相机不做白平衡（或设错）→ 照片偏黄；你的眼睛一直在自动做。<br>
+<b>考点意识</b>：恒常性不是「无视刺激」，而是<b>用深度/光照线索做校正</b>——所以它既让世界稳定，也是错觉的温床。</details></div>
+</section>
+
+<section id="c4s4">
+<h3>4.4　自上而下知觉与知觉定势</h3>
+<div class="def"><span class="lb">定义</span><b>自下而上加工（bottom-up）</b>：由刺激物理特征驱动，从细节到整体（「点线面 → 轮廓 → 对象」）。<b>自上而下加工（top-down）</b>：由期望、经验、知识、动机驱动，「先有假设再去验证」。<b>知觉定势（perceptual set）</b>：在特定情境下<b>准备看见某种东西</b>的准备状态——动机、情绪、文化背景都会设「定势」。</div>
+<div class="thm"><span class="lb">原理</span><b>自上而下的四个证据</b>：① <b>错觉中的知识</b>：熟悉度高的对象更不易被模糊化破坏（能认出 1/4 张脸，认不出 1/4 张陌生脸）；② <b>词汇定势</b>：先读词表「银行-贷款-利息」，再看到模糊的「river 的 edge」→ 更易把它认成 bank（河岸）；③ <b>文化差异</b>：习惯读竖排文字的文化群体在竖排点阵中分组不同；④ <b>预期</b>：医生看胸片比学生快且准（专家自上而下强）。结论：知觉是<b>两条通路持续交互</b>的过程——自下而上提供原料，自上而下提供解释框架；证据充分时两者一致（正常知觉），不一致时产生错觉与争议（鲁宾之杯、孕妇-花瓶图）。</div>
+<div class="ex"><span class="lb">例3</span>「同一声敲门，安睡中的人听不见，焦虑等消息的人却惊醒」——从知觉角度分析（注意：此题同时涉及感觉阈值与注意，要分开说）。<details class="sol"><summary>解</summary>
+<b>第一层（感觉）</b>：同一刺激的物理强度相同，但<b>绝对阈值受动机与注意调节</b>（动机高 → 阈值降低，更弱的信号也能被察觉）——这是感觉层的变化。<br>
+<b>第二层（注意/自上而下）</b>：等消息者带着<b>知觉定势</b>（「敲门声即将到来」的预期）→ 自上而下通路为该声音预留处理资源（注意偏向），信号在知觉层被<b>优先放大与命名</b>；安睡者无此定势，且注意资源被睡眠状态关闭。<br>
+<b>答题框架</b>：涉及「同一刺激不同人反应不同」时，按 <b>感觉阈值 → 注意分配 → 自上而下定势</b> 三层逐级检查，通常三层都有贡献。</details></div>
+</section>
+
+<section id="c4s5">
+<h3>4.5　注意</h3>
+<div class="def"><span class="lb">定义</span><b>注意（attention）</b>：对少数刺激进行<b>优先加工</b>的有限容量过程——它是知觉的「守门人」：没被注意的刺激，大部分止步于感觉登记（第7章）。注意研究两个经典问题：<b>选择性注意</b>（同时来两个信息流，听哪个？）与<b>分配性注意</b>（能不能同时干两件事？）。</div>
+<div class="def"><span class="lb">定义</span><b>两种选择性注意理论</b>：① <b>过滤器模型（Broadbent 1958）</b>——早期选择：注意像<b>瓶颈</b>，在物理特征（「左耳」）层面就把未选通道<b>整体挡掉</b>。② <b>衰减模型（Treisman）</b>——未选通道不是完全关闭而是<b>信号衰减</b>，重要刺激（如自己的名字）衰减后仍能「渗过」瓶颈——这解释了<b>鸡尾酒会效应</b>：嘈杂派对上你只跟自己说话的人交谈，却<b>突然听到有人喊你的名字</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>Dichotic（双耳分听）实验与耳优效应</b>：两耳同时播放不同词，让被试复述——大多数人<b>只复述一只耳</b>的（通常是<b>右耳</b>，因为语言主要加工在<b>左半球</b>，右耳信号到左半球是「近路」），且对未复述那只耳的<b>性别/音高</b>有模糊印象、对<b>词义</b>几乎无印象 → 支持「早期按物理特征选择，语义加工只在通过瓶颈的通道进行」（Broadbent 的强证据）。</div>
+<div class="def"><span class="lb">定义</span><b>分配性注意与任务自动性</b>：双任务表现取决于<b>自动性</b>——技能越熟练（越自动化，占用的注意资源越少），双任务越不互相干扰（老司机能边开车边聊天，新手不能）。<b>注意瞬脱（attentional blink, AB）</b>：快速序列中识别了第 1 个目标后，约 <b>200–500ms</b> 内出现的第 2 个目标常被「漏掉」——说明注意对<b>新对象身份的编码</b>有个短暂的「空窗期」。</div>
+<div class="ex"><span class="lb">例4</span>① 用衰减模型解释鸡尾酒会效应中「突然听到自己名字」的现象，并说明它为什么反驳了 Broadbent 的完全过滤。② 双耳分听中右耳优势的语言神经学解释是什么？若被试为右利手且语言优势半球在左，预期哪只耳占优？<details class="sol"><summary>解</summary>
+① Broadbent 模型中未选通道被<b>完全</b>阻断（像关死的水管）→ 名字根本到不了语义层，不可能被听到——与事实矛盾。Treisman 的衰减模型：未选通道<b>衰减但未关闭</b>，而「自己的名字」在长期记忆中<b>激活阈值最低</b>（最高 salience）→ 衰减后的名字信号仍超过阈值、进入后续语义加工 → 「听到」了。修正点：过滤从「全有全无」变为「按显著性衰减」。<br>
+② 语言优势半球（通常<b>左半球</b>）接收<b>右耳</b>输入是<b>同侧短通路</b>（右耳→右丘脑→左半球），左耳输入需经胼胝体<b>交叉</b>到左半球（多一跳、有损耗）→ 右耳信号在竞争中占优 = 耳优效应。题目设定「右利手+左语言半球」→ 预期<b>右耳</b>占优（若为罕见的右半球语言优势者则左耳占优——考试可能反转此条件）。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 知觉=组织+解释+赋义，是<b>主动建构</b>而非被动接收；② 格式塔六原则：图形-背景、接近、相似、连续、闭合、共同命运；③ 深度线索：双眼（视差、会聚，近距离）+ 单眼七线索（线性透视、相对大小、遮挡、纹理、高度、运动视差、阴影）；视觉悬崖=先天倾向，但立体视差需关键期经验；④ 恒常性（大小/形状/颜色）靠线索校正——既是稳定的来源，也是错觉的温床（缪勒-莱尔、庞佐）；⑤ 自上而下：定势、经验、期望改写知觉（词汇定势、专家效应）；⑥ 注意：Broadbent 瓶颈 vs Treisman 衰减（鸡尾酒会效应、耳优效应=左右半球解剖决定）；⑦ 双任务靠自动性，注意瞬脱 200–500ms 空窗。</div>
+</section>
+
+<h2 class="chapter" id="ch5">第五章　意识<small>「调光旋钮」：同一套硬件，为何清醒、做梦、催眠、冥想时表现截然不同</small></h2>
+<p>前四章假设你「醒着、注意着」。本章专门研究<b>意识状态</b>：意识不是什么全或无的开关，而是一个<b>连续调节</b>的系统——清醒、各种睡眠、梦、催眠、冥想、药物作用下的意识，都在同一条「觉察程度×信息加工方式」的轴上滑动。本章最硬核的内容是<b>睡眠的周期结构</b>与<b>梦的功能理论</b>，也是「为什么睡觉重要」的科学答案所在。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（脑干、丘脑、皮层）、第3章（感觉）、第4章（注意）。<b>为什么排第五</b>：第6章起的学习、记忆巩固都发生在特定意识状态下（睡眠、无意识加工）。<b>支撑后续</b>：睡眠与记忆巩固 → 第7章；REM 与情绪记忆 → 第11章；催眠暗示 → 第15章催眠疗法。</div>
+<div class="tip"><span class="lb">大白话</span><b>意识 = 你对自己与环境的「觉察程度 + 加工方式」的组合</b>。它不是开关而是旋钮：清醒（旋钮最大）→ 浅睡 → 深睡（旋钮最小）→ 做梦（旋钮很小但大脑在「放电影」）→ 催眠/冥想/药物（旋钮被外力调到的怪位置）。关键新知：① 睡眠不是「关机」，而是<b>有固定周期结构的活跃状态</b>（每晚 4–6 个 90 分钟周期，越到后半夜梦越多）；② 深睡管<b>身体修复</b>，REM 梦管<b>记忆整理与情绪消化</b>；③ 催眠不是「失去自我控制」，而是一种<b>高度专注 + 高暗示性</b>的状态，被催眠者仍在「监控」自己。</div>
+
+<section id="c5s1">
+<h3>5.1　意识的层次与状态</h3>
+<div class="def"><span class="lb">定义</span><b>意识（consciousness）</b>：个体对自身状态与环境的<b>觉察</b>。层次：① <b>清醒</b>（警觉、定向、可报告）；② <b>睡眠各期</b>；③ <b>改变的意识状态（altered states）</b>——催眠、冥想、药物、感官剥夺、极度疲劳等使觉察程度或内容偏离常态的状态。判断「是否意识状态改变」的标准：偏离清醒常态的<b>感受性、思维过程、随意运动、感知觉</b>中至少一项。</div>
+<div class="def"><span class="lb">定义</span><b>意识的「双成分」框架</b>（当代神经科学主流）：① <b>觉知/内容</b>（有什么内容进入意识）与② <b>警觉/觉醒度</b>（系统开机程度）——两者可以分离：深睡=低觉醒、无内容；REM=低觉醒、<b>高内容</b>（梦）；清醒分心=高觉醒、内容涣散。这个框架解释了为什么「睡着了还在做梦」不矛盾。</div>
+<div class="thm"><span class="lb">原理</span><b>意识的神经基础：自上而下的门控</b>：脑干<b>网状激活系统（RAS）</b>像总开关，通过丘脑把「唤醒信号」广播给皮层——RAS 活跃 → 皮层去同步化（EEG 快而低幅，清醒/REM）；RAS 抑制 → 皮层同步化（EEG 慢而高幅，深睡）。丘脑-皮层回路则是「内容的放映机」。这解释了<b>麻醉</b>（作用于丘脑/皮层 GABA 通路，关掉内容）、<b>植物人状态</b>（RAS 还在：有睡醒周期，但皮层连接断裂：无内容）。</div>
+<div class="ex"><span class="lb">例1</span>① 为什么深睡 EEG 是「同步化慢波」，而 REM（做梦期）EEG 却和清醒时很像（去同步化快波）？用双成分框架解释这一看似矛盾的现象。② 「植物人」与「闭锁综合征」患者都对外界无反应，但两者意识状态根本不同——如何用电生理区分？<details class="sol"><summary>解</summary>
+① 关键：<b>EEG 形态反映的是「觉醒度」而非「有没有内容」</b>。深睡=低觉醒 → 皮层同步慢波；REM=低觉醒（肌肉张力近乎消失、像睡着）但<b>皮层内容加工高度活跃</b>（做梦）→ 丘脑-皮层回路在「内部放映」，EEG 呈快波（与清醒时形态接近，但<b>频率更低、更紊乱</b>，且没有清醒时的外部驱动）。双成分框架：REM = 低觉知 + 高内容。这正是「睡着了为什么还会做梦」的答案——「睡着」（觉醒度低）与「做梦」（内容活跃）是两个独立维度。<br>
+② <b>植物人</b>：RAS 基本还在（有睡眠-觉醒周期，眼睛会开）但<b>皮层广泛毁损</b> → EEG 呈<b>低幅无序/爆发-抑制</b>，无皮层听觉诱发电位的 P300 成分，无对语义指令的反应。<b>闭锁综合征</b>（脑干运动神经元断裂，如「脑死亡边缘」的桥脑出血）：皮层完全完好 → EEG 正常，P300 正常，<b>能理解语义</b>（经典病例 Jean-Dominique Bauby 用眨眼打出《潜水钟与 butterfly》）。区分手段：<b>EEG + 事件相关电位 + fMRI 指令任务</b>（如想象打网球 vs 想象逛自家房子的不同激活）——部分「最小意识状态」患者能被 fMRI 证实仍有意识。</details></div>
+</section>
+
+<section id="c5s2">
+<h3>5.2　睡眠与梦</h3>
+<div class="def"><span class="lb">定义</span><b>睡眠分期（EEG 四期 NREM + REM）</b>：</div>
+<table>
+<tr><th>阶段</th><th>EEG 特征</th><th>生理特点</th><th>占比（成人）</th></tr>
+<tr><td>N1（入睡期）</td><td>θ 波（4–7Hz），出现<b>睡眠纺锤</b>初现</td><td>刚入睡、易被唤醒，肌张力下降，出现<b>入睡幻觉</b>（突然「失足」感=hypnic jerk）</td><td>5%</td></tr>
+<tr><td>N2（浅睡）</td><td><b>睡眠纺锤（12–14Hz）</b> + <b>K 复合波</b></td><td>心身开始减速，最「守得住」的浅睡期</td><td>45–55%</td></tr>
+<tr><td>N3（深睡/慢波睡眠）</td><td><b>δ 慢波（&lt;4Hz，高幅）</b></td><td>生长激素分泌高峰、组织修复、免疫功能；最难唤醒；<b>梦游、夜惊、遗尿</b>多发生在此期（NREM 异态睡眠）</td><td>15–25%（前半夜多）</td></tr>
+<tr><td><b>REM</b>（快速眼动）</td><td>去同步快波（似清醒）、<b>肌张力近乎消失</b>（脊髓运动神经元被抑制）</td><td>快速眼动、呼吸心率不规则、男性多勃起；<b>95% 的梦报告发生在此期</b>；做梦最多</td><td>20–25%（后半夜长）</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>90 分钟周期与「越睡越爱做梦」</b>：一个完整睡眠 = N1→N2→N3→N2→REM，约 90 分钟；每晚 4–6 个周期。<b>周期内结构有规律</b>：前半夜 N3 长、REM 短；后半夜 N3 几乎消失、REM 越来越长（最后一晚可达 40 分钟）→ 所以<b>被闹钟在早上叫醒的人往往刚做完一个长梦</b>。总睡眠需求随年龄：新生儿 ~16h（REM 占 50%——婴儿脑发育极快，REM 与突触修剪相关），成人 7–9h，老人 ~6h 且 N3 减少（深睡变少=修复变慢）。</div>
+<div class="thm"><span class="lb">原理</span><b>睡眠为什么重要（功能理论）</b>：① <b>修复与生长</b>（N3：生长激素、组织修复）；② <b>记忆巩固</b>——海马白天「临时存储」的新记忆，在<b>N3 慢波睡眠</b>中被回放并转移到大脑皮层长存（陈述性记忆），<b>运动技能</b>在睡眠中自动化（程序性记忆）——睡眠剥夺后次日记忆测试成绩显著下降，而「睡前复习 + 睡一觉」效果 &gt; 「连续复习 4 小时不睡」；③ <b>情绪调节</b>——REM 梦与情绪记忆加工相关：<b>REM 睡眠剥夺</b>的人次日对情绪刺激反应更强烈（杏仁核反应增强）→ 「睡一觉再处理情绪」有神经依据；④ <b>代谢/免疫/能量节省</b>（进化解释：夜行捕食者避开了最危险的时段——「时间切换」假说）。</div>
+<div class="def"><span class="lb">定义</span><b>梦的理论</b>：① <b>弗洛伊德</b>：梦是<b>被压抑愿望的伪装满足</b>（显梦=表面剧情，隐梦=潜在含义）——经典但难检验；② <b>激活-合成假说（Hobson &amp; McCarley, 1977）</b>：梦 = 脑干 REM 期<b>随机神经激活</b>被皮层「编故事」的结果（大脑是「解梦器」，不是「造梦器」）——能解释梦的碎片化与无逻辑，但解释不了梦的情绪一致性与个人主题；③ <b>当代整合</b>：梦是<b>记忆巩固 + 情绪调节 + 威胁模拟</b>的综合体——REM 中血清素/乙酰胆碱比例特殊（利于记忆重激活），梦的负面情绪偏向支持「情绪消化」功能，进化论者补充「夜间威胁预演」（原始人梦到危险=安全演习）。考试标准答案通常是<b>「多理论并存，无单一胜出」</b>。</div>
+<div class="def"><span class="lb">定义</span><b>常见睡眠障碍</b>：<b>失眠</b>（入睡难/维持难，认知行为疗法 CBT-I 一线）、<b>嗜睡症</b>（猝倒：情绪激动时肌张力突然消失，REM 的「肌张力抑制」泄漏到清醒期）、<b>梦游/夜惊</b>（N3 期，儿童多见，<b>叫醒会困惑</b>，与 REM 梦不同）、<b>睡眠呼吸暂停</b>（打鼾+呼吸反复中止→缺氧，高血压/心梗风险↑，治疗=CPAP 面罩）、<b>时差反应/轮班障碍</b>（昼夜节律错位，第12章 12.4 节再展开）。</div>
+<div class="ex"><span class="lb">例2</span>① 一个人凌晨 2 点（第一/二个周期末）被叫醒，与早上 7 点被叫醒，哪种更可能复述出清晰的梦？为什么？② 解释「猝倒」（narcolepsy 患者听到笑话突然瘫软）的神经机制。③ 为什么「午睡 20 分钟提神」而「午睡 90 分钟醒来更昏」？用周期结构解释。<details class="sol"><summary>解</summary>
+① <b>早上 7 点</b>更可能。7 点处于<b>后半夜长 REM 期</b>（最后一个 REM 可达 30–40 分钟），此时被叫醒正处于梦中 → 复述率与细节丰富度都高；凌晨 2 点处于<b>前半夜 N3 深睡区</b>，此时 REM 很短（仅几分钟）且以 N3 为主 → 复述率低、内容贫乏。<b>考点</b>：「越到后半夜 REM 越长」是睡眠结构的核心规律。<br>
+② 猝倒 = <b>REM 期的「肌张力抑制」机制在清醒时错误激活</b>：正常睡眠中，脑干在 REM 期向脊髓发送抑制信号让肌肉「断电」（防止你把梦演出来）；嗜睡症患者该开关<b>漏电</b>——强烈情绪（笑、怒、惊讶）触发 REM 相关环路 → 清醒时肌张力骤失 → 瘫软。佐证：患者「睡眠瘫痪」（鬼压床：人已醒、REM 抑制未解除）高发。<br>
+③ 20 分钟午睡：只进入 N1–N2（浅睡），<b>不含 N3</b> → 醒来清爽；90 分钟：走完<b>一个完整周期</b>（含 N3 深睡），若被闹钟在 N3 中截断则<b>睡眠惯性</b>（深睡中醒 → 昏沉 15–30 分钟），即便走完周期，深睡刚结束也偏昏。最佳策略：20 分钟「咖啡小睡」（先喝咖啡再睡 15 分钟，咖啡因 20 分钟起效正好撞上醒来）。</details></div>
+</section>
+
+<section id="c5s3">
+<h3>5.3　催眠</h3>
+<div class="def"><span class="lb">定义</span><b>催眠（hypnosis）</b>：由<b>暗示</b>诱导的一种<b>高度专注、高暗示性（suggestibility）</b>的意识改变状态。特征：对外部环境觉察减少、对暗示的反应性增强、事后可能有部分遗忘。约 10–15% 的人<b>深度</b>可被催眠（高暗示性组），~50% 中度，~10–15% 几乎不可（低暗示性组）——暗示性主要由<b>人格特质（想象力、专注力、对权威顺从）+ 期望</b>决定，不是「意志薄弱」。</div>
+<div class="thm"><span class="lb">原理</span><b>催眠的三种解释</b>：① <b>社会角色论</b>：被催眠者「表演」催眠状态，配合实验者期望（像演员进角色）——证据：假被试（被告诉「研究假催眠」）仍表现出部分催眠反应；② <b>注意-期望论</b>：催眠 = 高度专注 + 强烈期望 + 对权威的顺从，无「特殊状态」，只是<b>注意重新定向</b>；③ <b>分离论（Spanner 等）</b>：催眠使<b>正常整合的意识过程暂时分离</b>（如疼痛信号仍被接收但被「门控」隔离在报告之外）——脑成像显示高暗示性者催眠时<b>前扣带回与顶叶皮层激活下降</b>（注意力冲突监控减弱）、<b>内侧前额叶激活增强</b>（自上而下控制）。主流共识：催眠是<b>真实但普通的意识状态</b>（不是失忆、不是失去控制），机制以「注意+期望+角色」为主，分离成分在高暗示者中更明显。</div>
+<div class="ex"><span class="lb">例3</span>① 「被催眠的人会做任何事（包括违背意愿的事）」——这个说法对吗？用催眠研究的证据回答。② 高暗示性与低暗示性者在「手不会碰桌」暗示下的行为差异是什么？脑成像发现了什么？<details class="sol"><summary>解</summary>
+① <b>错</b>。被试者<b>保有监控能力</b>：大量实验显示，被催眠者会拒绝<b>违背道德/自我</b>的暗示（如「假装开枪杀人」），且<b>事后能报告拒绝原因</b>——说明「执行与否」仍经过正常判断系统，催眠没有「删除」自我控制。催眠中报告的「失忆」也多可用<b>动机性遗忘/注意转移</b>解释。正确表述：催眠增强的是<b>对良性暗示的顺从性与注意聚焦</b>，不是「交出控制权」。<br>
+② 高暗示者：接受「右手不能碰桌」后，<b>真的碰不到</b>（不是「故意不碰」——他们报告「手不听使唤」，且若要求「现在碰」可以立刻做到）；低暗示者：要么直接碰，要么「忍住了」（有努力感）。脑成像（fMRI/PET）：高暗示者接受疼痛暗示时<b>前扣带回/顶叶</b>（冲突监控与注意）活动下降 + <b>内侧前额叶</b>（自上而下意图执行）活动升高 → 支持「注意重新定向 + 自上而下抑制」机制；低暗示者无此模式。关键：<b>高/低暗示者差别在「注意与期望的神经实现」，不在「有没有被催眠」本身</b>。</details></div>
+</section>
+
+<section id="c5s4">
+<h3>5.4　冥想与意识改变</h3>
+<div class="def"><span class="lb">定义</span><b>冥想（meditation）</b>：通过<b>专注对象</b>（呼吸、咒语、身体扫描）或<b>开放觉察</b>训练，系统改变注意与觉察状态的技术。两大主流：<b>专注冥想</b>（把注意锚定一处，杂念出现即拉回——练的是「注意」）与<b>正念冥想（mindfulness）</b>（对一切升起的思想感受<b>不评判地觉察</b>——练的是「元觉察」）。现代研究：长期正念练习者<b>前额叶-杏仁核连接增强</b>（情绪反应更可控）、<b>默认网络活动模式改变</b>（「走神」减少）、皮层厚度增加（前额叶、岛叶）——与第11章压力管理直接相关。</div>
+<div class="def"><span class="lb">定义</span><b>药物与意识改变</b>（了解层面，非鼓励）：<b>镇静剂/苯二氮䓬</b>（增强 GABA → 镇静抗焦虑，有成瘾与记忆损害）、<b>兴奋剂</b>（可卡因/安非他命 → 多巴胺系统过载，短期「高效感」长期耐受与崩溃）、<b>致幻剂</b>（LSD/裸盖菇素 → 5-HT2A 受体，默认网络解抑制 → 自我感边界溶解；近年在<b>抑郁/PTSD 治疗</b>中作为辅助手段研究）、<b>阿片类</b>（内啡肽系统，镇痛+欣快，强成瘾）。共同点：<b>药物改变神经递质环境 → 改变意识状态</b>，与第2章「递质决定方向」一脉相承。</div>
+<div class="thm"><span class="lb">原理</span><b>感官剥夺实验</b>：被试进入<b>感觉剥夺舱</b>（无光无声无温度对比的水箱）→ 数小时内出现<b>幻觉、注意力涣散、思维混乱</b>。结论：意识需要<b>持续感觉输入</b>维持正常结构；当输入消失，大脑<b>自己「制造」内容</b>（自发放电→被皮层解释为幻觉）——这解释了为什么<b>长期孤立</b>（囚禁、太空、深海）需要人工感觉输入，也佐证了「意识=输入驱动的加工」这一立场。</div>
+<div class="sum"><span class="lb">本章要点</span>① 意识=觉醒度×内容，双成分可分离（植物人=有觉醒无内容，REM=低觉醒高内容）；② RAS 总开关 + 丘脑皮层放映机；③ 睡眠四期：N1 入睡、N2 纺锤+K 复合、N3 慢波（修复/生长激素/记忆巩固）、REM（肌张力消失/快速眼动/95% 的梦）；④ 90 分钟周期×4–6 个，前半夜 N3 多、后半夜 REM 长；⑤ 梦的理论：弗洛伊德（愿望伪装）vs 激活-合成（脑干激活+皮层编故事）vs 当代整合（记忆巩固+情绪调节+威胁模拟）——<b>无单一胜出</b>；⑥ 睡眠剥夺 → 记忆↓、情绪反应性↑、免疫↓；⑦ 猝倒=REM 肌张力抑制泄漏到清醒；⑧ 催眠=高专注+高暗示，保监控、非失控，约 15% 深度易感；⑨ 冥想练注意与元觉察，改变前额叶-杏仁核连接；⑩ 感觉剥夺 → 幻觉，证明意识需要输入。</div>
+</section>
+
+<h2 class="chapter" id="ch6">第六章　学习<small>「软件安装」：经验如何改变行为——全书最核心的一章，四大学习机制一网打尽</small></h2>
+<p>学习（learning）= 因经验引起的<b>相对持久</b>的行为或行为潜能的变化。注意排除：疲劳、药物、成熟（长高）都<b>不算</b>学习。本章四大机制：经典条件作用（6.1，被动联结：信号→反应）、操作条件作用（6.2，主动行为→后果塑造行为）、观察学习（6.3，看别人就行）、认知学习（6.4，内部地图式学习）。这章是全书「应用密度」最高的：广告、教育、训练、成瘾、恐惧症治疗（第15章）、社会影响（第14章）全都长在这四套机制上。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（神经元可塑性——学习的硬件基础）、第4章（注意——观察学习的前提）。<b>为什么排第六</b>：第7章记忆的「编码-提取」、第14章的说服与从众、第15章的暴露疗法都是条件作用的延伸。<b>支撑后续</b>：强化程序 → 第12章成就动机；经典条件作用 → 第15章系统脱敏；观察学习 → 第13章儿童社会行为习得。</div>
+<div class="tip"><span class="lb">大白话</span><b>学习 = 经验给行为「打补丁」</b>，有四种打补丁的方式：① <b>经典条件作用</b>——「原来中性的信号」和「天生反应」绑定（狗听到铃声流口水、一朝被蛇咬十年怕井绳、广告把产品和愉悦感绑定）；② <b>操作条件作用</b>——行为<b>有后果</b>就会被塑造：被奖励的行为变多（强化），被惩罚的行为变少（惩罚）；③ <b>观察学习</b>——不用亲自试错，<b>看</b>别人的后果就行（小孩看家长发脾气后自己也学）；④ <b>认知学习</b>——内部建「认知地图」，不靠试错也不靠看（老鼠在迷宫里「默默记住」路线，奖励时才表现出来）。记住一句话区分：经典条件作用=<b>刺激预测刺激</b>（被动），操作条件作用=<b>行为决定后果</b>（主动）。</div>
+
+<section id="c6s1">
+<h3>6.1　经典条件作用（Pavlov）</h3>
+<div class="def"><span class="lb">定义</span><b>经典条件作用（classical conditioning）</b>：一个<b>中性刺激</b>通过与<b>天然反应性刺激</b>反复配对，最终单独引发<b>条件反应</b>的学习。四个术语（以巴甫洛夫的狗为例）：<b>无条件刺激（UCS）</b>=食物（天然引发反应）；<b>无条件反应（UCR）</b>=流口水（天然、无需学）；<b>条件刺激（CS）</b>=铃声（原本中性，配对后获得意义）；<b>条件反应（CR）</b>=听铃流口水（学来的，形态类似 UCR 但由 CS 引发）。</div>
+<div class="def"><span class="lb">定义</span><b>经典条件作用的关键过程</b>：① <b>获得（acquisition）</b>：CS 与 UCS 配对（最佳时序：<b>CS 先出现、稍早于 UCS</b>，间隔 0.5s 左右效应最强——CS 要能「预测」UCS）；② <b>消退（extinction）</b>：CS 反复出现而<b>无</b> UCS → CR 逐渐减弱消失（注意：消退≠遗忘，见下）；③ <b>自发恢复（spontaneous recovery）</b>：消退后休息一段时间再给 CS，CR 会<b>部分回来</b>（说明痕迹没删，只是被抑制）；④ <b>刺激泛化（generalization）</b>：与 CS 相似刺激也引发 CR（小阿尔伯特对<b>所有毛茸茸东西</b>恐惧；「一朝被蛇咬」泛化到井绳）；⑤ <b>刺激辨别（discrimination）</b>：只对 CS 反应、不对相似刺激反应（训练出来的精细化）；⑥ <b>高级条件作用（二阶）</b>：已建立的 CS1 再与新的中性刺激 CS2 配对 → CS2 也能引发 CR（CS1 当「新 UCS」用，可多级链式）。</div>
+<div class="thm"><span class="lb">原理</span><b>经典条件作用的心理意义与案例</b>：① <b>情绪学习</b>：恐惧条件作用——UCS=电击，UCR=恐惧，CS=白光 → 此后见白光即恐惧（小阿尔伯特实验：Watson &amp; Rayner, 1920，白鼠=CS，巨响=UCS，恐惧=CR；后泛化到兔子、毛皮大衣、圣诞老人面具——该实验因<b>伦理问题</b>今不被允许，但结论被后续研究证实）；② <b>偏好与厌恶学习</b>：<b>味觉厌恶学习（Garcia 效应）</b>——老鼠吃了某味道食物后注射致吐剂，<b>一次配对</b>即终身厌恶该味道；特殊性：<b>长时距</b>（吃与吐可隔数小时仍可学）+ <b>生物准备性</b>（只对味道学，不对声音/光）——说明经典条件作用<b>不是</b>对称的「任何刺激都能配」，有机体有进化预设的「最容易学什么联结」；③ <b>广告</b>：产品=CS，愉悦画面/明星/音乐=UCS（引发好感 UCR）→ 反复配对后产品本身引发好感（CR）——这就是「品牌形象」的条件作用本质。</div>
+<div class="ex"><span class="lb">例1（术语填空+流程）</span>某人高中时被老师当众批评（UCS），从此一听到<b>上课铃声</b>就紧张出汗。① 指出 UCS、UCR、CS、CR。② 若大学后上课铃声不再引发紧张，是消退还是遗忘？如何验证？③ 若他对「任何类似铃声」（门铃、手机铃）也紧张，叫什么？<details class="sol"><summary>解</summary>
+① <b>UCS</b>=被当众批评（天然引发恐惧/紧张）；<b>UCR</b>=当时的紧张/出汗（天然反应）；<b>CS</b>=上课铃声（原本中性，与批评反复配对后获得意义）；<b>CR</b>=听到铃声就紧张出汗（学来的）。<br>
+② 是<b>消退</b>，不是遗忘。验证：让他休息一周后再单独听铃声——若紧张<b>部分回来</b>（自发恢复），证明痕迹仍在、只是之前被消退抑制；若是遗忘则不会恢复。<b>考点</b>：消退与遗忘的区分=自发恢复测试。<br>
+③ <b>刺激泛化</b>：与 CS（上课铃）相似的刺激（门铃、手机铃，共享「铃声」特征）也引发 CR。若要只对上课程反应、对其他铃声不反应，需训练<b>刺激辨别</b>。</details></div>
+<div class="fig">
+<svg viewBox="0 0 560 200" role="img" aria-label="经典条件作用三阶段">
+  <text class="lbl" x="60" y="24">阶段① 前训练</text>
+  <rect x="40" y="38" width="70" height="26" rx="6" fill="none" stroke="#6a7480" stroke-width="1.8"/>
+  <text class="sub2" x="48" y="55">铃声(中性)</text>
+  <text class="sub2" x="116" y="55">→ 无反应</text>
+  <rect x="200" y="38" width="80" height="26" rx="6" fill="none" stroke="#d0655f" stroke-width="1.8"/>
+  <text class="sub2" x="208" y="55">食物(UCS)</text>
+  <text class="sub2" x="286" y="55">→ 流口水(UCR)</text>
+  <text class="lbl" x="60" y="96">阶段② 配对</text>
+  <rect x="40" y="110" width="70" height="26" rx="6" fill="none" stroke="#2e86c1" stroke-width="1.8"/>
+  <text class="sub2" x="48" y="127">铃声(CS)</text>
+  <line class="ax" x1="110" y1="123" x2="130" y2="123"/>
+  <rect x="130" y="110" width="80" height="26" rx="6" fill="none" stroke="#d0655f" stroke-width="1.8"/>
+  <text class="sub2" x="138" y="127">食物(UCS)</text>
+  <text class="sub2" x="220" y="127">→ 流口水</text>
+  <text class="sub2" x="40" y="156">反复多次，CS 提前 0.5s 最佳</text>
+  <text class="lbl" x="60" y="180">阶段③ 后训练</text>
+  <rect x="200" y="168" width="70" height="26" rx="6" fill="none" stroke="#2e9e5b" stroke-width="2.2"/>
+  <text class="sub2" x="208" y="185">铃声(CS)</text>
+  <text class="sub2" x="276" y="185">→ 流口水(CR) ✔ 无需食物</text>
+</svg>
+<p class="cap"><b>图 6-1　经典条件作用三阶段</b>：中性刺激经「CS 先于 UCS」的配对获得反应引发能力；消退≠遗忘（可自发恢复）。</p>
+</div>
+</section>
+
+<section id="c6s2">
+<h3>6.2　操作条件作用（Thorndike、Skinner）</h3>
+<div class="def"><span class="lb">定义</span><b>操作条件作用（operant conditioning）</b>：行为的<b>后果</b>决定其未来出现概率的学习——有机体「操作」环境并承受后果。核心四概念（必背辨析表）：</div>
+<table>
+<tr><th></th><th><b>增加行为</b></th><th><b>减少行为</b></th></tr>
+<tr><td><b>给予</b>刺激</td><td><b>正强化（+R）</b>：给予<b>强化物</b>→ 行为↑（做完作业给糖）</td><td><b>正惩罚（+P）</b>：给予<b>厌恶刺激</b>→ 行为↓（超速被罚款）</td></tr>
+<tr><td><b>移除</b>刺激</td><td><b>负强化（−R）</b>：移除<b>厌恶刺激</b>→ 行为↑（系安全带=移除蜂鸣声）</td><td><b>消减/响应剥夺（−P）</b>：移除<b>强化物</b>→ 行为↓（没收手机）</td></tr>
+</table>
+<p style="margin-top:6px"><b>速记口诀</b>：「R 都增加行为，P 都减少行为；+ 是给予，− 是移除」。最高频易错点：<b>负强化 ≠ 惩罚</b>——负强化是<b>移除厌恶物来增加行为</b>（如吃药移除头痛→更常吃药），惩罚是<b>让行为减少</b>。看到「移除」先别急着说惩罚，看行为是增是减。</p>
+<div class="def"><span class="lb">定义</span><b>强化物与强化程序</b>：<b>初级强化物</b>（天然有效：食物、水、睡眠）、<b>条件强化物</b>（学会有效：钱、分数、表扬）、<b>普遍强化物</b>（对多数人都有效：社交关注）。<b>强化程序（schedule）</b>——按「维度」分两大类：① <b>连续强化</b>：每次行为都强化（学新技能最快，但<b>消退也最快</b>——一停奖励行为立刻消失）；② <b>间歇强化</b>（部分强化）：只强化部分行为，消退<b>极慢</b>（成瘾、赌博难戒的机制），又分四小类：<b>固定比率（FR）</b>（每 N 次：计件工资）、<b>可变比率（VR）</b>（平均 N 次、不确定：老虎机、抽卡——<b>最强、最抗消退</b>）、<b>固定时距（FI）</b>（每 T 时间后首次行为：定期交报告）、<b>可变时距（VI）</b>（平均 T 时间、不确定：随机抽查、刷「可能有人点赞」的手机）。</div>
+<div class="thm"><span class="lb">原理</span><b>惩罚的局限与替代</b>：惩罚能减少行为，但有四大副作用——① 引发<b>恐惧/攻击</b>；② 教会「别被抓」而非「别做」（行为转入地下）；③ 对<b>厌恶刺激的强度与及时性</b>要求高，现实中难做到；④ 不告诉你「该做什么」（只减不增）。因此现代行为治疗/教育更倾向<b>用强化替代惩罚</b>：<b>区别强化（DRI）</b>=强化「想要的替代行为」+ 对原行为<b>消退</b>（如孩子摔玩具要关注→摔时完全无视[消退]+安静玩耍时给关注[强化替代行为]）。<b>代币制（token economy）</b>：用代币（积分/贴纸）作条件强化物，可兑换真实强化物——医院精神病房、课堂、宠物训练广泛使用（第15章行为治疗的工具）。</div>
+<div class="ex"><span class="lb">例2（辨析+应用设计）</span>① 逐一判断下列属于正强化/负强化/正惩罚/消退：a. 学生答对题老师表扬 b. 司机系上安全带后仪表台蜂鸣停止 c. 员工迟到被扣工资 d. 孩子哭闹要糖，家长完全不理睬 e. 戒烟者用口香糖替代并自我奖励 f. 老师对上课说话的学生点名批评。② 设计一个用「区别强化」减少孩子饭前看平板的方案（写出消退+强化替代行为两部分）。<details class="sol"><summary>解</summary>
+① a.<b>正强化</b>（给予表扬→答题行为↑）；b.<b>负强化</b>（移除蜂鸣→系安全带行为↑，注意行为是「增加」的）；c.<b>正惩罚</b>（给予扣工资→迟到行为↓）；d.<b>消退</b>（哭闹不再得到「糖/关注」这一强化物→哭闹行为逐渐↓——注意消退=移除强化物，不是施加厌恶刺激）；e.<b>正强化</b>（给予奖励→戒烟行为↑）；f.<b>正惩罚</b>（给予批评→说话行为↓，虽然「批评」本身可能对该生是负强化物——若他喜欢被关注，则实际效果可能是强化！提示：判断要看<b>刺激对该个体的效价</b>+<b>行为增减方向</b>双标准）。<br>
+② <b>消退</b>部分：饭前孩子要求看平板时，家长<b>不给平板且不给关注</b>（不拒绝、不发火、不解释——任何反应都可能成为强化物）→ 哭闹/要求行为随时间减少。<b>强化替代行为</b>部分：提前教并强化「饭前可做替代活动」（如玩积木、听故事、帮忙摆碗筷）——孩子发起这些行为时<b>立即给予关注/代币</b>。关键：<b>强化替代行为要早于消退见效</b>，否则孩子处于「行为真空」期最易崩溃。<b>防复发</b>：初期对「没要平板」的平静表现也给间歇强化（防「消退爆发」extinction burst——消退初期行为常先<b>加剧</b>再减少，家长此时最容易破戒）。</details></div>
+<div class="tip"><span class="lb">消退爆发（extinction burst）</span>消退刚开始，行为常<b>先变本加厉</b>（哭得更凶、闹得更大）——因为「升级反应」过去偶尔有效过（间歇强化史）。此时坚持策略+同时强化替代行为；若家长在此刻让步（给平板），等于<b>间歇强化了极端行为</b>，下次闹得更大。这是行为管理中最反直觉、最考验执行力的时刻。</div>
+<div class="sum" style="margin-top:4px"></div>
+</section>
+
+<section id="c6s3">
+<h3>6.3　观察学习（Bandura）</h3>
+<div class="def"><span class="lb">定义</span><b>观察学习 / 替代学习（observational learning）</b>：通过<b>观察他人（榜样）的行为及其后果</b>而学习，无需亲自试错或强化。四个必要过程（ABCD 模型）：<b>注意（Attention）</b>（注意到榜样的关键行为——受榜样显著性、与自我的相似性影响）、<b>保持（Retention）</b>（以表象/言语编码存入记忆）、<b>复制（Reproduction）</b>（有运动/认知能力把表象转成行为）、<b>动机（Motivation）</b>（有理由去做——受<b>替代强化</b>驱动：看到榜样被奖励→自己想模仿；看到榜样被惩罚→抑制模仿）。</div>
+<div class="thm"><span class="lb">原理</span><b>Bobo 玩偶实验（Bandura, 1961）</b>：儿童看成人对充气 Bobo 玩偶暴力（拳打脚踢+语言攻击）后，进入有玩偶的房间——实验组儿童<b>复现了暴力行为，甚至发明了成人没做过的攻击动作</b>（「新行为」的模仿）；对照组（看非暴力成人）攻击显著少。后续变体：<b>看到榜样被奖励→攻击更多；看到榜样被惩罚→攻击更少</b>（替代强化/替代惩罚有效）。结论：① 攻击等复杂行为可以<b>纯观察</b>习得，无需亲自强化；② 惩罚能<b>抑制表现</b>但不一定消除<b>行为潜能</b>（被惩罚组若给予奖励，攻击行为又回来了——「习得」与「表现」分离）。</div>
+<div class="ex"><span class="lb">例3</span>① 用 ABCD 模型分析「孩子看了大人酒驾没出事，自己长大后也开始酒驾」——哪个环节最可能是干预点？② Bobo 实验中「被惩罚组的儿童在给予奖励后又攻击玩偶」说明了什么？这对「惩罚能否消除攻击」有何启示？<details class="sol"><summary>解</summary>
+① <b>注意</b>：注意到父母酒驾（榜样显著、且是亲人=高度注意）；<b>保持</b>：记住「酒驾没被抓/没出事」的行为-后果配对；<b>复制</b>：有驾驶能力后可执行；<b>动机</b>：看到榜样<b>未被惩罚</b>（甚至「成功逃脱」）= 替代负强化（避免被抓的焦虑被「没事」移除）+ 无替代惩罚信号 → 动机最高。干预点：<b>动机环节</b>最有效——让孩子看到酒驾的<b>真实后果</b>（事故案例、被罚、被捕=替代惩罚）能显著抑制；同时<b>注意环节</b>（父母不酒驾、或酒驾时被明确制止并承受后果）切断源头。注意/保持/复制三个环节都难以事后干预（行为已学会），动机是唯一「随时可加」的刹车。<br>
+② 说明：<b>惩罚抑制的是「表现」而非「习得」</b>——暴力行为的编码（保持）早已完成，惩罚只在「当下」降低动机（不想挨罚），并未删除行为潜能；一旦<b>出现更强的替代强化</b>（奖励），被压抑的行为立刻表达。启示：单纯惩罚不能「教会不攻击」，只能「暂时藏起来」；有效方案=<b>惩罚（抑制表现）+ 强化非暴力替代行为 + 示范非暴力榜样</b>三管齐下。</details></div>
+</section>
+
+<section id="c6s4">
+<h3>6.4　认知学习</h3>
+<div class="def"><span class="lb">定义</span><b>认知学习（cognitive learning）</b>：学习发生在<b>内部认知结构</b>（表象、图式、认知地图）的变化，不一定外显为行为。三个经典证据：① <b>顿悟（insight）</b>——Köhler 的黑猩猩实验：Sultan 把短杆+长杆组合够到箱外香蕉（「啊哈时刻」——突然解决问题，无渐进试错）；② <b>潜伏学习（latent learning）</b>——Tolman 的老鼠迷宫：无强化组前期跑圈成绩=对照组（看似没学），<b>后期给予奖励后成绩立刻超越</b>从未受强化组 → 说明<b>学习早已发生（认知地图已建），只是没有外显表现</b>——学习的「表现」取决于<b>动机（强化）</b>，不是学习本身；③ <b>认知地图（cognitive map）</b>：Tolman 证明老鼠脑中形成的是<b>空间关系</b>的整体表征，不是「左转-右转」的肌肉习惯（改变路径后老鼠能快速走新捷径——若是习惯化则不能）。</div>
+<div class="thm"><span class="lb">原理</span><b>行为主义 vs 认知取向的和解</b>：认知学习<b>不否定</b>条件作用，而是指出条件作用只是学习的「最表层」——行为主义无法解释「顿悟」「潜伏学习」「无奖励也学」等现象。当代整合：<b>学习=条件作用（外显联结）+ 认知表征（内部模型）+ 社会观察（替代）</b>三层并存，不同任务激活不同层（学骑自行车=操作条件作用+程序性记忆；学解题=认知图式+顿悟；学社会规范=观察学习）。考试辨析：「老鼠没奖励时没学到东西」是<b>行为主义旧观点</b>，被 Tolman 的潜伏学习<b>证伪</b>——正确表述是「学到了但没表现」。</div>
+<div class="tip"><span class="lb">新近证据与争议</span>小艾伯特实验（附录E.2）是「条件恐惧」的标志性起点，但它是<b>单被试、无消退、违反当代伦理</b>的研究——引用时请说「条件恐惧有大量后续证据」，而不是把这个实验当证据本身。</div>
+<div class="sum"><span class="lb">本章要点</span>① 学习=经验引起的相对持久变化（排除疲劳/药物/成熟）；② 经典条件作用四术语（UCS/UCR/CS/CR）+ 六大过程（获得/消退/自发恢复/泛化/辨别/高级）；消退≠遗忘（自发恢复是判据）；味觉厌恶=一次配对+长时距+生物准备性；③ 操作条件作用四概念表（正强/负强/正惩/消退）——<b>负强化≠惩罚</b>是头号易错；强化程序：VR 最抗消退（赌博/抽卡机制）；惩罚有四大副作用，现代用<b>区别强化</b>替代；④ 消退爆发：消退初期行为先加剧；⑤ 观察学习 ABCD（注意-保持-复制-动机），Bobo 玩偶=纯观察习得暴力，惩罚只抑表现不删潜能；⑥ 认知学习：顿悟、潜伏学习（学到≠表现）、认知地图；⑦ 整合：三层学习机制并存，按任务激活。</div>
+</section>
+
+<h2 class="chapter" id="ch7">第七章　记忆<small>「存储与检索」：海马是前台，皮层是仓库——信息如何被写入、保管、取回，以及为什么会「丢」</small></h2>
+<p>记忆（memory）是全书考点最密集的一章。核心问题只有三个：<b>怎么存进去（编码）</b>、<b>存在哪（存储）</b>、<b>怎么拿出来（提取）</b>——遗忘则是这条流水线上任何一环「掉链子」。本章先讲三大加工（7.1），再拆记忆系统（7.2：感觉记忆/短时/长时，陈述性 vs 程序性），然后系统回答「为什么忘」（7.3），最后讲「怎么记牢 + 记忆其实会造假」（7.4）。第2章 H.M. 案例的完整解读在这里展开。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（海马、杏仁核、皮层）、第4章（注意——编码的守门人）、第5章（睡眠——记忆巩固）。<b>为什么排第七</b>：第8章思维语言（图式依赖长时记忆）、第13章发展（记忆能力随年龄飞跃）、第15章（PTSD 与情绪记忆）都建立在本章之上。<b>支撑后续</b>：提取线索 → 第14章目击证词不可靠；编码特异性 → 学习策略；情绪增强记忆 → 第11章。</div>
+<div class="tip"><span class="lb">大白话</span><b>记忆不是录像带，而是「每次取用都重写一遍的便签系统」</b>。三个关键词：<b>编码</b>（把信息「写」进去——写多深、用什么方式写，决定存得牢不牢）；<b>存储</b>（存在哪——海马=临时便签台，皮层=长期档案库，情绪强的记忆由杏仁核「加粗标红」）；<b>提取</b>（凭线索「查」出来——线索不对，内容再在也取不出）。最重要的反直觉结论：① 遗忘大多<b>不是</b>信息丢失，而是<b>提取失败</b>（「话到嘴边」tip of the tongue）；② 记忆是<b>重构</b>的——每次回忆都在「重新写」，所以目击证词会被提问方式污染（第14章）；③ 「我记得小时候的事」——5 岁前的自传体记忆<b>基本不可靠</b>（海马未成熟+无语言编码）。</div>
+
+<section id="c7s1">
+<h3>7.1　记忆的三大加工</h3>
+<div class="def"><span class="lb">定义</span><b>记忆的三种能力</b>（三大加工对应的功能）：<b>编码（encoding）</b>= 把输入转化为可存储的形式（「5-12-88」编码为「五、十二、八十八」的数字串 or「5 月 12 日」的日期——编码方式不同，记忆效果天差地别）；<b>存储（storage）</b>= 信息随时间的保持（从秒到天到终生）；<b>提取（retrieval）</b>= 需要时把存储的信息调出。三大提取形式：<b>再认（recognition）</b>（见过→认出，如选择题）、<b>回忆（recall）</b>（无提示调出，如填空题）、<b>再学习（relearning/savings）</b>（重新学比初学快多少——测量「隐性记忆」的指标）。</div>
+<div class="thm"><span class="lb">原理</span><b>加工水平（levels of processing, Craik &amp; Lockhart 1972）</b>：记忆保持量取决于<b>加工深度</b>——<b>结构加工</b>（字形：「R」有几个字母？）&lt; <b>语音加工</b>（读起来像什么：「cat」和「dog」押韵吗？）&lt; <b>语义加工</b>（意义：「cat」是动物吗？）——语义加工最深、保持最好。推论（直接指导学习）：<b>死记硬背（浅）&lt; 理解+组织+联想（深）</b>；自传体细节、与自我相关（「这个概念和我有什么关系？」）的信息记得最牢（<b>自我参考效应</b>）。考试辨析：加工水平说解释的是<b>深度</b>，不解释<b>系统</b>（存在哪）——两者互补不冲突。</div>
+<div class="ex"><span class="lb">例1</span>① 区分再认与回忆：驾照考试中「判断题」与「默写交规条文」分别属于哪种？难度差异的原因是什么？② 解释「加工水平」如何说明「抄写单词 5 遍不如用单词造 1 个跟自己相关的句子」。<details class="sol"><summary>解</summary>
+① 判断题=<b>再认</b>（选项提供线索，只需「见过→匹配」）；默写=<b>自由回忆</b>（无任何提示，需自行搜索并重建）。难度差异：再认的提取线索是<b>目标本身</b>（刺激即线索），回忆的线索必须由记忆痕迹<b>自带</b>——线索越少提取越难，所以回忆 &gt; 再认（难度），回忆测试出来的「真掌握」也更可靠（考试建议多用回忆形式）。<br>
+② 抄写 5 遍=<b>结构/语音浅加工</b>（重复「形状-发音」，未触及意义）；造句=<b>语义深加工</b>（激活概念网络、建立多重联结）+ <b>自我参考</b>（与自身经验绑定，自我相关记忆提取线索更多）→ 语义+自我参考双重深度加工 &gt; 机械重复。<b>学习建议</b>：把「重复次数」换成「加工深度」——理解、举例、联系自己、教别人（输出=深层提取练习）。</details></div>
+</section>
+
+<section id="c7s2">
+<h3>7.2　记忆系统</h3>
+<div class="def"><span class="lb">定义</span><b>多存储模型（Atkinson &amp; Shiffrin）</b>：信息流经三级——① <b>感觉记忆（sensory memory）</b>：保持极短（<b>图像记忆 icon 约 0.5–2s</b>，<b>回声记忆 echo 约 3–4s</b>），容量大但未加工（你「看见」的是整幅场景，但注意力只放行一小部分）；② <b>短时记忆/工作记忆（STM/WM）</b>：保持 <b>~20–30s</b>（不复习就忘），容量 <b>7±2 个组块（chunk）</b>（Miller, 1956；注意：「组块」不是「项目」——把 1-5-9-2-5-3-7-9 组块为「159-2537-9」电话号格式，容量立即扩大）；③ <b>长时记忆（LTM）</b>：容量<b>理论上无限</b>、保持<b>终生</b>（但提取依赖线索）。信息从 STM 进入 LTM 的关键机制=<b>复述（rehearsal）</b>——但<b>维持性复述</b>（机械重复）效果远逊<b>精细复述</b>（建立意义联结，即深度加工）。</div>
+<div class="def"><span class="lb">定义</span><b>工作记忆（Baddeley 模型）</b>：STM 的升级版——不是「一个仓库」而是<b>执行系统 + 两个从属系统</b>：<b>语音回路</b>（语音信息，容量约 2s，复述维持）、<b>视空间画板</b>（图像/空间，如心算时「转」立方体）、<b>中央执行系统</b>（注意分配与协调，受前额叶支持）、<b>情景缓冲</b>（多通道信息整合）。日常「一边听指令一边画图」用的就是工作记忆——ADHD 的核心困难正在于<b>中央执行</b>功能弱。</div>
+<div class="def"><span class="lb">定义</span><b>长时记忆的两大分类（H.M. 案例的核心结论）</b>：① <b>陈述性记忆（declarative/explicit）</b>——「可言说」的事实与事件，需<b>意识参与</b>提取，又分：<b>语词记忆/语义记忆</b>（世界知识：首都、单词含义）+ <b>情景记忆</b>（个人经历：昨天的晚餐，带时空标签）；② <b>程序性记忆（procedural/implicit）</b>——「会做但说不出」的技能（骑车、打字、游泳），提取<b>无需意识</b>，对<b>重复练习</b>敏感。<b>H.M.</b>（双侧海马切除）：新情景记忆丧失（每天像初次见面），但<b>搭积木手艺进步</b>（程序性记忆完好）、<b>语义记忆部分保留</b>（能学新词）→ 证明<b>海马对情景/陈述性记忆必要，对程序性记忆非必要</b>——记忆系统分离的第一证据。</div>
+<div class="def"><span class="lb">定义</span><b>其他内隐记忆</b>：<b>启动效应（priming）</b>（先见「医生」再补全「_URSON」→ 更易补「N」[护士]——先前的暴露促进后续加工，无需意识到）；<b>条件化情绪反应</b>（恐惧条件作用，杏仁核参与）；<b>运动技能</b>。内隐记忆（程序性+启动+条件化）在<b>顺行性遗忘患者</b>中大多保留——与外显记忆的双系统格局。</div>
+<div class="thm"><span class="lb">原理</span><b>记忆巩固（consolidation）与系统账本</b>：新记忆最初依赖<b>海马</b>（临时便签台），在<b>慢波睡眠</b>中海马「回放」→ 逐步转移（系统巩固 systems consolidation）到<b>大脑皮层</b>长存（天-月级）。证据：H.M. <b>远事记忆</b>（幼年记忆）相对保留（海马损伤前已巩固到皮层），<b>近事</b>持续丢失（还没转移）；睡眠剥夺后次日记忆测试成绩下降（第5章）。<b>情绪增强</b>：<b>杏仁核</b>标记情绪显著事件 → 增强海马巩固 → 「平淡的周一忘记，被骂的那天记一辈子」——应激激素（肾上腺素/皮质醇）是分子机制（第11章压力记忆的基础）。</div>
+<div class="ex"><span class="lb">例2</span>① 患者 K 双侧海马损伤后：能认得 30 年前的结婚照（远事），却无法记住昨天早餐（近事）；能学会折纸新花样（练习后越折越快），但说不上「学了什么」。用双系统+巩固理论完整解释这三个事实。② 为什么「背单词 24 小时后测」比「背完 10 分钟后测」更能反映真实保持？（提示：存储痕迹 vs 短时残留）<details class="sol"><summary>解</summary>
+① <b>远事保留</b>：幼年记忆在损伤<b>之前</b>已经系统巩固转移至皮层，不再依赖海马 → 可提取。<b>近事丧失</b>：新记忆需要海马「临时保管 + 睡眠巩固转移」，海马没了 → 无法形成长时陈述性记忆（顺行性遗忘）。<b>折纸进步但说不出</b>：折纸=程序性记忆（小脑/基底节系统支持），<b>不依赖海马</b> → 可学习；「说不出」=陈述性报告需海马 → 缺失。三个事实共同支持：<b>海马管「可言说的新记忆」，不管「会做的技能」与「已巩固的旧记忆」</b>。<br>
+② 10 分钟后测：成绩里混有<b>短时记忆残留</b>（还没消退的 STM 痕迹）+ 已编码的 LTM 痕迹，两者叠加 → 高估真实 LTM 保持；24 小时后：STM 残留彻底消失，成绩<b>纯反映</b>进入 LTM 的编码质量 → 才是「真的记住了吗」的测度。<b>考点</b>：短期测试测的是「编码+残留」，长期测试才测「巩固」。</details></div>
+<div class="fig">
+<svg viewBox="0 0 560 250" role="img" aria-label="记忆信息加工模型">
+  <rect x="20" y="40" width="120" height="60" rx="8" fill="none" stroke="#6a7480" stroke-width="2"/>
+  <text class="lbl" x="38" y="66">感觉记忆</text>
+  <text class="sub2" x="32" y="86">0.5–4s · 容量大</text>
+  <line class="ax" x1="140" y1="70" x2="180" y2="70"/>
+  <text class="sub2" x="144" y="60">注意</text>
+  <rect x="182" y="40" width="130" height="60" rx="8" fill="none" stroke="#2e86c1" stroke-width="2"/>
+  <text class="lbl" x="196" y="66">短时/工作记忆</text>
+  <text class="sub2" x="194" y="86">~20–30s · 7±2 组块</text>
+  <line class="ax" x1="312" y1="70" x2="352" y2="70"/>
+  <text class="sub2" x="314" y="60">复述</text>
+  <rect x="354" y="40" width="130" height="60" rx="8" fill="none" stroke="#2e9e5b" stroke-width="2.4"/>
+  <text class="lbl" x="366" y="66">长时记忆</text>
+  <text class="sub2" x="366" y="86">容量无限 · 终生</text>
+  <line class="ax" x1="419" y1="100" x2="419" y2="130"/>
+  <text class="sub2" x="428" y="120">提取（线索）</text>
+  <rect x="354" y="132" width="130" height="44" rx="8" fill="none" stroke="#c99a2e" stroke-width="1.8"/>
+  <text class="sub2" x="372" y="158">意识可用：再认/回忆</text>
+  <text class="sub2" x="150" y="130">海马=临时便签台</text>
+  <path d="M160 138 Q 240 190 360 158" fill="none" stroke="#7d5ba6" stroke-width="2" stroke-dasharray="5 4"/>
+  <text class="sub2" x="200" y="186">慢波睡眠中巩固 → 转移皮层长存</text>
+  <circle cx="250" cy="120" r="26" fill="none" stroke="#d0655f" stroke-width="1.8"/>
+  <text class="sub2" x="238" y="124">杏仁核</text>
+  <text class="sub2" x="196" y="216">情绪标记 → 增强巩固（杏仁核-海马）</text>
+</svg>
+<p class="cap"><b>图 7-1　记忆多存储模型与巩固通路</b>：注意放行 → STM 组块 → 复述进 LTM；海马临时保管、睡眠中转移皮层；杏仁核为情绪记忆「加粗标红」。</p>
+</div>
+</section>
+
+<section id="c7s3">
+<h3>7.3　遗忘：原因与机制</h3>
+<div class="def"><span class="lb">定义</span><b>遗忘（forgetting）</b>：信息无法被提取或彻底丢失。<b>遗忘曲线（Ebbinghaus, 1885）</b>：无意义音节的保持量随时间<b>先快后慢</b>下降（20 分钟忘 ~40%，1 天忘 ~66%，6 天后趋于平台）。意义材料（诗歌、故事）遗忘<b>显著慢于</b>无意义音节——「有意义 = 天然抗遗忘」。</div>
+<div class="def"><span class="lb">定义</span><b>遗忘的四大机制</b>（考试辨析核心）：</div>
+<table>
+<tr><th>机制</th><th>内容</th><th>关键证据/例子</th></tr>
+<tr><td><b>提取失败</b>（cue-failure）</td><td>信息<b>还在</b>，只是线索不对取不出——「舌尖现象」TOT（tip of the tongue）：词在嘴边、说出「以 X 开头、两字」却卡住</td><td>给首字母提示后能说出 → 证明「在但取不出」；提取练习（主动回忆）能防</td></tr>
+<tr><td><b>衰减（decay）</b></td><td>痕迹随时间<b>自然消退</b>（不用则废）</td><td>支持证据最弱（动物实验：长时间不提取后痕迹消失）；人类「纯时间」遗忘大多可用干扰解释</td></tr>
+<tr><td><b>干扰（interference）</b></td><td>其他信息「撞」进来了</td><td><b>前摄抑制</b>（旧的干扰新的：先学西班牙语再学法语，前者干扰后者）；<b>倒摄抑制</b>（新的干扰旧的：学法语后西班牙语的某些词变得难取）。经典实验：两组学词表 A，一组中间学 B 一组中间休息 → 学 B 组回忆 A 更差 = 倒摄抑制证据</td></tr>
+<tr><td><b>动机性遗忘</b>（repression/motivated）</td><td>因<b>情绪痛苦</b>而主动压抑（弗洛伊德： repression 压抑）</td><td>创伤后「想不起」；现代用<b>提取失败+动机回避</b>解释：反复回避回忆 → 提取路径未强化 → 越来越难取出（不是「删」了）</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>干扰理论的两个推论（直接应用）</b>：① <b>分散学习 &gt; 集中突击</b>——把 6 小时复习拆成 3 天×2h，每次「重新提取」都重建提取路径，且不同内容间的干扰被时间隔开；② <b>间隔效应（spacing effect）</b>——「今天背 3 遍」不如「今天、明天、后天各 1 遍」：每次在<b>即将遗忘时</b>提取效果最好（「必要难度 desirable difficulties」——提取费力=学得深）。③ <b>相似材料分组</b>：不同科目交替复习（数学→英语→历史）比连刷一科更能防<b>前摄/倒摄干扰</b>（材料越相似干扰越强）。</div>
+<div class="def"><span class="lb">定义</span><b>遗忘的「信息加工」视角整合</b>：现代主流把遗忘归为<b>编码不足 &gt; 存储失败 &gt; 提取失败</b>的排序——多数「忘」其实是<b>当初就没编码深</b>（加工水平太浅），其次是<b>干扰破坏了提取路径</b>，纯衰减占比最小。临床对应：<b>阿尔茨海默病</b>=存储失败（海马-皮层神经元死亡，新记忆无法固化）；<b>正常衰老</b>=提取变慢变费力（信息还在，线索利用变差）——两者的干预策略完全不同（前者无药可逆，后者靠提取练习+辅助线索）。</div>
+<div class="ex"><span class="lb">例3（机制辨析）</span>逐一判断下列「忘」最可能属于哪种机制，并给出区分性证据：① 同学名在嘴边说不出，看到名单立刻认出 ② 学完 A 语言再学 B 语言后，A 的词汇变难取 ③ 创伤后「完全不记得」事故过程，多年后在相似情境下突然「涌出来」 ④ 连续 3 天不复习后，第一天忘得多、之后忘得慢 ⑤ 老花眼看菜单困难，但内容本身记得。<details class="sol"><summary>解</summary>
+① <b>提取失败</b>（TOT 舌尖现象）：区分证据=给<b>线索</b>（首字母/同义词）后能取出 → 信息在、路径弱。<br>
+② <b>倒摄抑制</b>（新学 B 干扰旧有 A）：区分证据=让受试<b>只复习 B 一段时间</b>后 A 的回忆更差（若 A 先学 B 后学，A 更差=倒摄；反之先 B 后 A，B 更差=前摄）——方向由「时间先后×新旧」决定。<br>
+③ <b>动机性遗忘（压抑）</b>：区分证据=「完全不记得」+ 情绪负荷高 + 后续<b>自发恢复</b>（类似条件作用的自发恢复——回避越久，突然触发越强烈）。注意现代解释更倾向「提取失败+动机回避」：不是删除，是提取路径被情绪系统主动抑制。<br>
+④ <b>遗忘曲线的正常时间效应</b>（先快后慢）——严格说这是<b>现象</b>不是单一机制；机制层面=随时间累积的<b>干扰</b>（间隔越长，介入的其他记忆越多）+ 痕迹巩固程度。<br>
+⑤ <b>不是记忆问题</b>——是<b>视觉输入/感知</b>问题（老花=晶状体调节下降，第3章），信息根本没进入编码 → 不属于遗忘四大机制。<b>考点</b>：「忘」之前先确认「信息是否被正常输入」——感知缺陷导致的「记不住」不是记忆遗忘。</details></div>
+</section>
+
+<section id="c7s4">
+<h3>7.4　记忆的增强与重构</h3>
+<div class="def"><span class="lb">定义</span><b>提取线索与编码特异性（encoding specificity）</b>：提取成功度取决于<b>提取时线索与编码时线索的匹配度</b>——「在哪学的就在哪考」效果最好（<b>情境依赖性记忆</b>：潜水员在水下比在陆地回忆水下学的东西更好；<b>状态依赖性记忆</b>：醉酒时学的酒桌八卦，微醺时更容易想起）。应用：考试前<b>复现编码情境</b>（去原教室、用同一本笔记、保持相同状态）。</div>
+<div class="def"><span class="lb">定义</span><b>记忆术（mnemonics）</b>（主动增强编码的工具）：① <b>组块</b>（分块缩小 STM 负荷）；② <b>定位法/记忆宫殿</b>（把待记项目放在熟悉空间的不同位置，提取时「走一遍」空间——利用强韧的空间记忆带动弱韧的语义记忆）；③ <b>首字成句法</b>（「精卫填海」记天干地支——把语义无关联组块转成语义关联）；④ <b>谐音法</b>（pi=3.14159「派要定」）。共同原理：<b>把浅加工转深加工、把孤立项目转关联结构</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>记忆是重构的（reconstructive memory）——「虚假记忆」科学</b>：回忆不是「播放录像」，而是<b>每次提取时凭线索重建</b>（Tulving 情景记忆=记忆痕迹+当时再体验；Bartlett 1932「幽灵的战争」：被试复述故事时<b>添油加醋、删减细节、让故事更符合自己的文化逻辑</b>——记忆在「同化」中变形）。<b>Loftus 误导信息效应（misinformation effect）</b>：事后提供<b>错误线索</b>会改变目击者记忆——经典实验：看车祸视频，问「两车<b>撞碎（smashed）</b>时多快」vs「<b>接触（contacted）</b>时多快」→ 前者估计速度显著更高，且<b>一周后更可能「记得」现场有玻璃碎片</b>（实际没有！）——<b>提问用词不仅扭曲估计，还能植入「虚假细节」</b>。应用：① 司法——目击证词<b>不可靠</b>，警方提问需标准化（认知访谈法：回到原情境、倒叙、多视角，避免诱导性提问）；② 心理治疗——「恢复的记忆」（recovered memory）可能是<b>治疗中的误导信息植入</b>，需谨慎鉴别（第15章）。</div>
+<div class="def"><span class="lb">定义</span><b>其他记忆增强/损害因素</b>：① <b>情绪</b>：高唤醒事件记忆更牢（杏仁核-海马，「闪光灯记忆」——9/11 当天你在哪？——但<b>闪光灯记忆的细节准确度常被高估</b>，核心事件牢、细节会漂）；② <b>睡眠</b>：睡前学习+慢波睡眠=巩固窗口（第5章）；③ <b>提取练习效应（testing effect）</b>：<b>主动回忆</b>比重读更能长期保持（「测一次」≈「多学一次」）——最被低估的学习技巧；④ <b>前额叶</b>：工作记忆容量与中央执行（第7.2 节）；⑤ <b>药物</b>：酒精/苯二氮䓬损害编码（「断片」=编码失败，不是「忘了」）。</div>
+<div class="ex"><span class="lb">例4（设计实验+应用）</span>① 设计一个实验证明「提取练习效应」（主动回忆 &gt; 重读）：写出自变量、因变量、对照组、关键控制。② 一名律师想用「那辆车是不是撞碎了玻璃？」来诱导证人。用 Loftus 研究说明这种做法为何危险（对证人、对庭审各有什么后果），并给出「认知访谈法」中替代该问法的正确方式。<details class="sol"><summary>解</summary>
+① <b>IV</b>：学习后任务类型——A 组「提取练习」（自由回忆测试词表）、B 组「重读」（再次阅读词表，时长匹配）、C 组「控制」（不做额外任务）。<b>DV</b>：24h 后自由回忆正确率。<b>关键控制</b>：三组<b>总学习时长相同</b>（B 组重读时间=A 组回忆时间——排除「时间投入」混淆）；词表、被试随机分配、测试时统一无提示。<b>预期结果</b>：A &gt; B &gt; C，且<b>7 天后差距更大</b>（提取练习的长期优势）。<b>机制</b>：主动回忆=费力提取（必要难度）→ 提取路径强化+元记忆监控激活；重读=流畅但浅（「我认得」的错觉≠「我记得」——<b>熟悉感错觉</b>）。<br>
+② <b>对证人</b>：「撞碎」一词<b>植入</b>「玻璃碎片」细节 → 证人事后「想起」碎片，且<b>自信度</b>同步升高（自信≠准确，Loftus 反复证明）——证词从「真记忆」变成「真记忆+植入细节」的混合体。<b>对庭审</b>：被污染的证词可能导致<b>错误定罪</b>（美国无罪计划 DNA 翻案中，目击误认是最常见错误原因）。<b>认知访谈法正确问法</b>：开放式、非诱导——「请描述你看到的一切，从开始到结束」→ 待自由陈述后，再温和追问「你看到玻璃了吗？看到的是什么状态？」（<b>让证人先说，研究者后问</b>；避免形容词/动词暗示；必要时回到现场重建情境）。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 三大加工：编码（深度决定保持）、存储（海马→皮层巩固）、提取（再认/回忆/再学习）；② 三级存储：感觉（0.5–4s）→ STM（7±2 组块、20–30s）→ LTM（无限、终生）；工作记忆=语音回路+视空间画板+中央执行；③ 双系统：陈述性（语义+情景，需意识，海马依赖）vs 程序性（技能，无需意识，不依赖海马）——H.M. 案例是核心证据；④ 巩固：慢波睡眠中海马回放→转移皮层；杏仁核增强情绪记忆；⑤ 遗忘四机制：提取失败（最常见）、衰减（证据弱）、干扰（前摄/倒摄）、动机性（压抑）；⑥ 干扰推论：分散学习、间隔效应、必要难度、相似材料分组；⑦ 增强：编码特异性（情境/状态依赖）、记忆术（组块/宫殿/首字/谐音）、提取练习效应（最被低估）；⑧ <b>记忆是重构的</b>：Bartlett 同化、Loftus 误导信息（提问用词植入虚假细节）→ 目击证词不可靠、司法需标准化访谈。</div>
+</section>
+
+<h2 class="chapter" id="ch8">第八章　思维与语言<small>「软件的核心算法」：概念、问题解决、决策偏差，以及人类独有的语言如何塑造（或被塑造）思维</small></h2>
+<p>有了感觉知觉（输入）、记忆（存储），大脑接下来要做的是<b>用信息</b>：形成概念、解决问题、做判断、用语言交流。本章前半（8.1–8.3）讲<b>思维</b>——概念与表象、问题解决的两条路（算法 vs 启发式）、以及为什么人类决策系统性地「不理性」（判断偏差）；后半（8.4–8.5）讲<b>语言</b>——结构层级（音素→词素→句法）、儿童如何获得语言、语言与思维是否互相塑造。第9章智力、第14章社会判断都建立在本章的「启发式-偏差」框架上。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第4章（知觉的组织为概念提供结构原型）、第7章（长时记忆的图式=思维的「素材库」）。<b>为什么排第八</b>：第9章智力本质是「思维效率」的测量；第14章归因/说服=社会情境中的判断偏差；第15章认知行为疗法直接修正本章的偏差。<b>支撑后续</b>：启发式 → 第14章社会判断；语言发展 → 第13章认知发展的语言期；框架效应 → 营销与公共政策（「损失框架」比「收益框架」更有效）。</div>
+<div class="tip"><span class="lb">大白话</span><b>思维 = 大脑的「内部语言运算」</b>：把记忆里的概念组合、推理、判断，解决眼前的问题。三个关键认知升级：① 解决问题有「笨办法」（<b>算法</b>：穷举，保证对但慢）和「聪明办法」（<b>启发式</b>：走捷径，快但会出错）——人类 99% 的决策走启发式；② 启发式的出错不是「偶然失误」，而是<b>系统性偏差</b>（Kahneman：「系统 1」快而直觉，「系统 2」慢而理性，日常系统 1 占主导，且系统 1 的产出常常错得很有规律）；③ 语言不只是「表达思维的工具」，它<b>反过来框定</b>你能想什么、注意什么（说某种语言的群体在颜色、空间、时间上的知觉确有差异）——但影响是「便利」而非「牢笼」（萨丕尔-沃尔夫弱版本）。</div>
+
+<section id="c8s1">
+<h3>8.1　概念与表象</h3>
+<div class="def"><span class="lb">定义</span><b>概念（concept）</b>：归类的心理单元——把共享某些特征的刺激归为一类（「狗」「正义」「哺乳动物」）。<b>原型（prototype）</b>：一类中<b>最典型</b>的成员——「鸟」的原型是麻雀/鸽子，不是企鹅/鸵鸟（越接近原型越容易被快速归类）。<b>图式（schema）</b>：更高级的「知识框架」——「餐厅图式」= 进门→入座→点餐→用餐→结账→离开的<b>预期脚本</b>，让日常场景高效自动化（看到菜单就知道下一步该干嘛）——图式也是第14章<b>刻板印象</b>的认知基础（对群体的图式）。</div>
+<div class="def"><span class="lb">定义</span><b>概念形成的三种策略</b>：① <b>必要条件（定义）</b>：用一组「全有或全无」的特征判定（几何定义：三角形=三边三线——精确但难，日常概念很少如此清晰）；② <b>充分条件</b>：满足即归入，不必全部条件（「会飞+有羽毛」→ 鸟）；③ <b>原型匹配</b>（最常用）：与原型比较「像不像」，模糊容错（「企鹅是鸟吗？」——与原型相似度低但仍在边界内，需慢速判断）。<b>表象（image）</b>：非语言的心理再现（脑中「看见」/「听见」/「感到」）——心理旋转实验（Shepard）：判断两个立体图形是否同形（仅旋转差异），<b>反应时随旋转角度线性增加</b> → 表象在脑中是「旋转」处理的，像操作真实物体（支持表象的模拟性）。</div>
+<div class="ex"><span class="lb">例1</span>① 用「原型理论」解释为什么「麻雀比企鹅更容易被快速归类为鸟」，并预测「鸵鸟是鸟吗」的判断时间会怎样。② 什么是心理旋转实验的关键证据（反应时-角度关系说明了什么）？<details class="sol"><summary>解</summary>
+① 原型匹配：麻雀≈鸟的原型（体型、颜色、行为全匹配）→ 快速「是」；企鹅偏离原型（不会飞、外形差异大）但共享<b>必要条件</b>（有羽毛、卵生、属鸟类）→ 判断慢、需额外推理；鸵鸟=边界成员（体型巨大、不会飞，但会跑、有羽毛）→ 判断时间<b>介于</b>麻雀与企鹅之间，且比两者都慢——<b>反应时随「与原型偏离度」增加而增加</b>是原型理论的核心预测。<br>
+② 关键证据：<b>反应时随旋转角度（0°–180°）近似线性增长</b>——若表象是「抽象符号」（与朝向无关），则 10° 与 170° 判断应等快；实际「转得越多越慢」→ 表象被<b>心理旋转</b>（模拟性操作），支持「表象是知觉的模拟再现」而非纯抽象标签。注意：现代观点修正为「混合模型」——熟悉物体的表象带模拟特征，抽象概念主要用命题/语义网络。</details></div>
+</section>
+
+<section id="c8s2">
+<h3>8.2　问题解决</h3>
+<div class="def"><span class="lb">定义</span><b>问题（problem）</b>：当前状态与目标状态之间存在<b>障碍</b>、且路径不明显的处境（三个要素：初始状态、目标状态、可用算子）。<b>问题解决的两条路</b>：① <b>算法（algorithm）</b>——系统、逐步、保证成功但慢（下棋时穷举所有后续局面；数学证明）；② <b>启发式（heuristic）</b>——经验法则走捷径、快但<b>不保证</b>成功（「先排除明显不可能的选项」「从目标倒推」）。日常思维几乎全用启发式（算法在大问题前算不动——国际象棋局面数 &gt; 宇宙原子数）。</div>
+<div class="def"><span class="lb">定义</span><b>问题解决的障碍（四大陷阱）</b>：① <b>功能固着（functional fixedness）</b>——只看到物体的「常规功能」而想不到新用途（<b>邓克尔蜡烛问题</b>：房间里有蜡烛、火柴、图钉盒，如何让蜡不滴到墙上？答案：图钉盒当<b>托盘</b>——被「盒子=装东西」的功能固着挡住）；② <b>心理定势（mental set）</b>——沿用「过去成功的方法」而不试新方法（<b>九点问题</b>：3×3 九点用四笔直线连起来——必须<b>画出框外</b>，被「不许出框」的心理定势卡住；Luchins 水管实验：连续用同一公式解题后，遇到更简单解法的题仍套用旧公式）；③ <b>无关信息</b>——题目里塞入干扰数据，把简单问题复杂化；④ <b>问题表征错误</b>——对问题本身的理解/框架就错了（「把「怎么让车更快」理解成「换引擎」而忽略「减重」」）。</div>
+<div class="thm"><span class="lb">原理</span><b>顿悟（insight）的神经科学</b>：顿悟=障碍突然解除、答案「啪」地出现（Köhler 黑猩猩组合工具）。脑成像：顿悟前<b>右侧颞叶</b>（远距离语义联结）活动增加，顿悟瞬间<b>右颞叶高频振荡爆发</b>——「远距离联想突然接通」。应用：① 「睡一觉/走走路再想」有效（默认网络在休息时做远距离联结）；② <b>类比推理</b>是顿悟的主要引擎——把新问题映射到已解决的老问题上（「散热问题」类比成「水管堵塞」→ 疏通思路）；③ 教育启示：给<b>相似问题示例</b>（结构类比，不是表面类比）比讲十遍规则更能促进迁移。</div>
+<div class="ex"><span class="lb">例2</span>① 邓克尔蜡烛问题中，「图钉盒当托盘」这一步突破了哪种障碍？为什么多数人卡住？② Luchins 水管实验中，被试「连续用复杂公式解了 6 题后，第 7 题有简单解法却仍用复杂公式」说明什么？这与「心理定势」和「功能固着」有何区别？③ 给出一个用「类比」解决「服务器过热」问题的思路（写出源域与目标域的结构映射）。<details class="sol"><summary>解</summary>
+① 突破的是<b>功能固着</b>——图钉盒的常规功能被编码为「装图钉的容器」，其「平面刚性托盘」属性被忽视。多数人卡住的原因：图式激活（「盒子=容器」）自动屏蔽了非典型用途；提示实验（给一组人空盒子、一组人装满盒子的图钉）证明：盒子<b>已被当作容器用过</b>的人更难突破（功能固着随「使用经验」增强）。<br>
+② 说明<b>心理定势</b>——「过去成功策略的自动化沿用」：连续 6 题同一公式 → 「设 x、列二元方程」变成默认程序，即使第 7 题一眼可解，程序仍被触发。<b>与功能固着区别</b>：功能固着针对<b>物体用途</b>（这个盒子只能装东西），心理定势针对<b>解题策略</b>（这类题必须用那个公式）——一个卡在「物」，一个卡在「法」。<b>与无关信息区别</b>：无关信息是题目本身有干扰数据，定势是解题者头脑里有多余程序。<br>
+③ 源域（水管）：水管→阀门→堵塞→水压→疏通；目标域（服务器）：机箱→风扇/散热片→积灰/风道堵塞→热量堆积→清灰/改风道。结构映射：<b>「压力积累→通道阻塞→疏通恢复」</b>的因果结构相同（不是表面相似——服务器不是水管，但「流动-阻力-清除」的关系同构）。类比的关键=识别<b>关系结构</b>而非表面特征（Gentner 结构映射理论）。</details></div>
+</section>
+
+<section id="c8s3">
+<h3>8.3　决策与判断偏差</h3>
+<div class="def"><span class="lb">定义</span><b>决策的两系统模型（Kahneman）</b>：<b>系统 1</b>——快、自动、直觉、并行、不费力（看到 2+2 立刻答 4；看到愤怒的脸立刻警觉）；<b>系统 2</b>——慢、刻意、分析、串行、费力（算 17×24；填逻辑题）。日常系统 1 主导，系统 2 只在「系统 1 卡壳」或「主动调用」时介入——且系统 2 本身<b>懒惰</b>（认知吝啬鬼），常「背书」系统 1 的直觉而不检查。<b>判断偏差（bias）</b>= 系统 1 的捷径在特定情境下<b>系统性</b>出错——不是「偶尔犯傻」，是「每次都错在同一个方向」。</div>
+<div class="def"><span class="lb">定义</span><b>四大核心偏差（必考）</b>：</div>
+<table>
+<tr><th>偏差</th><th>内容</th><th>经典例子</th></tr>
+<tr><td><b>可得性启发式</b>（availability）</td><td>按「想起来多容易」估计概率——越<b>生动、近期、情绪化</b>的事件越容易被高估</td><td>认为「空难」比「车祸」更常死人（空难新闻更生动，实际车祸死亡多得多）；恐怖袭击后机票销量骤降（可得性飙升）</td></tr>
+<tr><td><b>代表性启发式</b>（representativeness）</td><td>按「像不像典型」归类，<b>忽略基础概率</b>（base rate neglect）</td><td>「琳达内向、爱哲学、关心社会正义」→ 多数人认为「琳达是银行出纳<b>且</b>积极参与女权运动」比「琳达是银行出纳」更可能——逻辑上<b>不可能</b>（联合概率 ≤ 单一概率），但「更像」的感觉压过了逻辑（联合谬误 conjunction fallacy）</td></tr>
+<tr><td><b>锚定效应</b>（anchoring）</td><td>先看到的数字（锚）会<b>拉偏</b>后续估计，即使锚明显无关</td><td>先问「甘地死时 140 岁对吗？」再问实际年龄 → 估计显著高于先问「35 岁对吗？」的组（随机锚——转盘停在 10 或 65——也拉偏「联合国非洲成员国数」的估计）</td></tr>
+<tr><td><b>框架效应</b>（framing）</td><td>同一信息的<b>不同表述</b>（收益框架 vs 损失框架）导致不同选择——违反「描述不变性」</td><td>手术「成活率 90%」vs「死亡率 10%」→ 患者选择率显著不同（同一事实）；「这酱保住了 25% 的口味」vs「这酱损失了 75% 的口味」→ 前者评价更高</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>偏差的进化解释与「去偏」</b>：偏差不是「人类 bug」，而是<b>进化适配</b>——祖先环境里「快速识别危险」（可得性：刚被蛇咬，草丛=危险信号）、「快速识别同类/异类」（代表性）的直觉者存活率更高；偏差是<b>小世界（信息少、反馈慢）里的最优策略</b>，在大世界（信息多、统计复杂）里才系统性出错。<b>去偏手段</b>（实用）：① <b>预-mortem</b>（事前验尸：「假设这个项目一年后失败了，原因是什么？」——强制系统 2 扫描）；② <b>考虑相反证据</b>（「什么情况下我错了？」）；③ <b>回归均值思维</b>（极端表现后大概率回归——教练骂球员「状态好是因为我昨天没骂他」是回归均值谬误）；④ <b>使用清单/算法</b>（飞行员检查单——把系统 1 决策交给系统 2 流程）；⑤ <b>外部化</b>（写下来、给别人看——输出激活系统 2）。</div>
+<div class="ex"><span class="lb">例3（偏差识别+设计）</span>① 逐一指出下列决策用了哪种偏差/陷阱：a. 「我朋友坐飞机没事，我肯定也安全」 b. 「这个产品销量 10 万件，肯定质量最好」 c. 面试官先看到候选人「名校毕业」，对其能力评价整体偏高 d. 「不买这件大衣就亏大了」（其实是限时促销制造的紧迫感） e. 看到「近期连发生 3 起入室盗窃」就觉得「本市治安急剧恶化」。② 用「框架效应」设计两条文案，让同一款「含糖量降低 30%」的饮料在「健康导向」与「口味导向」两种定位下各呈现一次（写出框架并解释各自利用了哪种偏好）。<details class="sol"><summary>解</summary>
+① a.<b>可得性启发式</b>（用「朋友没事」这一个可得实例替代基础概率——朋友是幸存者样本）+ 幸存者偏差；b.<b>锚定/可得性</b>——「10 万件」是锚，被当作质量信号（实为「销量≠质量」的推理错误，可用「基础概率忽略」解释：忽略了「所有产品都有一定销量」的先验）；c.<b>锚定</b>（名校=高锚，拉高整体评价）+ <b>代表性</b>（「名校生=能力强」的原型匹配）+ 光环效应（第14章社会认知的交叉）；d.<b>损失框架</b>（「不买=亏」把「没买」框定为损失，触发损失厌恶——损失的心理权重≈收益的 2 倍，Kahneman &amp; Tversky 前景理论）；e.<b>可得性启发式</b>（近期 3 起=高可得性，被外推为趋势；忽略了「基础发生率」——全市每月本就 N 起，3 起可能在波动范围内=忽略回归均值）。<br>
+② <b>健康导向（收益框架）</b>：「这款饮料<b>保留了 70% 的清爽口感</b>，同时糖分降低 30%」——强调<b>获得</b>（保留口感+少糖），命中「我要健康但不想牺牲」的动机；<b>口味导向（损失规避反用）</b>：「普通饮料的糖分，这款<b>只损失了 30%</b>——你的口味习惯，几乎不受损失」——把「减糖」框定为<b>最小化损失</b>（口味损失小），而非「健康收益」，命中「我怕改变口味」的口味优先者。<b>考点</b>：同一事实（减糖 30%）三种框架（减糖=收益 / 保口感=收益 / 口味损失小=损失最小化）——框架选择决定受众激活的动机系统。</details></div>
+</section>
+
+<section id="c8s4">
+<h3>8.4　语言的结构与获得</h3>
+<div class="def"><span class="lb">定义</span><b>语言的三个层级</b>：① <b>音素（phoneme）</b>——最小语音单位（英语「p/b」差一个音素=不同词；中文声母韵母=音素层级）；② <b>词素（morpheme）</b>——最小<b>意义</b>单位（「unhappiness」= un- + happy + -ness 三个词素；中文「们」「不」是词素）；③ <b>句法（syntax）</b>——组词成句的规则（「猫追狗」vs「狗追猫」——词序改变意义=句法的力量）。<b>语义（semantics）</b>=词义规则；<b>语用（pragmatics）</b>=语境中的实际用法（「你带了伞吗？」在雨天=暗示「把伞给我」）。</div>
+<div class="def"><span class="lb">定义</span><b>乔姆斯基与普遍语法（UG）</b>：① 儿童获得语言的速度与广度<b>远超</b>其认知能力（2–4 岁掌握复杂句法，且能<b>创造从未听过的新句</b>——「I de-shoed him」式规则泛化）；② 不同文化语言<b>共享深层结构</b>（递归、成分结构、语序类型有限）→ 假设有<b>先天语言装置（LAD）/普遍语法</b>，环境只提供「触发」而非「灌输」。<b>语言获得的关键期</b>：~0–7 岁（尤其 2–6 岁）语言习得近乎 effortless，关键期后（尤其青春期后）口音与句法习得显著变难——与第4章视觉深度知觉的「关键期」同构（基因设定窗口，环境在窗口内校准）。</div>
+<div class="thm"><span class="lb">原理</span><b>语言获得的四阶段（描述框架）</b>：① <b>咕咕期</b>（0–6m，发声练习，含跨语言共同音）；② <b>单词期</b>（12–18m，第一个真词，常是「mama/dada」或高频物）；③ <b>电报期</b>（18–24m，两词短语「me want cookie」——<b>有句法无功能词</b>，证明句法结构先于语法词出现）；④ <b>多词句期</b>（24m+，指数爆发，3 岁词汇~1000 词、5 岁~2500 词，且<b>每天新增~9 词</b>——「词汇爆炸」）。<b>错误分析的证据</b>：儿童系统性<b>过度规则化</b>（「goed」「runned」「I eated」）→ 说明他们<b>内部掌握了规则</b>（规则应用先于例外词），不是模仿背诵（若纯模仿只会重复听过的「went」，不会造「goed」）——支持「规则内化/UG」立场。</div>
+<div class="def"><span class="lb">定义</span><b>双语与语言相对论</b>：<b>双语优势</b>——双语者在<b>执行控制/任务切换</b>上略优（需持续抑制非目标语言=「抗阻训练」），且<b>阿尔茨海默病发病平均延迟 4–5 年</b>（认知储备）；双语<b>不损害</b>任一语言（常见误解）。<b>语言相对论（Sapir-Whorf）</b>两版本：<b>强</b>（语言决定思维——「说不同语言的人活在完全不同的世界」）已被大量证据<b>否定</b>（聋哑手语者思维正常；跨语言概念可翻译）；<b>弱</b>（语言<b>影响/便利</b>特定思维——被支持）：① <b>颜色</b>：俄语「深蓝/浅蓝」是两个基本词（синий/голубой）→ 俄语者在蓝边界<b>辨别更快</b>（语言训练了知觉边界）；② <b>空间</b>：某些原住民语言用<b>绝对方位</b>（北/南/东/西）而非相对方位（前/后）→ 使用者<b>心理罗盘</b>极准（闭眼也能指北）；③ <b>时间</b>：「明年在「上」方」vs「明年在「前」方」的语言隐喻影响时间空间化方向。</div>
+<div class="ex"><span class="lb">例4</span>① 儿童说出「goed」说明了什么？为什么这不能是「模仿」的结果？② 用「语言相对论弱版本」预测：一个母语用绝对方位（北/南）的群体与一个用相对方位（前/后）的群体，在「闭眼转身后指出东方」任务上会有什么差异？这个差异说明语言「决定」还是「影响」了空间认知？<details class="sol"><summary>解</summary>
+① 说明儿童<b>内化了语法规则</b>（过去时=-ed），并把规则<b>应用到不规则动词</b>上（过度规则化/overregularization）——这是「规则习得」的<b>积极证据</b>（不是错误，是规则泛化的过渡阶段，随后会被高频输入修正为「went」）。<b>不能是模仿</b>的原因：儿童<b>从未听过</b>「goed」（成人从不说）——若语言=模仿，则只能产出听过的形式（「went」），不可能产出「goed」；「造出错误的规则形式」恰恰证明<b>内部有生成规则</b>，不依赖输入频率。<br>
+② 预测：绝对方位语言使用者<b>显著更快更准</b>（他们日常持续激活绝对方位系统，心理罗盘自动化）；相对方位使用者需要「先建立自我-世界转换」→ 慢且误差大。<b>决定 vs 影响</b>：说明是<b>影响（弱版本）</b>而非决定——两群体都能完成空间任务（未「决定」能否思考空间），差异在<b>效率与自动化程度</b>；且若让绝对方位使用者学习相对方位语言，其心理罗盘优势会<b>减弱</b>（可逆）→ 语言是「便利通道」不是「思维牢笼」。</details></div>
+</section>
+
+<section id="c8s5">
+<h3>8.5　语言与思维</h3>
+<div class="def"><span class="lb">定义</span><b>语言与思维关系的三种立场</b>：① <b>语言决定思维</b>（强 Sapir-Whorf）——语言划定了可思考的边界（已被否定）；② <b>思维先于/独立于语言</b>——思维用「前语言」的表象与命题，语言只是输出通道（婴儿、聋哑人、失语症患者能「想」但说不出→部分支持）；③ <b>语言塑造/便利特定思维</b>（弱 Sapir-Whorf + 当代主流）——语言是「思维的脚手架」，改变注意与推理的<b>便利性</b>（8.4 的颜色/空间/时间证据）。当前共识=②+③ 的混合：<b>核心推理不依赖语言</b>（动物、婴儿、失语者有非语言推理），但<b>语言改变了特定领域的思维效率与习惯</b>。</div>
+<div class="def"><span class="lb">定义</span><b>内部言语（inner speech）与私人语言</b>：用语言「自言自语」辅助思维——<b>维果茨基</b>：儿童的外显自言自语（private speech）是<b>自我调节</b>工具（「先搭这个，再搭那个」），随年龄<b>内化</b>为内部言语，成为思维的载体；<b>自我对话</b>在难题、压力、多任务时出现（「下一步该往左」）——功能=工作记忆的「语音回路」外挂+注意聚焦。<b>创造力（creativity）</b>：产生<b>新颖且有价值</b>的产物/想法；<b>发散思维</b>（一题多解，Torrance 图形测验）vs <b>聚合思维</b>（多题一解）；创造力的「酝酿效应」（incubation）——放下问题一段时间后「灵感」出现（默认网络远距离联结，8.2 顿悟的延伸）；<b>专家 vs 新手</b>：专家不是「更聪明」，而是<b>更多图式+更好的问题表征</b>（Chase &amp; Simon 国际象棋：专家记棋盘靠「模式块」不是单格记忆）。</div>
+<div class="ex"><span class="lb">例5</span>① 一名失语症患者（能理解、不能说话）仍能解决数学逻辑题、认出老朋友。这支持语言与思维三种立场中的哪一种？为什么？② 用「维果茨基内化理论」解释：为什么让孩子在搭积木时「说出计划」能提升其完成度？这对教学设计有何启示？<details class="sol"><summary>解</summary>
+① 支持<b>立场②（思维独立于/先于语言输出）</b>——理解语言（能懂题目）+ 逻辑推理（解题）+ 面孔识别（认人）都<b>不依赖产出语言</b>：产出系统（布洛卡区）坏了，但理解系统（韦尼克区）、推理系统（前额叶/顶叶）、知觉系统（颞上沟面孔区）完好 → 证明<b>思维的核心组件（推理、知觉、记忆）可以独立于语言产出运行</b>。注意：这不否定立场③——该患者可能在「需要语言辅助的复杂多步规划」上表现变差（内部言语缺失），说明语言<b>便利</b>但不<b>决定</b>高级思维。<br>
+② 「说出计划」= <b>外显的私人言语</b>，功能有三：① <b>工作记忆外挂</b>——语音回路把「先搭哪、后搭哪」序列保持住（不靠「记在脑中」）；② <b>注意聚焦</b>——语言指令把注意引导到当前步骤（抑制冲动「先随便搭」）；③ <b>自我调节</b>——语言提供「检查点」（「嗯，这块该竖着」= 自我监控）。教学设计启示：<b>「出声思考」(think-aloud)</b>是有效的学习策略——让学生<b>口头解释</b>解题步骤（费曼技巧）= 强制外显化内部言语 → 暴露思维漏洞+强化自我调节；对 ADHD 儿童尤其有效（其内部言语/自我调节弱，外显化补偿）。</details></div>
+<div class="tip"><span class="lb">新近证据与争议</span>本章的偏差结论大多稳健，但 2015 年「复制危机」大项目（对 100 项顶刊心理学研究做严格复制）中，仅约三分之一完全复制成功——力量姿势、自我损耗等明星效应纷纷失守（附录E.10）。读者守则：<b>看效应量与复制次数，别只看 p&lt;0.05</b>。</div>
+<div class="sum"><span class="lb">本章要点</span>① 概念=归类单元，原型=最典型成员（偏离原型→判断变慢），图式=知识框架（刻板印象的基础）；表象有模拟性（心理旋转：反应时随角度线性增）；② 问题解决：算法（保证但慢）vs 启发式（快但不保证）；四大障碍：功能固着（卡在「物」）、心理定势（卡在「法」）、无关信息、表征错误；顿悟=远距离联想接通（右颞叶），类比是主要引擎；③ 决策两系统（系统 1 快直觉/系统 2 慢分析），四大偏差：可得性（生动=高估）、代表性（忽略基础概率、联合谬误）、锚定（先见数字拉偏）、框架（损失框架&gt;收益框架，损失厌恶≈2×）；偏差=进化适配在小世界的最优、大世界的系统出错；去偏：预-mortem、考虑相反、回归均值、清单；④ 语言三级：音素（音）→ 词素（义）→ 句法（规则）；乔姆斯基 UG/LAD（儿童造「goed」=规则内化非模仿）；关键期~0–7 岁；⑤ 语言获得四阶段：咕咕→单词→电报→多词（词汇爆炸）；⑥ 双语有执行控制优势+延迟痴呆，不损害任一语言；⑦ 语言相对论：强版本否定，弱版本支持（颜色/空间/时间：语言便利特定思维，可逆）；⑧ 语言与思维：核心推理独立于语言产出（失语者证据），语言便利/塑造特定领域（内化私人言语=自我调节）；创造力=新颖+价值，发散 vs 聚合，酝酿效应，专家=更多图式。</div>
+</section>
+
+<h2 class="chapter" id="ch9">第九章　智力<small>「思维的天花板」：智力能否被测量、测的是什么、谁决定它的高低</small></h2>
+<p>如果说第8章讲「思维怎么运作」，本章问一个更尖锐的问题：<b>人的这种运作能力有没有个体差异？差异能不能被「测出来」？测出来的东西到底是什么？</b>本章三节：智力的定义与测量（9.1：比奈→IQ→韦氏）、智力的理论（9.2：斯皮尔曼 g 因素 vs 加德纳多元 vs 斯滕伯格三元）、影响智力的因素（9.3：遗传×环境、弗林效应）。这是全书「争议浓度」最高的一章——几乎每个结论都带着学派分歧，考试爱考「理论对比」与「IQ 分数换算」。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第8章（思维与语言=智力的核心成分）、第2章（遗传力与双生子法）。<b>为什么排第九</b>：第13章发展（智力随年龄的变化）与第15章（智力测验在临床评估中的角色）直接依赖本章。<b>支撑后续</b>：g 因素 → 解释「一般认知能力」为何跨任务相关；智力测验的局限性 → 第10章人格与第14章社会判断的「能力 vs 特质」区分。</div>
+<div class="tip"><span class="lb">大白话</span><b>智力 = 「一般认知能力」的口语说法</b>：学习快慢、推理强弱、解决问题效率高下的<b>综合</b>。三个必须记住的常识升级：① 智力<b>可以测</b>（比奈-西蒙→韦氏，测的是「相对同龄人的位置」，不是绝对聪明程度）；② 测出来的<b>不是一维</b>——既有「一般能力 g」（跨任务都强的人确实跨任务都强），也有<b>多种相对独立</b>的能力（语言、空间、记忆、处理速度……）——「一个人智商 130 但方向感差」不矛盾；③ 智力高低 ≈ <b>基因（约 50–80%，成年后更高）× 环境（营养、教育、刺激、压力）</b>——「聪明是天生的」与「后天没用」都是极端误读；④ <b>IQ 不是宿命</b>：早期干预（如「佩里方案」）能显著拉开弱势儿童的发展轨迹——可塑性在关键期最大。</div>
+
+<section id="c9s1">
+<h3>9.1　智力的定义与测量</h3>
+<div class="def"><span class="lb">定义</span><b>智力的操作定义</b>：学术界没有唯一「智力是什么」的本体定义，主流用<b>操作定义</b>：智力 = <b>智力测验分数的背后构念</b>（「分数测什么，智力就是什么」的循环被批评，但「跨任务一致性」是硬证据：在各种认知任务上表现好的人，在其他任务上也倾向表现好——这个<b>正相关矩阵</b>是 g 因素的来源）。<b>三种常用定义</b>：① 学术/测量：测验分数；② 生物/进化：在自然环境中<b>学习与适应</b>的能力（Gould 批评测量定义「西方中心」）；③ 功能：推理、计划、解决问题、抽象思维、从经验学习、理解复杂想法、快速思考、辨识关系。</div>
+<div class="def"><span class="lb">定义</span><b>比奈-西蒙量表（1905）与比率 IQ</b>：比奈（法国）为巴黎学校<b>筛选「需要额外教育的儿童」</b>而编制——第一个实用智力测验。核心创新：<b>心理年龄（MA）</b>——一个儿童做到的题目相当于多大平均水平的儿童。1916 斯坦福大学推孟（Terman）修订为<b>斯坦福-比奈</b>，并引入<b>比率 IQ</b>：<div class="f">比率 IQ = <span class="frac"><span>心理年龄（MA）</span><span>实际年龄（CA）</span></span> × 100</div>例：8 岁儿童做到 12 岁平均水平的题目 → IQ = 12/8×100 = <b>150</b>。<b>致命缺陷</b>：MA 随年龄增长趋平（成年后 30 岁与 40 岁「心理年龄」几乎不再增长）→ 成人后比率 IQ 失效（40 岁成年人 MA≈70，CA=40 → 比率 IQ≈175，荒谬）。</div>
+<div class="def"><span class="lb">定义</span><b>离差 IQ（Wechsler, 1939 起）与韦氏量表</b>：不再比「心理年龄」，而是<b>与同龄常模比</b>——IQ = 100 + 15×（个人得分偏离同龄平均的<b>标准差数 z</b>）。分布被<b>标准化</b>为<b>均值 100、标准差 15</b>（韦氏）或<b>均值 100、标准差 16</b>（斯坦福-比奈第 5 版）。含义：<b>IQ 100 = 同龄中位</b>；IQ 115 = 高于约 84% 同龄人（+1SD）；IQ 130（+2SD）≈ 前 2.5%；IQ 70（−2SD）≈ 智力障碍的传统切点（约 2.5%）。<b>韦氏成人量表（WAIS）</b>分四个分量表：<b>言语理解（VI）</b>（词汇、类同）、<b>知觉推理（PR）</b>（图形、矩阵）、<b>工作记忆（WM）</b>（数字广度）、<b>加工速度（PS）</b>（符号搜索）→ 合成<b>总智商 FSIQ</b> + 各分量表分数（「言语 120 / 操作 90」的差异模式对诊断有意义：如脑损伤后 PR 显著低于 VI）。</div>
+<div class="ex"><span class="lb">例1（IQ 计算与解释）</span>① 9 岁儿童心理年龄 13.5 岁，用<b>比率 IQ</b>公式计算其 IQ。② 一名 30 岁成年人韦氏总智商 130（SD=15），说明他在同龄人中处于什么位置？③ 为什么「比率 IQ」不能用于这名 30 岁成人？④ 若某测验采用 SD=16 的标准（斯坦福-比奈），IQ 128 大致对应原 SD=15 标准的多少分？（提示：先换算 z 分数）<details class="sol"><summary>解</summary>
+① 比率 IQ = MA/CA×100 = 13.5/9×100 = <b>150</b>。<br>
+② IQ 130（SD=15）= 均值 + 2SD → 处于同龄人<b>约前 2.5%</b>（正态分布 +2SD 以上≈2.3%）——属于「超常」范围（传统 gifted 切点常设 130）。<br>
+③ 比率 IQ 在成人后失效：<b>MA 增长在成年后趋平</b>（成人心理年龄不再随实际年龄线性增长），导致 MA/CA 比值随年龄<b>机械性下降</b>（40 岁者即便认知与 20 岁相同，CA 翻倍 → 比率 IQ 腰斩）→ 成人必须用<b>离差 IQ</b>（与同龄人比较，不受 MA 增长曲线限制）。<br>
+④ 先换算 z：SD=16 标准下，z = (128−100)/16 = <b>1.75</b>；换回 SD=15 标准：IQ = 100 + 1.75×15 = 100 + 26.25 ≈ <b>126</b>。<b>考点</b>：不同常模的 IQ <b>不能直接比较</b>，必须先经 z 分数（「偏离均值的 SD 数」）转换——z 分数才是「通用语言」。</details></div>
+<div class="thm"><span class="lb">原理</span><b>智力测验的效度与公平性（必考争议）</b>：<b>效度证据</b>：① 预测<b>学业成绩</b>与<b>职业绩效</b>（中等相关 r≈0.5，是预测力的「天花板」之一）；② 跨任务一致性（g）；③ 跨文化<b>部分</b>复现（但幅度随文化距离缩小）。<b>公平性争议</b>：群体平均分数差异（如历史上某些测验上的种族/阶层差异）是否反映「真能力差异」？批评（Gould《测量的灵魂》、Nisbett 等）：① 测验<b>编码西方中产文化</b>（词汇题考的是「接触过的词汇」，不是「天赋」）；② <b>刻板印象威胁（stereotype threat）</b>（Steele 1997：告诉被试「此测验测种族相关的智力」→ 刻板印象针对的群体成绩<b>显著下降</b>；不提示则差距缩小）→ 群体差异<b>不能</b>简单归因于基因；③ 测量的是「<b>被测验定义的能力</b>」，不是「人的全部价值」。<b>考试标准立场</b>：智力测验<b>对个体预测有效</b>，但<b>群体差异的归因（基因 vs 环境）证据远未定论</b>，任何「X 群体天生更聪明」的断言都是<b>过度推断</b>。</div>
+</section>
+
+<section id="c9s2">
+<h3>9.2　智力的理论</h3>
+<div class="def"><span class="lb">定义</span><b>斯皮尔曼 g 因素理论（1904）</b>：观察「相关矩阵」——任意两种认知任务都<b>正相关</b>（会下棋的人也倾向算术好）→ 用一个<b>一般因素 g</b>（general intelligence）解释共同方差 + 各任务特有因素 s。<b>g 的神经基础</b>：与<b>前额叶皮层</b>功能、<b>处理效率</b>（传导速度、工作记忆容量）相关——「聪明的大脑」= 信号传得快 + 工作记忆装得多 + 冲突监控强。<b>层次模型（Thurstone 群因素）</b>：在 g 之下有<b>特殊群因素</b>（言语、空间、数字、记忆、推理速度……），g 解释「为什么群之间也相关」。当代共识：<b>g 存在且有用</b>（预测力最强的单一指标），但<b>智力不是纯一维</b>——群因素提供 g 之外的增量预测。</div>
+<div class="def"><span class="lb">定义</span><b>加德纳多元智力理论（1983）</b>：反对「单一 g 统治一切」，提出<b>8（后扩展 9）种相对独立</b>的智力：① 语言、② 逻辑-数学、③ 空间、④ 音乐、⑤ 身体-动觉、⑥ 人际、⑦ 内省、⑧ 自然观察（⑨ 存在智力）。<b>核心主张</b>：每种智力有独立神经基础、独立发展轨迹、独立文化价值（「数学好」不等于「人际好」——学校只考前两种，造成「偏才」被埋没）。<b>批评</b>：① 很多「智力」其实是<b>兴趣/人格特质</b>（「内省智力」≈自我意识、「人际」≈外向/共情）——效标混淆；② 独立性<b>证据不足</b>（实际相关矩阵显示高度正相关，g 仍显著）；③ 不可证伪（「8 种」还是「7 种」看研究者喜好）。<b>评价</b>：作为<b>教育启发</b>（多元评价、因材施教）价值大，作为<b>认知科学理论</b>证据弱。</div>
+<div class="def"><span class="lb">定义</span><b>斯滕伯格三元智力理论（1985）</b>：智力 = <b>分析</b>（academic：分解、比较、判断——传统测验测的）+ <b>创造</b>（产生新想法、自动化的新技能——应对<b>新颖</b>情境）+ <b>实践</b>（street smarts：选择、塑造、规避环境——「隐性知识」，传统测验<b>测不到</b>）。<b>核心贡献</b>：① 指出传统测验<b>只测分析智力</b>，漏掉创造与实践（「书呆子 vs 街头聪明」的框架）；② 提出<b>智力-环境匹配</b>——「聪明」是相对特定环境的适应，换环境（学术界 vs 商场）排名会变。<b>评价</b>：整合了 g（分析）与生态效度（实践），对<b>教育政策</b>（非学术能力也应被评价）影响大，但「三元」的实证独立性同样受质疑。</div>
+<div class="ex"><span class="lb">例2（理论对比与应用）</span>① 用 g 因素、加德纳、斯滕伯格三种理论分别解释：「一个数学天才但社交笨拙、方向感极差的人」——各理论如何描述他？② 学校只有「数学+语文」考试来决定升学，用斯滕伯格理论指出这种制度<b>系统性遗漏</b>了哪些能力，并提出一项改进。③ 为什么 g 因素「有用」但不等于「智力全貌」？（结合群因素与预测力证据回答）<details class="sol"><summary>解</summary>
+① <b>g 理论</b>：他的 g 可能中等——g 是跨任务共性，「数学强+社交弱+方向感差」的<b>不一致模式</b>说明 g 之外有<b>特殊因素</b>在起作用（言语/逻辑群高、空间群低、人际不是 g 成分）；g 理论<b>不否认</b>特殊差异，但强调 g 的「底色」作用。<b>加德纳</b>：逻辑-数学智力<b>突出</b>，空间智力<b>低</b>，人际智力<b>低</b>——三种智力独立发展，他=「多元组合」中的偏才，<b>没有「缺陷」只有「配置」</b>（每种智力无高低对错，只有适用情境）。<b>斯滕伯格</b>：分析智力（数学）高；实践智力（社交/读人=street smarts）低；创造智力视「产生新数学思路」而定可能高——他在<b>学术分析环境</b>中是「聪明人」，在<b>需要实践智力的环境</b>（销售、谈判）中表现平平——「聪明是环境相对的」。<br>
+② 斯滕伯格视角：数学+语文考试=只测<b>分析智力</b>（且偏语言+逻辑两个群）→ 系统性遗漏：<b>创造智力</b>（创新、发散思维——「这道题有没有更妙的解法？」）与<b>实践智力</b>（项目协作、资源调配、街头智慧——「怎么让方案真正落地？」）。改进：<b>加入开放性项目评估</b>（如「设计一个解决校园浪费的方案并路演」——同时测创造+实践+人际，用<b>表现性评价</b>而非纸笔）。<br>
+③ g「有用」：它是<b>预测力最强的单一指标</b>（学业、职业、健康都有中等正相关），且跨任务一致性是<b>硬数据</b>（不是理论假设）。g「不等于全貌」：① g 只解释相关矩阵的<b>部分</b>方差（群因素与特殊因素仍有<b>增量预测力</b>——如空间任务预测飞行员绩效，g 之外的群因素有贡献）；② g 的<b>测量</b>受文化/教育影响（9.1 公平性争议）；③ g 高≠全面适应（实践/创造/情绪能力不在 g 内）→ g 是「引擎马力」，不是「整车性能」。</details></div>
+</section>
+
+<section id="c9s3">
+<h3>9.3　影响智力的因素</h3>
+<div class="def"><span class="lb">定义</span><b>遗传 vs 环境（双生子与收养研究）</b>：① <b>遗传力</b>（heritability）：双生子研究估计一般认知能力遗传力<b>儿童期≈0.4–0.5，成年期升至 0.6–0.8</b>（「遗传力随年龄上升」——成人<b>选择</b>了与基因匹配的环境，基因-环境协变）；② <b>共享家庭环境</b>（同父母同家庭）：儿童期解释力中等，<b>成年后趋近 0</b>（一起长大的兄弟成年后 IQ 相关≈陌生人）——震撼结论：「家教」的<b>平均</b>效应在成年后弱于预期；③ <b>非共享环境</b>（兄弟姐妹差异、个人经历、独特同伴）：解释剩余方差，且<b>随年龄增大</b>。注意（第2章再强调）：遗传力是<b>群体内差异来源</b>的统计量，<b>不能</b>套到个人（「我 70% 聪明来自基因」是误读），也<b>不能</b>跨群体直接比（遗传力高≠环境没用——高遗传力的性状对<b>环境变化</b>仍可极敏感，如玉米育种）。</div>
+<div class="def"><span class="lb">定义</span><b>环境的具体通路（可干预的）</b>：① <b>营养</b>：孕期与儿童期<b>碘、铁、蛋白质</b>缺乏 → 不可逆 IQ 损失（碘缺乏是全世界可预防智力损害的头号原因——补碘运动使流行区儿童 IQ 平均提升约 10–15 分）；② <b>毒性暴露</b>：铅（旧油漆、铅弹）、汞、有机磷 → 儿童 IQ 每单位血铅下降对应可测的 IQ 损失（「无安全阈值」趋势）；③ <b>早期教育与刺激</b>：<b>佩里学前教育方案（Perry Preschool）</b>——对贫困家庭 2–4 岁儿童提供高质量早教 → 长期追踪：IQ 提升在<b>学龄期</b>最显著（~10 分），成年后<b>教育年限、就业率、犯罪率</b>显著改善（IQ 增益部分消退但<b>社会回报</b>持续——「智力的投资」价值远超分数本身）；④ <b>压力与依恋</b>：慢性压力 → 皮质醇升高 → 海马/前额叶损伤（第2、11章）→ 认知发展受损；安全依恋（第13章）= 认知探索的「安全基地」。</div>
+<div class="thm"><span class="lb">原理</span><b>弗林效应（Flynn effect）</b>：20 世纪全球<b>每 10 年 IQ 平均上升约 3 分</b>（1930s–1990s 数据）——一代人比上一代「更聪明」的速度<b>远超</b>基因变化可能 → 证明<b>环境对智力的塑造力巨大</b>（营养改善、教育普及、复杂认知环境、媒体/科技刺激）。<b>近期逆转</b>：部分发达国家 2000s 后出现<b>停滞或小幅下降</b>（机制争议：屏幕时间？教育质量？社会结构？）→ 弗林效应本身成为「环境敏感性的活证据」：环境变好→分数升，环境变差→分数降。<b>考点</b>：弗林效应是反驳「智力纯遗传论」的最有力单一证据——基因 100 年没变，IQ 变了 30 分。</div>
+<div class="ex"><span class="lb">例3</span>① 用「遗传力 vs 环境可塑性」的区分解释：为什么「IQ 遗传力 0.7」<b>不</b>意味着「教育没用」？（提示：遗传力的定义 + 玉米育种类比 + 弗林效应）② 某国实施全民补碘计划后，流行区儿童 IQ 平均提升 12 分。从「可预防智力损害」角度，说明这类<b>公共卫生干预</b>为何比「天才选拔」更有社会价值。③ 预测：若某城市从 2020 年起大幅削减 0–3 岁早期教育投入，用本章证据预测 2035 年该城市学龄儿童 IQ 分布的可能变化（方向 + 机制 + 证据强度）。<details class="sol"><summary>解</summary>
+① 三层反驳：<b>定义层</b>——遗传力=「<b>当前群体中</b>某特征<b>变异</b>里基因解释的比例」，描述的是<b>差异来源</b>，不是「基因决定的份额」，更不是「不可改变性」；<b>类比层</b>——玉米：育种使玉米株高遗传力可达 0.9，但<b>换肥沃土壤</b>后产量仍可翻倍（高遗传力性状对环境仍敏感——遗传力是「特定环境下的统计量」）；<b>证据层</b>——弗林效应：基因 100 年不变，IQ 每 10 年 +3 分 → 环境<b>可以</b>移动整个分布。结论：0.7 的遗传力说明「<b>在这个环境里</b>，个体差异一半以上来自基因」，<b>不</b>说明「换一个更好的环境，分布不会动」——恰恰相反，佩里方案+补碘证明环境干预能<b>移动分布的下尾</b>（对弱势儿童效应最大）。<br>
+② 社会价值比较：<b>补碘</b>=<b>预防</b>（把「本可正常」的儿童拉回正常范围——12 分的提升=从「受损」回到「正常」，<b>可逆且高效</b>，成本极低）；<b>天才选拔</b>=<b>筛选</b>（从正常分布顶端挑人，<b>不改变分布</b>，且「天才」标准本身受文化定义）。公共卫生逻辑：移动<b>下尾</b>（减少障碍）的社会回报 &gt; 选拔<b>上尾</b>（因为下尾人数多、每个个体的「损失」可避免、且损害常<b>不可逆</b>——错过关键期无法追回）。<br>
+③ <b>预测</b>：2035 年该城市学龄儿童 IQ 分布<b>下尾增厚</b>（低分段比例上升），中位数小幅下移（约 −2 至 −5 分）。<b>机制</b>：0–3 岁=前额叶/海马突触修剪与髓鞘化关键期（第2、13章）→ 早期刺激削减 → 工作记忆与执行功能发展受限 → 学龄期认知任务表现下降。<b>证据强度</b>：中等偏强——佩里方案（反向证据：高质量早教<b>提升</b>下尾）+ 弗林效应（环境可移动分布）+ 压力-皮质醇-海马通路（慢性剥夺的神经机制）；但<b>具体幅度</b>难精确预测（取决于削减程度、家庭补偿、学校质量等调节变量）。<b>诚实标注</b>：这是基于现有证据的<b>方向性预测</b>，非精确数值。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 智力无单一本体定义，用<b>操作定义</b>（测验分数的构念）；跨任务正相关矩阵=硬证据；② 比奈（1905，MA）→ 推孟（比率 IQ=MA/CA×100，成人失效）→ 韦氏（<b>离差 IQ</b>=100+15z，均值 100/SD15，130≈前 2.5%，70≈障碍切点）；WAIS 四分量表（VI/PR/WM/PS）；不同常模经 z 分数换算；③ 测验效度：预测学业/职业 r≈0.5；公平性争议：文化编码、<b>刻板印象威胁</b>、群体差异归因未定论——个体预测有效，群体断言过度；④ 理论三角：<b>g</b>（一般因素，预测力最强）+ <b>群因素</b>（Thurstone）vs <b>加德纳 8 元</b>（教育启发大、科学证据弱）vs <b>斯滕伯格三元</b>（分析/创造/实践，传统测验只测分析）；⑤ 遗传×环境：遗传力 0.4（儿童）→0.7（成人），共享家庭环境成年后≈0，非共享环境↑；遗传力≠个人决定论≠不可塑；⑥ 环境通路：营养（碘）、毒性（铅）、<b>佩里方案</b>（早期教育→社会回报）、压力；⑦ <b>弗林效应</b>（每 10 年 +3 分）=环境可塑性的最强证据，近期部分逆转。</div>
+</section>
+
+<h2 class="chapter" id="ch10">第十章　人格<small>「稳定的你」：为什么同样是考试压力，有人焦虑有人兴奋？人格=跨时间跨情境的「行为-思维-情绪签名」</small></h2>
+<p>人格（personality）回答「<b>为什么不同的人对同样的世界做出不同反应</b>」。本章四大理论阵营：精神分析（弗洛伊德：潜意识与防御机制——10.2，概念影响最大但证据最弱）、特质理论（10.3：大五人格——当代测量与研究的基石）、人本主义（10.4：自我实现与无条件积极关注）、社会认知（班杜拉：人格=自我效能+期望+环境的交互）。外加人格如何形成（社会化）与人格测验（MBTI 的流行 vs 科学地位）。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（气质=神经基础）、第6章（行为塑造）、第8章（自我概念=图式）。<b>为什么排第十</b>：第11章情绪（人格调节情绪风格）、第13章发展（人格的稳定性与变化）、第14章社会影响（人格×情境互动）、第15章人格障碍（人格的病理端）都建立在本章。<b>支撑后续</b>：大五 → 预测工作绩效/关系满意度的最佳人格框架；防御机制 → 第15章理解神经症性症状；自我效能 → 第12章成就动机。</div>
+<div class="tip"><span class="lb">大白话</span><b>人格 = 你的「行为签名」：跨时间（十年后还是你）、跨情境（在家在公司都看得出你）的稳定模式</b>——包括你怎么想（思维习惯）、怎么感受（情绪基调）、怎么行动（行为风格）。三个常识升级：① 人格<b>不是</b>「好坏」，而是「风格」（高神经质=情绪敏感，不是「玻璃心」的病）；② 最科学的人格描述是<b>大五维度</b>（不是「血型/星座/MBTI 四字母」——大五是<b>连续维度</b>，MBTI 是<b>强制二分</b>，科学地位远低）；③ 人格<b>相当稳定但不僵死</b>（成年后特质相关 0.6–0.7，且随年龄有系统变化：尽责性↑、神经质↓——「成熟原则」）；④ 弗洛伊德的「潜意识/防御机制」概念<b>解释力强但难检验</b>——它更像是「人格的文学」，不是「人格的科学」，但临床直觉里仍被大量使用。</div>
+
+<section id="c10s1">
+<h3>10.1　人格的概念与测量</h3>
+<div class="def"><span class="lb">定义</span><b>人格（personality）</b>：个体在<b>行为、思维、情绪</b>上跨时间、跨情境的<b>稳定而独特的模式</b>。核心要件：① <b>稳定性</b>（今天和十年后一致）；② <b>跨情境一致性</b>（工作/家庭/社交中可辨认）；③ <b>独特性</b>（区别于他人）。<b>自我概念（self-concept）</b>：你关于「我是谁」的信念总和——<b>自尊（self-esteem）</b>= 对自我价值的<b>评价</b>（高/低），<b>自我图式（self-schema）</b>= 组织自我信息的认知框架（「我是不擅社交的人」的图式会让人<b>更快</b>提取社交失败记忆、<b>忽略</b>成功记忆——自我图式引导注意与记忆，产生<b>自证预言</b>）。<b>人格测量三大传统</b>：① <b>自陈量表</b>（自评：大五 NEO-PI-R、MMPI——主流、信效度好，但有<b>社会期望偏差</b>）；② <b>投射测验</b>（模糊刺激→自由反应：罗夏墨迹、TAT 主题统觉——解释主观性大、<b>重测信度低</b>，科学地位弱，但临床「破冰」有用）；③ <b>观察/行为评定</b>（他评：直接观察行为——生态效度高但成本高）。</div>
+<div class="ex"><span class="lb">例1</span>① 「我数学不错但社交很烂」——用自我概念/自尊/自我图式三个概念分别描述这句话涉及的哪个层面。② 为什么「罗夏墨迹测验」的科学效度受到质疑？它在临床中为何仍被使用？③ 自陈量表最大的系统偏差是什么？如何用设计手段减轻（举一例）？<details class="sol"><summary>解</summary>
+① <b>自我概念</b>=「我数学不错+社交很烂」的<b>信念总和</b>（描述性的「我是谁」）；<b>自尊</b>=若整体评价为「我总体还行/不够好」则涉及自尊高低（评价性成分——这句话本身<b>中性</b>，但「社交很烂」若伴随痛苦感则指向<b>领域自尊</b>偏低）；<b>自我图式</b>=「我不擅社交」成为图式后，会<b>选择性注意</b>社交中的尴尬、<b>优先提取</b>失败记忆、<b>解释模糊</b>反馈为负面（朋友说「你刚才挺有趣的」被解读为「她只是客气」）→ 自证预言维持低社交表现。<br>
+② 科学质疑：① <b>重测信度低</b>（同一人两次解释墨迹差异大）；② <b>效度证据弱</b>（墨迹反应与人格特质/临床诊断的相关&lt;自陈量表，且<b>不同考官评分一致性差</b>——主观性高）；③ 反应可被「策略性表演」操纵（想「显得有创意」就解读得离奇）。仍被使用：① <b>临床关系功能</b>（自由联想过程本身暴露防御模式、情感反应）；② <b>破冰工具</b>（模糊刺激降低防御，比直接问「你有强迫症吗」更易开口）；③ 历史惯性+部分临床传统。<b>考点</b>：科学地位弱 ≠ 临床无用——区分「效度证据」与「临床实用性」。<br>
+③ 最大系统偏差=<b>社会期望偏差</b>（social desirability）——人倾向于答得「让自己/别人觉得好」（说自己「从不嫉妒」）。减轻设计：<b>加入「社会期望量表」</b>（Marlowe-Crowne）平行测量并统计控制；或<b>使用迫选/语义差异</b>减少「全好」空间；或<b>匿名+强调无对错</b>。更根本的：把「是否承认负面特质」本身作为<b>自知力指标</b>（全好=可能缺乏自知或社会期望高）。</details></div>
+</section>
+
+<section id="c10s2">
+<h3>10.2　精神分析理论（弗洛伊德及新精神分析）</h3>
+<div class="def"><span class="lb">定义</span><b>精神分析的核心架构</b>：① <b>人格三结构</b>——<b>本我（id）</b>：快乐原则、原始驱力（性/攻击）、非理性、即时满足（「我要！」）；<b>自我（ego）</b>：现实原则、中介协调（本我/超我/现实之间的「管家」）、理性与延迟满足；<b>超我（superego）</b>：道德原则、内化的父母/社会规范（「应该！」）+ 良心（惩罚感）+ 自我理想（奖励感）。<b>冲突模型</b>：心理动力=本我要满足 vs 超我禁止 vs 现实限制 → 焦虑 → 自我动用<b>防御机制</b>应对。② <b>意识三层</b>：意识（当前觉察）→ 前意识（可唤起）→ <b>潜意识（unconscious）</b>（被压抑的欲望/记忆，不可直接觉察但<b>驱动行为</b>——梦、口误「弗洛伊德式口误」、症状都是潜意识的「妥协形成」）。③ <b>性心理发展阶段</b>（固着=停留）：<b>口期</b>（0–18m，口腔满足：吸吮/咬——固着→成年过度依赖、吸烟咬指甲、讽刺「刻薄」）、<b>肛期</b>（18–36m，排便控制——固着→强迫整洁或邋遢放纵）、<b>性器期</b>（3–6y，俄狄浦斯/厄勒克特拉情结：对异性父母的爱恋+同性父母竞争→解决后<b>性别认同与超我</b>形成）、<b>潜伏期</b>（6–青春期，性能量转向学习/社交）、<b>生殖期</b>（青春期+，成熟的两性关系）。</div>
+<div class="def"><span class="lb">定义</span><b>防御机制（defense mechanisms）</b>——自我为减轻焦虑而<b>无意识</b>使用的策略（由多拉·卡普兰按「成熟度」分级，从原始到成熟）：</div>
+<table>
+<tr><th>成熟度</th><th>机制</th><th>内容</th><th>例子</th></tr>
+<tr><td rowspan="3"><b>原始</b>（病理）</td><td><b>分裂（splitting）</b></td><td>把人/事分为「全好/全坏」，不能整合矛盾面</td><td>「她要么是完美的人，要么是彻底的骗子」（边缘型人格常见）</td></tr>
+<tr><td><b>投射（projection）</b></td><td>把自己的不可接受冲动归给<b>别人</b></td><td>自己嫉妒同事却觉得「他在针对我」</td></tr>
+<tr><td><b>否认（denial）</b></td><td>拒绝接受<b>现实</b>（不是想法，是事实）</td><td>「医生说他晚期了」→「不可能，一定是搞错了」（重度依赖者「我没上瘾」）</td></tr>
+<tr><td rowspan="2"><b>神经症性</b>（日常）</td><td><b>压抑（repression）</b></td><td>把痛苦记忆/欲望推入<b>潜意识</b>（弗洛伊德称之为「防御机制之首」）</td><td>童年创伤「完全不记得」，却在梦中反复出现</td></tr>
+<tr><td><b>合理化（rationalization）</b></td><td>为失败/行为找<b>看似合理</b>的借口（「酸葡萄」）</td><td>考试失利→「这考试本来就不公平」；被拒→「他/她配不上我」</td></tr>
+<tr><td rowspan="3"><b>成熟</b>（适应）</td><td><b>升华（sublimation）</b></td><td>把不可接受的冲动转化为<b>社会认可</b>的活动（最高级防御）</td><td>攻击冲动→拳击/手术刀；性能量→艺术创作</td></tr>
+<tr><td><b>幽默（humor）</b></td><td>用<b>幽默</b>重新框架焦虑情境（不否认痛苦，但改变体验）</td><td>紧张的手术医生开玩笑缓解气氛</td></tr>
+<tr><td><b>利他（altruism）</b></td><td>通过<b>帮助他人</b>满足需要、减轻痛苦</td><td>丧亲者投身临终关怀</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>精神分析的证据地位与新精神分析修正</b>：<b>经典弗洛伊德</b>（性驱力中心、性心理阶段、潜意识决定论）——<b>实证支持弱</b>（难以操作化、不可证伪倾向：「不承认有潜意识冲突」被解释为「防御」）。<b>新精神分析（自我心理学/客体关系）</b>修正：① <b>埃里克森</b>：把发展扩展到<b>毕生</b>（8 个心理社会阶段，见第13章），强调<b>社会文化</b>而非性驱力；② <b>客体关系（温尼科特、克莱因）</b>：核心不是性驱力，而是<b>早期与照料者的关系内化</b>（「内在客体」决定成人关系模式——依恋理论的近亲，第13章）；③ <b>自我心理学（安娜·弗洛伊德、哈特曼）</b>：抬高<b>自我</b>的地位（不只是「管家」，还有<b>主动适应</b>功能），防御机制是<b>可学习、有连续成熟度</b>的（上表分级即安娜·弗洛伊德）。<b>当代地位</b>：作为<b>理论</b>（潜意识决定论）证据弱；作为<b>临床语言</b>（防御机制、移情、无意识冲突）影响深远——认知神经科学发现<b>无意识加工</b>广泛存在（启动效应、内隐记忆），为「潜意识影响行为」提供了<b>去性化</b>的实证版本。</div>
+<div class="ex"><span class="lb">例2（防御机制辨析——高频考点）</span>逐一判断下列使用了哪种防御机制，并说明成熟度（原始/神经症性/成熟）：① 自己很想辞职却对同事说「我觉得领导最近压力很大，我应该帮他」② 被分手后说「他/她其实一直配不上我」③ 癌症确诊后坚持「肯定是误诊」并拒绝复查 ④ 有强烈攻击冲动的人成为职业拳击手 ⑤ 把母亲「控制欲强」的特点体验为「她很爱我」（不能同时承认「爱我」和「控制我」）⑥ 手术前紧张的患者说「这把手术刀就像我小时候玩的塑料刀一样」。<details class="sol"><summary>解</summary>
+① <b>合理化</b>（神经症性）——把「自己想逃」（不可接受的逃避冲动）重新解释为「为领导着想」（看似利他的理由）。注意与「投射」区分：投射是归给<b>别人的冲动</b>（「他想赶走我」），这里是给<b>自己的行为</b>找借口。<br>
+② <b>合理化（酸葡萄变体）</b>（神经症性）——被拒（失败）后贬低目标价值以减轻自尊威胁。<br>
+③ <b>否认</b>（原始）——拒绝接受<b>客观现实</b>（医学事实），不是「不想相信」而是「不承认事实存在」；拒绝复查=维持否认的行为表现。区分「压抑」（把痛苦记忆推入潜意识，<b>知道</b>发生过但想不起）：否认的对象是<b>现实</b>，压抑的对象是<b>记忆/欲望</b>。<br>
+④ <b>升华</b>（成熟）——攻击驱力→社会认可的运动成就（最高级防御，<b>唯一</b>既减轻焦虑又产生社会价值的机制）。<br>
+⑤ <b>分裂（splitting）</b>（原始）——不能整合「爱我」与「控制我」两个矛盾面，当前只许「全好」（很爱我）、「全坏」被排除；典型见于<b>边缘型人格障碍</b>（关系在「理想化↔贬低」间摆动）。<br>
+⑥ <b>幽默</b>（成熟）——用轻松框架重新编码焦虑（手术刀=玩具刀），<b>不否认</b>紧张（仍知道是手术），但改变情绪体验。<b>考点提示</b>：幽默 vs 否认的关键——幽默者<b>承认现实</b>（「确实紧张，但……」），否认者<b>否认现实</b>（「根本没病」）。</details></div>
+</section>
+
+<section id="c10s3">
+<h3>10.3　特质理论（大五人格）</h3>
+<div class="def"><span class="lb">定义</span><b>特质（trait）</b>：跨情境、跨时间<b>稳定</b>的行为倾向，以<b>程度</b>（连续维度）而非<b>有无</b>刻画。<b>特质词汇学假说</b>：人格的重要维度已「编码」在语言里（从英语形容词中统计提取）→ 凯特尔（16PF）→ 艾森克（PEN：精神质/外向/神经质 3 大维度）→ <b>大五人格（Big Five / OCEAN）</b>——跨语言、跨文化<b>最稳定复现</b>的 5 个因素（词源记忆法 <b>OCEAN</b>）：</div>
+<table>
+<tr><th>维度</th><th>高分端</th><th>低分端</th><th>相关预测（效度证据）</th></tr>
+<tr><td><b>O 开放性</b>（Openness）</td><td>好奇、想象、审美、求新</td><td>保守、务实、喜常规</td><td>创造力、艺术爱好、对新经验接受度；与<b>创造力</b>相关最强的人格维度</td></tr>
+<tr><td><b>C 尽责性</b>（Conscientiousness）</td><td>自律、条理、尽责、目标导向</td><td>散漫、拖延、易分心</td><td><b>工作绩效</b>（跨职业最强的单一人格预测子，r≈0.2–0.3）、学业成绩、健康行为、低犯罪</td></tr>
+<tr><td><b>E 外向性</b>（Extraversion）</td><td>社交、热情、寻求刺激、积极情绪</td><td>安静、内敛、低唤醒需求</td><td>社交网络大小、领导涌现（在团队任务中）、积极情绪频率</td></tr>
+<tr><td><b>A 宜人性</b>（Agreeableness）</td><td>信任、利他、合作、共情</td><td>竞争、怀疑、对抗</td><td>团队合作质量、关系满意度、低攻击；与销售/服务绩效相关</td></tr>
+<tr><td><b>N 神经质</b>（Neuroticism）</td><td>焦虑、愤怒、脆弱、情绪不稳</td><td>情绪稳定、平静</td><td><b>心理健康</b>最强的负向人格预测子（高 N → 焦虑/抑郁风险↑）、关系冲突、疼痛敏感</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>大五的科学地位 vs MBTI</b>：<b>大五优势</b>：① <b>跨文化复现</b>（20+ 语言因子分析都收敛到 5 因素）；② <b>增量效度</b>（在智力之上仍预测工作绩效、关系、健康）；③ <b>连续维度</b>（不做强制分类，保留个体差异信息）；④ <b>遗传力</b>≈0.4–0.6（双生子研究支持特质的生物基础）。<b>MBTI（迈尔斯-布里格斯类型指标）</b>：4 维度（E/I、S/N、T/F、J/P）强制二分成 <b>16 型</b>——<b>流行但科学地位低</b>：① <b>重测信度差</b>（5 周后 ~50% 的人换型——「类型」不稳定）；② <b>强制二分丢失信息</b>（把连续维度切成「非此即彼」——大多数人在维度<b>中间</b>）；③ <b>因子结构不稳定</b>（四维度不等于大五，T/F 与宜人性/神经质纠缠）；④ 巴纳姆效应（笼统描述人人觉得「准」）放大「准」的错觉。<b>考试立场</b>：MBTI 是<b>商业/自我探索工具</b>（无害、有趣、破冰用），<b>不是</b>科学人格测量——用于<b>招聘筛选</b>缺乏效度支持。</div>
+<div class="def"><span class="lb">定义</span><b>人格的稳定性与变化</b>：① <b>稳定性</b>——特质在成年后<b>重测相关 0.6–0.7</b>（10 年追踪）——「三岁看大」有一定道理；② <b>系统变化（成熟原则 maturity principle）</b>——随年龄：<b>尽责性↑</b>（社会角色要求）、<b>神经质↓</b>（情绪调节成熟）、<b>外向性↓</b>（尤其老年）、开放性<b>中年后↓</b>——人格在「变老」中<b>变好</b>（更稳定、更负责）；③ <b>变化来源</b>：重大生活事件（丧亲、移民、职业转换）、<b>刻意练习</b>（认知行为/正念训练可小幅改变特质表现）——人格<b>稳定但不僵死</b>。</div>
+<div class="ex"><span class="lb">例3</span>① 用大五预测：以下三人谁最可能成为「高绩效的项目经理」（需协调团队+扛压力+出创意）？A=高尽责/高外向/中开放/中宜人/低神经质；B=高开放/高神经质/低尽责；C=高宜人/低外向/高神经质。说明每个维度的贡献。② 为什么 MBTI 的「INFJ 等 16 型」不适合用于企业招聘筛选？（给出至少三条基于心理测量学的理由）<details class="sol"><summary>解</summary>
+① 最可能=<b>A</b>。<b>维度贡献分解</b>：<b>高尽责</b>=项目经理<b>最强</b>的预测子（按时交付、跟进、自律——跨职业绩效 r≈0.25）；<b>高外向</b>=协调/领导涌现（主动沟通、带动团队）；<b>中开放</b>=出创意够用（过高可能「想法多但落地慢」，中即可）；<b>中宜人</b>=合作但不失原则（过高=「老好人」难做硬决策，过低=冲突多）；<b>低神经质</b>=扛压力（情绪稳定、压力下不崩）。<b>B 的问题</b>：高神经质+低尽责=压力下易崩+交付差（创意被执行拖垮）；<b>C 的问题</b>：低外向+高神经质=主动协调弱+压力下情绪不稳（宜人高只保「人缘」不保「绩效」）。<b>考点</b>：尽责性是「绩效之王」，神经质是「稳定之王」——管理岗两者权重最高。<br>
+② 三条心理测量学理由：① <b>信度不足</b>——重测一致性差（数周后换型率高），「测不准的东西不能用来筛选」；② <b>效度不足</b>——16 型与工作绩效/岗位成功无<b>稳定</b>相关（对比：大五的尽责性有跨行业效度）；③ <b>强制二分</b>——把连续特质切成 16 个「盒子」，丢失维度信息（「E 与 I 只差 2 分」的人被硬分成两型，信度损失）；附加：④ <b>巴纳姆效应</b>使候选人/面试官高估「准」，产生<b>虚假共识</b>。<b>立场</b>：招聘用<b>大五自陈量表+结构化面试+工作样本</b>（效度证据链完整），MBTI 可作为<b>团队破冰</b>（无害的自我探索），但<b>不得</b>作为筛选依据。</details></div>
+</section>
+
+<section id="c10s4">
+<h3>10.4　人本主义与社会认知</h3>
+<div class="def"><span class="lb">定义</span><b>人本主义（马斯洛、罗杰斯）</b>：反对精神分析（「人被潜意识驱力支配」的悲观）与行为主义（「人是被强化塑造的机器」的机械）——强调<b>人的能动性、成长倾向、主观体验</b>。① <b>马斯洛需求层次</b>（第12章动机详述）：生理→安全→归属→自尊→<b>自我实现</b>（「成为你能成为的一切」）——低层未满足则高层难激活（但<b>不是</b>严格阶梯：有人「饿着肚子写诗」，层次是<b>倾向</b>不是<b>法律</b>）；② <b>罗杰斯来访者中心疗法</b>：治疗师提供<b>无条件积极关注</b>（不评判）+<b>共情</b>（准确理解）+<b>真诚一致</b>（congruence）→ 来访者<b>自我概念</b>与<b>经验</b>的分裂（「我应该是 X」vs「我实际是 Y」）逐渐弥合 → 成为「充分运作的人」（fully functioning：开放经验、活在当下、信任自身体验）。<b>核心概念</b>：<b>自我概念</b>（理想自我 vs 现实自我的<b>一致性</b>决定心理健康——分裂大=焦虑/心理风险）。</div>
+<div class="def"><span class="lb">定义</span><b>社会认知理论（班杜拉）</b>：人格= <b>个人因素（认知/期望）× 行为 × 环境</b>的<b>三元交互决定</b>（reciprocal determinism）——不是「环境→人」单向（行为主义）也不是「潜意识→行为」单向（精神分析），而是<b>双向循环</b>。核心概念<b>自我效能（self-efficacy）</b>：「我<b>能否</b>做到」的信念（≠ 自信=「我好不好」的总体评价，自我效能是<b>任务特定</b>的）——来源四渠道：① <b>掌握经验</b>（成功史，最强）；② <b>替代经验</b>（看相似他人成功）；③ <b>言语说服</b>（鼓励，效果弱而短）；④ <b>生理/情绪状态</b>（把紧张解读为「兴奋」vs「我完了」）。<b>自我效能的后果</b>：任务选择（效能低者回避挑战）、坚持度（遇挫坚持更久）、焦虑水平（效能低→预期失败→焦虑）、表现（高估/低估能力影响策略）。<b>应用</b>：教育（「跳一跳够得着」的递进成功=积累掌握经验）、临床（行为激活：从小成功起步重建效能）、管理（目标设定+反馈）。</div>
+<div class="ex"><span class="lb">例4</span>① 用「三元交互决定」描述一名新员工入职三个月的心理-行为-环境循环（写出至少两个「行为→环境→个人」或「环境→个人→行为」的回路）。② 教练对屡投不进的球员说「你这赛季投失了 300 个球，别找了」，球员更沮丧、更不敢投。用<b>自我效能</b>理论诊断问题，并给出教练应如何调整（结合四个来源）。③ 罗杰斯的「无条件积极关注」与「讲道理/给建议」有何本质区别？为什么前者在治疗中更有效？<details class="sol"><summary>解</summary>
+① 回路示例：<b>环境→个人→行为</b>：团队氛围冷淡（环境）→ 新员工自我概念「我不被接纳」（个人/认知）→ 会议上沉默不发言（行为）；<b>行为→环境→个人</b>：沉默不发言（行为）→ 领导误判「他没想法」分配边缘任务（环境变化）→ 自我效能「我果然不行」下降（个人）→ 更沉默（行为，循环强化）。<b>考点</b>：三元交互=画<b>双向箭头</b>的循环图，任何「单向因果」（「他内向所以不合群」）都是不完整描述。<br>
+② 诊断：教练的话打击了<b>自我效能</b>的三个来源——① 把「投失 300 个」当作<b>负面掌握经验</b>强化（应聚焦「投进的那些」=正面掌握经验）；② 无<b>替代经验</b>（未展示相似球员如何从低谷恢复）；③ <b>言语说服</b>方向反了（应是鼓励性归因「你命中率其实高于队均，状态会回来」而非指责）；④ <b>生理状态</b>未处理（沮丧=负情绪被解读为「我不行」的信号）。调整：重构归因（「手感是波动的，不是能力问题」）+ 分解目标（先练近距离高成功率=积累<b>掌握经验</b>）+ 展示替代经验（队内/视频中相似案例）+ 把紧张重新标签为「兴奋」（生理通道）。<b>核心</b>：自我效能干预=<b>制造可控的成功体验</b>，不是「打鸡血」。<br>
+③ 本质区别：<b>讲道理/给建议</b>=治疗师把自己观点<b>强加</b>给来访者（「你应该……」）→ 强化「现实自我 vs 理想自我」的<b>分裂</b>（又一个「我应该」的声音），且来访者<b>被动</b>（依赖外部判断）。<b>无条件积极关注</b>=治疗师<b>不评判</b>地接纳来访者的<b>全部经验</b>（「你这样说，我感受到……」）→ 来访者第一次<b>不必防御</b>地面对自己 → <b>自我概念开始向真实经验靠近</b>（分裂弥合）→ 内在评价系统（而非外部）成为指南 → 「充分运作」。<b>为什么更有效</b>：改变来自<b>内部</b>（自我概念重组）而非外部（顺从建议）——内在改变更<b>持久</b>，且治疗关系本身成为「安全关系」的<b>替代经验</b>（修正早期「我不值得被接纳」的核心信念）。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 人格=跨时间跨情境稳定的行为-思维-情绪模式；自我概念/自尊/自我图式（自证预言）；测量三传统：自陈（主流）/投射（罗夏，信效度弱）/观察；② 精神分析：本我（快乐）/自我（现实）/超我（道德）；意识三层（潜意识驱动）；性心理五阶段（口/肛/性器/潜伏/生殖，固着）；<b>防御机制</b>按成熟度分级（原始：分裂/投射/否认；神经症性：压抑/合理化；成熟：升华/幽默/利他）——<b>高频考点</b>；经典弗洛伊德证据弱，新精神分析（埃里克森毕生/客体关系/自我心理学）修正；③ 特质理论：<b>大五 OCEAN</b>（开放/尽责/外向/宜人/神经质）——跨文化复现、尽责性=绩效之王、神经质=心理健康之王；遗传力 0.4–0.6；稳定性 0.6–0.7 + 成熟原则（尽责↑神经质↓）；<b>MBTI 科学地位低</b>（重测差/强制二分/效度弱）；④ 人本主义：马斯洛需求层次（自我实现）+ 罗杰斯（无条件积极关注/共情/真诚→自我概念与经验一致）；⑤ 社会认知：三元交互（个人×行为×环境）+ <b>自我效能</b>（四来源：掌握经验最强→替代→说服→生理；后果：选择/坚持/焦虑/表现）。</div>
+</section>
+
+<h2 class="chapter" id="ch11">第十一章　情绪<small>「内心的温度计」：情绪到底是什么、先有身体反应还是先有想法、情绪如何保护（或损害）我们</small></h2>
+<p>情绪（emotion）是全书「体验浓度」最高的一章。核心问题：<b>情绪由什么组成？</b>（认知评价+生理唤醒+表情行为，11.1）<b>先有身体反应还是先有想法？</b>（四大经典理论之争，11.2）<b>情绪有「通用语」吗？</b>（基本情绪与面部表情，11.3）<b>情绪如何与健康交互？</b>（压力、应对、免疫，11.4）。第2章的 HPA 轴、杏仁核在这里全面登场——情绪是「生理-认知-行为」三系统联动的<b>最典型样本</b>。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（杏仁核、HPA 轴、自主神经）、第4章（注意——情绪调节注意）、第10章（人格——神经质=情绪风格）。<b>为什么排第十一</b>：第12章动机（情绪与动机共享奖赏回路）、第13章发展（情绪调节能力随年龄成熟）、第14章社会影响（情绪感染、共情）、第15章心境障碍（情绪的病理端）都依赖本章。<b>支撑后续</b>：情绪的认知评价 → 第15章认知行为疗法的靶子；基本情绪普世性 → 跨文化研究；压力-免疫 → 健康心理学。</div>
+<div class="tip"><span class="lb">大白话</span><b>情绪 = 「认知评价 × 生理唤醒 × 表情行为」的三位一体</b>——缺一不可：只心跳加速没「觉得怕」不是恐惧（可能是跑步），只「觉得怕」没生理反应很难叫情绪。三个常识升级：① 情绪<b>不是</b>「身体先反应、想法后到」（詹姆斯-兰格）也<b>不是</b>「想法先有、身体配合」（认知理论）——现代共识：<b>认知评价和生理唤醒几乎同时发生、互相塑造</b>（拉扎勒斯：评价是核心；杏仁核的「快速通路」解释为什么恐惧可以「先于意识」）；② 有<b>六种基本情绪</b>（喜怒哀惧惊厌，埃克曼）有跨文化的<b>面部通用语</b>（隔离部落也能认）——但情绪<b>表达</b>受文化<b>规则</b>调节（「表达管理」：日本学生看恐怖片比美国学生表情少——不是「没感觉」，是「不外露」）；③ 情绪是<b>适应工具</b>（恐惧=避险、厌恶=避毒、愤怒=边界被侵犯的信号）——「消极情绪」不是需要消灭的敌人，是<b>需要解读的信号</b>；但<b>慢性</b>情绪（持续压力）会经 HPA 轴损害海马与免疫（第15章心境障碍的生理基础）。</div>
+
+<section id="c11s1">
+<h3>11.1　情绪的成分</h3>
+<div class="def"><span class="lb">定义</span><b>情绪的三个成分</b>：① <b>主观体验（feeling）</b>——「我感到……」的意识层面（私有、难直接测量）；② <b>生理唤醒（physiological）</b>——自主神经（交感动员：心率↑、出汗、瞳孔放大）+ 内分泌（肾上腺素/皮质醇）+ 脑活动（杏仁核、前额叶、脑干）的变化；③ <b>表情行为（expressive）</b>——面部表情（主要）、姿态、语调、身体动作（可观察、可测量）。<b>情绪（emotion）vs 心境（mood）</b>：情绪=<b>强烈、短暂（秒-分钟）、有明确诱因</b>（被狗追→恐惧）；心境=<b>温和、持久（小时-天）、诱因模糊</b>（「今天状态不好」）。<b>激情（passion）</b>= 强烈的、爆发性情绪状态（狂喜、暴怒）；<b>应激（stress）</b>= 对威胁性情境的<b>整体反应</b>（含认知评估+生理+行为，11.4 详述）。</div>
+<div class="def"><span class="lb">定义</span><b>情绪的脑回路（双通路模型，LeDoux）</b>：威胁刺激有<b>两条</b>到杏仁核的路：① <b>快速通路（low road）</b>：丘脑→<b>直接到杏仁核</b>（绕过皮层精细分析）→ 毫秒级触发<b>初步恐惧</b>（心跳加速、僵住）——「先怕后想」；② <b>慢速通路（high road）</b>：丘脑→<b>皮层</b>（精细识别：是蛇还是根？）→ 再回杏仁核<b>确认或取消</b>恐惧。意义：① 解释「吓一跳后放松」（快速通路先报警，慢速通路纠正「虚惊」）；② 解释<b> PTSD 的过度警觉</b>（杏仁核-皮层回路失调：快速通路过强、皮层抑制不足 → 持续「假警报」，第15章）；③ 支持「情绪可先于意识」——杏仁核可在你「意识到」危险前已动员身体。</div>
+<div class="ex"><span class="lb">例1</span>① 区分「情绪/心境/激情/应激」：a. 看到试卷 30 分瞬间的心跳加速与想哭 b. 这一周一直提不起劲、对什么都没兴趣 c. 被当众指责后摔门而去 d. 下周答辩前两周的持续紧张+失眠。② 用「双通路模型」解释：为什么人会在「看清是根不是蛇」之前先心跳加速？这对「恐惧的条件化」有何含义？<details class="sol"><summary>解</summary>
+① a=<b>情绪</b>（强烈、短暂、明确诱因=试卷分数）；b=<b>心境</b>（温和、持久=一周、诱因模糊——「提不起劲」是<b>快感缺失</b>anhedonia，若≥2 周需警惕<b>抑郁发作</b>，第15章）；c=<b>激情</b>（强烈、爆发、行为外显=摔门）；d=<b>应激</b>（对威胁情境「答辩」的持续整体反应：认知预期+生理失眠+行为紧张）。<b>辨析关键</b>：情绪看「强度+时长+诱因明确性」，心境看「温和+持久+模糊」，应激看「是否针对威胁情境的整体动员」。<br>
+② 快速通路（丘脑→杏仁核）<b>不依赖</b>皮层精细识别 → 在「看清是什么」之前已触发初步恐惧（心率↑、僵住）——<b>先有生理动员，后有意识识别</b>。含义：① 恐惧的<b>初始触发</b>可以是「模糊刺激」→ <b>恐惧条件化更容易泛化</b>（第6章：CS 越模糊越易泛化到相似刺激——「一朝被蛇咬」连绳子都怕）；② <b>皮层可以取消</b>恐惧（慢速通路确认「是根」→ 抑制杏仁核输出）→ 情绪调节的神经基础=前额叶对杏仁核的<b>自上而下抑制</b>（正念/认知重构的靶点）；③ 若慢速通路失效（PTSD/杏仁核损伤），快速通路的「假警报」无法被取消 → 持续恐惧。</details></div>
+</section>
+
+<section id="c11s2">
+<h3>11.2　情绪的经典理论</h3>
+<div class="def"><span class="lb">定义</span><b>四大经典理论（核心争论：身体反应与认知评价，谁是「因」）</b>：</div>
+<table>
+<tr><th>理论</th><th>核心主张</th><th>公式</th><th>关键证据/问题</th></tr>
+<tr><td><b>詹姆斯-兰格</b>（1884）</td><td><b>身体反应在先</b>——情绪=对躯体变化的<b>知觉</b>（「我们因为哭而悲伤、因为打而愤怒」）</td><td>刺激 → 身体反应 → <b>情绪</b></td><td>支持：切除内脏感觉（脊髓损伤）后情绪变「淡」。问题：身体反应太慢（心率变化需数秒）难解释「瞬间」情绪；不同情绪的身体反应<b>高度重叠</b>（恐惧与愤怒都心跳加速——单靠躯体知觉如何区分？）</td></tr>
+<tr><td><b>坎农-巴德</b>（1927）</td><td>身体反应与情绪体验<b>同时</b>发生（共同的上位：丘脑同时「广播」给皮层[体验]与身体[反应]）——反对詹姆斯-兰格的「先后」</td><td>刺激 → 丘脑 → <b>同时</b>（情绪体验 ∥ 身体反应）</td><td>支持：猫切除自主神经后仍表现情绪。问题：后来知道<b>杏仁核</b>（不是丘脑）才是情绪中枢——丘脑只是中继；「同时」仍没解释「区分」（为何是怒不是怕？）</td></tr>
+<tr><td><b>沙赫特-辛格</b>（认知评价/二因素，1962）</td><td>情绪= <b>生理唤醒 + 认知标签</b>——先有非特异性唤醒，再<b>寻找认知解释</b>给唤醒「贴标签」</td><td>刺激 → 唤醒 + <b>认知解释</b> → 情绪</td><td><b>经典实验</b>：给被试注射肾上腺素（制造唤醒）→ 三组：① 告知「这是肾上腺素，心跳会加速」（有正确标签）② 告知「这是维生素」（<b>无标签</b>）③ 安慰剂。再安排「假被试」表现高兴或愤怒。结果：<b>无标签组</b>同化同伴的情绪（同伴高兴→自己也高兴；愤怒→愤怒）；<b>有标签组</b>不受影响（「我知道是药」）。结论：<b>唤醒需要认知标签才能变成情绪</b>——支持「认知评价」参与。</td></tr>
+<tr><td><b>拉扎勒斯</b>（认知评价，1980s）</td><td>情绪的核心=<b>认知评价（appraisal）</b>——同一事件，评价不同→情绪不同。<b>初级评价</b>（「这事与我有关吗？是威胁/挑战/无关？」）+ <b>次级评价</b>（「我能应对吗？」）</td><td>刺激 → <b>认知评价</b> → 情绪（身体反应伴随）</td><td>支持：① 「同一事件不同情绪」的日常证据（演讲：评价为威胁→焦虑；评价为挑战→兴奋）；② <b>再评价可改变情绪</b>（认知行为疗法的核心机制）；③ 文化差异（同一刺激不同文化评价不同→情绪不同）。地位：<b>当代主流框架</b>——情绪=评价的产物，身体与评价交互。</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>理论的整合与当代共识</b>：四个理论<b>不是互斥</b>，而是各抓到一块：詹姆斯-兰格抓住「身体→体验」的反馈（本体感觉确实参与情绪体验——「身体第一」理论 somatic marker hypothesis，Damasio：腹内侧前额叶损伤者「知道」该选什么但「感觉不到」，决策瘫痪）；坎农-巴德抓住「同时性」；沙赫特-辛格抓住「认知标签的必要性」（<b>误归因唤醒</b>：吊桥上更易对面试官产生好感——Dutton &amp; Aron 1974：摇桥[高唤醒]组的「吸引」评分显著高于稳固桥组，且<b>归因为吸引</b>——唤醒可被「贴错标签」）；拉扎勒斯抓住「评价的核心地位」。<b>当代模型</b>：评价（快慢两条：杏仁核快速 + 皮层精细）与身体唤醒<b>交互</b>，表情反馈（面部反馈假说：皱眉会降低愉快感——强制微笑实验）进一步调节——情绪是<b>多成分实时耦合</b>的过程，无单一「起点」。</div>
+<div class="ex"><span class="lb">例2（理论应用——高频）</span>① Dutton &amp; Aron 摇桥实验：被试过摇桥（高唤醒）后更易对 attractive 研究者产生好感，且研究者提供电话号码时摇桥组给号率更高。用<b>沙赫特-辛格二因素理论</b>完整解释（唤醒+标签+归因错误）。② 同一名员工收到「项目延期」消息，A 焦虑、B 兴奋。用<b>拉扎勒斯评价理论</b>解释差异（初级+次级评价各写出）。③ 为什么「深呼吸后再回那封让你暴怒的邮件」有效？（结合情绪成分与评价理论）<details class="sol"><summary>解</summary>
+① 摇桥→<b>生理唤醒</b>（心跳加速、腿软=非特异性唤醒）；被试<b>不知道</b>唤醒来源（或归因模糊）→ <b>认知标签</b>阶段：研究者 attractive + 互动积极 → 唤醒被<b>误归因</b>为「我对她/他有好感」（而非「桥在晃」）→ 产生<b>吸引</b>情绪 + 给号行为。若研究者提前告知「桥会晃、心跳加速是正常的」（给正确标签）→ 唤醒被正确归因 → 吸引下降（沙赫特-辛格的<b>预测</b>，后续实验支持）。<b>考点</b>：二因素=「唤醒是必要的，但标签决定情绪种类」——<b>唤醒可被贴错标签</b>（吊桥效应、恐怖片中「心跳=爱上」的错觉）。<br>
+② A：<b>初级评价</b>=「威胁」（延期=可能失职、被批评）+ <b>次级评价</b>=「应对资源不足」（时间紧、能力边缘）→ 焦虑。B：<b>初级评价</b>=「挑战/机会」（延期=时间打磨质量、展示可靠性）+ <b>次级评价</b>=「资源充足」（我有把握、能借延期做出亮点）→ 兴奋。<b>关键</b>：同一客观事件（延期），<b>评价</b>不同→情绪不同——拉扎勒斯的核心论点。<b>应用</b>：情绪管理=管理<b>评价</b>（认知重构：把「威胁」重评为「挑战」），不是管理事件本身（事件不可控）。<br>
+③ 两层机制：<b>生理层</b>——深呼吸激活<b>副交感</b>（降心率、降皮质醇）→ 降低唤醒强度（唤醒是情绪的「音量旋钮」，音量低了情绪烈度自动降）；<b>评价层</b>——暂停打断「刺激→暴怒」的<b>快速通路</b>，给<b>前额叶精细评价</b>时间介入（「这邮件真的值得我摔键盘吗？对方意图是什么？」= 次级评价介入）→ 重新标签/降级情绪。<b>综合</b>：深呼吸=同时操作「音量」（唤醒）与「频道」（评价）——比「忍一忍」（只压表情行为，唤醒与评价未变→反弹）有效。</details></div>
+</section>
+
+<section id="c11s3">
+<h3>11.3　基本情绪与面部表情</h3>
+<div class="def"><span class="lb">定义</span><b>基本情绪（basic emotions）理论（Ekman, 1970s）</b>：存在<b>少量、普遍、先天</b>的基本情绪（经典六/七种）：<b>快乐、悲伤、愤怒、恐惧、惊讶、厌恶</b>（+ 后来的轻蔑 contempt）。判据（「基本」的标准）：① <b>跨文化一致的面部模式</b>（每种情绪有独特的肌肉动作组合 AU，FACS 面部动作编码系统可客观记录）；② <b>隔离文化</b>（Papua New Guinea 的 Fore 部落，与外界隔绝）能<b>准确识别</b>照片中的西方表情，西方人也能识别他们的表情（双向）→ 排除「纯文化学习」；③ <b>婴儿先天</b>：新生儿（出生数小时）呈现与成人相同的恐惧/厌恶面部模式 → 先天成分；④ 动物同源（灵长类有类似表情）。<b>注意</b>：基本情绪是「原料」，复杂情绪（嫉妒、愧疚、骄傲）=基本情绪的<b>组合 + 认知评价 + 文化脚本</b>。</div>
+<div class="def"><span class="lb">定义</span><b>文化对情绪表达的调节：表达规则（display rules）</b>：表达<b>管理</b>（不是「感受」）受文化规范调节——① <b>淡化</b>（压低强度：日裔学生在恐怖片场景表情比美学生少——<b>自报感受相同</b>，只是不外露）；② <b>强化</b>（放大：喜剧表演）；③ <b>掩盖</b>（用别的情绪盖住：悲痛时微笑）；④ <b>完全抑制</b>。进化逻辑：表情是<b>社会信号</b>——「何时露出脆弱（悲伤）/攻击（愤怒）」受社会风险调节（对上级露怒=高风险→抑制）。<b>微表情（microexpression）</b>：0.1–0.5 秒的「漏出」表情（想掩饰也没完全压住）——Paul Ekman 推广，<b>训练</b>可提升识别准确率（FBI/警务训练），但<b>野外准确率</b>远低于影视渲染（「读心专家」多数是巴纳姆+冷读）。<b>面孔的「真实性」判断</b>：人类对<b>不协调</b>表情（词与脸不一致）敏感（「他说没事，但嘴角在抖」）——进化上的「欺骗检测」。</div>
+<div class="ex"><span class="lb">例3</span>① Ekman 的「隔离文化实验」（Fore 部落）证明了什么？如果只有「西方人认不出 Fore 表情」或只有「Fore 认不出西方表情」，结论会怎样变化？（双向识别为何关键）② 「日本学生看恐怖片表情比美国学生少」——这是「日本学生没感到恐惧」还是「感受相同但表达被调节」？Ekman 用什么证据区分？③ 微表情识别在「机场安检查谎」中可靠吗？给出基于研究证据的立场（支持/反对/有限支持，并说明准确率问题）。<details class="sol"><summary>解</summary>
+① 证明：基本情绪的<b>面部编码是先天/普世</b>的（不是文化学习产物）——两个从未接触彼此文化的群体<b>双向</b>识别正确率都显著高于 chance。<b>若只单向</b>（西方认得 Fore、Fore 认不出西方）→ 可解释为「西方人见过更多表情图片（媒体曝光）所以认得多」= <b>学习/曝光</b>解释，不能证明普世性；<b>双向识别</b>排除了「单向曝光」混淆 → 才支持「先天通用码」。<b>考点</b>：双向设计=控制「曝光差异」混淆的关键。<br>
+② 「感受相同但表达被调节」。证据：Ekman 让两组学生<b>同时</b>观看恐怖/搞笑/中性片段，<b>面部表情</b>（FACS 记录）日裔组<b>强度低</b>，但<b>自我报告感受</b>（「你感到多恐惧？」）两组<b>无差异</b> → 「感受」相同、「表达」不同 → 差异在<b>表达规则</b>（display rule）不在<b>体验</b>。若只测表情不测自报 → 会错误推断「日本人感受少」（混淆「表达」与「体验」）。<br>
+③ <b>有限支持/总体不可靠</b>。证据：① 实验室<b>受控</b>条件下，<b>经过训练</b>的识别者对<b>诱发</b>（真实情绪）的微表情准确率可超过 chance，但<b>野外/真实安检</b>情境准确率<b>接近随机或仅略高于随机</b>（多项 meta 分析）；② 「高准确率」视频多为<b>剪辑+慢放+提示</b>（人为放大线索）——真实监控是模糊、低帧率、无提示；③ 高<b>误报率</b>（把紧张/恐惧误判为「有鬼」→ 歧视性盘问）；④ 更好的「查异常」手段=<b>行为分析+情境逻辑</b>（「言行不一致」「时间压力下的错误模式」）而非纯微表情。<b>立场</b>：微表情是<b>辅助线索</b>（增加注意维度），<b>不能</b>作为独立「测谎」依据——影视「一眼看穿」是渲染。</details></div>
+</section>
+
+<section id="c11s4">
+<h3>11.4　情绪与压力</h3>
+<div class="def"><span class="lb">定义</span><b>压力（stress）与塞利的一般适应综合征（GAS, 1936）</b>：压力=对<b>需求超出应对资源</b>的情境的反应（含认知评估——拉扎勒斯：「威胁性」评价才产生压力，「挑战性」评价产生激励）。GAS 三阶段：① <b>警觉期</b>（alarm）：交感+肾上腺髓质<b>快速动员</b>（肾上腺素，秒级：心跳↑、血糖↑、血流向肌肉）；② <b>抵抗期</b>（resistance）：皮质醇（肾上腺皮质，HPA 轴）维持动员、修复损伤——<b>短期</b>适应；③ <b>耗竭期</b>（exhaustion）：长期压力→激素与神经递质耗竭→<b>免疫力下降、易患病、情绪障碍</b>（burnout 的生理基础）。<b>压力源（stressor）分类</b>：急性（考试、堵车）vs 慢性（贫困、照顾患病家人）——<b>慢性压力危害更大</b>（持续 HPA 激活）。<b>心理神经免疫学（psychoneuroimmunology）</b>：压力→皮质醇→<b>抑制</b>免疫功能（T 细胞、NK 细胞活性↓）→ 感冒易感性↑、伤口愈合慢（「期末考试周大家都感冒」有生理基础）。</div>
+<div class="def"><span class="lb">定义</span><b>应对（coping）策略（Lazarus &amp; Folkman）</b>：① <b>问题聚焦应对（problem-focused）</b>——直接改变<b>压力源</b>（做计划、找资源、解决问题）→ 对「可控制」压力源有效；② <b>情绪聚焦应对（emotion-focused）</b>——改变对压力源的<b>情绪反应/评价</b>（认知重构、接纳、寻求情感支持、正念）→ 对「不可控制」压力源有效（丧亲、绝症——问题聚焦无效，情绪聚焦保护情绪）；③ <b>回避/否认</b>（逃避、酒精、拖延）——短期缓解、长期<b>恶化</b>（压力源未解决+自我效能下降）。<b>匹配原则</b>：可控制→问题聚焦；不可控制→情绪聚焦；<b>错配</b>（对不可控的事用问题聚焦=「为什么是我！控制不住的焦虑」；对可控的事只情绪聚焦=「逃避拖延」）→ 应对无效+压力持续。</div>
+<div class="def"><span class="lb">定义</span><b>社会支持与幸福感</b>：① <b>社会支持</b>（情感支持/信息支持/实际援助）是<b>压力缓冲器</b>（buffering：高支持者在高压下健康指标显著好于低支持者；低压力下差异小）——机制：① 直接援助（帮忙解决问题）；② 情绪调节（倾诉降低唤醒）；③ <b>自我价值感</b>（「被需要」提升自尊）；④ 健康行为示范（同伴影响）。<b>孤独</b>的生理代价：慢性孤独≈慢性压力（HPA 持续激活、炎症标志物↑）→ 心血管风险↑（meta：孤独对死亡的预测力≈<b>每天吸 15 支烟</b>）——「社交是生理需求」不是鸡汤。② <b>幸福感（well-being）</b>：① <b>享乐幸福</b>（hedonic：积极情绪-消极情绪，生活满意度）；② <b>实现幸福</b>（eudaimonic：意义感、自我实现、发挥潜能——马斯洛的当代测量版）。<b>幸福的研究发现</b>：① <b>设定点理论</b>（set point）——重大事件（中彩票/瘫痪）后幸福感<b>部分回归</b>基线（适应水平现象 hedonic adaptation），但<b>不是完全回归</b>（关系、健康、自主权的长期增益持续）；② <b>幸福的关键预测子</b>：<b>亲密关系质量</b>（最强）、<b>自主性</b>、<b>意义感</b>、<b>心流</b>（flow：Csikszentmihalyi——挑战与技能匹配时的「忘我投入」状态，最佳体验）；③ <b>幸福不纯靠钱</b>——收入满足基本需求后，边际幸福递减（但极端贫困中收入仍是强预测子——「相对剥夺」）；④ <b>积极活动</b>有效：感恩练习、利他行为、运动、正念——<b>行为改变幸福</b>（不只「想开点」）。</div>
+<div class="ex"><span class="lb">例4（应用设计）</span>① 一名研究生面临「课题失败+导师批评+同门竞争」（可控制）与「母亲重病」（不可控制）双重压力。用 GAS + 应对匹配原则，为他设计一套分情境的应对方案（指出每种压力源用问题聚焦还是情绪聚焦，各给两个具体策略）。② 解释「慢性压力→免疫力下降」的完整生理通路（从压力源到 T 细胞活性下降，写出中介变量）。③ 「中彩票后 2 年幸福感回归基线」——这证明「钱完全不重要」吗？用设定点理论的<b>修正版</b>回答（哪些因素的增益会持续、哪些会适应掉）。<details class="sol"><summary>解</summary>
+① <b>课题失败+导师批评+同门竞争（可控制/部分可控）</b>→ <b>问题聚焦为主</b>：策略 a=<b>分解问题</b>（把「课题失败」拆成「数据问题？方法问题？还是选题问题？」→ 针对可改的改，制定 2 周补救计划）；策略 b=<b>主动沟通</b>（约导师谈具体反馈+期望，把模糊的「批评」转为可执行清单——降低不确定性=降低威胁评价）。辅以<b>情绪聚焦</b>：认知重构（「导师批评是信息不是否定我」）+ 向信任的同门<b>倾诉</b>（情感支持降低唤醒）。<b>母亲重病（不可控制）</b>→ <b>情绪聚焦为主</b>：策略 a=<b>接纳+意义重构</b>（「我无法控制病情，但能控制如何陪伴」——把控制点从「治愈」移到「陪伴质量」）；策略 b=<b>社会支持</b>（加入病友/家属互助群、向亲友寻求实际援助[轮流照护]减少孤立）+ <b>正念/情绪聚焦</b>（允许悲伤、不否认）。<b>避免</b>：对母亲病情用问题聚焦（「为什么是我妈！我要找到最好的偏方」→ 失控感加剧）；对课题只情绪聚焦（「算了不做了」→ 回避，长期恶化）。<br>
+② 通路：<b>压力源</b>（威胁评价）→ 下丘脑 CRH → 垂体 ACTH → 肾上腺皮质 <b>皮质醇</b>（HPA 轴，慢性激活）+ 交感-肾上腺髓质（肾上腺素/去甲肾上腺素）→ 皮质醇<b>抑制</b>：① 胸腺 T 细胞成熟↓；② 外周 T 细胞<b>增殖</b>↓、<b>细胞因子</b>（IL-2、IFN-γ）分泌↓；③ NK 细胞<b>细胞毒活性</b>↓ → 免疫监视下降 → 感染易感↑、肿瘤监视↓、炎症调控失衡（皮质醇长期其实促<b>慢性低度炎症</b>——急性抗炎、慢性失调）。<b>中介变量</b>：皮质醇（核心）+ 交感张力 + 睡眠中断（压力→失眠→进一步免疫↓）+ 行为（压力→饮酒/运动少/吸烟→免疫↓）。<b>考点</b>：写全「HPA 轴 + 交感 + 行为」三条腿，单写皮质醇不完整。<br>
+③ <b>不</b>能证明「钱完全不重要」。修正版设定点：<b>会适应掉</b>（回归基线）的因素=<b>物质/地位类</b>（新房子、新车、职位头衔——「新鲜感」消退后边际效用归零，hedonic adaptation 快）；<b>增益持续</b>（不回归）的因素=<b>关系类</b>（亲密关系改善——关系是<b>持续</b>的积极体验流，不「用完即止」）、<b>自主/意义类</b>（工作意义感、自由时间——每天都在「兑现」）、<b>健康类</b>（疼痛减轻、体能恢复——生理状态改变体验基线本身）、<b>目标达成类</b>（自我效能提升——「我能做到」的信念是持续资源）。<b>结论</b>：「中彩票」=纯物质→适应快；「用彩票钱改善关系/健康/自由」=把一次性物质转化为<b>持续型增益</b>→ 幸福感提升持久。考试表述：设定点理论=<b>部分</b>回归（不是完全），且<b>因素类型</b>决定回归幅度。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 情绪三成分：主观体验+生理唤醒+表情行为；情绪（强/短/有因）vs 心境（弱/长/模糊）；脑双通路（快速：丘脑→杏仁核「先怕后想」；慢速：皮层确认/取消——PTSD=快速通路失调）；② 四大理论：詹姆斯-兰格（身体→情绪）、坎农-巴德（同时）、沙赫特-辛格（唤醒+认知标签，吊桥效应=误归因）、拉扎勒斯（<b>认知评价是核心</b>：初级=威胁?次级=能应对?）——当代共识=评价与唤醒<b>交互</b>，无单一起点；③ 基本情绪六/七种（喜怒哀惧惊厌+轻蔑），Ekman 隔离文化<b>双向识别</b>=普世证据；表达规则（display rules）调节「表达」不调节「感受」；微表情野外识别不可靠；④ 压力：GAS 三阶段（警觉/抵抗/耗竭），HPA 轴+交感，慢性压力→皮质醇→免疫抑制（心理神经免疫）；⑤ 应对匹配：可控制→问题聚焦，不可控制→情绪聚焦，错配=无效；⑥ 社会支持=压力缓冲器（孤独≈慢性压力）；⑦ 幸福：享乐+实现，设定点<b>部分</b>回归（物质适应快、关系/自主/健康/意义持续），幸福关键=亲密关系+自主+意义+心流，积极活动（感恩/利他/运动/正念）有效。</div>
+</section>
+
+<h2 class="chapter" id="ch12">第十二章　动机<small>「发动机」：为什么人会行动？饥饿、性、成就背后的驱力、诱因与层级</small></h2>
+<p>动机（motivation）= 引发、<b>导向</b>、<b>维持</b>行为的内在过程——回答「为什么动、往哪动、坚持多久」。本章四大块：动机的类型与理论（12.1：内生动机 vs 外在动机、驱力减少理论、需要层次）、饥饿与口渴的生理调节（12.2：下丘脑、瘦素、血糖——「为什么会饿」的完整通路）、性与成就动机（12.3）、生物节律（12.4：昼夜节律、时差、轮班）。第2章的下丘脑、第6章的强化、第10章的自我效能在这里汇成「行为的动力系统」。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（下丘脑、HPA 轴、内环境稳态）、第6章（强化=动机的行为学派版本）、第10章（自我效能=成就动机的认知核心）。<b>为什么排第十二</b>：第13章发展（动机随年龄：游戏动机→成就动机）、第14章社会影响（社会促进/旁观者=动机的社会调节）、第15章（动机缺失=抑郁/精神分裂的「阴性症状」核心）都依赖本章。<b>支撑后续</b>：内在/外在动机 → 教育与管理的激励设计；昼夜节律 → 轮班健康、青少年作息。</div>
+<div class="tip"><span class="lb">大白话</span><b>动机 = 行为的「为什么 + 往哪 + 多久」</b>。核心升级：① 动机分两类——<b>内生动机</b>（做这件事<b>本身</b>就有吸引力：下棋、解谜、画画——「为做而做」）与<b>外在动机</b>（为了<b>外部结果</b>：工资、分数、表扬——「为果而做」）；<b>过度理由效应</b>（overjustification effect）：给原本感兴趣的事<b>发奖励</b>，兴趣反而<b>下降</b>（「我画画是因为要钱，不是喜欢」——外在奖励<b>挤出</b>了内在动机）——这是对「多发奖金多努力」最有力的警告；② 「为什么会饿」不是「胃空了」那么简单——是<b>下丘脑</b>综合「血糖 + 瘦素（脂肪报告）+ 胃肠信号 + 预期（到点了）」的<b>多层调节</b>（短信号管一餐、长信号管体重设定点）；③ 人不是「刺激-反应机器」，行为由<b>驱力（内部 deficit）+ 诱因（外部 pull）+ 期望（自我效能）</b>共同点火——「饿（驱力）+ 闻到饭香（诱因）+ 觉得能抢到（期望）」三者齐了才真行动。</div>
+
+<section id="c12s1">
+<h3>12.1　动机的类型与理论</h3>
+<div class="def"><span class="lb">定义</span><b>内生动机（intrinsic）vs 外在动机（extrinsic）</b>：内生动机=行为本身即奖赏（好奇、胜任、乐趣）；外在动机=行为是<b>手段</b>（奖赏、惩罚规避、认可）。<b>过度理由效应（Deci, 1971 起）</b>：经典实验——被试本因<b>兴趣</b>做趣味拼图（内生动机）→ 实验组「做拼图给钱」→ 停止付钱后，<b>免费</b>继续做的意愿/时间<b>显著低于</b>从未拿钱的控制组——外在奖赏把「我喜欢做」重归因为「我拿钱才做」→ 内在动机被<b>削弱</b>。机制（自我决定理论 SDT 解释）：奖赏把<b>因果归因</b>从内部（兴趣）移到外部（钱），损害<b>自主感</b>（autonomy）→ 内在动机下降。<b>边界条件</b>（重要，防过度简化）：① 对<b>原本无兴趣</b>的任务，外在奖赏<b>有效</b>（且必要）；② <b>意外奖赏</b>（unanticipated，没被告知会奖励）损害小，<b>预期奖赏</b>（「做就给」）损害大；③ <b>信息性</b>奖赏（「做得好」的反馈=能力信号）vs <b>控制性</b>奖赏（「做才给」的行为控制）——前者可维持甚至增强内在动机（传递胜任感），后者削弱。SDT 三大<b>基本心理需要</b>：<b>自主</b>（我选择）、<b>胜任</b>（我能行）、<b>关系</b>（我被连接）——满足→内在动机与心理健康↑。</div>
+<div class="def"><span class="lb">定义</span><b>驱力减少理论（drive reduction, Hull）</b>：生理<b>需要</b>（need：营养、水、体温）产生<b>驱力</b>（drive：不愉快张力，如饥饿感）→ 行为<b>减少驱力</b>、恢复<b>稳态</b>（homeostasis）→ 驱力下降。例：血糖低→饥饿驱力→觅食→进食→血糖恢复→驱力消失。<b>解释力</b>：基础生理动机（饿、渴、睡）很好。<b>局限</b>：① 不能解释<b>非稳态</b>行为（运动员脱水仍跑步、绝食抗议、饥饿时仍工作——「稳态机器」解释不了「为更高目标忍受驱力」）；② <b>食欲（appetite）≠ 饥饿（hunger）</b>——看到美食（<b>诱因</b>）会吃，即使不饿（「胃口」被外部线索触发——第6章经典条件作用的延伸：餐厅灯光/气味=CS 触发食欲 CR）。</div>
+<div class="def"><span class="lb">定义</span><b>需要层次理论（Maslow）</b>：五种需要由低到高：<b>生理</b>（食物/水/睡）→ <b>安全</b>（稳定/保障）→ <b>归属与爱</b>（关系/友谊）→ <b>自尊</b>（成就/尊重/自尊）→ <b>自我实现</b>（发挥潜能、成为能成为的）。<b>核心假设</b>：低层<b>基本满足</b>后，高层需要才成为<b>主导</b>动机（「饿肚子的人不关心自我实现」）。<b>评价</b>：① 通俗、有启发（教育/管理/政策的「先解决温饱再谈理想」逻辑）；② 但<b>不是严格阶梯</b>（历史上大量「饿着肚子仍追求理想/创作/牺牲」的案例——层次是<b>倾向</b>不是<b>门槛</b>）；③ 实证支持<b>弱</b>（跨文化中「需要顺序」不完全复现）。<b>考试立场</b>：作为<b>描述性框架</b>（需要分类）有价值，作为<b>严格理论</b>（必须逐层满足）证据不足——「基本满足」是<b>统计倾向</b>，不是<b>个体法律</b>。</div>
+<div class="ex"><span class="lb">例1</span>① 某公司给「员工自发创新」（原本出于兴趣）设置「创新奖金 5000 元/项」，半年后员工自发创新数量<b>下降</b>。用过度理由效应 + SDT 解释原因，并给出两种<b>不降低</b>内在动机的激励替代方案。② 用「驱力减少理论」的局限解释：为什么「不饿的人」（稳态已恢复）看到美食仍会吃（「长点心吧」）？这涉及哪个动机理论？③ 马斯洛「必须先满足生理需要才谈得上自我实现」——给出一个<b>反驳</b>的实例，并说明「需要层次」更准确的表述。<details class="sol"><summary>解</summary>
+① <b>原因</b>：创新奖金是<b>预期性+控制性</b>外在奖赏 → 员工的<b>因果归因</b>从「我喜欢/觉得有意思」（内部）移到「为了奖金」（外部）→ <b>自主感</b>受挫（「我是为钱才创新，不是为兴趣」）→ 内在动机被挤出 → 奖金覆盖不到的「非计件创新」减少，整体自发创新下降（过度理由效应）。<b>替代方案</b>：a=<b>信息性反馈</b>（公开表扬创新的价值、展示创新成果的影响=传递<b>胜任感</b>+<b>意义</b>，而非纯金钱控制）；b=<b>自主性支持</b>（给创新「自由时间」如 Google 20% 时间、不强制计件、允许失败=保护<b>自主</b>+<b>关系</b>）；c=<b>意外奖赏</b>（不预告的「月度惊喜奖」损害小于预期性奖金）。核心：<b>把钱换成意义/自主/胜任</b>，或至少把奖赏从「控制性」改为「信息性/意外性」。<br>
+② 驱力减少理论认为行为由<b>内部驱力（deficit）</b>驱动——稳态恢复后驱力=0，理论上不该吃。但「不饿仍吃美食」=行为由<b>外部诱因</b>（美食的色香味=<b>incentive</b>）触发，且美食线索经<b>经典条件作用</b>（餐厅灯光/气味/包装=CS）与「愉悦」配对 → 线索单独即可引发<b>食欲</b>（appetitive behavior）。涉及理论：<b>诱因理论（incentive theory）</b>——行为由外部「拉力」（预期奖赏价值）驱动，不需要内部驱力。<b>考点</b>：驱力（内部 push，deficit）vs 诱因（外部 pull，预期价值）是动机双引擎——真实行为常是两者叠加。<br>
+③ <b>反驳实例</b>：梵高（贫困中创作）、曼德拉（牢狱中追求理想）、无数战争中的牺牲者（为信念放弃生存）——生理/安全需要<b>远未满足</b>仍追求自我实现/意义。<b>更准确表述</b>：需要层次是<b>统计倾向</b>（「在大多数条件下，低层需要未满足时，高层动机<b>平均</b>较弱」），不是<b>个体门槛</b>（不是「每个人必须先吃饱才<b>能</b>想理想」）。修正表述：低层需要是高层动机的<b>调节变量</b>（显著影响强度/持久性），不是<b>前提条件</b>；个体差异（人格：高开放性者更可能在匮乏中维持高层动机）与文化（集体主义中「意义」可超越个体生理）会改变层次权重。</details></div>
+</section>
+
+<section id="c12s2">
+<h3>12.2　饥饿与口渴</h3>
+<div class="def"><span class="lb">定义</span><b>饥饿调节的「多层模型」</b>（替代旧的「下丘脑两中心」简化）：① <b>短期（一餐级）</b>：血糖 + <b>胃肠信号</b>（胃空→饥饿感）+ <b>胆囊收缩素 CCK</b>（进食后释放→<b>抑制</b>食欲，「饱了」）+ <b>胰岛素</b>（餐后升高→向脑报告「能量已入」）——管「这顿吃多少」；② <b>长期（体重设定点级）</b>：<b>瘦素（leptin）</b>——脂肪细胞分泌的激素，浓度正比于脂肪量 → 向<b>下丘脑</b>报告「体脂储备」→ 高瘦素=「仓库满了」→ 抑制食欲+增加能耗；低瘦素=「仓库空了」→ 刺激食欲+减少能耗（减肥后瘦素下降→「反弹」的生理基础：身体把「瘦」当「饥荒」对抗）。③ <b>下丘脑整合</b>：<b>腹内侧核（VMH）</b>=「饱中枢」（损伤→暴食+肥胖）；<b>外侧核（LH）</b>=「饥中枢」（损伤→少食+消瘦）——经典损伤实验（双中心说，现已知是更大回路的一部分）。④ <b>超扫描（supra-scans）</b>：除生理信号，<b>预期/习惯/社会</b>（「到饭点了」「大家都吃」「这菜看着好吃」）也触发进食——「心理性进食」。</div>
+<div class="def"><span class="lb">定义</span><b>肥胖的多因素模型</b>：① <b>遗传</b>——肥胖遗传力≈0.7；<b>单基因</b>（如 <b>ob/lean 基因</b>突变→瘦素缺失→幼年即暴食肥胖，极罕见）；<b>多基因</b>（FTO 等「风险基因」——<b>增加易感性</b>，非决定）；② <b>环境</b>——高热量食物密度、久坐、 portion size（「巨无霸化」——盘子越大吃得越多，外部线索压倒内部信号）、<b>睡眠不足</b>（瘦素↓+<b>饥饿素 ghrelin</b>↑→食欲↑）、压力（皮质醇→偏好高糖高脂「安慰食物」）；③ <b>行为/心理</b>——情绪性进食、条件化进食（「饭后甜点」习惯）。<b>核心结论</b>：肥胖=<b>基因易感 × 环境放大 × 行为维持</b>的交互——「纯意志力问题」与「纯基因决定」都是极端误读；<b>设定点理论</b>（身体有「目标体重」并抵抗改变）解释了为什么节食反弹率高（身体把节食后体重当「过低」→ 代谢率下降+食欲上升对抗）。</div>
+<div class="def"><span class="lb">定义</span><b>口渴（thirst）调节</b>：比饥饿<b>更精确</b>（缺水致命更快）。触发：① <b>血浆渗透压↑</b>（脱水→血液变「浓」）→ 下丘脑<b>渗透压感受器</b>检测到 → 口渴 + 垂体释放<b>抗利尿激素 ADH</b>（肾脏重吸收水↑，尿变浓）；② <b>血容量↓/血压↓</b>（大量失血）→ 肾素-血管紧张素系统 → 血管紧张素 II → 强烈口渴 + ADH。特点：① 口渴是<b>「最后防线」</b>（等渴了才喝，身体已缺水 1–2%）——<b>主动补水</b>（不等渴）更健康；② <b>水与钠分开调节</b>（口渴管水、醛固酮管钠——「渴了喝水、咸了吃盐」是两套系统）。</div>
+<div class="ex"><span class="lb">例2</span>① 一名患者下丘脑腹内侧核（VMH）损伤后开始暴食、迅速肥胖。用「下丘脑两中心」解释，并说明「饱中枢」还整合哪些信号（结合瘦素/胰岛素）。② 一个人连续 3 天每天只睡 5 小时，食欲明显上升、特别想吃甜食。用「睡眠-瘦素-饥饿素-皮质醇」通路解释。③ 为什么「用小盘子吃饭」能减少进食量？（结合内部信号 vs 外部线索）<details class="sol"><summary>解</summary>
+① VMH=<b>饱中枢</b>（「该停了」的信号整合器）→ 损伤后「停止进食」信号缺失 → <b>暴食</b>（hyperphagia）+ 肥胖。整合信号：<b>瘦素</b>（长期脂肪储备）、<b>胰岛素</b>（餐后能量入库）、<b>CCK</b>（胃充盈）、<b>血糖</b>——VMH 把这些「够了」信号汇总为「停」；损伤=「停」的信号通路断了，「吃」的信号（LH 饥中枢+胃肠）无对抗。<b>考点</b>：VMH 损伤→吃太多（胖）；LH 损伤→吃太少（瘦）——「哪个核损伤往哪个方向偏」记牢。<br>
+② 通路：睡眠不足 → ① <b>瘦素</b>（脂肪报告）↓（身体误判「储备不足」）；② <b>饥饿素 ghrelin</b>（胃分泌，刺激食欲）↑；③ 睡眠不足=<b>慢性应激</b>→ 皮质醇↑ → 偏好<b>高糖高脂「安慰食物</b>」；④ 前额叶（自控）疲劳 → 对「停止进食」信号的<b>执行控制</b>下降。四者叠加=食欲↑+偏好甜食+自控↓。<b>考点</b>：睡眠不足增肥=多通路（激素失衡+自控下降），不是「单纯懒」。<br>
+③ 进食量受<b>外部视觉线索</b>（盘子/容器大小、食物呈现量）显著影响——「德·劳伦兹效应/外部线索假说」：人在「不知道标准份」时以<b>环境线索</b>校准进食量（盘子大→「这么多很正常」→ 吃更多），<b>内部信号</b>（饱腹感）是<b>慢</b>的（餐后 20 分钟才到），进食<b>速度</b>常快于饱腹信号 → 外部线索在「信号到达前」决定吃多少。<b>用小盘子</b>=降低外部线索的「正常量」锚定 → 在饱腹信号到达前已吃较少 → 总量下降（且不增加饥饿感——因为总量仍由内部信号最终封顶）。应用：自助餐「小碗多次取」比「大碗一次装满」吃得少。</details></div>
+</section>
+
+<section id="c12s3">
+<h3>12.3　性动机与成就动机</h3>
+<div class="def"><span class="lb">定义</span><b>性动机（sexual motivation）</b>：受<b>性激素</b>（睾酮——男女都有，男性水平高→与<b>性驱力强度</b>、<b>性幻想频率</b>、<b>对潜在伴侣的注意偏向</b>正相关；雌激素/孕激素——女性周期性波动）调节，但<b>社会文化</b>强烈塑造<b>表达</b>（何时、向谁、如何）。① <b>激素-行为</b>：青春期性激素激增→性动机觉醒；② 但「性动机」的<b>内容</b>（偏好、对象、情境）主要由<b>学习+文化</b>塑造（经典条件作用：把愉悦与特定线索配对）；③ <b>个体差异</b>（性取向）：双生子研究示遗传成分（同卵相关&gt;异卵）+ 产前激素假说（子宫内睾酮暴露影响）+ 环境——<b>无单一决定因素</b>，且<b>与心理健康无关</b>（APA 立场：性取向本身不是障碍）。<b>考点</b>：性动机=「激素点火 + 文化/学习塑形 + 社会调节表达」——避免「纯激素决定」或「纯文化建构」两个极端。</div>
+<div class="def"><span class="lb">定义</span><b>成就动机（achievement motivation）</b>：追求<b>胜任、 mastery、标准达成</b>的动机。① <b>麦克利兰（McClelland）</b>：成就需要（nAch）高者偏好<b>中等难度</b>任务（太简单无挑战、太难无成功可能——「跳一跳够得着」）、偏好<b>即时反馈</b>、偏好<b>个人责任</b>（成果归自己）；② <b>阿特金森（Atkinson）期望-价值模型</b>：趋向成就的行为 = <b>成功动机 × 成功概率 × 成功价值</b> − <b>失败动机 × 失败概率 × 失败厌恶</b>——<b>高成就动机者</b>选中等概率（50%）任务（期望×价值乘积最大），<b>高失败规避者</b>选极难（成功无望→不丢脸）或极易（必成→无风险）任务——<b>回避中等难度</b>是「失败恐惧」的行为标志；③ <b>德韦克（Dweck）心智模式（mindset）</b>：<b>固定型</b>（能力天生不变）→ 回避挑战（失败=「我笨」，威胁自尊）、怕努力（努力=「我本来不行」的暴露）；<b>成长型</b>（能力可发展）→ 拥抱挑战（失败=信息）、重视努力（努力=成长的通道）。<b>干预</b>：成长型心智训练（「还没掌握」vs「就是不行」的归因重构）显著提升学业坚持与成绩（元分析：中小效应，对弱势群体效应更大）。</div>
+<div class="ex"><span class="lb">例3</span>① 学生 A 每次选课都选「肯定能拿 A」的简单课或「反正拿不到 A」的超难课，避开中等难度课；学生 B 专挑「有点难但努力够得着」的课。用阿特金森模型判断谁更可能是「高失败规避」，并写出公式中的行为预测逻辑。② 老师对学生说「你这次没考好是因为不努力」（对固定型心智学生）vs「你还没掌握这个方法，我们换个策略」（对成长型心智学生）——两种反馈分别强化哪种心智模式？为什么？③ 麦克利兰的「中等难度偏好」对「任务设计」有何启示？（举一个培训/游戏设计例子）<details class="sol"><summary>解</summary>
+① <b>学生 A = 高失败规避</b>。阿特金森公式：趋向行为 = Ms×Ps×Is − Mf×Pf×If。A 选<b>极易</b>（Ps≈1, Pf≈0）→ 失败项≈0（无风险）；选<b>极难</b>（Ps≈0）→ 成功项≈0（「拿不到不丢人」）——<b>回避中等</b>（Ps≈0.5, Pf≈0.5，失败项最大）= 高 Mf（失败动机）+ 高 If（失败厌恶）的标志。<b>学生 B</b> 选中等难度=高 Ms（成功动机）主导，偏好「挑战+可达成」→ 高 nAch。<b>考点</b>：「回避中等难度」是失败恐惧的<b>行为指纹</b>（固定型心智常伴随）。<br>
+② 「因为不努力」→ 把失败归因于<b>稳定的能力/努力特质</b> → 强化<b>固定型</b>（「我能力/努力不够=我不行」）+ 引发<b>羞耻</b>（对人格的否定）→ 回避后续挑战。对成长型学生此反馈也损伤（暗示「能力不可改」）。<b>「还没掌握+换策略」</b>→ 把失败归因于<b>不稳定的方法/策略</b>（可改）→ 强化<b>成长型</b>（「能力会发展，方法可调」）+ 引发<b>应对性动机</b>（「试试新策略」）。<b>关键</b>：反馈的<b>归因指向</b>（稳定特质 vs 可变策略）决定强化哪种心智模式——「过程/策略/努力质量」反馈 > 「能力/天赋」反馈。<br>
+③ 启示：<b>「最近发展区」式难度阶梯</b>——任务难度略高于当前能力（「跳一跳够得着」），且<b>难度随能力动态上调</b>（保持「中等成功概率」区间）。例子：<b>游戏设计</b>——关卡难度曲线（早期 90% 成功建立胜任感 → 中期 70% 挑战维持投入 → 后期 50% 高挑战给高手「够得着」的巅峰体验）+ <b>即时反馈</b>（得分/进度条=高 nAch 偏好的反馈）+ <b>个人责任</b>（「这一关是你自己的选择」）。<b>培训</b>同理：新手给「必成」任务建胜任 → 逐步加难 → 避免「太难放弃/太简单无聊」两个流失点。</details></div>
+</section>
+
+<section id="c12s4">
+<h3>12.4　生物节律</h3>
+<div class="def"><span class="lb">定义</span><b>昼夜节律（circadian rhythm）</b>：约 24 小时的生理/行为周期（体温、激素、警觉度、睡眠倾向），由<b>视交叉上核（SCN，下丘脑一对核团）</b>的<b>内源性生物钟</b>驱动。<b>关键机制</b>：① SCN 有<b>内源性</b>节律（离体培养仍振荡，周期≈24.2h，略长于 24h）；② <b>授时因子（zeitgeber）</b>——主要是<b>光照</b>（视网膜<b>内在光敏神经节细胞 ipRGC</b>含<b>黑视素 melanopsin</b>，对蓝光最敏感→直接投射 SCN「对表」）把内源节律<b>校准</b>到 24h；③ <b>褪黑素（melatonin）</b>——松果体在<b>黑暗</b>中分泌（夜间升高、白天受光抑制）→ 向全身广播「天黑了」→ 促进睡眠准备（<b>相位</b>信号，不是「安眠药」——它告诉身体「该进入夜间模式」）。<b>个体差异</b>：「晨型人」（early bird）vs「夜型人」（night owl）——SCN 节律的<b>相位</b>不同（遗传+年龄：青少年自然后移→「熬夜」 partly 生理的，不是「懒」）。</div>
+<div class="def"><span class="lb">定义</span><b>节律失调：时差反应（jet lag）与轮班（shift work）</b>：① <b>时差</b>——快速跨时区 → SCN 节律与当地时间<b>错位</b> → 白天困（SCN 还说「该睡」）+ 晚上醒（SCN 还说「该醒」）+ 体温/激素错位 → 每跨一个时区需约 <b>1 天</b>重新校准（光照+褪黑素可加速：<b>向东</b>飞需「提前」暴露晨光/晚间褪黑素；<b>向西</b>飞需「推后」——原则：用<b>目的地光照</b>重新授时）；② <b>轮班障碍</b>——长期夜班 → 节律持续被「反着拧」→ 慢性：睡眠碎片化 + 昼夜激素（皮质醇/褪黑素）错位 → <b>健康代价</b>：代谢综合征、肥胖、心血管疾病、<b>胃癌/乳腺癌</b>风险↑（WHO 将「涉及昼夜节律紊乱的夜班」列为<b>2A 类可能致癌物</b>——褪黑素被光抑制+节律错乱→细胞修复周期紊乱）；<b>缓解</b>：固定「核心睡眠块」、夜班前小睡、夜间工作场所<b>强光</b>（压制褪黑素保持警觉）+ 回家<b>遮光</b>（维持「夜间」信号一致）、避免「24 小时乱睡」（节律更乱）。</div>
+<div class="ex"><span class="lb">例4</span>① 解释「为什么在完全无光无时间线索的洞穴里，人的睡眠-觉醒周期会漂移（不是精确 24h）」，并说明 SCN 的「内源性节律」与「光照校准」的分工。② 一名护士从日班转为夜班，一个月后白天补觉质量差、晚上工作时昏沉、体重上升。用「节律错位-褪黑素-代谢」通路解释她的症状，并给出三条基于本章的改善建议（说明每条针对哪个环节）。③ 青少年「早上起不来」常被家长归因为「懒惰」。用本章证据给出更准确的解释（相位+前额叶成熟），并给出对学校作息的启示。<details class="sol"><summary>解</summary>
+① SCN 是<b>内源性</b>振荡器（离体/无光仍振荡），但自由运行周期≈<b>24.2h</b>（略长于 24h）→ 无授时因子时每天「晚」~12 分钟 → 数天后与太阳<b>漂移</b>（完全错位）。<b>分工</b>：SCN=「发报机」（产生节律）；<b>光照（ipRGC→SCN）</b>=「对表信号」（每天把相位拉回 24h）；<b>褪黑素</b>=「夜间广播」（黑暗→松果体分泌→提示全身进入夜间模式）。三者缺一：无 SCN（损毁）→ 无节律；无光照校准 → 漂移；褪黑素异常 → 相位信号混乱。<br>
+② 通路：夜班 → 夜间工作场所光照<b>抑制褪黑素</b>（该高的时候被压住）→ SCN 节律与当地时间<b>持续错位</b> → ① 白天补觉：白天光照+体温本应「唤醒」，与「补睡」冲突 → <b>睡眠碎片化、浅</b>（质量差）；② 晚上工作：SCN 处于「夜间模式」（褪黑素本应升高、体温本应下降、警觉本应最低）→ 强光勉强压制但<b>认知/警觉仍低于日间峰值</b>（昏沉）；③ 体重上升：节律错乱 → 皮质醇节律颠倒（夜间皮质醇偏高）+ 进食时间错位（夜间进食代谢效率低）+ 运动/社交时间压缩 → <b>代谢综合征</b>前兆。<b>三条建议</b>：a=<b>固定核心睡眠块</b>（无论日夜班，每天同一时段保护 4–5h 连续睡眠=给 SCN 一个「锚」）——针对「睡眠碎片化」；b=<b>夜班工作场所强光 + 回家遮光眼镜/遮光窗帘</b>（让「夜间工作=白天信号」与「回家=夜间信号」一致，减少 SCN 收到的矛盾指令）——针对「褪黑素矛盾抑制」；c=<b>夜班前 20–30 分钟小睡 + 规律运动/饮食时间</b>（用行为节律辅助授时、稳定代谢）——针对「代谢错位」。<br>
+② <b>更准确解释</b>：① <b>相位后移</b>——青少年 SCN 节律自然<b>后移</b>（褪黑素分泌 onset 比成人晚 1–3 小时）→ 晚上自然困意来得<b>晚</b>、早上自然清醒来得<b>晚</b>（「起不来」是<b>生理相位</b>，不是懒）；② <b>前额叶未成熟</b>——前额叶（计划、自控、时间管理）到 ~25 岁才完全髓鞘化 → 青少年<b>自控/时间管理</b>能力生理性偏弱（「明知该早睡做不到」有神经基础）；③ 叠加<b>屏幕蓝光</b>（ipRGC 对蓝光敏感→睡前手机<b>进一步推迟</b>褪黑素 onset）+ 学业压力。<b>对学校作息的启示</b>：① 青少年<b>晚起始</b>课程（如 8:30 后）比「强制早起」更符合生理（睡眠不足→警觉/记忆/情绪全面受损，第5、7 章）；② 把「需要高警觉」的课（数学/考试）放在<b>午后 1–4 点</b>（青少年警觉峰值）而非清晨；③ 睡眠教育（「睡眠是生理需求不是道德问题」）减少对「晚睡」的道德化指责——道德化只会加重<b>内疚-失眠</b>恶性循环（第11章：对睡眠的焦虑本身损害睡眠）。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 内生动机（为做而做）vs 外在动机（为果而做）；<b>过度理由效应</b>（预期+控制性奖赏挤出内在动机；意外/信息性奖赏损害小）；SDT 三需要（自主/胜任/关系）；② 驱力减少（内部 deficit→稳态，解释生理动机，解释不了「不饿仍吃」）vs <b>诱因理论</b>（外部 pull，条件化线索触发食欲）；③ 马斯洛五层次=描述框架（倾向非法律，非严格阶梯）；④ 饥饿多层调节：短期（血糖/CCK/胰岛素，一餐级）+ 长期（<b>瘦素</b>，体重设定点，反弹基础）+ 下丘脑（VMH 饱/LH 饥，损伤实验）+ 超扫描（预期/社会线索）；肥胖=基因易感×环境放大×行为维持；⑤ 口渴：渗透压→ADH，更精确，「最后防线」；⑥ 性动机=激素点火+文化/学习塑形（取向：遗传+产前+环境，非障碍）；⑦ 成就动机：麦克利兰（中等难度+即时反馈+个人责任）、阿特金森（<b>失败规避者回避中等难度</b>=行为指纹）、德韦克（<b>固定型 vs 成长型心智</b>，反馈归因指向决定强化哪种）；⑧ 生物节律：SCN 内源振荡（~24.2h）+ 光照授时（ipRGC 蓝光）+ 褪黑素（夜间广播）；时差（每时区~1 天）+ 轮班（WHO 2A 类致癌风险，固定睡眠块+强光/遮光+小睡缓解）；⑨ 青少年晚相位+前额叶未成熟=「起不来」的生理基础，学校应晚起始+高警觉课程放午后。</div>
+</section>
+
+<h2 class="chapter" id="ch13">第十三章　毕生发展<small>从摇篮到暮年：认知、道德与情感如何随年龄展开——天性与教养的全程合奏</small></h2>
+<p>发展心理学研究人一生中<b>生理、认知、社会性</b>如何随年龄系统变化。本章的每个理论都在回答同一组问题：哪些变化是「预装的时间表」，哪些靠环境「打补丁」？变化是量的累积，还是质的阶段跳跃？学完后你会对「孩子的教育」「青春期叛逆」「老年痴呆恐慌」这类日常话题有专业级的判断力。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（脑的发育是发展的硬件）、第7章（记忆发展）、第11章（情绪是依恋的语言）。<b>主线</b>：发展贯穿一生——童年不是唯一的「发展期」，老年也有自己的成长课题（毕生发展观）。</div>
+<div class="tip"><span class="lb">大白话</span>发展 = 一部「预装 + 升级」的操作系统：硬件按时间表成熟（<b>成熟论</b>：先会站再会走，急不来），环境不断打补丁（<b>学习论</b>：语言、习惯、观念全靠输入）。两个都对——所以每个发展问题都该问一句：<b>这一块是时间表管的，还是补丁管的？</b></div>
+
+<section id="c13s1">
+<h3>13.1　发展的基本议题</h3>
+<div class="def"><span class="lb">定义</span>发展学的三大议题：①<b>先天 vs 后天</b>——成熟（maturation，基因决定的时间表）与学习各占多少；②<b>连续 vs 阶段</b>——变化是平缓的量变，还是像换挡一样的质变（皮亚杰押「阶段」）；③<b>关键期 vs 敏感期</b>——<b>关键期（critical period）</b>是「错过极难补」的发育窗口；<b>敏感期（sensitive period）</b>是温和版：窗口内最容易学，错过仍可补。</div>
+<div class="thm"><span class="lb">原理</span><b>关键期的硬证据来自「错过」的案例</b>：先天白内障若未在幼年及时处理，即使后来复明也难重建立体视觉（视觉皮层窗口关闭）；第二语言越晚学口音越重（语音窗口在青春期前最宽松）。<b>纪律</b>：市面上大量「×岁关键期」焦虑营销把敏感期说成关键期——除语言、视觉等少数能力外，多数能力属于<b>敏感期</b>，晚一点不等于学不成。</div>
+<div class="ex"><span class="lb">例1</span>判断各属哪个议题：①「青春期前学外语口音更地道」；②「先会爬再会走」；③「孩子某天突然懂守恒了」。<details class="sol"><summary>解</summary>① 关键期/敏感期议题（时间窗口）；② 先天后天中的<b>成熟</b>（时间表驱动，练不出提前走路）；③ 阶段议题（质变——认知结构换了挡）。<b>判据</b>：问「谁在驱动变化」——基因时间表选先天，窗口选关键期，结构切换选阶段。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>三大议题：先天/后天、连续/阶段、关键期/敏感期。</li><li>关键期证据=「错过补不回」；多数能力只是敏感期，别被营销吓到。</li></ul></div>
+</section>
+
+<section id="c13s2">
+<h3>13.2　道德发展</h3>
+<div class="def"><span class="lb">定义</span><b>皮亚杰</b>：儿童道德从他律走向自律——<b>他律道德</b>（约 5–8 岁）：规则是权威定的、不可改；评判行为<b>只看结果</b>（打碎 15 个杯子比偷拿打碎 1 个更坏）。<b>自律道德</b>（约 9 岁起）：规则可协商；<b>看动机</b>。科尔伯格在此基础上提出<b>三水平六阶段</b>：<b>前习俗</b>（①惩罚与服从 ②工具性交换「对我有啥好处」）→<b>习俗</b>（③好孩子取向 ④法律与秩序）→<b>后习俗</b>（⑤社会契约 ⑥普遍伦理原则）。</div>
+<div class="thm"><span class="lb">原理</span><b>科尔伯格测的是「推理方式」而非答案对错</b>：海因茨两难中支持「偷」与「不偷」的都有各水平的人。读法示例：「不能偷，会被判刑」=前习俗②；「偷药不合法，但救命高于法律」=后习俗⑤。<b>批评</b>：吉利根指出其框架偏「公正」取向，遗漏了<b>关怀伦理</b>（把「回应他人需要」作为道德核心）——两性差异证据其实微弱，但关怀维度已被接纳。</div>
+<div class="ex"><span class="lb">例2</span>对海因茨两难：A 答「不该偷，家人失去他更糟，还能再生孩子」；B 答「该偷，但应愿意承担法律后果」。各属哪一水平？<details class="sol"><summary>解</summary>A = <b>前习俗②</b>（工具性交换：以所得衡量，未进入规则视角）；B = <b>后习俗⑤</b>（承认法律的社会功能，同时以更高原则裁决——社会契约水平）。<b>口诀</b>：怕罚②、换利②、好人③、守法④、契约⑤、良知⑥。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>他律→自律：从只看结果到看动机。</li><li>科尔伯格：测推理水平不测答案；三水平=怕罚换利、做好人守法、契约与良知。</li></ul></div>
+</section>
+
+<section id="c13s3">
+<h3>13.3　认知发展：皮亚杰</h3>
+<div class="def"><span class="lb">定义</span>皮亚杰的核心工具：儿童用<b>图式（schema）</b>组织经验；新经验装进旧图式叫<b>同化（assimilation）</b>，旧图式被改写叫<b>顺应（accommodation）</b>，两者交替维持认知的<b>平衡</b>。四阶段：①<b>感知运动期</b>（0–2 岁，靠动作思考，习得<b>客体永久性</b>——东西看不见了也存在）；②<b>前运算期</b>（2–7 岁，符号思维但<b>自我中心</b>、<b>泛灵论</b>（月亮跟着我走）、缺<b>守恒</b>）；③<b>具体运算期</b>（7–11 岁，有守恒与可逆性，但离不开具体事物）；④<b>形式运算期</b>（11 岁起，假设—演绎的抽象思维）。</div>
+<div class="thm"><span class="lb">原理</span><b>守恒失败的机制 = 中心化</b>：孩子只盯一个维度（水杯变高了），忽略另一个（杯子变细了）——所以「同样的水」看起来不等量。<b>对皮亚杰的现代修正</b>：任务一简化，年幼儿童就「过关」——他<b>低估</b>了儿童；但「儿童不是缩小的成人，其思维有自己的结构」这一洞见不可动摇。</div>
+<div class="ex"><span class="lb">例3</span>归类：①「打破的杯子会哭」（说杯子疼）；②把藏起的玩具再找出来；③「两个等量的水倒进细杯就变多了」；④能系统列出「若 A 则 B」的全部组合。<details class="sol"><summary>解</summary>① 泛灵论 → <b>前运算</b>；② 客体永久性 → <b>感知运动</b>；③ 守恒失败 → <b>前运算</b>（中心化）；④ 组合推理 → <b>形式运算</b>。判据：看儿童「怎么想」，不看「答什么」。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>同化=装进旧图式，顺应=改写图式。</li><li>四阶段：感知运动（客体永久）→前运算（自我中心、不守恒）→具体运算→形式运算。</li><li>皮亚杰低估儿童，但「思维有阶段结构」的框架成立。</li></ul></div>
+</section>
+
+<section id="c13s4">
+<h3>13.4　社会性情感发展：依恋与人生八阶</h3>
+<div class="def"><span class="lb">定义</span><b>依恋（attachment）</b>：婴儿与主要照料者间的情感纽带（Bowlby）。安斯沃斯「陌生情境法」分出：<b>安全型</b>（妈走会闹、妈回即安）、<b>回避型</b>（走不哭、回不亲）、<b>矛盾/抗拒型</b>（走前缠人、回后打人）；后补<b>混乱型</b>（行为自相矛盾，多与创伤相关）。哈洛的恒河猴实验：幼猴选<b>绒布假母</b>而非供奶的铁丝母——<b>接触安慰</b>比食物更能定义依恋。<b>埃里克森</b>把一生分八阶段，每段一对冲突：信任对不信任→自主对羞怯→主动对内疚→勤奋对自卑→<b>同一性对角色混乱</b>（青春期）→亲密对孤独→繁衍对停滞→完善对绝望。</div>
+<div class="thm"><span class="lb">原理</span><b>依恋是「内部工作模型」</b>：早期关系写成模板（「我求助时会被回应吗」），被带到成年后的亲密关系里。<b>但不是宿命</b>——模型随后续关系（伴侣、挚友、咨询）可被改写；安全型不保证一生顺遂，不安全型也可「挣得的安全」。</div>
+<div class="ex"><span class="lb">例4</span>小明入园一周，妈妈离开时哭，妈妈回来抱一会儿就好；小刚从头到尾没反应。各自的依恋类型？家长该做什么？<details class="sol"><summary>解</summary>小明 = <b>安全型</b>（分离抗议 + 重聚易安抚）；小刚的「没反应」要警惕<b>回避型</b>（表面独立，生理应激并不低）。家长该做的相同：<b>及时、可预期的回应</b>——依恋安全的来源不是「不分离」，而是「分离后可靠地回来」。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>依恋四型；接触安慰>喂食（哈洛）。</li><li>埃里克森：一生八阶，每段一对冲突；青春期主课题=同一性。</li><li>早期依恋是模板不是判决书，可被后续关系改写。</li></ul></div>
+</section>
+
+<section id="c13s5">
+<h3>13.5　成年与衰老</h3>
+<div class="def"><span class="lb">定义</span><b>毕生发展观</b>（Baltes）：发展不童龄截止——一生中每段都是「获得与丧失并行」。两种智力走向相反：<b>流体智力</b>（加工速度、工作记忆，30 岁后缓慢下滑）与<b>晶体智力</b>（词汇、经验判断、专业知识，60 岁前仍可上升）。<b>社会情绪选择理论</b>：感觉「余生余额」越少的人，越把精力花在少数高质量关系上——老人社交圈变小是<b>策略</b>，不是能力衰退。</div>
+<div class="thm"><span class="lb">原理</span><b>「老了就笨了」是范畴错误</b>：把流体智力的正常下滑与痴呆混为一谈。正常衰老：提取变慢（可多用线索弥补）、但晶体智力与情绪调节反而更好；<b>痴呆（如阿尔茨海默）是病理</b>，伴随人格与生活能力的进行性丧失——两条曲线必须分开看。对应到用人：把「赶时间、拼记忆」的任务给年轻人，把「拼经验、拼判断」的任务给年长者——组织里这叫<b>认知分工</b>。</div>
+<div class="ex"><span class="lb">例5</span>65 岁的张医生：出门忘带钥匙、记不住新护士的名字，但疑难病例的鉴别诊断全院第一。这更接近正常衰老还是痴呆的信号？<details class="sol"><summary>解</summary>更接近<b>正常衰老</b>：下降集中在流体智力区（提取速度、新信息编码），而晶体智力（专业判断）保持甚至更强；且无生活能力与人格的进行性丧失。预警信号是「忘记<b>刚被告知</b>的重要事 + 迷路于熟悉环境 + 性格改变」这类跨域滑坡——单看「忘钥匙」不下结论。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>三大议题：先天/后天、连续/阶段、关键期/敏感期——先问「谁在驱动变化」。</li><li>道德：他律→自律；科尔伯格测推理水平（怕罚→守序→契约良知）。</li><li>皮亚杰四阶段：同化顺应、客体永久、守恒、形式运算。</li><li>依恋是模板不是宿命；埃里克森八阶，青春期主课题=同一性。</li><li>流体智力缓降、晶体智力长涨；正常衰老 ≠ 痴呆。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch14">第十四章　社会心理<small>他人在场时，你的想法和行动如何被改变——从归因、从众到服从的经典现场</small></h2>
+<p>社会心理学研究<b>真实的、想象的或暗示的他人</b>如何影响个体的思想、情感与行为。它是全书「情境的力量」这一主题的主场：好人与坏人之间，往往只隔着一个情境设计。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第11章（情绪与评价）、第13章（同一性发展）。<b>主线</b>：我们对人的判断充满系统性偏差（不是愚蠢，而是人脑的默认设定），而群体会把个体偏差放大或矫正——取决于结构。</div>
+<div class="tip"><span class="lb">大白话</span>看别人先看「他是哪种人」还是先看「他在什么处境里」？社会心理学的答案：普通人天然<b>太看人、太不看处境</b>。这一章就是把这台出厂设置摆上台面，教你手动改。</div>
+
+<section id="c14s1">
+<h3>14.1　社会认知与归因</h3>
+<div class="def"><span class="lb">定义</span>对人的快速判断有几条捷径：<b>首因效应</b>（第一印象权重过大）、<b>晕轮效应</b>（一个优点照亮全部：长得好→默认人品好）、<b>刻板印象</b>（对群体的认知概括）——情感上不喜欢叫<b>偏见</b>，行为上不公平对待叫<b>歧视</b>（认知-情感-行为三件套）。<b>归因</b>：为行为找原因——<b>内部归因</b>（人格、意图）vs <b>外部归因</b>（情境、运气）。凯利的三线索：一致性（他总是这样吗）、区别性（他只对此事这样吗）、共识性（别人也这样吗）。</div>
+<div class="thm"><span class="lb">原理</span><b>基本归因错误</b>：解释<b>别人</b>的行为时系统高估人格、低估情境（同事迟到=懒；自己迟到=堵车）。反向的<b>自利性偏差</b>：成功归自己（能力），失败归外部（题目偏）。两者叠加的结果：我们对别人的失败格外苛刻，对自己的失败格外宽容。<b>矫正术</b>：强制自己先写出两个情境原因再下人格结论。</div>
+<div class="ex"><span class="lb">例1</span>服务员打翻了汤。①顾客甲说「这人真笨」；顾客乙说「今天人手少，托盘太挤」。谁更可能犯了基本归因错误？②若服务员平时端盘十年从未失手，这对判断有何影响？<details class="sol"><summary>解</summary>① 甲——无视情境直接人格归因，是典型基本归因错误。② 「十年无失误」= 一致性高但<b>区别性低</b>（只此一次异常）→ 外部归因（情境）更合理。凯利三线索的用法：一致性高 + 区别性高 + 共识性高 → 归因于刺激物/情境，而非人。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>捷径三件套：首因、晕轮、刻板印象；偏见=情绪版，歧视=行为版。</li><li>基本归因错误：看别人太看人格，看自己太看情境。</li><li>归因前三问：他一向如此吗？只对此事吗？别人也这样吗？</li></ul></div>
+</section>
+
+<section id="c14s2">
+<h3>14.2　态度与态度改变</h3>
+<div class="def"><span class="lb">定义</span><b>态度</b>=对对象的评价倾向，含认知、情感、行为三成分（三者可分裂：嘴上支持/行动回避）。<b>认知失调</b>（Festinger）：当「我做了X」与「我相信Y」冲突，人会改变态度来止痛——经典实验：报酬 1 美元的学生事后反而说任务有趣（报酬不足以合理化「我白白说谎」，于是改态度）；报酬 20 美元的则不变（钱足够合理化）。<b>说服双路径</b>（ELM）：<b>中心路径</b>（论据质量，费脑、持久）vs <b>外周路径</b>（专家长相、背景音乐、好心情，省脑、易衰减——「睡眠者效应」：来源被遗忘后，外周信息的效果反而回潮）。</div>
+<div class="thm"><span class="lb">原理</span><b>失调只发生在「自由选择 + 后果明确」时</b>——被强迫说谎不失调。依从两件套：<b>登门槛</b>（先请小忙再请大忙，自我形象逐步滑入）与<b>留面子</b>（先提大到被拒的要求，再提真目标）。防御方法：意识到「答应第一个小请求的那一刻，我已经在改变」。</div>
+<div class="ex"><span class="lb">例2</span>商家先在门口请人签名支持环保（几乎人人答应），再请对方购买环保产品，转化率显著上升——用了什么效应？若改为先推销 500 元套餐被拒、再推 50 元小样，又是什么？<details class="sol"><summary>解</summary>前者是<b>登门槛效应</b>：小承诺改写自我形象（「我是支持环保的人」），后续行为向形象对齐；后者是<b>留面子效应</b>：拒绝对比让第二个请求显得小。两招的共同内核：<b>你的态度在跟着行为走</b>（失调理论的行为面）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>失调：报酬太不足以合理化行为时，人改态度来自洽。</li><li>中心路径持久、外周路径速朽（还可能睡眠者效应）。</li><li>登门槛改自我形象，留面子用拒绝对比——小请求不可轻答应。</li></ul></div>
+</section>
+
+<section id="c14s3">
+<h3>14.3　群体影响</h3>
+<div class="def"><span class="lb">定义</span>他人在场的四种效应：①<b>社会助长</b>（Zajonc：他人在场提高唤醒，<b>强化优势反应</b>——简单任务做得更好，生疏任务更糟＝社会抑制）；②<b>社会惰化</b>（拉绳实验：人数越多单人出力越少——成果无法追溯到个人时偷懒）；③<b>从众</b>（Asch 线段实验：明知答案，约 1/3 的回答从众，75% 的人至少从众一次）；④<b>服从</b>（Milgram：「实验要求继续」之下，65% 的普通人按到底——对无辜者施加最高电压）。群体层面：<b>群体极化</b>（讨论把原有倾向推得更极端）与<b>群体思维</b>（求和谐压过求真相，Janis 的猪湾事件分析）。</div>
+<div class="thm"><span class="lb">原理</span><b>服从为什么发生（Milgram 的三把钥匙）</b>：①权威的合法外衣（白大褂+大学名义）；②<b>责任转移</b>（「我只负责按按钮」）；③<b>渐进升级</b>（15V 起步，每次只加一点点——登门槛的邪恶版）。<b>解药</b>：看见受害者的痛苦（把「学习者」换到眼前，服从率骤降）+ 听到一个说「不」的同伴（从众反向用）。</div>
+<div class="ex"><span class="lb">例3</span>归类：①熟练厨师在有客人围观时做拿手菜更快；②微信群讨论后大家的立场比讨论前更激进；③小组作业里有人「划水」。<details class="sol"><summary>解</summary>① 社会助长（任务熟练，唤醒强化优势反应）；② 群体极化；③ 社会惰化。对策各异：② 讨论前匿名写下立场（先固化再交流）；③ 成果按人记账、可追溯。</details></div>
+<div class="tip"><span class="lb">新近证据与争议</span>「情境的力量」最戏剧化的斯坦福监狱实验（1971）近年遭遇严重方法学质疑：实验者曾主动指导「狱警」施压、被试并非随机——详见附录E.4。把情境作用建立在阿希、米尔格拉姆的可复制证据上，更稳妥。</div>
+<div class="sum"><span class="lb">要点</span><ul><li>他人在场：熟则助长，生则抑制。</li><li>服从三钥匙：权威外衣、责任转移、渐进升级；同伴说「不」是最强解药。</li><li>群体不必然更理性：极化与群体思维都是「和谐或声量」压过真相。</li></ul></div>
+</section>
+
+<section id="c14s4">
+<h3>14.4　攻击与亲社会行为</h3>
+<div class="def"><span class="lb">定义</span><b>攻击</b>分两类：<b>敌意性攻击</b>（目的就是伤害，愤怒驱动）与<b>工具性攻击</b>（伤害只是手段，如抢劫）。成因：挫折—攻击假说（挫折是重要诱因但非唯一）；<b>社会学习</b>（班杜拉波波玩偶实验：观察榜样打娃娃的孩子照打不误——暴力示范可习得）；媒体暴力的短期唤起与脚本效应。<b>亲社会行为</b>：帮助的三块垫脚石——进化（亲属/互惠）、<b>共情-利他假说</b>（Batson：共情引发真利他）、社会规范（互惠与社会责任）。<b>旁观者效应</b>（Darley & Latané）：旁观者越多，每个人越不帮——烟雾房间与「凯蒂案」实验的复现。</div>
+<div class="thm"><span class="lb">原理</span><b>旁观者效应的机制 = 责任扩散 + 多元无知</b>：人人都看别人不动，于是都读出「大概不严重」；人越多，单人责任被稀释成 1/n。<b>帮助五步</b>：注意到→解读为紧急（多元无知卡在这）→承担责任（扩散卡在这）→知道怎么帮→敢于帮。<b>实操</b>：求助时指定具体个人（「穿蓝衣服的先生，请打 120」）——一举击穿第 2、3 步。</div>
+<div class="ex"><span class="lb">例4</span>商场里有人晕倒，围观 20 人无人上前。用本章概念解释，并给出两条提高获救率的做法。<details class="sol"><summary>解</summary>解释：<b>责任扩散</b>（20 人分担，人均责任 1/20）+ <b>多元无知</b>（彼此的沉默互相证明「不紧急」）。做法：①指定具体人：「戴眼镜的女士，请帮忙叫保安」——点名消除扩散；②降低帮助成本：「请帮我扶一下就好」——把「英雄式帮助」降为小步骤（登门槛的善意版）。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>归因：三线索定内外；基本归因错误+自利性偏差是出厂设置。</li><li>失调与依从：态度跟着行为走；小请求不可轻答应。</li><li>群体：助长/惰化、从众/服从、极化/群体思维——结构与情境说了算。</li><li>旁观者效应可破解：点名求助+降低帮助成本。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch15">第十五章　心理健康与治疗<small>如何划「正常/异常」的界线、常见障碍长什么样、以及四大治疗流派各自在做什么</small></h2>
+<p>最后一章把前面所有理论收拢到真实痛点上：什么样的痛苦需要专业帮助，以及帮助长什么样。学完本章，你对「心理障碍」应有两个基本态度：<b>不妖魔化</b>（障碍是可研究、可治疗的），也<b>不轻率化</b>（「我也抑郁」式的口头标签同样是误解）。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第11章（情绪）、第12章（动机与应激）、第14章（污名也是一种群体影响）。<b>边界</b>：本章是科普框架，不能用于自我或他人诊断——诊断是专业人员用完整信息做的严肃工作。</div>
+<div class="tip"><span class="lb">大白话</span>判断「要不要求助」别数症状个数，看三条：<b>疼不疼</b>（主观痛苦程度）、<b>碍不碍事</b>（工作关系生活功能）、<b>久不久</b>（持续与场合是否反常）。三条都占，就该像对待身体病痛一样去看专业人士——这不丢人，丢人的是不去。</div>
+
+<section id="c15s1">
+<h3>15.1　如何界定心理障碍</h3>
+<div class="def"><span class="lb">定义</span><b>心理障碍</b>的通行判定（DSM 思路）＝<b>个体层面的功能失调</b>（认知情绪行为系统的失灵）+ <b>痛苦或功能损害</b>+ <b>社会性不恰当</b>（偏离所处文化规范且不被环境接纳）。三条警示线：<b>痛苦、失能、反常持续</b>。历史上曾把同性恋列为障碍，1973 年被移除——说明诊断手册是<b>时代与文化的产物</b>，其范畴会演进。</div>
+<div class="thm"><span class="lb">原理</span><b>三个常见界定误区</b>：①「与众不同=有病」——错，异常的定义里有「功能损害」这一票，少数派不是患者；②「有症状=有病」——人人都短暂体验过抑郁焦虑样症状，阈值与持续时间才是界线；③「诊断=贴终身标签」——诊断是沟通与治疗的工具，不是身份判决。污名的来源常是「把类别当本质」（第 14 章刻板印象的医疗版）。</div>
+<div class="ex"><span class="lb">例1</span>判断是否更接近障碍：①失恋后连续两周情绪低、能照常上班；②无明确诱因，一个月几乎每天情绪低落、失眠、无法完成工作；③性格一直很内向，不爱聚会。<details class="sol"><summary>解</summary>① <b>不是</b>——有明确诱因、功能保留，属于正常的悲伤反应；② <b>需要专业评估</b>——痛苦 + 失能 + 无诱因持续，三条警示线都占了；③ <b>不是</b>——内向是人格特质（不痛苦、不失能）。判据永远是三选二以上的组合，不是单一维度。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>判定三线：痛苦、功能损害、反常持续。</li><li>手册范畴随时代演进；「不同」≠「有病」。</li></ul></div>
+</section>
+
+<section id="c15s2">
+<h3>15.2　焦虑与心境障碍</h3>
+<div class="def"><span class="lb">定义</span><b>焦虑类</b>的共同点：对「威胁」的过度反应。<b>广泛性焦虑</b>（对日常事务弥漫性担忧）、<b>惊恐障碍</b>（反复的、无诱因的惊恐发作）、<b>恐惧症</b>（对特定对象：高度、蜘蛛、社交场合——恐惧不成比例，伴随回避）、<b>强迫障碍</b>（强迫思维 + 强迫行为的恶性循环：洗手减压→更焦虑→再洗）。<b>心境类</b>：<b>重性抑郁</b>（持续两周以上的情绪低落/兴趣丧失，伴睡眠食欲变化、无价值感，须与普通悲伤区分——后者有诱因、能被愉悦事件暂时缓解）；<b>双相障碍</b>（抑郁相 + 躁狂相交替：躁狂≠开心，是睡眠需求骤减、过度自信、冲动挥霍的失控状态）。</div>
+<div class="thm"><span class="lb">原理</span><b>维持机制比诱因更重要</b>：焦虑的恶性循环靠「回避」续命——每次回避都立即减压，于是「回避」被强化（第 6 章负强化），恐惧永不被证伪；强迫行为同理。这就是为什么<b>暴露疗法</b>有效：在安全中「不回避」，让威胁证据链崩塌。抑郁的循环则常是「低情绪→活动减少→更少的正强化→更低情绪」，行为激活正是反过来切这条链。</div>
+<div class="ex"><span class="lb">例2</span>①「每次开会发言前手抖心悸，会前总找借口请假」；②「情绪低落三个月，但周末朋友约球局时能玩得开心」。分别说明机制与方向。<details class="sol"><summary>解</summary>① 社交恐惧样模式：<b>回避被负强化</b>，焦虑从未被现实检验——方向是逐级暴露 + 拒绝安全行为。② 更像情绪反应而非重性抑郁：<b>能被愉快事件暂时点亮</b>是重要鉴别点；但若持续恶化则应评估。两条的共同精神：<b>看循环，别只看症状清单</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>焦虑靠「回避」维持，强迫靠「仪式」维持——治疗即打断循环。</li><li>抑郁与悲伤的鉴别点：诱因、持续性、能否被愉悦事件缓解。</li><li>躁狂不是开心，是失控的过度激活。</li></ul></div>
+</section>
+
+<section id="c15s3">
+<h3>15.3　人格障碍与精神分裂症</h3>
+<div class="def"><span class="lb">定义</span><b>人格障碍</b>：人格特质本身的僵化、不适应模式，始于青少年期、跨情境稳定。举例：<b>边缘型</b>（人际忽冷忽热、害怕被弃、情绪剧烈波动）、<b>反社会型</b>（漠视他人权利、缺乏共情与悔意——注意「反社会」≠「内向不合群」）、<b>偏执型</b>（普遍性不信任）。<b>精神分裂症（schizophrenia）</b>：以现实检验能力丧失为核心的严重障碍——<b>阳性症状</b>（多出来的：幻觉、妄想、紊乱言语）与<b>阴性症状</b>（缺失的：情感平淡、社交退缩、意志缺乏）；与「人格分裂/多重人格」是两回事（那是解离性障碍的通俗误传）。诊断要求症状持续且功能显著受损，人群中患病率约 1%，遗传与多巴胺系统是主要生物学线索，<b>素质-应激模型</b>解释「为什么有易感基因的人有的发病有的不发病」——取决于后期应激负荷。</div>
+<div class="thm"><span class="lb">原理</span><b>人格障碍为什么难改</b>：它不像症状「长在人格上」，而是「人格就是如此」——患者自己往往不觉得有问题（自我协调），治疗联盟因此格外珍贵。<b>精神分裂症的治疗格局</b>：药物控制阳性症状为主（阴性症状对药物反应弱），心理社会康复（社交训练、家庭情绪氛围）决定长期功能；家庭「高情绪表达」（过度批评敌对）与复发率相关——这是第 14 章群体影响在病程里的回声。</div>
+<div class="ex"><span class="lb">例3</span>判断与纠正：①「他一天到晚独来独往，肯定是精神分裂」；②「她上一秒热情似火下一秒暴怒拉黑，可能是边缘型特征」。<details class="sol"><summary>解</summary>① <b>错且污名化</b>：独处是特质偏好；精神分裂的核心是幻觉妄想等现实检验损害，与「爱不爱社交」无关。② 方向对但仍需专业评估：情绪剧烈与关系不稳确是边缘型特征描述，但诊断要求长期、跨情境、多信息——一句话不下诊断。<b>纪律</b>：科普术语不是诊断权。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>人格障碍=人格的僵化不适应；「反社会」≠「内向」。</li><li>精神分裂=现实检验受损，不是「人格分裂」；阳性/阴性症状反应不同。</li><li>素质-应激：基因给弹簧，应激决定压多弯。</li></ul></div>
+</section>
+
+<section id="c15s4">
+<h3>15.4　心理治疗的流派</h3>
+<div class="def"><span class="lb">定义</span>四大流派各自回答「痛苦从哪来、怎么解」：①<b>精神分析/心理动力学</b>（弗洛伊德—今天多为其当代变体）：痛苦来自被压抑的冲突；用自由联想、解梦、移情分析让潜意识「被看见」。②<b>行为与认知行为疗法（CBT）</b>：痛苦来自习得的不良联结与扭曲思维；用暴露、强化、<b>认知重构</b>（抓「自动化思维」里的灾难化、非黑即白）——疗程结构化、证据最充分。③<b>人本主义</b>（罗杰斯）：痛苦来自真实自我与「应该自我」的分裂；治疗三件套＝<b>真诚、无条件积极关注、共情</b>，相信人有自我实现的内力。④<b>生物学取向</b>：药物（抗抑郁药、抗焦虑药、抗精神病药）与脑刺激，矫正神经递质层面的失衡；严重病例药物+心理联合最优。</div>
+<div class="thm"><span class="lb">原理</span><b>共同因素：比流派更决定疗效的东西</b>——治疗关系（联盟质量）、希望感、新经验的获得。这就是「各流派疗效差距其实不大」的原因。<b>选型直觉</b>：明确症状与循环（惊恐、强迫、轻度抑郁）→CBT 优先；长期模式与关系议题→动力学/人本；中重度（双相、精神分裂）→必须含生物学成分。<b>纪律</b>：心理咨询师无处方权，「纯心理手段治疗精神分裂症」是危险信号，须转介精神科。</div>
+<div class="ex"><span class="lb">例4</span>四位来访者各配一型最对口的开端：①「我知道迟到不该怪交通，但我控制不住这么想」；②「从小父亲就说我没天赋」；③「惊恐发作三周，已排除躯体疾病」；④「确诊双相，目前不配合吃药」。<details class="sol"><summary>解</summary>① <b>CBT</b>：认知重构直接处理自动化思维；② <b>人本/动力学</b>：处理内化的「应该自我」；③ <b>CBT 行为面</b>：暴露 + 呼吸再训练，打破回避循环；④ <b>生物学优先</b>：双相须药物稳定心境，心理治疗负责依从性与复发预防——先转介精神科。共同底座：可靠的咨询关系（共同因素）。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>判定三线（痛苦/失能/反常持续）；诊断是工具不是标签。</li><li>焦虑与强迫靠「回避-强化」维持，治疗即暴露与打断循环。</li><li>精神分裂≠人格分裂；素质-应激模型解释发病差异。</li><li>四大流派各答一问；疗效的共同因素是治疗联盟与希望。</li><li>求助不是软弱——是本章学到的最理性的一步。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="ch16">第十六章　消费心理学与跨境电商实战<small>把 15 章的心理学装进每一个像素：Amazon / DTC 独立站上的决策、定价与信任</small></h2>
+<p>这是全书的终端应用章：<b>不引入新理论</b>，把学习（第6章）、思维与启发式（第8章）、情绪（第11章）、社会影响（第14章）装配到跨境电商的真实战场上。<b>消费心理学（consumer psychology）</b>研究人如何搜索、评估、购买与复购——你会发现：买家不是在「比价格」，而是在「省脑子」。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第8章（启发式与偏差——定价与转化的发动机）、第14章（从众、服从、说服——评论与文案的地基）、第6章（强化——复购与习惯）。<b>主线</b>：买家的每次点击都是「认知捷径 × 情绪 × 情境」的乘积。</div>
+<div class="tip"><span class="lb">大白话</span>电商的每个像素都在跟大脑的出厂设置对话：划线原价在调<b>锚定</b>，「仅剩 3 件」在调<b>稀缺</b>，五星评论在调<b>社会证明</b>。这章教你两件事：怎么合规地用这些开关，以及怎么识别别人在你身上用它们。</div>
+
+<section id="c16s1">
+<h3>16.1　消费者怎么决定：决策漏斗与六大触发器</h3>
+<div class="def"><span class="lb">定义</span>消费者决策五步：<b>需求识别 → 信息搜索 → 方案评估 → 购买 → 购后评价</b>。推动漏斗的六大心理触发器（西奥迪尼）：<b>互惠</b>（先给价值：免费指南、样品）、<b>承诺一致</b>（小承诺锁大行动：问卷、加购）、<b>社会证明</b>（评论、销量、「X 人正在看」）、<b>喜好</b>（品牌人格、主播相似性）、<b>权威</b>（认证、检测报告、专家背书）、<b>稀缺</b>（限时、限量、限地区）。</div>
+<div class="thm"><span class="lb">原理</span><b>损失厌恶是转化率的第一引擎</b>（前景理论）：损失的痛约为同额收益快乐的 2 倍——所以「别错过」「库存告急」比「买了赚」更有力；「95% 好评」与「5% 差评」是同一个事实的两种命运（<b>框架效应</b>）。应用纪律：损失框架用在「不买的代价」上，别用在恐吓上。</div>
+<div class="ex"><span class="lb">例1</span>归类触发器：①「已有 30 万妈妈的选择」；②注册即领 10 美元无门槛券；③「会员专享价，加入即锁优惠」；④FDA 检测标识。<details class="sol"><summary>解</summary>① <b>社会证明</b>（人数=群体背书）；② <b>互惠</b>（先给后取）；③ <b>承诺一致</b>（入会改变自我形象，后续购买向形象对齐）；④ <b>权威</b>。一次落地页通常同时踩 2–3 个——但堆满六个只会增加认知负荷（见 16.4）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>五步漏斗 × 六触发器：每个页面元素都应能说出自己调的是哪个。</li><li>损失框架 &gt; 收益框架，但别滑向恐吓营销。</li></ul></div>
+</section>
+
+<section id="c16s2">
+<h3>16.2　定价心理学：锚定、诱饵与支付痛感</h3>
+<div class="def"><span class="lb">定义</span>四个定价武器：①<b>锚定效应</b>——划线原价的作用不是「证明折扣」，而是把第一个数字钉进脑子，后续判断全绕着它转；②<b>诱饵效应（decoy）</b>——放一个「贵一点点但明显更差」的选项，把目标价衬成划算；③<b>尾数定价</b>——9.99 读作「九块多」（左位数效应），整数价则传递品质；④<b>支付痛感</b>——现金最痛、刷卡次之、订阅与积分「无痛」，痛感越低付费越顺。</div>
+<div class="thm"><span class="lb">原理</span><b>人几乎不计算绝对价值，只在选项间做相对比较</b>——这是第 8 章启发式（锚定与调节）的商业化身。所以「卖什么」先于「卖多少」：<b>先设计选项组，再设计价格</b>。例：49 元基础 / 99 元主推 / 129 元豪华——豪华款的真实职责不是好卖，而是让 99 元显得「才多 30 块」。</div>
+<div class="ex"><span class="lb">例2</span>某 DTC 品牌订阅制想把「按月 15 美元」改成「年付 150 美元」。用支付痛感与框架效应设计话术，并写出两条对照文案。<details class="sol"><summary>解</summary>① 换算框架降痛感：「每月仅 12.5 美元」（把大额拆成月度锚）；② 损失框架锁年付：「按月付一年 180，年付立省 30」——把「不选年付」描述为<b>正在损失</b>；③ 加一层承诺一致：年付会员冠名「年度会员」，身份先于价格。三条合力：痛感拆薄 + 损失显性 + 身份绑定。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>先设计选项组再定价；诱饵的职责是「衬」不是「卖」。</li><li>订阅与积分降痛感；年付要给足「损失框架 + 身份」。</li></ul></div>
+</section>
+
+<section id="c16s3">
+<h3>16.3　亚马逊实战：Listing、评论与信任栈</h3>
+<div class="def"><span class="lb">定义</span>亚马逊买家的信任是分层搭建的「信任栈」：①标题与主图——<b>注意力过滤</b>（搜索结果页停留以秒计，主图职责是「被点」，不是「被夸」）；②星级与评论数——<b>社会证明</b>（注意：人们先看星级、再看<b>评论数</b>——数量本身就是可信度）；③A+ 页面——<b>中心路径</b>论据（图说话，别堆字）；④Q&A 区——<b>风险消除</b>（看的人远多于问的人，一条好答案服务千人）。</div>
+<div class="thm"><span class="lb">原理</span><b>少量差评反而加分：瑕疵效应</b>——满分 5.0 的「全好评」触发的是「刷的吧」的警觉；4.3–4.7 星、差评理由与产品无关（物流损坏）的 listing 转化常更好。<b>运营顺序的心理学</b>：新品期先用小流量攒「真实评论」（社会证明的原始积累），再放大广告——先用广告砸大流量到「零评论页」，等于把钱花在信任的空地基上。索评的黄金时机 = <b>购后愉悦峰值</b>（开箱后、第一次好用时），而不是发货后立刻。</div>
+<div class="ex"><span class="lb">例3</span>两款同类 listing：A：4.9 星 12 条评论；B：4.5 星 800 条评论。多数买家选谁？新品如何走到 B 的状态而不走歪？<details class="sol"><summary>解</summary>多数人选 <b>B</b>——「12 条评论」触发小样本警觉（评分再高，证据太薄）。路径：①真实索评邮件卡在愉悦峰值；②用 Vine/官方工具而非刷单（假评论一旦被识破，整条信任栈崩塌——且违反平台规则）；③差评按「问题-回应-改进」公开回复，把差评页变成<b>售后能力展示</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>信任栈四层：主图→评论数→A+ 论据→Q&A 消风险。</li><li>瑕疵效应：4.6 星比 5.0 星更像真的。</li><li>先攒真实评论，再放大流量。</li></ul></div>
+</section>
+
+<section id="c16s4">
+<h3>16.4　DTC 独立站：从落地页到复购的心理学</h3>
+<div class="def"><span class="lb">定义</span>独立站的转化公式（福格行为模型）：<b>行为 = 动机 × 能力 × 提示</b>（B=MAP）——转化率优化就是同时检修三格：文案加动机（痛点+收益）、界面降摩擦（步骤、表单、加载）、时机给提示（弹窗与提醒的时刻）。两大拦路虎：<b>选择过载</b>（果酱实验：24 款果酱摊的购买率反而低于 6 款——但只适用于「逛」的品类，目的明确的搜索品类慎砍选项）；<b>认知负荷</b>——一页一任务，每多一个决定都掉一批人。复购端：弃购挽回邮件（损失框架：「你的购物车即将过期」）、再营销的<b>曝光效应</b>（熟悉生好感，但频次过高触发 banner 盲视与反感）。</div>
+<div class="thm"><span class="lb">原理</span><b>复购 = 习惯回路 + 承诺一致</b>：触发（到期提醒/复购券）→行为（一键回购）→奖赏（积分/开箱体验）——把单次购买变成第 6 章讲过的强化循环；订阅制再用「会员身份」锁定承诺一致。<b>数据纪律</b>：A/B 测试一次只动一个变量（第 14 章的归因纪律在这里兑现）——同时改标题和价格，你永远不知道哪个起效。</div>
+<div class="ex"><span class="lb">例4</span>写一封三段式弃购挽回邮件的心理学结构（发送时机各是什么、各调用什么机制）。<details class="sol"><summary>解</summary>① <b>1 小时内</b>：纯提醒 + 客服入口——此时动机尚在，主因可能是摩擦（支付出问题？），先消障碍（能力格）；② <b>24 小时</b>：损失框架——「你的专属优惠明天过期」，调用损失厌恶与稀缺；③ <b>72 小时</b>：社会证明 + 小额折扣（Best seller 榜单 + 10% 券）——最后兜底，且折扣别太早给（训练用户「弃购有折扣」=负强化弃购行为）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>B=MAP：动机、摩擦、提示逐格检查，别只改文案。</li><li>逛的品类砍选项，搜的品类别乱砍。</li><li>挽回邮件有时序；折扣太早会强化弃购。</li></ul></div>
+</section>
+
+<section id="c16s5">
+<h3>16.5　其它分支速查与伦理边界</h3>
+<div class="def"><span class="lb">定义</span>更多分支的电商落点：<b>行为设计学</b>（福格「上瘾模型」：触发-行动-奖赏-投入——会员体系与游戏化设计）；<b>感知与色彩心理学</b>（红=紧迫/促销、绿=安全/健康——但文化差异大：同是红色，华人市场是喜庆，西方市场偏警示）；<b>跨文化心理学</b>（Hofstede 维度：个人主义市场讲「你的成就」，集体主义市场讲「全家/群体认同」；不确定性回避高的市场更吃认证与退货承诺）；<b>神经营销</b>（眼动追踪、生理指标——工具真，结论常被夸大，读报告先问样本量）。</div>
+<div class="thm"><span class="lb">原理</span><b>伦理边界 = 暗黑模式（dark patterns）清单</b>：假倒计时、隐藏订阅条款、退订迷宫、确认羞辱（「不，我不想省钱」）——短期涨转化，长期毁信任、招平台封罚。<b>可持续的心理设计 = 对齐用户利益</b>：互惠就是真给价值，稀缺必须真实（真库存），承诺一致靠用户的自愿认同。判断线一句话：<b>这个设计是在帮用户完成他想做的事，还是在利用他的偏差做他事后会后悔的事？</b></div>
+<div class="ex"><span class="lb">例5</span>逐条判定可持续/暗黑：①真实库存倒数；②刷新后又变满的倒计时；③取消订阅需致电且工作时段仅 9–17 点；④一键退订+挽留优惠一次。<details class="sol"><summary>解</summary>① 可持续（真实稀缺）；② <b>暗黑</b>（假稀缺，摧毁信任）；③ <b>暗黑</b>（退订迷宫——人为抬高离开成本，监管重点打击对象）；④ 可持续（退出成本低 + 一次真诚挽留）。<b>记账方式</b>：暗黑模式赚的是「这一单」，可持续设计赚的是「这个用户的一生价值」——第 14 章的信任机制同样惩罚欺骗者。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>六触发器 + 损失框架：每个元素说得出调的是哪个开关。</li><li>定价先设计选项组：锚定、诱饵、痛感管理三件套。</li><li>信任栈逐层搭建；瑕疵效应让 4.6 星比 5.0 星可信。</li><li>B=MAP 检修三格；复购靠习惯回路 + 会员身份。</li><li>伦理即长期主义：暗黑模式赚一单，真实设计赚一个人。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="appA">附录A　大白话手册<small>卡壳时回来这里——每个概念一句人话，以及心理学在生活里的样子</small></h2>
+<section id="appA1">
+<h3>A.1　每章一句话本质</h3>
+<table class="t-txt">
+<tr><th>章</th><th>一句话本质</th></tr>
+<tr><td>知识地图</td><td>心理学 = 用科学方法研究<b>行为与心理过程</b>，证据说话，直觉存疑。</td></tr>
+<tr><td>第1章 导论</td><td>心理学是科学：假设-数据-修正，不靠「我觉得」。</td></tr>
+<tr><td>第2章 生理基础</td><td>一切心理活动都有生物学底盘：神经元放电，脑区分工。</td></tr>
+<tr><td>第3章 感觉</td><td>感觉是换能器：把光、声、压力翻译成神经电码。</td></tr>
+<tr><td>第4章 知觉</td><td>知觉是脑补：对感觉做组织与解释，「看到」的一半是脑填的。</td></tr>
+<tr><td>第5章 意识</td><td>注意是窄门；睡眠是主动的维护模式，不是关机。</td></tr>
+<tr><td>第6章 学习</td><td>经验被经典条件作用、操作条件作用与观察学习三条通道写入。</td></tr>
+<tr><td>第7章 记忆</td><td>记忆是重建不是回放：编码-存储-提取，每关都掉人。</td></tr>
+<tr><td>第8章 思维与语言</td><td>启发式省脑子也埋坑；语言影响思维但不锁死思维。</td></tr>
+<tr><td>第9章 智力</td><td>有 g 因素也有多元智力；测试是工具，须防文化与标签滥用。</td></tr>
+<tr><td>第10章 人格</td><td>特质论描述「稳的部分」，动态理论解释「怎么来的」。</td></tr>
+<tr><td>第11章 情绪</td><td>情绪 = 生理唤醒 + 认知标签 + 表达；理论分歧在「谁先谁后」。</td></tr>
+<tr><td>第12章 动机</td><td>内在动机怕外部奖励挤占；需求层次由低到高搭梯子。</td></tr>
+<tr><td>第13章 毕生发展</td><td>先天时间表 × 环境补丁，从摇篮写到暮年。</td></tr>
+<tr><td>第14章 社会心理</td><td>情境的力量常胜过人格——好人与坏行为之间隔着一个设计。</td></tr>
+<tr><td>第15章 心理健康</td><td>障碍可定义可治疗；痛苦、失能、持续三条线，占齐了就去求助。</td></tr>
+<tr><td>第16章 消费实战</td><td>买家不比价格，比的是省脑子——每个像素都在跟出厂设置对话。</td></tr>
+</table>
+</section>
+<section id="appA2">
+<h3>A.2　生活中的心理学：十个一秒联想</h3>
+<div class="tip"><span class="lb">对照表</span>①「双十一」满减与划线原价 → 锚定 + 支付痛感（16.2）；②短视频停不下来 → 可变比率强化（6.2）；③「我早就觉得会这样」 → 后见之明偏差（8）；④成年后外语口音难改 → 语言敏感期（13.1）；⑤青少年晚睡晚起 → SCN 节律后移（12.4）；⑥排队越长越想排 → 社会证明（14.3）；⑦运动后心情好 → 唤醒与内啡肽的情绪效应（11）；⑧眼熟的品牌更想买 → 曝光效应（16.4）；⑨考前通宵反而更差 → 睡眠巩固记忆（5、7）；⑩明星代言 → 喜好 + 权威（16.1）。</div>
+</section>
+
+<h2 class="chapter" id="appB">附录B　防坑指南与口诀<small>B.1 常见误区 TOP 12 · B.2 记忆口诀总表——考前与辩论双用</small></h2>
+<section id="appB1">
+<h3>B.1　常见误区 TOP 12</h3>
+<table class="t-txt">
+<tr><th>#</th><th>误区</th><th>真相与出处</th></tr>
+<tr><td>1</td><td>心理学 = 读心术</td><td>是行为科学：可观察、可测量、可重复（第1章）</td></tr>
+<tr><td>2</td><td>左脑理性人 / 右脑感性人</td><td>正常人全脑协同，切脑差异只在极少数裂脑案例（第2章）</td></tr>
+<tr><td>3</td><td>人只用 10% 的大脑</td><td>成像证据：全脑随时都在工作（第2章）</td></tr>
+<tr><td>4</td><td>精神分裂 = 多重人格</td><td>前者是现实检验受损，后者是解离性障碍（15.3）</td></tr>
+<tr><td>5</td><td>惩罚是最好的老师</td><td>惩罚压制行为不教新行为，副作用多；正强化更有效（6.2）</td></tr>
+<tr><td>6</td><td>测一次智商定终身</td><td>智力测试有测量误差与波动，且受文化公平性约束（第9章）</td></tr>
+<tr><td>7</td><td>抑郁 = 想开点就好</td><td>重性抑郁是障碍，需专业干预；「想开点」是污名（15.2）</td></tr>
+<tr><td>8</td><td>发泄完就轻松了</td><td>宣泄会练习并强化攻击脚本（14.4）</td></tr>
+<tr><td>9</td><td>我的第一印象很准</td><td>首因 + 晕轮 + 基本归因错误三连击（14.1）</td></tr>
+<tr><td>10</td><td>错过关键期这辈子完了</td><td>多数能力是敏感期：更难但不迟（13.1）</td></tr>
+<tr><td>11</td><td>老了必然糊涂</td><td>流体智力缓降，晶体智力长涨；痴呆是病理另一回事（13.5）</td></tr>
+<tr><td>12</td><td>微表情能看穿人心</td><td>训练后准确率仍远低于影视渲染（第11章）</td></tr>
+</table>
+</section>
+<section id="appB2">
+<h3>B.2　记忆口诀总表</h3>
+<div class="tip"><span class="lb">口诀</span>①条件作用分两路：「<b>邻近配对、后果定重复</b>」（经典看联结，操作看结果）；②记忆三关「<b>编码、存储、提取</b>」，三存储「<b>感觉、短长、工作台</b>」；③知觉格式塔：「<b>相近相似连续闭合</b>」；④情绪两因素：「<b>生理唤醒加标签</b>」（沙克特）；⑤归因三线索：「<b>一贯、区别、看别人</b>」；⑥服从三钥匙：「<b>权威外衣、责任转移、渐进升级</b>」；⑦转化 B=MAP：「<b>动机、能力、提示</b>」三格都要通；⑧判定障碍三线：「<b>痛、碍、久</b>」。</div>
+</section>
+
+<h2 class="chapter" id="appC">附录C　核心实验与人物速查<small>答辩、写作、抬杠时随时引用的「证据底牌」</small></h2>
+<table class="t-txt">
+<tr><th>实验 / 人物</th><th>一句话结论</th><th>出处</th></tr>
+<tr><td>巴甫洛夫的狗</td><td>中性刺激与无条件刺激配对即可引发条件反应</td><td>6.1</td></tr>
+<tr><td>斯金纳箱</td><td>行为的后果（强化/惩罚）塑造行为频率</td><td>6.2</td></tr>
+<tr><td>班杜拉 · 波波玩偶</td><td>攻击行为可通过观察榜样习得</td><td>6.3 / 14.4</td></tr>
+<tr><td>哈洛 · 恒河猴</td><td>接触安慰胜过食物——依恋不只靠喂食</td><td>13.4</td></tr>
+<tr><td>安斯沃斯 · 陌生情境</td><td>依恋可分类：安全、回避、矛盾（+混乱）</td><td>13.4</td></tr>
+<tr><td>皮亚杰 · 守恒与三山</td><td>前运算儿童中心化、自我中心</td><td>13.3</td></tr>
+<tr><td>科尔伯格 · 海因茨两难</td><td>道德发展测推理水平，不测答案</td><td>13.2</td></tr>
+<tr><td>阿希 · 线段实验</td><td>明知错误仍从众——规范压力的威力</td><td>14.3</td></tr>
+<tr><td>米尔格拉姆 · 服从实验</td><td>权威指令下 65% 的普通人按到底</td><td>14.3</td></tr>
+<tr><td>达利与拉坦内 · 旁观者研究</td><td>旁观者越多越少人帮助：责任扩散</td><td>14.4</td></tr>
+<tr><td>费斯廷格 · 1 美元/20 美元</td><td>报酬不足时人改态度来自洽</td><td>14.2</td></tr>
+<tr><td>特沃斯基与卡尼曼 · 前景理论</td><td>损失痛约是收益乐的两倍；锚定与框架</td><td>8 / 16.2</td></tr>
+<tr><td>果酱实验（艾扬格）</td><td>选项过多反降购买——选择过载</td><td>16.4</td></tr>
+</table>
+
+<h2 class="chapter" id="appD">附录D　术语中英对照表<small>只记「中文 → 英文 + 一句话含义」</small></h2>
+<table class="t-txt">
+<tr><th>术语</th><th>英文</th><th>一句话含义</th></tr>
+<tr><td>神经元</td><td>neuron</td><td>神经系统的信息单元</td></tr>
+<tr><td>突触</td><td>synapse</td><td>神经元间的化学信使接头</td></tr>
+<tr><td>绝对阈限</td><td>absolute threshold</td><td>能被察觉的最小刺激强度</td></tr>
+<tr><td>感觉适应</td><td>sensory adaptation</td><td>恒定刺激下感受性下降（入浴不觉水凉）</td></tr>
+<tr><td>客体永久性</td><td>object permanence</td><td>看不见也存在（感知运动期的里程碑）</td></tr>
+<tr><td>图式 / 同化 / 顺应</td><td>schema / assimilation / accommodation</td><td>认知框架 / 装进去 / 改框架</td></tr>
+<tr><td>工作记忆</td><td>working memory</td><td>同时加工信息的心理工作台</td></tr>
+<tr><td>启动效应</td><td>priming</td><td>先前的刺激悄悄影响后续反应</td></tr>
+<tr><td>启发式</td><td>heuristic</td><td>省脑子的思维捷径，偶发系统性偏差</td></tr>
+<tr><td>框架效应</td><td>framing effect</td><td>同一事实的不同说法改变决策</td></tr>
+<tr><td>损失厌恶</td><td>loss aversion</td><td>损失的痛大于等额收益的乐</td></tr>
+<tr><td>g 因素</td><td>general intelligence</td><td>贯穿各认知任务的共同智力成分</td></tr>
+<tr><td>大五人格</td><td>Big Five (OCEAN)</td><td>开放、尽责、外向、宜人、神经质</td></tr>
+<tr><td>自我效能</td><td>self-efficacy</td><td>「我能做到」的信念强度</td></tr>
+<tr><td>认知失调</td><td>cognitive dissonance</td><td>言行冲突的紧张感，常靠改态度止痛</td></tr>
+<tr><td>依恋</td><td>attachment</td><td>与照料者的情感纽带，成内部工作模型</td></tr>
+<tr><td>从众 / 服从</td><td>conformity / obedience</td><td>随群体 / 随权威改变行为</td></tr>
+<tr><td>旁观者效应</td><td>bystander effect</td><td>人越多，单人助人可能性越低</td></tr>
+<tr><td>归因</td><td>attribution</td><td>为行为找原因：内部还是外部</td></tr>
+<tr><td>素质-应激模型</td><td>diathesis-stress model</td><td>易感基因 + 应激负荷共同致病</td></tr>
+<tr><td>认知行为疗法</td><td>CBT</td><td>改思维与行为来改情绪的结构化疗法</td></tr>
+<tr><td>暗黑模式</td><td>dark patterns</td><td>利用偏差诱使用户做违背利益的设计</td></tr>
+</table>
+
+<h2 class="chapter" id="ch17">第十七章　应用分支地图<small>教育、积极、健康、工效、法证、网络——六大分支的必修内核与电商延伸</small></h2>
+<p>导论之后，心理学的主要分支大多已在前文登场。本章补上其余六个高频应用分支的「必修内核」——每个分支给足「一个定义 + 一条原理 + 一个案例」，并在可能处连回跨境电商。学完这张地图，你能在面对新问题（培训员工、设计产品、评估一篇心理学科普）时，立刻知道该调哪个分支的工具。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第6章（强化——教育、网络心理学的发动机）、第8章（偏差——法证与决策）、第14章（情境——工效与法证）。<b>读法</b>：每节末的「电商延伸」不是装饰，是本章真正的落点。</div>
+<div class="tip"><span class="lb">大白话</span>这六个分支一句话：教育心理学管「怎么学会」，积极心理学管「怎么过得好」，健康心理学管「压力怎么压垮人」，工效学管「怎么把东西设计得不坑人」，法证心理学管「人证为什么不靠谱」，网络心理学管「屏幕为什么这么黏」。</div>
+
+<section id="c17s1">
+<h3>17.1　教育与学习科学：怎么学才记得住</h3>
+<div class="def"><span class="lb">定义</span>证据最硬的四件套：①<b>检索练习（testing effect）</b>——「回忆一遍」远胜「重读一遍」；②<b>间隔重复</b>——把复习摊开在多天，战胜遗忘曲线（艾宾浩斯）；③<b>交错练习</b>——混着练不同题型胜过一次性刷同一题型；④<b>成长型思维</b>（Dweck）——相信能力可塑的学习者更能扛挫折。前三条是记忆机制的直接应用（第7章），第四条对应归因风格（第14章）。</div>
+<div class="thm"><span class="lb">原理</span><b>「流畅」是最大的学习错觉</b>：重读产生「我熟了」的顺畅感，但那是<b>识别</b>的流畅，不是<b>提取</b>的能力——考试考的恰是后者。所以最反直觉也最有效的学习动作是：<b>合上书，难受地回忆</b>。难受（提取费劲）正是记忆被加固的信号，与「 desirable difficulties 」（有益的困难，Bjork）一致。</div>
+<div class="ex"><span class="lb">例1</span>两位卖家各花 10 小时备考运营认证：A 把教材读 5 遍；B 读 2 遍 + 每章合书自测 + 隔天复习错题。一周后谁的保持更好？为什么？<details class="sol"><summary>解</summary><b>B</b>。A 的重读只练了「识别流畅」；B 的自测是检索练习（加固提取通路），间隔与错题聚焦又叠加间隔效应。这正是本书「例题遮住解答先自己做」设计的由来——你现在用的方法就是证据。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>检索 &gt; 重读；间隔 &gt; 集中；交错 &gt; 分块。</li><li>流畅感≠掌握感；「难受的回忆」是有效学习的手感。</li></ul></div>
+</section>
+
+<section id="c17s2">
+<h3>17.2　积极心理学：幸福与心流的科学</h3>
+<div class="def"><span class="lb">定义</span>塞利格曼发起，研究「什么让人活得好」而非只治病理。<b>PERMA</b> 五要素：正向情绪、投入（Engagement）、关系（Relationships）、意义（Meaning）、成就（Accomplishment）。核心概念<b>心流（flow）</b>（契克森米哈赖）：当<b>挑战与技能恰好匹配</b>时进入的全神贯注状态——挑战太高则焦虑，太低则无聊。<b>享乐适应（hedonic treadmill）</b>：人对新好事会快速回落到基线——涨薪、爆单的喜悦都会回落。</div>
+<div class="thm"><span class="lb">原理</span><b>享乐适应是消费与运营的双面镜</b>：对买家——再惊艳的产品也会「用着就习惯了」，复购需要新变化（口味轮换、版本升级）对抗适应；对运营者——「这个月 GMV 翻倍」的喜悦一个月就风干，把目标写成阶梯而非单点，是给自己设计对抗适应的机制（持续的小胜 &gt; 单次的大胜）。<b>可操作的干预</b>（均有随机对照证据）：感恩记录、把消费花在「体验而非物品」、把钱花在省时间上。</div>
+<div class="ex"><span class="lb">例2</span>两款会员体系：A 每月固定 95 折；B 每月随机一款「惊喜福利 + 进步徽章」（连续月数可见）。哪款更抗享乐适应？机制是什么？<details class="sol"><summary>解</summary><b>B</b>。固定折扣会因享乐适应迅速「价格合理化」（从福利跌为默认）；随机惊喜制造间歇的意外感（间歇性强化的情绪版，第6章），可见的进度条把「已获得」变成不愿失去的<b>既有投入</b>（承诺一致 + 损失厌恶，16.4）。一句话：对抗适应靠<b>变化与进度</b>，不靠加码。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>PERMA 五要素；心流 = 挑战与技能匹配。</li><li>享乐适应：爆单的喜悦会回落——给买家与自己都设计「变化与进度」。</li></ul></div>
+</section>
+
+<section id="c17s3">
+<h3>17.3　健康心理学与应激管理</h3>
+<div class="def"><span class="lb">定义</span><b>应激（stress）</b>是「要求超出资源」时的心身反应，生理链为：威胁评估（脑）→ 下丘脑-垂体-肾上腺轴（HPA）激活 → 皮质醇等激素释放 → 动员能量。短期是适应性的；<b>长期慢性激活则伤身</b>（免疫下降、心血管负担、记忆受损——皮质醇过高伤海马）。应对策略两族：<b>问题焦点应对</b>（改处境：拆任务、求助）与<b>情绪焦点应对</b>（改感受：重构、宣泄、正念）——处境可控时前者优，不可控时后者是刚需。社会支持是最强缓冲垫之一。</div>
+<div class="thm"><span class="lb">原理</span><b>对应激最该懂的一条：评估比事件本身更能决定反应</b>——同一封差评，读作「被针对」（威胁）与读作「一条可处理的客服工单」（挑战），身体的化学反应完全不同（拉扎勒斯的认知评估理论）。<b>职业倦怠（burnout）</b>三征：情绪耗竭、去人格化（对客户麻木讥讽）、低成就感——高付出低控制的岗位最易发，卖家旺季是高发人群。</div>
+<div class="ex"><span class="lb">例3</span>旺季连续差评与爆仓，某卖家失眠、麻木、觉得「做什么都没用」。用本章框架拆解：哪些是应激的正常反应？哪些是倦怠信号？给出两条分别属于两族应对的动作。<details class="sol"><summary>解</summary>失眠、麻木是慢性应激的典型躯体/情绪反应；「做什么都没用」若发展为对工作整体的疏离与低成就感知，属倦怠的第三征。<b>问题焦点</b>：把「差评风暴」拆成可处理清单（物流延误→换仓；产品缺陷→下架复盘），恢复「可控感」；<b>情绪焦点</b>：每日固定 30 分钟与工作隔离的恢复时段 + 向同伴/社群述说（社会支持）。若持续两周以上并影响功能——按第 15 章三线评估，寻求专业帮助。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>应激链：评估→HPA→皮质醇；慢性化伤身。</li><li>可控改处境（问题焦点），不可控改感受（情绪焦点）。</li><li>倦怠三征：耗竭、去人格化、低成就感。</li></ul></div>
+</section>
+
+<section id="c17s4">
+<h3>17.4　工效学与人因：把错误设计出去</h3>
+<div class="def"><span class="lb">定义</span><b>人因心理学（human factors / ergonomics）</b>研究人与产品、系统、界面的匹配，核心假设：<b>大多数「人为差错」是设计差错</b>（诺曼）。差错两类：<b>失误（slip）</b>——意图对、执行错（想按退货点了收藏），多由相似界面与习惯冲突引发；<b>错误（mistake）</b>——意图本身错（误解了规则），多由信息缺失引发。经典解法 <b>防呆（poka-yoke）</b>：让错误根本做不出来——USB 只能插一边、表单实时校验、危险操作需二次确认。</div>
+<div class="thm"><span class="lb">原理</span><b>「用户错了」通常是设计师的自我开脱</b>：同一个错误若十个用户犯九个，改的该是设计不是用户。设计四原则（诺曼）：可视（状态一眼可见）、反馈（每个操作有回应）、映射（控件样子=功能）、容错（可撤销、危险分层）。<b>电商延伸</b>：结算页的地址/支付表单是失误重灾区——实时校验、默认地址、错误就地标注，每一条都在砍「失误」的供给；把「取消订阅」藏在三层菜单不是防误触，是 16.5 说的暗黑模式。</div>
+<div class="ex"><span class="lb">例4</span>独立站后台常被运营「误把广告预算填成预算的两倍」。用人因学给出三条防呆改法，并各标注针对 slip 还是 mistake。<details class="sol"><summary>解</summary>① 输入超阈值（如高于昨日 3 倍）时弹确认并回显金额大写——针对 <b>slip</b>（执行错，确认打断惯性）；② 把「日预算/总预算」改为互斥的单选卡片而非两个并排输入框——针对 <b>slip</b>（消除相似控件的习惯冲突）；③ 输入框旁常驻一句「该预算约消耗 X 天库存」——针对 <b>mistake</b>（补信息，纠正对预算量级的误解）。原则：<b>先防呆，再培训</b>。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>差错两分：失误（执行）与错误（意图），解法不同。</li><li>批量出现的用户错误 = 设计缺陷。</li><li>四原则：可视、反馈、映射、容错。</li></ul></div>
+</section>
+
+<section id="c17s5">
+<h3>17.5　法证心理学：人证为什么不可靠</h3>
+<div class="def"><span class="lb">定义</span><b>法证心理学</b>把记忆与知觉科学带进司法。核心发现：<b>目击证词</b>虽在法庭上最有说服力，却是错案的头号来源——DNA 平反案件中约七成涉及目击者指认错误。机制是<b>误导信息效应（misinformation effect）</b>（洛夫特斯）：事后信息会改写记忆本身——问法从「两辆车<b>撞毁</b>在一起」换成「<b>碰上</b>在一起」，一周后的速度估计与碎玻璃「记忆」显著不同。记忆是重建：每次回忆都是一次可能被污染的重新写入（第7章）。</div>
+<div class="thm"><span class="lb">原理</span><b>高自信 ≠ 高准确</b>：自信可以被事后信息喂养，与记忆质量相关性弱。降低污染的程序设计：指认用成排照片、交接时告知「凶手可能不在其中」、目击后立即独立记录、审讯避免诱导性提问。<b>迁移到商业</b>：内部复盘「事故经过」时，把当事人分开各自先写版本再合议——否则第一个发言的人就是所有人的「事后信息」（14 章的多元无知在会议室的变身）。</div>
+<div class="ex"><span class="lb">例5</span>客服团队复盘一起「客户说商品损坏」的纠纷，主管先说了「他上周就投诉过，估计又是讹我们」。这个开场对团队的风险是什么？怎么改流程？<details class="sol"><summary>解</summary>风险：<b>误导信息效应</b>——主管的定性成为团队共同记忆的一部分，后续每个人「回忆」出的细节都会向「客户讹诈」对齐，且全组自信满满（自信被互相喂养）。改法：<b>先分后合</b>——涉事者各自独立书面记录→汇总差异点→再讨论；主管定性放最后（程序上把「权威先开口」关掉，14.3 的教训）。</details></div>
+<div class="sum"><span class="lb">要点</span><ul><li>目击证词是重建产物：事后信息会改写记忆。</li><li>高自信≠高准确；程序设计（独立记录、防诱导）比相信记忆更可靠。</li></ul></div>
+</section>
+
+<section id="c17s6">
+<h3>17.6　网络与 AI 心理学：屏幕为什么这么黏</h3>
+<div class="def"><span class="lb">定义</span>产品黏性三板斧，全部踩在第 6 章的机制上：①<b>可变比率强化</b>（第 6 章：不确定的奖励最抗消退）——下拉刷新就是一台老虎机；②<b>无限下滑 + 自动播放</b>——移除「停下来做决定」的自然提示点（停顿点缺失，吃完一盘没有了「吃完一盘」的信号）；③<b>社会指标</b>（红点、赞、已读）——把社会认可变成可计数的即时强化（14 章需求 + 16.1 触发器）。<b>wanting ≠ liking</b>（Berridge）：多巴胺驱动的是「想要」不是「喜欢」——刷两小时后的空虚感正是「一直想要、很少喜欢」的体验。相关现象：<b>FOMO</b>（错失恐惧——稀缺+社会证明的混合体）、算法过滤气泡（只喂你信的，逐步极化，14 章群体极化的算法加速版）。</div>
+<div class="thm"><span class="lb">原理</span><b>对抗设计也要用设计，不能靠意志力</b>：既然黏性是环境工程出来的，脱黏也要工程化——增加摩擦（手机灰度、卸载重装成本）、制造停顿点（限时、关自动播放）、替换奖励（把刷视频的时段换成同样即时但自己选的奖励）。<b>做产品的人反过来用同一套规则</b>：让你的 App 少而准、提醒可预期（可预期的提醒不训练多巴胺成瘾路径）、给用户「完成感」而不是「无限流」。</div>
+<div class="ex"><span class="lb">例6</span>两款学习 App：A 每学完一节弹出「再学一节？下一节更精彩」；B 学完一节即显示进度条 100% 并要求明天再来。哪个更容易过度使用？哪个更利于长期学习？各用本章机制解释。<details class="sol"><summary>解</summary>过度使用：<b>A</b>——「下一节更精彩」是可变奖励 + 移除停顿点（无完成感），驱动 wanting 循环。长期学习：<b>B</b>——完成感 + 停顿点 + 间隔重复（明天再来=强制间隔，17.1），把强化节奏对齐记忆规律。商业上 B 型用户生命周期更长（倦怠与愧疚更少）——<b>上头的设计未必留存好，这是 16.5 伦理线的机制版</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span><ul><li>学习四件套：检索、间隔、交错、成长思维；流畅感是错觉。</li><li>享乐适应双面镜：买家要新变化，运营要阶梯目标。</li><li>应激先看评估（威胁 vs 挑战）；倦怠三征要认得。</li><li>批量用户错误=设计缺陷：防呆 &gt; 培训。</li><li>记忆可被事后信息改写：先分后合，权威最后开口。</li><li>黏性=可变强化+无停顿点；脱黏也要工程化。</li></ul></div>
+</section>
+
+<h2 class="chapter" id="appE">附录E　经典争议案例集<small>10 个你必须知道的故事——以及每个故事的「证据可信度评析」</small></h2>
+<p>这个附录的读法与其他部分不同：每个案例都按「背景 → 结论 → 争议 → 方法论教训」展开。目的不是推翻经典，而是教你用第 1 章的科学态度对待<b>所有</b>心理学结论——包括那些写进教科书的。这也是本书与大多数科普的分界线。</p>
+<section id="appE1">
+<h3>E.1　H.M.：切掉海马体之后，人还剩什么</h3>
+<div class="def"><span class="lb">案例</span>1953 年，癫痫患者 H.M. 被切除双侧海马及周围组织，癫痫好转，但从此<b>无法形成新的长期陈述性记忆</b>——他余生（82 岁）活在约 30 秒的记忆跨度里，每日读报都如初见。但他练习镜像描画任务时，成绩一天天变好，自己却「毫无印象」——<b>程序性记忆与陈述性记忆是两套系统</b>的证据。</div>
+<div class="thm"><span class="lb">可信度评析</span>★★★★★ 单被试研究的天花板：解剖学定位明确（切了什么很清楚）、效应巨大、跨数十年重复观察，并推动了整条记忆通路研究线。<b>教训</b>：单个案例也能立起科学丰碑——前提是效应够大、机制够清晰；同时它提醒我们「他学不会」与「他学不好」是两件事（测量要分型）。</div>
+</section>
+<section id="appE2">
+<h3>E.2　小艾伯特：被吓怕的一岁婴儿</h3>
+<div class="def"><span class="lb">案例</span>华生与雷纳（1920）让 11 个月大的小艾伯特与白鼠相处，之后每次白鼠出现即敲铁棒制造巨响；数次配对后，婴儿见到白鼠（乃至兔子、皮毛大衣）就恐惧——<b>情绪可以条件化</b>，恐惧可迁移（刺激泛化）。</div>
+<div class="thm"><span class="lb">可信度评析</span>★★☆☆☆ 结论方向后来被大量动物与人类实验重复（条件恐惧成立），但本实验自身问题严重：单被试、无对照、未做消退（实验结束后孩子被抱走，恐惧可能伴其一生）、伦理完全不可接受（今天有伦理委员会，此设计过不了审）。<b>教训</b>：方向正确 ≠ 实验合格；引用时说「条件恐惧有大量证据」，别把功劳单记给一个违规实验。</div>
+</section>
+<section id="appE3">
+<h3>E.3　米尔格拉姆服从实验：65% 的「电到最底」</h3>
+<div class="def"><span class="lb">案例</span>见 14.3：普通人在白大褂权威指令下，65% 把电压按到最高档。半个世纪以来是最著名的心理学画面之一。</div>
+<div class="thm"><span class="lb">可信度评析</span>★★★★☆ 服从的<b>方向</b>被多国多版本重复（含 2000 年代波兰与美国的再复制，服从率相近或更高），核心结论稳。但解读有争议：奥恩指出被试可能识破骗局并「配合演出」（需求特征）；后来的档案分析显示实验者曾对拒服从者施压。教训：<b>现象真实，数字不神圣</b>——「65%」是特定情境的产物，别当人类常数背。</div>
+</section>
+<section id="appE4">
+<h3>E.4　斯坦福监狱实验：争议最大的心理学明星</h3>
+<div class="def"><span class="lb">案例</span>津巴多（1971）招募大学生随机分「狱警/囚犯」，原定两周，第 6 天因局面失控终止——「好人被坏情境变坏」的叙事风靡五十年，14.3 也引用过其精神。</div>
+<div class="thm"><span class="lb">可信度评析</span>★★☆☆☆ 近年的档案与复现研究提出三大质疑：①实验者多次<b>主动指导</b>「狱警」更严厉（需求特征）；②被试并非随机（应广告而来者本就更服从/更具表演性）；③ BBC 复现版（有尊严的条件 + 真实授权）并未出现同样堕落。<b>教训</b>：实验者既是导演又是裁判时，结论要打折；一个故事太顺、太戏剧化时，先查脚本。这也正是本书把「情境的力量」建立在 Asch/Milgram 的重复证据上，而非本实验之上的原因。</div>
+</section>
+<section id="appE5">
+<h3>E.5　洛夫特斯：往人脑子里「装」一段假回忆</h3>
+<div class="def"><span class="lb">案例</span>洛夫特斯系列实验：「在商场走失」的假情节由家人转述后被约 25% 的成年人「回忆」出细节；「车速词」实验改变碰撞记忆（17.5 的机制源头）。证明<b>记忆可被事后信息整体植入</b>，不止细节修补。</div>
+<div class="thm"><span class="lb">可信度评析</span>★★★★☆ 多代际、多范式重复（含临床与真实案例佐证），效应稳健；争议点在<b>外推边界</b>——实验室能植入的是温和假记忆，能否植入创伤级记忆仍是激烈战场。<b>教训</b>：这是把「记忆=重建」从比喻变成工程学的案例；它的司法落地（指认程序、访谈规范）是基础研究改变现实流程的样板。</div>
+</section>
+
+<section id="appE6">
+<h3>E.6　凯蒂案与旁观者研究：一个被讲坏的好故事</h3>
+<div class="def"><span class="lb">案例</span>1964 年纽约报道「38 位邻居目睹凯蒂·吉诺维斯被杀却无人报警」，直接催生了达利与拉坦内的旁观者效应研究（14.4）。实验室结论稳健：人越多、单人施助概率越低，责任扩散与多元无知机制被反复验证。</div>
+<div class="thm"><span class="lb">可信度评析</span>★★★★☆（机制）/ ★☆☆☆☆（原报道）。后续调查表明当年报道严重失实：目击者多只听到声音、实际有人报警呼救——「38 个冷血看客」是报社塑造的叙事。<b>教训</b>：机制实验与民间传说要分开引用；「报道引发科学假设」是科学的好故事，「报道本身就是证据」是坏逻辑。</div>
+</section>
+<section id="appE7">
+<h3>E.7　1 美元与 20 美元：失调实验的复制长跑</h3>
+<div class="def"><span class="lb">案例</span>见 14.2：报酬 1 美元的学生事后把无聊任务说成有趣。这一「改态度来自洽」的效应成为失调理论的招牌。</div>
+<div class="thm"><span class="lb">可信度评析</span>★★★★☆ 效应在多国被重复（日本、韩国版本还揭示了文化差异：失调强度受「是谁的责任」影响），核心机制站得住。争议在<b>边界条件</b>：自由选择感是前提（被强迫不失调，14.2 已述）。<b>教训</b>：好理论的标志不是「处处成立」，而是「知道自己何时成立」。</div>
+</section>
+<section id="appE8">
+<h3>E.8　波波玩偶：暴力是学会的吗</h3>
+<div class="def"><span class="lb">案例</span>班杜拉（1961）：观察到成人殴打充气娃娃的孩子，独处时模仿出同样的攻击行为（还自创花式打法）——观察学习的标志性证据。</div>
+<div class="thm"><span class="lb">可信度评析</span>★★★☆☆ 模仿效应本身稳（大量重复），但「媒体暴力导致现实暴力」的强推论长期有争议：效应量在真实世界偏小、被调节变量多（人格、家庭）、实验室的「攻击」只是打气球。<b>教训</b>：从「实验室能诱发模仿」到「现实世界因果」隔着一整个外推链条——每一段都要单独出示证据。</div>
+</section>
+<section id="appE9">
+<h3>E.9　莫扎特效应：一个营销泡沫的解剖</h3>
+<div class="def"><span class="lb">案例</span>1993 年一个小样本实验（36 名学生，听莫扎特后空间任务暂微升）被媒体放大成「听古典乐让孩子变聪明」，催生州立法案与千亿早教市场。后续元分析：效果微小、短暂、与「偏好带来的唤醒」有关——换成喜欢的任何音乐都有类似效果。</div>
+<div class="thm"><span class="lb">可信度评析</span>★☆☆☆☆（作为「聪明药」）。它是一条完整的泡沫流水线教材：小样本 → 媒体简化 → 商业变现 → 政策背书 → 元分析挤泡。<b>教训</b>：看到「一个实验支持一个产业」时，先问三句——样本多大？复制了吗？效应量几个点？这与 16 章买家的小样本警觉是同一条纪律。</div>
+</section>
+<section id="appE10">
+<h3>E.10　权力姿势：一篇撤稿教会所有人的事</h3>
+<div class="def"><span class="lb">案例</span>2010 年研究称「摆扩展性姿势 2 分钟即可改变激素并提升冒险意愿」，一度是 TED 最火演讲之一。2015 年起多个大样本复制失败，2016 年主要作者之一卡尼主动发文声明不再相信该效应，期刊亦有撤稿动作。</div>
+<div class="thm"><span class="lb">可信度评析</span>☆☆☆☆☆（作为激素/风险效应）；姿势带来的<b>主观感受</b>变化可能存在，但「两分钟改激素」站不住。这个案例的特别之处：<b>作者主动认错</b>——科学自我纠错的正面教材。<b>教训</b>：警惕「机制讲得通 + 演讲精彩」的组合，那是说服的外周路径（14.2）在科学传播里营业。对任何心理学结论，最终都要回到三件套：<b>样本量、复制情况、效应量</b>。</div>
+</section>
+
+<!--CH13-ANCHOR-->
+<h2 class="chapter" id="appendix">附录　学习资源、灵感网站与书单<small>把这门课的「见-疑-证」习惯延伸到课堂之外</small></h2>
+<h3>A.1　学习资源：官方课程与视频频道</h3>
+<table class="t-txt">
+<tr><th>类别</th><th>推荐</th><th>怎么用</th></tr>
+<tr><td rowspan="4">视频课程（YouTube）</td><td>Crash Course Psychology（Hank Green）</td><td>40集速览全学科，与本书第1–15章框架几乎对应，适合入门串联</td></tr>
+<tr><td>Yale: Introduction to Psychology（Coursera，Paul Bloom）</td><td>官方系统课，深度与严谨度最佳（对应第1–3、9章）</td></tr>
+<tr><td>Stanford: Sapolsky《Human Behavioral Biology》</td><td>生理基础与「别犯范畴错误」系列（对应第2章进阶）</td></tr>
+<tr><td>The Psych Show / Psych2Go</td><td>短平快的应用向内容，适合碎片时间（注意甄别过度简化）</td></tr>
+<tr><td rowspan="3">官方与公开课</td><td>APA（美国心理学会）官网</td><td>分支地图（第17章）的权威出处，含职业路径介绍</td></tr>
+<tr><td>Khan Academy: Psychology</td><td>免费系统课，配练习题，适合自查基础概念</td></tr>
+<tr><td>中国大学MOOC：普通心理学（北师大等）</td><td>中文系统课，配合本书第1–15章顺序学习</td></tr>
+</table>
+<h3>A.2　知识灵感与思路来源网站</h3>
+<table class="t-txt">
+<tr><th>网站</th><th>内容</th><th>怎么用</th></tr>
+<tr><td>Psychology Today</td><td>科普文章与「专家博客」混合</td><td>找应用话题灵感；注意看作者资质（第15章的「机制讲得通」陷阱）</td></tr>
+<tr><td>BPS Research Digest（英国心理学会）</td><td>新研究通俗解读</td><td>每周一篇，学习「研究→结论」如何被正确转述</td></tr>
+<tr><td>PsyBlog</td><td>经典与社会心理学研究解读</td><td>按主题检索效应（如启动、失调），配本书练习讲给别人听</td></tr>
+<tr><td>The Decision Lab / Behavioral Scientist</td><td>行为科学与应用案例</td><td>把第6、8、14章的知识接到商业与政策场景（对应第16章）</td></tr>
+<tr><td> Knowable Magazine / Nautilus</td><td>跨学科科学特稿</td><td>找「心理学×经济学×神经科学」的交叉选题</td></tr>
+<tr><td>Reddit: r/askscience、r/psychology</td><td>问答与讨论</td><td>只看带引用来源的回答；练习识别外行流传的「迷因心理学」</td></tr>
+<tr><td>Google Scholar / Semantic Scholar</td><td>论文检索</td><td>验证任何「心理学结论」的终极一步：查样本量、复制情况、效应量</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒</span>灵感网站的共同陷阱是<b>「科普转述的失真」</b>：一篇文章往往把「相关」写成「因果」、把单个小样本研究写成「科学家发现」。本书第4章（研究方法）+ 第15章（如何界定障碍）就是你的防伪过滤器——任何让你「哇」的结论，先过三件套：样本量、复制情况、效应量。</div>
+<h3>A.3　推荐书单（分类阅读地图）</h3>
+<div class="tip"><span class="lb">提醒</span>读法：先读★标的基础书建立框架，再按兴趣分支深入；每读完一本，就挑书里一个效应做第17章式的「讲给朋友听」练习。科普书读到的每个结论，记得过一遍三件套：样本量、复制情况、效应量。</div>
+<h4>① 入门与通识框架</h4>
+<table class="t-txt">
+<tr><th>书名（作者）</th><th>对应章节</th><th>一句话推荐</th></tr>
+<tr><td>★《心理学与生活》Gerrig & Zimbardo</td><td>全课程</td><td>本课程的主干参考书，教材级通识框架</td></tr>
+<tr><td>★《津巴多普通心理学》Zimbardo</td><td>第1–15章</td><td>中文译本友好的系统教材，二选一即可</td></tr>
+<tr><td>《对伪心理学说不》Keith Stanovich</td><td>第4章</td><td>批判性思维第一课，识别媒体上的「假心理学」</td></tr>
+<tr><td>《这才是心理学》同上主题中文版</td><td>第4章</td><td>上一本的中文书名版本，任选其一</td></tr>
+</table>
+<h4>② 认知·记忆·决策</h4>
+<table class="t-txt">
+<tr><th>书名（作者）</th><th>对应章节</th><th>一句话推荐</th></tr>
+<tr><td>★《思考，快与慢》Daniel Kahneman</td><td>第8章</td><td>双系统与判断偏差的诺奖级综述（注意：部分启动效应后续复制存疑，正好练批判）</td></tr>
+<tr><td>《记忆》/《误记》主题科普</td><td>第7章</td><td>记忆的可重构性——目击证词为何不可靠</td></tr>
+<tr><td>《明智行动的艺术》Dobelli</td><td>第8.3节</td><td>认知偏差的碎片化短篇合集，通勤读物</td></tr>
+<tr><td>《心流》Csikszentmihalyi</td><td>第5、12章</td><td>意识与专注的积极心理学经典</td></tr>
+</table>
+<h4>③ 发展·社会·人格</h4>
+<table class="t-txt">
+<tr><th>书名（作者）</th><th>对应章节</th><th>一句话推荐</th></tr>
+<tr><td>《社会性动物》Elliot Aronson</td><td>第14章</td><td>社会心理学的最佳单卷本，从众、失调、说服全覆盖</td></tr>
+<tr><td>《影响力》Cialdini</td><td>第14、16章</td><td>六大说服原理，消费心理与营销的直接前置</td></tr>
+<tr><td>《人格心理学》经典教材（如《人格理论》Burger）</td><td>第10章</td><td>把各流派理论对照读，理解「模型是工具不是真理」</td></tr>
+<tr><td>《依恋》/《童年与社会》Erikson</td><td>第13章</td><td>发展理论的一手脉络，选读</td></tr>
+</table>
+<h4>④ 生理·情绪·临床</h4>
+<table class="t-txt">
+<tr><th>书名（作者）</th><th>对应章节</th><th>一句话推荐</th></tr>
+<tr><td>《行为》Sapolsky</td><td>第2章</td><td>从神经元到社会的大部头巨著，进阶必读</td></tr>
+<tr><td>《情绪》Lisa Feldman Barrett</td><td>第11章</td><td>颠覆「基本情绪」假说的新科学，注意与本书11.3的分歧点</td></tr>
+<tr><td>《像疯子一样奔跑》/《正午之魔》</td><td>第15章</td><td>心理障碍的第一人称叙述，理解「诊断标签之外的人」</td></tr>
+<tr><td>《改变：问题形成和解决的原则》Watzlawick</td><td>第15章</td><td>心理治疗思路的经典，务实视角</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span>书单优先级：①全读 → ②《思考，快与慢》+《社会性动物》两本打底 → ③④按第17章选定的分支方向各选一本。科普书与教材交替读：教材给骨架，科普给血肉，批判性思维（Stanovich那本）全程护航。</div>
+<div class="foot">心理学 完整教程 · 与《经济学教程》《统计学教程》《概率论与统计》同一套自学体系<br>学完的毕业考：向朋友完整讲清一个心理学效应（如「启动效应」「认知失调」）——直觉例子 + 经典实验 + 生活中的应用与防坑。</div>
+</main>
+</div>
+<button id="top">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起（默认收起）
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+// 自测模式：一键展开/收起全部解答
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

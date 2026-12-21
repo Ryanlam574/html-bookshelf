@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿波罗广告策略概括 · 学习报告</title>
+<style>
+  :root{
+    --ink:#232a33; --muted:#6b7688; --line:#e6e9f0; --bg:#f4f6fa; --card:#fff;
+    --accent:#6d28d9; --accent2:#8b5cf6; --soft:#f5f3ff; --deep:#4c1d95;
+    --warn:#d97706; --warn-bg:#fffbeb; --green:#059669; --green-bg:#ecfdf5;
+    --shadow:0 1px 3px rgba(30,20,60,.06),0 8px 24px rgba(30,20,60,.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.9;font-size:16px;}
+  .layout{display:flex;max-width:1240px;margin:0 auto;gap:26px;padding:28px 22px 80px;}
+  /* ===== 侧边目录 ===== */
+  nav#toc{position:sticky;top:22px;align-self:flex-start;width:236px;flex-shrink:0;
+    max-height:calc(100vh - 44px);overflow-y:auto;font-size:13.5px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 14px;
+    box-shadow:var(--shadow);}
+  nav#toc h3{margin:0 0 10px;font-size:13px;color:var(--muted);letter-spacing:2px;}
+  nav#toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:8px;
+    transition:background .15s,color .15s;}
+  nav#toc a:hover{background:var(--soft);color:var(--accent);}
+  nav#toc a.active{background:var(--soft);color:var(--accent);font-weight:600;}
+  /* ===== 主区 ===== */
+  main{flex:1;min-width:0;}
+  header.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#3b0764,#6d28d9 55%,#8b5cf6);
+    color:#fff;border-radius:18px;padding:40px 44px;margin-bottom:24px;box-shadow:var(--shadow);}
+  header.hero::after{content:"PPC";position:absolute;right:-10px;bottom:-38px;font-size:120px;font-weight:800;
+    opacity:.08;letter-spacing:6px;}
+  header.hero h1{margin:0 0 12px;font-size:30px;letter-spacing:1px;}
+  header.hero .sub{margin:4px 0;font-size:14.5px;opacity:.92;}
+  header.hero .chips{margin-top:14px;}
+  .chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:2px 14px;font-size:13px;margin:4px 6px 0 0;}
+  /* ===== 卡片章节 ===== */
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:30px 34px;margin-bottom:22px;box-shadow:var(--shadow);}
+  h2{font-size:21px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);
+    color:var(--deep);display:flex;align-items:center;gap:10px;}
+  h2 .no{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:10px;
+    font-size:15px;flex-shrink:0;}
+  h3{font-size:16px;margin:24px 0 10px;color:var(--deep);
+    padding:8px 14px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;border-radius:10px;overflow:hidden;}
+  th{background:var(--soft);color:var(--deep);text-align:left;font-weight:600;}
+  th,td{border:1px solid var(--line);padding:9px 13px;vertical-align:top;}
+  tr:nth-child(even) td{background:#fafaff;}
+  .note{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:13px 17px;margin:12px 0;}
+  .warn{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:0 12px 12px 0;
+    padding:11px 17px;margin:12px 0;font-size:14.5px;}
+  .warn::before{content:"要点";display:inline-block;font-size:12px;color:#fff;background:var(--warn);
+    border-radius:4px;padding:1px 9px;margin-right:8px;vertical-align:middle;}
+  .case{background:var(--green-bg);border-left:4px solid var(--green);border-radius:0 12px 12px 0;
+    padding:11px 17px;margin:12px 0;font-size:14.5px;}
+  .case::before{content:"操作";display:inline-block;font-size:12px;color:#fff;background:var(--green);
+    border-radius:4px;padding:1px 9px;margin-right:8px;vertical-align:middle;}
+  .step{display:flex;gap:12px;margin:10px 0;align-items:flex-start;}
+  .step .n{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
+    min-width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent);
+    font-weight:700;font-size:13px;margin-top:3px;}
+  code{background:#eef2f7;border-radius:4px;padding:1px 6px;font-size:13.5px;}
+  .kv{display:inline-block;background:#eef2f7;color:#475569;border-radius:4px;padding:0 8px;font-size:13px;}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px;line-height:2;}
+  @media (max-width:960px){nav#toc{display:none;}.layout{padding:16px 12px 60px;}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav id="toc">
+  <h3>目 录</h3>
+  <a href="#s1">一 · PPC 定义与竞价系统</a>
+  <a href="#s2">二 · 广告架构与转移方案</a>
+  <a href="#s3">三 · 新品推广 Top30 法则</a>
+  <a href="#s4">四 · 提升产品利润率</a>
+  <a href="#s5">五 · 流量架构再造</a>
+  <a href="#s6">六 · 重组升级决定流量</a>
+  <a href="#s8">七 · 淡季如何布局广告</a>
+  <a href="#s7">八 · 补充：SKAG 算例 · RES-PER 实战 · 生命周期</a>
+  <a href="#s9">九 · 牛不啦总结</a>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>阿波罗广告策略概括 · 学习报告</h1>
+  <p class="sub">来源：《阿波罗广告策略2-概括.pdf》（阿波罗 XMind 思维导图，单页）· 整理日期 2026-12-01</p>
+  <div class="chips">
+    <span class="chip">PPC 定义与竞价系统</span>
+    <span class="chip">广告架构与转移方案</span>
+    <span class="chip">新品 Top30 法则</span>
+    <span class="chip">利润率优化</span>
+    <span class="chip">流量架构再造</span>
+    <span class="chip">重组升级</span>
+  </div>
+</header>
+
+<section id="s1">
+  <h2><span class="no">01</span>PPC 定义、竞价系统与广告排名</h2>
+  <h3>1. 什么是 PPC</h3>
+  <p><strong>Pay Per Click（点击付费）</strong>——只有当用户点击你的广告时才会向你收费的方式。</p>
+  <h3>2. PPC 竞价系统如何运作</h3>
+  <table>
+    <tr><th>环节</th><th>内容</th></tr>
+    <tr><td>竞价本质</td><td>竞价是一种销售商品的机会：在亚马逊，投放的是选特定的关键词的卖家面临展示产品的机会</td></tr>
+    <tr><td>渐进动作</td><td>卖家希望用户点击广告，但很多次点击不产生购买——需要多次博弈与测试</td></tr>
+    <tr><td>最终需要竞价的三件事</td><td>关键词研究 → Listing 优化 → 广告结构维护</td></tr>
+  </table>
+  <h3>3. 广告排名的三大维度</h3>
+  <ul>
+    <li><strong>产品筛选页</strong>：关键词相关性的变化直接影响展示</li>
+    <li><strong>搜索结果页</strong>：标题、支持的资金（预算）、影响广告展示位</li>
+    <li><strong>过滤页面 / 关键词竞价</strong>：不同竞价水平对应不同层级流量</li>
+  </ul>
+  <div class="warn">竞价系统的三角关系：关键词研究、Listing 优化、广告结构维护——三者缺一，竞价再高也是漏水的桶。</div>
+</section>
+
+<section id="s2">
+  <h2><span class="no">02</span>广告架构与搜索流量的转移方案</h2>
+  <h3>1. 广告架构的构成</h3>
+  <ul>
+    <li><strong>基础通用的广告架构</strong>：获取（如果使用广告触达顾客的路径）+ 广告架构有效的卡位（投资多久、怎么设）</li>
+    <li><strong>广告架构团队的构成</strong>：收集 → 分析 → 调整 → 再利用/扩张（数据闭环）</li>
+    <li><strong>宏观架构（流量层级）</strong>：搜索词收集/扩展、广告位报告、广告推出挖掘、竞争对手投放框架</li>
+    <li><strong>微观架构（投放流程）</strong>：数据展现的结构——<strong>标品与非标品</strong>分开设计</li>
+  </ul>
+  <h3>2. 搜索流量的转移三方案</h3>
+  <table>
+    <tr><th>方案</th><th>路径</th><th>特点</th></tr>
+    <tr><td>方案 1</td><td>自动广告出单 → 直接打手动精准</td><td>一路过滤、测试成本低，但漏斗陡</td></tr>
+    <tr><td>方案 2</td><td>自动广告出单后投放手动精准，再用<strong>手动广泛</strong>承接</td><td>能够匹配更多的客户搜索词，流量面更宽</td></tr>
+    <tr><td>方案 3</td><td>自建产品语料自动广泛 → 一部分自动/部分精准</td><td>适合词量大的类目，需要持续筛词</td></tr>
+  </table>
+  <h3>3. 经典的四阶段广告架构（RES → PER）</h3>
+  <ul>
+    <li><strong>RES 阶段</strong>：Broad（广泛）——不能通过单重子买况时，先测试词的表现，把出单词筛出来</li>
+    <li><strong>PER 阶段</strong>：Exact——有了数据后做数据调控，相对小周慢檢查、稳步增长</li>
+    <li>经典架构的本质：<strong>先广泛筛词 → 再精准收割</strong>的循环结构，与捡漏笔记中"广泛挖词、精准卡位"完全同源</li>
+  </ul>
+  <h3>4. 什么时候可以不搭复杂架构</h3>
+  <p>原图结论：一般产品基数低、CPC 低的类目，可以不用搭建复杂的广告架构（比如只打一个 5 个词的精准活动）——<strong>架构复杂度要与产品基数和 CPC 水平匹配</strong>，多维度化产品的高流量词和转化率更高，才值得多维架构和更复杂的预算分配。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="no">03</span>新品推广的唯一准则：Top30 法则</h2>
+  <p>新品只有一条准则要记住——<strong>Top30</strong>（锁定小类 Top30 以内的目标位）。推广前的量化步骤：</p>
+  <div class="step"><span class="n">1</span><div>计算前30名大概所需要的单量</div></div>
+  <div class="step"><span class="n">2</span><div>计算目前的转化率</div></div>
+  <div class="step"><span class="n">3</span><div>估算广告占比</div></div>
+  <div class="step"><span class="n">4</span><div>倒推需要的点击量</div></div>
+  <div class="step"><span class="n">5</span><div>增加点击量和单量</div></div>
+  <div class="step"><span class="n">6</span><div>预算出单和快速拓词</div></div>
+  <div class="step"><span class="n">7</span><div>爆单</div></div>
+  <h3>背景与操作（假设只开了一个广泛匹配）</h3>
+  <div class="case">
+    <br>
+    ① 保住原来 3 个表现好的词的广泛组，把表现较差的预算收回来，保证新产品有 6 个正常出单的产品词；<br>
+    ② 开 SKAG，倒开始竞价控制在 20%；<br>
+    ③ 找一批主要对标 ASIN（排名更好的），用 <strong>SP-ASIN</strong> 抢位投放，投给 rating/review 有优势的；<br>
+    ④ 投 <strong>SD view remarketing（VCPM）</strong>；<br>
+    ⑤ 投 <strong>SBV</strong>；<br>
+    ⑥ 每周看客户搜索词报告观察数据，把跟销量强的词单独拉出来，缩语给广泛匹配活动继续拓词。
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="no">04</span>提升产品利润率（Case：ACOS 50% → 下降）</h2>
+  <p><strong>背景</strong>：ACOS 50%、转化率 40%、客单价 $2.5，想提升排名。</p>
+  <div class="case">
+    <br>
+    ① 开启 <strong>Bid down（仅降低）</strong>：把 ACOS 控制住再谈其他；<br>
+    ② 对表现最好的关键词进行监控，复开 1 个 <strong>SKAG</strong> 单独管理；<br>
+    ③ 分析商品定位报告（Placement Report），把出单多的未覆盖词用 SKAG 的广泛匹配补投；<br>
+    ④ 从客户搜索词报告把出单多的 ASIN 拿来投 <strong>SBV</strong>（提高 CPC 的竞价），抢占优质流量。
+  </div>
+  <div class="warn">利润率优化的顺序：先 Bid down 控住 ACOS → 再把出单词分离出来单独管理 → 最后才考虑加投 SBV/SD 等高价流量。</div>
+</section>
+
+<section id="s5">
+  <h2><span class="no">05</span>流量架构再造（应对流量下滑）</h2>
+  <p><strong>现象</strong>：许多大词流量下降带来 CPC 的上涨，且花费 CVR 下降，预算被消耗在不争气的位置——需要测试流量方案。</p>
+  <h3>三类问题诊断</h3>
+  <table>
+    <tr><th>问题</th><th>表现</th><th>对策方向</th></tr>
+    <tr><td>ACOS 问题</td><td>ACOS 越来越高，转化没跟上</td><td>高竞价组转"仅降低"；寻找未被覆盖的精准流量</td></tr>
+    <tr><td>出单问题</td><td>一旦停投就断单，依赖度高</td><td>把出单词分离（SKAG），建独立流量入口</td></tr>
+    <tr><td>成果问题</td><td>ASIN targeting / remarketing 覆盖不足</td><td>补 SP-ASIN、SD（view / purchase remarketing）</td></tr>
+  </table>
+  <p><strong>低垂果实（Low Hanging Fruit）</strong>：凡是客户人群的细分渠道，先捡容易的流量——原图建议这部分<strong>开 3–5 个活动</strong>去测试，不要把所有预算压在一个架构上。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="no">06</span>重组升级决定流量（老品激活）</h2>
+  <table>
+    <tr><th>要素</th><th>内容</th></tr>
+    <tr><td>重组前景</td><td>一次一次地循环（重组不是一次性动作）</td></tr>
+    <tr><td>广告目的</td><td>新货拓开、提升销量</td></tr>
+    <tr><td>广告策略</td><td>利用重组思维换新流量进场，随后再填补以前的流量</td></tr>
+  </table>
+  <div class="case"><strong>方法 1</strong>：找出原来表现好出单的广告活动（时间是30天），将它竞价拉高50%并且拉高预算进行观察，如果广告没有曝光点击，那么老的广告要二次激活就比较难，此时要及时转成推新品的思路。</div>
+  <div class="case"><strong>方法 2</strong>：根据过去30天的广告数据+搜索词报告，找出断货前经常出单的关键词，采用精准投放+SKAG<strong>（竞价上要使用一个比较高的竞价）</strong>，先测试3-5个精准词，视表现情况分配预算，慢慢把更多的词用单组单活动的方法把广告推上去，如果预算充足的话可以再开一个溢价35-50%的自动广告来继续拓词。</div>
+  <strong>推不动的老品如何打开流量？</strong>（先把量冲上去）：<br>
+  ① 保留原本三个好的广泛组，把表现较好的加预算，同时提前做否词，把产品材质属性不相关的词否掉。<br>
+  ② 在已经出单的广泛组中选择2个出单最多的客户搜索词，开两个SKAG，竞价给到建议竞价高20%。<br>
+  ③ 找一批同赛道的ASIN，SP和SD一起投放，按照rating和review不如你的先投，找10-20个，放在一个广告活动里面，按照建议竞价出价，SD选择VCPM。<br>
+  ④ SB中的客户搜索词进行再投放。<br>
+  ⑤ 属性错误的词可以都放在一起，叫错词广告打广泛匹配。
+</section>
+<section id="s8">
+  <h2><span class="no">07</span>淡季广告如何布局</h2>
+  <div class="case">
+    <strong>淡季广告现象：</strong>
+    淡季大词流量下降可能带来CPC的走高，以及CVR的下降。
+    旺季能够出单的广告，现在可能不出单。如果广告投放没有铺开，
+    仍然过度依赖原来的大词，将会对广告投入和产出产生严重影响。
+  </div>
+  <h3>高ACoS问题</h3>
+  <table>
+    <tr>
+      <th>广告表现</th>
+      <th>解决思路及方法</th>
+    </tr>
+    <tr>
+      <td>旺季出单，但是现在出单少</td>
+      <td>
+        重新分配广告预算，降低烧不完预算的广告活动的预算，
+        将剩余预算用于新的广告投放。
+      </td>
+    </tr>
+    <tr>
+      <td>旺季出单的投放，现在不出单</td>
+      <td>
+        ① 首先查看这部分投放是否还有曝光和点击，如果没有，
+        可以将这部分投放单独拉出来，重新激活其流量。<br>
+        ② 其次计算广告转化率（CVR），观察广告投放表现。<br>
+        ③ 对于持续不出单的投放，适当降低Bid，
+        及时止损，砍掉无效广告花费。
+      </td>
+    </tr>
+  </table>
+  <h3>流量问题</h3>
+  <table>
+    <tr>
+      <th>投放策略</th>
+      <th>广告类型</th>
+      <th>具体操作</th>
+    </tr>
+    <tr>
+      <td>ASIN Targeting（商品定向）</td>
+      <td>SP、SD</td>
+      <td>
+        以自身产品为对标，找到Rating和Review表现比自身产品好
+        和不如自身产品的竞品ASIN，分别按照两类进行流量布局。
+        如果是多变体产品，也可以考虑投放自身ASIN。
+      </td>
+    </tr>
+    <tr>
+      <td>品牌词 + 出单词</td>
+      <td>关键词投放</td>
+      <td>
+        围绕品牌词以及历史出单词进行广告布局。
+      </td>
+    </tr>
+    <tr>
+      <td>SD Remarketing（再营销）</td>
+      <td>SD</td>
+      <td>
+        ① Views Remarketing（浏览再营销）。<br>
+        ② Purchases Remarketing（购买再营销）。
+      </td>
+    </tr>
+  </table>
+  <div class="case">
+    <strong>方法 1：ASIN Targeting</strong>：
+    通过SP和SD广告进行商品定向投放，以自身产品为对标，
+    根据竞品的Rating和Review表现进行分层，
+    分别布局优于自身产品和不如自身产品的竞品流量。
+    多变体产品也可以考虑进行自身ASIN投放。
+  </div>
+  <div class="case">
+    <strong>方法 2：品牌词 + 出单词</strong>：
+    围绕品牌词和历史出单关键词进行广告投放，
+    补充淡季的广告流量。
+  </div>
+  <div class="case">
+    <strong>方法 3：SD Remarketing</strong>：
+    通过浏览再营销（Views Remarketing）和购买再营销
+    （Purchases Remarketing）进行流量布局，
+    覆盖消费者从认知、思考到购买和复购的完整链路。
+  </div>
+  <strong>淡季广告布局的核心策略：</strong><br>
+  ① 淡季不需要进行大规模的拓词，但是需要持续补充流量。<br>
+  ② 每隔两到三周进行一次流量布局及补充。<br>
+  ③ 优先布局Low-Hanging Fruit流量
+  （相对容易获取和转化的流量）。<br>
+  ④ 覆盖消费者从认知（Awareness）、思考（Consideration）、
+  购买（Purchase）到复购（Repurchase）的完整营销链路。<br>
+  ⑤ 重新分配广告预算，减少无效广告花费，
+  将释放出来的预算用于新的有效流量布局。
+</section>
+<section id="s7">
+  <h2><span class="no">07</span>补充收集：SKAG 算例 · RES-PER 实战 · 生命周期打法</h2>
+  <h3>1. SKAG 预算节奏的完整算例（阿波罗原厂方法）</h3>
+  <p>阿波罗系投手（"从宇宙大爆炸到 PPC"）给出的可复用计算：</p>
+  <div class="formula">
+    假设：客单价 $30，大词竞价 $0.75，单产品线日预算 $100<br>
+    ① 转化率按 5% 估算 → 平均 20 个点击出一单<br>
+    ② 单 campaign 预算 ≥ 20 × $0.75 = <strong>$15</strong>；新品测试期给 <strong>$30</strong><br>
+    ③ 新品第一天可开 <strong>3 个 $30 的 campaign</strong>，按 Day 维度制定投放计划
+  </div>
+  <div class="case">跑 3 天后的迭代：kw1 ACOS 20% 出 2 单 / kw2 ACOS 80% 出 1 单 / kw3 ACOS 30% 出 2 单 → 把高 ACOS 的 kw2 预算挪给 kw1、kw3，再补 1–2 个新 SKAG——如此不断迭代，直到稳定出单。</div>
+
+  <h3>2. RES→PER 循环的家装类目实操案例</h3>
+  <p>RES（测试型广告）与 PER（表现型广告）的循环打法原文案例：</p>
+  <div class="case">
+    <br>
+    先开一个 RES 广告，投 3 个词：blanket（广泛）、Cover（广泛）、Bedding（精准）。<br>
+    结果：blanket 出 2 单（最高竞价 $1）、Cover 没出单、Bedding 出 2 单。<br>
+    动作：新开 PER 广告——把出单的 blanket 广泛投放整体转移到 PER，竞价调高去卡位；原 RES 里的竞价等出单后再降下来；Bedding 精准直接在 PER 里同步开精准投放。
+  </div>
+  <div class="note">💡 核心原理：<strong>用表现型广告更高竞价卡位守住测试型广告的出单词，卡位成功后降低测试型广告该词的预算</strong>，然后不断循环蚕食市场上的搜索词份额。架构进化四步：加拓流层（手动广泛）→ 加精准否定 → 加词组否定 → 测试型/表现型循环。</div>
+
+  <h3>3. 低客单价非标品实战案例（销量翻倍、小类排名 +300）</h3>
+  <p><strong>类目特点</strong>：大词对新品不友好、出单分散、广告活动生命力弱。<strong>产品问题</strong>：有效投放数量不够、广告类型单一流量入口窄。</p>
+  <div class="case">
+    <br>
+    <strong>第一波（SP 为主）</strong>：自动出单 + 转移手动投放 → 关键词（避开大词继续拓）→ ASIN 定投。<br>
+    <strong>第二波</strong>：开始投 SB/SD 的同时稳住 SP 节奏——关键词用 TOS 100% 溢价 + SKAG；同时布局流量壁垒（SP+SD"爱国者"组合）；出单词再投放借助阿波罗软件 data driven 功能。<br>
+    <strong>当前稳态</strong>：SP 关键词（RES-PER 转移频率 1–2 周）+ ASIN 定投 + 自动转移变差后逐渐关停；SB 用 SBV（关键词 & ASIN）+ Headline；SD 用 ASIN 定投 + 浏览再营销。RES–PER 不断转移后，稳定出单的活动达到 <strong>10+</strong>。
+  </div>
+  <div class="warn">非标品的特点：词经常跑着跑着就变差——所以 RES 的测试频率要保持（1–2 周/轮），出单词的再投放必须及时集中化。</div>
+
+  <h3>4. 广告花费结构的三段切法（降 ACOS 的架构视角）</h3>
+  <table>
+    <tr><th>花费类型</th><th>降本动作</th></tr>
+    <tr><td>高 ACOS 部分</td><td>CPC 降低 10%，减少花费</td></tr>
+    <tr><td>高点击不出单部分</td><td>CPC 降低 20% 或直接否词，砍掉无效花费</td></tr>
+    <tr><td>低点击不出单部分</td><td>通过架构层级处理——把这些长尾词集中到一个活动，用预算控制总消耗</td></tr>
+  </table>
+
+  <h3>5. SKAG 的好与坏（适用边界）</h3>
+  <ul>
+    <li><strong>好</strong>：适合大词快速积累流量；单词单组单活动能精准调控预算、竞价、广告位</li>
+    <li><strong>坏</strong>：长尾词不适用；词一多活动就多 → 预算难分配、测试成本高、广告位要综合调节</li>
+    <li><strong>配套原则</strong>：新品期用高建议竞价固定竞价抢曝光；稳定出单的老品用"仅降低"；日出 5 单以上的成熟活动才可尝试 Up&Down</li>
+    <li><strong>稳妥增量两抓手</strong>：①曝光份额较低且转化不错的出单投放 ②获客成本较低且转化不错的匹配策略——两者结合 1+1>2</li>
+  </ul>
+
+  <h3>6. 标品 90 天广告活动推进模型（社区总结）</h3>
+  <table>
+    <tr><th>节点</th><th>活动结构</th><th>考核重点</th></tr>
+    <tr><td>3 天</td><td>自动×2 + 精准×3</td><td>—</td></tr>
+    <tr><td>7 天</td><td>自动×2 + 精准×3</td><td>CTR（主图）</td></tr>
+    <tr><td>15 天</td><td>自动×2 + 精准×5</td><td>CTR</td></tr>
+    <tr><td>30 天</td><td>自动×2 + 精准×5 + 宽泛×2</td><td>CTR、CVR</td></tr>
+    <tr><td>45 天</td><td>+ ASIN×2</td><td>CTR、CVR、ACOS</td></tr>
+    <tr><td>60 天</td><td>自动×1 + 精准×8 + 宽泛×3 + ASIN×2 + SB×1</td><td>ACOS、ROI</td></tr>
+  </table>
+  <p>配套规则：广泛 10 词一组（流量同维度放一组）；精准 1 词一组（SKAG，预算 $15）——CTR&gt;1 不出单预算不变；CVR&gt;15% 加预算；CTR&lt;1% 且 CVR&lt;15% 换词。同时配合价格节奏：第一阶段 5–10% 折扣冲流量 → 第二阶段 15–20% 保转化 → 第三阶段 30% 刺激系统分配流量 → 第四阶段回落 10% 稳订单。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="no">08</span>广告架构的底层逻辑与投放策略</h2>
+  <h3>广告架构的定义和作用</h3>
+  <table>
+    <tr>
+      <th>要素</th>
+      <th>内容</th>
+    </tr>
+    <tr>
+      <td>基础通用的广告架构（宏观）</td>
+      <td>如何使用广告覆盖用户的购买路径。</td>
+    </tr>
+    <tr>
+      <td>基础通用的广告架构（微观）</td>
+      <td>
+        广告应该先投什么、后投什么、怎么投，
+        以及数据如何在不同广告活动中流转。
+      </td>
+    </tr>
+    <tr>
+      <td>广告架构完成的目的</td>
+      <td>
+        收集数据 → 分析数据 → 调整广告 →
+        数据再利用 → 再调整与扩张。
+      </td>
+    </tr>
+  </table>
+  <h3>广告架构的制定</h3>
+  <table>
+    <tr>
+      <th>架构层级</th>
+      <th>核心内容</th>
+      <th>具体策略</th>
+    </tr>
+    <tr>
+      <td>流量层级的广告架构制定（宏观）</td>
+      <td>全渠道广告覆盖</td>
+      <td>
+        根据平台的飞轮理论，做到全渠道的广告覆盖，
+        覆盖消费者的认知、探索及复购阶段。
+      </td>
+    </tr>
+    <tr>
+      <td>投放层级的广告架构制定（微观）</td>
+      <td>搜索词层级的转移</td>
+      <td>
+        广告投放 → 获取广告出单词 → 出单词再投放。
+      </td>
+    </tr>
+    <tr>
+      <td>投放层级的广告架构制定（微观）</td>
+      <td>投放层级的转移</td>
+      <td>不同广告投放层级之间的转移。</td>
+    </tr>
+    <tr>
+      <td>投放层级的广告架构制定（微观）</td>
+      <td>特殊目的的广告架构</td>
+      <td>针对新品推广、关键词排名等特殊目的制定广告架构。</td>
+    </tr>
+  </table>
+  <h3>搜索词层级的转移</h3>
+  <div class="case">
+    <strong>方案 1：自动广告 → 手动精准</strong><br>
+    自动广告出单后，直接将出单词转移到手动精准广告进行投放。<br>
+    <strong>特点：</strong>简单漏斗、一层过滤、测试成本低。
+  </div>
+  <div class="case">
+    <strong>方案 2：自动广告 → 手动广泛 → 手动精准</strong><br>
+    自动广告出单后，将出单词放入手动广泛广告进行投放，
+    再将手动广泛广告中的出单搜索词转移到手动精准广告。<br>
+    <strong>特点：</strong>两层漏斗，能够匹配更多的客户搜索词，
+    有利于广告拓流。
+  </div>
+  <div class="case">
+    <strong>方案 3：自动广告 → 手动广泛 → 手动精准（SKAG）</strong><br>
+    ① 自动广告跑出流量后，将部分搜索词转移至手动广泛广告组。<br>
+    ② 在自动广告组中对相应词组进行词组否定（Negative Phrase）。<br>
+    ③ 在手动广泛广告组中进行精准否定（Negative Exact），
+    具体否定对象需要结合流量分配策略确定。<br>
+    ④ 手动广告跑出出单词后，再进行手动精准投放，
+    采用SKAG（Single Keyword Ad Group）结构。
+  </div>
+  <h3>搜索词转移方案对比</h3>
+  <table>
+    <tr>
+      <th>方案</th>
+      <th>流量转移路径</th>
+      <th>核心特点</th>
+    </tr>
+    <tr>
+      <td>方案 1</td>
+      <td>Auto → Exact</td>
+      <td>简单漏斗、一层过滤、测试成本低。</td>
+    </tr>
+    <tr>
+      <td>方案 2</td>
+      <td>Auto → Broad → Exact</td>
+      <td>两层漏斗、匹配更多搜索词、有利于拓流。</td>
+    </tr>
+    <tr>
+      <td>方案 3</td>
+      <td>Auto → Broad → Exact（SKAG）</td>
+      <td>结合否定关键词进行流量转移与精细化投放。</td>
+    </tr>
+  </table>
+  <h3>投放层面的总结</h3>
+  <strong>广告架构复杂度与投放成本的关系：</strong><br>
+  ① 越高控制维度的广告架构，越依赖于复杂的广告结构。<br>
+  ② 流量越小的类目，使用复杂广告架构的成本越高。<br>
+  ③ 广告活动越多，越依赖广告优化和自动化管理。<br>
+  ④ 越复杂的广告活动结构，越需要充足的测试预算。
+  <h3>RES和PER广告架构</h3>
+  <div class="case">
+    <strong>核心逻辑：</strong>
+    按照广告表现进行漏斗拆分，对已经出单的流量进行保护，
+    通过拆分广告活动实现搜索词的转移式投放。
+  </div>
+  <table>
+    <tr>
+      <th>广告架构</th>
+      <th>匹配方式</th>
+      <th>投放逻辑</th>
+    </tr>
+    <tr>
+      <td>RES（Research）</td>
+      <td>Broad（广泛匹配）</td>
+      <td>
+        不断通过出单词进行流量扩张，
+        持续挖掘新的客户搜索词，实现流量增长。
+      </td>
+    </tr>
+    <tr>
+      <td>PER（Performance）</td>
+      <td>Exact（精准匹配）</td>
+      <td>
+        在获得大词的出单数据后，
+        再逐步收集小词并进行投放，实现稳步增长。
+      </td>
+    </tr>
+  </table>
+  <h3>广告架构总结</h3>
+  <strong>制定广告架构需要遵循的原则：</strong><br>
+  ① 先确定广告需求，再设定广告架构。<br>
+  ② 预算低的卖家，起始广告架构应尽量从简。<br>
+  ③ 预算高的卖家，可以提高广告测试和流量转移的频率。<br>
+  ④ 根据市场变化与产品竞争力的变化，
+  学会不同广告架构之间的混合搭配。
+
+  <h3>实战案例：低预算、高CPC产品的混合型广告架构</h3>
+  <table>
+    <tr>
+      <th>要素</th>
+      <th>内容</th>
+    </tr>
+    <tr>
+      <td>产品情况</td>
+      <td>广告预算较低，同时类目CPC较高。</td>
+    </tr>
+    <tr>
+      <td>广告需求</td>
+      <td>通过广告投入拉升关键词自然排名。</td>
+    </tr>
+    <tr>
+      <td>广告架构</td>
+      <td>混合型广告架构。</td>
+    </tr>
+    <tr>
+      <td>核心流量</td>
+      <td>
+        选择1-2个能够帮助提升自然排名的关键词进行重点投放。
+      </td>
+    </tr>
+    <tr>
+      <td>补充流量</td>
+      <td>
+        剩余广告结构主要布局关联型流量或者捡漏型流量。
+      </td>
+    </tr>
+    <tr>
+      <td>最终广告目的</td>
+      <td>
+        整体通过广告投入拉升自然排名，
+        将推动关键词自然排名作为广告的主要目的。
+      </td>
+    </tr>
+  </table>
+  <div class="case">
+    <strong>具体操作思路：</strong><br>
+    ① 采用混合型广告架构，而不是盲目搭建复杂的广告结构。<br>
+    ② 选择1-2个能够帮助提升自然排名的关键词进行重点投放。<br>
+    ③ 剩余广告结构用于获取关联型流量以及捡漏型流量。<br>
+    ④ 通过整体广告投入拉升自然排名，
+    围绕自然排名提升这一广告目的进行流量布局。
+  </div>
+</section>
+
+<footer>
+  来源：《阿波罗广告策略2-概括.pdf》（阿波罗 XMind 思维导图）· 整理：AtomCode · 2026-12-01<br>
+  关联资料：阿波罗词库精细化处理报告 · 广告预算玩法全解析报告 · 捡漏广告玩法详解
+</footer>
+</main>
+</div>
+</body>
+</html>

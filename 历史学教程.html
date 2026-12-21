@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>历史学 0→1 入门教程</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#6b4226;--acc2:#a0522d;--line:#e6ddd0;
+--def:#f5f0e8;--defb:#d9c9ae;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f8f5f0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#4a3421,#3a2717);color:#e8ddd0;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#6b4a2e transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc a{color:#e0d2c2;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1;color:#fff}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+.part{background:linear-gradient(135deg,#3a2717,#6b4a2e);color:#fff;padding:12px 22px;border-radius:12px;margin:64px 0 14px;font-size:19px;letter-spacing:1.5px;scroll-margin-top:24px}
+.part small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px;letter-spacing:0}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#a0522d,#c99a2e);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #d8c9b4;border-radius:16px;box-shadow:0 4px 24px rgba(74,52,33,.13)}
+.banner{background:linear-gradient(135deg,#5a3a1e,#a0522d);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0;font-size:16px;opacity:.95}
+h2{background:linear-gradient(135deg,#5a3a1e,#b06a3a);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+p{margin:12px 0}
+ul,ol{margin:12px 0}
+.def,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0;box-shadow:0 1px 4px rgba(74,52,33,.06);transition:transform .15s,box-shadow .15s}
+.def{background:var(--def);border:1px solid var(--defb);border-left-width:4px}
+.tip{background:var(--tip);border:1px solid var(--tipb);border-left-width:4px}
+.sum{background:var(--sum);border:1px solid var(--sumb);border-left-width:4px}
+.def:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(74,52,33,.13)}
+.def b:first-child,.tip b:first-child,.sum b:first-child{color:var(--acc)}
+.tip .lb,.def .lb,.sum .lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px;background:#a0522d}
+blockquote{border-left:4px solid var(--defb);background:var(--def);margin:20px 0;padding:12px 18px;border-radius:0 10px 10px 0;color:#6a5a48;font-style:italic}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#faf8f5}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center;overflow-x:auto}
+.fig svg{width:100%;max-width:860px;height:auto;min-width:640px}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+details.sol{margin:8px 0;border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:8px;background:#faf8f5;padding:10px 16px}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+details.sol summary::before{content:"🔓 "}
+details.sol[open]{background:#fff}
+.q{font-weight:700;margin:6px 0 2px}
+
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(40,25,12,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+h2{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h3{font-size:18px;margin:30px 0 10px}
+.def,.tip,.sum{padding:12px 14px;margin:14px 0}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.tip,.sum{break-inside:avoid}h2{break-after:avoid}h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">历史学 0→1 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#ch1">第一部分 · 史学入门与方法</a></div>
+<a href="#ch1">一、历史学是什么</a>
+<a href="#ch2">二、史料与考证</a>
+<a href="#ch3">三、史学的演进流派</a>
+<div class="ch"><a href="#ch4">第二部分 · 历史知识框架</a></div>
+<a href="#ch4">四、中国史知识框架</a>
+<a href="#ch5">五、世界史知识框架</a>
+<a href="#ch9">六、区域史简明脉络</a>
+<a href="#ch11">七、中国史学传统与必读史籍</a>
+<a href="#ch15">八、专题示范：明清史</a>
+<div class="ch"><a href="#ch6">第三部分 · 学习路径与资源</a></div>
+<a href="#ch6">九、0→1 学习路径</a>
+<a href="#ch7">十、推荐书单与资源</a>
+<a href="#ch8">十一、史学经典著作详解</a>
+<a href="#ch10">十二、免费史料库大全</a>
+<a href="#ch12">十三、视听资源</a>
+<div class="ch"><a href="#ch13">第四部分 · 实践与检验</a></div>
+<a href="#ch13">十四、常见问题与方法</a>
+<a href="#ch14">十五、全书自测</a>
+<a href="#ch16">十六、史学名篇选读</a>
+<a href="#ch17">十七、史料精读练习</a>
+</div>
+</nav>
+<main>
+<div class="banner">
+  <h1>历史学 0 → 1 入门教程</h1>
+  <p class="sub">从零开始理解并学习历史学：概念 · 方法 · 框架 · 书单</p>
+</div>
+
+<div class="part">第一部分 · 史学入门与方法<small>历史学是什么 · 如何运作 · 思想演进</small></div>
+
+<!-- CHAPTER 1 -->
+<section id="ch1">
+<h2>一、历史学是什么</h2>
+<p>历史学的定义可以拆成两个层面：</p>
+<ul>
+  <li><b>过去发生的事</b>（历史本身，德语称 <i>Geschichte</i> 的客观含义）。</li>
+  <li><b>对过去的研究与书写</b>（一门人文学科，也是社会科学的方法来源之一）。</li>
+</ul>
+<p>我们学习的是第二层：历史学是一门通过<b>史料</b>重建、解释过去，并回答"为什么"的学科。它不是背诵年表的学问，而是一种思维方式——理解人类社会如何一步步走到今天。</p>
+
+<h3>1.1 历史学要回答的三类问题</h3>
+<table>
+  <tr><th>问题类型</th><th>示例</th><th>依靠什么</th></tr>
+  <tr><td>发生了什么（What）</td><td>某个王朝如何更替？某场战争何时爆发？</td><td>史料考证</td></tr>
+  <tr><td>如何发生的（How）</td><td>秦为何能统一六国？工业革命为何先发生在英国？</td><td>因果分析</td></tr>
+  <tr><td>意味着什么（Why / So what）</td><td>帝国兴衰对普通人的意义？现代化是否必然？</td><td>解释与理论</td></tr>
+</table>
+
+<h3>1.2 历史学的几对核心观念</h3>
+<ul>
+  <li><b>一手史料 vs 二手史料</b>：前者是当时留下的记录（档案、碑刻、账本、日记），后者是后人写的研究著作。入门者往往从二手著作入手，但要养成追问"这个说法的证据是什么"的习惯。</li>
+  <li><b>史实 vs 解释</b>：史实层面有对错，解释层面则存在学派之争。优秀的读者既尊重事实，也理解不同解释的合理性。</li>
+  <li><b>历史主义</b>：把事件放回它所处的时代背景中理解，避免用今天的标准苛责古人（"移情式理解"，德语称 Verstehen）。</li>
+  <li><b>历史不是必然的</b>：历史学重视偶然、选择与"分岔口"，反对把过去讲成一条注定的直线。</li>
+</ul>
+
+<div class="tip"><b>入门提示：</b>历史学的第一课不是记年份，而是学会提问。拿到任何一个说法，先问三件事：<b>证据在哪？是谁写的？他/她为什么这样写？</b></div>
+
+<blockquote>"历史是现在与过去之间永无止境的对话。" —— E. H. 卡尔《历史是什么》</blockquote>
+</section>
+
+<!-- CHAPTER 2 -->
+<section id="ch2">
+<h2>二、历史学如何运作：史料与考证</h2>
+<p>历史学的"原材料"是史料。理解史料，就理解了这门学科的操作方式。</p>
+
+<h3>2.1 史料的类型</h3>
+<table>
+  <tr><th>类型</th><th>例子</th><th>特点</th></tr>
+  <tr><td>文字史料</td><td>档案、正史、日记、账簿、契约、报纸</td><td>信息量大，但反映书写者的立场</td></tr>
+  <tr><td>实物史料</td><td>遗址、器物、货币、建筑、墓葬</td><td>不经文字中介，但需要解读</td></tr>
+  <tr><td>图像/影像史料</td><td>绘画、地图、照片、纪录片</td><td>直观，但同样经过"选取"与"构图"</td></tr>
+  <tr><td>口述史料</td><td>访谈、民间传说、口传史诗</td><td>抢救记忆，但易受记忆与情绪影响</td></tr>
+</table>
+
+<h3>2.2 史料批判：两道工序</h3>
+<ul>
+  <li><b>外部考证</b>：这件史料是真的吗？——辨伪、断代、确定作者与来源。例如判断一件青铜器的铭文是否为后世伪造。</li>
+  <li><b>内部考证</b>：它说的是真的吗？——分析作者立场、书写目的、信息来源与可能的歪曲。皇帝的起居注与民间的讼状，描述同一场赋税改革会完全不同。</li>
+</ul>
+<div class="tip"><b>金句记住：</b>"一切史料皆是叙事"——任何史料都是某个时代、某个人出于某种目的留下的，先问"谁写的、给谁看、想达到什么"，再考虑用它重建事实。</div>
+
+<h3>2.3 从史料到研究：历史学的作业流程</h3>
+<ol>
+  <li><b>提出问题</b>：好问题比好答案更稀缺（例："江南为何没有发生工业革命？"）。</li>
+  <li><b>搜集史料</b>：档案库、数据库（《中国历代石刻史料汇编》）、前人研究（二手文献综述）。</li>
+  <li><b>考证与整理</b>：比对多个来源，建立年表与人物关系。</li>
+  <li><b>解释与论证</b>：提出假说，用史料支撑，回应反对意见。</li>
+  <li><b>写作呈现</b>：历史学的最终产品是"叙述"——如何讲故事本身就是史学功力。</li>
+</ol>
+
+<h3>2.4 初学者常见的四个误区</h3>
+<ul>
+  <li>把"讲故事"当历史：演义 ≠ 史学（《三国演义》不是《三国志》）。</li>
+  <li>轻信单一来源：孤证不立，重要结论至少需要两条独立证据。</li>
+  <li>后见之明偏差：知道结局后倒推"必然如此"，忽略当时人的信息与选择。</li>
+  <li>以今度古：用现代价值观直接评判古人，而不是先理解当时的条件。</li>
+</ul>
+</section>
+
+<!-- CHAPTER 3 -->
+<section id="ch3">
+<h2>三、史学的演进：主要流派</h2>
+<p>历史学两千多年里经历了几个关键转向。了解流派，你就能判断手里那本书"属于哪一路"。</p>
+
+<h3>3.1 传统史学：记事与借鉴</h3>
+<ul>
+  <li><b>中国</b>：孔子修订《春秋》（寓褒贬于笔法）→ 司马迁《史记》（纪传体，"究天人之际，通古今之变"）→ 司马光《资治通鉴》（"鉴于往事，有资于治道"）。中国传统史学的特点是连续的官方修史制度与浓厚的经世传统。</li>
+  <li><b>西方</b>：希罗多德《历史》（"史学之父"，保存故事）与修昔底德《伯罗奔尼撒战争史》（严格因果分析的开端）。</li>
+</ul>
+
+<h3>3.2 兰克学派：科学化史学（19世纪）</h3>
+<p>德国史家兰克提出"如实直书"（Wie es eigentlich gewesen），强调档案考证，把史学变成依托史料批判的"科学"。这是现代历史学的起点，也成为今天历史系训练的底色。</p>
+
+<h3>3.3 20世纪的大转向</h3>
+<table>
+  <tr><th>流派/转向</th><th>核心主张</th><th>代表作</th></tr>
+  <tr><td>年鉴学派（法国）</td><td>研究普通人、长时段结构（气候、人口、经济），而非帝王将相的短期事件</td><td>布罗代尔《地中海与菲利普二世时代的地中海世界》</td></tr>
+  <tr><td>马克思主义史学</td><td>以生产方式与阶级关系解释历史变迁</td><td>霍布斯鲍姆"年代四部曲"</td></tr>
+  <tr><td>计量/社会科学史学</td><td>用数据与模型研究人口、价格、选举</td><td>福格尔等对美国铁路的计量研究</td></tr>
+  <tr><td>新文化史/微观史</td><td>从一个小人物、一桩案件切入大时代（"显微镜"式研究）</td><td>金兹堡《奶酪与蛆虫》、达恩顿《屠猫记》</td></tr>
+  <tr><td>全球史</td><td>超越国界，关注贸易、物种、疾病、观念的跨区域流动</td><td>彭慕兰《大分流》、麦克尼尔《西方的兴起》</td></tr>
+</table>
+
+<h3>3.4 后现代的挑战</h3>
+<p>海登·怀特等人指出：历史书写本质上是叙事，同一批史料可以讲成悲剧也可以讲成喜剧。史学界的回应是：承认书写的主观成分，但坚持史料的约束力——历史学与文学的边界正在于"证据可以为所欲为地反驳你"。</p>
+</section>
+
+<div class="part">第二部分 · 历史知识框架<small>中国史 · 世界史 · 区域史 · 史学传统 · 专题示范</small></div>
+
+<!-- CHAPTER 4 -->
+<section id="ch4">
+<h2>四、中国史知识框架（极简版）</h2>
+<p>不必先背年代，先建立"骨架"：中国史可以用<b>五条线索</b>串起来——王朝更替、制度演变、经济重心、思想文化、民族融合。下面是骨架本身：</p>
+
+<table>
+  <tr><th>时期</th><th>约起讫</th><th>关键词</th></tr>
+  <tr><td>先秦（夏商周）</td><td>前2070—前221</td><td>青铜时代、分封制、百家争鸣（儒墨道法）</td></tr>
+  <tr><td>秦汉</td><td>前221—220</td><td>大一统、郡县制、丝绸之路、经学</td></tr>
+  <tr><td>魏晋南北朝</td><td>220—589</td><td>分裂与民族大融合、佛教兴盛、士族政治</td></tr>
+  <tr><td>隋唐</td><td>581—907</td><td>科举制、三省六部、盛唐气象、胡汉交融</td></tr>
+  <tr><td>宋元</td><td>960—1368</td><td>经济重心南移、市民文化、理学、海上贸易</td></tr>
+  <tr><td>明清</td><td>1368—1911</td><td>君主集权强化、白银经济、全球化早期、考据学</td></tr>
+  <tr><td>近现代</td><td>1840—今</td><td>中西碰撞、共和革命、建设与改革</td></tr>
+</table>
+
+<h3>4.1 每个时期的三张面孔：政治 · 经济 · 文化</h3>
+<p>通史骨架之上，再给每个时期补上三个维度，知识就"立得住"了：</p>
+<table>
+  <tr><th>时期</th><th>政治</th><th>经济</th><th>思想文化</th></tr>
+  <tr><td>先秦</td><td>宗法分封 → 诸侯争霸；争战催生中央集权雏形</td><td>井田制瓦解、铁器牛耕、商业城市兴起</td><td>百家争鸣：儒（秩序）、墨（兼爱）、道（无为）、法（集权）</td></tr>
+  <tr><td>秦汉</td><td>皇帝制、郡县制、察举制；大一统官僚帝国成型</td><td>统一货币与度量衡、盐铁官营、丝路开通</td><td>经学立为官学；史学（《史记》）与纸的发明</td></tr>
+  <tr><td>魏晋南北朝</td><td>门阀士族政治、九品中正制、胡汉政权并立</td><td>坞堡经济、均田制、江南初步开发</td><td>玄学清谈、佛教本土化、书法与石窟艺术高峰</td></tr>
+  <tr><td>隋唐</td><td>三省六部、科举定型、羁縻府州的边疆治理</td><td>均田+租庸调、大运河、长安为国际都会</td><td>三教并行、诗歌鼎盛、胡乐胡风多元交融</td></tr>
+  <tr><td>宋元</td><td>崇文抑武、官僚政治成熟、行省制创于元</td><td>商业革命：交子（纸币）、市舶司、城市打破坊市</td><td>理学体系化、活字印刷、词与话本、科技三大发明应用高峰</td></tr>
+  <tr><td>明清</td><td>废丞相、设内阁与军机处、密折与文字狱</td><td>白银货币化、一条鞭法、江南市镇与商帮</td><td>心学、考据学、小说戏曲（四大名著）、西学东渐开端</td></tr>
+  <tr><td>近现代</td><td>帝制终结、共和建构、现代国家转型</td><td>通商口岸经济、工业化、改革开放</td><td>新文化运动、马克思主义传入、现代学术体系建立</td></tr>
+</table>
+
+<div class="tip"><b>朝代记忆口诀：</b>夏商与西周，东周分两段；春秋和战国，一统秦两汉；三分魏蜀吴，二晋前后延；南北朝并立，隋唐五代传；宋元明清后，皇朝至此完。</div>
+
+<h3>4.2 贯穿中国史的三个"长时段"问题</h3>
+<ol>
+  <li><b>中央与地方</b>：从分封→郡县→行省，如何维持超大规模的统一？</li>
+  <li><b>选官与流动</b>：世卿世禄→察举→九品中正→科举，人才选拔方式塑造了社会结构。</li>
+  <li><b>华夷之辨与融合</b>：历代"中国"的边界如何变化？多民族如何互动成今天的中国？</li>
+</ol>
+<div class="tip"><b>读法建议：</b>第一遍通史读"骨架"（一遍就好），之后按主题（如科举、白银、江南市镇）专题深入，比按王朝逐个啃要有效得多。</div>
+
+<h3>4.3 制度演变纵览：三条纵向线索</h3>
+<p>把同一制度在不同朝代的形态排成一行，"变"的规律就自己浮现了——这是制度史学习最有效的方法：</p>
+<table>
+  <tr><th>线索</th><th>演变脉络</th><th>要害</th></tr>
+  <tr><td>选官制度</td><td>世卿世禄（先秦）→ 察举征辟（两汉）→ 九品中正（魏晋，"上品无寒门"）→ 科举（隋唐至1905）</td><td>选拔权从贵族收归中央；科举塑造了"读书—考试—做官"的社会流动模式</td></tr>
+  <tr><td>土地与赋税</td><td>井田/授田（战国秦汉）→ 占田均田（魏晋隋唐）→ 两税法（780，按资产征税）→ 一条鞭法（1581，折银）→ 摊丁入亩（清，人头税并入田赋）</td><td>总趋势：税从"税人"转向"税地"，实物转向货币，人身控制逐步松弛</td></tr>
+  <tr><td>兵制</td><td>武士与征兵（先秦）→ 南北军与郡国兵（汉）→ 府兵制（西魏—唐前期）→ 募兵制（宋，"冗兵"）→ 卫所（明）→ 八旗绿营（清）</td><td>兵权归属是皇权安危的晴雨表：从"兵农合一"到"兵为将有"的循环最值得玩味</td></tr>
+</table>
+
+<h3>4.4 "中国"观念的演变</h3>
+<ul>
+  <li><b>先秦：天下与诸夏</b>——"中国"本义为"中央之国"（中原），以文化礼义区分华夷，"进于中国则中国之"——是文化共同体而非民族概念。</li>
+  <li><b>汉唐：王朝即天下</b>——国号（汉、唐）属于王朝而非"民族国家"；对四邻是册封朝贡体系。</li>
+  <li><b>宋明：华夷之辨强化</b>——面对辽金元、后金的压力，"正统"之争变得尖锐，种族—文化意识上升。</li>
+  <li><b>清代：多元帝国的形成</b>——清朝以"满蒙汉回藏"多元一体治理，奠定了现代中国的疆域与民族格局底子。</li>
+  <li><b>近代：从天下到民族国家</b>——鸦片战争后"天下"观崩塌，梁启超等提出"中华民族"概念，"中国"成为现代主权国家的名称。</li>
+</ul>
+<div class="tip"><b>观察题：</b>翻开任何一部古书里的"中国"，先别急着等于今天的疆域——查清它在那句话里指中原、指王朝，还是指文化意义上的文明中心。一词之辨，正是史学基本功。</div>
+</section>
+
+<!-- CHAPTER 5 -->
+<section id="ch5">
+<h2>五、世界史知识框架（极简版）</h2>
+<div class="fig">
+<svg viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg">
+  <text x="10" y="22" font-size="14" font-weight="700" fill="#6b4226">世界史四大阶段</text>
+  <rect x="10"  y="32" width="150" height="34" rx="6" fill="#e8ddd0" stroke="#a0522d"/><text x="85"  y="53" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4a3421">① 分散的文明</text>
+  <rect x="168" y="32" width="150" height="34" rx="6" fill="#e8ddd0" stroke="#a0522d"/><text x="243" y="53" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4a3421">② 区域化时代</text>
+  <rect x="326" y="32" width="150" height="34" rx="6" fill="#f3e2c8" stroke="#a0522d" stroke-width="1.6"/><text x="401" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6b4226">③ 全球化开端</text>
+  <rect x="484" y="32" width="170" height="34" rx="6" fill="#a0522d"/><text x="569" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">④ 现代世界</text>
+  <text x="10" y="104" font-size="14" font-weight="700" fill="#6b4226">中国史七时期</text>
+  <rect x="10"  y="114" width="72" height="34" rx="6" fill="#efe9df" stroke="#c9b99a"/><text x="46"  y="135" text-anchor="middle" font-size="12" fill="#4a3421">先秦</text>
+  <rect x="90"  y="114" width="60" height="34" rx="6" fill="#efe9df" stroke="#c9b99a"/><text x="120" y="135" text-anchor="middle" font-size="12" fill="#4a3421">秦汉</text>
+  <rect x="158" y="114" width="96" height="34" rx="6" fill="#efe9df" stroke="#c9b99a"/><text x="206" y="135" text-anchor="middle" font-size="12" fill="#4a3421">魏晋南北朝</text>
+  <rect x="262" y="114" width="56" height="34" rx="6" fill="#efe9df" stroke="#c9b99a"/><text x="290" y="135" text-anchor="middle" font-size="12" fill="#4a3421">隋唐</text>
+  <rect x="326" y="114" width="60" height="34" rx="6" fill="#efe9df" stroke="#c9b99a"/><text x="356" y="135" text-anchor="middle" font-size="12" fill="#4a3421">宋元</text>
+  <rect x="394" y="114" width="82" height="34" rx="6" fill="#efe9df" stroke="#c9b99a"/><text x="435" y="135" text-anchor="middle" font-size="12" fill="#4a3421">明清</text>
+  <rect x="484" y="114" width="170" height="34" rx="6" fill="#efe9df" stroke="#c9b99a"/><text x="569" y="135" text-anchor="middle" font-size="12" fill="#4a3421">近现代</text>
+  <line x1="326" y1="66" x2="326" y2="114" stroke="#a0522d" stroke-dasharray="4 3" stroke-width="1.4"/>
+  <line x1="484" y1="66" x2="484" y2="114" stroke="#a0522d" stroke-dasharray="4 3" stroke-width="1.4"/>
+  <text x="326" y="90" text-anchor="middle" font-size="11.5" fill="#a0522d">1500 大航海前后</text>
+  <text x="484" y="90" text-anchor="middle" font-size="11.5" fill="#a0522d">1800 工业革命</text>
+  <text x="10" y="178" font-size="12.5" fill="#6a7480">对照读法：读宋代时对照②（十字军时代），读明清时对照③（全球贸易形成）——两轨并看，</text>
+  <text x="10" y="196" font-size="12.5" fill="#6a7480">可发现单一视角看不到的结构性关联（如白银如何串联明清经济与美洲矿山）。</text>
+</svg>
+<div class="cap">🔎 示意图（非等比例）：中国史与世界史的阶段大致对应关系 · <b style="color:#a0522d">点击任一色块可查看该阶段详情</b></div>
+<div id="tl-info" style="margin-top:10px;text-align:left;font-size:14px;line-height:1.8;background:#fff;border:1px dashed #c9b99a;border-radius:8px;padding:10px 16px;color:#6a5a48">👆 点击上方任意色块，这里会显示该阶段的简介与关键词。</div>
+<script>
+(function(){
+  const infos=[
+    "① 分散的文明（约前3500—公元500）：两河、埃及、印度、中国、希腊罗马各自发育。关键词：轴心时代、青铜器、城邦与帝国。",
+    "② 区域化时代（500—1500）：各大文明圈内部整合、相邻区域间交流。关键词：伊斯兰世界、拜占庭、唐宋中国、中世纪欧洲。",
+    "③ 全球化开端（1500—1800）：新航路把各大洲连成整体。关键词：哥伦布大交换、白银流动、殖民体系、启蒙运动。",
+    "④ 现代世界（1800—今）：工业化与全球体系形成。关键词：民族国家、两次世界大战、冷战、去殖民化、信息技术。",
+    "先秦（约前2070—前221）：青铜时代、分封制、百家争鸣（儒墨道法）。",
+    "秦汉（前221—220）：大一统、郡县制、丝绸之路、经学确立。",
+    "魏晋南北朝（220—589）：长期分裂中的民族大融合、佛教兴盛、士族政治。",
+    "隋唐（581—907）：科举制、三省六部、盛唐气象、胡汉交融。",
+    "宋元（960—1368）：经济重心南移、市民文化、理学、海上贸易繁荣。",
+    "明清（1368—1911）：君主集权强化、白银经济、全球化早期参与、考据学。",
+    "近现代（1840—今）：中西碰撞、共和革命、建设与改革。"
+  ];
+  const panel=document.getElementById('tl-info');
+  if(!panel)return;
+  const rects=document.querySelectorAll('.fig svg rect');
+  const def=panel.textContent;
+  rects.forEach((r,i)=>{
+    if(i>=infos.length)return;
+    r.style.cursor='pointer';
+    r.addEventListener('click',()=>{
+      panel.textContent='📌 '+infos[i];
+      panel.style.borderLeft='4px solid #a0522d';
+      rects.forEach(x=>x.style.opacity='1');
+      r.style.opacity='.72';
+    });
+  });
+  panel.addEventListener('dblclick',()=>{panel.textContent=def;rects.forEach(x=>x.style.opacity='1');});
+})();
+</script>
+</div>
+<p>世界史可以按"连接程度"分四大阶段，比逐国记忆更清晰：</p>
+
+<table>
+  <tr><th>阶段</th><th>时间</th><th>主线</th></tr>
+  <tr><td>分散的文明</td><td>前3500—公元500</td><td>两河、埃及、印度、中国、希腊罗马各自发育；轴心时代（前800—前200）各大文明同时出现思想突破</td></tr>
+  <tr><td>区域化时代</td><td>500—1500</td><td>伊斯兰世界、拜占庭、唐宋中国、欧洲中世纪；佛教/基督教/伊斯兰教跨区域传播</td></tr>
+  <tr><td>全球化开端</td><td>1500—1800</td><td>哥伦布大交换（物种、疾病、白银）、殖民体系、启蒙运动、早期工业革命</td></tr>
+  <tr><td>现代世界</td><td>1800—今</td><td>工业化、民族国家、两次世界大战、冷战、去殖民化、信息技术革命</td></tr>
+</table>
+
+<h3>5.1 四大阶段细览：每个阶段发生了什么</h3>
+<table>
+  <tr><th>阶段</th><th>关键事件与进程</th><th>代表文明/国家</th></tr>
+  <tr><td>① 分散的文明<br><small>前3500—公元500</small></td><td>文字与城市出现（前3500）→ 轴心时代思想突破（前800—前200）→ 波斯、亚历山大与罗马帝国 → 汉帝国与罗马的东西呼应</td><td>两河、古埃及、吠陀印度、商周中国、希腊城邦、罗马</td></tr>
+  <tr><td>② 区域化时代<br><small>500—1500</small></td><td>伊斯兰教兴起与阿拉伯帝国（7世纪）→ 唐宋繁荣与蒙古帝国打通欧亚（13世纪）→ 十字军东侵、拜占庭千年延续 → 1453 君士坦丁堡陷落</td><td>唐宋中国、阿拔斯王朝、拜占庭、西欧封建诸国、基辅罗斯</td></tr>
+  <tr><td>③ 全球化开端<br><small>1500—1800</small></td><td>新航路开辟与哥伦布大交换（1492 前后）→ 白银全球流动 → 宗教改革与科学革命 → 启蒙运动与政治革命（英、美、法）</td><td>明清中国、莫卧儿印度、奥斯曼、西班牙与荷兰海上帝国</td></tr>
+  <tr><td>④ 现代世界<br><small>1800—今</small></td><td>工业革命（1760s起）→ 民族国家与帝国主义 → 两次世界大战（1914、1939）→ 冷战与去殖民化 → 信息技术与全球化时代</td><td>欧洲列强 → 美苏两极 → 多极化的当今世界</td></tr>
+</table>
+
+<h3>5.2 世界史的五条分析线索</h3>
+<ul>
+  <li><b>权力</b>：从城邦、帝国到民族国家、国际体系。</li>
+  <li><b>经济</b>：农业革命 → 商业革命 → 工业革命 → 信息革命；为何工业革命发生在英国（"大分流"之争）。</li>
+  <li><b>信仰与观念</b>：轴心时代宗教、文艺复兴、科学革命、启蒙运动。</li>
+  <li><b>交往</b>：丝绸之路、大航海、电报与互联网——连接速度决定世界形状。</li>
+  <li><b>环境与疾病</b>：气候波动、黑死病、哥伦布交换带来的物种与病菌流动。</li>
+</ul>
+
+<h3>5.3 帝国兴衰速览</h3>
+<p>帝国是世界史的"主角单元"。对照六个帝国的兴衰，会发现惊人的相似结构：</p>
+<table>
+  <tr><th>帝国</th><th>鼎盛</th><th>兴起的杠杆</th><th>衰亡的主因</th></tr>
+  <tr><td>罗马</td><td>公元2世纪（五贤帝）</td><td>军团+法律+道路网、行省治理</td><td>疆域过大、边患内乱、经济与人口衰退，西部分裂</td></tr>
+  <tr><td>蒙古</td><td>13世纪中叶</td><td>骑兵机动、情报与组织、宗教宽容</td><td>迅速庞大于分封，诸汗国各自本土化而解体</td></tr>
+  <tr><td>奥斯曼</td><td>16世纪（苏莱曼一世）</td><td>军事 innovation + 互补的欧亚位置</td><td>制度僵化、军事技术落后、民族主义冲击</td></tr>
+  <tr><td>西班牙</td><td>16世纪</td><td>美洲白银、无敌舰队、哈布斯堡联姻</td><td>白银通胀、过度扩张、财政多次破产</td></tr>
+  <tr><td>大英</td><td>19世纪末</td><td>工业革命首发、海权、金融与殖民地网络</td><td>两次大战耗竭、殖民地觉醒、工业优势丧失</td></tr>
+  <tr><td>苏联</td><td>1950—70年代</td><td>计划工业化的动员力、意识形态动员</td><td>经济结构失衡、体制僵化、民族问题与改革失控</td></tr>
+</table>
+<div class="tip"><b>比较史学练习：</b>挑两个帝国写500字对照——它们的"兴起杠杆"有何相似？"衰亡主因"哪个更接近内因？这类练习最能训练第九章讲的因果分析。</div>
+
+<h3>5.4 世界史关键锚点年代（20个）</h3>
+<p>年份不用多背，但这20个"锚点"值得刻进脑子——几乎所有的世界史叙事都挂在这些坐标上：</p>
+<ul>
+  <li><b>前 800 前后</b>：轴心时代开启（诸子百家、希腊哲学、印度佛教几乎同期）</li>
+  <li><b>前 221</b>：秦统一——中央集权帝制的东西方"双元"另一极是罗马</li>
+  <li><b>公元 476 / 1453</b>：西罗马灭亡 / 君士坦丁堡陷落——古典与中世纪世界的两个句点</li>
+  <li><b>7 世纪</b>：伊斯兰教兴起，重塑欧亚非三洲格局</li>
+  <li><b>1492</b>：哥伦布远航——全球化的起点</li>
+  <li><b>1517</b>：路德发表《九十五条论纲》——宗教改革与近代欧洲的开端</li>
+  <li><b>1687</b>：牛顿《原理》出版——科学革命的象征性顶点</li>
+  <li><b>1776 / 1789</b>：美国独立 / 法国大革命——现代政治的两套模板</li>
+  <li><b>1760s—1840s</b>：工业革命从英国扩散</li>
+  <li><b>1914 / 1939</b>：两次世界大战</li>
+  <li><b>1945</b>：联合国成立、核时代开启</li>
+  <li><b>1947</b>：印巴分治、去殖民化浪潮与冷战同时展开</li>
+  <li><b>1989 / 1991</b>：柏林墙倒塌 / 苏联解体——冷战终结</li>
+  <li><b>1990s—今</b>：互联网与全球化 2.0</li>
+</ul>
+</section>
+
+<!-- CHAPTER 9 (part2: 区域史) -->
+<section id="ch9">
+<h2>六、区域史简明脉络</h2>
+<p>第四、五章给的是中国史与世界史的"主干"，这一章补上常被通史忽略的几个区域，让你的世界史地图没有大片空白。</p>
+
+<h3>6.1 中东与伊斯兰世界</h3>
+<ul>
+  <li>主线：先知穆罕默德创教（7世纪初）→ 阿拉伯帝国（倭马亚、阿拔斯王朝，"百年翻译运动"保存希腊学术）→ 奥斯曼帝国（1453年陷君士坦丁堡，至一战后解体）→ 现代民族国家体系。</li>
+  <li>关键理解点：伊斯兰文明在8—13世纪是世界的学术与商业中心；理解今日中东需区分宗教、民族与帝国遗产三重脉络。</li>
+</ul>
+
+<h3>6.2 俄罗斯与东欧</h3>
+<ul>
+  <li>主线：基辅罗斯受洗（988）→ 蒙古统治（"金帐汗国"两百年）→ 莫斯科公国崛起 → 沙俄帝国扩张 → 苏联 → 后苏联空间。</li>
+  <li>关键理解点："第三罗马"的自我定位、面向西方还是斯拉夫身份的百年争论、辽阔疆域带来的安全焦虑——这三条线索解释了俄国历史的许多走向。</li>
+</ul>
+
+<h3>6.3 非洲</h3>
+<ul>
+  <li>主线：早期人类起源地 → 加纳、马里、桑海等西非帝国与斯瓦西里海岸城邦（撒哈拉以南并非"无历史"）→ 大西洋奴隶贸易（约1500—1860年代）→ 瓜分非洲（1885年柏林会议）→ 殖民统治与去殖民化浪潮（1960年前后）。</li>
+  <li>关键理解点：口述传统与考古（如大津巴布韦）是重建非洲史的关键史料；奴隶贸易与大分裂是理解非洲近代处境的核心事件。</li>
+</ul>
+
+<h3>6.4 拉丁美洲</h3>
+<ul>
+  <li>主线：阿兹特克、印加文明 → 西班牙/葡萄牙征服（16世纪）→ 殖民地社会（种族等级制、种植园经济）→ 19世纪初独立战争 → 依附发展与政治动荡的近现代。</li>
+  <li>关键理解点：征服带来的物种交换与疾病是人口崩溃主因；"依赖理论"是理解拉美经济史的重要框架。</li>
+</ul>
+
+<h3>6.5 印度与南亚</h3>
+<ul>
+<h3>6.6 东亚：日本与朝鲜半岛</h3>
+<ul>
+  <li><b>日本主线</b>：遣唐使全盘吸收大陆文明（7—9世纪）→ 武家政治开端（1185 镰仓幕府）→ 战国与织丰时代 → 德川江川锁国（1603—1868）→ 黑船来航与明治维新（1868）→ 近代化与侵略扩张 → 战后重建与经济奇迹。</li>
+  <li><b>朝鲜半岛主线</b>：三国鼎立（高句丽、百济、新罗）→ 高丽王朝（王氏）→ 朝鲜王朝（1392，李氏，科举与性理学）→ 甲午战后日本殖民（1910）→ 二战后南北分治。</li>
+  <li><b>关键理解点</b>：东亚形成了一个以中国为中心的"汉字文化圈"（文字、律令、科举、佛教、儒学输出），但日、朝各自做了本土化改造——"吸收与变容"是理解东亚史的钥匙。</li>
+</ul>
+
+<h3>6.7 东南亚与中亚</h3>
+<ul>
+  <li><b>东南亚主线</b>：印度化古国（扶南、室利佛逝、吴哥）→ 阪篱与暹罗、越南的儒家国家 → 马六甲与香料贸易（15—16世纪）→ 西葡荷英法殖民 → 二战后去殖民与东盟形成。</li>
+  <li><b>中亚主线</b>：丝路枢纽与粟特商人 → 蒙古诸汗国 → 帖木儿帝国 → 乌兹别克诸汗国 → 19世纪并入俄帝国 → 苏联加盟共和国 → 1991年后独立国家。</li>
+  <li><b>关键理解点</b>：两地都是"文明的十字路口"——东南亚是印度、中国、伊斯兰与欧洲势力的交汇处；中亚的兴衰几乎完全取决于欧亚大陆贸易路线的走向（丝路通则盛、海路兴则衰）。</li>
+</ul>
+</section>
+
+<!-- CHAPTER 11 (part2: 中国史学传统) -->
+<section id="ch11">
+<h2>七、中国史学传统与必读史籍</h2>
+<p>中国拥有世界罕见的连续史学传统。了解这份"家底"，既是为了读原典，也是为了理解中国人的历史观从何而来。</p>
+
+<h3>7.1 中国史籍的四大体例</h3>
+<table>
+  <tr><th>体例</th><th>代表</th><th>特点</th></tr>
+  <tr><td>编年体</td><td>《春秋》《左传》《资治通鉴》</td><td>按年月日编排，因果脉络清晰</td></tr>
+  <tr><td>纪传体</td><td>《史记》及"二十四史"</td><td>以人物传记为中心，正史的标准形态</td></tr>
+  <tr><td>纪事本末体</td><td>《通鉴纪事本末》</td><td>以事件为单位完整叙述，适合初学者按事件读</td></tr>
+  <tr><td>典章制度体（政书）</td><td>《通典》《文献通考》</td><td>记录历代制度沿革，是制度史的宝库</td></tr>
+</table>
+
+<h3>7.2 入门者该碰哪些原典</h3>
+<ul>
+  <li><b>《史记》选读</b>：推荐先读本纪、列传的名篇（《项羽本纪》《货殖列传》），感受"史家之绝唱"的叙事力。</li>
+  <li><b>《资治通鉴》选读</b>：可借助柏杨白话版或中华书局选本；建议挑熟悉的历史时期对照读。</li>
+  <li><b>《世说新语》《万历十五年》式的"旁证"</b>：读笔记、笔记体与今人解读，补足制度史之外的日常与心态史。</li>
+  <li><b>工具书</b>：《中国历史大辞典》《中国历史地图集》（谭其骧）——查人名、地名、沿革必备。</li>
+</ul>
+
+<h3>7.3 中国传统史学的几个特色</h3>
+<ul>
+  <li><b>连续的正史修撰</b>：一朝亡、下一朝为其修史，形成从《史记》到《明史》的完整链条。</li>
+  <li><b>寓褒贬的书法</b>：史家通过用词取舍表达价值判断（"春秋笔法"），读史需辨析书写者的立场。</li>
+  <li><b>经世传统</b>：中国史学始终强调"以史为鉴"，史学与治国理政紧密相连——这是它与近代西方"学院化"史学的重要差异。</li>
+</ul>
+
+<h3>7.4 中国史学名家谱</h3>
+<table>
+  <tr><th>史家</th><th>时代</th><th>代表作</th><th>史学史地位</th></tr>
+  <tr><td>司马迁</td><td>西汉</td><td>《史记》</td><td>纪传体开创者，"史家之绝唱"——史学兼文学的最高峰</td></tr>
+  <tr><td>班固</td><td>东汉</td><td>《汉书》</td><td>第一部断代史，确立正史"断代为史"的标准格式</td></tr>
+  <tr><td>刘知几</td><td>唐</td><td>《史通》</td><td>中国第一部史学理论著作，提出史家"三长"（才、学、识）</td></tr>
+  <tr><td>司马光</td><td>北宋</td><td>《资治通鉴》</td><td>编年体通史巅峰，"鉴于往事，有资于治道"</td></tr>
+  <tr><td>郑樵 / 马端临</td><td>宋 / 元</td><td>《通志》/《文献通考》</td><td>典章制度史（政书）传统的集大成者</td></tr>
+  <tr><td>顾炎武</td><td>明末清初</td><td>《天下郡国利病书》《日知录》</td><td>实学与考据的先导，"经世致用"的史学典范</td></tr>
+  <tr><td>钱大昕等乾嘉学者</td><td>清</td><td>考史札记</td><td>把考证推到极精，可视为中国自己的"史料批判"传统</td></tr>
+  <tr><td>梁启超</td><td>近代</td><td>《新史学》《中国历史研究法》</td><td>"史界革命"旗手，引西学改造传统史学，中国现代史学奠基人</td></tr>
+</table>
+<div class="tip"><b>观察题：</b>刘知几讲"才学识"，梁启超讲"新史学"——把相隔千年的两代史家对照读，你会发现"如何写历史"本身也是一部历史。</div>
+</section>
+
+<!-- CHAPTER 15 (part2: 明清专题) -->
+<section id="ch15">
+<h2>八、专题示范：明清史（1368—1840）</h2>
+<p>这是第一个"专题详章"示范，展示如何在一个断代内组织知识。你可以按同样的模板去做自己感兴趣的专题。</p>
+
+<h3>8.1 五个关键词串起明清史</h3>
+<table>
+  <tr><th>关键词</th><th>核心内容</th><th>为什么重要</th></tr>
+  <tr><td>集权强化</td><td>废丞相（1380）、设内阁、厂卫、奏折制度、军机处</td><td>君主制形态的顶峰，理解"帝制中国如何运转"的钥匙</td></tr>
+  <tr><td>白银经济</td><td>一条鞭法折银、美洲与日本白银大量流入、白银货币化</td><td>把明清经济与全球史连起来：中国深深卷入早期全球化</td></tr>
+  <tr><td>科举与社会流动</td><td>八股取士、生员阶层膨胀、绅权社会</td><td>理解"读书人"阶层与地方秩序的结构</td></tr>
+  <tr><td>边疆与族群</td><td>明代边防与九边、清代对蒙藏回疆的整合</td><td>现代中国疆域版图的形成期</td></tr>
+  <tr><td>人口与生态</td><td>玉米、番薯传入，人口从1亿冲上4亿（18世纪）</td><td>"哥伦布大交换"的中国面相，也埋下19世纪的压力</td></tr>
+</table>
+
+<h3>8.2 明清史上的三个"名问题"</h3>
+<ul>
+  <li><b>明代海禁与倭寇</b>：倭寇头目很多其实是被海禁逼成走私的沿海中国人——禁与开的两难如何理解？（可读：《倭寇：海上历史》田中健夫）</li>
+  <li><b>"资本主义萌芽"之争</b>：明中后期江南手工业出现雇佣关系，算不算"萌芽"？这曾是学界大论战，如今更多学者改用"江南早期工业化""大分流"框架来提问。</li>
+  <li><b>康乾盛世是真盛吗？</b>：人口与疆域的盛世，同时也是与外界脱节、人口压力累积的时代——同一组事实可以有不同解释，正是史学训练的好素材。</li>
+</ul>
+
+<h3>8.3 专题书单（由浅入深）</h3>
+<ol>
+  <li>《万历十五年》黄仁宇 —— 入门，体会"大历史"叙事</li>
+  <li>《叫魂》孔飞力 —— 一个妖术案看盛世下的社会心理与官僚制度</li>
+  <li>《王氏之死》史景迁 —— 底层视角的微观史</li>
+  <li>《大分流》彭慕兰 —— 进阶，江南与英格兰的全球史比较</li>
+  <li>《中国历代政治得失》钱穆 —— 制度通识，虽涉全朝代但极提纲挈领</li>
+</ol>
+
+<div class="tip"><b>做专题的模板：</b>①列出该断代5个关键词 → ②收集3个学界争议问题 → ③由浅入深读4—5本书 → ④去第十二章的史料库查1—2件一手史料 → ⑤写一篇3000字综述。每个专题都这样走一遍，你的史学功底就实了。</div>
+</section>
+
+<div class="part">第三部分 · 学习路径与资源<small>路径规划 · 书单 · 史料库 · 视听资源</small></div>
+
+<!-- CHAPTER 6 -->
+<section id="ch6">
+<h2>九、0→1 学习路径（可执行计划）</h2>
+<p>把"学历史"拆成可执行的四个阶段，每个阶段都有明确的完成标志：</p>
+
+<h3>阶段一：建立地图（1—2 个月）</h3>
+<ul>
+  <li>读一本通史读物（见下方书单），目标是知道"大概发生了什么"。</li>
+  <li>完成标志：能不看书画出中国朝代更替顺序 + 世界史四大阶段。</li>
+</ul>
+
+<h3>阶段二：学会像史学家一样思考（2—3 个月）</h3>
+<ul>
+  <li>读 2—3 本史学理论入门书（卡尔《历史是什么》、布洛赫《为史学辩护》）。</li>
+  <li>每次读到一个"史实"，追问三个问题：证据在哪？谁写的？为什么这样写？</li>
+  <li>完成标志：能写一篇 500 字的短评，区分一本书中的"史实陈述"与"作者解释"。</li>
+</ul>
+
+<h3>阶段三：专题深入（3—6 个月）</h3>
+<ul>
+  <li>选一个你最好奇的专题（如：明清江南、罗马帝国衰亡、冷战），读 3—5 本专题书 + 1—2 篇学术综述。</li>
+  <li>完成标志：整理出该专题的读书笔记，包含不同学者对同一问题的分歧。</li>
+</ul>
+
+<h3>阶段四：动手做研究（长期）</h3>
+<ul>
+  <li>尝试接触一手史料：读《史记》选篇、访问档案馆或数字史料库（如"中国哲学书电子化计划"）。</li>
+  <li>写一篇 3000 字左右的小型研究报告：一个问题 + 证据 + 论证。</li>
+  <li>长期习惯：固定阅读 1—2 份史学期刊或高质量历史播客/公众号，保持对话。</li>
+</ul>
+
+<div class="tip"><b>方法要点：</b>"通史打底、专题深入、史料验证"。笔记建议用"时间线 + 人物关系 + 问题卡"三件套，比单纯摘抄有效得多。</div>
+</section>
+
+<!-- CHAPTER 7 -->
+<section id="ch7">
+<h2>十、推荐书单与资源</h2>
+
+<h3>7.1 通史打底（选 1—2 本）</h3>
+<ul>
+  <li>《全球通史》斯塔夫里阿诺斯 —— 世界史的最佳单卷入门。</li>
+  <li>《中国通史》吕思勉（或钱穆《国史大纲》，后者文言较难但思想深）。</li>
+  <li>《极简历史系列》（如《极简欧洲史》约翰·赫斯特）—— 快速建立框架。</li>
+</ul>
+
+<h3>7.2 史学理论与方法</h3>
+<ul>
+  <li>E. H. 卡尔《历史是什么》—— 史学观的入门经典，篇幅小、可读性强。</li>
+  <li>马克·布洛赫《为史学辩护》（《历史学家的技艺》）—— 一位史学家写给后人的职业自白。</li>
+  <li>严耕望《治史三书》—— 中文世界最好的史学方法论实践指南。</li>
+</ul>
+
+<h3>7.3 各领域优秀专题书（按兴趣挑选）</h3>
+<table>
+  <tr><th>领域</th><th>书目</th></tr>
+  <tr><td>中国史专题</td><td>史景迁《王氏之死》、黄仁宇《万历十五年》、孔飞力《叫魂》、彭慕兰/史蒂文·托皮克《贸易打造的世界》</td></tr>
+  <tr><td>世界史专题</td><td>尤瓦尔·赫拉利《人类简史》、贾雷德·戴蒙德《枪炮、病菌与钢铁》、麦克尼尔《世界史》</td></tr>
+  <tr><td>微观史典范</td><td>金兹堡《奶酪与蛆虫》、达恩顿《屠猫记》</td></tr>
+  <tr><td>近现代</td><td>霍布斯鲍姆"年代四部曲"、加迪斯《冷战》</td></tr>
+</table>
+
+<h3>7.4 免费数字资源</h3>
+<ul>
+  <li><b>中国哲学书电子化计划（ctext.org）</b>：大量中国古籍全文，可作一手史料检索。</li>
+  <li><b>国家图书馆·中华古籍资源库</b>：古籍影像在线阅览。</li>
+  <li><b>Internet Archive / Wikipedia 引文溯源</b>：查证说法出处的起点。</li>
+  <li><b>学术期刊</b>：《历史研究》《近代史研究》、<i>American Historical Review</i>（可在图书馆数据库获取）。</li>
+</ul>
+
+<div class="tip"><b>结语：</b>历史学的门槛不在天赋，而在"证据意识 + 耐心的阅读量"。按第九章的路径走，三个月你就会发现自己读历史书的眼光已经不同。</div>
+</section>
+
+<!-- CHAPTER 8 -->
+<section id="ch8">
+<h2>十一、史学经典著作详解</h2>
+<p>第十章列了书名，这一章解释"为什么读、读什么、怎么读"。以下书目均为学界（含复旦大学历史系教师推荐书单）公认的入门经典。</p>
+
+<h3>11.1 史学理论与方法（先读这三本）</h3>
+<table>
+  <tr><th>书名</th><th>作者</th><th>读什么</th></tr>
+  <tr><td>《历史是什么？》</td><td>E. H. 卡尔</td><td>史学观的入门经典：史实与解释的关系、历史中的因果与进步观。篇幅小、可读性最强，建议作为第一本。</td></tr>
+  <tr><td>《历史学家的技艺》</td><td>马克·布洛赫</td><td>年鉴学派创始人在狱中所写，回答"历史有什么用"，讲透"历史的时间"与"证据"。</td></tr>
+  <tr><td>《历史学家的修养与技艺》</td><td>李剑鸣</td><td>中文世界现代史学训练的实操指南：选题、文献、考证、写作，适合作为案头工具书。</td></tr>
+</table>
+
+<h3>11.2 全球史与世界通史</h3>
+<table>
+  <tr><th>书名</th><th>作者</th><th>特点</th></tr>
+  <tr><td>《全球通史：从史前史到21世纪》</td><td>斯塔夫里阿诺斯</td><td>全球史潮流的奠基之作，北京大学历史系长期使用的参考教材；"站在月球上看地球"的视角。</td></tr>
+  <tr><td>《世界史：从史前到21世纪全球文明的互动》</td><td>威廉·麦克尼尔</td><td>以"文明互动网络"取代孤立叙述，全球史开山之作《西方的兴起》的普及版。</td></tr>
+  <tr><td>《文明史》</td><td>费尔南·布罗代尔</td><td>年鉴学派宗师撰写的通史，"长时段"视角俯瞰各大文明，简洁明晰。</td></tr>
+  <tr><td>《新全球史》</td><td>杰里·本特利</td><td>时间线与主题结合的典型教材结构，每章突出跨区域交流，适合系统自学。</td></tr>
+  <tr><td>《人类简史》</td><td>尤瓦尔·赫拉利</td><td>可读性最强的"大历史"，观点大胆，宜作引子并保持批判性阅读。</td></tr>
+</table>
+
+<h3>11.3 微观史与专题（体会"显微镜"式研究）</h3>
+<ul>
+  <li><b>《王氏之死》</b>（史景迁）：从清初郯城县一个普通妇女之死，还原底层社会的生存状态——"以小见大"的典范。</li>
+  <li><b>《奶酪与蛆虫》</b>（金兹堡）：一个磨坊主的精神世界，微观史的奠基之作。</li>
+  <li><b>《甜与权力》</b>（西敏司）：通过"糖"这一商品串联起殖民地、劳工与资本主义——"微观全球史"的代表作。</li>
+  <li><b>《维梅尔的帽子》</b>（卜正民）：从七幅画作与一件瓷器读出全球贸易网络的形成。</li>
+  <li><b>《哥伦布大交换》</b>（克罗斯比）：物种、疾病与生态如何改变两个半球，环境史的起点之一。</li>
+  <li><b>《万历十五年》</b>（黄仁宇）："大历史观"写法，以平淡一年透视明代制度的困局。</li>
+</ul>
+</section>
+
+<!-- CHAPTER 10 -->
+<section id="ch10">
+<h2>十二、免费数字史料库与资源大全</h2>
+<p>以下资源经过整理核实，绝大多数免费开放（标注者除外），是入门者接触一手史料的最佳起点。</p>
+
+<h3>12.1 综合古籍与档案（中文）</h3>
+<table>
+  <tr><th>资源</th><th>内容</th><th>使用提示</th></tr>
+  <tr><td>国家图书馆·中华古籍资源库</td><td>善本古籍、方志、家谱、甲骨、碑帖、敦煌文献等约10万部（件）全文影像</td><td>免登录阅览，支持统一检索</td></tr>
+  <tr><td>中国哲学书电子化计划（ctext.org）</td><td>先秦至清代古籍全文，可检索、可对照</td><td>检索古籍原文的首选免费工具</td></tr>
+  <tr><td>书格</td><td>高清公版古籍扫描件，涵盖文史、艺术、宗教</td <td>适合看原书版式与插图</td></tr>
+  <tr><td>中国第一历史档案馆</td><td>明清中央政府官方档案（部分数字化）</td><td>清史研究核心档案</td></tr>
+  <tr><td>中国第二历史档案馆</td><td>民国时期（1912—1949）档案</td><td>部分目录可在线查询</td></tr>
+  <tr><td>抗日战争与近代中日关系文献数据平台</td><td>抗战时期档案、报纸、影像</td><td>免费开放，专题性强</td></tr>
+</table>
+
+<h3>12.2 报刊、地图与图像</h3>
+<ul>
+  <li><b>全国报刊索引 / 申报数据库（1872—1949）</b>：晚清民国报刊全文（申报库需机构权限）。</li>
+  <li><b>Chronicling America</b>（美国国会图书馆）：1789—1963 年美国历史报纸数字化存档，免费。</li>
+  <li><b>David Rumsey Map Collection</b>：16—20世纪全球历史地图高清收藏，免费。</li>
+  <li><b>国际敦煌项目（IDP）</b>：中、英、法、日等国馆藏敦煌与丝路文书图像约30万页，免费。</li>
+</ul>
+
+<h3>12.3 外文开放资源</h3>
+<ul>
+  <li><b>Internet Archive / Project Gutenberg</b>：海量公版书籍与文献免费下载。</li>
+  <li><b>大英图书馆数字化手稿、美国国家档案馆（NARA）</b>：西方史与全球史档案。</li>
+  <li><b>日本国立国会图书馆数字化资料</b>：江户以前日文古籍与清代以前中文古籍约7万件公开。</li>
+  <li><b>早稻田大学古典籍综合数据库</b>：日本汉籍、和本数字化，免费。</li>
+</ul>
+
+<h3>12.4 需机构权限的深度数据库（了解即可）</h3>
+<ul>
+  <li>中国基本古籍库（爱如生）：全球最大中文古籍数据库之一，1万余种典籍全文。</li>
+  <li>JSTOR、中国知网：学术论文与早期期刊，通过高校图书馆或 VPN 访问。</li>
+</ul>
+
+<div class="tip"><b>检索技巧：</b>①古籍检索先试繁体字；②地方志与家谱往往在省级图书馆官网单独发布；③同一史料尽量比对两个以上来源；④留意"未刊档案"与"影印本"的引用规范差异。</div>
+</section>
+
+<!-- CHAPTER 12 -->
+<section id="ch12">
+<h2>十三、视听资源：纪录片 · 公开课 · 播客</h2>
+<p>书读累了，用耳朵和眼睛同样能学历史。以下均为口碑较好、容易找到的资源。</p>
+
+<h3>13.1 纪录片</h3>
+<ul>
+  <li><b>《世界历史》（CCTV，100集）</b>：历时8年拍摄、走访62个国家，中国社会科学院世界历史研究所主持撰稿，从石器时代讲到二战后，世界史影像化第一选择。</li>
+  <li><b>《中国通史》（CCTV，100集）</b>：与中国社科院合作，从中华文明起源讲到1911，与《世界历史》互为姊妹篇。</li>
+  <li><b>《大国崛起》</b>：九个大国近代化的道路比较，理解"现代化"的入门影像。</li>
+  <li><b>《中国》系列</b>：从春秋到盛唐的情景再现式历史纪录片，画面与叙事俱佳。</li>
+</ul>
+
+<h3>13.2 大学公开课</h3>
+<ul>
+  <li><b>北京大学"中国古代史"</b>（阎步克、邓小南、张帆等主讲，B站可看）：国内中国古代史课程的天花板，讲义扎实。</li>
+  <li><b>各高校"世界通史"课程录像</b>：B站、网易公开课搜索"世界通史 公开课"可找到多个版本。</li>
+  <li><b>国际课程</b>：edX / Coursera 搜索 "world history"、"Global History"（如 Wesleyan 的课程），有中文字幕者居多。</li>
+</ul>
+
+<h3>13.3 播客与音频</h3>
+<ul>
+  <li><b>历史类中文播客</b>：可选"学者主持"型频道（如高校教师开设的中国史、台湾史、全球史对谈节目），比"说书"型更贴近研究前沿；苹果播客、小宇宙搜索"中国史 / 全球史"即可试听筛选。</li>
+  <li><b>有声书</b>：《全球通史》《万历十五年》等均有有声版，通勤时过"第一遍通史"非常合适。</li>
+</ul>
+
+<div class="tip"><b>用法建议：</b>纪录片和公开课用来"建立骨架与画面感"（对应第九章阶段一），播客用来保持日常接触；但它们都不能替代读书——影像给出的是叙事，书才给你论证的细节。</div>
+</section>
+
+<div class="part">第四部分 · 实践与检验<small>FAQ · 自测 · 名篇选读 · 精读练习</small></div>
+
+<!-- CHAPTER 13 -->
+<section id="ch13">
+<h2>十四、常见问题与学习方法工具</h2>
+
+<h3>14.1 初学者高频问答</h3>
+<p><b>Q：学历史是不是要背大量年份？</b><br>
+不需要。只需记住"锚点年代"（如 221 BC 秦统一、1492 哥伦布远航、1914 一战），其余靠时间线相对关系推算。史学训练的核心是因果与证据，不是记忆量。</p>
+<p><b>Q：先读中国史还是世界史？</b><br>
+都行，但建议"交叉读"：读一段中国史，就找对应时段的世界史参照（如读宋代时对照十字军时代），既加深理解又避免单一视角。</p>
+<p><b>Q：通俗读物（如《明朝那些事儿》）算学历史吗？</b><br>
+算入门槛，不算学习本身。它们是"叙事"，不标注证据链；读完产生兴趣后，应过渡到第十一章书单里的严肃著作。</p>
+<p><b>Q：同一个历史事件，不同书记法不一样怎么办？</b><br>
+恭喜你，这正好是史学训练的起点：比较不同作者的史料来源与立场，就是"史料批判"的日常练习。</p>
+
+<h3>14.2 三个低成本学习工具</h3>
+<ul>
+  <li><b>时间线工具</b>：用任意笔记软件（或纸笔）建"双轨时间线"——中国轨与世界轨并列，新学的事件随手贴上去。</li>
+  <li><b>人物关系卡</b>：每读一个专题，画关键人物关系图（谁是师生、谁有政见冲突），比文字笔记记得牢。</li>
+  <li><b>问题卡</b>：把阅读中产生的疑问写成一张张"问题卡"，定期挑一张去查资料解决——这其实就是微型研究的雏形。</li>
+</ul>
+
+<h3>14.3 检验自己是否在进步</h3>
+<ul>
+  <li>能用自己的话向别人讲清一个历史事件的因果，而不是背结论。</li>
+  <li>看到历史类文章，会本能地找"证据在哪"。</li>
+  <li>能说出至少两位史学家的观点分歧，并解释你更认同谁、为什么。</li>
+  <li>写下的笔记里，"问题"和"疑问"比"摘抄"多。</li>
+</ul>
+
+<div class="tip"><b>全书一句话总结：</b>先用通史建骨架，再用经典学方法，最后带着问题去碰一手史料——历史学不是背过去，而是学会与过去对话。</div>
+</section>
+
+<!-- CHAPTER 14 -->
+<section id="ch14">
+<h2>十五、全书自测：检验你的史学入门成果</h2>
+<p>先自己作答，再点开参考答案。答不上来没关系，答案里标了对应的章节，回去翻一遍即可。</p>
+
+<details class="sol"><summary>1. 拿到一条史料，"外部考证"和"内部考证"分别考什么？</summary>
+  <p>外部考证解决"这件史料是真的吗"——辨伪、断代、确定作者与来源；内部考证解决"它说的是真的吗"——分析作者的立场、书写目的与信息来源（第二章）。</p>
+</details>
+<details class="sol"><summary>2. "一切史料皆是叙事"是什么意思？它和"历史是任人打扮的"有何区别？</summary>
+  <p>前者是说：任何史料都是特定的人出于特定目的留下的，阅读时必须追问"谁写的、给谁看、想达到什么"；但这不等于历史可以随意打扮——史料仍构成硬约束，错误的解释会被证据反驳。叙事有主观成分，事实有客观边界（第二、三章）。</p>
+</details>
+<details class="sol"><summary>3. 兰克学派、年鉴学派、全球史各主张什么？各举一部代表作。</summary>
+  <p>兰克学派：档案考证、"如实直书"；年鉴学派：研究普通人、长时段结构（布罗代尔《地中海》）；全球史：跨区域流动与互动（麦克尼尔《西方的兴起》、彭慕兰《大分流》）（第三章）。</p>
+</details>
+<details class="sol"><summary>4. 不看第四章的表，按顺序说出中国史七大时期，并给每期一个关键词。</summary>
+  <p>先秦（百家争鸣）→ 秦汉（大一统）→ 魏晋南北朝（民族融合）→ 隋唐（科举与盛世）→ 宋元（经济重心南移）→ 明清（君主集权强化）→ 近现代（中西碰撞）。</p>
+</details>
+<details class="sol"><summary>5. 世界史"四大阶段"以什么标准划分？为什么说 1500 年前后是分水岭？</summary>
+  <p>按"人类各文明的连接程度"划分。1500年前后新航路开辟带来"哥伦布大交换"——物种、疾病、白银的全球流动，使分散的区域史开始汇成一个互相影响的整体（第五章）。</p>
+</details>
+<details class="sol"><summary>6. 布洛赫《历史学家的技艺》和卡尔《历史是什么》各自回答的核心问题是什么？</summary>
+  <p>布洛赫回答"历史有什么用"——历史学如何理解人和社会；卡尔回答"历史是什么"——史实与解释的关系、历史学家的选择作用（第十一章）。</p>
+</details>
+<details class="sol"><summary>7. 什么是微观史？举一本代表作并说明它"以小见大"在哪里。</summary>
+  <p>微观史通过一个小人物或一桩案件切入大时代。如《王氏之死》从清初一个妇女之死还原底层社会的生存状态；《甜与权力》用"糖"一件商品串联殖民地、劳工与资本主义（第十一章）。</p>
+</details>
+<details class="sol"><summary>8. 中国史籍的"编年体"与"纪传体"区别何在？各举一部代表。</summary>
+  <p>编年体按年月日编排、因果脉络清晰（《资治通鉴》）；纪传体以人物传记为中心、是正史标准形态（《史记》及二十四史）（第七章）。</p>
+</details>
+<details class="sol"><summary>9. 想免费阅览古籍全文影像，你有哪些渠道？哪个不需要登录？</summary>
+  <p>国图"中华古籍资源库"（约10万部，免登录）、ctext（古籍全文检索）、书格（高清公版扫描件）、IDP（敦煌文书约30万页）等（第十二章）。</p>
+</details>
+<details class="sol"><summary>10. 读完本书，"问题卡"应该比"摘抄"多——为什么？</summary>
+  <p>历史学的第一课是学会提问：摘抄是存储信息，提出问题才说明你在做因果分析与证据追问。问题卡还是微型研究的起点（第九、十四章）。</p>
+</details>
+</section>
+
+<!-- CHAPTER 16 -->
+<section id="ch16">
+<h2>十六、史学名篇选读（带导读）</h2>
+<p>三段经典原文 + 导读示范。读法：先读原文，试着说出你的理解，再看导读是否与你想的一致。</p>
+
+<h3>16.1 司马迁《史记·货殖列传》节选</h3>
+<blockquote>「天下熙熙，皆为利来；天下壤壤，皆为利往。夫千乘之王，万家之侯，百室之君，尚犹患贫，而况匹夫编户之民乎！」</blockquote>
+<p><b>导读：</b>司马迁在两千年前就承认"逐利"是人的普遍动机，并把它当作分析经济现象的起点——这在推崇义而讳言利的中国传统里非常罕见。注意他如何从"千乘之王"讲到"编户之民"：上下的社会层级共用同一条逻辑。<b>想一想：</b>这段话和你对古代"重义轻利"的印象冲突吗？史料与刻板印象冲突时该怎么办？</p>
+
+<h3>16.2 修昔底德《伯罗奔尼撒战争史》节选</h3>
+<blockquote>「使战争无可避免的真正原因，是雅典势力的增长因而引起斯巴达的恐惧。」</blockquote>
+<p><b>导读：</b>短短一句区分了"借口"与"深层原因"——这是因果分析的教科书式示范。后世国际关系学者把大国崛起引发的守成国恐惧称为"修昔底德陷阱"。<b>想一想：</b>把一个古代事件的概念提炼成"陷阱"式的通用框架，有什么好处？又有什么风险（是否简化了历史）？</p>
+
+<h3>16.3 E. H. 卡尔《历史是什么》节选</h3>
+<blockquote>「历史是现在与过去之间永无止境的对话。」</blockquote>
+<p><b>导读：</b>卡尔强调：历史学家不是被动的记录者，他带着时代的问题去审视过去——每一代人都会重写历史。但对话≠独白：过去会"回话"，证据会反驳你。<b>想一想：</b>你今天关心的什么问题，其实是你这个时代的人向过去提出的？</p>
+</section>
+
+<!-- CHAPTER 17 -->
+<section id="ch17">
+<h2>十七、史料精读练习（动手做考证）</h2>
+<p>两道练习，示范"像史学家一样读史料"的完整流程。先自己读，再对照示范。</p>
+
+<h3>练习一：正史中的可疑段落</h3>
+<div class="def">
+<p>「〈陈胜〉卒皆夜惊恐。旦日，卒中往往语，皆指目陈胜。……又强令吴广之次所旁丛祠中，夜篝火，狐鸣呼曰：『大楚兴，陈胜王』。」——《史记·陈涉世家》</p>
+</div>
+<p><b>示范解读步骤：</b></p>
+<ol>
+  <li><b>辨性质</b>：这是司马迁所写、距事发百年后的记载，属二手转述的一手时代文献（汉代人写秦末事）。</li>
+  <li><b>抓细节</b>："夜篝火，狐鸣呼"是密谋装神弄鬼——细节生动可信度高，但也可能是叙事渲染。</li>
+  <li><b>问立场</b>：司马迁把一场失败起义写入专门记载诸侯的"世家"，本身就是一种态度；他采信"鱼腹丹书、狐鸣鱼书"等神异情节，或许来自当时流传的起义叙事。</li>
+  <li><b>下判断</b>：可作为研究秦末局势与起义记忆的核心史料，但"神异"细节宜视为叙事传统而非事实本身——<b>结论：事件真实，细节分档采信</b>。</li>
+</ol>
+
+<h3>练习二：一则甲骨卜辞</h3>
+<div class="def">
+<p>「辛丑卜，贞：王宾（祭）大乙，亡尤。」（殷墟卜辞常见格式）</p>
+</div>
+<p><b>示范解读步骤：</b></p>
+<ol>
+  <li><b>断代与性质</b>：商王占卜记录，反映商人"事事占卜"的虔诚——这是当时王权与神权结合的直接证据。</li>
+  <li><b>提取信息</b>：商人祭祀"大乙"（商代先王，即成汤），说明祖先崇拜体系与祭祀谱系的存在。</li>
+  <li><b>互证</b>：与《史记·殷本纪》所记商王世系对照，王国维等证实大部分王名吻合——甲骨文反过来证明了《殷本纪》基本可信，这是"二重证据法"的著名案例。</li>
+  <li><b>推广</b>：一手史料（甲骨）与传世文献（史记）互相校验，是研究先秦史的基本功。</li>
+</ol>
+
+<div class="tip"><b>练习要诀：</b>拿到任何史料，按四步走——<b>辨性质 → 抓细节 → 问立场 → 下分层结论</b>。做完这两题，再回头读第二章的"史料批判"，你会秒懂。</div>
+</section>
+</main>
+</div>
+<button id="top" title="返回顶部">⬆</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠：点击部分标题栏展开/收起小节（标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

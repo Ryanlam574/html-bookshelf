@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万字梳理亚马逊新品推广 SOP - 学习笔记</title>
+<style>
+  :root {
+    --primary: #1a5fb4;
+    --accent: #e66100;
+    --bg: #f8f9fb;
+    --card: #ffffff;
+    --border: #e3e6ec;
+    --text: #2b3138;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f6e5c, #1a5fb4);
+    color: #fff; border-radius: 14px; padding: 32px 28px; margin-bottom: 28px;
+  }
+  header.hero h1 { font-size: 26px; margin-bottom: 8px; }
+  header.hero p { opacity: .92; font-size: 14px; }
+  header.hero a { color: #ffd9a0; text-decoration: none; }
+  nav.toc {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+  nav.toc ol { padding-left: 22px; }
+  nav.toc li { margin: 4px 0; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  section.card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 26px; margin-bottom: 24px;
+  }
+  section.card h2 {
+    font-size: 20px; color: var(--primary);
+    border-left: 5px solid var(--accent); padding-left: 12px; margin-bottom: 16px;
+  }
+  section.card h3 { font-size: 17px; color: var(--text); margin: 18px 0 8px; }
+  p, li { font-size: 15px; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  .tag { display: inline-block; background: #eef4fc; color: var(--primary);
+         border-radius: 6px; padding: 2px 10px; font-size: 13px; margin-right: 6px; }
+  .tip {
+    background: #fff8ec; border-left: 4px solid var(--accent);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .warn {
+    background: #fdeaea; border-left: 4px solid #d64545;
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .formula {
+    background: #f0f6ff; border: 1px dashed var(--primary);
+    padding: 10px 16px; border-radius: 8px; margin: 10px 0; font-size: 15px; font-weight: bold;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: #eef4fc; color: var(--primary); }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: #f4f7fb; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .mini-card b { color: var(--primary); }
+  .step {
+    background: #f4f7fb; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px; margin: 12px 0;
+  }
+  .step h3 { margin-top: 0; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>万字梳理：亚马逊新品推广 SOP</h1>
+  <p>来源：<a href="https://mp.weixin.qq.com/s/QS0PQebo5F1TojxCqufhmQ" target="_blank">微信公众号原文《万字梳理亚马逊新品推广SOP》</a>（AMZ卖家成长营）· 案例产品：宠物吸尘美容（dog grooming vacuum）</p>
+</header>
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#s1">利用 AI 快速创建亚马逊产品库</a></li>
+    <li><a href="#s2">快速完成关键词词库搭建（含特征词搜索热度）</a></li>
+    <li><a href="#s3">产品链接文案、图片、视频优化流程</a></li>
+    <li><a href="#s4">4 个链接优化小技巧</a></li>
+    <li><a href="#s5">亚马逊运营与供应商交流的必要性</a></li>
+    <li><a href="#s6">亚马逊推广数据模拟（加权平均）</a></li>
+    <li><a href="#s7">亚马逊推品的广告策略（四阶段）</a></li>
+    <li><a href="#s8">配套动作与最终输出表格</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s1">
+  <h2>一、利用 AI 快速创建亚马逊产品库</h2>
+
+  <div class="step">
+    <h3>第一步：获得产品数据源</h3>
+    <ol>
+      <li>打开卖家精灵的「选产品」功能</li>
+      <li>选择类目后，进行筛选</li>
+      <li>勾选主图进行下载</li>
+      <li>下载后的表格即为数据源</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h3>第二步：利用数据源进行筛选</h3>
+    <ol>
+      <li>将表格中的 ASIN 和标题复制到单独一个表格</li>
+      <li>将表格投喂给 GPT，让 AI 对产品进行分类。指令参考：</li>
+    </ol>
+    <div class="tip">💬 GPT 指令：「读取表格中的数据，请根据标题和图片主图链接确定哪些 asin 是属于 dog grooming vacuum。属于的 asin 后面填写 dog grooming vacuum，不属于的请填写 0。」<br><br>
+    <b>依据：</b>如果是 dog grooming vacuum 类型的产品，标题里可能出现这几个单词（不一定是这个顺序）。可判断标题是否包含 dog、grooming、vacuum——3 个词都包含，属于 dog grooming vacuum 的概率很大。</div>
+    <ul>
+      <li>本案例的类型有：dog clipper、dog grooming vacuum、dog clipper and trimmer kit、dog paw trimmer、accessories，均可按如上方式操作得到。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>第三步：手动数据校准</h3>
+    <p>因为 AI 判断产品类型有一定误差，所以需要<b>通过主图进行数据校准</b>，最终得到准确的产品库。</p>
+  </div>
+</section>
+
+<section class="card" id="s2">
+  <h2>二、快速完成关键词词库搭建</h2>
+
+  <h3>2.1 搭建链接筛选表并拓词</h3>
+  <ul>
+    <li>搭建链接筛选表，将产品 ASIN 复制到 <b>SIF 的拓词功能</b>中进行查询。</li>
+    <li><b>相关性系数的设置</b>（很多人问过）：设置好参数后，去查看参数临界点的相关性是否正确即可验证。比如设置了「低相关性的 3% 以下」，就去看这些关键词是否真的属于低相关，如果不是，继续调整系数直到满意为止。</li>
+  </ul>
+
+  <h3>2.2 三份数据源 + VLOOKUP 关联</h3>
+  <ol>
+    <li>将 SIF 拓词后的关键词<b>过滤掉不相关的词</b>，复制到卖家精灵「关键词挖掘 → 批量分析关键词」查询后导出。</li>
+    <li>同样的方式，将过滤后的关键词复制到<b>极目数据</b>「批量关键词查询」查询后导出。</li>
+    <li>现在有 3 份表格（SIF、卖家精灵、极目数据），通过 <b>VLOOKUP 函数</b>进行关联：
+      <ul>
+        <li>匹配得到卖家精灵的<b>点击集中度、前三 ASIN 转化率占比</b></li>
+        <li>匹配得到极目数据的<b>点击率、转化率、CPC、CPA</b> 等数据</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>2.3 初级词库的三个痛点与「共性词」方法</h3>
+  <div class="warn">
+    <b>痛点 1：</b>这么多关键词，链接文案埋词该如何选择？<br>
+    <b>痛点 2：</b>ABA 排名是针对一个词的，能否找到一类有共性的词？按一类词推广效果是否会更好？<br>
+    <b>痛点 3：</b>如果能找到共性词，该如何判断哪类共性词更优？
+  </div>
+  <p>方法：词库中包含 <b>Kit</b> 的关键词可称为一类共性词，包含 <b>Pet</b> 的是另一类共性词。判断哪类更好，依据两个维度：<span class="tag">依据1：关键词数量</span><span class="tag">依据2：关键词 ABA 排名</span></p>
+
+  <h3>2.4 核心概念：特征词搜索热度</h3>
+  <p>将每个关键词拆分成独立的单词，每个单词<b>共享对应关键词的 ABA 排名</b>：</p>
+  <table>
+    <tr><th>关键词</th><th>拆分出的特征词</th><th>ABA 排名</th></tr>
+    <tr><td>pet vacuum grooming kit</td><td>pet / vacuum / grooming / kit</td><td>395650</td></tr>
+    <tr><td>dog grooming kit vacuum</td><td>dog / grooming / kit / vacuum</td><td>74388</td></tr>
+  </table>
+  <div class="formula">搜索热度 = 1 ÷ 搜索频率排名（ABA 排名）</div>
+  <ul>
+    <li>ABA 排名<b>越小越好</b>，搜索热度<b>越大越好</b>，二者成反比，所以用倒数来计算热度。</li>
+    <li>除完后数值会非常小（几十分之一万），可以将所有数据<b>统一乘以 10 万或 1 万</b>，不影响数据之间的可比性。本例计算后「kit（套装）」这个特征词的搜索热度为 <b>1.59</b>。</li>
+  </ul>
+  <div class="tip">💡 工具：用 <b>VBA 代码写的拆分关键词表格</b>（此前社群分享过，原本用于广告搜索词的词根拆分）——只要把第二列替换成 ABA 排名，就能拆分出所有词根及对应的 ABA 排名，避免几百个关键词手动计算的巨大工作量。</div>
+  <ol>
+    <li>先把关键词的 ABA排名 转化成搜索热度：搜索热度 = 1 / 搜索频率排名 × 100000</li>
+    <li>利用拆分关键词表格得到每个特征词的搜索热度</li>
+    <li>做<b>透视表</b>统计，得到所有关键词的特征词搜索热度排名</li>
+  </ol>
+  <div class="warn">除了特征词搜索热度，还要考虑<b>特征词的相关性</b>和<b>关键词数量</b>。比如 for 是介词，dog、pet 是对象、几乎所有词都包含，grooming 和 vacuum 才是核心词——要根据实际情况选择最适合的 Top 特征词。本案例根据这三个维度选出：<b>毛发、套装、剪子、脱落、刷子</b> 5 个特征词。</div>
+
+  <h3>2.5 初级词库处理与二次拓词</h3>
+  <ul>
+    <li>对初级关键词词库进行处理，根据相关性、ABA 排名将关键词<b>根据属性进行分类</b>。</li>
+    <li>依次对关键词进行拓词，找到更多长尾词。拓词方法很多，分享 2 种：
+      <ol>
+        <li><b>方法一：</b>通过谷歌插件将下拉框的搜索词全部下载（Universal Keyword Planner box）</li>
+        <li><b>方法二：</b>通过 SIF「以词拓词」功能进行拓词</li>
+      </ol>
+    </li>
+    <li>将拓展后的关键词通过卖家精灵「批量分析关键词」查询 ABA 排名。<b>注意：</b>很多关键词查不到 ABA 排名属于正常。</li>
+    <li>最终得到完整的关键词词库。</li>
+  </ul>
+</section>
+
+<section class="card" id="s3">
+  <h2>三、产品链接文案、图片、视频优化流程</h2>
+
+  <h3>3.1 竞品文案数据收集</h3>
+  <ul>
+    <li>把链接筛选表中的同类产品 ASIN 复制到卖家精灵的<b>集合链接</b>功能，输入后会生成一个所有 ASIN 的合集链接。</li>
+    <li>利用卖家精灵插件下载产品的<b>标题、卖点和参数</b>等信息。</li>
+    <li>用 <b>AMZ 123 做词频分析</b>——高频词肯定是我们埋词和推广的重点关注对象。</li>
+  </ul>
+
+  <h3>3.2 评论分析（Shulex）</h3>
+  <ul>
+    <li>将产品 ASIN 复制到 <b>Shulex</b> 进行评论分析，可以看到：这类产品的<b>使用场景</b>、<b>好评差评</b>、<b>目前未被满足的需求</b>。</li>
+    <li>案例：差评里的「对毛发的无效切割、吸力小」；未被满足的需求里的「更多附件套装、更长的使用寿命」等。</li>
+    <li>将 Shulex 查询后的结果复制整理到表格。</li>
+  </ul>
+  <div class="warn">⚠️ 撰写文案时不要忘记<b>透视客户的需求</b>，需求就是产品的卖点机会。另外，极目数据的「竞品破圈流量」功能可以批量查询 ASIN，统计出流量最多的细分市场——细分市场代表买家需求的一系列买家搜索词和商品合集。一定不要忘了这个步骤，不然新算法 <b>Cosmo</b> 会少很多推荐流量。</div>
+
+  <h3>3.3 用 ChatGPT 生成五点卖点</h3>
+  <p>把刚开始下载的五点描述和标题表格 + Shulex 表格投放到 ChatGPT 里，得到产品的五个卖点：</p>
+  <ol>
+    <li><b>省力省时：</b>方便给宠物进行毛发美容护理，相比传统手动方式更省力省时。</li>
+    <li><b>吸力强 + 安静：</b>吸力强，但要同时保持安静。</li>
+    <li><b>容易清洁：</b>客户用吸尘器给宠物美容的目的就是省时省力，吸尘器本身难打理就违背需求了。</li>
+    <li><b>更多配件：</b>需要更多配件去适合更多的宠物。</li>
+    <li><b>更长寿命：</b>吸尘器要有更长的使用寿命。</li>
+  </ol>
+
+  <h3>3.4 埋词检查与敏感词排查</h3>
+  <ul>
+    <li>五点确认好后，结合<b>关键词词库和特征词搜索热度</b>进行埋词。</li>
+    <li><b>痛点：</b>文案撰写完后如何检查埋词是否正确？人工检查非常慢。</li>
+    <li><b>解法：</b>「查询文案埋词字数的工具」表格——左边是需要埋的关键词，右边是撰写的标题/描述/详情文案。点击开始统计后，可看到这些词在各位置出现的次数；如果总次数为 0，就要重点分析是否埋词有误。</li>
+    <li><b>敏感词：</b>文案写了敏感词会提示报警，可很大程度避免后期因敏感词下架的风险（使用敏感词排查工具）。</li>
+  </ul>
+  <div class="tip">📎 延伸阅读（原文推荐）：<a href="https://mp.weixin.qq.com/s?__biz=Mzk0MjYzMTEzNA==&mid=2247487666&idx=1&sn=f34a8de2622fb79f8aa441b43a9e852a&scene=21#wechat_redirect">《查询文案中敏感词的工具》</a></div>
+
+  <h3>3.5 图片、视频、A+ 分析</h3>
+  <ul>
+    <li>通过卖家精灵插件下载竞争对手的<b>图片、视频、A+</b>，把 Top100 卖家的素材都下载下来分析。</li>
+  </ul>
+  <div class="warn">运营抱怨美工做的图片/A+/视频效果不好？反问一句：运营是否有将图片想要展示的卖点告知美工？如果告知了而美工无法实现，可以通过付费方式找其他渠道解决。美工对产品熟悉度是不够的，运营要先把自己的工作做到位。运营提出想法和表达目的，让美工去设计实现。</div>
+  <p>案例对应关系：</p>
+  <table>
+    <tr><th>卖点</th><th>图片表达方式</th></tr>
+    <tr><td>相比传统修剪方式更省力</td><td>使用对比的方式进行展示</td></tr>
+    <tr><td>噪音小</td><td>使用时另一个宠物在睡觉来表述</td></tr>
+    <tr><td>吸力大</td><td>使用夸张的方式去表示</td></tr>
+  </table>
+  <p>整个链接优化可参考《Listing 精细化上架 SOP》。</p>
+</section>
+
+<section class="card" id="s4">
+  <h2>四、4 个链接优化小技巧</h2>
+
+  <div class="step">
+    <h3>技巧 1：定价策略</h3>
+    <p>定价策略大致分 3 类：<span class="tag">低价螺旋</span><span class="tag">高价高 Coupon</span><span class="tag">合理定价合理优惠</span></p>
+    <ul>
+      <li>定价策略<b>没有好坏之分，只有是否适合</b>。比如低价螺旋起量相对容易，但提价难度很大。</li>
+      <li>不要拍脑袋决定，一定要通过数据统计分析得出结论。</li>
+      <li>利用《卖家精灵链接筛选表》（含原价、会员价、优惠券）对价格进一步处理，得到<b>真实价格及优惠幅度</b>：部分产品设会员价的同时还有优惠券，有些是直接减免金额、有些是百分比，需转换后叠加并做区间判断。</li>
+      <li><b>数据透视结论（本案例）：</b>优惠幅度在 20～30% 的月销量最多；真实售价在 60～90 销量最多 → 建议使用<b>合理定价适当优惠</b>的定价策略。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>技巧 2：Search Terms 埋词</h3>
+    <ul>
+      <li>很多卖家反查大卖的 search term 发现没填写，就认为 search term 不重要。但亚马逊官方分享过 search term 有<b>打标签</b>的作用。</li>
+      <li>佐证一：11 月很多卖家的关键词排名丢失，联系亚马逊团队得到的回复是让卖家在 search term 里进行填写。</li>
+      <li>佐证二：年初测试新品期在 search term 里填写主核心词，发现新品<b>收录更快</b>。</li>
+      <li><b>当前策略：</b>新品期——填写最核心的 10 个关键词；稳定期之后——填写标题和卖点没有出现过的词。</li>
+      <li><b>如何找「没出现过的词」？</b>不要手动排查，用「快速获得 ST 埋词的表格」：左边是要埋的关键词，右边是标题五点描述，VBA 代码检测去重后得到文案中没有出现过的词，就这么简单。</li>
+      <li>想查询竞争对手的 search term 可用原文提供的链接。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>技巧 3：多次上传链接</h3>
+    <ul>
+      <li><b>目的：</b>用多个链接增加触发合规性审核的概率。链接卖得好好的突然来一个审核，很容易打乱运营推广节奏；提前主动触发合规审核做不到，能做的就是正式售卖前多上一些链接，人为增加触发概率。</li>
+      <li>多次上传不同文案的链接后查询<b>权威链接</b>，看哪一个被抓取的是最佳的，就用这个链接做推广。</li>
+      <li>上传后通过亚马逊后台<b>手动广告系统推荐的关键词</b>判断相关性——相关性越高的链接，作为推广链接。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>技巧 4：QA 布局</h3>
+    <ul>
+      <li>QA 被亚马逊隐藏后很多卖家觉得 QA 不重要——<b>观点不同</b>：QA 带有文案、图片、视频，仍是链接的一个板块，现在只是隐藏不是没有；面向买家的购物 AI <b>Rufus 也能抓取 QA 里的文案</b>，所以 QA 不能不做。</li>
+      <li><b>QA 还是推广手段：</b>QA 流程是买家提问后，亚马逊把问题推送给以前买过产品的客户（包括卖家）。推送给买过的客户，不就是一个<b>再次曝光</b>的方式吗？所以 QA 不仅仅要做，还要<b>长期做</b>。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card" id="s5">
+  <h2>五、亚马逊运营与供应商交流的必要性</h2>
+  <p>很多卖家认为运营不需要与供应商交流，认为这是选品同事的工作；也有公司因供应链保密性禁止运营接触供应商。作者并不认可「运营不接触供应商」——即使因保密性不能直接接触，也希望有权限的人员将沟通后的总结告知运营。必要性体现在四个方面：</p>
+
+  <div class="step">
+    <h3>一、了解产品的生产周期</h3>
+    <ol>
+      <li><b>关系到新品发货时间：</b>新品上市时间对市场竞争力影响重大。任何正常产品都会经历导入、成长、成熟、衰退四个阶段（产品生命周期）。新品什么时候能生产发货，关系到销售端处于哪个阶段——不同阶段的运营策略有很大不同。</li>
+      <li><b>关系到补货策略：</b>补货策略的制定需要基于生产周期。了解周期后可以更准确地预测库存需求，避免断货或过度库存，优化资金流和库存成本。</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h3>二、沟通产品的包装尺寸</h3>
+    <p>包装尺寸对亚马逊配送费用有直接影响。通过与供应商沟通优化包装设计，可以降低产品体积，减少配送费用、提高利润空间。</p>
+    <div class="tip">💭 有多少卖家是直接使用供应商的包装的？——精细化运营真的做到精细化了吗？</div>
+  </div>
+
+  <div class="step">
+    <h3>三、供应商是反馈接收器</h3>
+    <ol>
+      <li><b>已出货产品的反馈：</b>供应商作为生产方，必定会收到很多其他分销商的反馈，就好比产品前台评论分析。通过沟通了解客户反馈（特别是痛点问题），可以帮助运营团队及时调整产品、提升客户满意度。</li>
+      <li><b>未来可能迭代的方式方法：</b>沟通还可以涉及产品未来迭代，探讨改进空间（功能升级、设计优化等），以适应市场变化和消费者需求。</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h3>四、拿到实物进行试用 + 用户体验地图</h3>
+    <p>运营亲自试用产品，可以更直观地了解产品实际表现，从而在产品描述、营销策略上做出更准确的决策。</p>
+    <div class="mini-card"><b>用户体验地图（User Experience Map）：</b>一种可视化工具，描述用户在使用产品或服务过程中经历的各个阶段、触点、行为、情感反应及潜在痛点。它从用户视角出发描绘用户与产品交互的体验情况，帮助团队理解需求、优化设计。<br><br>
+    <b>应用方式：</b>试用，把自己当成客户——从收到包裹开始模拟、安装、使用，总结使用过程中的不好之处，从而做出产品改进并明确产品使用场景，对推广成功非常重要。</div>
+  </div>
+  <p>这部分内容原计划在千人大会 PPT 中，后因衔接问题删除，现补上。</p>
+</section>
+
+<section class="card" id="s6">
+  <h2>六、亚马逊推广数据模拟</h2>
+  <p>推广数据模拟在之前的千人大会上已有非常详细的拆解，没有用过的卖家一定要用起来。其他指标都比较简单，这里分享 <b>CPC、转化率</b>等指标如何计算：</p>
+  <div class="warn">问题：关键词库中「在家减少宠物毛发」的点击转化率只有 11.97%，「宠物梳理用品」的转化率有 19%。模拟时点击转化率该怎么算？把两者相加除以 2 吗？——肯定不能如此简单粗暴。</div>
+  <h3>两个统计概念</h3>
+  <ul>
+    <li><b>算术平均数：</b>直接相加除以个数（即前述的简单做法）。</li>
+    <li><b>加权算术平均数：</b>不同关键词对链接的影响有高低之分（权重），在考虑权重的基础上计算平均值。</li>
+  </ul>
+  <h3>权重的计算步骤</h3>
+  <p>权重可以用关键词词库中关键词的<b>出单数量</b>（周销量）来衡量：</p>
+  <ol>
+    <li>根据推广策略选择了这些关键词后，先对<b>周销量求和</b>；</li>
+    <li>用关键词的周销量 ÷ 总周销量，得到该关键词在所选关键词中的<b>权重</b>；</li>
+    <li>关键词的点击转化率 × 权重，得到<b>权重转化率</b>；</li>
+    <li>将所有关键词的权重转化率求和，得到这些关键词的<b>加权转化率</b>。</li>
+  </ol>
+  <p>这个逻辑不仅把推广策略考虑了进去，也把不同关键词的影响力考虑了进去，计算出的点击转化率更合理，对数据模拟准确性的提升也不少。</p>
+  <div class="tip">💡 表格的使用只需要填写黄色部分内容，其他内容都会自动更新计算。</div>
+</section>
+
+<section class="card" id="s7">
+  <h2>七、亚马逊推品的广告策略</h2>
+
+  <h3>广告策略前的 3 个问题</h3>
+  <div class="mini-card">
+    <b>问题 1：</b>新品推广期间会开自动广告吗？大部分人会。目的是引流、拓词。但现实是自动广告跑出很多不精准流量，然后要去做否词——这时候亚马逊会认为我们的产品是「四不像」产品。<br><br>
+    <b>问题 2：</b>有没有觉得新品推广期间 ACOS 不可控？经常出现 100%、200% 甚至 300%？有办法解决吗？<br><br>
+    <b>问题 3：</b>是否有比较通用的清晰广告推广策略？广告策略不能复制，但借鉴也得找有普遍性的。
+  </div>
+
+  <div class="step">
+    <h3>第一阶段：打收录 + 控 ACOS</h3>
+    <ul>
+      <li><b>分组 1：</b>包含 hair 的关键词且 ABA 排名 30 万名以内（维度需按不同产品重新设定）→ 手动广告精准匹配、<b>固定竞价、建议竞价 1.2 倍、预算 10 美金</b>。目的是<b>打收录</b>，所以低预算，也不在意这个广告活动的 ACOS。</li>
+      <li><b>分组 2：</b>包含 hair 且 ABA 排名大于 30 万的关键词 → 手动广告精准匹配、<b>固定竞价、CPC 1.13、高预算</b>。</li>
+    </ul>
+    <p><b>疑问 1：CPC 1.13 怎么算的？</b>可接受 ACOS 设为 30%，通过数据模拟表知道第一阶段客单价 63 美金、转化率 6%。</p>
+    <div class="formula">CPC = ACOS ×（客单价 × 转化率）= 30% × 63 × 6% ≈ 1.13</div>
+    <p><b>疑问 2：这样设置的目的是什么？</b>新品的一大痛点是 ACOS 爆表。根据 ACOS 反推 CPC，并采用固定竞价——是不是就可以把 ACOS 限制在一个较为恒定的值？</p>
+    <p><b>疑问 3：CPC 这么低，能有曝光和点击吗？</b></p>
+    <ul>
+      <li>采用精准匹配时，如果换广泛/词组匹配会有更多曝光——但曝光点击的来源依然要落地到关键词上，这说明词库没做好；词库做得完善的话，精准匹配的效果应该跟广泛/词组一致。</li>
+      <li>曝光点击不足与 CPC 有关。可通过调高可接受 ACOS（30% → 40% 甚至 50%）来调整。设计广告策略的目的是<b>控制 ACOS</b>，不是限制 ACOS。</li>
+      <li><b>重要——合力打法：</b>广告活动中某个包含 hair 的词出单，可以提升整个广告活动中<b>所有包含 hair 的关键词</b>的权重。已有不少案例说明该策略可以落地。</li>
+      <li>关键词词库选了 5 个特征词，所以其他特征词也按此策略开启对应的广告活动。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>第二阶段：单词单组打「搜索结果其余位置」</h3>
+    <ul>
+      <li>将第一阶段关键词中<b>自然排名进前三页</b>的拉出来开单词单组：固定竞价、<b>CPC 0.45 美金、搜索结果其余位置 200%</b>。</li>
+      <li><b>CPC 0.45 的由来：</b>第一阶段 ABA 排名小于 30 万的长尾词 CPC 是 1.13，拉出来做单词单组提高 20% 竞价（→1.35）；目的是跑「搜索结果其余页面」，所以设置较低的竞价和百分比控制广告位，先设定百分比 200%，反推得到 CPC ≈ 0.45 美金。</li>
+      <li><b>为什么打其余位置而不是首页顶部？</b>新品评论、权重难与 Top 直接竞争，打首页顶部不明智。其余位置的好处：① 可提升关键词自然排名；② CPC 竞价要求较低；③ 位置靠后，竞争对手相对薄弱，转化率相对好。</li>
+      <li>同时开启 <b>SBV 视频广告</b>投放出单多的关键词，CPC 和预算较低。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>第三阶段：尝试首页顶部 + 捡漏</h3>
+    <ul>
+      <li>对<b>自然排名进首页</b>的关键词，增加<b>首页顶部 200%</b>，CPC 为 0.45 美金。</li>
+      <li>目的从其余位置转移到首页顶部：已经有上过首页顶部的经历（虽然可能是偶然），至少说明这个词的权重有机会冲击首页顶部。</li>
+      <li>为什么 CPC 还是 0.45 不加？第二阶段已积累不少权重，同样 CPC 广告位更靠前；而且目的不是把所有广告位全部转移到首页顶部，而是<b>尝试性进攻</b>。</li>
+      <li>开启<b>海量关键词捡漏</b>：竞价为建议竞价的 10%，提高或降低，增加订单。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>第四阶段：集中火力强推首页顶部</h3>
+    <ul>
+      <li>针对<b>主核心词</b>精准投放，通过百分比强推首页顶部，必要时采取提高或降低。</li>
+      <li>对<b>进入过首页顶部的长尾关键词</b>精准投放，通过百分比强推首页顶部，必要时提高或降低。此时是集中火力进攻，链接排名也要在前 20 名了。</li>
+      <li>对主核心词排名<b>前 40 名的 ASIN</b> 进行定位（SP、SD 看竞价）：精准、建议竞价 1.2 倍、固定竞价、中等预算。</li>
+      <li>开启自动广告：建议竞价的中位数、低预算，进行流量拓展。</li>
+    </ul>
+  </div>
+
+  <div class="tip">💡 整个广告策略的主要目的：<b>在控制 ACOS 的情况下，跑出前三页的属性长尾词 → 打搜索结果页面不断提权 → 最后测试首页顶部</b>。策略中包含了属性打法、合力打法、农村包围城市的思维——在不浪费广告费的情况下，把产品推起来。</div>
+</section>
+
+<section class="card" id="s8">
+  <h2>八、配套动作与最终输出表格</h2>
+  <ul>
+    <li><b>评论获取计划：</b>配合广告策略制定，不同阶段会用到绿标、国际绿标、私域流量、明信片等不同策略。</li>
+    <li><b>其他配合手段：</b>价格调控、秒杀、站外推广等，让广告策略以最佳状态落地。输出《推广目标及推广计划》表。</li>
+    <li><b>运营数据记录（SOP 最后一个板块）：</b>推广过程中要求运营对产品的日常数据、广告数据、自然订单占比、盈利情况等做详细统计，对产品的推广情况有非常清楚的了解；同时记录好<b>每天核心词广告位和自然位的排名</b>——这对广告优化有非常重要的作用。</li>
+  </ul>
+  <div class="tip">📎 原文提供：整个推广流程走完的输出表格，私信「新品推广SOP」可自动回复发送；更多分享可关注作者公众号。</div>
+</section>
+
+<footer>整理自微信公众号文章《万字梳理亚马逊新品推广SOP》 · 仅供个人学习使用</footer>
+
+</div>
+</body>
+</html>

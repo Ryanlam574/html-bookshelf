@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok 广告投放与 GMV Max · 从0到1学习手册</title>
+<style>
+  :root{
+    --blue:#FE2C55;--blue-d:#d91f42;--cyan:#25F4EE;--dark:#0d0d12;--dark-2:#181820;--ink:#243244;--muted:#5b6b7e;
+    --bg:#eef1f6;--card:#ffffff;--line:#e2e8f2;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;
+    --gold:#f5b83d;--radius:16px;--shadow:0 1px 3px rgba(16,31,56,.06),0 10px 28px rgba(16,31,56,.08);
+    --w:1920px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;scroll-padding-top:56px;}
+  body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:
+    radial-gradient(1200px 500px at 85% -50px,#fe2c5522,transparent),
+    radial-gradient(900px 400px at 10% -50px,#25f4ee22,transparent),
+    linear-gradient(180deg,#f2f5fa 0%,var(--bg) 400px);
+    color:var(--ink);line-height:1.85;font-size:16px;}
+  ::selection{background:#fe2c5533;}
+
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));z-index:99;transition:width .1s linear;box-shadow:0 0 8px rgba(254,44,85,.5);}
+
+  .layout{display:flex;max-width:none;margin:0 auto;}
+  nav{width:280px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 15px;background:linear-gradient(180deg,var(--dark) 0%,var(--dark-2) 100%);color:#c7d2e2;}
+  nav h3{color:#fff;font-size:15px;letter-spacing:2px;margin-bottom:16px;display:flex;align-items:center;gap:9px;}
+  nav h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);}
+  nav a{display:block;color:#c7d2e2;text-decoration:none;padding:8px 12px;border-radius:9px;font-size:14px;margin:1px 0;border-left:3px solid transparent;transition:all .15s;}
+  nav a:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateX(2px);}
+  nav a.on{background:rgba(254,44,85,.20);color:#fff;border-left-color:var(--blue);}
+  nav::-webkit-scrollbar{width:6px;} nav::-webkit-scrollbar-thumb{background:#2a3d5c;border-radius:3px;}
+
+  main{flex:1;padding:34px 60px 64px;min-width:0;max-width:1800px;margin:0 auto;}
+  header.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d0d12 0%,#1c1c26 55%,#3a1c26 100%);color:#fff;border-radius:20px;padding:52px 46px;margin-bottom:28px;box-shadow:var(--shadow);}
+  header.hero::before{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(254,44,85,.14);}
+  header.hero::after{content:"";position:absolute;right:70px;bottom:-90px;width:210px;height:210px;border-radius:50%;background:rgba(37,244,238,.10);}
+  header.hero h1{font-size:35px;margin-bottom:12px;letter-spacing:.5px;}
+  header.hero h1 em{font-style:normal;color:var(--blue);}
+  header.hero p{opacity:.92;font-size:15.5px;}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px 38px;margin-bottom:26px;box-shadow:var(--shadow);}
+  h2{display:flex;align-items:center;gap:13px;color:var(--dark);font-size:22px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+  .toc-num{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;box-shadow:0 4px 10px rgba(254,44,85,.35);}
+  h3{color:#8e1c33;font-size:17.5px;margin:24px 0 9px;padding-left:11px;border-left:4px solid var(--blue);}
+  h4{font-size:15px;margin:15px 0 6px;color:#334155;}
+  p{margin-bottom:11px;}
+  ul,ol{margin:6px 0 13px 24px;}
+  li{margin-bottom:7px;}
+  b{color:#12233c;}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;margin:13px 0;font-size:14.5px;border:1px solid var(--line);border-radius:11px;overflow:hidden;}
+  th{background:#fdeaee;color:#8e1c33;text-align:left;font-size:14px;}
+  th,td{border-bottom:1px solid var(--line);padding:10px 14px;vertical-align:top;}
+  td:not(:last-child),th:not(:last-child){border-right:1px solid var(--line);}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:#f8fafd;}
+  tr:hover td{background:#f2f7ff;}
+
+  .tip,.warn,.bad-case,.good{border-radius:11px;padding:14px 19px;margin:14px 0;font-size:14.5px;line-height:1.8;}
+  .tip{background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #2563eb;}
+  .warn{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--warn);}
+  .bad-case{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid var(--bad);}
+  .good{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid var(--ok);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:15px;margin:15px 0;}
+  .card{background:linear-gradient(180deg,#f8fafc,#fff);border:1px solid var(--line);border-radius:13px;padding:17px 19px;font-size:14.5px;transition:all .15s;}
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(16,31,56,.10);border-color:#c7d7ee;}
+  .card b{color:#8e1c33;}
+
+  .tag{display:inline-block;background:#ffe4ea;color:#c11d3f;font-size:12px;padding:2px 11px;border-radius:20px;margin:2px 6px 2px 0;}
+  .kbd{background:#e2e8f0;border-radius:4px;padding:1px 6px;font-size:13px;font-family:monospace;}
+  .formula{background:var(--dark);color:#7dd3fc;padding:16px 22px;border-radius:11px;font-family:Consolas,monospace;font-size:14.5px;margin:13px 0;line-height:1.95;overflow-x:auto;}
+  footer{text-align:center;color:#8296ad;font-size:13px;padding:26px 20px 42px;}
+  .part{margin:40px 0 22px;padding:20px 26px;border-radius:15px;background:linear-gradient(135deg,var(--dark) 0%,#2a1520 100%);color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .part::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(254,44,85,.12);}
+  .part small{display:block;color:#9db4d4;letter-spacing:3px;font-size:11px;margin-bottom:5px;}
+  .part b{font-size:20px;color:#fff;}
+  .part span{color:var(--cyan);font-size:13px;margin-left:10px;}
+  .part p{margin:6px 0 0;font-size:13.5px;color:#c7d2e2;}
+  .grp{color:#8fa3bd;font-size:11px;letter-spacing:2px;margin:15px 10px 4px;padding-bottom:3px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .grp:first-of-type{margin-top:2px;}
+
+  #topBtn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;border:none;background:var(--dark);color:#fff;font-size:17px;cursor:pointer;opacity:0;pointer-events:none;transition:all .2s;box-shadow:var(--shadow);z-index:98;}
+  #topBtn.show{opacity:.85;pointer-events:auto;}
+  #topBtn:hover{opacity:1;transform:translateY(-2px);}
+
+  @media(max-width:1440px){ main{padding:28px 34px 56px;} nav{width:250px;} }
+  @media(max-width:1200px){ main{padding:24px 22px 56px;} }
+
+  @media(max-width:900px){
+    .layout{flex-direction:column;}
+    nav{display:none;}
+    main{padding:14px 12px 76px;}
+    section{padding:20px 15px;border-radius:13px;}
+    header.hero{padding:30px 20px;border-radius:13px;}
+    header.hero h1{font-size:23px;}
+    h2{font-size:18px;gap:9px;}
+    .toc-num{width:32px;height:32px;font-size:14px;border-radius:9px;}
+    h3{font-size:15.5px;}
+    body{font-size:15px;}
+    table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;}
+    td,th{padding:8px 11px;}
+    .formula{font-size:12px;padding:12px 14px;}
+    .grid{grid-template-columns:1fr;}
+    .tip,.warn,.bad-case,.good{padding:12px 14px;}
+    #topBtn{right:14px;bottom:20px;width:40px;height:40px;}
+
+    #tocBtn{position:fixed;left:14px;bottom:20px;z-index:98;border:none;cursor:pointer;
+      background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;
+      display:flex;align-items:center;gap:8px;padding:12px 19px;border-radius:28px;
+      font-size:14px;font-weight:600;box-shadow:0 6px 18px rgba(254,44,85,.45);}
+    #tocBtn .pct{background:rgba(255,255,255,.22);border-radius:12px;padding:1px 9px;font-size:12px;font-weight:700;}
+    #tocMask{position:fixed;inset:0;background:rgba(10,22,40,.55);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;}
+    #tocMask.open{opacity:1;pointer-events:auto;}
+    #tocPanel{position:fixed;left:0;top:0;bottom:0;width:min(80vw,330px);z-index:100;
+      background:linear-gradient(180deg,var(--dark) 0%,var(--dark-2) 100%);color:#c7d2e2;
+      transform:translateX(-100%);transition:transform .25s ease;overflow-y:auto;padding:18px 14px 30px;}
+    #tocPanel.open{transform:translateX(0);}
+    #tocPanel .hd{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:12px;}
+    #tocPanel .hd b{color:var(--cyan);font-size:13px;font-weight:600;}
+    #tocPanel .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin-bottom:14px;overflow:hidden;}
+    #tocPanel .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:2px;}
+    #tocPanel a{display:flex;align-items:center;gap:9px;color:#c7d2e2;text-decoration:none;padding:10px 11px;border-radius:8px;font-size:13.5px;margin:1px 0;border-left:3px solid transparent;}
+    #tocPanel a .n{flex-shrink:0;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.08);font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;}
+    #tocPanel a.on{background:rgba(254,44,85,.22);color:#fff;border-left-color:var(--blue);}
+    #tocPanel a.on .n{background:var(--blue);color:#fff;}
+  }
+  @media(min-width:901px){#tocBtn,#tocMask,#tocPanel{display:none!important;}}
+  @media print{
+    nav,#topBtn,#progress{display:none;}
+    section{box-shadow:none;border:none;page-break-inside:avoid;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="topBtn" title="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button id="tocBtn">☰ 目录 <span class="pct" id="tocPct">0%</span></button>
+<div id="tocMask"></div>
+<div id="tocPanel">
+  <div class="hd"><span>📕 目录</span><b id="tocProg">0 / 34 章</b></div>
+  <div class="bar"><i id="tocBar"></i></div>
+  <div id="tocLinks"></div>
+</div>
+<div class="layout">
+<nav>
+  <h3>📕 目录</h3>
+  <div class="grp">卷一 · TikTok 广告投放通用篇</div>
+  <a href="#ch29">29 · 广告样式与广告位</a>
+  <a href="#ch30">30 · 推广目标与账户结构</a>
+  <a href="#ch31">31 · 受众定向与出价预算</a>
+  <a href="#ch32">32 · 创意内容制作</a>
+  <a href="#ch33">33 · 数据追踪、政策与结算</a>
+  <div class="grp">卷二 · TikTok GMV Max 深度篇</div>
+  <div class="grp">PART 01 · 认识篇</div>
+  <a href="#ch0">0 · 认识 GMV Max：从手动挡到自动驾驶</a>
+  <a href="#ch1">1 · 核心概念与术语</a>
+  <a href="#ch2">2 · Product vs LIVE GMV Max</a>
+  <div class="grp">PART 02 · 搭建篇</div>
+  <a href="#ch3">3 · 投放前准备与账户授权</a>
+  <a href="#ch4">4 · 创建 Product GMV Max</a>
+  <a href="#ch5">5 · LIVE GMV Max 与直播 SOP</a>
+  <div class="grp">PART 03 · 出价与预算</div>
+  <a href="#ch6">6 · ROI 目标怎么定</a>
+  <a href="#ch7">7 · 预算设置与 Max Delivery</a>
+  <div class="grp">PART 04 · 素材篇</div>
+  <a href="#ch8">8 · 素材来源与授权体系</a>
+  <a href="#ch9">9 · 素材状态与探索机制</a>
+  <a href="#ch10">10 · Creative Boost 素材加热</a>
+  <a href="#ch11">11 · 素材生产与测试策略</a>
+  <div class="grp">PART 05 · 数据与优化</div>
+  <a href="#ch12">12 · 归因逻辑与报表解读</a>
+  <a href="#ch13">13 · 冷启动：前 5 周节奏</a>
+  <a href="#ch14">14 · 日常优化与问题排查</a>
+  <a href="#ch15">15 · ROI Protection 与 Promotion Days</a>
+  <div class="grp">PART 06 · 进阶篇</div>
+  <a href="#ch16">16 · 增量测试与真实回报</a>
+  <a href="#ch17">17 · 达人联动与利润经营</a>
+  <div class="grp">PART 07 · 收尾</div>
+  <a href="#ch18">18 · 高频问题 FAQ</a>
+  <a href="#ch19">19 · 从0到1行动清单</a>
+  <div class="grp">PART 08 · 案例与底层逻辑</div>
+  <a href="#ch20">20 · 案例复盘：8个真实打法拆解</a>
+  <a href="#ch21">21 · 底层逻辑：竞价漏斗与eCPM</a>
+  <a href="#ch22">22 · 不降ROI的放量方法论</a>
+  <a href="#ch23">23 · 投放思路：生命周期打法</a>
+  <a href="#ch24">24 · LIVE 深度案例拆解</a>
+  <div class="grp">卷三 · 达人与店铺经营篇</div>
+  <a href="#ch25">25 · 达人建联 SOP</a>
+  <div class="grp">PART 09 · 店铺经营</div>
+  <a href="#ch26">26 · 选品与 Listing</a>
+  <a href="#ch27">27 · 店铺运营：流量、履约与健康分</a>
+  <a href="#ch28">28 · 店铺经营案例：多引擎协同</a>
+</nav>
+<main>
+<header class="hero">
+  <h1>TikTok Shop <em>GMV Max</em> 广告从0到1 · 学习手册</h1>
+  <p>卷一 通用广告投放（29-33章）→ 卷二 GMV Max 深度篇（0-24章）→ 卷三 达人与店铺经营（25-28章），一套两轨完整的 0-1 教程书</p>
+  <p style="margin-top:8px;font-size:13px;opacity:.75;">适用市场：美国 / 英国 / 东南亚六国（印尼、马来、菲律宾、泰国、越南、新加坡）等 · 更新至 2026-12</p>
+</header>
+
+<div class="part"><small>卷一 · 建议最先阅读</small><b>TikTok 广告投放通用篇<span>广告样式 · 推广目标 · 定向出价 · 创意 · 数据合规</span></b><p>独立站、APP、品牌与线索业务走的通用广告体系，也是理解 GMV Max 的坐标系。本章编号为 29-33（接全书末尾），但请最先阅读本卷。</p></div>
+
+<section id="ch29">
+  <h2><span class="toc-num">29</span>广告样式与广告位</h2>
+  <h3>29.1 先分清两条轨道</h3>
+  <table>
+    <tr><th>你的业务</th><th>走哪条轨道</th></tr>
+    <tr><td>TikTok Shop 站内成交</td><td><b>GMV Max（卷二）</b>——Shop Ads 唯一自动化广告产品</td></tr>
+    <tr><td>独立站 / 第三方电商</td><td>通用广告：商品销量目标 + Pixel/事件追踪</td></tr>
+    <tr><td>APP 下载与活跃</td><td>通用广告：应用推广目标 + SDK</td></tr>
+    <tr><td>品牌曝光 / 线索收集</td><td>通用广告：品牌互动 / 线索目标</td></tr>
+  </table>
+  <p>两条轨道共用一套创意审美（第 32 章）与合规底线（第 33 章），但账户结构、定向与出价完全不同——通用广告里方向盘在你手里，GMV Max 里方向盘交给系统（第 21 章）。</p>
+  <h3>29.2 素材形态</h3>
+  <p>主流为<b>竖屏短视频</b>（9:16）；部分版位与目标支持<b>图片、轮播（Carousel）、试玩广告（Playable）</b>。竖屏视频是默认答案；图片/轮播用于商品展示型目标；试玩用于 APP 推广。</p>
+  <h3>29.3 常见广告位</h3>
+  <table>
+    <tr><th>广告位</th><th>形态与特点</th><th>适用场景</th></tr>
+    <tr><td><b>信息流 In-Feed</b></td><td>穿插在推荐页的原生竖屏视频，带 CTA 组件</td><td>测品、互动、转化——大多数广告主的日常主力</td></tr>
+    <tr><td><b>TopView / 顶级信息流</b></td><td>打开 APP 的首屏强曝光 / 信息流头部，全屏带声音</td><td>品牌大促、新品造势；按天售卖、预算门槛高</td></tr>
+    <tr><td><b>Spark Ads</b></td><td>用自家或达人已发布的自然帖投放，保留点赞、评论与主页跳转</td><td>互动与转化更自然；也是 GMV Max 素材授权的基础（第 8 章）</td></tr>
+    <tr><td><b>商业化特效 Branded Effect</b></td><td>品牌定制贴纸/滤镜，用户参与创作</td><td>品牌互动、UGC 裂变</td></tr>
+    <tr><td><b>品牌任务</b></td><td>达人接单创作，品牌内容规模化生产</td><td>达人内容矩阵的官方通道（配合第 25 章）</td></tr>
+    <tr><td><b>搜索广告</b></td><td>出现在 TikTok 搜索结果中</td><td>承接搜索意图；GMV Max 也自动覆盖搜索版位</td></tr>
+    <tr><td><b>TikTok 广告网络（原 Pangle）</b></td><td>站外联盟流量扩展位</td><td>放量扩量；注意人群质量与频次控制</td></tr>
+  </table>
+  <div class="tip">版位经验：日常跑量与转化 = In-Feed；大事件造势 = TopView；有现成自然爆款帖 = 先 Spark 再考虑新建创意；想吃站外增量 = 广告网络但单独分组观察，避免污染主组学习。</div>
+</section>
+
+<section id="ch30">
+  <h2><span class="toc-num">30</span>推广目标与账户结构</h2>
+  <h3>30.1 推广目标两大类</h3>
+  <table>
+    <tr><th>大类</th><th>可选目标</th><th>优化事件</th></tr>
+    <tr><td><b>品牌与互动</b></td><td>覆盖人数、访问量、视频播放量、社区互动</td><td>浅层指标：曝光、播放、关注、点赞评论</td></tr>
+    <tr><td><b>转化与带货</b></td><td>商品销量（独立站 / 商品库 / TikTok Shop·GMV Max）、应用推广、线索收集（即时表单、通讯广告）</td><td>深层事件：加购、下单、安装、表单提交</td></tr>
+  </table>
+  <div class="warn">选目标即选优化方向：目标选浅层，系统就优化点击；要订单就选商品销量，并确保转化事件回传正常。目标建错只能重建系列，无法中途更改。</div>
+  <h3>30.2 三层账户结构</h3>
+  <div class="formula">Campaign 推广系列：定目标、定预算层级（日预算 / 总预算）<br>　└ Ad Group 广告组：定受众定向、出价方式、排期、版位<br>　　　└ Ad 广告：定创意（视频/图片/文案/CTA），一个组可挂多条创意</div>
+  <ul>
+    <li><b>测试期</b>：多组少创意，组间只对比一个变量（定向或出价，二选一）。</li>
+    <li><b>放量期</b>：赢家创意集中到少数组，预算向验证过的组倾斜。</li>
+    <li><b>与 GMV Max 的结构差异</b>：GMV Max 没有组级精细控制——商品、素材、预算、ROI 四个杠杆（第 0.5 节）替代了组级操作。</li>
+  </ul>
+</section>
+
+<section id="ch31">
+  <h2><span class="toc-num">31</span>受众定向与出价预算</h2>
+  <h3>31.1 受众定向</h3>
+  <table>
+    <tr><th>定向方式</th><th>说明</th></tr>
+    <tr><td>基础属性</td><td>地域、年龄、性别、语言、设备与网络</td></tr>
+    <tr><td>兴趣行为</td><td>兴趣类目 + 行为标签（观看过、互动过、下单过的人群）</td></tr>
+    <tr><td>自定义受众</td><td>Pixel/SDK 事件人群、客户名单上传、视频互动人群</td></tr>
+    <tr><td>相似受众 Lookalike</td><td>以种子人群扩量，相似度按 1%-10% 调节（越高越像种子、量越小）</td></tr>
+    <tr><td>宽泛定向</td><td>几乎不设限，交由系统探索——创意强时通常优于手捏小定向</td></tr>
+  </table>
+  <div class="tip">经验顺序：创意够强 → 宽泛定向；有清晰种子人群 → Lookalike；复购/再营销 → 自定义受众。定向过窄 = 竞价内卷与频次疲劳，量起不来先检定向是否锁死。</div>
+  <h3>31.2 预算与出价</h3>
+  <table>
+    <tr><th>设置</th><th>选项</th><th>适用</th></tr>
+    <tr><td>预算</td><td>日预算 / 总预算</td><td>测试期用日预算；活动期用总预算</td></tr>
+    <tr><td>出价方式</td><td>最大投放量 / 成本上限 / 出价上限</td><td>冷启动用最大投放；稳成本用成本上限；控单次成本用出价上限</td></tr>
+    <tr><td>计费口径</td><td>CPC / CPM / CPV / oCPM</td><td>转化目标默认 oCPM：按预估转化概率动态出价（原理与第 21 章 eCPM/oCPM 相同）</td></tr>
+  </table>
+  <div class="warn">这正是通用广告与 GMV Max 的分水岭：以上方向盘在 GMV Max 里全部被系统接管——它内部就是 oCPM + 你给的 ROI 目标（第 21、22 章）。学通用广告的定向出价，正是为了理解 GMV Max"替你做了什么、你因此放弃了什么"。</div>
+</section>
+
+<section id="ch32">
+  <h2><span class="toc-num">32</span>创意内容制作</h2>
+  <h3>32.1 前 2-3 秒定生死</h3>
+  <p>用户滑动极快，开头三秒决定完播。钩子四式：<b>痛点直给</b>（"如果你的妆总是脱…"）、<b>反差悬念</b>（"我以为这玩意很离谱，直到…"）、<b>结果前置</b>（先给前后对比再讲过程）、<b>强动作开场</b>（直接演示最戏剧化的瞬间）。一条概念至少配三个钩子——痛点钩子、好奇钩子、演示钩子；弱开头会埋葬好概念。</p>
+  <h3>32.2 原生感是转化的前提</h3>
+  <ul>
+    <li>偏重<b>真实开箱、使用对比、口播、UGC 风格</b>；避免电视广告式硬广与过度打光。</li>
+    <li>音乐用平台热门音频（注意商用授权）、字幕要大、CTA 明确（"点下方链接"）。</li>
+    <li>画质"足够好"即可：过度精修反而降低信任感，原生 ≠ 粗糙。</li>
+  </ul>
+  <h3>32.3 测试与迭代</h3>
+  <ul>
+    <li>同组挂多创意让系统分配，或分组 A/B；按<b>完播 → 点击 → 转化</b>分层诊断：低完播换开头、高完播低点击强化卖点与 CTA、高点击低转化修落地页。</li>
+    <li>赢家思路与 GMV Max 完全同源：拆解优胜素材的共同点批量复制（第 11 章），规模化用"8 人群像 × 15 角度 × 12 形式"矩阵（第 28 章）。</li>
+    <li>每条自然爆款 <b>72 小时内给它付费生命</b>（Spark 加热或同款复刻投放）。</li>
+  </ul>
+</section>
+
+<section id="ch33">
+  <h2><span class="toc-num">33</span>数据追踪、投放规范与结算</h2>
+  <h3>33.1 数据追踪</h3>
+  <table>
+    <tr><th>场景</th><th>工具</th><th>追踪内容</th></tr>
+    <tr><td>网站 / 独立站</td><td>TikTok Pixel + Events API</td><td>浏览、加购、发起结账、下单等转化事件；API 补强浏览器丢失信号</td></tr>
+    <tr><td>APP</td><td>应用事件 SDK</td><td>安装、注册、内购、留存事件</td></tr>
+    <tr><td>TikTok Shop</td><td>店铺数据连接（自动）</td><td>GMV Max 归因订单（总对总口径，见第 12 章）</td></tr>
+  </table>
+  <p>事件回传质量决定优化上限——事件缺失或延迟，oCPM 就是盲飞。复盘时注意口径：通用广告用<b>点击归因</b>口径，GMV Max 用<b>总对总</b>口径，两套数字不能直接混比（第 12、16 章）。</p>
+  <h3>33.2 投放规范</h3>
+  <ul>
+    <li>投放前完成<b>账号与主体资质配置</b>（营业执照、行业资质、品牌授权）。</li>
+    <li>严守 TikTok 广告投放政策：<b>违禁品、侵权（IPR）、虚假与夸大宣传、违规落地页体验</b>（自动跳转、夸大承诺、加载差）。品类红线（保健品功效、医疗宣称、儿童类目限制）见第 27 章 SkinnyFit 案例——被冻结后申诉的成本远高于事前合规。</li>
+  </ul>
+  <h3>33.3 结算</h3>
+  <ul>
+    <li><b>自动付款</b>：消耗后自动扣款（主流）；<b>人工付款</b>：先充值后消耗；<b>月度结算</b>：符合资质的账户按月账期结算。</li>
+    <li>余额纪律与 GMV Max 相同：断费 = 计划重新学习（第 13 章），保持账户余额充足。</li>
+  </ul>
+</section>
+
+<div class="part"><small>卷二</small><b>TikTok GMV Max 深度篇<span>TikTok Shop 的唯一广告产品：从认识到进阶</span></b><p>以下第 0-24 章全部围绕 GMV Max 与 TikTok Shop 成交展开（PART 01-08 + LIVE 深度案例）。</p></div>
+
+<div class="part"><small>PART 01</small><b>认识篇<span>搞懂它是什么，为什么必须用它</span></b><p>GMV Max 的本质、演进史、两种形态与关键术语。读完这一部分，你就能和任何投手对话。</p></div>
+
+<section id="ch0">
+  <h2><span class="toc-num">0</span>认识 GMV Max：从"手动挡"到"自动驾驶"</h2>
+  <h3>0.1 一句话定义</h3>
+  <p><b>GMV Max</b> 是 TikTok Shop 官方的 <b>AI 全自动化广告产品</b>：你只设定<b>商品（或直播间）+ ROI 目标 + 日预算</b>三个东西，系统自动完成人群定向、素材挑选、广告格式与版位分配、广告组的创建与暂停，目标是让整个店铺（或直播间）的<b>商品交易总额（GMV）最大化</b>。</p>
+  <div class="tip">官方的比喻是：以前的直播购物广告（LSA）、视频购物广告（VSA）、商城购物广告（PSA）是"手动挡"，你要自己搭计划、选定向、配素材；GMV Max 是"自动驾驶"，把这三类广告合并成一个自动化系列，且同时优化<b>付费流量 + 自然流量</b>。</div>
+
+  <h3>0.2 演进时间线（重要，决定你能不能选）</h3>
+  <table>
+    <tr><th>时间</th><th>事件</th></tr>
+    <tr><td>2025-03</td><td>GMV Max 在美国、东南亚部分店铺开始灰度测试</td></tr>
+    <tr><td>2025-06-01</td><td>停止为新店铺开放传统广告（VSA/PSA/LSA）创建权限</td></tr>
+    <tr><td>2025-06-25</td><td>新店铺全面下线手动广告，仅允许投放 GMV Max，且需绑定单一代理机构</td></tr>
+    <tr><td>2025-07-15</td><td>所有店铺（含老店）强制切换 GMV Max，并绑定单一代理机构</td></tr>
+    <tr><td>2025-09-01</td><td>GMV Max 在全球上线，正式成为 Shop Ads <b>唯一</b>广告产品</td></tr>
+    <tr><td>2025-07 起</td><td>使用"销售"目标、目的地为 TikTok Shop 时，无法再创建/编辑/复制直播购物广告、视频购物广告、商城购物广告；旧广告可继续跑但不可新建</td></tr>
+  </table>
+  <div class="warn">换句话说：现在做 TikTok Shop 付费流量，<b>没有选择，只有 GMV Max</b>。学它不是"多学一个工具"，而是"唯一的工具"。</div>
+
+  <h3>0.3 为什么 TikTok 要做这个？</h3>
+  <ul>
+    <li><b>行业趋势</b>：Google 2021 年推出 Performance Max，Meta 2022 年推出 Advantage+，AI 全自动化投放是大势所趋，TikTok 是最后一个补齐的主流广告平台。</li>
+    <li><b>流量整合</b>：传统广告只优化付费归因流量，容易和自然流量、达人流量互相抢量。GMV Max 把付费 + 自然 + 达人内容视为<b>同一个流量池</b>统一调控。</li>
+    <li><b>降低门槛</b>：中小卖家不再需要专业投手也能跑付费；平台则拿到更多预算和更长的投放生命周期。</li>
+  </ul>
+
+  <h3>0.4 官方数据与预期</h3>
+  <ul>
+    <li>TikTok 官方测试期数据：<b>超过 50% 的广告主 GMV 增长超过 100%</b>。</li>
+    <li>英国官方增量研究（对 11 个美妆个护商家做 Causal Impact 分析）：平均<b>增量收入提升 15%</b>，平均 ROI 提升 8%——注意这与"单个案例 4-8 倍 ROI"的宣传有差距，第 16 章会教你算"真实增量"。</li>
+  </ul>
+
+  <h3>0.5 GMV Max 能调控的四个东西</h3>
+  <p>它叫"全自动"，但商家仍握有四个控制杠杆，这也是全书的主线：</p>
+  <div class="grid">
+    <div class="card"><b>① 产品</b><br>选哪些商品/直播间进计划。选品决定系统学什么，是影响最大的设置。</div>
+    <div class="card"><b>② 素材</b><br>授权哪些视频进入素材池。素材是 AI 的"教材"，存量和质量决定探索效率。</div>
+    <div class="card"><b>③ 预算</b><br>日预算决定竞价燃料。太低学不动，太高烧穿利润。</div>
+    <div class="card"><b>④ ROI 目标</b><br>你要的回报率。太高锁死流量，太低亏钱跑量。</div>
+  </div>
+</section>
+
+<section id="ch1">
+  <h2><span class="toc-num">1</span>核心概念与术语</h2>
+  <h3>1.1 基础术语表</h3>
+  <table>
+    <tr><th>术语</th><th>全称 / 含义</th></tr>
+    <tr><td><b>GMV</b></td><td>Gross Merchandise Volume，商品交易总额。GMV Max 里的 GMV 指"推广商品产生的全部订单金额（含付费+自然+达人）"</td></tr>
+    <tr><td><b>ROI</b></td><td>Return on Investment。GMV Max 中 ROI = 总 GMV ÷ 广告消耗。设 4.0 意味着每花 $1 广告费，希望带回 $4 成交</td></tr>
+    <tr><td><b>ROAS</b></td><td>传统口径 = 广告直接归因 GMV ÷ 广告消耗。GMV Max 用 ROI 替代了它，分子从"广告单"变成"商品总成交"</td></tr>
+    <tr><td><b>AOV</b></td><td>Average Order Value，客单价</td></tr>
+    <tr><td><b>CPO</b></td><td>Cost Per Order，单均获客成本。CPO = AOV ÷ ROI</td></tr>
+    <tr><td><b>保本 ROI</b></td><td>盈亏平衡的投资回报率 = 售价 ÷ 扣除广告前每单利润。低于它跑就是在亏钱</td></tr>
+    <tr><td><b>VSA / PSA / LSA</b></td><td>视频购物广告 / 商城购物广告 / 直播购物广告，统称旧"ROI 1"产品，已被 GMV Max 取代</td></tr>
+    <tr><td><b>Spark Ads</b></td><td>用自然帖子加热的广告形式。达人视频获得授权后即可作为 Spark 素材进入 GMV Max</td></tr>
+    <tr><td><b>ACA</b></td><td>Affiliate Creatives for Ads，达人联盟视频广告授权，批量授权达人视频用于广告</td></tr>
+    <tr><td><b>Max Delivery</b></td><td>最大化投放模式：花完预算、不保 ROI，用于冷启动与大促冲量</td></tr>
+    <tr><td><b>Business Center (BC)</b></td><td>商务中心，管理店铺、广告账户、TikTok 账号授权关系的后台</td></tr>
+  </table>
+
+  <h3>1.2 最重要的一条公式差异</h3>
+  <div class="formula">传统广告：ROAS = 广告直接带来的GMV ÷ 广告消耗<br>GMV Max ：ROI  = 推广商品总GMV（广告+自然+达人）÷ 广告消耗</div>
+  <p>这条公式的差异是全书最重要的一件事：GMV Max 报表里的 ROI <b>天然比传统 ROAS 好看</b>，因为它把自然单、达人单都算进了分子。它衡量的是"这条商品线的总盘子"，而不是"广告新增了多少"。所以：</p>
+  <ul>
+    <li>报表 ROI 达标 ≠ 广告真的在带来增量（可能只是把自然单"记账"到广告名下）。</li>
+    <li>复盘时不能只看这一个数，要结合店铺总 GMV、自然单变化、达人佣金一起判断（第 12、16 章）。</li>
+  </ul>
+
+  <h3>1.3 GMV Max 的核心优势</h3>
+  <div class="grid">
+    <div class="card"><b>一键创建</b><br>不再手动建广告组、配定向；商品、ROI、预算三点确定即可上线。</div>
+    <div class="card"><b>全域流量协同</b><br>付费流量反哺自然流量：系统会优化自然内容（含达人视频）的分发，广告与自然形成飞轮。</div>
+    <div class="card"><b>创意自动测试</b><br>自动提取所有可用素材（含授权达人视频）并规模化测试，比手动测素材快得多。</div>
+    <div class="card"><b>投放自动化</b><br>系统自动开新广告组、停低效广告组，按 ROI 目标动态调控。</div>
+    <div class="card"><b>预算可控</b><br>能清楚看到 GMV 中有多少来自广告，预算范围内持续优化。</div>
+    <div class="card"><b>门槛降低</b><br>没有投经验的商家也能跑；但"会跑"和"跑得好"差距依然巨大——这正是本书的价值。</div>
+  </div>
+</section>
+
+<div class="part"><small>PART 02</small><b>搭建篇<span>账户授权 → 选品 → 建计划，一次做对</span></b><p>GMV Max 的大部分失败在开跑之前就注定了。这一部分是完整的搭建 SOP。</p></div>
+
+<section id="ch2">
+  <h2><span class="toc-num">2</span>Product vs LIVE GMV Max：两种形态</h2>
+  <p>GMV Max 分两类，覆盖不同场景。大多数商家先用 Product，有直播业务的再加 LIVE。</p>
+  <table>
+    <tr><th>维度</th><th>Product GMV Max（商品）</th><th>LIVE GMV Max（直播）</th></tr>
+    <tr><td>适合谁</td><td>有商品短视频、达人素材、商品卡转化的商家（大多数场景）</td><td>固定开播、周直播 GMV &gt; $1000 的直播间团队</td></tr>
+    <tr><td>优化目标</td><td>所选商品的非直播 GMV 与总 ROI</td><td>直播间总营收（Gross Revenue）与直播 ROI</td></tr>
+    <tr><td>素材来源</td><td>自动抓取带商品锚点的视频、授权达人视频、Spark 帖子、商品卡</td><td>直播间画面本身（LIVE-to-LIVE）+ 引流短视频（Video-to-LIVE）</td></tr>
+    <tr><td>版位</td><td>信息流、搜索、Shop Tab、商品卡、TikTok Ad Network</td><td>直播相关版位</td></tr>
+    <tr><td>ROI 口径</td><td>ROI = 所选商品非直播总 GMV ÷ 广告花费</td><td>LIVE ROI = 直播间总收入 ÷ 广告总花费</td></tr>
+    <tr><td>可用市场</td><td>美国、英国、东南亚六国等（Ads Manager 亦可建：美/印尼/马来/菲/泰/越/新加坡）</td><td>东南亚六国为主（印尼、马来、菲律宾、泰国、越南、新加坡）</td></tr>
+    <tr><td>冲突规则</td><td>开启后对应商品的 VSA/PSA 自动关闭（结束后<b>不会自动恢复</b>）</td><td>同一 TikTok 账号的存量 LSA 自动暂停，结束后不自动恢复</td></tr>
+    <tr><td>创建入口</td><td>Seller Center 或 TikTok Ads Manager</td><td>Seller Center（美区在 Marketing 菜单下）</td></tr>
+  </table>
+  <div class="tip">归因差异：Product GMV Max 统计"计划活跃期间、推广商品的全部订单"，哪怕用户没看到广告也归因进来；LIVE GMV Max 只统计"用户进入直播间内的下单"，用户离开直播间去 Shop 页下的单不计入。两条口径都要记住，复盘时才不会误判。</div>
+</section>
+
+<section id="ch3">
+  <h2><span class="toc-num">3</span>投放前准备与账户授权</h2>
+  <h3>3.1 准备清单（缺一项都建不了计划）</h3>
+  <table>
+    <tr><th>检查项</th><th>要求</th><th>在哪查</th></tr>
+    <tr><td>店铺-BC 连接</td><td>TikTok Shop 必须连到 Business Center，且广告账户、TikTok 账号、店铺在同一个 BC 里</td><td>Business Center / Seller Center</td></tr>
+    <tr><td>GMV Max 授权</td><td>广告账户需持有该店铺的 GMV Max 授权；同一时间每店只有一个 primary ad account 可用</td><td>BC 或 Seller Center 授权状态</td></tr>
+    <tr><td>操作权限</td><td>店铺 Admin 或广告管理员权限；美区仅 Shop Admin 或 BC Admin 可绑定广告账户</td><td>BC 角色管理</td></tr>
+    <tr><td>代理机构（如适用）</td><td>代理需有店铺广告推广权限 + 广告账户 operator/admin 权限 + GMV Max 授权</td><td>店铺合作设置</td></tr>
+    <tr><td>无冲突广告</td><td>商品不能同时挂在 VSA / PSA / 其他 GMV Max 计划里，需先移除或关掉旧计划</td><td>Ads Manager 计划列表</td></tr>
+    <tr><td>商品 Listing</td><td>标题清晰、图片合格、属性准确、价格有竞争力——GMV Max 放大的是 Listing，不能修复它</td><td>Seller Center 商品管理</td></tr>
+    <tr><td>库存</td><td>备足可承接放量；断货会浪费整个学习期</td><td>库存看板</td></tr>
+    <tr><td>素材</td><td>自营视频 + 已授权达人视频，每个商品至少 5 条带商品锚点的视频起步</td><td>Creative Hub / 素材库</td></tr>
+  </table>
+
+  <h3>3.2 账号授权操作（关键链路）</h3>
+  <ul>
+    <li><b>官方账号 / 营销账号</b>：在 Seller Center 授权。路径：Seller Center → Shop Ads → 广告账户旁「Manage account」→「Add GMV account」绑定（仅 Shop Admin 可操作）。</li>
+    <li><b>自运营号 / 达人号</b>：在 Business Center 中授权。</li>
+    <li><b>核心规则</b>：一个 TikTok 账号同一时间只能授权 1 个广告账户用于 GMV Max；创建计划时在 Video Source 勾选对应账号——<b>计划创建后不支持新增账号授权</b>，建前务必想清楚。</li>
+  </ul>
+
+  <h3>3.3 常见授权故障速查</h3>
+  <table>
+    <tr><th>现象</th><th>原因与处理</th></tr>
+    <tr><td>「创建 GMV Max 广告」按钮灰色</td><td>广告账户权限不足（需 operator/admin）或未获得 GMV Max 授权 → 先解决授权，不是改预算</td></tr>
+    <tr><td>店铺不在选择列表里</td><td>店铺未连接 BC，或连了多个 BC → 选同时持有广告账户和 TikTok 账号的那个 BC</td></tr>
+    <tr><td>授权后的达人视频找不到</td><td>视频码加到了别的广告账户 / 报表结束日期早于授权日 / 视频锚点商品不在本计划 → 见第 8 章逐项核对</td></tr>
+    <tr><td>primary ad account 被重设</td><td>原账户 GMV Max 权限撤销后，存量计划会被暂停 → 把变更主账户当成受控操作管理</td></tr>
+  </table>
+</section>
+
+<section id="ch4">
+  <h2><span class="toc-num">4</span>创建 Product GMV Max：完整步骤</h2>
+  <h3>4.1 Ads Manager 入口（美/东南亚六国）</h3>
+  <ol>
+    <li>登录 TikTok Ads Manager，点顶部 <span class="kbd">GMV Max</span>。</li>
+    <li>选择要推广的 TikTok Shop（多 BC 店铺选含广告账户的那个），点 Next。</li>
+    <li>点 <span class="kbd">Create GMV Max ads</span> → <span class="kbd">Promote products</span>。</li>
+    <li><b>选品</b>：开启「Promote all products in TikTok Shop」推广全店，或点 +Add product 选部分商品。</li>
+    <li><b>优化目标</b>：填 ROI 目标（可用系统推荐值）。</li>
+    <li><b>预算</b>：填日预算（可用系统推荐值）。</li>
+    <li><b>排期</b>：选开始日期与时间，计划此后持续运行；点 <span class="kbd">Publish</span> 发布。</li>
+  </ol>
+  <h3>4.2 Seller Center 入口（美/英/东南亚均可）</h3>
+  <ol>
+    <li>Seller Center → 左侧 <span class="kbd">Shop Ads</span>（美区先点 Marketing）。</li>
+    <li>点 <span class="kbd">Create GMV Max ads</span> → <span class="kbd">Promote products</span>。</li>
+    <li>选品 → 设 ROI 目标 → 设日预算 → 设排期 → Publish。</li>
+  </ol>
+
+  <h3>4.3 全店推广 vs 部分商品（重要决策）</h3>
+  <table>
+    <tr><th>方式</th><th>效果</th><th>适用</th></tr>
+    <tr><td>推广全部商品</td><td>所有广告账户中的 VSA/PSA 自动关闭；预算和数据被摊到整个目录</td><td>SKU 少、商品力均衡的店铺</td></tr>
+    <tr><td>推广部分商品</td><td>只关闭所选商品的 VSA/PSA；预算聚焦</td><td>多 SKU 店铺；爆品单独建计划、设独立 ROI 目标</td></tr>
+  </table>
+  <div class="good">官方最佳实践：尽量多放商品、优先放<b>已经在卖的商品</b>（有订单、有评价、有达人视频，系统有东西可学）。但有一个前提——<b>毛利</b>：只放"保本 ROI 明显低于你计划设置的 ROI 目标"的商品，否则系统会一直亏钱卖那个品，而计划总表看起来还很健康。</div>
+
+  <h3>4.4 计划拆分建议</h3>
+  <ul>
+    <li><b>爆品（Hero / Best Sellers）</b>：单独建计划、按各自盈利要求设 ROI 目标。</li>
+    <li><b>新品与其他商品</b>：合并进一个计划（品少量多，看数据更直观）。</li>
+    <li>客单价 / AOV 差异大的商品不要放进同一个 ROI 目标下（同样的目标对高价品是过紧、对低价品是过松）。</li>
+  </ul>
+
+  <h3>4.5 发布后会发生什么</h3>
+  <ul>
+    <li>计划在排期时间开始并持续运行；数据在 Seller Center「Shop Ads → Product GMV Max」看板查看。</li>
+    <li>PSA 自动暂停；同账户内对应商品的 VSA 停止展示所选商品。旧广告<b>不会自动恢复</b>——关掉 GMV Max 后若还要投旧广告，要手动重开。</li>
+    <li>误关广告后 24 小时内重开，表现通常能较快恢复。</li>
+  </ul>
+</section>
+
+<section id="ch5">
+  <h2><span class="toc-num">5</span>LIVE GMV Max 与直播 SOP</h2>
+  <h3>5.1 创建步骤（Seller Center）</h3>
+  <ol>
+    <li>Seller Center → Shop Ads → Create GMV Max ads → 选 <span class="kbd">直播推广</span>。</li>
+    <li>选择直播来源：填 TikTok Identity / UID（该 UID 若有其他 LSA / GMV Max 计划在跑，需先关闭；每个 TikTok ID 同一时间只能有 1 条 LIVE GMV Max）。</li>
+    <li>设置直播 ROI 目标：直接用系统推荐值——过高会明显降低竞价竞争力。</li>
+    <li>设置日预算：用推荐值或更高；预算过低会影响模型对直播转化力的评估。</li>
+    <li>管理广告创意：系统自动取直播画面 / 主页视频；可手动排序上传；官方号可开「自动混剪」（AIGC 生成直播引流视频）。</li>
+    <li>（可选）开启大促模式：ROI 目标默认下调 10%（可选 10%~30%），日预算默认上调 50%（可选 50%~300%）。</li>
+    <li>设定排期 → Publish。</li>
+  </ol>
+
+  <h3>5.2 官方推荐参数速查</h3>
+  <table>
+    <tr><th>设置</th><th>TikTok 建议</th></tr>
+    <tr><td>计划时长</td><td>至少横跨 3 天（不必连续），开播前至少 3 天创建</td></tr>
+    <tr><td>单场时长</td><td>3 小时以上增长更快；每天超过 8 小时效果更明显</td></tr>
+    <tr><td>账号选择</td><td>近 7 天直播 GMV 约 $1,000 的账号视为"强账号"</td></tr>
+    <tr><td>预算</td><td>系统推荐值，或历史直播广告预算的 2-3 倍</td></tr>
+    <tr><td>Video-to-LIVE 素材池</td><td>保持 50-70 条在库，或每天新增 5-10 条；每场最多选 10 条 preferred videos</td></tr>
+    <tr><td>排期纪律</td><td>计划期内固定开播时间和时长，让系统和观众都熟悉节奏</td></tr>
+  </table>
+
+  <h3>5.3 开播前 3 天时间轴</h3>
+  <table>
+    <tr><th>时间</th><th>动作</th><th>不要做</th></tr>
+    <tr><td>T-7 ~ T-4</td><td>定直播身份、核对 Shop/BC/账户连接与 primary ad account、定主题与主推品</td><td>用可能开不了播的身份建计划</td></tr>
+    <tr><td>T-3</td><td>创建 LIVE GMV Max，排期对齐开播；首次 ROI 用系统推荐值</td><td>第一场就把 ROI 目标定激进</td></tr>
+    <tr><td>T-2 ~ T-1</td><td>补齐 Video-to-LIVE 素材池、更新 preferred videos、过脚本/优惠/库存</td><td>素材留到开播当天再补</td></tr>
+    <tr><td>直播中</td><td>每小时看：消耗、LIVE ROI、预算使用率、订单、身份状态</td><td>因一小时波动连续改 ROI</td></tr>
+    <tr><td>直播后</td><td>对比 campaign ROI 与店铺总收入；<b>手动恢复被暂停的旧 LSA</b>；复盘下一场参数</td><td>只凭 campaign ROI 宣布大胜</td></tr>
+  </table>
+
+  <h3>5.4 直播中的小时级监控表</h3>
+  <table>
+    <tr><th>信号</th><th>健康状态</th><th>需要警惕</th><th>默认动作</th></tr>
+    <tr><td>消耗速度</td><td>消耗↑订单↑，ROI 接近目标</td><td>花得快但 ROI 低于内部底线</td><td>先告警；想保当天 ROI Protection 就别急着暂停</td></tr>
+    <tr><td>预算使用率</td><td>预算在用，ROI 达标</td><td>已开播但预算几乎不动</td><td>查身份状态、ROI 目标、素材池、连接</td></tr>
+    <tr><td>身份状态</td><td>所选 TikTok 身份正在直播</td><td>身份离线（计划会停止投放，重开后自动恢复）</td><td>先查直播状态再判预算异常</td></tr>
+    <tr><td>订单量</td><td>足够支撑判断</td><td>第一小时订单很少</td><td>先查货盘、优惠、入口，不动规则</td></tr>
+  </table>
+  <div class="warn">LIVE GMV Max 的 ROI 天然"好看"：它只统计直播间内订单、口径更严、且含自然流量 GMV。它适合判断"系统优化是否在跑"，不适合单独决定加预算——还要看店铺总收入、利润和库存。</div>
+</section>
+
+<div class="part"><small>PART 03</small><b>出价与预算<span>ROI 目标决定流量天花板，预算决定燃料</span></b><p>GMV Max 80% 的"跑不动"和"亏钱跑"，都是 ROI 和预算没设对。</p></div>
+
+<section id="ch6">
+  <h2><span class="toc-num">6</span>ROI 目标怎么定</h2>
+  <h3>6.1 先算保本 ROI（不算是定价，是生存线）</h3>
+  <div class="formula">保本 ROI = 售价 ÷ 扣除广告前每单利润<br>例：$30 商品，扣除成本/物流/平台费/达人佣金后剩 $10 利润 → 保本 ROI = 3.0<br>建议实际目标 = 保本 ROI 的 100% ~ 130%（留出利润空间）</div>
+  <p>为什么目标要略高于保本线：GMV Max 的实际 ROI 天然在目标的 <b>80% ~ 120%</b> 区间波动，且"达成目标 ROI 的 80%-120%"在系统内都算达成。你设的 5.0，系统实际底线可能只有 4.0，所以要自己把差额补上。</p>
+
+  <h3>6.2 分阶段设置策略（官方建议）</h3>
+  <table>
+    <tr><th>你的情况</th><th>ROI 目标建议</th></tr>
+    <tr><td>全新店铺 / 新品，无销售数据</td><td>用 Max Delivery 跑 5-7 天；或不用 Max Delivery 时先设低目标约 <b>1.5-2.0</b>，先放量测市场反应</td></tr>
+    <tr><td>有稳定历史数据（GMV 和广告花费稳定）</td><td>直接用<b>系统推荐 ROI</b>（基于你商品历史 VSA+PSA 综合投放表现，通常可靠）</td></tr>
+    <tr><td>早期想激进放量</td><td>可设比系统推荐<b>略低</b>的值；核心纪律：千万别设太高</td></tr>
+    <tr><td>新品首次定价</td><td>目标 CPO 没概念时：初始 ROI = 保本 ROI × 100%-130%</td></tr>
+    <tr><td>存量爆品迁移</td><td>参考系统推荐值（它基于该商品历史实际综合 ROI），建议直接采纳</td></tr>
+  </table>
+
+  <h3>6.3 ROI 目标的反直觉规则</h3>
+  <div class="bad-case"><b>定太高 → 花不出去。</b>GMV Max 优先接近 ROI 目标而不是花完预算。ROI 设 7.0 的直接后果是：系统找不到足够"值 7 倍回报"的竞价机会，宁可少花。有人 3 天只花了 $2，就是这个原因——那些"出单"多半是被归因进来的自然单。</div>
+  <div class="bad-case"><b>大幅改目标 → 等于重学。</b>ROI 目标背后是 CPO 预算：ROI 7.0、AOV $20 时 CPO 预算 = $2.86；改到 5.5 变 $3.64。看似小改，对系统是完全不同的竞价指令，模型需要重新学习，甚至不如关了重开。记住公式：<span class="kbd">CPO = AOV ÷ ROI</span>。</div>
+  <div class="good"><b>正向小步调整</b>：一次只动一个变量（调低 ROI 或调高预算），一天最多 2 次以内，改完等 2-3 天看效果。这同时也是保住 ROI Protection 的前提（第 15 章）。</div>
+
+  <h3>6.4 达人素材 / 非达人素材 ROI 不一致怎么办</h3>
+  <ul>
+    <li><b>方法一：混合 ROI</b>。达人 GMV 占 40%（ROI 目标 5、费率 0.2），非达人占 60%（ROI 目标 4、费率 0.25）→ 混合 ROI = 1 ÷ (0.4×0.2 + 0.6×0.25) ≈ <b>4.35</b>。</li>
+    <li><b>方法二：双链接</b>。pid-a 只挂达人视频、开批量授权、设高 ROI；新建 pid-b 挂自产视频、不开批量授权、设低 ROI，互不拖累。</li>
+  </ul>
+</section>
+
+<section id="ch7">
+  <h2><span class="toc-num">7</span>预算设置与 Max Delivery</h2>
+  <h3>7.1 预算公式</h3>
+  <div class="formula">初始预算 ≈ 10 × 客单价 AOV（官方 Target ROI 起步建议）<br>约束底线：预算 &gt; 历史 GMV ÷ 目标 ROI（例：历史 $10,000、目标 3 → 预算 &gt; $3,333）<br>保底门槛：日预算不低于 $150（美区参考）<br>大促/放量预算 = (GMV目标 ÷ ROI目标) × 缓冲系数 1.2~1.5</div>
+  <div class="tip">GMV Max 的预算机制是"达成 ROI 目标的前提下尽量消耗"——设充裕一点没问题，达不到目标时系统自己会少花。预算不足反而会在快速放量时撞到投放限制，记得及时充值。</div>
+
+  <h3>7.2 Max Delivery（最大化投放模式）</h3>
+  <table>
+    <tr><th>维度</th><th>Target ROI（目标 ROI）</th><th>Max Delivery（最大投放）</th></tr>
+    <tr><td>逻辑</td><td>你设回报，系统朝目标花</td><td>花完预算、追求最高总收入，<b>不保证 ROI</b></td></tr>
+    <tr><td>定位</td><td>默认长期策略（官方："持续增长的 always-on 策略"）</td><td>短期冲量工具</td></tr>
+    <tr><td>适用场景</td><td>日常稳定投放</td><td>新店/新品冷启动、大促、清库存</td></tr>
+    <tr><td>ROI Protection</td><td>享受（遵守规则时）</td><td><b>不享受</b></td></tr>
+    <tr><td>使用建议</td><td>—</td><td>新店跑 5-7 天；爆品可先跑 2-3 天暴力拿数据再切回 Target ROI</td></tr>
+  </table>
+  <div class="warn">开 Max Delivery 后 ROI 下降是正常现象，不是系统坏了。它只是换了一种优化目标。</div>
+
+  <h3>7.3 预算调整纪律</h3>
+  <ul>
+    <li>只在<b>消耗率超过 80%</b> 且 ROI 达标时加预算，每次 30-50%，间隔 2-3 天；大促期间超 80% 时加 10-30%。</li>
+    <li>评估任何调整前，让计划至少连续跑 <b>3 天</b>。</li>
+    <li>频繁改目标会打断学习——给每次变更之间留出观察期。</li>
+  </ul>
+</section>
+
+<div class="part"><small>PART 04</small><b>素材篇<span>素材是 AI 的教材：存量、质量、授权三件事</span></b><p>GMV Max 里你能对素材做的只有"供给"和"授权"，但恰恰是它决定了系统的学习效率。</p></div>
+
+<section id="ch8">
+  <h2><span class="toc-num">8</span>素材来源与授权体系</h2>
+  <h3>8.1 系统会抓哪些素材</h3>
+  <ul>
+    <li>店铺官方 TikTok 账号、Business Account 的带货视频（左下角有小黄车）。</li>
+    <li>Business Center 已授权 TikTok 账号的视频。</li>
+    <li>已授权上传到广告账户的 <b>Spark Ads 帖子</b>。</li>
+    <li><b>联盟达人视频</b>（Affiliate）：授权后自动纳入，是最大的增量素材来源。</li>
+  </ul>
+  <p><b>抓取判断规则</b>：只要视频左下角小黄车的 SPU ID 是计划里选中的商品 SPU ID，就会被抓到。抓到 ≠ 进广告流量：没进广告的只出现在「Organic Only」，进了的出现在「Ads and Organic」。一条视频挂同店铺多个商品锚点可以抓；挂了<b>不同店铺</b>的锚点则不能抓。</p>
+  <p><b>数量限制</b>：手动选择（selected）一次最多勾 50 条；自动选择（auto selected）符合规范的都能抓。不想要的视频可以 remove，但不建议删除过多。</p>
+
+  <h3>8.2 达人视频的两种授权方式</h3>
+  <table>
+    <tr><th>方式</th><th>操作</th><th>失效风险</th></tr>
+    <tr><td><b>ACA 批量授权</b></td><td>达人在 TikTok App → TikTok Shop Creator Center → Settings → Privacy settings，开启"允许卖家将联盟视频用于 Shop Ads"；商家在 GMV Max 素材来源选 Affiliate post</td><td>取消授权、合作到期、原商品链接被移除，广告都会暂停</td></tr>
+    <tr><td><b>Video Code 单条授权</b></td><td>达人在该帖设置里生成视频码；商家在活动编辑页 → Manage creatives → Add posts → Add video codes 逐条添加</td><td>逐条记录有效期；想换商品链接的，需达人打开「允许广告主更换产品链接」开关</td></tr>
+  </table>
+  <div class="warn">两种授权独立生效，切换其中一个开关不会同步另一个。注意：达人视频换链接会被平台治理——只有 Video Code 授权素材（且达人开了换链开关）或 BC 授权账号的带货视频才能合规换链接；ACA 授权进来的视频不行。</div>
+
+  <h3>8.3 授权排查三步法（视频明明授权了却不在计划里）</h3>
+  <ol>
+    <li><b>核对广告账户</b>：视频码是不是加在了别的账户？到正在跑计划的那个 Ads Manager → 活动编辑页 → Authorized posts 用帖子链接核对。</li>
+    <li><b>核对授权日期口径</b>：Seller Center → Shop ads → Creatives（Shop Creative Hub）的授权状态取所选日期范围的<b>最后一天</b>。把报表结束日改到授权日当天或之后再看。</li>
+    <li><b>核对商品锚点</b>：帖子挂的商品是否就是计划里选中的那件商品？然后到该商品的素材报告确认状态（排队/学习中/投放中）。</li>
+  </ol>
+</section>
+
+<section id="ch9">
+  <h2><span class="toc-num">9</span>素材状态与探索机制</h2>
+  <h3>9.1 六种素材状态</h3>
+  <table>
+    <tr><th>状态</th><th>含义</th><th>该做什么</th></tr>
+    <tr><td>In Queue（排队）</td><td>有测试资格，系统还没轮到它</td><td>老素材一直排队 → 查计划消耗是否够测试；优先级规则见下</td></tr>
+    <tr><td>Learning（学习中）</td><td>正在测试（视频在广告中使用不满 3 天）</td><td>别打扰，看付费曝光/点击/消耗是否在积累</td></tr>
+    <tr><td>Delivering（投放中）</td><td>测试通过，被持续推广</td><td>这是你要放大的目标：拆解结构、批量复制</td></tr>
+    <tr><td>Not Delivering（未投放）</td><td>测试期在 ROI 约束下花不出 $1</td><td>很有信心就用 Creative Boost 复测，否则优化或淘汰</td></tr>
+    <tr><td>Authorization Needed（需授权）</td><td>还没拿到广告授权</td><td>优先处理——官方标注为"高潜力素材"（曾产生过订单）</td></tr>
+    <tr><td>Excluded（已排除）</td><td>被手动移除</td><td>可随时加回</td></tr>
+  </table>
+
+  <h3>9.2 探索机制的关键数字</h3>
+  <ul>
+    <li><b>Learning → Delivering</b>：视频在目标 ROI 约束下花出 $1 以上即可转正；表现极好的可跳过学习期直接投放。</li>
+    <li><b>Learning → Not Delivering</b>：学习 3 天内花不出 $1 即淘汰。<b>单条素材的探索需要 3 天收集数据，无法加速</b>。</li>
+    <li><b>探索优先级</b>：总 GMV 高的视频优先、最新上传的优先；没有 GMV 数据时更偏向新上传。</li>
+    <li><b>探索率公式</b>：(Learning + Delivering + Not Delivering) ÷ 四状态总数。例：12 条素材中 3 排队、4 学习、2 投放、3 未投放 → 探索率 9/12 = 75%。</li>
+    <li><b>为什么大量素材排队</b>：系统只有很小一部分预算用于创意探索（为保 ROI 稳定），素材太多自然排队。所以素材管理追求"质量 + 节奏"，不是一次灌 1000 条。</li>
+  </ul>
+
+  <h3>9.3 素材池运营节奏</h3>
+  <table>
+    <tr><th>层</th><th>放什么</th><th>规则</th></tr>
+    <tr><td>主力梯队</td><td>当前 Delivering 的素材</td><td>拆解其结构（开头钩子/卖点/演示/CTA），批量复制同款</td></tr>
+    <tr><td>常规上新</td><td>每周集中 1-2 次批量上新（可控上新时间时）</td><td>总 GMV 高、最新上传的优先被探索；避免一次性大批量</td></tr>
+    <tr><td>潜力梯队</td><td>In Queue / Not Delivering 中的高完播、高 6s 观看素材</td><td>用小预算 Creative Boost 复测</td></tr>
+    <tr><td>淘汰池</td><td>价格过期、卖点不符、CTA 弱、长期 Not Delivering</td><td>移除以减少长尾无效消耗</td></tr>
+  </table>
+  <div class="tip">系统视角和你不一样：自然流数据好的视频 ≠ 人群大、近期活跃。学习期素材消耗反复横跳是正常的，你的数据视角不会比系统全面——把精力放在"保持随时有能扛消耗的素材梯队"上，而不是替系统微调每条视频。</div>
+</section>
+
+<section id="ch10">
+  <h2><span class="toc-num">10</span>Creative Boost：素材加热</h2>
+  <p><b>Creative Boost</b> 是给单条素材设置独立额外预算，让系统优先、加速探索它。本质是 nobid 逻辑（不受目标 ROI 约束），相当于"我看好这条，加价帮我先测"。</p>
+  <h3>10.1 操作入口</h3>
+  <p>Ads Manager → GMV Max → 下拉「创意素材」→ 对应视频点「设置 Setup」→ 弹窗配置每日加热预算（预算在一天内均匀消耗，<b>不保证 ROI</b>）。仅 In Queue / Learning / Delivering / Not Delivering 四种状态可用；「需授权」和部分「未投放」的 Setup 按钮是灰的。</p>
+  <h3>10.2 使用纪律（避坑）</h3>
+  <ul>
+    <li><b>小预算</b>：每天固定 $50-100 的水平，一次选 5-10 条；总加热预算不建议超过计划日预算的 <b>10%</b>——多了会拉偏广告模型（消耗涨、ROI 跌）。</li>
+    <li><b>完整周期</b>：单条至少完整加热 2-3 天，总观察 3-5 天。3 天后转入 Delivering = 成功；停止后 3 天又掉回 Not Delivering = 放弃，回炉做新素材。</li>
+    <li><b>优先对象</b>：排队/未投放状态里转化高、GMV 好、6 秒完播率高的"潜力股"。</li>
+    <li><b>不要滥用</b>：短时间给大量素材开 Boost，或给单条开大预算；Boost 部分的 GMV 无法从总盘单独拆分，要承担"总 GMV 没涨"的风险。</li>
+  </ul>
+</section>
+
+<section id="ch11">
+  <h2><span class="toc-num">11</span>素材生产与测试策略</h2>
+  <h3>11.1 冷启动素材包（起步配置）</h3>
+  <ul>
+    <li>每个商品至少 <b>5 条</b>带单个商品锚点的视频起步（有达人视频的优先授权达人）。</li>
+    <li>测素材时一次准备 <b>10-15 条</b>不同方向：开箱、对比、场景演示、痛点解决、UGC 风格……保持"自动选择创意"开启，让 AI 分配。</li>
+    <li>理想稳态参考：单品 <b>50 条以上</b>带商品链接的视频；每条商品每周新增 5-10 条。</li>
+  </ul>
+  <h3>11.2 测试方法（让 AI 干活）</h3>
+  <ol>
+    <li>批量制作多方向素材 → 集中放进 GMV Max 计划，自动选择保持开启。</li>
+    <li>跑 3-5 天 → 按创意维度看报告。</li>
+    <li>核心判据是<b>花费（Cost）</b>：AI 愿意在哪条素材上花钱，就说明系统认为它潜力最大。<b>好素材 = 高花费 + 高 ROI</b> 的组合。</li>
+    <li>拆解优胜素材的共同点 → 批量复制同类 → 持续补充内容池。</li>
+  </ol>
+  <h3>11.3 素材内容原则</h3>
+  <ul>
+    <li>必须挂车、授权，锚定商品卖点——让算法一眼识别带货意图，拒绝"自嗨"内容。</li>
+    <li>开头 3 秒给钩子；中段给产品演示与信任证据；结尾明确 CTA。</li>
+    <li>GMV 高且新上传的素材会被优先探索——老爆款的"新版本翻拍"是低成本高收益的动作。</li>
+    <li>把达人授权写进合作合同，从源头保证素材供给。</li>
+  </ul>
+</section>
+
+<div class="part"><small>PART 05</small><b>数据与优化篇<span>看懂数字背后的口径，才能不误判</span></b><p>GMV Max 的数据口径和传统广告完全不同——先懂归因，再谈优化。</p></div>
+
+<section id="ch12">
+  <h2><span class="toc-num">12</span>归因逻辑与报表解读</h2>
+  <h3>12.1 归因规则（务必记住）</h3>
+  <ul>
+    <li><b>Product GMV Max</b>：计划活跃期间，推广商品产生的<b>全部订单</b>都归因给它——包括自然内容订单、联盟达人订单；哪怕用户没看过广告，只要买了推广商品也算。归因窗口：当天订单、1 天。</li>
+    <li><b>LIVE GMV Max</b>：只统计"进直播间 → 直播间内下单"的转化；出直播间去 Shop 页下的单不归因。</li>
+    <li>没放进计划的商品，其 GMV 不计入。</li>
+  </ul>
+  <div class="bad-case"><b>最容易犯的复盘错误</b>：报表 GMV 涨了就加预算。举例——商品基线（无广告时自然+达人销售）$12,000/周；开计划后 $18,000/周、广告费 $4,000。报表 ROI = 18,000÷4,000 = <b>4.5</b>（好看）；但增量 GMV = 18,000−12,000 = 6,000，<b>增量 ROI = 1.5</b>。若保本 ROI 是 2.7，报表说"放量"，增量口径说"在亏钱"。两个都是"真"数字，只是回答的问题不同。</div>
+
+  <h3>12.2 三个必须分开看的数字</h3>
+  <table>
+    <tr><th>口径</th><th>算法</th><th>回答什么问题</th></tr>
+    <tr><td>平台 ROI</td><td>归因 GMV ÷ 广告消耗</td><td>TikTok 口径下计划是否有效（系统优化的目标）</td></tr>
+    <tr><td>增量 GMV 倍数</td><td>净增 GMV ÷ 广告消耗</td><td>广告真的多卖了多少</td></tr>
+    <tr><td>增量利润 ROI</td><td>(增量贡献利润 − 广告费) ÷ 广告费</td><td>这生意值不值得继续投</td></tr>
+  </table>
+  <div class="tip"><b>达人佣金要计入成本</b>：被归因到计划的达人订单，佣金你是照付的，但报表的花费里没有它。核算时把"归因达人佣金"加回成本线再算 ROI。Ads 与 Affiliate 报表会重叠报告同一笔订单——店铺收入按实际订单行只记一次，不要重复加总。</div>
+
+  <h3>12.3 报表路径</h3>
+  <ul>
+    <li>计划层：Seller Center → Shop Ads → Product GMV Max → Overview（订单、GMV、消耗、ROI）。</li>
+    <li>商品与素材层：计划 → View details → Product and creatives reporting → 对应商品 View creatives（看状态、授权方式、消耗、Orders (SKU)、Gross revenue）。</li>
+    <li>自然与广告对照：Ads x Affiliate 报告；素材层区分 Organic Only / Ads and Organic。</li>
+    <li>有订单没消耗的素材行：Orders (SKU) 含归因自然单，分母为 0 算不出 ROI，要看同商品同时段付费点击和转化率判断。</li>
+  </ul>
+</section>
+
+<section id="ch13">
+  <h2><span class="toc-num">13</span>冷启动：前 5 周节奏</h2>
+  <p>GMV Max 学习期约 <b>7-14 天</b>，未提前准备的商家可能经历效果不稳和销量下滑。官方给的新卖家节奏表：</p>
+  <table>
+    <tr><th>维度</th><th>第 1 周</th><th>第 2-5 周</th></tr>
+    <tr><td>商品</td><td>把 3-7 个最畅销商品放进 GMV Max</td><td>至少保持 3 个商品在投到第 5 周</td></tr>
+    <tr><td>出价</td><td>每商品建好后开 Max Delivery</td><td>单品近 7 天 GMV 达 $1,500 前保持 Max Delivery；想控成本可在 7 天后切 Target ROI（用系统推荐值）</td></tr>
+    <tr><td>预算</td><td>日预算 ≥ $150</td><td>切 Target ROI 后初始预算 = 10 × AOV</td></tr>
+    <tr><td>素材</td><td>持续加入达人授权或品牌素材</td><td>同左，保持每周上新</td></tr>
+  </table>
+  <div class="tip">冷启动三要素：<b>素材效率、素材存量、拿到数据</b>。广告费千万别断——余额中断再充值，等于计划关掉重开，模型要重新学习（有人因此单均成本翻倍）。冷启动商品优先选已有 5 条以上视频的；判断效果前至少连续跑 3 天。</div>
+</section>
+
+<section id="ch14">
+  <h2><span class="toc-num">14</span>日常优化与问题排查</h2>
+  <h3>14.1 四类高频场景的处方</h3>
+  <table>
+    <tr><th>现象</th><th>官方/实操建议动作</th></tr>
+    <tr><td><b>花得慢</b></td><td>观察满 1 天后小幅调低 ROI 目标（推荐 3 就先设 2.5）；Max Delivery 计划消耗率超 80% 时加预算 30-50%。一次只改一个变量，改完等 2-3 天</td></tr>
+    <tr><td><b>花得快</b></td><td>消耗率超 80% 才加预算，每次 30-50%，间隔 2-3 天；大促期超 80% 加 10-30%。加之前先确认库存和发货能力</td></tr>
+    <tr><td><b>ROI 低</b></td><td>新品初期偏高属正常；日预算低于 $150 先提预算；按周看 ROI，达成率 80-120% 都算正常。对照保本 ROI，低于保本线不要长期跑</td></tr>
+    <tr><td><b>素材不够</b></td><td>单品至少 50 条挂车视频；每周每品新增 5-10 条；把达人授权（ACA/视频码）补齐，优先授权「推荐授权」状态的高潜力素材</td></tr>
+  </table>
+
+  <h3>14.2 "跑不动"完整排查顺序</h3>
+  <ol>
+    <li>是不是系统按设计在控消耗（目标太高）？——第一原则：GMV Max 不会为花预算而牺牲 ROI 目标。</li>
+    <li>所选身份/直播状态正常吗（LIVE）？商品有没有冲突被下线？</li>
+    <li>primary ad account 正确吗？Shop-BC-广告账户连接有没有断？</li>
+    <li>素材池够不够？有没有足够 In Queue/Learning？</li>
+    <li>以上全正常 → 小幅下调 ROI 目标，或用加速类预算（注意 Viewer Boost 不在 ROI Protection 范围）。</li>
+  </ol>
+
+  <h3>14.3 出单构成正常吗？</h3>
+  <p>商品卡成交占大头、视频占小头——正常。原因有二：一是归因口径（Product 计划里的"商品卡"实际含所有非视频成交）；二是还没有能扛主力消耗的视频素材（常伴随计划消耗小、订单数 30 单以下不增长）。解法不在设置，在素材：做出能承接主力消耗的视频梯队。</p>
+
+  <h3>14.4 测品怎么做</h3>
+  <ul>
+    <li>测品效率的决定性因素是<b>素材产出效率和素材存量</b>，不是把 ROI 调多低。</li>
+    <li>低 ROI 硬灌量的代价：低 ROI 跑出的模型，日后调高 ROI 时消耗可能断崖下跌，最难救。</li>
+    <li>用 Promote 加热达人视频不可取：Promote 只投浅层互动数据，会污染电商信号，素材容易从 Learning 直接掉进 Not Active。</li>
+    <li>新品合理路径：寄样 → 达人出视频 → 授权进素材池 → 冷启动计划 + 保守 ROI → 按数据决定加码或放弃。</li>
+  </ul>
+</section>
+
+<section id="ch15">
+  <h2><span class="toc-num">15</span>ROI Protection 与 Promotion Days</h2>
+  <h3>15.1 ROI Protection（ROI 保护）</h3>
+  <p>当计划<b>当天 ROI 低于当天目标 ROI 的 90%，且当天订单超过 20 单</b>时，系统自动发放广告抵用金：</p>
+  <div class="formula">抵用金 = 总花费 − 总营收 ÷ (当天ROI目标 × 0.9)<br>官方示例：两时段目标 10 和 5，营收 $200/$100，花费 $10/$50 →<br>当天ROI目标 = 300÷(20+20) = 7.5；抵用金 = 60 − 300÷6.75 = $15.56</div>
+  <table>
+    <tr><th>当天<b>不</b>享受保护的情形</th><th>说明</th></tr>
+    <tr><td>Product 计划手动调高 ROI，或一天内调低超过 1 次</td><td>调整当天保护失效</td></tr>
+    <tr><td>LIVE 计划手动调整超过 2 次</td><td>看盘可以每小时看，改盘不行</td></tr>
+    <tr><td>暂停或删除计划</td><td>当天保护失效——直播中想保保护就别手抖</td></tr>
+    <tr><td>使用 Max Delivery / Creative Boost 预算</td><td>不享受保障</td></tr>
+    <tr><td>余额不足、拒审、违规停投 / 编辑计划商品的当天</td><td>同样失效</td></tr>
+  </table>
+  <p>注意：保护赔付的是<b>广告抵用金</b>（未来投放额度，不是现金退回）；且它以报表 ROI（含自然/达人单）为基准——是"看板数字的地板"，不是真实利润的地板。计划列表的 ROI protection 列和 View history 可查近 60 天记录。系统因 Promotion Days / Mega LIVE 自动调整的不算手动修改。</p>
+
+  <h3>15.2 Promotion Days（大促日）</h3>
+  <ul>
+    <li>开启后：系统把 ROI 目标下调 10%/20%/30%（可选档位），日预算默认上调 50%（可调 50%-300%）。</li>
+    <li>促销期实际 ROI 目标 = min(近 7 个非促销日平均 ROI, 你填写的 ROI) × (1 − 下调比例)。</li>
+    <li>别把"目标降 10%"等同于"实际 ROI 一定掉 10%"：系统天然 80-120% 波动。最坏情形 = 目标 ROI × 90% × 80%；通常落在 9 上下（以目标 10 为例）。</li>
+    <li>官方建议：活动前 <b>3-5 天</b>开启，并在活动前上新素材。</li>
+  </ul>
+</section>
+
+<div class="part"><small>PART 06</small><b>进阶篇<span>从"报表达标"到"真实赚钱"的跨越</span></b><p>这一部分教你回答一个报表不会回答的问题：GMV Max 到底有没有让你的店多赚钱？</p></div>
+
+<section id="ch16">
+  <h2><span class="toc-num">16</span>增量测试与真实回报</h2>
+  <h3>16.1 为什么平台报表不够</h3>
+  <p>GMV Max 的归因规则天然把自然单、达人单计入战果。对于"本来就在通过达人卖得好"的商品——恰恰是官方建议你放进计划的那些商品——报表数字与真实增量的差距最大。<b>平台报表没撒谎，它只是报告口径内的数字，而 P&amp;L 关心的是另一个数字。</b></p>
+
+  <h3>16.2 三种增量测试方法（从易到严）</h3>
+  <table>
+    <tr><th>方法</th><th>做法</th><th>评价</th></tr>
+    <tr><td>① 前后基线对比</td><td>取计划开跑前 4 周商品 GMV 做基线，对比计划期（可用 Seller Center 自带的 Before/After Incremental Lift 报告：开跑前 30 天 vs 开跑后最长 3 个月）</td><td>免费、人人可做；不控季节性和达人爆发等干扰</td></tr>
+    <tr><td>② Holdout 商品对照</td><td>选两组属性接近的商品（类目/价格带/毛利/库存/自然趋势相近），测试组进 GMV Max，对照组留在计划外，2-4 周后对比两组基线变化</td><td>最实用的方法，可控全店趋势和达人活动的共同影响</td></tr>
+    <tr><td>③ 开关循环 / Geo 测试</td><td>同一组商品"跑 2 周—停 1 周"循环；或两个相似市场一个投一个不投</td><td>读数最干净；有收入损失；TikTok Shop 无原生 geo holdout，需自行设计</td></tr>
+  </table>
+
+  <h3>16.3 21 天增量测试流程</h3>
+  <table>
+    <tr><th>时间</th><th>工作</th><th>产出</th></tr>
+    <tr><td>第 1-3 天</td><td>选测试 SKU 和 holdout SKU，记录库存与促销计划</td><td>测试设计</td></tr>
+    <tr><td>第 4-10 天</td><td>收 SKU 级基线：总 GMV、自然订单、联盟单与佣金、转化率、退款率、贡献利润</td><td>baseline 表</td></tr>
+    <tr><td>第 11 天</td><td>启动 GMV Max，只把测试组加进计划</td><td>干净起点</td></tr>
+    <tr><td>第 12-17 天</td><td>每日读数：付费/自然/总 GMV、holdout 变化、达人活动、库存</td><td>每日读数</td></tr>
+    <tr><td>第 18-21 天</td><td>复盘增量模式、剔除污染窗口，把结论写成预算与 ROI 规则</td><td>决策摘要</td></tr>
+  </table>
+  <div class="warn">测试期间锁死条件：不频繁改 ROI target、不换优惠券、不让达人集中爆发新视频。一边放松目标一边加预算还指望测试给你答案，是不可能的。执行日志要记下每次改动，否则复盘会沦为记忆争论。</div>
+
+  <h3>16.4 增量判断矩阵</h3>
+  <table>
+    <tr><th>观察到的模式</th><th>可能含义</th><th>预算动作</th></tr>
+    <tr><td>测试组总 GMV↑，holdout 持平，自然单稳定</td><td>增量信号强</td><td>允许小步加预算</td></tr>
+    <tr><td>归因销售↑，测试组自然单↓，总 GMV 持平</td><td>在"吃自然单"</td><td>暂停加预算并排查</td></tr>
+    <tr><td>测试组与 holdout 一起涨</td><td>市场/大促/达人在拉动</td><td>别把增长全归给 GMV Max</td></tr>
+    <tr><td>测试组增长但贡献利润↓</td><td>增长质量差</td><td>收紧 ROI 或降预算</td></tr>
+  </table>
+
+  <h3>16.5 把结论写成放量规则</h3>
+  <div class="formula">增量ROI = (计划期商品GMV − 基线GMV) ÷ (广告费 + 归因达人佣金)<br>保本增量倍数 = 1 ÷ 广告前贡献边际（边际 40% → 保本 2.5）</div>
+  <p>决策规则示例：增量 ROI &gt; 保本 ROI × 1.2 → 放量；介于两者之间 → 持有；连续两周低于保本线 → 降预算或下掉商品。一个更稳的复合门槛：报表 ROI 达标 + 测试 SKU 总 GMV 跑赢基线 12%+ + holdout 变化 &lt; 4% + 自然单降幅 &lt; 8% + 贡献利润过线——<b>全部满足</b>才加 15% 预算。数字按自己毛利调，结构不能省。</p>
+  <div class="tip">多渠道卖家的日常北极星指标可用 <b>MER</b>（Marketing Efficiency Ratio）= 全店总收入 ÷ 全渠道营销总花费。它绕开各平台归因之争，衡量付费对整个生意的整体拉动，与 GMV Max 的"总盘思维"天然契合。</div>
+</section>
+
+<section id="ch17">
+  <h2><span class="toc-num">17</span>达人联动与利润经营</h2>
+  <h3>17.1 达人内容的新角色</h3>
+  <p>GMV Max 之后，达人内容不再是"联盟带来自然单"的外部补充，而是<b>直接进入广告系统的正式素材池</b>——被测试、放大、淘汰、复用。团队要管理的不再只是"达人发没发"，而是：</p>
+  <ul>
+    <li>这条内容<b>有没有拿到可投放授权</b>（ACA / 视频码 / BC 授权账号）。</li>
+    <li>它进入系统后，是在<b>放大利润</b>还是只在放大成交额。</li>
+  </ul>
+
+  <h3>17.2 四层协同系统</h3>
+  <div class="grid">
+    <div class="card"><b>商品层</b><br>SKU 级利润预估：扣掉佣金、券补、平台费后，哪些商品值得被系统持续放大。</div>
+    <div class="card"><b>素材层</b><br>授权盘点：官方号、自营号、达人视频、Spark 帖子分层整理，缺授权的主动补。</div>
+    <div class="card"><b>权限层</b><br>Shop — BC — 广告账户 — TikTok 账号授权链路完整，否则素材根本进不了投放系统。</div>
+    <div class="card"><b>复盘层</b><br>不只问"花了多少、卖了多少"，而问：哪类商品 × 哪类视频 × 哪种授权方式带来最健康的回报。</div>
+  </div>
+  <div class="good">核心转变：GMV Max 优化的对象正在从"广告账户回报"变成"店铺经营回报"——流量来源、达人佣金、优惠券、平台费正被拉进同一个 ROI 计算里。会投流的时代结束了，会经营的时代开始了。</div>
+</section>
+
+<div class="part"><small>PART 07</small><b>收尾<span>FAQ + 行动清单</span></b><p>把 19 章浓缩成可执行的检查表，从此你不需要回头翻书。</p></div>
+
+<section id="ch18">
+  <h2><span class="toc-num">18</span>高频问题 FAQ</h2>
+  <table>
+    <tr><th>问题</th><th>答案</th></tr>
+    <tr><td>GMV Max 数据里为什么有自然订单和联盟订单？</td><td>归因口径如此：推广商品产生的所有订单（含自然、达人）都归因给活跃中的计划。复盘不能只用点击归因逻辑，要结合消耗、商品总 GMV、自然流量、达人表现一起看。</td></tr>
+    <tr><td>为什么每天投放中的素材都不一样？</td><td>系统在学习期反复测试切换寻找最优解，正常现象。素材人群指向不同、近期活跃度不同，都会造成消耗波动。不用手动干预整体节奏。</td></tr>
+    <tr><td>好的素材不投、差的素材一直投，为什么？</td><td>你的判定（点击/转化好）不等于系统判定（人群规模 × 近期数据 × 转化预期达到目标 ROI）。学习期素材花 $2-3 后转化达标才转 Delivering；人群小或近期衰退的会在 Learning 里耗到 Not Active。</td></tr>
+    <tr><td>广告费断了要紧吗？</td><td>要紧。断费再充相当于计划关掉重开，模型重新学习，单均成本可能翻倍。纪律：保持广告费不断。</td></tr>
+    <tr><td>能不能用 Promote 加热达人视频帮 GMV Max 起量？</td><td>不建议。Promote 只投浅层互动数据，互动率与电商转化率可能被拉低，素材在 GMV Max 体系里反而容易进入 Not Active。</td></tr>
+    <tr><td>能不能短时间大幅改 ROI？</td><td>不能。改 ROI 就是改 CPO 指令，模型需重学；LIVE 计划当天改超 2 次还丢 ROI Protection。正向小步调整，一次一个变量，间隔 2-3 天。</td></tr>
+    <tr><td>旧广告被暂停了，计划结束后会恢复吗？</td><td>不会自动恢复。Product 计划会暂停对应商品的 VSA/PSA，LIVE 计划会暂停官方账号的存量 LSA——结束后都要手动重开。</td></tr>
+    <tr><td>一个店能用几个广告账户跑 GMV Max？</td><td>同一时间只有一个 primary ad account。新店还需绑定单一代理机构。重设主账户是受控操作，会暂停存量计划。</td></tr>
+    <tr><td>抵用金是退钱吗？</td><td>不是，是未来投放额度。且以报表 ROI（含自然/达人单）为门槛，不等于真实利润保障。</td></tr>
+    <tr><td>素材越多越好吗？</td><td>质量 × 节奏 &gt; 数量。探索预算有限，一次灌 1000 条只会集体排队。理想是"随时有能扛消耗的主力梯队 + 每周规律上新 + 及时淘汰长尾无效素材"。</td></tr>
+  </table>
+</section>
+
+<section id="ch19">
+  <h2><span class="toc-num">19</span>从0到1行动清单</h2>
+  <h3>阶段一：上线前（第 0 周）</h3>
+  <ol>
+    <li>✅ Shop 连接 Business Center；确认 primary ad account 与 GMV Max 授权。</li>
+    <li>✅ 算出每个候选商品的<b>保本 ROI</b>（售价 ÷ 广告前单均利润）。</li>
+    <li>✅ 清理冲突：候选商品从 VSA/PSA/旧计划中移除或关闭旧计划。</li>
+    <li>✅ 每个商品备齐 ≥5 条带锚点视频；达人视频签授权（ACA 或视频码）。</li>
+    <li>✅ 检查 Listing 质量与库存深度。</li>
+  </ol>
+  <h3>阶段二：冷启动（第 1-5 周）</h3>
+  <ol>
+    <li>第 1 周：3-7 个畅销品入计划；Max Delivery；日预算 ≥ $150；误判效果前先跑满 3 天。</li>
+    <li>第 2-5 周：单品周 GMV 达 $1,500 后切 Target ROI（系统推荐值起步）；预算 = 10 × AOV；保持 ≥3 个商品在投。</li>
+    <li>每周每品新增 5-10 条素材；Delivering 素材拆解复制；长尾无效素材及时移除。</li>
+    <li>调整纪律：一次一个变量、当天 ≤2 次、间隔观察 2-3 天、广告费不断。</li>
+  </ol>
+  <h3>阶段三：放量与进阶</h3>
+  <ol>
+    <li>爆品单独建计划、独立 ROI；新品行合并跑；大促前 3-5 天开 Promotion Days 并上新素材。</li>
+    <li>直播团队：T-3 建 LIVE 计划、素材池 50-70 条、单场 ≥3 小时、小时级看盘、当日改 ROI ≤2 次。</li>
+    <li>启动增量测试（holdout 商品对照），把结论写进预算与 ROI 规则。</li>
+    <li>每月核算：报表 ROI vs 增量 ROI vs 增量利润 ROI 三线对照 + MER 全店趋势。</li>
+  </ol>
+  <div class="good"><b>全书一句话总结</b>：GMV Max 里你只能控制四个杠杆——产品、素材、预算、ROI 目标。把选品和利润算清楚，把素材池和授权链路养起来，然后管住手：小步调整、按周复盘、用增量口径而非报表口径做花钱的决定。其余的，交给系统。</div>
+</section>
+
+<div class="part"><small>PART 08 · 续篇</small><b>案例与底层逻辑<span>看别人怎么赢，看系统怎么想</span></b><p>第二卷：8 个真实案例复盘 + 竞价算法机制 + 放量方法论。</p></div>
+
+<section id="ch20">
+  <h2><span class="toc-num">20</span>案例复盘：8 个真实打法拆解</h2>
+  <h3>20.1 案例速览表</h3>
+  <table>
+    <tr><th>案例</th><th>市场/品类</th><th>核心数据</th><th>关键动作</th></tr>
+    <tr><td>香氛店（HexaEcom）</td><td>美区香水</td><td>11 个月店铺 GMV +117% 至 $26.6 万；广告报表 ROI 4.07，CPO $3.40；达人内容销售 +609%</td><td>整店托管：GMV Max + Listing + 达人建联 + 店铺健康同时做；达人销售占比从 10% 提到 31.7%</td></tr>
+    <tr><td>保健品（Performly）</td><td>西班牙→美区</td><td>0 → $28K/天；12 个月 GMV $1,006 万 / 花费 $119 万，ROI 8.45，CPO $3.10（-27%）</td><td>$5×5 个达人付费点火 → 集中引爆 → GMV Max 放大赢家视频 → offer 从 BOGO 改 B2G1 救毛利</td></tr>
+    <tr><td>书籍品牌（Hayley Grace）</td><td>美区图书</td><td>3 个月 $33.9 万 / 花费 $9 万，ROI 3.78；花费 +205% 同时 CPO -12%</td><td>只给"已经在卖"的达人视频上广告；3-4 天稳一周、每次加预算 20-30%</td></tr>
+    <tr><td>Anastasia Beverly Hills</td><td>美区美妆</td><td>花费 +300% → TikTok Shop 收入 +344%，ROAS 比旧 VSA 高 7%</td><td>传统品牌把预算整体迁移 GMV Max，广告反哺自然与达人曝光</td></tr>
+    <tr><td>G Fuel（Structured）</td><td>美区功能饮料</td><td>GMV +80%，新客 ROAS +139%，CAC -46%</td><td>先停旧计划里所有低效广告只留赢家 → 保守出价 + 自动选素材 → 爆品 SKU 做 spend holdout 找机会</td></tr>
+    <tr><td>QVC</td><td>美区零售</td><td>ROI 4 倍；年花费 +80%，日预算扩至 3 倍仍超额完成回报目标</td><td>Shop Catalog 挖掘新爆品，保证货盘持续供给</td></tr>
+    <tr><td>RaeLele（shakalakaa）</td><td>马来消费电子</td><td>月 GMV 5.4 倍（RM 9.5万→51.5万），混合 ROAS 1.6→4.6，CPO -52%</td><td>70% 预算给 GMV Max + 赢家达人视频 Spark；每周 15+ 新钩子 48 小时内淘汰；200+/天达人建联做到 2100 达人、联盟 GMV 占 48%</td></tr>
+    <tr><td>TokHives 精铺</td><td>美区低价品</td><td>31 天 ROI 10.52，CPO $1.13（广告费约占客单 9.5%）</td><td>强素材 + 按真实毛利设 ROI + Listing 转化力 + 快发货，四个输入决定结果</td></tr>
+  </table>
+
+  <h3>20.2 跨案例的五个共同规律</h3>
+  <div class="grid">
+    <div class="card"><b>① 素材供给跑赢预算增速</b><br>几乎所有"花费翻倍而 ROI 不掉"的案例，前提都是新素材每周持续进池。预算三倍而素材停更的账户都会衰减。</div>
+    <div class="card"><b>② 广告放在"证明"后面</b><br>先让自然/达人内容跑出赢家，再用 GMV Max 放大——"Organic 找赢家，Paid 放大赢家"是最高频的打法句式。</div>
+    <div class="card"><b>③ CPO 比 ROI 更诚实</b><br>放量成功的标志是花费上涨、CPO 下降或持平（如 -12%）；只盯 ROI 会被归因口径误导。</div>
+    <div class="card"><b>④ 飞轮靠达人生态</b><br>GMV 做起来后，佣金变得有吸引力，达人主动来带货 → 更多新素材 → 再次放大。达人建联是投放之外的第二战场。</div>
+    <div class="card"><b>⑤ Offer 与毛利被重新审视</b><br>BOGO 转化好但利润薄 → 改 B2G1；报表 ROI 达标 ≠ 贡献利润达标，offer 结构随规模进化。</div>
+    <div class="card"><b>⑥ 小步放量纪律</b><br>加预算 20-30%/次、间隔 3-4 天、按 5-6 天数据决策——所有成功案例的放量节奏惊人一致。</div>
+  </div>
+  <div class="warn">案例数字均来自各服务商公开的 Seller Center / Ads Manager 截图，口径为平台报表（含自然归因），且是多动作协同的结果，不构成收益承诺。</div>
+</section>
+
+<section id="ch21">
+  <h2><span class="toc-num">21</span>底层逻辑：竞价漏斗与 eCPM</h2>
+  <h3>21.1 系统在做什么：一个招聘式的漏斗</h3>
+  <p>投放平台的职责是寻找"广告 ⇄ 流量"的最优匹配。每一次广告请求都要经过一道竞争漏斗：</p>
+  <div class="formula">广告天池 → 确认可投 → 召回 → 粗排 → 精排 → 混排展示<br>（类比：简历池 → 筛简历 → 电话面 → 现场面 → 入职）</div>
+  <ul>
+    <li><b>可投性</b>：素材未授权、审核被拒、视频不可用 → 第一关就出局。</li>
+    <li><b>粗排/精排</b>：系统用历史表现预估每条素材的 eCPM，排不上就 invisibly 淘汰——这就是"有订单没消耗""素材排队"背后的机制。</li>
+    <li><b>混排</b>：广告最终和自然内容混排展示给用户。展示频次受 <b>Adload</b>（单位曝光内广告占比）上限约束——DAU 一定时，广告主越多竞价越激烈。</li>
+  </ul>
+
+  <h3>21.2 两大核心算法</h3>
+  <div class="formula">eCPM（排名规则）= 出价 × 预估CTR × 预估CVR × 1000 + Hidden Cost<br>oCPM（投放逻辑）：按你设的 ROI 目标 + 日预算执行；<br>系统判定无法达成 ROI 时，主动缩减流量、停止消耗</div>
+  <ul>
+    <li><b>eCPM 决定流量分配优先级</b>：数值越高排名越前、拿量越多。你的广告 eCPM 不变而别人涨了（如大促期），你的量就掉了。</li>
+    <li><b>oCPM 是"跑不动"的真正原因</b>：系统相信它达不成你的 ROI 目标时，宁可少花——所以"花不出去"第一解法永远是检查目标是否过高，而不是催系统跑量。</li>
+    <li>GMV Max 里的"出价"≈ ROI 目标：调低 ROI 目标 = 提高出价 = 提高 eCPM = 拿更多量；Creative Boost 本质也是通过独立预算抬 eCPM 抢优先探索。</li>
+  </ul>
+
+  <h3>21.3 中间指标的"消失"</h3>
+  <p>传统广告时代你盯的 CPC、CPM、CTR、CPR 等中间指标，在 GMV Max 体系中被弱化甚至隐藏。这不是功能缺失，而是平台的设计意图：让你从<b>"买流量"思维转向"买结果"思维</b>。在每秒处理上亿用户信号的 AI 模型面前，人基于单一 CPC 的干预是拖累系统效率的冗余动作。你要盯的结果指标只有三个：订单量、CPO、ROI。</p>
+
+  <h3>21.4 基准数据（美区参考）</h3>
+  <table>
+    <tr><th>指标</th><th>参考值</th></tr>
+    <tr><td>近 7 日新建素材探索率</td><td>约 73%</td></tr>
+    <tr><td>整体素材探索率</td><td>约 88%</td></tr>
+    <tr><td>素材探索成功率（Delivering ÷ 新素材）</td><td>约 4%</td></tr>
+    <tr><td>平均排队时间</td><td>3-7 天</td></tr>
+    <tr><td>冷启动判定</td><td>约 20 个转化（≤4 天）后成本现下降趋势；约 50 个转化（≤7 天）后成本趋稳</td></tr>
+  </table>
+  <div class="tip">探索成功率只有约 4% 意味着什么？意味着"上新 25 条才有 1 条成为主力"是常态。素材工作不是做一个爆款，而是维持一条能持续产 25 条试错的流水线。这就是为什么达人生态（帮你把试错成本外部化）在 GMV Max 时代如此重要。</div>
+</section>
+
+<section id="ch22">
+  <h2><span class="toc-num">22</span>不降 ROI 的放量方法论</h2>
+  <h3>22.1 核心恒等式</h3>
+  <div class="formula">ROI = GPM ÷ CPM<br>GPM：千次曝光成交金额；CPM：千次曝光成本</div>
+  <p>这个拆解解释了为什么 GMV Max 里"调低目标 ROI"不是放量的唯一手段。当 ROI 目标固定时，你无法直接改这个比值，只能优化四个分子/分母维度：</p>
+  <table>
+    <tr><th>维度</th><th>作用机制</th><th>具体动作</th></tr>
+    <tr><td><b>CTR（预估点击率）</b></td><td>抬 eCPM，拿更多免费探索量</td><td>强化素材开头 3 秒钩子；每周测新钩子；48 小时淘汰低 CTR 素材</td></tr>
+    <tr><td><b>CVR（预估转化率）</b></td><td>同上，且直接压低 CPO</td><td>Listing 图文/评价/承诺徽章优化；价格与 offer 竞争力；锚定卖点做内容</td></tr>
+    <tr><td><b>客单价（GPM 分子）</b></td><td>同样的流量，成交额更高 → 同 ROI 下能承受更高 CPM</td><td>组套捆绑、加购件、凑单机制（如 RaeLele 把 AOV 从 RM45 做到 RM68）</td></tr>
+    <tr><td><b>人群资产</b></td><td>系统对"谁买你"的历史认知越厚，预估越准、量越稳</td><td>达人内容持续积累互动与成交信号；不频繁换品换人群</td></tr>
+  </table>
+
+  <h3>22.2 三阶段出价节奏（通用 SOP）</h3>
+  <table>
+    <tr><th>阶段</th><th>目标</th><th>动作</th></tr>
+    <tr><td>冷启动期（0-3 天）</td><td>积累 20-30 单完成算法学习</td><td>单品 3-5 条素材同步小额测试，统一 Max Delivery；前 48 小时禁止改 ROI/预算/关停。正常判定：预算在消耗、CTR ≥3%、数据小幅波动。零消耗时保持原设置再等 1 天，不紧急调整</td></tr>
+    <tr><td>稳定期（4-14 天）</td><td>成本稳定在目标 ±10%，日转化 ≥30</td><td>阶梯式优化：小步收紧（如每次 3-5%）同时盯转化量，量掉超 20% 就回调。ROI 达标且消耗率 &gt;80% 时加预算 30-50%</td></tr>
+    <tr><td>衰退期（15 天+）</td><td>应对素材/人群老化</td><td>转化成本连 3 天超目标 15% 或 ROI 下滑 &gt;20% 时，不要盲目降价——用新素材重新冷启动，出价参考同类新素材</td></tr>
+  </table>
+  <div class="tip">调整幅度的通用护栏：每次增减不超过 20%，一天不超过 2 次。看 7-14 天的整体表现而非单日波动——激活 7 天后实际 ROI 通常落在目标的 80%-120% 区间，这是正常现象。</div>
+
+  <h3>22.3 掉量排查决策树</h3>
+  <ol>
+    <li><b>先分维度</b>：是单计划掉还是账户整体掉？账户整体没掉而新计划压了老计划的量，不算掉量；账户维度降幅 ≥30% 才算掉量，10-20% 属于波动。</li>
+    <li><b>查负向操作</b>：近期有没有频繁关停/开启、大幅改 ROI/预算/素材？（模型学习是连续过程，中断如同"放完暑假再回课堂"，需要缓冲期。）</li>
+    <li><b>查创意挤压</b>：同一批流量上有没有高度雷同的计划/素材在自我竞争？同质素材会被互相覆盖挤压。</li>
+    <li><b>查时段与竞品</b>：美区凌晨量少是用户活跃问题；大促期所有人抬价是竞价问题——不要陷入单日细节，看全天与周趋势。</li>
+    <li><b>确认疑似系统问题</b>：联系直客前不要频繁操作，否则可能影响 ROI Protection 赔付资格。</li>
+  </ol>
+</section>
+
+<section id="ch23">
+  <h2><span class="toc-num">23</span>投放思路：按商品生命周期排兵布阵</h2>
+  <h3>23.1 三类商品三种打法</h3>
+  <table>
+    <tr><th>商品类型</th><th>思路</th><th>要点</th></tr>
+    <tr><td><b>爆品（Hero）</b></td><td>独立计划 + 独立 ROI + 稳定放量</td><td>迁移时单品单计划；按历史综合 ROI 设目标；预算给足（&gt; 历史GMV÷目标ROI）；大促用 Promotion Days 让系统自动放松目标</td></tr>
+    <tr><td><b>腰部潜力品</b></td><td>合并计划 + 小步拉爆</td><td>多品同计划摊薄学习成本；周 GMV 过 $1,500 再独立；用 Creative Boost 筛"潜力股"</td></tr>
+    <tr><td><b>新品</b></td><td>先自然后付费，素材先行</td><td>寄样 → 达人出 ≥5 条视频 → 授权进池 → 保守 ROI（保本的 100-130%）或 Max Delivery 5-7 天 → 数据说话决定加码或放弃</td></tr>
+  </table>
+
+  <h3>23.2 全局投放思维五条</h3>
+  <ul>
+    <li><b>先有存量，才有增量</b>：GMV Max 是放大器不是发动机。商品没有自然/达人销售证据时，广告放大的是亏损。</li>
+    <li><b>把可控的做满，不可控的放手</b>：可控的是素材流水线、达人生态、Listing、毛利；不可控的是人群、竞价、时段。把精力 100% 投在前者。</li>
+    <li><b>用"总对总"思维定费率</b>：Product GMV Max 本身是总对总优化，用 ROI 控制整体营销费比即可，不必纠结单次成交的归因来源。</li>
+    <li><b>数据看周不看日</b>：ROI 波动 80-120% 是算法天性；周一的单日暴跌和周五的单日暴涨都不构成决策依据。</li>
+    <li><b>误关 24 小时内重开</b>：表现通常能较快恢复；超过再开等于重新学习。把"谁在什么时候动了账户"记进执行日志。</li>
+  </ul>
+
+  <h3>23.3 大促期间的专用思路</h3>
+  <ul>
+    <li>提前 3-5 天开 Promotion Days 并上新素材，别让大促当天才进入学习期。</li>
+    <li>大促=所有人同时抬价抢量，你的 eCPM 被动贬值——接受 ROI 暂时下降，用 Promotion Days 的自动降目标（-10%/-20%/-30%）+ 预算上调（50%-300%）换 GMV 峰值。</li>
+    <li>备货对齐放量：断货会同时浪费广告费和系统学到的人群认知。</li>
+    <li>大促后：旧广告不会自动恢复，逐一手动重启；复盘时剔除大促窗口的污染数据再谈常态 ROI。</li>
+  </ul>
+</section>
+
+<section id="ch24">
+  <h2><span class="toc-num">24</span>LIVE 深度案例拆解：直播间怎么赢</h2>
+  <h3>24.1 九个直播案例速览</h3>
+  <table>
+    <tr><th>案例</th><th>市场/品类</th><th>核心数据</th><th>关键动作</th></tr>
+    <tr><td>Project Superhuman（MomentIQ自营）</td><td>美区保健品</td><td>纯直播冷启动，<b>3 天撞到 TikTok 新店日销上限</b>；第 3 个月 $99K/月流水后卖断货</td><td>每月 120 小时直播、每周 7 天，全程 LIVE GMV Max 承载；放大期加到 360 小时/月 + 1000 条精英达人帖子</td></tr>
+    <tr><td>AVA ESTELL（Consumer Labs）</td><td>美区（达人寄样受限）</td><td>6 个月：直播流量 +215%，LIVE GMV +63%，客户 +42%，订单 +31%</td><td>直播优先战略：招募匹配主播 + 前 30 分钟冲量 deal 设计 + 2 个月快速测试排期；GMV Max 每日优化</td></tr>
+    <tr><td>Lindahijab.id</td><td>印尼时尚（3.3 大促）</td><td><b>ROAS 22 倍</b>，GMV +408%，购买量 +500%</td><td>双引擎并行：LIVE GMV Max 实时分发直播间 + Product GMV Max 打商品页；达人 co-host + 秒杀倒计时 + 凌晨补货专场</td></tr>
+    <tr><td>MADA 护肤品牌</td><td>美区护肤</td><td>2 个月月 GMV $3.8K → $13.1K（3.4 倍），<b>95% 成交来自直播</b>；53 万直播观看、场均停留 1 分 07 秒</td><td>固定排期 &gt; 大制作；单场 3-4.5 小时轮转观众；主播"禁说清单"控合规；视频是地板、直播是天花板</td></tr>
+    <tr><td>王子制药</td><td>日本洗护</td><td>广告渠道 GMV 环比 <b>+4593%</b>，ROAS 4.2 倍</td><td>专职直播团队每天 4-6 小时长播；用 Community Interaction 广告养粉丝池（5A 漏斗），LIVE+Product 双 GMV Max 收口</td></tr>
+    <tr><td>英国代理组合盘（Chris Curry）</td><td>英区多店铺</td><td>半年组合 GMV £841 万，月 LIVE GMV +108.5%；加投 LIVE 周对比：GMV +215%（花费 +165%），ROI +19%，CPA -17%</td><td>把 LIVE 当独立生意线：单独报表、单独预算决策，与商品计划分开评估</td></tr>
+    <tr><td>Darlyn.activewear</td><td>泰国运动服</td><td>LIVE 预算 +78% → GMV +119%、订单 +84%、直播页浏览 +64%</td><td>预算加码的三个前提全做了：计划跑满 3 天+、ROI 目标现实、开播时间与时长稳定</td></tr>
+    <tr><td>Sakura Baru</td><td>印尼穆斯林服饰</td><td>LIVE GMV +53.8%，ROI 9.6 倍</td><td>官方展示案例：常规 LIVE GMV Max 执行到位即可显著超基准</td></tr>
+    <tr><td>Cake Nong Pong Nok</td><td>泰国食品</td><td>直播活动 GMV +40%，ROI 达成率 111%</td><td>同上——达成率超 100% 说明目标设定与执行力匹配</td></tr>
+  </table>
+  <div class="warn">各家数字均为服务商/官方公开的报表口径（LIVE ROI 含直播间自然成交），且是直播、素材、货盘、促销多因素协同的结果，不构成收益承诺。</div>
+
+  <h3>24.2 深度拆解①：纯直播冷启动（Project Superhuman）</h3>
+  <p>最有信息量的实验：一个<b>没有达人基础、没有评价、没有销售历史</b>的自营新品牌，只靠直播间冷启动。</p>
+  <ul>
+    <li><b>赌注设计</b>：不做达人分发、不做短视频矩阵，把整个启动押在"每周 7 天、每月 120 小时"的直播强度上——用直播时长密度代替内容生态。</li>
+    <li><b>为什么能成</b>：LIVE GMV Max 的优化对象是"直播间总成交"，直播时长越长、场次越稳，系统可学的成交模式越厚。7 天全开等於给系统一个连续不断的学习曲线，而不是每场都从头再来。</li>
+    <li><b>放大路径</b>：验证模型后（3 天触顶 → 月 3 流水 $99K），第二阶段把时长翻 3 倍到 360 小时/月，并叠加 1000 条精英达人帖子——注意顺序：<b>先用直播验证承接力，再引入达人放大</b>，而不是反过来。</li>
+    <li><b>对你的启示</b>：直播冷启动的变量不是"话术多好"，而是<b>开播强度（时长×频次）能否支撑系统学习</b>。每周少于 3 场、单场不足 2 小时的直播间，投流效率天然差。</li>
+  </ul>
+
+  <h3>24.3 深度拆解②：不能做达人的店，直播就是主引擎（AVA ESTELL × MADA）</h3>
+  <p>两个案例共同回答一个问题：<b>如果达人联盟渠道受限，直播能不能独立扛起增长？</b>答案是能，但打法完全不同于"达人驱动"店铺。</p>
+  <ul>
+    <li><b>主播当资产运营</b>：AVA ESTELL 按品牌客群画像招募并谈判主播，设计"开播前 30 分钟冲量"的 deal 结构（开播即给最大优惠拉爆首小时成交信号），再用 2 个月快速测试迭代进场人气与点击下单率。</li>
+    <li><b>固定排期打败大制作</b>：MADA 的四条军规——①固定时段（观众能形成回访习惯）；②单场 3-4.5 小时（观众是持续流入的，长场才能轮转多波人群）；③每个主播配"禁说清单"（护肤功效宣称是合规暴露点，直播无法剪辑）；④视频是地板、直播是天花板（下播后短视频继续卖，直播制造峰值）。</li>
+    <li><b>数据面</b>：MADA 那家店 53 万观看、场均停留 1 分 07 秒、点击下单率 1.08%——停留过 1 分钟、有零星自然成交，就是"值得投流"的直播间及格线。</li>
+  </ul>
+
+  <h3>24.4 深度拆解③：大促双引擎（Lindahijab 22 倍 ROAS）</h3>
+  <p>大促场景的教科书：新品（Kalea Instant）卡着 3.3 大促前发布，双引擎并行——</p>
+  <ol>
+    <li><b>LIVE GMV Max</b>：把直播间实时分发给新人群（直播中开投）。</li>
+    <li><b>Product GMV Max</b>：同时从商品页、短视频、商品卡、Shop Tab 收口非直播成交。</li>
+    <li><b>预告蓄水</b>：达人联合发布 + 预热视频，开播前已有数千人加购——开播即有转化信号，系统学习起点高。</li>
+    <li><b>限时逼单</b>：秒杀倒计时 + 明显低于日常价的 flash sale + 全色系补货，把"错过"做成决策压力。</li>
+    <li><b>延长直播时长</b>：大促日拉长开播（含凌晨补货场），承接大促全天流量波峰。</li>
+  </ol>
+  <div class="tip">王子制药案例补充了另一个维度的启示：直播间的价值不止当场成交。他们先花时间用 Community Interaction 类广告积累高粘性粉丝社区（5A 漏斗里的 Advocate 层），直播转化因此异常顺畅——<b>养粉丝池在前，投流收割在后</b>，是慢变量的胜利。</div>
+
+  <h3>24.5 跨案例规律：投流是 0，直播间是 1</h3>
+  <div class="grid">
+    <div class="card"><b>① 承接力决定上限</b><br>同样预算，话术流畅、节奏紧凑的直播间 ROAS 可以是新手直播间的 3-5 倍。系统优化不了你的主播和货盘——先自检再投流。</div>
+    <div class="card"><b>② 强度与排期 &gt; 单场精致</b><br>赢家共同点：固定时段、单场 ≥3 小时、每周高频。排期稳定性既喂系统学习，也养成观众回访。</div>
+    <div class="card"><b>③ 放量顺序：场次→时长→预算</b><br>连续 3-5 场 ROAS 高于保本线才放量：先加场次（风险最低），再拉时长看边际 ROAS，最后单场预算每次 +20-30%。跳步猛加预算是典型亏钱路径。</div>
+    <div class="card"><b>④ 货盘要有结构</b><br>引流款拉停留、主推款扛成交、利润款赚钱。只有一个品硬讲 4 小时的直播间，广告带来的新观众很快流失。</div>
+    <div class="card"><b>⑤ 大促分开管</b><br>大场（达人连麦、专场）单独建计划，别和日常场混用——大促的脉冲数据会污染系统对日常场的学习。</div>
+    <div class="card"><b>⑥ LIVE 与 Product 并行</b><br>直播卖得动的店，非直播成交也在同步增长。双引擎不是二选一，而是同一盘货的两个出口。</div>
+  </div>
+
+  <h3>24.6 三种常见亏法与对策</h3>
+  <table>
+    <tr><th>亏法</th><th>原因</th><th>对策</th></tr>
+    <tr><td>人气旺但不出单</td><td>广告带来的泛流量停留但不买</td><td>检查引流款定价与讲品话术是否对准广告受众；换预热素材把人群筛准</td></tr>
+    <tr><td>投了比不投还差</td><td>广告观众把自然推荐的人群画像带偏</td><td>降预算让自然流量回到主导；广告只做冷启动和节点助推，不做日常主力</td></tr>
+    <tr><td>每场小亏，总觉得下场能回本</td><td>没有止损纪律</td><td>硬止损线：连续 5 场场均 ROAS 低于保本线 70% → 停投，回头打磨直播间本身</td></tr>
+  </table>
+
+  <h3>24.7 官方 ACE 方法论速查（达人直播）</h3>
+  <table>
+    <tr><th>维度</th><th>要点</th></tr>
+    <tr><td><b>Content（内容）</b></td><td>按直播 GPM、看播 UV、控场能力筛达人；脚本共建、福利节奏彩排；主播/运营/投手"铁三角"分工；高光片段剪回短视频二次分发</td></tr>
+    <tr><td><b>Assortment（货盘）</b><td>高客单与组合套装（适合直播讲解）、节庆趋势品、限时限量限价品；核心品设直播间专属价并提前和达人确认价格底线；按历史场次预估流量预留安全库存</td></tr>
+    <tr><td><b>Empowerment（投流）</b></td><td>十二字原则：<b>先承接、后放量；先测场、再提效</b>。冷启用自然流跑稳基础数据→高峰时段（讲爆品时）放宽 ROI 换在线人数→稳定后逐步收紧效率要求。工具：福袋/秒杀拉停留，优惠券/买赠提转化</td></tr>
+  </table>
+  <div class="good"><b>本章一句话总结</b>：直播投流的核心变量不是出价，是直播间的承接力。把开播强度、货盘结构、主播话术这三件"1"做扎实，LIVE GMV Max 才有资格当后面那串"0"。所有 22 倍、9.6 倍的案例，本质都是"值得放大的直播间 + 到位的执行"被系统正确放大了。</div>
+</section>
+
+<section id="ch25">
+  <h2><span class="toc-num">25</span>达人建联 SOP：联盟运营从0到1</h2>
+  <p>达人内容是 GMV Max 素材池的燃料（第 8、17 章），而达人内容的供给来自系统的建联运营。本章是一套可直接执行的建联 SOP。</p>
+
+  <h3>25.1 三种联盟计划与组合策略</h3>
+  <table>
+    <tr><th>计划</th><th>谁能看到</th><th>佣金</th><th>定位</th></tr>
+    <tr><td><b>Open Plan 公开合作</b></td><td>全部符合条件的联盟达人（可选审批模式）</td><td>1-80%，按商品/组/全店设置</td><td>新店冷启动首选：让达人先找到你，积累基础单量</td></tr>
+    <tr><td><b>Targeted Plan 定向合作</b></td><td>仅你邀约的指定达人</td><td>1-80%，逐商品设定</td><td>给已证明带货能力的达人加码；<b>定向费率永远覆盖公开费率</b>（即使更低）</td></tr>
+    <tr><td><b>Shop Plan 店铺计划</b></td><td>全达人，覆盖全店</td><td>全店统一费率</td><td>省事但爆品与普通品同费率，不划算；一般只做兜底</td></tr>
+  </table>
+  <div class="tip">标准打法是<b>双计划叠加</b>：Open 设一个能长期承受的基础档，跑出单的达人再单独发 Targeted 邀约提费率锁关系。注意两个时间差：Open 降佣金 30 天后生效，Targeted 修改 5 天生效——调价前想清楚。</div>
+
+  <h3>25.2 佣金怎么设：从毛利倒推，分品类分档</h3>
+  <div class="formula">先算账：佣金后利润 = 毛利 −(售价 × 佣金率)；毛利必须预留 8-15% 佣金空间<br>例：$30 商品、佣金前毛利 $12 → 佣金 15% 达人赚 $4.50、你留 $7.50；25% 则各留 $4.50<br>再叠加广告费——这个账在开计划前算，不要开了再算</div>
+  <p>美区参考分档（公开佣金 / 定向佣金）：</p>
+  <table>
+    <tr><th>品类</th><th>客单价</th><th>公开佣金</th><th>定向佣金</th></tr>
+    <tr><td>美妆个护</td><td>$15-50</td><td>25-30%</td><td>30-35%</td></tr>
+    <tr><td>服饰</td><td>$15-60</td><td>22-25%</td><td>28-32%</td></tr>
+    <tr><td>家居</td><td>$20-80</td><td>18-22%</td><td>25-28%</td></tr>
+    <tr><td>食品保健</td><td>$20-60</td><td>18-22%</td><td>25-30%</td></tr>
+    <tr><td>3C 数码</td><td>$40-150</td><td>12-15%</td><td>18-22%</td></tr>
+  </table>
+  <ul>
+    <li>同一 SKU 公开佣金挂 18% 与 25%，达人接单率可能相差 4-5 倍——佣金是达人的第一语言。</li>
+    <li>新品冷启动期佣金建议 ≥20%，出稳定销量后可下调到 15% 左右，省出的预算挪去投流。</li>
+    <li>定向邀约用"佣金 + 独家折扣码 + 现金奖励"的组合包，比单纯堆佣金划算。</li>
+  </ul>
+
+  <h3>25.3 筛达人：五个信号，粉丝数排最后</h3>
+  <table>
+    <tr><th>信号</th><th>标准</th></tr>
+    <tr><td>① 人货匹配</td><td>达人粉丝画像与目标买家重叠；主营类目一致（美妆达人不会带 3C）</td></tr>
+    <tr><td>② 有电商出单历史</td><td>近 30 天 GMV &gt; $100 起步；带过同类品且出过单的达人正反馈强、转化稳</td></tr>
+    <tr><td>③ 更新勤奋度</td><td>短视频 &lt; 每周一更、直播 &lt; 每周一场的直接跳过——履约率通常差</td></tr>
+    <tr><td>④ 内容质量</td><td>近 10 条视频平均播放稳定（不看单条爆款）；随机点 3 条看完播率 ≥40%</td></tr>
+    <tr><td>⑤ 评论区真实性</td><td>出现 "where to buy" "link please" "how much" 说明观众有购买意图</td></tr>
+  </table>
+  <div class="warn">官方课程的结论很直白：<b>粉丝数与订单量没有发现关联</b>。5K-10 万粉的小网红灵活、配合度高、有涨粉赚钱诉求，比大网红好用；一个 1 万粉天天更新的达人，胜过 10 万粉半年不发的达人。优先用平台"达人样品分"（履约/勤奋度/动销/内容质量四维评分）筛高履约达人。</div>
+
+  <h3>25.4 建联话术：四要素三段式</h3>
+  <p>合格的邀约必须回答四个问题：<b>你是谁、为什么找他、品为什么适合他、合作条件是什么</b>。参考回复率基准：个性化邀约 8-15%，群发模板约 1%。</p>
+  <div class="formula">段1 身份+匹配点：「Hi [达人名]，我是 [品牌] 合作经理，刚看了你 [某条具体视频]（带数据细节），画面节奏与 [SKU] 的目标用户匹配度很高。」<br>段2 利益钩子：「邀请你加入定向合作：[XX]% 佣金 + 独家折扣码（粉丝额外 [X]% off）+ 3 条视频后现金奖励。样品本周免费寄出。」<br>段3 行动按钮：「Target Plan 链接在此，点开能看到商品和能赚多少。方便留个收样地址吗？」</div>
+  <ul>
+    <li><b>渠道优先级</b>：WhatsApp（老达人高频沟通）&gt; 邮箱（首次正式触达）&gt; 站内私信（兜底）。东南亚另有本地习惯：泰国 LINE、马来 WhatsApp、菲律宾 Viber、越南 Zalo。</li>
+    <li><b>配额纪律</b>：站内信对同一达人不回复最多发 5 条；邀约额度按近 30 天联盟 GMV 每周核定——把额度花在匹配度最高的达人身上。每日群发超量会被风控。</li>
+    <li><b>你的账号要有品牌感</b>：WhatsApp 头像用品牌 logo、名称含品牌名；邮箱后缀含品牌域名。</li>
+    <li>话术务必<b>翻译成当地语言</b>——中文群发没人回。</li>
+  </ul>
+
+  <h3>25.5 寄样与履约管理</h3>
+  <ul>
+    <li><b>寄样前筛掉骗样号</b>：五条全过才寄（粉丝 ≥5 万、近 30 天 GMV、类目匹配、完播率 ≥40%、合作史 ≥5 个品牌且评分 ≥4.5）。首批控制在 30-50 人、单件样品成本 ≤$30。</li>
+    <li><b>全走系统内免费样品</b>：后台审批、自动生成样品订单、履约可追踪。私下寄样出了纠纷没凭证。可配"买样返款"（90 天内达标发文自动退款）过滤白嫖。</li>
+    <li><b>合并寄样</b>：引导达人一次申请多件适配商品，一个包裹寄出省运费省时间。</li>
+    <li><b>四节点跟进</b>：寄样前确认内容方向 → 发货同步单号 → 签收后给卖点说明和参考脚本 → 约定发布时间。达人拿样不拍，多数是跟进断档，不是故意白嫖。</li>
+    <li><b>给爆文脚本而非强改脚本</b>：提供 2-3 个卖点、3 个钩子示例、可选内容角度（开箱/前后对比/痛点解决）、<b>禁说清单</b>（功效宣称合规）——让达人按自己的风格发挥。</li>
+    <li><b>履约合格线</b>：签收后一周内出片率 ≥50%，一个月内 ≥80%；短视频公开挂车 ≥3 天、直播 ≥10 分钟才算完成。低于线就回头修筛选和跟进。</li>
+  </ul>
+
+  <h3>25.6 数据复盘：GMV 四因子与达人分层</h3>
+  <div class="formula">达人短视频 GMV = 观看量 VV × 商品点击率 CTR × 转化率 × 客单价 AOV<br>VV低→选人和内容问题；CTR低→卖点/挂车引导；转化低→Listing/价格/评分；AOV低→套装组合</div>
+  <table>
+    <tr><th>层级</th><th>定义</th><th>投入策略</th></tr>
+    <tr><td><b>Tier 1 已证明带货</b></td><td>持续产出 GMV 的少数达人</td><td>最高佣金+奖金、新品首发、内容投流放大（接授权进 GMV Max）、专属关系维护</td></tr>
+    <tr><td><b>Tier 2 有苗头</b></td><td>发过且有零星成交</td><td>标准offer+定向辅导，给新角度新样品，明确升级路径</td></tr>
+    <tr><td><b>Tier 3 未证明</b></td><td>新招募与无成交者</td><td>自动化管理、低投入，作为寻找下一个 Tier 1 的蓄水池</td></tr>
+  </table>
+  <ul>
+    <li><b>四个盯盘指标</b>：回复率（≥10% 合格）、寄样发布率、联盟 GMV 占总盘比例、单均成本（佣金+样品+投流 ÷ 订单）。</li>
+    <li><b>警惕集中度</b>：80% GMV 来自单个达人时渠道是脆弱的——持续补充新达人。</li>
+    <li><b>分层动态管理</b>：按近期 GMV 定期升降级，把高成本精力持续流向当前在带货的人。</li>
+    <li><b>闭环回 GMV Max</b>：表现好的达人视频尽早拿授权（ACA/视频码，见第 8 章），进素材池被系统测试放大——建联的终点是给广告引擎喂料。</li>
+  </ul>
+  <div class="good"><b>本章一句话总结</b>：达人建联的本质是"用可控成本（佣金+样品）购买一条持续产出的内容流水线"。Open 计划铺底盘、定向计划锁头部、寄样全走系统、脚本给方向不掐死、数据按四因子拆——最后把赢家视频的授权交回 GMV Max，飞轮就转起来了。</div>
+</section>
+
+<div class="part"><small>卷三 · PART 09</small><b>TikTok Shop 店铺经营<span>广告之外：选品、Listing、履约与运营节奏</span></b><p>GMV Max 只是放大器。这一篇讲放大器背后那门生意本身怎么经营。</p></div>
+
+<section id="ch26">
+  <h2><span class="toc-num">26</span>选品与 Listing：生意的地基</h2>
+  <h3>26.1 三类高潜商品（官方 PEAKS 方法论）</h3>
+  <table>
+    <tr><th>类型</th><th>特征</th><th>例子</th></tr>
+    <tr><td><b>内容特色品</b></td><td>适合内容呈现、有新奇特的商品；痛点能在几秒视频里被极致放大</td><td>强势绑定热点话题、解决细分需求、颜色/设计/组合形式有创新点</td></tr>
+    <tr><td><b>标品心智品</b></td><td>用户已有认知、价格锚点明确</td><td>品牌常青爆品；抽纸、洗衣液、洗发水等强心智标品</td></tr>
+    <tr><td><b>时令节庆品</b></td><td>跟随季节/节庆趋势，借势营销</td><td>春夏上新、情人节、超级碗、黑五礼盒</td></tr>
+  </table>
+  <p>可用工具：商机中心、商品榜单（可按短视频/直播/商品卡三个载体看热卖品及关联达人）、达人选品广场（Product Marketplace 看 Best Sellers 与佣金、评价、库存）。新手选 3-5 个主推款集中火力，不要全店铺开。</p>
+
+  <h3>26.2 用"买家的词"选品，而不是用你的喜好</h3>
+  <div class="formula">上位词（椅子，太大别碰）→ 核心词（办公椅）→ 长尾词（黑色人体工学办公椅，新品切入点）→ 场景词（适合小户型的折叠收纳架，写标题/写视频开头一鱼两吃）</div>
+  <ul>
+    <li><b>需求词驱动</b>：刷平台内容与商品 → 提取核心词 → 到成熟电商平台交叉验证需求 → 重点看<b>评分数上百条、均分 ≥4.3</b> 的品（有流量有转化基础）→ 去品牌词记入关键词清单（词/含义/场景三列）→ 进对手店铺滚雪球扩词。</li>
+    <li><b>判断词的大小</b>：搜这个词，前排商品评论动辄上万 = 头部垄断，新链接难出头；评论几百到几千 = 有需求未被垄断，对新品友好。</li>
+    <li><b>验证词准不准</b>：搜索结果页约八成是同类商品 = 词是准的；乱七八糟 = 词有歧义，换。</li>
+    <li><b>站外验证</b>：先定足够细分的类目，去同类平台看已有销量的商品，筛出你有货源优势的（如 Kalodata 数据案例：母婴类目发现婴儿安抚巾增速前三、客单 $19-25 匹配供应链 → 把亚马逊爆品评论区高频词"柔软安全""解放妈妈双手"直接改成 TikTok 视频口播和脚本）。</li>
+  </ul>
+
+  <h3>26.3 Listing 优化清单（决定转化的硬标准）</h3>
+  <table>
+    <tr><th>要素</th><th>要求</th></tr>
+    <tr><td>标题</td><td>40-150 字符（美区建议 40-255）；结构 = 品牌+属性+尺寸/类型+关键词；不含营销词（"x% off"）、URL、特殊符号、主观评论</td></tr>
+    <tr><td>主图</td><td>≥6 张（最多 9 张），≥800×800（建议 1600×1600）；首图干净背景+完整产品主体；禁止拼接/牛皮癣/假模/手持/过暗过曝</td></tr>
+    <tr><td>详情描述</td><td>≥500 字符；"关键词+详细描述+图片"给出 3-5 个卖点；分段清晰加粗关键词；附图展示角度/配件/材质/尺寸/场景；建议附视频（≤100MB）</td></tr>
+    <tr><td>价格</td><td>站内站外比价有优势；大促前不要突然提价再加深折扣；用捆绑套装保护毛利优于全场打折</td></tr>
+    <tr><td>合规</td><td>无 IPR 侵权、无禁限售、无敏感词（宗教/裸露/血腥/承诺性描述）；商品信息与实际权益一致（不包邮就别写包邮）</td></tr>
+    <tr><td>SKU</td><td>同一商品多口味/多规格合并为一个 listing 用变体呈现——分开上架会让达人样品只喂一个链接、内容势能被摊薄（SkinnyFit 案例教训）</td></tr>
+  </table>
+  <div class="tip">把 Listing 想成"回答购买异议的一页纸"：主图讲清产品是什么，第 2-3 张讲怎么用，尺寸图、内容物、变体、使用说明、常见问题依次排开。发布后用手机预览——买家能一眼看清选的变体、数量、总价和配送信息吗？</div>
+
+  <h3>26.4 定价：把"真实成本"算全</h3>
+  <div class="formula">贡献利润 = 售价 − 货品成本 − 头程/履约物流 − 平台佣金与支付手续费 − 达人佣金 − 折扣 − 退货损耗<br>保本 ROAS = 1 ÷ 贡献利润率（贡献边际 40% → 保本 2.5）</div>
+  <p>跨境定价还要注意"藏价"逻辑：本地展示价 =（税前价+跨境物流成本）×（1+VAT 税率）；物流计费按<b>体积重与实重取大</b>（体积重 = 长×宽×高 ÷ 泡比 8000）。新手三大死法之一就是只算进货价+运费，漏掉佣金、手续费、达人佣金、退货和折扣叠加，每单在亏却不知道亏在哪。</p>
+</section>
+
+<section id="ch27">
+  <h2><span class="toc-num">27</span>店铺运营：流量入口、履约与健康分</h2>
+  <h3>27.1 三类流量入口，新手先打通商品卡</h3>
+  <ul>
+    <li><b>商品卡流量</b> = 首页推荐 + 商城搜索 + 详情页关联推荐——门槛最低，新手先把这条路打通：上足量"词选得准"的商品，看哪些有曝光/点击/转化。</li>
+    <li><b>短视频流量</b> = 达人挂车视频 + 自营内容——强依赖账号垂直度与人设，起步周期长。</li>
+    <li><b>直播流量</b> = 直播间挂车成交——需要主播、时长、排期的持续投入。</li>
+  </ul>
+  <div class="warn">正确的顺序是<b>先商品卡、后视频、再广告</b>：商品卡没有自然曝光和点击时开广告，只是放大一个没跑通的东西。商品卡跑出数据的品，再交给达人和 GMV Max 放大。</div>
+
+  <h3>27.2 履约红线与时效</h3>
+  <table>
+    <tr><th>环节</th><th>要求</th></tr>
+    <tr><td>平台揽收（TTS）</td><td>下单后 <b>48 小时</b>内完成打包并在卖家中心更新"待发货-等待取件"；承运商 24 小时内取件</td></tr>
+    <tr><td>卖家自发货</td><td>需海外仓资质；下单后 120 小时内打包并更新"已发货"状态</td></tr>
+    <tr><td>物流首扫</td><td>订单生成后 <b>2 个工作日</b>内须有首扫，否则限单、延长结算甚至罚款</td></tr>
+    <tr><td>新店考察期</td><td>自主入驻日限 50 单、定向邀请日限 80 单；达到指标可提前通过；违规分累计 24 分会被召回考察期</td></tr>
+    <tr><td>客服</td><td>IM 24 小时响应率是绩效指标；预设问候语与常见问题卡片</td></tr>
+  </table>
+  <ul>
+    <li><b>退货</b>：跨境小店默认"仅退款"模式（未过海关订单退回国内退货仓）；有海外仓的商家可设海外退货仓做二次销售。</li>
+    <li><b>库存</b>：联盟带货起量快，爆单前备足 1-2 周深度库存——断货会让涌进来的订单全变退款，还浪费系统学到的认知。</li>
+    <li><b>物流模式</b>：FBT（Fulfilled by TikTok）备爆品、跨境直邮做长尾、3PL 对接海外仓——可同店铺混合发货。</li>
+  </ul>
+
+  <h3>27.3 两个生命线指标：SPS 与 AHR</h3>
+  <table>
+    <tr><th>指标</th><th>区间</th><th>建议</th></tr>
+    <tr><td><b>SPS 店铺体验分</b></td><td>0-5 分</td><td>维持 ≥4.0：商品满意度、履约、客服三项综合；低于 4.0 会失去平台权益（活动、流量倾斜）</td></tr>
+    <tr><td><b>AHR 账号健康分</b></td><td>0-1000</td><td>保持 ≥200：政策合规+履约质量；成功履约订单正向提升；违规会用申诉/考试/整改补救</td></tr>
+  </table>
+  <p>SkinnyFit 案例的反面教材与正面解法：包装与落地页带着平台不允许的宣称 → 商品被冻结、品牌整体进入审查 → 重做包装文案、逐条审计 Listing、用发票+实拍图申诉 → 三个冻结商品全部恢复、店铺分回到 4.0、并拿下 Strategic Key Merchant 最高层级资质。<b>合规不是成本，是准入资格。</b></p>
+
+  <h3>27.4 团队与 SOP：从一人到铁三角</h3>
+  <ul>
+    <li><b>小规模起步</b>：店铺+商品运营、内容运营（自制短视频）、售后物流可先一人兼任或与其他平台共用。</li>
+    <li><b>成型团队</b>：商品运营（选品/库存/货架）+ 内容制作（拍摄剪辑）+ 直播组（主播/助播/中控）+ 达人 BD（建联/管理达人池）+ 商业化投手（ROI/营销活动）+ 客服与物流履约。</li>
+    <li><b>按阶段推进</b>：市场与主体 → 选品合规 → 商品上线 → 内容账号基建 → 定价营销 → 新店 7/14/30 天启动 → 内容与达人冷启动 → GMV Max 与直播 → 日常运营 → 财务对账 → 扩张决策。每阶段有完成标准再进下一阶段，别跳步。</li>
+  </ul>
+</section>
+
+<section id="ch28">
+  <h2><span class="toc-num">28</span>店铺经营案例：多引擎协同的全貌</h2>
+  <h3>28.1 案例速览</h3>
+  <table>
+    <tr><th>案例</th><th>市场/品类</th><th>核心数据</th><th>关键打法</th></tr>
+    <tr><td><b>美妆品牌（Ecom Ride）</b></td><td>美区</td><td>年 GMV $88.2 万（+312%）；达人内容 $41.8 万（47%）/ 品牌内容与广告 $40.3 万（46%）/ 商城与搜索 $6.1 万（7%）</td><td>四个阶段复利系统：修地基 → 内容引擎 → 规模化定向达人 → GMV Max 放大；样品转化率 84%、样品 ROI 17.4 倍</td></tr>
+    <tr><td><b>Mad Engine</b></td><td>美区 IP 服饰</td><td>GMV $10 万 → $72 万运营盘（6 倍）；AOV $17→$26；月合作达人 5-10 → 100-200；店铺分 4.4、金牌卖家</td><td>把店铺当"商城+社交电商"经营系统：SKU 1 万→9 万+、常青 IP 稳供给、佣金加码激励达人、包邮门槛提转化、物流换 FedEx 修复履约</td></tr>
+    <tr><td><b>SkinnyFit</b></td><td>美区女性健康</td><td>达人视频 2.6 倍；自然达人占比从 13% → 某周 100% GMV；合规重建后广告 CPA -73%</td><td>先合规后增长：冻结商品申诉恢复、多口味合并 Listing、每周百+样品审批、GMV Max 按 SKU 拆建、FBT 备货大促</td></tr>
+    <tr><td><b>母婴品牌（Kalodata 数据打法）</b></td><td>美区母婴</td><td>月 GMV $54.8 万量级；头部 5 个达人贡献达人 GMV 的 40%</td><td>数据选品 → 亚马逊评论词反哺视频脚本 → 筛 100+ 母婴垂类达人（5K-50K 粉、看转化率不看粉丝）→ 60 寄样滚到 120+ 合作 → 品牌自播每周 4 场、大促拉到 8 小时</td></tr>
+  </table>
+
+  <h3>28.2 深拆①：美妆品牌的"四阶段复利系统"</h3>
+  <p>这是最值得抄的完整节奏——每个阶段为下一个阶段供弹，没有任何单点 hack：</p>
+  <ol>
+    <li><b>修地基（Q4）</b>：为搜索重建 Listing（标题/图片/属性）、按节日日历规划促销、重置公开联盟计划与佣金。单季 $12.7 万，超过此前一整年的 $21.4 万的一半多。</li>
+    <li><b>建内容引擎（2-5 月）</b>：结构化寄样——清晰 brief、给钩子选项、持续跟进，让免费样品变成已发布视频而不是石沉大海。<b>84% 样品变成内容，样品 ROI 17.4 倍</b>。</li>
+    <li><b>规模化定向达人（6-8 月）</b>：数据驱动筛人，每 4 周触达 5 万+相关达人，样品只批高匹配档案。定向渠道月 GMV 从 $50 拉到 $10.1 万。</li>
+    <li><b>GMV Max 放大（7-9 月）</b>：把已出单的达人视频拿授权进广告，ROI 目标按真实毛利设，预算只在 ROI 守住时加。结果 ROI 4.52、CPO $4.45。</li>
+  </ol>
+  <div class="tip">注意三引擎结构的健康度：达人内容 47%、品牌内容+广告 46%、商城搜索 7%——付费不是主角而是三分之一强的引擎；达人 LIVE GMV 同比 +1966%（小基数高增速）。健康的店铺是<b>多引擎互相喂</b>，不是单点押注。</div>
+
+  <h3>28.3 深拆②：内容矩阵——8 人群像 × 15 角度 × 12 形式</h3>
+  <p>规模化产内容的解法是<b>矩阵化组合</b>，不是每周想新点子：</p>
+  <ul>
+    <li><b>8 类人群画像</b>：忙碌上班族、家长、学生、健身人群、美妆人群、年长顾客、送礼者、怀疑论者。</li>
+    <li><b>15 个内容角度</b>：痛点放大、演示、前后对比、新老方法对比、异议处理、日常routine、发现故事、专家讲解、挑战、社证、成本对比、送礼角度、回复评论、创作者坦白、意外用法。</li>
+    <li><b>12 种形式</b>：口播、配音演示、一天生活、绿幕、测评、街头采访、教程、反应、开箱、直播切片、对比、顾客故事。</li>
+    <li><b>执行规则</b>：把"人群×角度×形式"的组合直接写进 brief 分配给不同达人，避免八个人拍出同一条视频；每条素材命名记录组合（<span class="kbd">商品_达人_人群_角度_钩子_版本</span>）；被 3 个达人都拍失败的角度才淘汰；每条赢家的自然视频 <b>72 小时内给它付费生命</b>。</li>
+  </ul>
+
+  <h3>28.4 跨案例规律：GMV Max 只是第六个系统</h3>
+  <div class="grid">
+    <div class="card"><b>① 可演示的爆款单品</b><br>给每个 SKU 打分：可镜头演示/易理解/解决明显问题/物流简单/评价强/可捆绑/可复购/多内容角度——只放大总分最高的。</div>
+    <div class="card"><b>② 先修经济模型再放量</b><br>规模只会放大你已有的毛利。保本线算清（含退货、客服、损耗、税费），GMV 冲高但亏现金的 scaling 是危险的。</div>
+    <div class="card"><b>③ 高频达人招募</b><br>达人供给是多数计划的瓶颈。固定节奏招募+分层运营（第 25 章），赢家视频 72 小时内接广告授权。</div>
+    <div class="card"><b>④ 结构化内容测试</b><br>矩阵化组合产内容，按资产命名追踪，用诊断表定位瓶颈（低留存换钩子、强点击弱下单修 Listing、强单弱利提 AOV）。</div>
+    <div class="card"><b>⑤ 付费放大有序</b><br>自然赢家 → Spark 授权 → GMV Max；ROI 目标来自真实毛利；预算只在回报守住时加。</div>
+    <div class="card"><b>⑥ 会转化的 Listing + 可靠履约</b><br>更多流量救不了差履约和负毛利。转化率低于类目基准的 Listing 不配放量。</div>
+  </div>
+  <div class="good"><b>本篇一句话总结</b>：TikTok Shop 的增长公式是"可演示的爆品 × 跑通的单位经济 × 达人内容流水线 × 会转化的 Listing × 可靠履约"五个系统打底，GMV Max 作为第六个系统做放大。任何一环缺失，广告只会更快地烧钱；五环齐备，飞轮自己会转。</div>
+</section>
+<footer>TikTok GMV Max 广告从0到1 · 学习手册 · 汇编自 TikTok 官方帮助中心 / TikTok Shop Academy 及多家服务商实操复盘（2025-2026）<br>平台界面与规则更新频繁，操作时请以当前官方文档为准 · 仅供学习参考</footer>
+</main>
+</div>
+<script>
+(function(){
+  var nav=document.querySelector('nav');
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  var tocLinks=document.getElementById('tocLinks');
+  var panel=document.getElementById('tocPanel');
+  var mask=document.getElementById('tocMask');
+  var btn=document.getElementById('tocBtn');
+  // 移动端目录克隆
+  if(tocLinks){
+    links.forEach(function(a){
+      var c=a.cloneNode(true);
+      var n=document.createElement('span');n.className='n';n.textContent=c.textContent.split(' ')[0];
+      c.prepend(n);
+      c.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(c.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});closePanel();});
+      tocLinks.appendChild(c);
+    });
+  }
+  function openPanel(){panel.classList.add('open');mask.classList.add('open');}
+  function closePanel(){panel.classList.remove('open');mask.classList.remove('open');}
+  if(btn){btn.addEventListener('click',function(){panel.classList.contains('open')?closePanel():openPanel();});mask.addEventListener('click',closePanel);}
+  var bar=document.getElementById('tocBar'),barI=bar?bar.querySelector('i'):null;
+  function onScroll(){
+    var st=window.scrollY||document.documentElement.scrollTop;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var pct=h>0?Math.min(100,Math.round(st/h*100)):0;
+    var p=document.getElementById('progress');if(p)p.style.width=pct+'%';
+    var tp=document.getElementById('tocPct');if(tp)tp.textContent=pct+'%';
+    if(barI)barI.style.width=pct+'%';
+    var t=document.getElementById('topBtn');
+    if(t)t.classList.toggle('show',st>600);
+    // 高亮当前章节
+    var cur=-1;
+    sections.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=120)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+    if(tocLinks){[].slice.call(tocLinks.querySelectorAll('a')).forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+    var pr=document.getElementById('tocProg');
+    if(pr)pr.textContent=((cur+1<1?1:cur+1))+' / '+links.length+' 章';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

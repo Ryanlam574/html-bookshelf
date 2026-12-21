@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBA 继续卖 vs 现在清 · 两方案损益对比测算器（含广告费与仓储费）</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#0f172a; --ink2:#334155; --muted:#64748b;
+    --line:#e2e8f0; --line2:#cbd5e1; --brand:#1d4ed8; --brand-soft:#eef4ff;
+    --bad:#dc2626; --bad-soft:#fef2f2; --good:#047857; --good-soft:#ecfdf5;
+    --warn:#b45309; --warn-soft:#fffbeb; --sell:#0e7490; --sell-soft:#ecfeff;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    font-size:14px; line-height:1.55; padding:20px 18px 50px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1520px;margin:0 auto}
+
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:15px}
+  h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
+  h1 .sub{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:7px;letter-spacing:0}
+  .tagline{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .seg{display:inline-flex;background:#e8edf4;border-radius:9px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;font:inherit;font-size:12.5px;color:var(--ink2);padding:6px 12px;border-radius:7px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .seg button.on{background:#fff;color:var(--brand);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+
+  /* 参数条 */
+  .bar{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:11px 15px;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap
+  }
+  .bar .grp{display:flex;align-items:center;gap:8px}
+  .bar label{font-size:12px;color:var(--muted);white-space:nowrap}
+  .bar .rv{font-size:13px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;min-width:40px}
+  input[type=range]{width:96px;-webkit-appearance:none;height:5px;border-radius:3px;background:#e2e8f0;outline:0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--brand);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(29,78,216,.45);cursor:pointer}
+  .bar select{
+    border:1px solid var(--line2);background:#fff;border-radius:7px;padding:5px 8px;font:inherit;font-size:12.5px;color:var(--ink)
+  }
+  .chk{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+  .chk input{width:14px;height:14px;accent-color:var(--brand);cursor:pointer}
+  .spacer{flex:1}
+  .bar .act{margin-left:auto}
+  .btn{
+    border:1px solid var(--line2);background:#fff;font:inherit;font-size:12.5px;color:var(--ink2);
+    padding:6px 12px;border-radius:8px;cursor:pointer;transition:.15s;white-space:nowrap;display:inline-flex;align-items:center;gap:5px
+  }
+  .btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .btn.primary:hover{background:#1a45c0;color:#fff}
+  .btn.ghost:hover{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+  .btn.sm{padding:4px 9px;font-size:11.5px}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:12px}
+  @media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px}
+  .kpi .k{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+  .kpi .v{font-size:23px;font-weight:800;letter-spacing:-.7px;font-variant-numeric:tabular-nums;line-height:1.2}
+  .kpi .v small{font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:2px}
+  .kpi .d{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .kpi.acc{border-color:#fecaca;background:linear-gradient(180deg,#fff,#fef7f7)}
+  .kpi.acc .v{color:var(--bad)}
+  .kpi.sellk{border-color:#a5f3fc;background:linear-gradient(180deg,#fff,#f2feff)}
+  .kpi.sellk .v{color:var(--sell)}
+  .lbl-ad{color:var(--sell);font-weight:600}
+
+  /* 表格 */
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+  .panel-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:12px 15px;border-bottom:1px solid var(--line)
+  }
+  .panel-head h2{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+  .panel-head h2::before{content:"";width:3px;height:12px;background:var(--brand);border-radius:2px}
+  .panel-head .tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .hint{font-size:11.5px;color:var(--muted)}
+  #chartVol{font-size:12px;color:var(--ink2)}
+  #chartVol b{color:var(--brand);font-weight:700}
+  .tblwrap{overflow:auto;max-height:58vh}
+  table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:1556px}
+  table.tbl thead th{
+    position:sticky;top:0;z-index:3;background:#f8fafc;color:var(--muted);
+    font-size:10.5px;font-weight:600;letter-spacing:.02em;padding:7px 4px;text-align:right;
+    border-bottom:1px solid var(--line2);white-space:nowrap;line-height:1.35
+  }
+  table.tbl thead th.lead{text-align:left}
+  table.tbl thead th.out{background:#f1f5f9;color:#475569}
+  table.tbl thead th.grp-sell{background:#ecfeff;color:#0e7490}
+  table.tbl tbody td{
+    padding:3px 3px;border-bottom:1px solid #eef2f7;vertical-align:middle;
+    font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap
+  }
+  table.tbl tbody tr:hover td{background:#fafcff}
+  table.tbl tbody tr:hover td.out{background:#f4f8ff}
+  td.out{background:#fbfcfe;color:var(--ink2)}
+  td.idx{color:var(--muted);font-size:11.5px;text-align:center;width:32px}
+  td.lead{text-align:left}
+  .tbl input{
+    width:100%;min-width:0;border:1px solid transparent;background:transparent;border-radius:5px;
+    padding:5px 5px;font:inherit;font-size:12.5px;color:var(--ink);text-align:right;
+    transition:.12s;-moz-appearance:textfield
+  }
+  .tbl input::-webkit-outer-spin-button,.tbl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .tbl input:hover{background:#f8fafc;border-color:var(--line)}
+  .tbl input:focus{background:#fff;border-color:var(--brand);outline:0;box-shadow:0 0 0 2px rgba(29,78,216,.12)}
+  .tbl input.txt{text-align:left}
+  .dims{display:flex;gap:2px;min-width:140px}
+  .dims input{text-align:center;padding:5px 2px}
+  .w-name{min-width:88px}
+  .w-num{min-width:46px}
+  .w-out{min-width:56px}
+  .w-tier{min-width:100px}
+  .w-dims{min-width:148px}
+  .w-tag{min-width:76px}
+  .tag{
+    display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.02em
+  }
+  .tag.sell{background:var(--sell-soft);color:var(--sell)}
+  .tag.liq{background:var(--good-soft);color:var(--good)}
+  .tag.disp{background:var(--bad-soft);color:var(--bad)}
+  .tag.na{background:#f1f5f9;color:#94a3b8;font-weight:500}
+  .tag.alert{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+  .subtag{display:block;font-size:9.5px;color:var(--muted);margin-top:1px;font-weight:500;letter-spacing:0}
+  .del{
+    border:0;background:transparent;color:#94a3b8;font-size:17px;line-height:1;cursor:pointer;
+    padding:4px 6px;border-radius:6px;transition:.15s
+  }
+  .del:hover{background:var(--bad-soft);color:var(--bad)}
+  .warn-mini{color:#b45309;background:#fffbeb;border:1px solid #fde68a;font-size:9.5px;font-weight:700;padding:0 4px;border-radius:3px;margin-left:3px;position:relative;top:-1px}
+  .pos{color:var(--good)}
+  .neg{color:var(--bad)}
+
+  /* 分组汇总 */
+  table.sum{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+  table.sum col.c1{width:17%} table.sum col.c2{width:7%} table.sum col.c3{width:9%}
+  table.sum col.c4{width:11%} table.sum col.c5{width:9.5%} table.sum col.c6{width:8.5%}
+  table.sum col.c7{width:8.5%} table.sum col.c8{width:9%} table.sum col.c9{width:11.5%}
+  table.sum col.c10{width:9%}
+  table.sum th,table.sum td{padding:8px 14px;text-align:right;border-bottom:1px solid var(--line)}
+  table.sum th:first-child,table.sum td:first-child{text-align:left}
+  table.sum thead th{background:#f8fafc;color:var(--muted);font-size:11px;font-weight:600;border-bottom:1px solid var(--line2)}
+  table.sum tbody tr:last-child td{border-bottom:0}
+  table.sum td{font-variant-numeric:tabular-nums}
+  table.sum tr.tot td{background:#f8fafc;font-weight:700;border-top:1px solid var(--line2)}
+  table.sum tr.planA td{background:#f3feff}
+  table.sum tr.planB td{background:#fffdf9}
+  table.sum tr.sub td{font-size:12px;color:var(--ink2);background:#fcfdff}
+  table.sum tr.sub td:first-child{padding-left:36px}
+  table.sum tr.gap td{border-top:2px solid var(--line2)}
+  table.sum .dash{color:#cbd5e1}
+
+  /* 图表 */
+  .chartbox{padding:8px 15px 14px}
+  .chartbox .cap{font-size:11.5px;color:var(--muted);margin:2px 0 6px}
+  .chartbox svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:6px;padding-left:56px}
+  .legend em{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:3px;margin-right:5px}
+
+  /* 结论 */
+  .verdict{padding:15px 16px;background:linear-gradient(90deg,#f8fbff,#fff);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 var(--radius) var(--radius) 0}
+  .verdict .vt{font-size:13.5px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+  .verdict .vt .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  .verdict p{font-size:12.8px;color:var(--ink2);line-height:1.68}
+  .verdict p + p{margin-top:6px}
+  .verdict b{color:var(--ink);font-weight:700}
+  .verdict .num{font-variant-numeric:tabular-nums;font-weight:700}
+  .verdict ul{margin:5px 0 0 18px;font-size:12.8px;color:var(--ink2);line-height:1.68}
+  .verdict li{margin-bottom:2px}
+
+  /* 折叠说明 */
+  .notes{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .notes summary{padding:12px 16px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink2);list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+  .notes summary::-webkit-details-marker{display:none}
+  .notes summary::before{content:"›";font-size:16px;color:var(--muted);transition:.2s;display:inline-block}
+  .notes[open] summary::before{transform:rotate(90deg)}
+  .notes .body{padding:0 16px 16px;font-size:12.3px;color:var(--ink2);line-height:1.7}
+  .notes .body h4{font-size:12px;font-weight:700;color:var(--ink);margin:12px 0 4px}
+  .notes .body h4:first-child{margin-top:4px}
+  .notes .body ul{padding-left:18px}
+  .notes .body li{margin-bottom:3px}
+  .notes .body code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .foot{margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);
+    background:#0f172a;color:#fff;font-size:12.5px;padding:9px 18px;border-radius:22px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 6px 20px rgba(15,23,42,.28)
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- 导入报告 ---------- */
+  .imp-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .imp-head b{font-size:14px}
+  .imp-body{display:flex;flex-direction:column;gap:7px;font-size:12.5px;line-height:1.7}
+  .imp-row{display:flex;gap:10px;align-items:flex-start}
+  .imp-sub{color:var(--muted);font-size:11.5px}
+  .imp-k{flex:0 0 62px;color:var(--muted);font-weight:600;font-size:11.5px;padding-top:1px}
+  .imp-v{flex:1;min-width:0}
+  .imp-warn{color:#b45309;font-weight:600}
+  .imp-body code{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:3px;padding:0 4px;font-size:11.5px;color:#334155}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>FBA 继续卖 vs 现在清<span class="sub">两方案损益对比 · 含广告费 / 仓储费 / 超龄附加费</span></h1>
+      <div class="tagline">继续销售按 SKU 逐个单独核算，清货与弃置汇总成一批处置 —— 两边算的是同一批货，才比得起来</div>
+    </div>
+    <div class="seg" id="rateSeg">
+      <button class="on" data-r="2026">2026 费率（现行）</button>
+      <button data-r="2025">2026-01-15 之前</button>
+    </div>
+  </header>
+
+  <!-- 参数条 -->
+  <div class="bar">
+    <div class="grp" title="广告花费 ÷ 销售额（TACOS）。继续销售必须扣掉拉到这些订单付出的广告费，否则会把广告成本当成 0、把「继续卖」算得过于漂亮。逐行可在表格「广告%」列覆盖">
+      <label class="lbl-ad">广告费占比</label>
+      <input type="range" id="ad" min="0" max="40" step="0.5" value="12">
+      <span class="rv" id="adVal">12.0%</span>
+    </div>
+    <div class="grp">
+      <label>清货回收率</label>
+      <input type="range" id="rec" min="5" max="10" step="0.5" value="5">
+      <span class="rv" id="recVal">5.0%</span>
+    </div>
+    <div class="grp">
+      <label>佣金率</label>
+      <select id="refSel">
+        <option value="0.15" selected>15% 箱包/家居</option>
+        <option value="0.17">17% 服装/鞋</option>
+        <option value="0.08">8% 电子/工具</option>
+      </select>
+    </div>
+    <div class="grp">
+      <label>重量单位</label>
+      <select id="wunit">
+        <option value="lb">磅 lb</option>
+        <option value="oz">盎司 oz</option>
+        <option value="g">克 g</option>
+      </select>
+    </div>
+    <div class="grp">
+      <label>计费起始月</label>
+      <select id="startM"></select>
+    </div>
+    <div class="grp">
+      <label class="chk" title="按库存周数（weeks of supply）阶梯加收，最高 $1.88/ft³·月。账号级费用，此处按单品周数近似">
+        <input type="checkbox" id="utilOn"> 含利用率附加费
+      </label>
+    </div>
+    <div class="grp act">
+      <button class="btn primary" id="importBtn">导入表格</button>
+      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.txt" style="display:none">
+      <button class="btn" id="addRow">+ 添加</button>
+      <button class="btn" id="demo">载入示例</button>
+      <button class="btn ghost" id="clear">清空</button>
+      <button class="btn" id="export" title="导出为 CSV（含方案汇总块）">导出</button>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k">这批货的账面成本</div>
+      <div class="v" id="kValue">—</div>
+      <div class="d" id="kValueD">成本价 × 件数合计</div>
+    </div>
+    <div class="kpi sellk">
+      <div class="k">方案 A · 全部继续卖</div>
+      <div class="v" id="kA">—</div>
+      <div class="d" id="kAD">逐 SKU 单独核算后汇总</div>
+    </div>
+    <div class="kpi">
+      <div class="k">方案 B · 现在全部处置</div>
+      <div class="v" id="kB">—</div>
+      <div class="d" id="kBD">清货 + 弃置，汇总成一批</div>
+    </div>
+    <div class="kpi acc">
+      <div class="k">A − B 差额</div>
+      <div class="v" id="kDiff">—</div>
+      <div class="d" id="kDiffD">继续卖比现在清掉多赚 / 少亏</div>
+    </div>
+  </div>
+
+  <!-- 导入报告 -->
+  <div class="panel" id="impReport" style="display:none;border-left:3px solid var(--brand)">
+    <div class="imp-head">
+      <b>导入结果</b>
+      <button class="btn sm ghost" id="impClose" style="margin-left:auto">收起</button>
+    </div>
+    <div class="imp-body" id="impBody"></div>
+  </div>
+
+  <!-- 录入表 -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2>产品清单 <span style="font-weight:500;color:var(--muted);font-size:11.5px" id="rowCount">0 行</span></h2>
+      <div class="tools">
+        <span class="hint">可从 Excel 复制 12 列：产品名·长·宽·高·重量·成本·ASP·FBA费·广告%·月销·库龄·件数</span>
+        <button class="btn sm" id="fillBest">按单件最优分配件数</button>
+      </div>
+    </div>
+    <div class="tblwrap">
+      <table class="tbl" id="tbl">
+        <thead>
+          <tr>
+            <th class="lead" style="width:32px">#</th>
+            <th class="lead w-name">产品 / SKU</th>
+            <th class="w-dims" style="text-align:center">包装尺寸 长 × 宽 × 高 (in)</th>
+            <th class="w-num">重量 <span class="u">lb</span></th>
+            <th class="w-num">成本 $</th>
+            <th class="w-num">ASP $</th>
+            <th class="w-num">FBA费 $</th>
+            <th class="w-num" title="留空则用顶部参数条的全局广告费占比">广告%</th>
+            <th class="w-num">月销 件</th>
+            <th class="w-num">库龄 天</th>
+            <th class="w-num">继续卖</th>
+            <th class="w-num">清货件</th>
+            <th class="w-num">弃置件</th>
+            <th class="out w-tier">尺寸分段</th>
+            <th class="out w-out">计费重</th>
+            <th class="out w-out">体积 ft³</th>
+            <th class="out w-out grp-sell">广告/件</th>
+            <th class="out w-out grp-sell">仓储/件</th>
+            <th class="out w-out grp-sell">卖 净/件</th>
+            <th class="out w-out">清 净/件</th>
+            <th class="out w-out">弃 净/件</th>
+            <th class="out w-tag">单件最优</th>
+            <th class="out w-out">行损益</th>
+            <th style="width:34px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 两方案对比 -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2>方案对比 · 继续卖 vs 现在清</h2>
+      <span class="hint">净损益 = 收入/回收 − 平台费 − 广告费 − 仓储费 − 处置费 − 货值成本</span>
+    </div>
+    <table class="sum">
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"><col class="c8"><col class="c9"><col class="c10"></colgroup>
+      <thead>
+        <tr>
+          <th>方案</th><th>件数</th><th>货值</th><th>收入 / 回收</th><th>平台费用</th><th>广告费</th><th>仓储费</th><th>处置费</th><th>净损益</th><th>占货值</th>
+        </tr>
+      </thead>
+      <tbody id="sumBody"></tbody>
+    </table>
+  </div>
+
+  <!-- 持有成本曲线 -->
+  <div class="panel">
+    <div class="panel-head"><h2>每件每月仓储成本 · 随库龄变化</h2><span class="hint" id="chartVol">—</span></div>
+    <div class="chartbox">
+      <div class="cap" id="chartCap">—</div>
+      <div id="chartSvg"></div>
+      <div class="legend">
+        <span><em style="background:#dc2626"></em>单件每月持有成本（含超龄附加费）</span>
+        <span><em style="background:#94a3b8"></em>基准月度仓储费（不含附加费）</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="vt"><span class="dot"></span><span id="vtTitle">—</span></div>
+    <div id="vtBody"></div>
+  </div>
+
+  <details class="notes">
+    <summary>计算口径与假设（点开查看）</summary>
+    <div class="body">
+      <h4>1. 2026 月度仓储费</h4>
+      <ul>
+        <li>标准尺寸：1–9 月 <code>$0.78</code> /ft³·月，10–12 月 <code>$2.40</code> /ft³·月。</li>
+        <li>大件/超大件：1–9 月 <code>$0.56</code>，10–12 月 <code>$1.40</code>。</li>
+        <li><b>旺季是 10 月 1 日至 12 月 31 日</b>，1 月 1 日回落。按<b>日均库存体积</b>计费，不是月末快照。</li>
+        <li>本工具逐月模拟：每月剩余库存 × 单件体积 × 当月费率，再按件数摊薄。</li>
+        <li><b>费率起点取「计费起始月」：</b>默认当前月份，可手动改。从该月起按月推进，每个月的费率由该自然月决定 —— 跨进 10 月自动切旺季（标准 <code>$2.40</code>、大件 <code>$1.40</code>），次年 1 月回落淡季。要做保守估算，把起始月往后调到 10–12 月即可。</li>
+      </ul>
+
+      <h4>2. 超龄库存附加费（2026-01-16 起）</h4>
+      <ul>
+        <li>181–210 天 <code>$0.50</code>；211–240 天 <code>$1.00</code>；241–270 天 <code>$1.50</code>。</li>
+        <li><b>271–300 天 <code>$5.45</code>；301–330 天 <code>$5.70</code>；331–365 天 <code>$5.90</code>。</b></li>
+        <li>366–455 天 <code>$6.90</code> 或 <code>$0.30/件</code> 取高；456 天以上 <code>$7.90</code> 或 <code>$0.35/件</code> 取高。</li>
+        <li><b>库龄默认 180 天起算：</b>本工具是针对「已经滞销、在考虑弃置还是清货」的库存设计的，新增行库龄自动填 180。之前那 180 天的仓储费是<b>沉没成本</b>，不进测算 —— 算的是<b>从现在起继续持有还要再掏多少</b>，这才是决定该不该清的增量成本。</li>
+        <li><b>本工具不启用任何类目豁免</b>：只有被亚马逊判为 Clothing, Shoes &amp; Jewelry（含 Bags）的 ASIN 才享受 181–270 天免收。若你的 ASIN 挂在家居/厨房/运动等类目，<b>181 天当天就开始收</b>，没有缓冲期。</li>
+        <li>结果就是一道<b>断崖</b>：$1.50 → $5.45，一天之内跳 3.6 倍。这是滞销库存最贵的一道坎。</li>
+      </ul>
+
+      <h4>3. 仓储利用率附加费（可选，默认不计）</h4>
+      <ul>
+        <li>按库存周数阶梯加收：&lt;22 周 $0；22–28 周 <code>$0.44</code>；28–36 周 <code>$0.76</code>；36–44 周 <code>$1.16</code>；44–52 周 <code>$1.58</code>；52 周以上 <code>$1.88</code>。</li>
+        <li>只对存放超 30 天的库存计收，且库存体积 ≤25 ft³ 或首年卖家豁免。</li>
+        <li>这是<b>账号级</b>费用（按全店库存周数判定），本工具用单品周数近似。若店铺整体滞销严重，建议勾选以逼近真实成本。</li>
+      </ul>
+
+      <h4>4. 为什么是「方案 A vs 方案 B」，而不是三条路径平铺</h4>
+      <ul>
+        <li><b>继续销售（方案 A）逐 SKU 单独核算。</b>每个 ASIN 的月销、件数、体积、库龄都不同，清完周期和要挨的仓储费就不同，只能逐行算出「卖净/件」再乘该行件数加总。摊成一个全局平均单价，会把周转快的和周转慢的混在一起，两类结论都失真。</li>
+        <li><b>清货 + 弃置（方案 B）汇总成一批核算。</b>这是后台提交的一票移除订单：费用按件线性、没有批量门槛，但账单是你一次性看到的总额。所以先逐 SKU 判清货还是弃置，再把件数、回收额、处理费汇总成一个处置批次。</li>
+        <li>两种口径混用（比如把三条路径都摊成单件横向比）等于假设同一票货可以任意切开分别处理。仓库按整票走，所以表里的「单件最优」只是诊断参考，真正的决策看下方方案对比。</li>
+      </ul>
+
+      <h4>5. 单件损益怎么算</h4>
+      <ul>
+        <li><b>继续销售</b> = ASP − 佣金 − FBA 配送费 − <b>广告费</b> − 单件成本 − 持有期仓储费（含超龄附加费）。</li>
+        <li><b>广告费 = ASP × 广告费占比。</b>顶部滑块设全局默认（TACOS 口径：广告花费 ÷ 销售额），表内「广告%」列可逐行覆盖，留空即用全局。清货和弃置<b>不产生广告费</b> —— 这是两条方案之间最容易被算漏的一笔，不扣它，继续卖一定被高估。</li>
+        <li><b>批量清货</b> = ASP × 回收率（默认 <b>5%</b>，可调 5–10%）×(1−15% 清货佣金) − 清货处理费 − 单件成本。清货佣金固定 15%，与上面可选的销售佣金率无关。</li>
+        <li><b>弃置</b> = − 弃置费 − 单件成本。</li>
+        <li>三处都扣掉了单件成本，所以在同一基准上可比。</li>
+      </ul>
+
+      <h4>6. 持有期仓储费怎么摊到单件</h4>
+      <ul>
+        <li>清完所需月数 <code>T = 该行全部件数 ÷ 月销量</code>（上限 36 个月）。<b>同一行只出一个「卖净/件」</b>，按整批库存清完摊算 —— 否则件数怎么分、单价就怎么变，结论会来回跳。所以改件数分配<b>不会</b>改变「卖净/件」，只改变方案 C 的金额。</li>
+        <li>库存按月递减，每月对<b>当月剩余件数</b>计提，最后除以总件数 —— 等同于「先进先出的平均等待时长」，比简单乘 T 更接近实际账单。</li>
+        <li>「建议」标签下的「可撑 N 月」= 单件毛利能吸收多少个月仓储费，超过即不如清货。</li>
+      </ul>
+
+      <h4>7. 发货重量（Shipping Weight）</h4>
+      <ul>
+        <li>体积重 = 长 × 宽 × 高 ÷ 139（英寸→磅）。大件宽、高按最低 2 in 计算。</li>
+        <li>小号标准尺寸取<b>实重</b>；大号标准及所有大件取<b>实重与体积重的较大值</b>。</li>
+        <li><b>不叠加包装重</b>：官方示例可反证（unit 3 lb → 计费区间 2.75+–3 lb；体积重 14.4 lb → 14+–15 lb）。第三方教程的「标准 +4 oz / 大件 +1 lb」是旧口径，会高估费用。</li>
+      </ul>
+
+      <h4>8. 未纳入</h4>
+      <ul>
+        <li>移除至海外仓/自有地址（移除费 + 海外仓操作费 + 二次销售）。高货值产品这条路径常优于清货，但需要海外仓报价才能算。</li>
+        <li>资金占用成本与清货 60–90 天回款周期的时间价值。方案 A 的差额要打这个折扣来读。</li>
+        <li>2026-04-17 起 FBA 配送费加收的 3.5% 燃油及物流附加费 —— 请把<b>含附加费后的实付金额</b>填进「FBA费」列。</li>
+        <li>2027 年费率变更（若到手，替换费率表即可）。</li>
+      </ul>
+
+      <h4>9. 使用边界</h4>
+      <ul>
+        <li>尺寸分段为按官方阈值的<b>推算</b>，最终以后台「商品尺寸分段」为准。</li>
+        <li>月销量请填<b>该 ASIN 近 30 天日均 × 30</b>，季节性波动大时用保守值（偏低），否则会低估持有成本。</li>
+        <li>广告费占比填<b>近 30 天的 TACOS</b>（广告花费 ÷ 总销售额）。滞销品的广告占比往往很高（20%–35%），别用全店的均值糊过去。</li>
+        <li>佣金率：箱包、家居等常见类目为 <b>15%</b>（也是默认值）；服装/鞋 17%，且服装有阶梯（$15 以下 5%、$15–20 10%），下拉框未做阶梯。最终以后台「费用预览」的佣金为准。</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="foot">费率口径：亚马逊物流美国站 · 月度仓储费与超龄库存附加费 2026 年现行费率 · 移除/弃置/批量清货 2026-01-15 生效</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- 费率表 ---------- */
+  var RATE = {
+    disp2026: {
+      std: [[0.5,0.84],[1,1.53],[2,2.27]], stdOver: {base:2.89, from:2, per:1.06},
+      big: [[1,3.12],[2,4.30],[4,6.36],[10,10.04]], bigOver: {base:14.32, from:10, per:1.06}
+    },
+    disp2025: {
+      std: [[0.5,1.04],[1,1.53],[2,2.27]], stdOver: {base:2.89, from:2, per:1.06},
+      big: [[1,3.12],[2,4.30],[4,6.36],[10,10.04]], bigOver: {base:14.32, from:10, per:1.06}
+    },
+    liq: {
+      std: [[0.5,0.25],[1,0.30],[2,0.35]], stdOver: {base:0.40, from:2, per:0.20},
+      big: [[1,0.60],[2,0.70],[4,0.90],[10,1.45]], bigOver: {base:1.90, from:10, per:0.20}
+    },
+    storage: { std:{ off:0.78, peak:2.40 }, big:{ off:0.56, peak:1.40 } },
+    /* 超龄附加费：d=起始库龄，r=$/ft³，fl=每件最低收费 */
+    aged: [
+      {d:181, r:0.50}, {d:211, r:1.00}, {d:241, r:1.50},
+      {d:271, r:5.45}, {d:301, r:5.70}, {d:331, r:5.90},
+      {d:366, r:6.90, fl:0.30}, {d:456, r:7.90, fl:0.35}
+    ],
+    /* 仓储利用率附加费：按库存周数 */
+    util: [ {w:22,r:0}, {w:28,r:0.44}, {w:36,r:0.76}, {w:44,r:1.16}, {w:52,r:1.58}, {w:9999,r:1.88} ]
+  };
+
+  /* ---------- 状态 ---------- */
+  var rows = [];
+  var recRate = 0.05;
+  var refPct = 0.15;
+  var adPct = 0.12;
+  var wUnit = "lb";
+  var rateVersion = "2026";
+  var startMonth = new Date().getMonth();  /* 0-11 */
+  var utilOn = false;
+
+  var MON = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+
+  /* ---------- 工具 ---------- */
+  function money(n){
+    var neg = n < 0; n = Math.abs(n);
+    var p = n.toFixed(2).split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "−$" : "$") + p.join(".");
+  }
+  function money0(n){
+    var neg = n < 0; n = Math.abs(n);
+    return (neg ? "−$" : "$") + Math.round(Math.abs(n)).toLocaleString("en-US");
+  }
+  function pct(n){ var v=(n*100).toFixed(1); return (v.charAt(0)==="-" ? "−"+v.slice(1) : v) + "%"; }
+  function round2(n){ return Math.round(n*100)/100; }
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function unitFactor(){ return wUnit === "lb" ? 1 : (wUnit === "oz" ? 1/16 : 1/453.592); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function tierFee(sw, bands, over){
+    for (var i=0;i<bands.length;i++){ if (sw <= bands[i][0] + 1e-9) return bands[i][1]; }
+    return over.base + over.per * (sw - over.from);
+  }
+
+  function sizeTier(L,W,H,unit){
+    var d = [L,W,H].sort(function(a,b){return b-a;});
+    var l=d[0], m=d[1], s=d[2];
+    var girth = l + 2*(m+s);
+    if (l<=15 && m<=12 && s<=0.75 && unit<=1)  return {key:"small_standard", group:"std", label:"小号标准尺寸"};
+    if (l<=18 && m<=14 && s<=8 && unit<=20)    return {key:"large_standard", group:"std", label:"大号标准尺寸"};
+    if (l<=59 && m<=33 && s<=33 && girth<=130 && unit<=50) return {key:"large_bulky", group:"big", label:"大号大件"};
+    if (l<=59 && m<=33 && s<=33 && girth<=130 && unit<=150) return {key:"extra_large", group:"big", label:"超大件"};
+    return {key:"special", group:"big", label:"特殊处理/超规"};
+  }
+
+  function dimWeight(L,W,H,group){
+    if (group === "big"){
+      var d = [L,W,H].sort(function(a,b){return b-a;});
+      return (d[0] * Math.max(d[1],2) * Math.max(d[2],2)) / 139;
+    }
+    return (L*W*H)/139;
+  }
+
+  function cuftOf(L,W,H){ return (L*W*H)/1728; }
+  function isPeak(m){ return m >= 9; }  /* 0-based: 9,10,11 = 10/11/12月 */
+
+  /* 超龄附加费：每件每月金额 */
+  function agedPerUnit(ageDays, cuft, group){
+    if (!(ageDays >= 181)) return 0;
+    var t = null;
+    for (var i=0;i<RATE.aged.length;i++){ if (ageDays >= RATE.aged[i].d) t = RATE.aged[i]; }
+    if (!t) return 0;
+    var v = cuft * t.r;
+    if (t.fl) v = Math.max(v, t.fl);
+    return v;
+  }
+
+  function utilRate(weeks){
+    for (var i=0;i<RATE.util.length;i++){ if (weeks < RATE.util[i].w) return RATE.util[i].r; }
+    return 0;
+  }
+
+  /* 单件每月总持有成本。费率按自然月判断：起始月为 0，逐月推进，跨进 10–12 月自动切旺季 */
+  function holdRate(cuft, group, month, ageDays, utilR){
+    var base = isPeak(month) ? RATE.storage[group].peak : RATE.storage[group].off;
+    var aged = agedPerUnit(ageDays, cuft, group);
+    var util = (ageDays > 30 && utilOn) ? utilR : 0;
+    return base + aged + util;
+  }
+
+  /* 在一个月内，某个体积的单件持有成本 */
+  function holdCostPerUnit(cuft, group, month, ageDays, utilR){
+    return cuft * holdRate(cuft, group, month, ageDays, utilR);
+  }
+
+  /* 单件持有 m 个月的累计成本（单一单位视角） */
+  function cumHold(cuft, group, ageDays, m, utilR){
+    var t = 0;
+    for (var i=0;i<m;i++){
+      t += holdCostPerUnit(cuft, group, (startMonth+i)%12, ageDays + i*30, utilR);
+    }
+    return t;
+  }
+
+  /* 售罄模拟：q 件以 v 件/月速度清完，返回摊薄到单件的仓储成本 */
+  function simSell(cuft, group, q, v, ageDays){
+    if (q <= 0 || v <= 0) return {months:0, perUnit:0, total:0, utilR:0, wos:0};
+    var T = Math.min(Math.ceil(q/v), 36);
+    var wos = q / (v * 12/52);
+    var utilR = utilOn ? utilRate(wos) : 0;
+    var rem = q, total = 0;
+    for (var i=0;i<T && rem > 0;i++){
+      var age = ageDays + i*30;
+      total += rem * holdCostPerUnit(cuft, group, (startMonth+i)%12, age, utilR);
+      rem = Math.max(0, rem - v);
+    }
+    return {months:T, perUnit: total/q, total: total, utilR:utilR, wos:wos};
+  }
+
+  /* ---------- 单行计算 ---------- */
+  /* 行内广告占比：空 = 用全局。填 12 表示 12% */
+  function rowAdPct(r){
+    var a = r.ad;
+    if (a === "" || a == null) return adPct;
+    var n = parseFloat(a);
+    if (!isFinite(n) || n < 0) return adPct;
+    return Math.min(n, 100) / 100;
+  }
+
+  function calcRow(r){
+    var L = num(r.L), W = num(r.W), H = num(r.H);
+    var unit = num(r.wt) * unitFactor();
+    var cost = num(r.cost), asp = num(r.asp), fba = num(r.fba);
+    var v = num(r.sales), age = num(r.age);
+    var qS = num(r.qSell), qL = num(r.qLiq), qD = num(r.qDisp);
+    var qTot = qS + qL + qD;
+
+    if (L<=0 || W<=0 || H<=0 || unit<=0){
+      return {valid:false, qS:qS, qL:qL, qD:qD, qTot:qTot};
+    }
+    var t = sizeTier(L,W,H,unit);
+    var dw = dimWeight(L,W,H,t.group);
+    var sw = (t.key === "small_standard") ? unit : Math.max(unit, dw);
+    var cuft = cuftOf(L,W,H);
+    var g = t.group;
+
+    var dTable = (rateVersion === "2026") ? RATE.disp2026 : RATE.disp2025;
+    var dispFee = round2(tierFee(sw, g==="std"?dTable.std:dTable.big, g==="std"?dTable.stdOver:dTable.bigOver));
+    var liqProc = round2(tierFee(sw, g==="std"?RATE.liq.std:RATE.liq.big, g==="std"?RATE.liq.stdOver:RATE.liq.bigOver));
+
+    /* 清货 */
+    var gross = round2(asp * recRate);
+    var liqComm = round2(gross * 0.15);
+    var netRec = round2(gross - liqComm - liqProc);
+    var liqNet = round2(netRec - cost);
+
+    /* 弃置 */
+    var dispNet = round2(-dispFee - cost);
+
+    /* 继续销售 —— 单独核算这一行自己的单元经济：
+       收入扣佣金、FBA、广告、成本，再扣持有期仓储。
+       持有期按该行「继续卖」的实际件数模拟（清掉的件不再占仓、不再拖长周期），
+       所以件数分配会真实地影响单价 —— 这就是逐行核算的意义。
+       若该行还没填继续卖件数，则按「全部件数都卖」给一个参考值。 */
+    var adP = rowAdPct(r);
+    var adFee = round2(asp * adP);
+    var refFee = round2(asp * refPct);
+    var sellMarginBeforeStorage = round2(asp - refFee - fba - cost - adFee);
+
+    var sellOk = (fba > 0 && v > 0 && qTot > 0);
+    var sAct = simSell(cuft, g, qS, v, age);      /* 实际留卖件数 */
+    var sAll = simSell(cuft, g, qTot, v, age);    /* 全部件数继续卖 */
+    var sellNetAct = (sellOk && qS > 0) ? round2(sellMarginBeforeStorage - sAct.perUnit) : null;
+    var sellNetAll = sellOk ? round2(sellMarginBeforeStorage - sAll.perUnit) : null;
+    var sellNet = (sellNetAct != null) ? sellNetAct : sellNetAll;
+    var sShow = (sellNetAct != null) ? sAct : sAll;
+
+    /* 可撑月数：单件毛利能吸收多少个月仓储 */
+    var maxMonths = -1;
+    if (fba > 0 && v > 0){
+      for (var m=1;m<=36;m++){
+        if (cumHold(cuft, g, age, m, sAll.utilR) > sellMarginBeforeStorage){ maxMonths = m-1; break; }
+      }
+      if (maxMonths === -1) maxMonths = 36;
+    }
+
+    /* 单件最优（参考）：这一件拿去卖、清、弃，哪个单件净额高 */
+    var noSell = !sellOk;
+    var best = "disp", bestPer = dispNet;
+    if (liqNet > bestPer){ best = "liq"; bestPer = liqNet; }
+    if (!noSell && sellNet > bestPer){ best = "sell"; bestPer = sellNet; }
+
+    var planTotal = sellNet*qS + liqNet*qL + dispNet*qD;
+
+    return {
+      valid:true, tier:t, dimW:dw, sw:sw, cuft:cuft, group:g,
+      dispFee:dispFee, liqProc:liqProc, gross:gross, liqComm:liqComm, netRec:netRec,
+      refFee:refFee, fba:fba, adFee:adFee, adPct:adP,
+      dispNet:dispNet, liqNet:liqNet, sellNet:sellNet,
+      sellNetAct:sellNetAct, sellNetAll:sellNetAll, sellIsAll:(sellNetAct == null),
+      storagePerUnit: sShow.perUnit, storageAllPerUnit: sAll.perUnit,
+      months: sShow.months, utilR: sAll.utilR,
+      maxMonths:maxMonths, sellMargin:sellMarginBeforeStorage,
+      qS:qS, qL:qL, qD:qD, qTot:qTot, cost:cost, asp:asp,
+      planTotal: planTotal, bestPer: bestPer, bestTotal: bestPer*qTot,
+      best: best, thin: dw > unit*1.5, noFba: fba <= 0, noSales: v <= 0, noSell: noSell
+    };
+  }
+
+  /* ---------- 行渲染 ---------- */
+  function rowHTML(r, i){
+    return '<tr data-i="'+i+'">' +
+      '<td class="idx">'+(i+1)+'</td>' +
+      '<td class="lead"><input class="txt" data-f="name" value="'+esc(r.name)+'" placeholder="产品名"></td>' +
+      '<td><div class="dims">' +
+        '<input type="number" data-f="L" value="'+esc(r.L)+'" step="0.1" min="0" placeholder="长">' +
+        '<input type="number" data-f="W" value="'+esc(r.W)+'" step="0.1" min="0" placeholder="宽">' +
+        '<input type="number" data-f="H" value="'+esc(r.H)+'" step="0.1" min="0" placeholder="高">' +
+      '</div></td>' +
+      '<td><input type="number" data-f="wt" value="'+esc(r.wt)+'" step="0.01" min="0" placeholder="0"></td>' +
+      '<td><input type="number" data-f="cost" value="'+esc(r.cost)+'" step="0.01" min="0" placeholder="0"></td>' +
+      '<td><input type="number" data-f="asp" value="'+esc(r.asp)+'" step="0.01" min="0" placeholder="0"></td>' +
+      '<td><input type="number" data-f="fba" value="'+esc(r.fba)+'" step="0.01" min="0" placeholder="必填"></td>' +
+      '<td><input type="number" data-f="ad" value="'+esc(r.ad)+'" step="0.5" min="0" max="100" placeholder="全局"></td>' +
+      '<td><input type="number" data-f="sales" value="'+esc(r.sales)+'" step="1" min="0" placeholder="0"></td>' +
+      '<td><input type="number" data-f="age" value="'+esc(r.age)+'" step="1" min="0" placeholder="0"></td>' +
+      '<td><input type="number" data-f="qSell" value="'+esc(r.qSell)+'" step="1" min="0" placeholder="0"></td>' +
+      '<td><input type="number" data-f="qLiq" value="'+esc(r.qLiq)+'" step="1" min="0" placeholder="0"></td>' +
+      '<td><input type="number" data-f="qDisp" value="'+esc(r.qDisp)+'" step="1" min="0" placeholder="0"></td>' +
+      '<td class="out o-tier">—</td>' +
+      '<td class="out o-sw">—</td>' +
+      '<td class="out o-cf">—</td>' +
+      '<td class="out o-ad">—</td>' +
+      '<td class="out o-st">—</td>' +
+      '<td class="out o-sn">—</td>' +
+      '<td class="out o-ln">—</td>' +
+      '<td class="out o-dn">—</td>' +
+      '<td class="out o-tag"><span class="tag na">待填</span></td>' +
+      '<td class="out o-tot">—</td>' +
+      '<td><button class="del" title="删除该行">×</button></td>' +
+      '</tr>';
+  }
+
+  function renderTable(){
+    $("tbody").innerHTML = rows.map(rowHTML).join("");
+    $("rowCount").textContent = rows.length + " 行";
+    recalcAll();
+  }
+
+  function signCls(v){ return v >= 0 ? "pos" : "neg"; }
+
+  function updateRow(i){
+    var tr = $("tbody").querySelector('tr[data-i="'+i+'"]');
+    if (!tr) return;
+    var c = calcRow(rows[i]);
+    var cell = function(cls){ return tr.querySelector("."+cls); };
+
+    if (!c.valid){
+      ["o-sw","o-cf","o-ad","o-st","o-sn","o-ln","o-dn","o-tot"].forEach(function(k){ cell(k).textContent = "—"; });
+      cell("o-tier").innerHTML = '<span class="tag na">待填</span>';
+      cell("o-tag").innerHTML = '<span class="tag na">—</span>';
+      return;
+    }
+
+    cell("o-tier").innerHTML = esc(c.tier.label) + (c.thin ? ' <span class="warn-mini" title="体积重远大于实重，仓储费与配送费都由体积驱动">抛</span>' : '');
+    cell("o-sw").textContent = c.sw.toFixed(2);
+    cell("o-cf").textContent = c.cuft.toFixed(3);
+
+    var adEl = cell("o-ad");
+    adEl.textContent = c.adFee > 0 ? money(c.adFee) : "—";
+    adEl.style.color = c.adFee > 0 ? "var(--sell)" : "var(--muted)";
+    adEl.title = "广告费占比 " + pct(c.adPct) + " × ASP " + money(c.asp);
+
+    var stEl = cell("o-st");
+    stEl.textContent = c.storagePerUnit > 0 ? money(c.storagePerUnit) : "—";
+    stEl.style.color = c.storagePerUnit > 0 ? "var(--warn)" : "var(--muted)";
+    stEl.style.fontStyle = c.sellIsAll ? "italic" : "normal";
+    stEl.title = c.sellIsAll
+      ? "该行还没填「继续卖」件数，这里按全部 " + c.qTot + " 件卖完摊算（填了件数会按实际件数重算）"
+      : "按继续卖 " + c.qS + " 件、约 " + c.months + " 个月清完摊算";
+
+    function setN(k, v){
+      var el = cell(k);
+      el.textContent = money(v);
+      el.style.color = v >= 0 ? "var(--good)" : "var(--bad)";
+      el.style.fontWeight = "600";
+    }
+    var snEl = cell("o-sn");
+    if (c.sellNet == null){
+      snEl.textContent = "—";
+      snEl.style.color = "var(--muted)";
+      snEl.style.fontWeight = "500";
+      snEl.style.fontStyle = "normal";
+      snEl.title = c.noFba ? "缺 FBA 配送费，销售路径算不出" : "缺月销量，无法模拟清完周期与仓储";
+    } else {
+      snEl.style.fontStyle = c.sellIsAll ? "italic" : "normal";
+      snEl.title = "ASP " + money(c.asp) + " − 佣金 " + money(c.refFee) + " − FBA " + money(c.fba) +
+                   " − 广告 " + money(c.adFee) + " − 成本 " + money(c.cost) + " − 持有期仓储 " + money(c.storagePerUnit) +
+                   (c.sellIsAll ? "（仓储按全部 " + c.qTot + " 件摊算）" : "（仓储按继续卖 " + c.qS + " 件摊算，约 " + c.months + " 个月清完）");
+      setN("o-sn", c.sellNet);
+    }
+    setN("o-ln", c.liqNet);
+    setN("o-dn", c.dispNet);
+
+    var lbl = {sell:"继续卖", liq:"清货", disp:"弃置"}[c.best];
+    var sub = "";
+    if (c.noFba){
+      sub = "缺 FBA 费";
+    } else if (c.noSales){
+      sub = "缺月销量";
+    } else if (c.best === "sell"){
+      sub = c.maxMonths >= 36 ? "可撑 36 月+" : (c.maxMonths <= 0 ? "仓储已吃穿" : "可撑 " + c.maxMonths + " 月");
+    } else {
+      sub = c.months > 0 ? "清完需 " + c.months + " 月" : "立即可处置";
+    }
+    cell("o-tag").innerHTML = '<span class="tag '+c.best+'">'+lbl+'</span><span class="subtag">'+sub+'</span>';
+    cell("o-tag").title = c.noSell
+      ? "销售路径缺参数，只在清货与弃置之间比"
+      : "单件净额：继续卖 " + money(c.sellNet) + "、清货 " + money(c.liqNet) + "、弃置 " + money(c.dispNet) + "（参考值，整批决策看下方方案对比）";
+
+    var t = cell("o-tot");
+    t.textContent = c.qTot > 0 ? money0(c.planTotal) : "—";
+    t.style.color = c.planTotal >= 0 ? "var(--good)" : "var(--bad)";
+    t.style.fontWeight = "700";
+  }
+
+  /* ---------- 汇总：两方案对比 ---------- */
+  function agg(){ return {n:0,q:0,v:0,rev:0,plat:0,ad:0,st:0,fee:0,net:0}; }
+
+  /* 汇总计算（纯数据，不碰 DOM） */
+  function computeAgg(){
+    var totalQty = 0, totalValue = 0;
+    var A = agg(), B = agg(), Bliq = agg(), Bdisp = agg(), C = agg(), OPT = {q:0, net:0};
+    var aMiss = 0, aMissQ = 0, cMissQ = 0;
+
+    rows.forEach(function(r){
+      var c = calcRow(r);
+      if (!c.valid || c.qTot <= 0) return;
+
+      totalQty += c.qTot;
+      totalValue += c.cost * c.qTot;
+
+      /* 方案 A：这批货全部继续卖 —— 每个 SKU 单独核算自己的周转和仓储 */
+      if (c.noSell){ aMiss++; aMissQ += c.qTot; }
+      else {
+        A.n++; A.q += c.qTot; A.v += c.cost*c.qTot;
+        A.rev  += c.asp*c.qTot;
+        A.plat += (c.refFee + c.fba)*c.qTot;
+        A.ad   += c.adFee*c.qTot;
+        A.st   += c.storageAllPerUnit*c.qTot;
+        A.net  += c.sellNetAll*c.qTot;
+
+        /* 参照上界：逐 SKU 各取最优（卖 / 清 / 弃）再汇总 —— 前提是同一 SKU 不拆批 */
+        OPT.q += c.qTot;
+        OPT.v = (OPT.v || 0) + c.cost*c.qTot;
+        OPT.net += Math.max(c.sellNetAll, c.liqNet, c.dispNet) * c.qTot;
+      }
+
+      /* 方案 B：这批货全部处置 —— 逐 SKU 选清货或弃置，汇总成一批 */
+      B.n++; B.q += c.qTot; B.v += c.cost*c.qTot;
+      if (c.liqNet >= c.dispNet){
+        Bliq.n++; Bliq.q += c.qTot; Bliq.v += c.cost*c.qTot;
+        Bliq.rev  += c.gross*c.qTot;
+        Bliq.plat += c.liqComm*c.qTot;
+        Bliq.fee  += c.liqProc*c.qTot;
+        Bliq.net  += c.liqNet*c.qTot;
+      } else {
+        Bdisp.n++; Bdisp.q += c.qTot; Bdisp.v += c.cost*c.qTot;
+        Bdisp.fee += c.dispFee*c.qTot;
+        Bdisp.net += c.dispNet*c.qTot;
+      }
+
+      /* 方案 C：你在表里填的实际分配 */
+      if (c.qS > 0){
+        if (c.noSell){ cMissQ += c.qS; }
+        else {
+          C.rev  += c.asp*c.qS;
+          C.plat += (c.refFee + c.fba)*c.qS;
+          C.ad   += c.adFee*c.qS;
+          C.st   += c.storagePerUnit*c.qS;
+          C.net  += c.sellNet*c.qS;
+        }
+      }
+      if (c.qL > 0){
+        C.rev  += c.gross*c.qL;
+        C.plat += c.liqComm*c.qL;
+        C.fee  += c.liqProc*c.qL;
+        C.net  += c.liqNet*c.qL;
+      }
+      if (c.qD > 0){
+        C.fee  += c.dispFee*c.qD;
+        C.net  += c.dispNet*c.qD;
+      }
+      C.n++; C.q += c.qTot;
+    });
+
+    B.rev  = Bliq.rev;
+    B.plat = Bliq.plat;
+    B.fee  = Bliq.fee + Bdisp.fee;
+    B.net  = Bliq.net + Bdisp.net;
+    C.v    = totalValue;
+
+    return {A:A, B:B, Bliq:Bliq, Bdisp:Bdisp, C:C, OPT:OPT,
+            totalQty:totalQty, totalValue:totalValue,
+            aMiss:aMiss, aMissQ:aMissQ, cMissQ:cMissQ,
+            diff:(A.q > 0 && B.q > 0) ? A.net - B.net : null};
+  }
+
+  function recalcAll(){
+    rows.forEach(function(r, i){ updateRow(i); });
+
+    var g = computeAgg();
+    var A = g.A, B = g.B, Bliq = g.Bliq, Bdisp = g.Bdisp, C = g.C, OPT = g.OPT;
+    var totalQty = g.totalQty, totalValue = g.totalValue;
+    var aMiss = g.aMiss, aMissQ = g.aMissQ, diff = g.diff;
+
+    /* KPI */
+    $("kValue").innerHTML = totalQty ? money0(totalValue) : "—";
+    $("kValueD").textContent = totalQty ? totalQty.toLocaleString("en-US") + " 件成本合计" : "成本价 × 件数合计";
+
+    $("kA").innerHTML = A.q ? money0(A.net) : "—";
+    $("kA").style.color = A.q ? (A.net >= 0 ? "var(--good)" : "var(--bad)") : "var(--sell)";
+    $("kAD").textContent = A.q
+      ? A.q.toLocaleString("en-US") + " 件全卖完 · 占货值 " + (A.v>0 ? pct(A.net/A.v) : "—") +
+        (aMiss ? "（" + aMiss + " 行缺参数未计入）" : "")
+      : "逐 SKU 单独核算后汇总";
+
+    $("kB").innerHTML = B.q ? money0(B.net) : "—";
+    $("kB").style.color = B.q ? (B.net >= 0 ? "var(--good)" : "var(--bad)") : "var(--ink)";
+    $("kBD").textContent = B.q
+      ? B.q.toLocaleString("en-US") + " 件 · 占货值 " + (B.v>0 ? pct(B.net/B.v) : "—")
+      : "清货 + 弃置，汇总成一批";
+
+    $("kDiff").innerHTML = diff != null ? money0(diff) : "—";
+    $("kDiff").style.color = diff != null ? (diff >= 0 ? "var(--good)" : "var(--bad)") : "var(--bad)";
+    $("kDiffD").textContent = diff == null ? "继续卖比现在清掉多赚 / 少亏"
+      : aMiss ? "仅比较可算的 " + A.q.toLocaleString("en-US") + " 件，另 " + aMissQ + " 件缺参数"
+      : (diff >= 0
+          ? (A.net >= 0 ? "继续卖比现在清掉多赚 " : "继续卖比现在清掉少亏 ") + money0(diff)
+          : (B.net >= 0 ? "现在清掉比继续卖多赚 " : "现在清掉比继续卖少亏 ") + money0(-diff));
+
+    /* 方案对比表 */
+    function sumRow(labelHTML, o, cls){
+      return '<tr class="'+cls+'">'+
+        '<td>'+labelHTML+'</td>'+
+        '<td>'+(o.q ? o.q.toLocaleString("en-US") : '<span class="dash">—</span>')+'</td>'+
+        '<td>'+(o.v ? money0(o.v) : '<span class="dash">—</span>')+'</td>'+
+        '<td>'+(o.rev ? money0(o.rev) : '<span class="dash">—</span>')+'</td>'+
+        '<td>'+(o.plat ? money0(o.plat) : '<span class="dash">—</span>')+'</td>'+
+        '<td>'+(o.ad ? money0(o.ad) : '<span class="dash">—</span>')+'</td>'+
+        '<td>'+(o.st ? money0(o.st) : '<span class="dash">—</span>')+'</td>'+
+        '<td>'+(o.fee ? money0(o.fee) : '<span class="dash">—</span>')+'</td>'+
+        '<td style="font-weight:700;color:'+(o.net>=0?'var(--good)':'var(--bad)')+'">'+(o.q ? money0(o.net) : '<span class="dash">—</span>')+'</td>'+
+        '<td>'+(o.v ? pct(o.net/o.v) : '<span class="dash">—</span>')+'</td>'+
+      '</tr>';
+    }
+
+    var html = '';
+    if (!totalQty){
+      html = '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px">还没有有效数据，先填写产品或点「载入示例」</td></tr>';
+    } else {
+      html += sumRow('<span class="tag sell">A</span> 全部继续卖', A, 'planA');
+      html += sumRow('<span class="tag liq">清</span> 批量清货 ' + Bliq.q.toLocaleString("en-US") + ' 件', Bliq, 'sub');
+      html += sumRow('<span class="tag disp">弃</span> 弃置 ' + Bdisp.q.toLocaleString("en-US") + ' 件', Bdisp, 'sub');
+      html += sumRow('<b>方案 B · 现在全部处置（小计）</b>', B, 'planB tot');
+      html += sumRow('<span class="tag na">C</span> 你填的分配（' + C.q.toLocaleString("en-US") + ' 件）', C, 'gap');
+      if (OPT.q > 0) html += sumRow('<span class="tag na">★</span> 逐 SKU 各取最优（上界参照）', OPT, 'sub');
+    }
+    $("sumBody").innerHTML = html;
+
+    buildChart();
+    buildVerdict(g);
+
+    var invalid = rows.filter(function(r){ return !calcRow(r).valid; }).length;
+    $("rowCount").innerHTML = rows.length + " 行" + (invalid ? ' <span style="color:var(--warn)">· '+invalid+' 行待填</span>' : '');
+  }
+
+  /* ---------- 持有成本曲线 ---------- */
+  function buildChart(){
+    var valid = [];
+    rows.forEach(function(r){ var c = calcRow(r); if (c.valid) valid.push({r:r,c:c}); });
+
+    var cuft = 0.375, group = "std";
+    if (valid.length){
+      /* 取体积最大的那一行做代表 */
+      valid.sort(function(a,b){ return b.c.cuft - a.c.cuft; });
+      cuft = valid[0].c.cuft; group = valid[0].c.group;
+    }
+    var r0 = isPeak(startMonth) ? RATE.storage[group].peak : RATE.storage[group].off;
+    var rp = RATE.storage[group].peak;
+    $("chartVol").innerHTML = "以 " + cuft.toFixed(3) + " ft³（" + (group==="std"?"标准尺寸":"大件") + "）为例 · " + MON[startMonth] +
+      " 起算 <b>$" + r0.toFixed(2) + "</b>/ft³·月" + (isPeak(startMonth) ? "（旺季）" : "（淡季），10 月起转 <b>$" + rp.toFixed(2) + "</b>");
+    $("chartCap").textContent = "横轴为库龄天数。181 天开始收附加费（$0.50 起，按体积），271 天当天从 $1.50 直跳 $5.45 —— 3.6 倍，此后每档递增。你的 ASIN 不在类目豁免名单里，所以 181 天就是起点。";
+
+    var W=920, H=240, ml=58, mr=20, mt=18, mb=34;
+    var iw=W-ml-mr, ih=H-mt-mb;
+    var DAYS=480;
+    var base = r0;
+    var baseUnit = cuft*base;
+
+    function val(d){
+      var v = baseUnit;
+      if (d >= 181){
+        var t=null;
+        for (var i=0;i<RATE.aged.length;i++){ if (d >= RATE.aged[i].d) t = RATE.aged[i]; }
+        if (t){ var a = cuft*t.r; if (t.fl) a = Math.max(a, t.fl); v += a; }
+      }
+      return v;
+    }
+
+    var maxV = 0;
+    for (var d=0; d<=DAYS; d+=2) maxV = Math.max(maxV, val(d));
+    maxV = maxV * 1.12;
+    var step = maxV<=1?0.2:(maxV<=3?0.5:(maxV<=8?1:2));
+    maxV = Math.ceil(maxV/step)*step;
+
+    function X(d){ return ml + d/DAYS*iw; }
+    function Y(v){ return mt + ih - v/maxV*ih; }
+
+    function path(){
+      var pts = [];
+      var prev = null;
+      for (var d=0; d<=DAYS; d++){
+        var v = val(d);
+        if (prev === null || v !== prev){ pts.push([d, prev===null?v:prev]); pts.push([d, v]); prev = v; }
+      }
+      pts.push([DAYS, prev]);
+      return pts.map(function(p,i){ return (i?"L":"M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(" ");
+    }
+
+    var grid = "";
+    for (var g=0; g<=maxV+1e-9; g+=step){
+      var y = Y(g);
+      grid += '<line x1="'+ml+'" y1="'+y.toFixed(1)+'" x2="'+(ml+iw)+'" y2="'+y.toFixed(1)+'" stroke="#eef2f7" stroke-width="1"/>';
+      grid += '<text x="'+(ml-8)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#94a3b8">$'+g.toFixed(2)+'</text>';
+    }
+    var xt = "";
+    [0,90,180,270,360,450].forEach(function(d){
+      xt += '<text x="'+X(d).toFixed(1)+'" y="'+(mt+ih+16)+'" text-anchor="middle" font-size="10" fill="#94a3b8">'+d+' 天</text>';
+    });
+
+    /* 271 断崖标注 */
+    var y271 = Y(val(271));
+    var y181 = Y(val(181));
+    var mark = '<line x1="'+X(181).toFixed(1)+'" y1="'+mt+'" x2="'+X(181).toFixed(1)+'" y2="'+(mt+ih)+'" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<text x="'+(X(181)+4).toFixed(1)+'" y="'+(mt+12)+'" font-size="9.5" fill="#94a3b8" font-weight="600">181 天开始收</text>' +
+      '<text x="'+(X(181)+4).toFixed(1)+'" y="'+(mt+23).toFixed(1)+'" font-size="9" fill="#b45309">+$'+(cuft*0.50).toFixed(2)+'/件·月</text>' +
+      '<line x1="'+X(271).toFixed(1)+'" y1="'+mt+'" x2="'+X(271).toFixed(1)+'" y2="'+(mt+ih)+'" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+      '<text x="'+(X(271)+5).toFixed(1)+'" y="'+(mt+12)+'" font-size="9.5" fill="#b91c1c" font-weight="700">271 天断崖</text>' +
+      '<text x="'+(X(271)+5).toFixed(1)+'" y="'+(mt+23).toFixed(1)+'" font-size="9" fill="#dc2626">+$'+(cuft*5.45).toFixed(2)+'/件·月</text>';
+
+    var baseLine = '<line x1="'+ml+'" y1="'+Y(baseUnit).toFixed(1)+'" x2="'+(ml+iw)+'" y2="'+Y(baseUnit).toFixed(1)+'" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>';
+
+    $("chartSvg").innerHTML =
+      '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="每件每月仓储成本随库龄变化">' +
+        grid +
+        '<rect x="'+X(181).toFixed(1)+'" y="'+mt+'" width="'+(X(271)-X(181)).toFixed(1)+'" height="'+ih+'" fill="#fffbeb" opacity="0.85"/>' +
+        '<rect x="'+X(271).toFixed(1)+'" y="'+mt+'" width="'+(ml+iw-X(271)).toFixed(1)+'" height="'+ih+'" fill="#fef2f2" opacity="0.85"/>' +
+        xt + baseLine + mark +
+        '<text x="'+((X(181)+X(271))/2).toFixed(1)+'" y="'+(mt+ih*0.62).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">轻度收费期</text>' +
+        '<text x="'+((X(271)+ml+iw)/2).toFixed(1)+'" y="'+(mt+ih*0.62).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">高价滞留区</text>' +
+        '<path d="'+path()+'" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/>' +
+        '<line x1="'+ml+'" y1="'+(mt+ih)+'" x2="'+(ml+iw)+'" y2="'+(mt+ih)+'" stroke="#cbd5e1" stroke-width="1"/>' +
+        '<line x1="'+ml+'" y1="'+mt+'" x2="'+ml+'" y2="'+(mt+ih)+'" stroke="#cbd5e1" stroke-width="1"/>' +
+      '</svg>';
+  }
+
+  function validCount(){
+    var n = 0;
+    rows.forEach(function(r){ var c = calcRow(r); if (c.valid && c.qTot > 0) n++; });
+    return n;
+  }
+
+  /* ---------- 结论 ---------- */
+  function buildVerdict(s){
+    var A = s.A, B = s.B, C = s.C;
+
+    if (!s.totalQty){
+      $("vtTitle").textContent = "先在表格里填入产品数据";
+      $("vtBody").innerHTML = '<p>每行至少需要：包装尺寸、重量、成本、ASP、<b>FBA 配送费</b>、月销量、库龄，以及要处理的件数。FBA 费与月销量是「继续销售」路径的必要输入，任一缺失时该路径不参与比较（否则会把仓储成本当 0，误判为最优）。</p>';
+      return;
+    }
+
+    var diff = s.diff;
+    var title, body = "";
+
+    /* 销售路径的清完周期：加权平均 + 最长 */
+    var monW = 0, monQ = 0, maxMon = 0;
+    rows.forEach(function(r){
+      var c = calcRow(r);
+      if (!c.valid || c.qTot <= 0 || c.noSell) return;
+      monW += c.months * c.qTot; monQ += c.qTot;
+      if (c.months > maxMon) maxMon = c.months;
+    });
+    var avgMon = monQ ? Math.round(monW/monQ) : 0;
+
+    if (diff == null){
+      title = "销售路径缺参数，目前只能比「清货 vs 弃置」";
+      body = '<p>' + (A.q === 0 ? '没有任何一行能算出「继续销售」' : '有行缺参数') +
+             '。请补 FBA 配送费与月销量 —— 缺这两项，卖这条路径的持有时间和仓储费都无从模拟，任何对比都会偏向清货。</p>';
+    } else if (diff > Math.max(1, A.v * 0.001)){
+      title = (A.net >= 0 ? "继续卖比现在清掉多赚 " : "继续卖比现在清掉少亏 ") + money0(diff);
+      body = '<p>这批 <b>' + s.totalQty.toLocaleString("en-US") + ' 件</b>（账面成本 <b class="num">' + money0(s.totalValue) + '</b>）：' +
+             '方案 A 全部继续卖完 <b class="num">' + money0(A.net) + '</b>（占货值 ' + (A.v>0 ? pct(A.net/A.v) : "—") + '），' +
+             '方案 B 现在全部清掉 <b class="num">' + money0(B.net) + '</b>（占货值 ' + (B.v>0 ? pct(B.net/B.v) : "—") + '），' +
+             '差 <b class="num">' + money0(diff) + '</b>，摊到每件 <b class="num">' + money(diff/s.totalQty) + '</b>。</p>' +
+             '<p>这个差额是<b>用时间换来的</b>：方案 A 要 <b>' + avgMon + ' 个月</b>才卖完（最慢一行 ' + maxMon + ' 个月），' +
+             '期间资金压着、还要按月交仓储；方案 B 一张移除单，60–90 天结算完。' +
+             '所以差额太小的时候，别为了几百块把货再压半年。</p>';
+    } else if (diff < -Math.max(1, A.v * 0.001)){
+      title = (B.net >= 0 ? "现在清掉比继续卖多赚 " : "现在清掉比继续卖少亏 ") + money0(-diff);
+      body = '<p>这批 <b>' + s.totalQty.toLocaleString("en-US") + ' 件</b>（账面成本 <b class="num">' + money0(s.totalValue) + '</b>）：' +
+             '方案 A 全部卖完 <b class="num">' + money0(A.net) + '</b>（占货值 ' + (A.v>0 ? pct(A.net/A.v) : "—") + '），' +
+             '方案 B 现在全部清掉 <b class="num">' + money0(B.net) + '</b>（占货值 ' + (B.v>0 ? pct(B.net/B.v) : "—") + '），' +
+             '继续卖反而更差 <b class="num">' + money0(-diff) + '</b>。</p>' +
+             '<p>原因是持有成本已经在吃掉毛利：这批货按当前速度要 <b>' + avgMon + ' 个月</b>才卖得完' +
+             (maxMon >= 3 ? '（最慢一行 ' + maxMon + ' 个月）' : '') +
+             '，仓储费与超龄附加费按月累计，越往后越贵。这种情况清货不是「认赔」，是<b>止损更快</b>。</p>';
+    } else {
+      title = "两边基本打平，看你还想不想再压这批货";
+      body = '<p>方案 A 卖完 <b class="num">' + money0(A.net) + '</b>，方案 B 现在清 <b class="num">' + money0(B.net) + '</b>，' +
+             '差 <b class="num">' + money0(Math.abs(diff)) + '</b>，摊到每件不到 <b>' + money(Math.abs(diff)/s.totalQty) + '</b>。' +
+             '金额上无所谓，那就按现金和精力选：要快速回款、腾仓位就清（方案 B 约 ' + avgMon + ' 个月的时间成本省下来了）；' +
+             '要保住链接权重和评价就继续卖。</p>';
+    }
+
+    if (s.cMissQ > 0){
+      body += '<p style="color:var(--warn)"><b>有 ' + s.cMissQ + ' 件填在「继续卖」但算不出来：</b>' +
+              '这些行缺 FBA 配送费或月销量，方案 C 里这部分没计入损益。补齐后结论可能会变。</p>';
+    }
+
+    /* 两笔隐性成本：广告费、仓储费 */
+    if (A.q > 0 && A.rev > 0){
+      body += '<p><b>广告费（销售路径专有）：</b>方案 A 这 ' + A.q.toLocaleString("en-US") +
+              ' 件，按各 SKU 的广告占比（默认 ' + pct(adPct) + '，表内「广告%」列可逐行改）合计 <b class="num">' +
+              money0(A.ad) + '</b>，相当于销售额的 <b class="num">' + pct(A.ad/A.rev) + '</b>，平均每件 <b class="num">' +
+              money(A.ad/A.q) + '</b>。' +
+              '<b>清货和弃置不产生广告费</b> —— 这是两条方案之间最容易被算漏的一笔成本：不扣它，继续卖会被系统性高估。</p>';
+
+      var stRatio = A.st / A.rev;
+      body += '<p><b>仓储费：</b>同一批货卖完的持有期仓储合计 <b class="num">' + money0(A.st) +
+              '</b>，占销售额 <b class="num">' + pct(stRatio) + '</b>，平均每件 <b class="num">' + money(A.st/A.q) +
+              '</b>。这部分在「售价 − 佣金 − 配送费 − 成本」的常规毛利表里完全看不到，也是方案 A 唯一会随月份越拖越贵的一项。</p>';
+    }
+
+    /* 方案 C 的位置 */
+    function relTxt(d){
+      if (Math.abs(d) < 1) return '基本持平';
+      return (d > 0 ? '好 ' : '差 ') + money0(Math.abs(d));
+    }
+    body += '<p><b>你填的分配（方案 C）：</b>净损益 <b class="num">' + money0(C.net) + '</b>' +
+            (C.v > 0 ? '（占货值 ' + pct(C.net/C.v) + '）' : '') +
+            (A.q ? '，相对方案 A <b class="num">' + relTxt(C.net - A.net) + '</b>' : '') +
+            (B.q ? '、相对方案 B <b class="num">' + relTxt(C.net - B.net) + '</b>' : '') + '。' +
+            (s.OPT.q > 0
+              ? (C.net < s.OPT.net - Math.max(1, s.totalValue*0.002)
+                  ? '逐 SKU 各取最优（卖 / 清 / 弃）可以做到 <b class="num">' + money0(s.OPT.net) +
+                    '</b>，还差 <b class="num">' + money0(s.OPT.net - C.net) + '</b> —— 分配还能再调。'
+                  : '已经达到逐 SKU 最优组合（' + money0(s.OPT.net) + '），件数分配不用再动。')
+              : '') + '</p>';
+
+    /* 逐行诊断：三种错配 */
+    var shouldClear = [], shouldSell = [], keepSelling = [];
+    rows.forEach(function(r, i){
+      var c = calcRow(r);
+      if (!c.valid || c.qTot <= 0 || c.noSell) return;
+      var nm = r.name || ("第"+(i+1)+"行");
+      if (c.qS > 0){
+        if (c.best !== "sell") shouldClear.push({name:nm, c:c, gap:(c.bestPer - c.sellNet)*c.qS, best:c.best});
+        else if (c.sellNet < 0) keepSelling.push({name:nm, c:c});
+      } else if (c.qL + c.qD > 0 && c.best === "sell"){
+        var db = Math.max(c.liqNet, c.dispNet);
+        shouldSell.push({name:nm, c:c, db:db, dbn:(c.liqNet >= c.dispNet ? "清货" : "弃置"),
+                         gain:(c.sellNet - db)*(c.qL + c.qD), q:(c.qL + c.qD)});
+      }
+    });
+
+    if (shouldClear.length){
+      shouldClear.sort(function(a,b){ return b.gap - a.gap; });
+      body += '<p><b>正在卖、但已经该清了（' + shouldClear.length + ' 个 SKU，' +
+              shouldClear.reduce(function(a,x){ return a + x.c.qS; },0).toLocaleString("en-US") +
+              ' 件）：</b>单件净额卖不如清，把这部分从方案 A 切到方案 B，能多收回 <b class="num">' +
+              money0(shouldClear.reduce(function(a,x){ return a + x.gap; },0)) + '</b>：</p><ul>';
+      shouldClear.slice(0,5).map(function(x){
+        var c = x.c, bn = x.best === "liq" ? "清货" : "弃置";
+        body += '<li><b>'+esc(x.name)+'</b>：继续卖 <b class="num">'+money(c.sellNet)+'</b>/件 vs '+bn+' <b class="num">'+money(c.bestPer) +
+                '</b>/件，差 <b class="num">'+money(c.bestPer-c.sellNet)+'</b>/件；正在卖的这 '+c.qS +
+                ' 件切'+bn+'可多收回 <b class="num">'+money0(x.gap)+'</b>。' +
+                '（持有期仓储 '+money(c.storagePerUnit)+'/件，按当前速度还要 '+c.months+' 个月）</li>';
+      }).join("");
+      body += '</ul>';
+    }
+
+    if (shouldSell.length){
+      shouldSell.sort(function(a,b){ return b.gain - a.gain; });
+      body += '<p style="color:var(--sell)"><b>准备清、但其实卖更划算（' + shouldSell.length + ' 个 SKU，' +
+              shouldSell.reduce(function(a,x){ return a + x.q; },0).toLocaleString("en-US") +
+              ' 件）：</b>这些行填的是清货/弃置，但按它们自己的周转算下来继续卖单件更划算，改回来能多收 <b class="num">' +
+              money0(shouldSell.reduce(function(a,x){ return a + x.gain; },0)) + '</b>：</p><ul>';
+      shouldSell.slice(0,5).map(function(x){
+        var c = x.c;
+        body += '<li><b>'+esc(x.name)+'</b>：继续卖 <b class="num">'+money(c.sellNet)+'</b>/件 vs '+x.dbn+' <b class="num">'+money(x.db) +
+                '</b>/件，差 <b class="num">'+money(c.sellNet-x.db)+'</b>/件；这 '+x.q +
+                ' 件改回继续卖可多收 <b class="num">'+money0(x.gain)+'</b>。' +
+                (c.sellNet < 0 ? '<b style="color:var(--warn)">两边都是亏的，卖只是少亏</b> —— 真正的解法还是压包装降体积或降价拉周转。' : '') +
+                '（约 '+c.months+' 个月清完，单件仓储 '+money(c.storagePerUnit)+'）</li>';
+      }).join("");
+      body += '</ul>';
+    }
+
+    if (keepSelling.length){
+      body += '<p><b>在卖、也在亏，但别急着清（' + keepSelling.length + ' 个 SKU）：</b>' +
+              '这些产品扣完仓储后单件是亏的，可清货亏得更狠 —— 清货只按 ASP 的 ' + (recRate*100).toFixed(1) +
+              '% 回收，一次就把售价让掉了。问题不在「处置方式」，在周转和体积：</p><ul>';
+      keepSelling.slice(0,5).map(function(x){
+        var c = x.c;
+        body += '<li><b>'+esc(x.name)+'</b>：继续卖 <b class="num">'+money(c.sellNet)+'</b>/件 vs 清货 <b class="num">'+money(c.bestPer) +
+                '</b>/件。清货等于当场认赔 <b class="num">'+money(-c.bestPer)+'</b>/件；而继续卖的亏空来自仓储 —— 单件仓储 <b class="num">' +
+                money(c.storagePerUnit) + '</b>，比「售价扣完佣金、FBA、广告、成本」后的毛利 <b class="num">'+money(c.sellMargin) + '</b> 还多 <b class="num">' +
+                money(c.storagePerUnit - c.sellMargin) + '</b>。该动的是周转和体积：降价把月销拉上去、压包装减体积，都比清货止血快。</li>';
+      }).join("");
+      body += '</ul>';
+    }
+
+    /* 超龄附加费预警（无类目豁免：181 起收、271 断崖） */
+    var inCliff = [], willCliff = [], will181 = [];
+    rows.forEach(function(r, i){
+      var c = calcRow(r);
+      if (!c.valid || c.qTot <= 0) return;
+      var age = num(r.age), projAge = age + c.months*30;
+      var nm = r.name || ("第"+(i+1)+"行");
+      var rec = {name:nm, age:age, cuft:c.cuft, q:c.qTot, cur:agedPerUnit(age, c.cuft, c.group)};
+      if (age >= 271) inCliff.push(rec);
+      else if (projAge >= 271) willCliff.push(rec);
+      else if (projAge >= 181) will181.push(rec);
+    });
+
+    if (inCliff.length){
+      inCliff.sort(function(a,b){ return b.cuft - a.cuft; });
+      var t1 = inCliff[0];
+      body += '<p style="color:#b91c1c"><b>已经在断崖区（' + inCliff.length + ' 行，共 ' +
+              inCliff.reduce(function(a,x){return a+x.q;},0) + ' 件）：</b>' +
+              inCliff.slice(0,3).map(function(x){ return esc(x.name)+' 库龄 '+x.age+' 天，每件每月烧 <b>$'+x.cur.toFixed(2)+'</b>'; }).join('、') +
+              (inCliff.length>3?' 等':'') +
+              '。这个档位是 $5.45/ft³·月 起，还在往上走（331 天 $5.90、366 天 $6.90）。' +
+              '举个量级：' + esc(t1.name) + ' 这批 ' + t1.q + ' 件，光是附加费每月就要 <b>' +
+              money0(t1.cur * t1.q) + '</b>，三个月 <b>' + money0(t1.cur * t1.q * 3) + '</b>，还在按季度累计。' +
+              '这个阶段再等下去，附加费会超过清货的一次性损失。</p>';
+    }
+
+    if (willCliff.length){
+      body += '<p style="color:var(--warn)"><b>即将跨 271 天断崖（' + willCliff.length + ' 行）：</b>' +
+              willCliff.slice(0,3).map(function(x){
+                return esc(x.name)+'（现 '+x.age+' 天，<b>'+(271-x.age)+' 天</b>后触线，届时还有货没卖完；当前 $' +
+                       x.cur.toFixed(2)+'/件·月 → 触线后 $'+(x.cuft*5.45).toFixed(2)+'）';
+              }).join('、') +
+              (willCliff.length>3?' 等':'') +
+              '。跨线是一天之内从 $1.50 跳到 $5.45，没有过渡。要么在此之前把它清掉，要么接受这个成本。</p>';
+    }
+
+    if (will181.length){
+      body += '<p style="color:var(--muted)"><b>180 天内会跨过 181 天（' + will181.length + ' 行）：</b>' +
+              will181.slice(0,3).map(function(x){ return esc(x.name)+'（现 '+x.age+' 天，'+(181-x.age)+' 天后开始收）'; }).join('、') +
+              (will181.length>3?' 等':'') +
+              '。这一档还便宜（$0.50/ft³·月），但它是计时器的起点 —— 从这天起成本开始按月叠加，271 天就是终点线。</p>';
+    }
+
+    /* 抛货提示 */
+    var thin = [];
+    rows.forEach(function(r, i){
+      var c = calcRow(r);
+      if (c.valid && c.thin) thin.push({name:r.name || ("第"+(i+1)+"行"), cuft:c.cuft});
+    });
+    if (thin.length){
+      var allThin = validCount() > 0 && thin.length >= validCount();
+      body += '<p><b>' + (allThin ? '抛货是结构性的（' + thin.length + ' 行全部命中）' : '抛货提醒（' + thin.length + ' 行）') + '：</b>' +
+              thin.slice(0,3).map(function(x){ return esc(x.name)+' '+x.cuft.toFixed(3)+' ft³'; }).join('、') +
+              (thin.length>3?' 等':'') +
+              '。<b>体积重都远超实重</b>，仓储费和配送费同时由体积驱动——压包装是唯一能一次降两项成本的动作。' +
+              '每边减 1 in，体积通常降 15%–20%，直接反映在仓储费和配送费上。</p>';
+    }
+
+    /* 清货恒优提醒 */
+    body += '<p style="color:var(--muted)"><b>一个结构性事实：</b>批量清货的处理费在所有尺寸重量档都低于弃置费，还能拿回货款，' +
+            '所以只要<b>具备清货资格</b>，清货在数学上恒优于弃置。方案 B 内部的清/弃选择因此几乎总是清货 —— 真正要比的是' +
+            '「继续卖」和「现在清」这两件事。</p>';
+
+    /* 口径说明：为什么两个方案算法不同 */
+    body += '<p style="color:var(--muted)"><b>为什么两个方案不能都摊成单件来比：</b>' +
+            '「继续卖」的损益取决于每个 SKU 自己的月销和件数 —— 谁卖得快、谁少挨几个月仓储，得逐个算完再加总，摊成一个平均单价没有意义。' +
+            '「清货 + 弃置」是后台提交的一票移除订单，费用按件线性、没有批量门槛，先把件数、回收额、处理费汇总成一批，' +
+            '才是你实际会看到的账单形态。硬把两边都做「单件对比」，等于假设一票货可以任意切开分别处理 —— 现实中不行。</p>';
+
+    $("vtTitle").textContent = title;
+    $("vtBody").innerHTML = body;
+  }
+
+  /* ---------- 行操作 ---------- */
+  function blank(){
+    return {name:"", L:"", W:"", H:"", wt:"", cost:"", asp:"", fba:"", ad:"", sales:"", age:180, qSell:"", qLiq:"", qDisp:""};
+  }
+  function addRows(n){
+    for (var i=0;i<n;i++) rows.push(blank());
+    renderTable();
+    var first = $("tbody").querySelector('tr[data-i="'+(rows.length-n)+'"] input.txt');
+    if (first) first.focus();
+  }
+  function loadDemo(silent){
+    rows = [
+      {name:"产品1", L:12, W:9,  H:6, wt:1.2, cost:8,   asp:29.99, fba:4.95, ad:"",   sales:40, age:185, qSell:120, qLiq:240, qDisp:0},
+      {name:"产品2", L:10, W:7,  H:4, wt:0.8, cost:5.5, asp:19.99, fba:4.20, ad:18,   sales:55, age:215, qSell:0,   qLiq:220, qDisp:20},
+      {name:"产品3", L:16, W:11, H:7, wt:2.4, cost:14,  asp:45.99, fba:6.50, ad:8,    sales:18, age:300, qSell:0,   qLiq:180, qDisp:0},
+      {name:"产品4", L:14, W:10, H:5, wt:1.0, cost:9.2, asp:16.99, fba:5.10, ad:25,   sales:10, age:330, qSell:150, qLiq:0,   qDisp:0},
+      {name:"产品5", L:13, W:8,  H:3, wt:0.6, cost:6.8, asp:24.99, fba:4.60, ad:"",   sales:25, age:250, qSell:0,   qLiq:120, qDisp:60}
+    ];
+    renderTable();
+    if (!silent) toast("已载入 5 行示例数据");
+  }
+  function clearAll(){
+    if (!rows.length) return;
+    rows = [blank()];
+    renderTable();
+    toast("已清空");
+  }
+
+  /* ================= 表格导入 ================= */
+  var ALIAS = {
+    name:  ["sku","msku","seller-sku","产品","产品名","产品名称","货号","sku编号"],
+    asin:  ["asin"],
+    L:     ["longest-side","最长边","长度","长","length"],
+    W:     ["median-side","次长边","宽度","宽","width"],
+    H:     ["shortest-side","最短边","高度","高","height"],
+    wt:    ["item-package-weight","包装重量","重量","weight"],
+    asp:   ["sales-price","your-price","售价","销售价","asp","价格","单价"],
+    fba:   ["expected-fulfillment-fee-per-unit","expected-future-fulfillment-fee-per-unit","fba配送费","配送费","fba费用","fba"],
+    ad:    ["广告费占比","广告占比","广告费率","广告费比例","tacos","ad-share","ad-cost-share"],
+    cost:  ["采购成本","成本","采购价","cost"],
+    sales: ["月销量","月销","销量","monthly-sales","sales"],
+    age:   ["库龄天数","库龄","仓储天数","age"],
+    qSell: ["继续卖件数","继续卖件","继续卖","继续销售"],
+    qLiq:  ["清货件数","批量清货","清货件","清货"],
+    qDisp: ["弃置件数","弃置件","弃置"],
+    qty:   ["可用库存","可售数量","库存","quantity","afn-fulfillable-quantity"],
+    dimU:  ["unit-of-dimension","尺寸单位"],
+    wgtU:  ["unit-of-weight","重量单位"]
+  };
+  var FLABEL = {name:"产品名",asin:"ASIN",L:"长(in)",W:"宽(in)",H:"高(in)",wt:"重量",asp:"ASP",
+                fba:"FBA费",ad:"广告%",cost:"成本",sales:"月销量",age:"库龄",qSell:"继续卖件",qLiq:"清货件",qDisp:"弃置件",qty:"库存",
+                dimU:"尺寸单位",wgtU:"重量单位"};
+
+  function normKey(x){
+    return String(x==null?"":x).toLowerCase()
+      .replace(/^\ufeff/,"").replace(/^[?"']+|[?"']+$/g,"")
+      .replace(/[\s_\-\/\\()（）:：.]+/g,"");
+  }
+  function pnum(v){
+    if (v==null) return "";
+    var t = String(v).trim();
+    if (!t || /^[-—–]+$/.test(t) || /^n\/?a$/i.test(t)) return "";
+    t = t.replace(/[$,\s]/g,"").replace(/%$/,"");
+    var n = parseFloat(t);
+    return isFinite(n) ? n : "";
+  }
+  function r2(n){ return Math.round(n*100)/100; }
+
+  /* CSV / TSV */
+  function parseDelim(text){
+    text = text.replace(/^\ufeff/,"");
+    var rows=[], row=[], cur="", q=false, i=0, n=text.length;
+    /* 猜分隔符：前 3 行里逗号多还是制表符多 */
+    var head = text.slice(0, 4000);
+    var sep = (head.split("\t").length > head.split(",").length) ? "\t" : ",";
+    while (i < n){
+      var ch = text[i];
+      if (q){
+        if (ch === '"'){
+          if (text[i+1] === '"'){ cur += '"'; i += 2; continue; }
+          q = false; i++; continue;
+        }
+        cur += ch; i++; continue;
+      }
+      if (ch === '"'){ q = true; i++; continue; }
+      if (ch === sep){ row.push(cur); cur=""; i++; continue; }
+      if (ch === '\r'){ i++; continue; }
+      if (ch === '\n'){ row.push(cur); rows.push(row); row=[]; cur=""; i++; continue; }
+      cur += ch; i++;
+    }
+    if (cur !== "" || row.length){ row.push(cur); rows.push(row); }
+    return rows.filter(function(r){ return r.some(function(c){ return String(c).trim() !== ""; }); });
+  }
+
+  /* XLSX：手写 zip 解析 + 浏览器原生解压，不依赖任何外部库 */
+  function zipEntries(buf){
+    var dv = new DataView(buf), u8 = new Uint8Array(buf);
+    var eocd = -1, min = Math.max(0, u8.length - 66000);
+    for (var i = u8.length - 22; i >= min; i--){
+      if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("不是有效的 xlsx 文件");
+    var cnt = dv.getUint16(eocd + 10, true), p = dv.getUint32(eocd + 16, true);
+    var out = {};
+    for (var k=0;k<cnt;k++){
+      if (p + 46 > u8.length || dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true);
+      var csize  = dv.getUint32(p + 20, true);
+      var nlen   = dv.getUint16(p + 28, true);
+      var elen   = dv.getUint16(p + 30, true);
+      var clen   = dv.getUint16(p + 32, true);
+      var lho    = dv.getUint32(p + 42, true);
+      var name = "";
+      for (var j=0;j<nlen;j++) name += String.fromCharCode(u8[p + 46 + j]);
+      out[name] = {method:method, csize:csize, lho:lho};
+      p += 46 + nlen + elen + clen;
+    }
+    return out;
+  }
+  function zipRead(buf, e){
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), p = e.lho;
+    if (dv.getUint32(p, true) !== 0x04034b50) throw new Error("zip 结构损坏");
+    var nlen = dv.getUint16(p + 26, true), elen = dv.getUint16(p + 28, true);
+    var start = p + 30 + nlen + elen;
+    return u8.subarray(start, start + e.csize);
+  }
+  async function inflateRaw(u8){
+    if (typeof DecompressionStream === "undefined")
+      throw new Error("当前浏览器不支持解压 xlsx，请在 Excel 里另存为 CSV");
+    var st = new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(st).arrayBuffer());
+  }
+  function unxml(t){
+    return String(t).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"')
+                    .replace(/&apos;/g,"'").replace(/&#(\d+);/g, function(_,d){ return String.fromCharCode(+d); })
+                    .replace(/&amp;/g,"&");
+  }
+  function colIdx(ref){
+    var m = /^([A-Z]+)/.exec(ref || "");
+    if (!m) return -1;
+    var n = 0;
+    for (var i=0;i<m[1].length;i++) n = n*26 + (m[1].charCodeAt(i) - 64);
+    return n - 1;
+  }
+  async function readXlsx(buf){
+    var ent = zipEntries(buf);
+    var shared = [];
+    if (ent["xl/sharedStrings.xml"]){
+      var sx = new TextDecoder().decode(await inflateRaw(zipRead(buf, ent["xl/sharedStrings.xml"])));
+      var si = sx.match(/<si>[\s\S]*?<\/si>/g) || [];
+      shared = si.map(function(b){
+        var ts = b.match(/<t[^>]*>([\s\S]*?)<\/t>/g) || [];
+        return unxml(ts.map(function(t){ return t.replace(/<[^>]+>/g,""); }).join(""));
+      });
+    }
+    var sheetName = Object.keys(ent).filter(function(k){ return /^xl\/worksheets\/sheet\d+\.xml$/.test(k); })[0];
+    if (!sheetName) throw new Error("xlsx 里没找到工作表");
+    var xml = new TextDecoder().decode(await inflateRaw(zipRead(buf, ent[sheetName])));
+    var out = [];
+    (xml.match(/<row[^>]*>[\s\S]*?<\/row>/g) || []).forEach(function(rb){
+      var cells = [], maxc = -1;
+      (rb.match(/<c\b[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g) || []).forEach(function(cb){
+        var attrs = (cb.match(/^<c\b[^>]*>/) || [cb])[0];
+        var ref = (attrs.match(/r="([A-Z]+\d+)"/) || [])[1] || "";
+        var t   = (attrs.match(/t="([^"]+)"/) || [])[1] || "";
+        var body = cb.replace(/^<c\b[^>]*?\/?>/, "").replace(/<\/c>$/, "");
+        var val = "";
+        if (t === "s"){ var vm = body.match(/<v>([\s\S]*?)<\/v>/); if (vm) val = shared[+vm[1]] || ""; }
+        else if (t === "inlineStr"){ var im = body.match(/<t[^>]*>([\s\S]*?)<\/t>/); val = im ? unxml(im[1]) : ""; }
+        else { var vv = body.match(/<v>([\s\S]*?)<\/v>/); if (vv) val = unxml(vv[1]); }
+        var ci = colIdx(ref);
+        if (ci < 0) ci = cells.length;
+        cells[ci] = val;
+        if (ci > maxc) maxc = ci;
+      });
+      var arr = [];
+      for (var i=0;i<=maxc;i++) arr.push(cells[i] == null ? "" : cells[i]);
+      out.push(arr);
+    });
+    return out.filter(function(r){ return r.some(function(c){ return String(c).trim() !== ""; }); });
+  }
+
+  /* 列识别：按「别名的优先顺序」匹配，不按列顺序 —— 否则 your-price 会抢在 sales-price 前面 */
+  var PRICEY = /price|fee|amount|revenue|total|价格|金额|费用|售价|佣金/;
+  function aliasMinLen(a){ return /[\u4e00-\u9fa5]/.test(a) ? 2 : 5; }
+  function detectColumns(headers){
+    var hk = headers.map(normKey), used = {}, map = {};
+    /* 第一轮：精确命中，按每个字段的别名优先级 */
+    Object.keys(ALIAS).forEach(function(f){
+      var al = ALIAS[f].map(normKey);
+      for (var j=0;j<al.length;j++){
+        if (!al[j]) continue;
+        var idx = hk.indexOf(al[j]);
+        if (idx >= 0 && !used[idx]){ map[f]=idx; used[idx]=1; return; }
+      }
+    });
+    /* 第二轮：包含匹配，只补还没认出来的字段 */
+    Object.keys(ALIAS).forEach(function(f){
+      if (map[f] != null) return;
+      var al = ALIAS[f].map(normKey).filter(function(a){ return a.length >= aliasMinLen(a); });
+      for (var j=0;j<al.length;j++){
+        for (var i=0;i<hk.length;i++){
+          if (used[i] || !hk[i]) continue;
+          /* 价格/费用类列不能被认成销量或件数 */
+          if (PRICEY.test(hk[i]) && f !== "asp" && f !== "fba" && f !== "cost") continue;
+          if (hk[i].indexOf(al[j]) >= 0){ map[f]=i; used[i]=1; return; }
+        }
+      }
+    });
+    return map;
+  }
+
+  var DIMU = {inches:1,inch:1,in:1,cm:1/2.54,centimeters:1/2.54,centimeter:1/2.54,mm:1/25.4,millimeters:1/25.4,feet:12,ft:12};
+  var WGTU = {pounds:1,pound:1,lb:1,lbs:1,kilograms:2.2046226218,kilogram:2.2046226218,kg:2.2046226218,
+              grams:1/453.59237,gram:1/453.59237,g:1/453.59237,ounces:1/16,ounce:1/16,oz:1/16};
+  function uFactor(tbl, v, dflt){
+    var k = normKey(v);
+    return (k && tbl[k]) ? tbl[k] : dflt;
+  }
+
+  function applyImport(grid){
+    if (!grid || grid.length < 2) throw new Error("文件里没有数据行");
+    /* 找表头行：前 3 行里命中别名最多的那一行 */
+    var best = {i:0, n:-1};
+    for (var i=0;i<Math.min(3,grid.length);i++){
+      var m = detectColumns(grid[i]);
+      var n = Object.keys(m).length;
+      if (n > best.n) best = {i:i, n:n};
+    }
+    var headers = grid[best.i];
+    var body = grid.slice(best.i + 1);
+    var map = detectColumns(headers);
+    if (map.L == null || map.asp == null) throw new Error("没识别出尺寸或售价列，请确认表头（需要含长/宽/高与价格）");
+
+    /* 单位：优先读单位列，读不到按美国站默认 inches / pounds */
+    var dimK = 1, wgtK = 1, dimU = "inches", wgtU = "pounds";
+    function firstUnit(ci, tbl){
+      if (ci == null) return null;
+      for (var i=0;i<body.length;i++){
+        var raw = String(body[i][ci] == null ? "" : body[i][ci]).trim();
+        if (!raw || /^[-—–]+$/.test(raw)) continue;
+        var k = uFactor(tbl, raw, 0);
+        if (k) return {k:k, label:raw};
+      }
+      return null;
+    }
+    var du = firstUnit(map.dimU, DIMU);
+    if (du){ dimK = du.k; dimU = du.label; }
+    var wu = firstUnit(map.wgtU, WGTU);
+    if (wu){ wgtK = wu.k; wgtU = wu.label; }
+
+    function gv(r, f){
+      var ci = map[f];
+      if (ci == null) return "";
+      return r[ci] == null ? "" : r[ci];
+    }
+    function wOut(lb){ return wUnit === "lb" ? r2(lb) : (wUnit === "oz" ? r2(lb*16) : r2(lb*453.59237)); }
+
+    var out = [], missDim = [], missName = 0, dupNames = {};
+    body.forEach(function(r, idx){
+      var nm = String(gv(r,"name") || "").trim();
+      if (!nm) nm = String(gv(r,"asin") || "").trim();
+      if (!nm){ nm = "产品" + (idx+1); missName++; }
+      /* 逐行取单位：表里混了 cm/in 也能各算各的 */
+      var rDimK = dimK, rWgtK = wgtK;
+      if (map.dimU != null){ var dk = uFactor(DIMU, r[map.dimU], 0); if (dk) rDimK = dk; }
+      if (map.wgtU != null){ var wk = uFactor(WGTU, r[map.wgtU], 0); if (wk) rWgtK = wk; }
+      var L = pnum(gv(r,"L")), W = pnum(gv(r,"W")), H = pnum(gv(r,"H"));
+      var sw = pnum(gv(r,"wt"));
+      if (L !== "") L = r2(L * rDimK);
+      if (W !== "") W = r2(W * rDimK);
+      if (H !== "") H = r2(H * rDimK);
+      if (sw !== "") sw = wOut(sw * rWgtK);
+      if (L === "" || W === "" || H === "") missDim.push(nm);
+
+      var rec = blank();
+      rec.name = nm;
+      rec.L = L; rec.W = W; rec.H = H; rec.wt = sw;
+      rec.asp = pnum(gv(r,"asp"));
+      rec.fba = pnum(gv(r,"fba"));
+      rec.ad  = pnum(gv(r,"ad"));
+      rec.cost = pnum(gv(r,"cost"));
+      rec.sales = pnum(gv(r,"sales"));
+      var ag = pnum(gv(r,"age"));
+      rec.age = (ag === "") ? 180 : ag;
+      rec.qSell = pnum(gv(r,"qSell"));
+      rec.qLiq  = pnum(gv(r,"qLiq"));
+      rec.qDisp = pnum(gv(r,"qDisp"));
+      /* 只有总库存没有拆分时，不擅自分配，只记录 */
+      rec._qty = pnum(gv(r,"qty"));
+      out.push(rec);
+      dupNames[nm] = (dupNames[nm] || 0) + 1;
+    });
+
+    if (!out.length) throw new Error("没有解析出有效数据行");
+    rows = out;
+    renderTable();
+
+    /* 报告 */
+    var mapped = Object.keys(map).filter(function(f){ return f !== "asin" && f !== "qty" && f !== "dimU" && f !== "wgtU"; })
+      .map(function(f){ return "<code>" + esc(String(headers[map[f]]).replace(/^\ufeff/,"").replace(/^[?"']+|[?"']+$/g,"")) +
+                        "</code> → " + (FLABEL[f] || f); });
+    var missing = ["cost","sales","qSell","qLiq","qDisp"].filter(function(f){ return map[f] == null; })
+      .map(function(f){ return FLABEL[f]; });
+
+    var html = '<div class="imp-row"><b>已导入 ' + out.length + ' 行</b>' +
+      '<span class="imp-sub">尺寸单位 ' + esc(dimU) + '、重量单位 ' + esc(wgtU) + '（按每行单位列逐行换算）' +
+      '，已统一为 inches / ' + wUnit + '</span></div>';
+    html += '<div class="imp-row"><span class="imp-k">自动匹配</span><span class="imp-v">' + mapped.join("　") + '</span></div>';
+    if (missing.length){
+      html += '<div class="imp-row"><span class="imp-k">需手填</span><span class="imp-v">' + missing.join("、") +
+              '　<span class="imp-warn">这几列文件里没有，需在表格里逐行补</span></span></div>';
+    }
+    if (missDim.length){
+      html += '<div class="imp-row"><span class="imp-k">尺寸缺失</span><span class="imp-v"><span class="imp-warn">' +
+              missDim.length + ' 行</span>：' + missDim.slice(0,4).map(esc).join("、") +
+              (missDim.length>4?" 等":"") + '（文件里是 <code>--</code>），该行无法判尺寸分段与费用</span></div>';
+    }
+    var dups = Object.keys(dupNames).filter(function(k){ return dupNames[k] > 1; });
+    if (dups.length){
+      html += '<div class="imp-row"><span class="imp-k">重复名</span><span class="imp-v">' +
+              dups.length + ' 个同名 SKU（如 ' + esc(dups[0]) + '），建议改用「SKU+变体」区分</span></div>';
+    }
+    if (map.ad == null){
+      html += '<div class="imp-row"><span class="imp-k">广告费</span><span class="imp-v">文件里没有广告占比列，全部行按顶部全局 <b>' +
+              pct(adPct) + '</b> 计算。要逐行区分，在表格「广告%」列填（如 25 表示 25%）</span></div>';
+    } else {
+      var lowAd = out.filter(function(x){ return x.ad !== "" && x.ad > 0 && x.ad < 1; }).length;
+      html += '<div class="imp-row"><span class="imp-k">广告费</span><span class="imp-v">已按百分数读入（列值 12 → 12%）' +
+              (lowAd ? '　<span class="imp-warn">有 ' + lowAd + ' 行值 ≤1，若表里是小数比例（0.15 表示 15%），请改写成 15</span>' : '') +
+              '；空值行用全局 ' + pct(adPct) + '</span></div>';
+    }
+    html += '<div class="imp-row"><span class="imp-k">已默认</span><span class="imp-v">库龄统一按 <b>180 天</b>（文件无库龄字段时），请按实际账龄逐行改</span></div>';
+    var noQty = out.every(function(r){ return !r.qSell && !r.qLiq && !r.qDisp; });
+    if (noQty){
+      html += '<div class="imp-row"><span class="imp-k">下一步</span><span class="imp-v" style="color:#b45309">' +
+              '<b>件数还是空的，KPI 和结论现在没有意义。</b>请在「继续卖 / 清货 / 弃置」三列填入件数（可用右上角「按单件最优分配件数」一键填），' +
+              '再补成本与月销量（月销量可用近 30 天销量；不填则只比较清货与弃置）。</span></div>';
+    }
+
+    $("impBody").innerHTML = html;
+    $("impReport").style.display = "block";
+    toast("已导入 " + out.length + " 行" + (missing.length ? "，请补 " + missing.length + " 类字段" : ""));
+  }
+
+  function readFile(file){
+    var ext = (/\.([a-z0-9]+)$/i.exec(file.name) || [])[1];
+    ext = (ext || "").toLowerCase();
+    if (ext === "csv" || ext === "txt" || ext === "tsv"){
+      var fr = new FileReader();
+      fr.onload = function(){
+        try { applyImport(parseDelim(String(fr.result))); }
+        catch (e){ toast("导入失败：" + e.message); }
+      };
+      fr.readAsText(file, "UTF-8");
+      return;
+    }
+    if (ext === "xlsx"){
+      var fr2 = new FileReader();
+      fr2.onload = function(){
+        readXlsx(fr2.result).then(function(grid){
+          try { applyImport(grid); }
+          catch (e){ toast("导入失败：" + e.message); }
+        }).catch(function(e){ toast("xlsx 解析失败：" + e.message + "。可用 Excel 打开后另存为 CSV"); });
+      };
+      fr2.readAsArrayBuffer(file);
+      return;
+    }
+    toast("不支持 ." + ext + " 格式。请另存为 .xlsx 或 .csv（老版 .xls 不支持）");
+  }
+
+  $("importBtn").addEventListener("click", function(){ $("fileInput").click(); });
+  $("fileInput").addEventListener("change", function(){
+    if (this.files && this.files[0]) readFile(this.files[0]);
+    this.value = "";
+  });
+  $("impClose").addEventListener("click", function(){ $("impReport").style.display = "none"; });
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.className = "toast on";
+    clearTimeout(t._h);
+    t._h = setTimeout(function(){ t.className = "toast"; }, 1900);
+  }
+
+  /* ---------- 粘贴导入 ---------- */
+  function cleanNum(v){
+    if (v == null) return "";
+    var s = String(v).replace(/[$,\s%]/g,"").replace(/(in|lb|oz|kg|g|cm|days?)$/i,"");
+    var n = parseFloat(s);
+    return isFinite(n) ? n : "";
+  }
+  function parsePaste(txt){
+    var lines = txt.replace(/\r/g,"").split("\n").filter(function(l){ return l.trim() !== ""; });
+    var out = [];
+    lines.forEach(function(line){
+      var cells = line.split("\t");
+      if (cells.length < 4) return;
+      var name = "", idx = 0;
+      if (cleanNum(cells[0]) === "" && String(cells[0]).replace(/[\s$.,]/g,"") !== "" ){
+        name = String(cells[0]).trim(); idx = 1;
+      }
+      var rest = cells.slice(idx).map(cleanNum);
+      if (rest.length < 6) return;
+      /* 12 列及以上视为含「广告%」列（第 8 位）；11 列为旧格式，广告走全局 */
+      var hasAd = rest.length >= 12;
+      var k = hasAd ? 8 : 7;
+      var pick = function(i){ return rest[i] === undefined ? "" : rest[i]; };
+      out.push({
+        name: name,
+        L: rest[0], W: rest[1], H: rest[2], wt: rest[3],
+        cost: rest[4], asp: rest[5],
+        fba:  pick(6),
+        ad:   hasAd ? pick(7) : "",
+        sales: pick(k),
+        age:   pick(k+1),
+        qSell: pick(k+2),
+        qLiq:  pick(k+3),
+        qDisp: pick(k+4)
+      });
+    });
+    return out;
+  }
+
+  $("tbody").addEventListener("paste", function(e){
+    var txt = (e.clipboardData || window.clipboardData).getData("text");
+    if (!txt || !/[\t\n]/.test(txt)) return;
+    e.preventDefault();
+    var parsed = parsePaste(txt);
+    if (!parsed.length){ toast("没识别到有效数据，请检查列顺序"); return; }
+    if (rows.length === 1 && !rows[0].name && !rows[0].L){ rows = parsed; }
+    else { rows = rows.concat(parsed); }
+    renderTable();
+    toast("已导入 " + parsed.length + " 行");
+  });
+
+  /* ---------- 事件 ---------- */
+  $("tbody").addEventListener("input", function(e){
+    var t = e.target;
+    if (!t.dataset || !t.dataset.f) return;
+    var tr = t.closest("tr");
+    var i = parseInt(tr.getAttribute("data-i"), 10);
+    if (isNaN(i) || !rows[i]) return;
+    rows[i][t.dataset.f] = t.value;
+    recalcAll();
+  });
+
+  $("tbody").addEventListener("click", function(e){
+    if (!e.target.classList.contains("del")) return;
+    var tr = e.target.closest("tr");
+    var i = parseInt(tr.getAttribute("data-i"), 10);
+    rows.splice(i,1);
+    if (!rows.length) rows.push(blank());
+    renderTable();
+  });
+
+  $("addRow").addEventListener("click", function(){ addRows(1); });
+  $("demo").addEventListener("click", function(){ loadDemo(); });
+  $("clear").addEventListener("click", clearAll);
+
+  /* 按单件最优分配件数 */
+  $("fillBest").addEventListener("click", function(){
+    var n = 0;
+    rows.forEach(function(r){
+      var c = calcRow(r);
+      if (!c.valid || c.qTot <= 0) return;
+      var q = c.qTot;
+      r.qSell = 0; r.qLiq = 0; r.qDisp = 0;
+      if (c.best === "sell") r.qSell = q;
+      else if (c.best === "liq") r.qLiq = q;
+      else r.qDisp = q;
+      n++;
+    });
+    renderTable();
+    toast(n ? "已按单件最优把 " + n + " 行整条分配到一条路径（件数总额不变）" : "没有可分配的行");
+  });
+
+  $("ad").addEventListener("input", function(){
+    adPct = parseFloat(this.value)/100;
+    $("adVal").textContent = parseFloat(this.value).toFixed(1) + "%";
+    recalcAll();
+  });
+
+  $("rec").addEventListener("input", function(){
+    recRate = parseFloat(this.value)/100;
+    $("recVal").textContent = parseFloat(this.value).toFixed(1) + "%";
+    recalcAll();
+  });
+
+  $("refSel").addEventListener("change", function(){
+    refPct = parseFloat(this.value);
+    recalcAll();
+  });
+
+  $("wunit").addEventListener("change", function(){
+    wUnit = this.value;
+    document.querySelectorAll(".u").forEach(function(el){ el.textContent = wUnit; });
+    recalcAll();
+  });
+
+  $("utilOn").addEventListener("change", function(){ utilOn = this.checked; recalcAll(); });
+
+  $("startM").addEventListener("change", function(){
+    startMonth = parseInt(this.value, 10);
+    recalcAll();
+  });
+
+  $("rateSeg").addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    this.querySelectorAll("button").forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    rateVersion = btn.dataset.r;
+    recalcAll();
+  });
+
+  /* ---------- 导出 CSV ---------- */
+  $("export").addEventListener("click", function(){
+    var head = ["产品/SKU","长 in","宽 in","高 in","重量 "+wUnit,"成本 $","ASP $","FBA费 $","广告%","月销件","库龄天",
+                "继续卖件","清货件","弃置件",
+                "尺寸分段","计费重 lb","体积 ft3","广告费/件","持有期仓储/件","卖净/件","清净/件","弃净/件","单件最优","可撑月数","行损益"];
+    var lines = [head.join(",")];
+    rows.forEach(function(r){
+      var c = calcRow(r);
+      var cells = [r.name, r.L, r.W, r.H, r.wt, r.cost, r.asp, r.fba,
+                   (r.ad === "" || r.ad == null) ? "全局" : r.ad, r.sales, r.age, r.qSell, r.qLiq, r.qDisp];
+      if (c.valid){
+        cells = cells.concat([
+          c.tier.label, c.sw.toFixed(2), c.cuft.toFixed(3),
+          c.adFee.toFixed(2), c.storagePerUnit.toFixed(2),
+          c.noSell ? "" : c.sellNet.toFixed(2), c.liqNet.toFixed(2), c.dispNet.toFixed(2),
+          c.noSell ? "缺参数" : {sell:"继续销售",liq:"批量清货",disp:"弃置"}[c.best],
+          c.maxMonths >= 36 ? "36+" : String(c.maxMonths),
+          Math.round(c.planTotal)
+        ]);
+      } else {
+        cells = cells.concat(["","","","","","","","","","待填",""]);
+      }
+      lines.push(cells.map(function(v){
+        var s = v == null ? "" : String(v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+      }).join(","));
+    });
+
+    /* 方案汇总块 */
+    var g = computeAgg();
+    if (g.totalQty){
+      function block(name, o){
+        return [name, "", o.q, Math.round(o.v), Math.round(o.rev), Math.round(o.plat),
+                Math.round(o.ad), Math.round(o.st), Math.round(o.fee), Math.round(o.net)].join(",");
+      }
+      lines.push("");
+      lines.push("方案汇总,,件数,货值,收入/回收,平台费用,广告费,仓储费,处置费,净损益");
+      lines.push(block("方案A 全部继续卖", g.A));
+      lines.push(block("方案B 批量清货 " + g.Bliq.q + " 件", g.Bliq));
+      lines.push(block("方案B 弃置 " + g.Bdisp.q + " 件", g.Bdisp));
+      lines.push(block("方案B 现在全部处置（小计）", g.B));
+      lines.push(block("方案C 你填的分配", g.C));
+      lines.push(["A−B 差额","","","","","","","","",Math.round(g.diff == null ? 0 : g.diff)].join(","));
+    }
+
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+    var a = document.createElement("a");
+    var d = new Date();
+    var pad = function(n){ return n<10 ? "0"+n : n; };
+    a.href = URL.createObjectURL(blob);
+    a.download = "FBA继续卖vs现在清_" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+    toast("已导出 " + rows.length + " 行 + 方案汇总");
+  });
+
+  /* ---------- 初始化 ---------- */
+  (function initMonths(){
+    var opts = "";
+    for (var i=0;i<12;i++){
+      opts += '<option value="'+i+'"'+(i===startMonth?' selected':'')+'>'+
+              MON[i] + (isPeak(i)?'（旺季）':'') + '</option>';
+    }
+    $("startM").innerHTML = opts;
+    $("startM").title = "仓储费从这个月开始逐月推进：每月费率由该自然月决定，跨进 10–12 月自动切旺季，1 月回落";
+  })();
+
+  loadDemo(true);
+})();
+</script>
+</body>
+</html>

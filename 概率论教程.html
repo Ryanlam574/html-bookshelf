@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>概率论与统计 完整教程（第0章–第13章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 手绘风核心图形 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+.ex details.sol,.sum details.sol{margin:10px 0 2px;padding-top:10px;border-top:1px dashed var(--line)}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+/* 交互演示框（第7章） */
+.demo{margin:22px 0;padding:18px 20px;background:#fbfdff;border:1.5px dashed #2e86c1;border-radius:12px}
+.demo .demo-row{margin:8px 0}
+.demo button{border:1.5px solid #2e86c1;background:#fff;color:#2e86c1;border-radius:8px;padding:5px 14px;font-size:13.5px;font-weight:600;cursor:pointer;margin:0 6px 4px 0;transition:background .15s}
+.demo button:hover{background:#eef5ff}
+.demo button.on{background:#2e86c1;color:#fff}
+.demo-bar{height:30px;border-radius:6px;overflow:hidden;background:#f3d6d3;display:flex;margin:8px 0}
+.demo-bar .h{background:#2e9e5b;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;white-space:nowrap;overflow:hidden;transition:width .5s}
+.demo-hist{display:flex;align-items:flex-end;height:130px;gap:2px;padding:6px 4px 0;border-bottom:2px solid #2d3748}
+.demo-hist div{flex:1;background:linear-gradient(180deg,#2e86c1,#8ec3ea);border-radius:2px 2px 0 0;transition:height .3s}
+@media print{#toc,#top,.banner,.demo{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">概率论 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：概率论怎么串起来</a></div>
+<div class="ch"><a href="#ch0">第0章 先认识数据：描述统计</a></div>
+<a href="#c0s1">0.1 描述统计 vs 推断统计</a>
+<a href="#c0s2">0.2 数据分几类</a>
+<a href="#c0s3">0.3 中心在哪：均值中位数众数</a>
+<a href="#c0s4">0.4 散得多开：极差IQR标准差CV</a>
+<a href="#c0s5">0.5 形状与图形：直方图箱线图</a>
+<div class="ch"><a href="#ch1">第一章 随机试验与随机事件</a></div>
+<a href="#c1s1">1.1 随机试验与样本空间</a>
+<a href="#c1s2">1.2 随机事件：确定与不可能</a>
+<a href="#c1s3">1.3 事件之间的关系与运算</a>
+<a href="#c1s4">1.4 德摩根律与完备事件组</a>
+<div class="ch"><a href="#ch2">第二章 计数与概率模型</a></div>
+<a href="#c2s1">2.1 概率的三种定义</a>
+<a href="#c2s2">2.2 概率的公理化定义与性质</a>
+<a href="#c2s3">2.3 排列与组合</a>
+<a href="#c2s4">2.4 古典概型计算技法</a>
+<div class="ch"><a href="#ch3">第三章 条件概率与事件的独立性</a></div>
+<a href="#c3s1">3.1 条件概率</a>
+<a href="#c3s2">3.2 乘法公式与全概率公式</a>
+<a href="#c3s3">3.3 贝叶斯公式</a>
+<a href="#c3s4">3.4 事件的独立性</a>
+<div class="ch"><a href="#ch4">第四章 一维随机变量及其分布</a></div>
+<a href="#c4s1">4.1 分布函数</a>
+<a href="#c4s2">4.2 离散型随机变量与分布律</a>
+<a href="#c4s3">4.3 三大离散分布：0-1、二项、泊松</a>
+<a href="#c4s4">4.4 连续型随机变量与概率密度</a>
+<a href="#c4s5">4.5 三大连续分布：均匀、正态、指数</a>
+<a href="#c4s6">4.6 随机变量函数的分布</a>
+<div class="ch"><a href="#ch5">第五章 二维随机变量</a></div>
+<a href="#c5s1">5.1 联合分布与边缘分布</a>
+<a href="#c5s2">5.2 条件分布</a>
+<a href="#c5s3">5.3 两个随机变量的独立性</a>
+<a href="#c5s4">5.4 两个随机变量函数的分布（Z = X + Y）</a>
+<div class="ch"><a href="#ch6">第六章 随机变量的数字特征</a></div>
+<a href="#c6s1">6.1 数学期望及其性质</a>
+<a href="#c6s2">6.2 方差与标准差</a>
+<a href="#c6s3">6.3 矩</a>
+<a href="#c6s4">6.4 协方差与相关系数</a>
+<a href="#c6s5">6.5 切比雪夫不等式</a>
+<div class="ch"><a href="#ch7">第七章 大数定律与中心极限定理</a></div>
+<a href="#c7s1">7.1 依概率收敛与切比雪夫不等式</a>
+<a href="#c7s2">7.2 大数定律</a>
+<a href="#c7s3">7.3 棣莫弗–拉普拉斯定理</a>
+<a href="#c7s4">7.4 林德伯格–列维中心极限定理</a>
+<div class="ch"><a href="#ch8">第八章 抽样分布</a></div>
+<a href="#c8s1">8.1 总体、样本与简单随机抽样</a>
+<a href="#c8s2">8.2 样本矩与样本方差</a>
+<a href="#c8s3">8.3 三大分布：χ²、t、F</a>
+<a href="#c8s4">8.4 正态总体的抽样分布</a>
+<div class="ch"><a href="#ch9">第九章 参数估计</a></div>
+<a href="#c9s1">9.1 点估计与矩估计法</a>
+<a href="#c9s2">9.2 最大似然估计法</a>
+<a href="#c9s3">9.3 估计量的评价：无偏、有效、相合</a>
+<a href="#c9s4">9.4 区间估计：置信区间</a>
+<div class="ch"><a href="#ch10">第十章 假设检验</a></div>
+<a href="#c10s1">10.1 检验的基本框架：两类错误</a>
+<a href="#c10s2">10.2 单边与双边检验</a>
+<a href="#c10s3">10.3 正态总体均值的检验</a>
+<a href="#c10s4">10.4 方差的检验与 P 值</a>
+<a href="#c10s5">10.5 两样本检验：A/B 测试的核心</a>
+<a href="#c10s6">10.6 卡方检验：分类数据的检验</a>
+<a href="#c10s7">10.7 三组以上：方差分析 ANOVA</a>
+<div class="ch"><a href="#ch11">第十一章 相关与回归分析</a></div>
+<a href="#c11s1">11.1 相关系数</a>
+<a href="#c11s2">11.2 一元线性回归与最小二乘</a>
+<a href="#c11s3">11.3 拟合优度与预测</a>
+<div class="ch"><a href="#ch12">第十二章 统计实战：质控、A/B 与蒙特卡洛</a></div>
+<a href="#c12s1">12.1 质量控制：抽样检验与控制图</a>
+<a href="#c12s2">12.2 A/B 测试：从显著到样本量</a>
+<a href="#c12s3">12.3 蒙特卡洛模拟：算不出来就扔骰子</a>
+<div class="ch"><a href="#ch13">第十三章 跨境电商广告实战</a></div>
+<a href="#c13s1">13.1 广告漏斗 = 条件概率链</a>
+<a href="#c13s2">13.2 亚马逊广告（ACoS / 买样本）</a>
+<a href="#c13s3">13.3 Meta 广告（eCPM / 冷启动 / 疲劳）</a>
+<a href="#c13s4">13.4 Google 广告（智能出价）</a>
+<a href="#c13s5">13.5 定理与规则手册</a>
+<div class="ch"><a href="#appA">附录A 大白话手册</a></div>
+<a href="#appA1">A.1 一句话本质速查表</a>
+<a href="#appA2">A.2 生活中的概率案例</a>
+<div class="ch"><a href="#appB">附录B 防坑指南与口诀</a></div>
+<a href="#appB1">B.1 常见错误 TOP 14</a>
+<a href="#appB2">B.2 记忆口诀总表</a>
+<div class="ch"><a href="#appC">附录C 全书公式与图形速查</a></div>
+<div class="ch"><a href="#appD">附录D 术语中英对照表</a></div>
+<div class="ch"><a href="#appE">附录E 前置数学工具箱</a></div>
+</div>
+</nav>
+<main>
+<header class="banner">
+<h1>概率论与统计 完整教程</h1>
+<p class="sub">从「描述数据」到「A/B 测试」：第0章–第13章 + 5 个附录，零基础循序渐进的统计学自学教材</p>
+<p class="use"><b>如何使用本教程：</b>每章按「直觉引入 → 定义 → 核心公式/图形 → 例题（含完整解题步骤）→ 本章要点」组织。颜色约定：<b>蓝色</b>=定义，<b>紫色</b>=原理/定理，<b>绿色</b>=例题，<b>黄色</b>=易错提醒，<b>红色</b>=章节总结。每类框都有固定图标：<span style="white-space:nowrap">📘定义 · 🏛原理 · 🧪例题 · 👉大白话 · 🎯要点</span>，扫一眼图标就知道这块要不要精读。<b>定位</b>：本书覆盖「从数据到结论」的全链路（描述 + 概率 + 推断）；同目录《统计学教程》是偏「用图表和数字描述数据」的姊妹篇，本书第0章已补齐描述统计核心，读第0章即可独立往下学。<b>交互演示</b>：第7章内置「动手试试」小实验，点按钮亲眼看着大数定律和钟形曲线出现。</p>
+<div style="margin-top:10px"><button class="qbtn" id="btnOpen">🔓 展开全部解答</button><button class="qbtn" id="btnClose">🙈 收起全部解答（自测模式）</button><span style="font-size:12.5px;opacity:.85;margin-left:6px">自测时点开前先自己写答案</span></div>
+</header>
+
+<div class="tip" style="margin-top:14px"><span class="lb">三步学习法（照做就能学会）</span><b>第 1 步 · 只看黄色</b>：每章开头读「大白话」框，用抛硬币、抽奖、A/B 测试这类生活例子把直觉建立起来，不懂公式也能看懂。<b>第 2 步 · 蓝紫配对</b>：读📘定义问「它到底在描述什么对象」，读🏛原理问「为什么这条公式成立」——书里都给了背后的推导直觉，跟着问下去即可。<b>第 3 步 · 绿框动手</b>：例题先遮住「🔓 解」自己动笔写，再逐行对照步骤；卡住就回第 1 步重读大白话。<b>节奏</b>：一次学一节，学完一节看一眼🎯要点自测；第 0 章是纯数据描述（几乎无公式），第 1–3 章是纯逻辑层（不需要微积分），第 4 章起才需要积分——忘了怎么读 ∫ 直接去附录 E（30 分钟速成）；卡壳超过 10 分钟就先标记跳过，读完下一节常会豁然开朗。</div>
+
+<h2 class="chapter" id="map" style="margin-top:34px">知识地图：概率论怎么串起来<small>先学什么、谁和谁关联、为什么这样安排、学完之后通向哪里——建议先读这一节再开始正文</small></h2>
+
+<h3 style="border:0;padding:0">① 全课程主线：一条「量化不确定性」的线</h3>
+<p>全书看起来话题分散，其实是 一个引子 + 三条主线 + 一个收官：</p>
+<ul>
+<li><b>引子（第0章）：描述统计</b>——下任何结论之前，先学会「描述手里的数据」：什么类型的数据、中心在哪、散得多开、形状如何。这是统计学的「词汇表」，后面每章的均值、标准差、分布形状，都先在这里以「描述工具」的身份出现过。</li>
+<li><b>主线一：概率的语言层（第1–3章）</b>——随机试验与事件（第1章）给出研究对象与「名词」，概率模型（第2章）给出「语法」（怎么算出一个数），条件概率与独立性（第3章）给出「句法」（信息更新后概率怎么变、事件之间能不能拆）。这一层<b>完全不需要微积分</b>，是全书的地基，务必学扎实。</li>
+<li><b>主线二：随机变量与分布（第4–6章）</b>——事件不是数，没法求平均；把每个结果「编号」（随机变量）之后，分布（第4章）描述「数落在哪」、二维随机变量（第5章）描述「两个数的关系」、数字特征（第6章）把一整个分布压缩成<b>均值与方差</b>两个数。这是全书的「计算重镇」，期望、方差两套运算是后面一切的地基。</li>
+<li><b>主线三：从样本到总体（第7–11章）</b>——大数定律与中心极限定理（第7章）回答「为什么几百个样本的平均数稳定得像正态分布」——这是所有统计推断的理论根基；抽样分布（第8章）把视角换成「统计量自己的分布」；参数估计（第9章）回答「怎么用样本猜参数」，假设检验（第10章）回答「怎么检验一个主张」，相关与回归（第11章）回答「两个变量之间定量的关系是什么」。</li>
+<li><b>收官：实战（第12–13章）</b>——第12章把工具放进通用商业与工程场景（质控、A/B、蒙特卡洛）；第13章直通跨境电商广告前线（亚马逊 / Meta / Google），每一分广告费都有概率学依据。</li>
+</ul>
+<p>一句话总结主线关系：事件（第1章）→ 概率（第2章）→ 信息更新（第3章）→ 分布（第4–5章）→ 均值方差（第6章）→ 为什么正态（第7章）→ 统计量的分布（第8章）→ 猜参数（第9章）→ 验主张（第10章）→ 定量关系（第11章）→ 实战（第12章）。全书反复出现的母题是「<b>分布</b>」：事件的概率分布 → 随机变量的分布 → 抽样分布 → 检验统计量的分布——变的只是载体，「刻画一个随机对象落在哪里的规律」这个思想是同一套。</p>
+
+<h3>② 各章先修表（学这一章之前需要什么）</h3>
+<table>
+<tr><th>章节</th><th>本书内先修</th><th>外部先修</th><th>为什么必须先学</th></tr>
+<tr><td>第0章 描述统计</td><td>—</td><td>会看表格、会加减乘除</td><td>「描述手里有的」是「推断没看到的」的全部词汇</td></tr>
+<tr><td>第1章 随机事件</td><td>—</td><td>会集合的语言（交并补）即可</td><td>事件是全书研究对象；不先定义「算的是什么」，概率无从谈起</td></tr>
+<tr><td>第2章 概率模型</td><td>第1章</td><td>加减乘除、分数</td><td>概率是定义在事件上的「函数」；排列组合是古典概型的计数工具</td></tr>
+<tr><td>第3章 条件概率</td><td>第1–2章</td><td>—</td><td>全书枢纽：贝叶斯公式、独立性概念都在此，后面「独立」假设的判据全靠它</td></tr>
+<tr><td>第4章 一维分布</td><td>第3章</td><td><b>极限 + 一元积分</b>（高数基础）</td><td>分布函数与密度处处用到积分；三大离散分布是后面期望方差的主战场</td></tr>
+<tr><td>第5章 二维随机变量</td><td>第4章</td><td>二重积分</td><td>边缘分布=对另一个变量积分；独立性的定义是第7、11章的前提</td></tr>
+<tr><td>第6章 数字特征</td><td>第4章</td><td>积分与级数</td><td>期望方差是全书使用率最高的两个量；协方差直接通向第11章相关系数</td></tr>
+<tr><td>第7章 极限定理</td><td>第6章</td><td>—</td><td>「为什么样本均值≈正态」是第8–11章一切推断的合法性来源</td></tr>
+<tr><td>第8章 抽样分布</td><td>第7章 + 第4章</td><td>—</td><td>三大分布（χ²、t、F）是第10章所有检验统计量的「分布来源」</td></tr>
+<tr><td>第9章 参数估计</td><td>第4章（似然）</td><td>求导</td><td>似然函数=把概率密度反过来用；MLE 解方程必须会求导</td></tr>
+<tr><td>第10章 假设检验</td><td>第8–9章</td><td>—</td><td>检验统计量的分布来自第8章；「显著性」思想沿用第2章概率的性质</td></tr>
+<tr><td>第11章 相关与回归</td><td>第6章（协方差）</td><td>一元微积分</td><td>相关系数=协方差标准化；最小二乘=解正规方程</td></tr>
+<tr><td>第12章 实战</td><td>第6–10章</td><td>—</td><td>质控用中心极限定理，A/B 用假设检验，蒙特卡洛用随机模拟——综合应用</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>横着读 = 学某章前该准备什么；竖着读 = 某块知识会「卡」住后面哪些章节。最关键的三条链：<b>第3章独立性</b>被 7 个章节约用；<b>第6章期望方差</b>托起全部数字特征与极限定理；<b>第8章三大分布</b>独占第10章——这三块务必练到「闭眼能写」。</div>
+
+<h3>③ 为什么课程这样安排（设计逻辑）</h3>
+<p><b>1. 为什么从「随机试验」讲起，而不是直接给概率的定义？</b>概率是定义在「事件」上的函数。不先说清「我们算的是什么」（样本空间、事件、运算），定义就是无根之木。第1章是「名词课」，第2章才是「动词课」。</p>
+<p><b>2. 为什么把排列组合放进概率课？</b>古典概型是概率论里第一个「算得出来」的模型：P = 有利结果数 / 总结果数。数结果需要排列组合这套工具——它是计数的语法，放这里最顺手。</p>
+<p><b>3. 为什么第3章是全书枢纽？</b>条件概率把「静态的概率」变成「随信息更新的概率」。贝叶斯公式的本质是「证据改变信念」，它能解释直觉最容易犯的两类错：<b>基础概率忽略</b>（只盯条件、忽略先验）与<b> Monty Hall 问题</b>（信息不对等地更新）。独立性概念也在这里定型，后面每次写「设 X、Y 独立」，用的都是本章判据。</p>
+<p><b>4. 为什么第4章才引入随机变量？</b>事件没法相加、没法求平均——「A 发生 + B 发生」不是事件，但「X + 1」是数。随机变量把每个结果映射成一个数，从此期望、方差、极限定理才有对象。一句话：<b>随机变量是让概率论能做算术的那把钥匙</b>。</p>
+<p><b>5. 为什么学完一维还要二维？</b>现实问题几乎都是多个变量同时在变（身高与体重、价格与销量）。二维分布逼你正面回答「独立」的严格定义——它是第7章独立同分布假设、第11章回归的前提。只学一维，等于只会做单词题不会写句子。</p>
+<p><b>6. 为什么极限定理放在抽样分布之前？</b>「大量独立随机变量之和近似正态」是中心极限定理；「样本均值近似正态」是它的一个直接推论。先有定理（为什么正态），再看抽样分布（正态具体长什么样、χ²/t/F 又怎么来），顺序不能反。</p>
+<p><b>7. 为什么参数估计与假设检验分两章？</b>两者是两种不同的决策：估计是「<b>猜一个数</b>」（点估计/区间），检验是「<b>判一个主张</b>」（真/假+犯错代价）。估计求值，检验做决定，混在一起讲会糊。</p>
+<p><b>8. 为什么回归放最后？</b>回归 = 第6章的协方差/相关系数（关系有多强）+ 最小二乘（关系长什么样）+ 第10章的检验思想（关系是否显著）。它是二维随机变量的「定量升级版」，放最后相当于全课程的综合运用。</p>
+
+<h3>④ 衍生地图：每章学完通向哪里</h3>
+<table>
+<tr><th>本章</th><th>延伸去向</th><th>怎么延伸</th></tr>
+<tr><td>概率基础（第1–3章）</td><td>贝叶斯统计、机器学习</td><td>贝叶斯网络、朴素贝叶斯分类器=全概率+贝叶斯公式的工程化</td></tr>
+<tr><td>随机变量与分布（第4–5章）</td><td>随机过程、排队论、可靠性</td><td>泊松过程=泊松分布的连续时间版；失效率=指数分布</td></tr>
+<tr><td>数字特征（第6章）</td><td>金融工程、风险管理</td><td>波动率=方差开根号；VaR（在险价值）=分布分位数</td></tr>
+<tr><td>极限定理（第7章）</td><td>统计推断、大样本理论</td><td>一切「n 足够大时近似正态」的合法性来源；极端事件另见极值理论</td></tr>
+<tr><td>抽样分布（第8章）</td><td>全部数理统计</td><td>置信区间、检验的统计量分布全出自三大分布与正态抽样</td></tr>
+<tr><td>参数估计（第9章）</td><td>机器学习、深度学习</td><td>MLE=负对数似然损失；EM 算法=带隐变量的 MLE</td></tr>
+<tr><td>假设检验（第10章）</td><td>A/B 测试、临床试验</td><td>互联网公司的转化实验、新药的显著性检验全是第10章的直接应用</td></tr>
+<tr><td>相关与回归（第11章）</td><td>计量经济学、数据科学</td><td>多元回归=一元回归的高维版；Logistic 回归=回归+对数链接</td></tr>
+</table>
+<div class="tip"><span class="lb">能不能直接跳到后面？</span>一般<b>不行</b>——本书依赖是链式的。两个相对独立的「插队」例外：<b>第6章（数字特征）</b>只需第4章的分布，可与第5章平行学；<b>第9章（参数估计）</b>只需会求导+第4章似然，若只想做 A/B 测试，第1、2、3、6、10 章这条「最短路线」够用。其余请按顺序学。</div>
+
+<h3>⑤ 学习路径图（推荐顺序）</h3>
+<div class="flow">
+<span class="fnode hi">零基础<br><small>会看表格+四则运算即可</small></span><span class="farr">→</span>
+<span class="fnode">第0章 数据</span><span class="farr">→</span>
+<span class="fnode">第1章 事件</span><span class="farr">→</span>
+<span class="fnode">第2章 概率</span><span class="farr">→</span>
+<span class="fnode">第3章 条件概率</span><span class="farr">→</span>
+<span class="fnode">第4章 一维分布</span><span class="farr">→</span>
+<span class="fnode">第5章 二维</span><span class="farr">→</span>
+<span class="fnode">第6章 数字特征</span><span class="farr">→</span>
+<span class="fnode">第7章 极限定理</span><span class="farr">→</span>
+<span class="fnode">第8章 抽样分布</span><span class="farr">→</span>
+<span class="fnode">第9章 估计</span><span class="farr">→</span>
+<span class="fnode">第10章 检验</span><span class="farr">→</span>
+<span class="fnode">第11章 回归</span><span class="farr">→</span>
+<span class="fnode">第12章 实战</span><span class="farr">→</span>
+<span class="fnode last">第13章 广告</span>
+</div>
+<p>配套节奏建议：第1–3章是「黄金三章」（纯逻辑层，不需要微积分，值得最慢的速度）；第4、6章各有全书复用率最高的两套运算（积分求概率、期望方差运算），例题务必亲手算一遍再进入下一章。例题的思路比记住答案重要得多。卡壳时与考前：看 <a href="#appA">附录A 大白话手册</a>找直觉、用 <a href="#appB">附录B 防坑指南</a>自查、靠 <a href="#appC">附录C 公式速查表</a>临考抱佛脚。</p>
+
+<h2 class="chapter" id="ch0">第0章　先认识数据：描述统计<small>下结论之前，先学会「描述手里的数据」——全书的词汇表</small></h2>
+<p>在得出任何结论之前，先对手里的数据回答四个问题：<b>它是什么类型的数据？中心在哪？散得多开？形状如何？</b>本章是「数据识字课」：不谈概率、不做推断，只讲如何描述一表格子数。后面 12 章的每个概念（均值、标准差、正态、样本）都会先在这里以「描述工具」的身份出场——本章拿下，新闻标题里一个「平均」再也骗不到你。</p>
+<div class="tip"><span class="lb">前置与定位</span><b>先修</b>：零门槛——会看表格、会四则运算即可。<b>为什么排在这里</b>：统计学分两半——<b>描述统计</b>（描述「手里有的」）与<b>推断统计</b>（由「手里有的」推断「没看到的」）。第 1–12 章全是推断，本章是描述那一半的词汇表：没有词汇，做不了推断。<b>支撑后续</b>：均值/标准差 → 第 6 章的「期望/方差」就是它们的「概率版」；箱线图离群点 → 第 12 章 A/B 测试的异常值排查；偏态 → 为什么电商的 GMV 分布「平均」常常不能直接用。</div>
+<div class="tip"><span class="lb">大白话预习（先通读一遍再开始）</span><b>均值</b>是「跷跷板的平衡点」——一个 30 万的异常值能把全公司「平均收入」拉到 7.5 万，而中位数纹丝不动停在 4.5 万。<b>中位数</b>是「排排队站中间的那个人」——两头再极端它也不动。<b>标准差</b>是「平均离中心有多远」——同样是平均 500，标准差 5 叫稳定，标准差 100 叫混乱。<b>变异系数 CV</b> = 标准差 ÷ 均值，用来跨规模比较「混乱程度」。<b>箱线图</b>用五个数概括一整个数据集，超过 1.5×IQR 的点叫离群点。<b>直方图</b> = 把「每个区间里有多少个」堆成柱子——山的形状就是数据的故事。</div>
+
+<section id="c0s1">
+<h3>0.1　描述统计 vs 推断统计</h3>
+<div class="def"><span class="lb">定义</span><b>统计学</b> = 「从数据中提取信息」的科学，分两类：
+<div class="f">描述统计：描述手里的数据 —— 图形（直方图、箱线图）+ 汇总数（均值、中位数、标准差）<br>
+推断统计：由样本推断总体 —— 参数估计（第9章）、假设检验（第10章）、回归（第11章）＝ 第1–12章的主体</div>
+<b>总体/个体/样本</b>：总体 = 你关心的全部（本月所有订单）；个体 = 其中一个（一笔订单）；样本 = 实际观察到的那部分（随机抽的 500 笔）。</div>
+<div class="thm"><span class="lb">原理</span><b>推断为什么可能</b>：推断 = 「由看到的部分猜没看到的部分」，它要成立，必须能<b>量化</b>样本与总体的「偏差有多大」。从第 1 章开始，概率学提供这个「量尺」：大数定律（第 7 章）保证样本越大偏差越小，中心极限定理进一步给出偏差本身的分布（第 8 章的抽样分布）。没有量尺，推断就是拍脑袋——这就是全书要先学概率的原因。</div>
+<div class="ex"><span class="lb">例1　描述与推断的区分</span>全班 60 人，你只看了 10 人的分数，平均 82 分。<details class="sol"><summary>两种说法的区别</summary>
+<b>描述</b>：「这 10 人的平均分是 82」——只谈手里的数据，不作推断。<br>
+<b>推断</b>：「全班平均分大约 82，误差不超过几分」——从「看到的 10 人」跳到「没看到的 60 人」，「误差不超过几分」必须有第 1–7 章的量尺撑腰。<br>
+<b>判别口诀</b>：句子里有没有提到<b>不在数据里</b>的部分。「这 500 笔」→ 描述；「全体 / 全市场 / 长期」→ 推断。</details></div>
+</section>
+
+<section id="c0s2">
+<h3>0.2　数据分几类</h3>
+<div class="def"><span class="lb">定义</span>数据分四大类（「类型」决定「什么工具可用」）：
+<div class="f">分类（名义）：只分桶、无顺序 —— 渠道（付费/自然/私域）、品牌、性别<br>
+有序：有顺序、但间距不可度量 —— 评分 1–5 星、会员等级、满意度（高/中/低）<br>
+离散数值：可数的整数 —— 订单数、缺陷数、点击数<br>
+连续数值：区间内任意实数 —— GMV、重量、时长、温度</div></div>
+<div class="tip"><span class="lb">大白话</span>类型定工具：<b>分类</b>只能数「占比」→ 用比例检验（10.5）和卡方（10.6）；<b>有序</b>（1–5 星）有顺序但「5 星比 4 星好在多少」未必等距 → 用中位数比均值稳；<b>数值</b>工具最丰富——均值、标准差、回归全能用。看数据先问一句「这是什么类型」，90% 的误用结论都源于拿错工具。</div>
+<div class="ex"><span class="lb">例2　一张电商表的字段分类</span>订单表字段：订单渠道、评分星级、订单件数、GMV、会员等级。各属什么类型？<details class="sol"><summary>答案</summary>
+订单渠道 → <b>分类</b>（无顺序）；评分星级 → <b>有序</b>（有顺序、间距存疑）；订单件数 → <b>离散数值</b>；GMV → <b>连续数值</b>；会员等级 → <b>有序</b>。<br>
+<b>推论</b>：「渠道 × GMV」→ 分组比均值（第 10.7 节 ANOVA）；「渠道 × 是否成交」→ 卡方独立性检验（10.6）；「评分」→ 描述用中位数，别用均值。</details></div>
+</section>
+
+<section id="c0s3">
+<h3>0.3　中心在哪：均值、中位数、众数</h3>
+<div class="def"><span class="lb">定义</span>三个「中心」：
+<div class="f">均值（平均数）= Σxᵢ / n　（跷跷板的平衡点；用全部数据，但最容易被异常值拖走）<br>
+中位数 = 排序后正中间的值（偶数个取中间两个的平均；只看「排位」，不看两头，稳健）<br>
+众数 = 出现次数最多的值（分类数据的「中心」就是它——最常见的那个桶）</div></div>
+<div class="thm"><span class="lb">原理</span><b>怎么选（决策规则）</b>：分布对称 + 无异常值 → 用<b>均值</b>（信息用得最足）；有异常值或偏态 → 用<b>中位数</b>（稳健）；数据是分类 → 用<b>众数</b>。偏态方向用一个数就能判：<b>均值 &gt; 中位数 → 右偏</b>（长右尾把均值拖向右），均值 &lt; 中位数 → 左偏。</div>
+<div class="ex"><span class="lb">例3　被异常值带偏的「平均」</span>某公司 8 名员工月薪（万元）：{3, 3, 4, 4, 5, 5, 6, 30}。「典型收入」该怎么报？<details class="sol"><summary>解答</summary>
+均值 = (3+3+4+4+5+5+6+30)/8 = 60/8 = <b>7.5</b> 万；排序后中间两个是 4、5 → 中位数 = <b>4.5</b> 万。<br>
+报「平均收入 7.5 万」会让 8 个人里 6 个人不服——30 万那一个把均值从 4.5 直接拉到 7.5。<br>
+<b>结论</b>：收入、GMV、客单价这类数据几乎必然右偏，报<b>中位数</b>；均值适合「对称」数据（考试成绩、机器公差）。<br>
+<b>读新闻口诀</b>：凡看到「平均收入」「平均房价」，先问「均值还是中位数？分布长什么样？」</details></div>
+</section>
+
+<section id="c0s4">
+<h3>0.4　散得多开：极差、IQR、标准差、CV</h3>
+<div class="def"><span class="lb">定义</span>四个「散度」（离散程度）：
+<div class="f">极差 = max − min　（最简单，但一个异常值就能毁掉它）<br>
+四分位数：Q1 = 排序后 25% 位置的值，Q3 = 75% 位置的值；IQR（四分位距）= Q3 − Q1（「中间一半」的散度，稳健）<br>
+方差 = 平方偏差的平均（描述总体用 /n；由样本估计用 /(n−1)，见第8章）；标准差 σ = √方差（与原数据同单位，最常用）<br>
+CV（变异系数）= σ / 均值　（无量纲，用于跨规模比较「混乱程度」）</div></div>
+<div class="tip"><span class="lb">大白话</span>均值回答「中心在哪」，标准差回答「平均离中心多远」：数据若挤在均值 ±1σ 内叫整齐，大量点落在 ±2σ 外就要警惕。跨类别比较别直接比 σ（单位和量级不同），比 CV = σ ÷ 均值——相当于「每一块钱规模配多少混乱」，CV 越大越乱。</div>
+<div class="ex"><span class="lb">例4　均值相同、混乱不同</span>两类商品平均评分都是 4.2 分：A 类标准差 0.3，B 类标准差 1.5。这说明了什么？<details class="sol"><summary>解答</summary>
+CV_A = 0.3/4.2 ≈ 0.07，CV_B = 1.5/4.2 ≈ <b>0.36</b>——B 比 A 混乱约 5 倍。<br>
+<b>业务解读</b>：A 是「稳定 4 星」（评价集中在 4–4.5）；B 是「抽奖型」（有的 5 星有的 1 星，平均刚好 4.2）。B 的问题不在均值而在<b>离散</b>——要查根因（质量不稳？服务不稳？），只报「平均 4.2」是在掩盖问题。</details></div>
+<div class="tip"><span class="lb">与后面章节的暗线</span>这里的均值/标准差是<b>描述性</b>的（对一份数据直接算）。第 6 章随机变量 X 的「期望 E(X)」「方差 D(X)」是同一概念的<b>理论版</b>——期望 = 分布的长期中心，方差 = 长期散度。样本均值/标准差会逼近总体期望/方差，样本越大越准（大数定律，第 7 章）。同一对概念、两个视角，这是描述统计与概率论之间的暗线。</div>
+</section>
+
+<section id="c0s5">
+<h3>0.5　形状与图形：直方图与箱线图</h3>
+<div class="def"><span class="lb">定义</span><b>直方图</b>：把数据范围切成若干区间（组），数出每区间的频数，堆成柱子。读形状：
+<div class="f">对称：山形，均值 ≈ 中位数<br>
+右偏（正偏）：长右尾，均值 &gt; 中位数　—— 电商订单金额/GMV 分布几乎都是这种<br>
+左偏（负偏）：长左尾，均值 &lt; 中位数　—— 如太简单的试卷分数（挤在高分端）<br>
+双峰：两座山 → 数据是<b>两群人的混合</b>（如男女服装尺码、新老客混合）——「平均」更没意义，必须拆开分组分析</div>
+<b>五数概括 + 箱线图</b>：min、Q1、中位数、Q3、max。图中：箱体 = [Q1, Q3]（装着中间 50% 的数据），箱内线 = 中位数；须延伸到 [Q1 − 1.5×IQR, Q3 + 1.5×IQR] 内的最远数据点，<b>须之外的点 = 离群点</b>（独立画成点）。</div>
+<div class="fig">
+<svg viewBox="0 0 460 230" width="100%" role="img" aria-label="直方图与箱线图">
+<line x1="40" y1="200" x2="265" y2="200" stroke="#9aa5b1" stroke-width="1.5"/>
+<rect x="45" y="188" width="22" height="12" fill="#7db9e8"/>
+<rect x="69" y="166" width="22" height="34" fill="#7db9e8"/>
+<rect x="93" y="142" width="22" height="58" fill="#5aa9dd"/>
+<rect x="117" y="126" width="22" height="74" fill="#5aa9dd"/>
+<rect x="141" y="116" width="22" height="84" fill="#2e86c1"/>
+<rect x="165" y="138" width="22" height="62" fill="#5aa9dd"/>
+<rect x="189" y="162" width="22" height="38" fill="#5aa9dd"/>
+<rect x="213" y="182" width="22" height="18" fill="#7db9e8"/>
+<rect x="237" y="192" width="22" height="8" fill="#7db9e8"/>
+<text x="150" y="100" font-size="12" fill="#4a5560" text-anchor="middle">均值被长尾拖到右边</text>
+<text x="150" y="220" font-size="12.5" fill="#2d3748" text-anchor="middle">直方图：右偏（长右尾，均值 &gt; 中位数）</text>
+<line x1="285" y1="100" x2="390" y2="100" stroke="#4a5560" stroke-width="1.5"/>
+<rect x="300" y="82" width="60" height="36" fill="#cfe3f3" stroke="#2e86c1" stroke-width="1.5"/>
+<line x1="332" y1="82" x2="332" y2="118" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="285" y1="88" x2="285" y2="112" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="390" y1="88" x2="390" y2="112" stroke="#4a5560" stroke-width="1.5"/>
+<circle cx="415" cy="100" r="4" fill="#c0392b"/>
+<circle cx="430" cy="100" r="4" fill="#c0392b"/>
+<text x="332" y="70" font-size="12" fill="#c0392b" text-anchor="middle">中位数</text>
+<text x="300" y="135" font-size="11" fill="#4a5560" text-anchor="middle">Q1</text>
+<text x="360" y="135" font-size="11" fill="#4a5560" text-anchor="middle">Q3</text>
+<text x="422" y="85" font-size="11" fill="#c0392b" text-anchor="middle">离群点</text>
+<text x="360" y="220" font-size="12.5" fill="#2d3748" text-anchor="middle">箱线图：箱体 = 中间 50%，超 1.5×IQR 的点是离群点</text>
+</svg>
+<p class="cap"><b>图0-1</b>　数据集的两个标准视角：左——直方图看形状（右偏：长右尾，均值被拖到峰的右边）；右——箱线图看「中间 50%」的紧凑程度与右上角的 2 个离群点。一张数据表，先出这两张图。</p>
+</div>
+<div class="tip"><span class="lb">读图三问</span>任何一张图先问三句：① 峰在哪（中心）？② 有多宽（散度）？③ 山外有没有点（离群/双峰）？三问答完，数据就描述完了。做 A/B 测试（第 12 章）前先看两组的箱线图——若一组离群点明显偏多，检验结果必被污染，先处理再检验。</div>
+<div class="ex"><span class="lb">例5　一次完整的描述性汇报</span>50 笔订单金额：均值 150 元、中位数 80 元、Q1 = 45、Q3 = 190，另有 2 笔超 400 元。给老板一句话描述。<details class="sol"><summary>解答</summary>
+三问答：① 中心：中位数 80 元（均值 150 被大单拖走，不代表「典型顾客」）；② 散度：IQR = 190−45 = 145 元，一半顾客的订单落在 45–190 元；③ 形状：均值 150 &gt; 中位数 80 → 右偏，2 笔 400+ 的离群大单。<br>
+<b>汇报话术</b>：「典型客单价约 80 元，中间一半订单在 45–190 元之间，分布右偏（少数大单把均值拉到 150 元），另有 2 笔 400 元以上极端大单。」——一句话含中心、散度、形状、离群；只报「平均 150 元」就是误导。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 统计学 = 描述（手里有的）+ 推断（没看到的）；后者需要概率学当「量尺」（第1–7章），这就是第0章放最前的原因。<br>
+② 数据类型定工具：分类 → 占比/卡方；有序 → 中位数；数值 → 全套工具。<br>
+③ 中心：对称 → 均值；偏态/异常值 → 中位数；分类 → 众数。均值 &gt; 中位数 = 右偏。<br>
+④ 散度：极差（脆）→ IQR（稳）→ 标准差（标准）→ CV（跨类别比较）。均值相同 ≠ 质量相同，要看离散。<br>
+⑤ 读图三问：峰（中心）、宽（散度）、山外的点（离群/双峰）；五数概括 + 箱线图 = 标准一图流，超 1.5×IQR 的点 = 离群点。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>收入 {3,3,4,4,5,5,6,30}（万）：均值 = ？中位数 = ？哪个更适合描述「典型收入」？</li>
+<li>Q1 = 40、Q3 = 60：IQR = ？箱线图须的上界画在哪？</li>
+<li>两个产品平均收益率都是 10%，标准差分别是 2% 和 8%：哪个更稳？各自 CV = ？</li>
+<li>直方图出现双峰，通常意味着什么？下一步该怎么做？</li>
+<li>均值 &gt; 中位数说明什么形状？举一个你熟悉的电商数据例子。</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① 均值 = 60/8 = 7.5；中位数 = (4+5)/2 = 4.5；<b>中位数</b>（30 是异常值把均值拖高了）。② IQR = 20；上须 = Q3 + 1.5×20 = <b>90</b>，超过 90 的画成离群点。③ 2% 的更稳；CV = 2/10 = <b>0.2</b> 与 8/10 = <b>0.8</b>。④ 数据是<b>两群人的混合</b> → 分组（渠道/客群/时段）拆开分别分析，整体「平均」无意义。⑤ <b>右偏</b>（长右尾）；订单金额、GMV、客单价都是典型。</details></div>
+
+<h2 class="chapter" id="ch1">第一章　随机试验与随机事件<small>概率论的「名词课」：先说清我们到底在算什么</small></h2>
+<p>抛一枚硬币，正面还是反面？你事先无法确定，但又能列出「所有可能」。概率论研究的就是这类<b>随机现象的统计规律性</b>。但「算概率」之前必须先回答三个问题：试验的<b>全部可能结果</b>是什么（样本空间）？我们关心的<b>结果集合</b>怎么描述（事件）？事件之间<b>怎么组合</b>（运算）？这一章就是给这三个问题下定义——全是「名词与语法」，没有任何计算，却是全书的地基。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：零门槛——看得懂「集合、子集、交并补」即可（初中学过的语言），完全不需要微积分。<b>为什么排第一</b>：概率是定义在「事件」上的函数，不先给事件下定义，第2章的概率就是无根之木。<b>支撑后续</b>：完备事件组（1.4节）→ 第3章全概率公式；互斥与独立的区分 → 第3章独立性判据、第7章独立同分布假设。</div>
+<div class="tip"><span class="lb">大白话</span><b>样本空间 = 一张「结果清单」</b>：把一次试验所有可能出现的结果全部列出来，一张表的事。掷骰子的清单是 {1,2,3,4,5,6}，测灯泡寿命的清单是「任意一个正数」。事件 = 清单里的<b>一部分</b>：「掷出偶数」就是清单中 {2,4,6} 那三格。「A 发生」就是「最终结果落在 A 圈里」。互斥 = 两圈<b>不重叠</b>（不可能同时发生）；对立 = 两圈不重叠<b>而且拼满整个圆</b>（必有一个发生）。记住：互斥 ≠ 对立，这是第一章最经典的坑。</div>
+
+<section id="c1s1">
+<h3>1.1　随机试验与样本空间</h3>
+<div class="def"><span class="lb">定义</span><b>随机试验（Experiment，记作 E）</b>：满足以下三个条件的试验：① <b>可重复性</b>——能在相同条件下反复进行；② <b>可知性</b>——试验前能预先知道<b>全部</b>可能的结果；③ <b>随机性</b>——每次试验至少有一个结果会出现，但具体哪个事先不确定。</div>
+<div class="def"><span class="lb">定义</span><b>样本点（Sample Point，记作 ω）</b>：随机试验的每一个可能结果。<b>样本空间（Sample Space，记作 Ω）</b>：全部样本点构成的集合，即 Ω = {所有 ω}。事件就是 Ω 的子集——「事件 A 发生」⇔ 本次结果 ω ∈ A。</div>
+<p>样本空间怎么写，取决于试验的<b>粒度</b>：关心「掷出几点」，Ω = {1,2,3,4,5,6}；只关心「奇偶」，Ω = {奇, 偶} 也合法（但会丢信息，通常取最细粒度，再往上归并）。连续型试验的样本空间是区间，例如测灯泡寿命 Ω = (0, +∞)。</p>
+<div class="ex"><span class="lb">例1</span>写出下列随机试验的样本空间：① 掷一枚骰子观察点数；② 射击目标一次，只记录「中靶 / 脱靶」；③ 测量某零件的长度（单位 mm）；④ 重复掷骰子直到第一次掷出 6，记录掷的次数。<details class="sol"><summary>解</summary>
+① Ω = {1, 2, 3, 4, 5, 6}（有限，6 个样本点）。<br>
+② Ω = {中靶, 脱靶}（把「中了第几环」归并成两类，粒度更粗）。<br>
+③ Ω = (0, +∞)（<b>连续</b>型：样本点是无穷多个实数，无法一一列举）。<br>
+④ Ω = {1, 2, 3, …}（第一次就中 6 记 1 次；可以无限掷下去而不出现 6，所以是<b>可数无穷</b>）。</details></div>
+</section>
+
+<section id="c1s2">
+<h3>1.2　随机事件：确定与不可能</h3>
+<div class="def"><span class="lb">定义</span><b>（随机）事件（Event）</b>：样本空间 Ω 的<b>子集</b>，记作 A、B、C… 本次结果落在该子集内，称事件 A <b>发生</b>（或出现），否则称不发生。凡事件都用大写字母，样本点用小写 ω——大小写区分是硬规矩。</div>
+<div class="def"><span class="lb">定义</span><b>基本事件</b>：只含一个样本点的事件（单点事件）。<b>必然事件</b> Ω 本身——每次试验必发生；<b>不可能事件</b> ∅——永远不发生。概率论只讨论<b>随机事件</b>（Ω 的真子集且非空），但把 Ω 与 ∅ 也纳入事件体系，运算才封闭。</div>
+<div class="ex"><span class="lb">例2</span>掷一枚骰子，Ω = {1,…,6}。用集合语言写出：A=「掷出偶数」；B=「掷出的点数不小于 4」；C=「掷出的点数为 2 的倍数且大于 3」。<details class="sol"><summary>解</summary>
+A = {2, 4, 6}；B = {4, 5, 6}；C = {4, 6}。<br>
+<b>易错点</b>：把事件写成「掷出偶数」这种话，考试要写成<b>集合</b>。再注意 C ⊂ A 且 C ⊂ B——包含关系（1.3 节）马上要登场。</details></div>
+</section>
+
+<section id="c1s3">
+<h3>1.3　事件之间的关系与运算</h3>
+<div class="def"><span class="lb">定义</span><b>包含 A ⊂ B</b>：A 发生必导致 B 发生（A 的每个样本点都在 B 里）。<b>相等 A = B</b>：A⊂B 且 B⊂A。例：掷骰子中「掷出 6」⊂「掷出偶数」。</div>
+<div class="def"><span class="lb">定义</span><b>和事件（并）A ∪ B</b>：A、B 中<b>至少一个</b>发生。<b>积事件（交）A ∩ B</b>（常写作 AB）：A、B <b>同时</b>发生。</div>
+<div class="def"><span class="lb">定义</span><b>差事件 A − B</b>：A 发生而 B 不发生。<b>对立事件 Ā</b>：Ω 中不属于 A 的部分，「A 不发生」。</div>
+<div class="def"><span class="lb">定义</span><b>互斥（互不相容）A ∩ B = ∅</b>：A、B <b>不可能同时发生</b>。<b>相互对立</b>：A ∩ B = ∅ 且 A ∪ B = Ω——互斥 + 并满全集，两个条件缺一不可。</div>
+<div class="thm"><span class="lb">原理</span><b>互斥 ≠ 对立</b>：掷骰子中 A=「掷出 1」、B=「掷出 2」互斥（不可能同时），但 A∪B = {1,2} ≠ Ω，<b>不是</b>对立——掷出 3 时两事件都不发生。「对立」是比「互斥」更强的概念：互斥只说「不同时发生」，对立还要求「必有一个发生」。</div>
+<div class="fig">
+<svg viewBox="0 0 420 300" role="img" aria-label="事件关系韦恩图">
+  <rect x="60" y="20" width="300" height="240" rx="10" fill="#fff" stroke="#6a7480" stroke-width="1.6"/>
+  <text class="sub2" x="318" y="36">Ω</text>
+  <circle cx="160" cy="105" r="62" fill="rgba(46,134,193,.15)" stroke="#2e86c1" stroke-width="2"/>
+  <text class="lbl" x="96" y="58">A</text>
+  <circle cx="240" cy="150" r="62" fill="rgba(46,158,91,.15)" stroke="#2e9e5b" stroke-width="2"/>
+  <text class="lbl" x="306" y="212" fill="#2e9e5b">B</text>
+  <text class="sub2" x="184" y="130">A∩B（积）</text>
+  <text class="sub2" x="106" y="120">A−B</text>
+  <text class="sub2" x="266" y="170">B−A</text>
+  <text class="sub2" x="330" y="80">Ā ∩ B̄ 之外为 A∪B</text>
+  <line class="ax" x1="40" y1="288" x2="400" y2="288" stroke-dasharray="0"/>
+  <text class="sub2" x="70" y="284">互斥：两圆不交 A∩B=∅；对立：两圆不交且拼满 Ω（A∪B=Ω）</text>
+</svg>
+<p class="cap"><b>图 1-1</b>　事件关系韦恩图：大矩形 = 样本空间 Ω；每个事件是其中一块区域。「至少一个发生」= 两圆覆盖的并集。</p>
+</div>
+<div class="ex"><span class="lb">例3</span>掷一枚骰子，A = {1, 2}，B = {2, 3, 4}。求 A∪B、A∩B（AB）、A−B、Ā∩B，并判断 A 与 B 是否互斥、是否对立。<details class="sol"><summary>解</summary>
+A∪B = {1, 2, 3, 4}；A∩B = {2}；A−B = {1}；Ā = {3, 4, 5, 6}，Ā∩B = {3, 4}。<br>
+A∩B = {2} ≠ ∅ → <b>不互斥</b>（掷出 2 时 A、B 同时发生），更谈不上对立。<br>
+<b>技巧</b>：求 Ā∩B 等价于求「B 中不属于 A 的部分」= B−A = {3, 4}——用韦恩图圈区域比先求补集再求交快得多。</details></div>
+</section>
+
+<section id="c1s4">
+<h3>1.4　德摩根律与完备事件组</h3>
+<div class="def"><span class="lb">定义</span><b>德摩根律（De Morgan's Laws）</b>：两个基本恒等式（可推广到任意多个事件）：
+<div class="f">overline{A ∪ B} = Ā ∩ B̄　（「至少一个发生」的否定 = 「都不发生」）<br>
+overline{A ∩ B} = Ā ∪ B̄　（「同时发生」的否定 = 「至少一个不发生」）</div>
+读法口诀：<b>「至少一个」对偶「全不」</b>——求「至少发生一个」的概率时，先求「全都不发生」再 1 减（第2章会用到）。</div>
+<div class="thm"><span class="lb">原理</span><b>为什么要背德摩根律</b>：直接数「至少一个」的情况往往要枚举很多种（两个、三个、全部发生……），而「全都不发生」常常只有一种情形。把问题<b>取补</b>后从简单的一侧下手，是概率计算里出现频率最高的技巧，务必形成条件反射。</div>
+<div class="def"><span class="lb">定义</span><b>完备事件组（样本分割）</b>：事件 B₁, B₂, …, Bₙ 两两互斥（Bᵢ ∩ Bⱼ = ∅, i≠j）且 B₁∪B₂∪…∪Bₙ = Ω。它把样本空间「切成互不重叠的几块」，每一块就是一个「情形」。第3章<b>全概率公式</b>的地基就是它：任何事件 A 都等于 A∩B₁, A∩B₂, … 的并。</div>
+<div class="ex"><span class="lb">例4</span>袋中有 3 个红球、2 个白球，从中任取 2 个。设 A=「至少取到 1 个红球」。用德摩根律把 A 表示成「全不」的补；并数出 |A| 与 |A∩(取到的都是白球)| 验证 A∩(A的补)=∅。<details class="sol"><summary>解</summary>
+「至少 1 个红」的补 = 「全都不是红」= 「2 个都是白」，故 A = Ω − {两白}（用集合语言：A = overline{{两白}}）。<br>
+直接数：总取法 C(5,2) = 10 种；「两白」只有 C(2,2) = 1 种 → A 含 9 种结果。<br>
+<b>体会</b>：若问「恰好 2 个红」要分「一红一白 + 两红」两种数；用补集只数「两白」一种——这正是德摩根律的价值。后面求概率时（第2章），P(A) = 1 − 1/10 = 0.9。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 随机试验三要素：可重复、结果可预知、单次结果不确定；样本空间 Ω = 全部样本点之集。<br>
+② 事件 = Ω 的子集，大写字母；Ω=必然事件，∅=不可能事件，单点=基本事件。<br>
+③ 五类运算：并（至少一个）、交（同时）、差（A 而 B 不）、补（A 不）、包含。<br>
+④ <b>互斥 ≠ 对立</b>：互斥只要求 A∩B=∅，对立还要求 A∪B=Ω。<br>
+⑤ 德摩根律：「至少一个」→ 取补变「全不」，是全书最高频的简化技巧；完备事件组（两两互斥且并满 Ω）是全概率公式的底座。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>「重复抛硬币直到首次出现正面，记录抛的次数」的样本空间是？A. {1,2}　B. {1,2,3,…}　C. {正面,反面}　D. 自然数全体</li>
+<li>掷骰子，A=「点数≤3」，B=「点数为偶数」。A∩B = ？</li>
+<li>事件 A、B 互斥，则必有？A. A∪B=Ω　B. AB=∅　C. A=Ā　D. P 意义下 A 必发生</li>
+<li>德摩根律：overline{A∩B} = ？</li>
+<li>下列哪组事件构成完备事件组（掷一枚骰子）？A. {1,2} 与 {3,4}　B. {1,2,3} 与 {4,5,6}　C. {1,3,5} 与 {2,4,5}　D. {1,2} 与 {2,3}</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① <b>B</b>：第一次就正面记 1，理论上可以无限次不出现正面，可数无穷。② A∩B = {2}：≤3 的偶数只有 2。③ <b>B</b>：互斥的定义就是 AB=∅；A 选项是对立才有的。④ Ā ∪ B̄：「同时发生」的否定 = 「至少一个不发生」。⑤ <b>B</b>：{1,2,3} 与 {4,5,6} 两两不交且并满 Ω；A 并不满，C、D 相交（{5}、{2}）。</details></div>
+
+<h2 class="chapter" id="ch2">第二章　计数与概率模型<small>从「占几成」到「数个数」：给概率一个算得出来的地基</small></h2>
+<p>概率是一个数，但这个数从哪来、怎么算？本章先给概率下三个「直觉定义」（频率、古典、几何），再用<b>公理化定义</b>把概率的性质一次性立好（此后全书默认这些性质都成立），最后给古典概型装上<b>计数工具</b>——排列组合。学完本章，你手里就有了概率论的第一套完整工具箱。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1章（事件与运算）+ 分数与乘除运算。<b>为什么排第二</b>：概率是全书核心概念，第3章条件概率、第4章分布、第10章检验，全部建立在 2.2 节的性质之上。<b>支撑后续</b>：容斥公式与对立事件 → 第3章全概率/贝叶斯、第10章 p 值；古典概型 → 第4章二项分布的出发点；计数 → 第8章抽样中「组合」再次登场。</div>
+<div class="tip"><span class="lb">大白话</span><b>概率 = 占几成。</b>找「几成」有三条路：① <b>频率</b>——真扔一万次，出现次数除以总次数（最朴素，但得动手做）；② <b>古典</b>——把情况全部列出来，占优的情况数除以总数（前提是每种情况<b>机会均等</b>）；③ <b>几何</b>——情况是连续的一片（时间、长度、面积），就用「占优区域的大小」除以「总区域的大小」。公理化定义是概率的「宪法」：只有三条（非负、归一、可加），但你熟悉的 P(A)+P(B)−P(AB)、1−P(A) 这些性质全是从宪法里<b>推</b>出来的。计数口诀：<b>分步乘、分类加</b>。</div>
+
+<section id="c2s1">
+<h3>2.1　概率的三种定义</h3>
+<div class="def"><span class="lb">定义</span><b>频率</b>：把试验重复 n 次，事件 A 出现 n<sub>A</sub> 次，则 f<sub>n</sub>(A) = n<sub>A</sub>/n 称为 A 的<b>频率</b>。经验规律（伯努利大数律的先声，第7章证明）：n 增大时频率在某个常数附近<b>摆动</b>且越来越稳定。<b>频率定义</b>：把这个稳定值定义为概率 P(A)。注意区分：频率是<b>随机量</b>（每次做都不同），概率是<b>理论常数</b>。</div>
+<div class="def"><span class="lb">定义</span><b>古典概型（古典概率）</b>：试验满足 ① <b>有限性</b>——样本空间只有有限个样本点；② <b>等可能性</b>——每个样本点出现的机会均等。此时若事件 A 含 m 个样本点，总数为 n，则
+<div class="f">P(A) = <span class="frac"><span>m（有利结果数）</span><span>n（总结果数）</span></span></div></div>
+<div class="def"><span class="lb">定义</span><b>几何概型</b>：样本空间 Ω 是某区域（线段、平面、立体），每个点「被取到」的机会均等；事件 A 是其中一块子区域 d，则
+<div class="f">P(A) = <span class="frac"><span>measure(d)（长度 / 面积 / 体积）</span><span>measure(D)（整个区域的同种度量）</span></span>　——「占多大」就是「概率多大」</div></div>
+<div class="ex"><span class="lb">例1（古典）</span>掷一枚骰子：P(偶数) = ？P(点数 ≤ 2) = ？再从 10 张奖券（2 张中奖）中任取 1 张，中奖概率 = ？<details class="sol"><summary>解</summary>
+P(偶数) = 3/6 = 1/2；P(≤2) = 2/6 = 1/3；P(中奖) = 2/10 = 1/5。<br>
+<b>易错点</b>：「点数 ≤ 2」不要数成 4 个（把「不 ≤2」的也数进去）；古典概型第一步永远是先确认总数 n 和有利数 m 各是多少，写成分式再化简。</details></div>
+<div class="ex"><span class="lb">例2（几何·约会问题）</span>甲、乙约定在某地 12 点整前后一小时内相会，先到的等 20 分钟即走。设两人到达时间各自在 [0, 60] 分钟上独立均匀分布，求两人能会面的概率。<details class="sol"><summary>解</summary>
+<b>第一步</b>：设 (x, y) = 甲、乙到达的分钟数，样本空间是边长 60 的正方形，面积 3600。<br>
+<b>第二步</b>：会面的条件 = 到达时刻相差不超过 20，即 |x − y| ≤ 20，对应正方形中被两条对角带围住的<b>中间斜带</b>。<br>
+<b>第三步</b>：直接算斜带面积麻烦，算补集容易——「见不到面」= x − y > 20 或 y − x > 20，是两个全等的直角三角形，每个面积 ½×40×40 = 800，共 1600。<br>
+<b>第四步</b>：P(会面) = 1 − 1600/3600 = 1 − 2/9 = <b>7/9 ≈ 0.778</b>。<br>
+<b>体会</b>：几何概型 = 古典概型的连续版，「数个数」升级为「量面积」。</details></div>
+<div class="fig">
+<svg viewBox="0 0 360 300" role="img" aria-label="约会问题几何概型图">
+  <rect x="40" y="40" width="260" height="260" fill="#fff" stroke="#6a7480" stroke-width="1.6"/>
+  <line class="ax" x1="40" y1="300" x2="310" y2="300"/>
+  <line class="ax" x1="40" y1="300" x2="40" y2="28"/>
+  <polygon points="40,166.7 166.7,40 300,40 300,126.7 126.7,300 40,300" fill="rgba(46,134,193,.18)" stroke="#2e86c1" stroke-width="1.8"/>
+  <line x1="40" y1="166.7" x2="213.3" y2="40" stroke="#2e86c1" stroke-width="2.2"/>
+  <line x1="126.7" y1="300" x2="300" y2="126.7" stroke="#2e86c1" stroke-width="2.2"/>
+  <text class="sub2" x="24" y="30">乙 y</text>
+  <text class="sub2" x="300" y="316">甲 x</text>
+  <text class="sub2" x="150" y="180" fill="#2e86c1" style="font-weight:700">|x−y|≤20 会面带</text>
+  <text class="sub2" x="230" y="70">不见面</text>
+  <text class="sub2" x="60" y="270">不见面</text>
+</svg>
+<p class="cap"><b>图 2-1</b>　约会问题：会面区域 = 中间斜带；两个角落三角形是「等不到人」。算面积比数个数快——这就是几何概型。</p>
+</div>
+<div class="tip"><span class="lb">「等可能」不能乱用</span>抛两枚骰子看「点数和」：和的取值有 11 种（2 到 12），但<b>不是等可能</b>——和=7 有 6 种摆法，和=2 只有 1 种。若直接答 P(和=7) = 1/11 就错了，正确答案是 6/36 = 1/6。判据：把样本点选到<b>最细粒度</b>（这里是有序对 (i, j)，共 36 个且等可能）再数，就不会踩坑。</div>
+</section>
+
+<section id="c2s2">
+<h3>2.2　概率的公理化定义与性质</h3>
+<div class="def"><span class="lb">定义</span><b>概率（柯尔莫哥洛夫公理化）</b>：设 Ω 上的一切事件构成事件域，P 是从事件到 [0,1] 的映射，若满足三条公理：① <b>非负性</b> P(A) ≥ 0；② <b>归一性</b> P(Ω) = 1；③ <b>可列可加性</b>：A₁, A₂, … 两两互斥时 P(∪Aᵢ) = ΣP(Aᵢ)（特别地，有限条：A、B 互斥时 P(A∪B) = P(A)+P(B)），则称 P 为概率。</div>
+<div class="thm"><span class="lb">原理</span><b>由公理推出的常用性质</b>（考试默写级）：
+<div class="f">性质1　P(∅) = 0；　P(Ā) = 1 − P(A)<br>
+性质2　A ⊂ B ⇒ P(A) ≤ P(B)；　P(A − B) = P(A) − P(AB)（A⊂B 时 = P(A) − P(B)）<br>
+性质3（容斥）　P(A ∪ B) = P(A) + P(B) − P(AB)<br>
+推广　P(A∪B∪C) = P(A)+P(B)+P(C) − P(AB)−P(AC)−P(BC) + P(ABC)<br>
+推论　0 ≤ P(A) ≤ 1</div></div>
+<div class="tip"><span class="lb">解题套路</span>给概率数字求另一概率时，万能三步：① 画韦恩图 → ② 把已知数字标在图上 → ③ 看目标区域能用哪个性质「围」出来。多数题目考的不是背公式，而是「认得出目标区域 = 哪几个已知区域的加减」。</div>
+<div class="ex"><span class="lb">例3</span>已知 P(A) = 0.5，P(B) = 0.4，P(AB) = 0.3。求 P(A∪B)、P(A−B)、P(Ā∪B)、P(Ā∩B̄)。<details class="sol"><summary>解</summary>
+画韦恩图：A∩B 区域 = 0.3；只在 A 的部分 = 0.5 − 0.3 = 0.2；只在 B 的部分 = 0.4 − 0.3 = 0.1；外部 = 1 − (0.2+0.3+0.1) = 0.4。<br>
+P(A∪B) = 0.5 + 0.4 − 0.3 = <b>0.6</b>（性质3）；<br>
+P(A−B) = P(A) − P(AB) = 0.5 − 0.3 = <b>0.2</b>（性质2）；<br>
+P(Ā∪B) = 1 − P(A∩B̄) = 1 − P(只在A) = 1 − 0.2 = <b>0.8</b>（取补最省力）；<br>
+P(Ā∩B̄) = 1 − P(A∪B) = 1 − 0.6 = <b>0.4</b>（德摩根 + 性质1）。<br>
+<b>体会</b>：四问用四个不同角度，但都在同一张图上「数格子」。</details></div>
+</section>
+
+<section id="c2s3">
+<h3>2.3　排列与组合</h3>
+<div class="def"><span class="lb">定义</span><b>计数两条原理</b>：① <b>加法原理</b>——事情分<b>类</b>完成（若干条互斥路线），方法数<b>相加</b>：N = N₁ + N₂ + …；② <b>乘法原理</b>——事情<b>分步</b>完成（连续几个阶段），方法数<b>相乘</b>：N = N₁ × N₂ × …。口诀：<b>分类加、分步乘</b>。</div>
+<div class="def"><span class="lb">定义</span><b>排列数（有序）</b>：从 n 个不同元素中取 m 个<b>排成一列</b>的方法数
+<div class="f">A(n, m) = n(n−1)…(n−m+1) = <span class="frac"><span>n!</span><span>(n−m)!</span></span>　　（n! = n×(n−1)×…×1，规定 0! = 1）</div>
+<b>组合数（无序）</b>：取 m 个<b>只分堆、不排序</b>的方法数
+<div class="f">C(n, m) = <span class="frac"><span>A(n,m)</span><span>m!</span></span> = <span class="frac"><span>n!</span><span>m!(n−m)!</span></span></div></div>
+<div class="thm"><span class="lb">原理</span><b>组合的两个常用恒等式</b>：① C(n, m) = C(n, n−m)（选 m 个留下 = 留下 n−m 个）；② <b>帕斯卡公式</b> C(n, m) = C(n−1, m−1) + C(n−1, m)（「指定元素 a 被选中 / 没被选中」二分类——这个思想在二项分布与动态规划里反复出现）。</div>
+<div class="tip"><span class="lb">有序无序判据</span><b>排序 → 用 A；分堆 → 用 C</b>。三问自检：① 交换位置算不算新情况？算 → A，不算 → C；② 同类物品混在一起（如 3 红 2 白球）→ 先算组合再考虑同色不可区分；③ 「从 n 人里选 m 人站成一排」= 分两步：选 C(n,m) × 排 m! = A(n,m)——两种算法必须相等，可用来验算。</div>
+<div class="ex"><span class="lb">例4</span>① 4 个人站成一排，有多少种站法？② 从 5 人中选 3 人组成小组，有多少种选法？③ 从 6 人中选 3 人分别担任组长、副组长、秘书，有多少种选法？<details class="sol"><summary>解</summary>
+① A(4,4) = 4! = <b>24</b>（排序）。<br>
+② C(5,3) = C(5,2) = 5×4/2 = <b>10</b>（分堆，小组无角色）。<br>
+③ A(6,3) = 6×5×4 = <b>120</b>（三个角色不同 → 有序）。<br>
+<b>对照</b>：②③人数相同，差就在「有没有角色」——这是排列组合题的第一道分水岭。</details></div>
+</section>
+
+<section id="c2s4">
+<h3>2.4　古典概型计算技法</h3>
+<div class="def"><span class="lb">定义</span><b>四类标准技法</b>：
+<div class="f">技法一　直接数：P = 有利数 / 总数（样本空间小、条件简单时用）<br>
+技法二　取补（德摩根）：P(A) = 1 − P(Ā)，A 含「至少一个」时几乎必用<br>
+技法三　树形图：多阶段试验逐层画分支，概率相乘、路径相加（不放回时下一层分母减 1）<br>
+技法四　分类计数：把复杂条件拆成互斥情形分别数，再加和</div></div>
+<div class="ex"><span class="lb">例5（取补）</span>10 张奖券中 2 张一等奖、8 张末等奖，一次任取 3 张，求「至少抽到 1 张一等奖」的概率。<details class="sol"><summary>解</summary>
+<b>第一步</b>：直接数要分「恰好 1 张头奖」和「恰好 2 张头奖」两类：C(2,1)C(8,2) + C(2,2)C(8,1) = 56 + 8 = 64。<br>
+<b>第二步（更快）</b>：取补——「一张头奖都没有」= 3 张全从 8 张末等奖里取：C(8,3) = 56。<br>
+<b>第三步</b>：P = 1 − C(8,3)/C(10,3) = 1 − 56/120 = 1 − 7/15 = <b>8/15 ≈ 0.533</b>。<br>
+<b>体会</b>：两种算法结果一致（64/120 = 8/15），但取补法少算一类——见到「至少一个」先条件反射想取补。</details></div>
+<div class="ex"><span class="lb">例6（树形图·不放回）</span>袋中有 3 红 2 白球，不放回地连续取 2 次，求两次都取到红球的概率。<details class="sol"><summary>解</summary>
+树形图：第一次取红（3/5）→ 第二次袋中 2 红 2 白，取红（2/4）→ 路径概率 3/5 × 2/4 = <b>3/10</b>。<br>
+<b>对照</b>：若<b>有放回</b>，第二次仍是 3/5，概率 = 3/5 × 3/5 = 9/25 = 0.36 > 0.3——放回让红球「不稀缺」，连中概率反而更高。<br>
+<b>易错点</b>：不放回题里每一层的分母、分子都会变；「第一次红、第二次白」与「两次都红」是树形图里互斥的路径，概率相加才合并。</details></div>
+<div class="tip"><span class="lb">抽球问题总开关</span>见到抽球/抽签先问三件事：<b>① 放不放回</b>（决定分母变不变）；<b>② 区分不区分个体</b>（同色球不可区分 → 用组合数；不同球 → 样本空间是「有序对」）；<b>③ 条件里有没有「至少/至多」</b>（有 → 优先取补）。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 频率是随机量、概率是常数；频率稳定值是概率的<b>经验来源</b>，古典/几何是<b>计算方法</b>。<br>
+② 古典概型两大前提：有限 + 等可能；样本点要选到最细粒度（两骰子看「有序对」而非「和」）。<br>
+③ 几何概型：P = 有利区域度量 / 总区域度量；「约会问题」是标准题。<br>
+④ 公理三条（非负、归一、可加）→ 推出取补、容斥、单调等全部性质；解题先画韦恩图。<br>
+⑤ 计数：分类加、分步乘；有序用 A、无序用 C；C(n,m)=C(n,n−m)。<br>
+⑥ 「至少一个」→ 取补；多阶段 → 树形图；不放回 → 逐层分母减一。<br>
+⑦ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>P(A)=0.6，P(B)=0.5，P(AB)=0.3，则 P(A∪B) = ？P(Ā∩B̄) = ？</li>
+<li>抛两枚骰子，点数和为 7 的概率 = ？（选项：1/11、1/6、7/36、1/9）</li>
+<li>C(10,3) = ？A(5,2) = ？</li>
+<li>5 人站一排，甲乙必须相邻，共多少种站法？</li>
+<li>「至少取到 1 张中奖券」这类题为什么优先用取补法？</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① P(A∪B) = 0.6+0.5−0.3 = <b>0.8</b>；P(Ā∩B̄) = 1 − 0.8 = <b>0.2</b>。② <b>1/6</b>：样本点取 36 个有序对，和=7 有 (1,6)…(6,1) 共 6 种；1/11 是「和等可能」的错觉。③ C(10,3) = 10×9×8/6 = <b>120</b>；A(5,2) = 5×4 = <b>20</b>。④ 把甲乙捆成一个整体：整体×丙丁戊共 4 个单元排 4! 种，甲乙内部再 2! 种 → 4!×2 = <b>48</b>（捆绑法是「相邻」类题目的标准姿势）。⑤ 因为「至少 1 张」=「恰好 1 张 + 恰好 2 张 + …」要分多类数，而补集「一张都不中」只有一类——<b>把多数分支变成单一分支</b>，正是德摩根律的价值。</details></div>
+
+<h2 class="chapter" id="ch3">第三章　条件概率与事件的独立性<small>全书枢纽：新信息一到，概率怎么变</small></h2>
+<p>「已知 B 已经发生，A 发生的可能性有多大？」——这是条件概率要回答的问题，也是整个概率论从「静态」走向「动态」的转折点。本章四件套：<b>条件概率</b>（信息更新）、<b>乘法公式</b>（拆联合概率）、<b>全概率公式</b>（由因推果）、<b>贝叶斯公式</b>（由果推因），外加一个贯穿全书的概念——<b>独立性</b>。后面每次写「设 X、Y 独立」，用的都是本章的判据。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1–2章（事件运算 + 概率性质）。<b>为什么是枢纽</b>：条件概率是「用信息更新概率」的引擎；贝叶斯公式是机器学习、医学诊断、垃圾邮件过滤的核心算法；独立性判据被第4章（独立重复试验）、第7章（独立同分布）、第11章（回归的前提）反复引用。<b>支撑后续</b>：乘法公式 → 多阶段概率与 X+Y 的分布（第5章）；全概率 → 第10章检验中「总错误率」的拆分；独立性 → 二项分布、中心极限定理的假设。</div>
+<div class="tip"><span class="lb">大白话</span>条件概率 = <b>把世界缩小到「B 已发生」那一小块，再看 A 占几成</b>——分子分母都变，最直观的理解是「分母换了」：P(A|B) = P(AB)/P(B)。Monty Hall 换门问题里，主持人开门这个「新信息」让概率重新分配，不换门赢的概率还是 1/3，换门赢的概率是 2/3。全概率公式 = 「<b>沿着每条来路算到终点，再加起来</b>」（先问我从哪来，再问到了终点）；贝叶斯公式 = 「<b>看到终点，反推我可能从哪来</b>」（由结果猜原因）。独立 = 「知道 A 发生与否，对 B 的概率<b>一点影响都没有</b>」：P(B|A) = P(B)。</div>
+
+<section id="c3s1">
+<h3>3.1　条件概率</h3>
+<div class="def"><span class="lb">定义</span><b>条件概率</b>：设 P(B) > 0，事件 B 已发生条件下 A 发生的概率，记 P(A | B)：
+<div class="f">P(A | B) = <span class="frac"><span>P(AB)</span><span>P(B)</span></span></div>
+直觉：把样本空间从 Ω「缩小」到 B，A∩B 在其中占 P(AB)/P(B)。</div>
+<div class="thm"><span class="lb">原理</span>条件概率也满足第2章全部性质（把 B 当成新的 Ω）：P(A | Ω) = P(A)；P(Ā | B) = 1 − P(A|B)；P(A∪C | B) = P(A|B) + P(C|B) − P(AC|B)。且由定义立得 <b>P(AB) = P(A)P(B|A) = P(B)P(A|B)</b>——这就是乘法公式，也是贝叶斯公式的出发点。</div>
+<div class="ex"><span class="lb">例1</span>一副 52 张扑克，不放回抽 2 张。已知第一张是红心，求第二张也是红心的概率；再求「两张都是红心」的概率。<details class="sol"><summary>解</summary>
+已知第一张红心（51 张里剩 12 张红心）：P(第二张红心 | 第一张红心) = 12/51 = <b>4/17</b>。<br>
+P(两张都红心) = P(第一张红心) × P(第二张红心 | 第一张红心) = 13/52 × 12/51 = <b>1/17</b>。<br>
+<b>体会</b>：「已知」二字改变的不是分子，是<b>分母</b>（52 变成 51）——这就是条件概率最本质的操作。</details></div>
+<div class="ex"><span class="lb">例2（Monty Hall 问题）</span>三扇门后 1 车 2 羊。你先选一扇门（记为 A 门），主持人（知道车在哪）打开另一扇有羊的门（B 门）。此时你该不该换到 C 门？<details class="sol"><summary>解</summary>
+设 H = 「车在 A 门」（初始 P = 1/3）。主持人开门 B 这个<b>新信息</b>下：
+P(H | 开了B) = P(H) / [P(H) + P(车在C)·P(开B|车在C)]。车在 C 时主持人<b>必然</b>开 B（只能开 B），车在 A 时主持人随机开 B 或 C（P = 1/2）——但更简单的数法：
+把「车在哪」的三种等可能情形列出来：车在 A（1/3）→ 主持人可开 B 或 C；车在 B（1/3）→ 主持人只能开 C；车在 C（1/3）→ 主持人只能开 B。<br>
+在「主持人开了 B」的条件下，只剩情形一与情形三，且初始权重 1/3 : 1/3 → P(车在A | 开B) = 1/2？<b>不对</b>——情形一里主持人有 50% 概率开 C，所以「开 B」这件事在情形一里只发生一半权重：1/3 × 1/2 = 1/6 vs 情形三 1/3 × 1 = 1/3 → P(车在A | 开B) = (1/6)/(1/6+1/3) = <b>1/3</b>，P(车在C | 开B) = <b>2/3</b>。<br>
+<b>结论：应该换门</b>，赢面从 1/3 升到 2/3。直觉解释：你最初选中车的概率只有 1/3，另外 2/3 的概率「车在另一扇门里」，主持人只是替你把那 2/3 里的羊挑掉了一扇——换门等于一次拿走 2/3。<br>
+这是全书第一道「直觉翻车题」：多数人答「开门后两扇门各 1/2」，错在<b>忽略了主持人行为的信息量</b>（他永远不开有羊的门，开门本身在传递信息）。</details></div>
+</section>
+
+<section id="c3s2">
+<h3>3.2　乘法公式与全概率公式</h3>
+<div class="def"><span class="lb">定义</span><b>乘法公式</b>：P(AB) = P(A)P(B|A) = P(B)P(A|B)；推广到 n 个事件：
+<div class="f">P(A₁A₂…Aₙ) = P(A₁)·P(A₂|A₁)·P(A₃|A₁A₂)·…·P(Aₙ|A₁…Aₙ₋₁)</div>
+用法：多阶段试验「顺次相乘」，每个因子是「在之前都发生的前提下，这一步发生的概率」。</div>
+<div class="def"><span class="lb">定义</span><b>全概率公式</b>：设 B₁, B₂, …, Bₙ 是完备事件组（第1章 1.4 节：两两互斥、并满 Ω），则对任意事件 A：
+<div class="f">P(A) = Σᵢ P(Bᵢ) · P(A | Bᵢ)　——「每条来路 × 到终点的概率，全部相加」</div>
+读法：A = (A∩B₁) ∪ (A∩B₂) ∪ … （A 被 Bᵢ 切成互斥的片），每片概率 P(A∩Bᵢ) = P(Bᵢ)P(A|Bᵢ)，互斥片相加。</div>
+<div class="fig">
+<svg viewBox="0 0 460 250" role="img" aria-label="全概率公式树形图">
+  <line class="ax" x1="50" y1="120" x2="110" y2="60"/>
+  <line class="ax" x1="50" y1="120" x2="110" y2="120"/>
+  <line class="ax" x1="50" y1="120" x2="110" y2="185"/>
+  <line class="ax" x1="110" y1="60" x2="330" y2="110"/>
+  <line class="ax" x1="110" y1="60" x2="330" y2="160"/>
+  <line class="ax" x1="110" y1="120" x2="330" y2="110"/>
+  <line class="ax" x1="110" y1="120" x2="330" y2="160"/>
+  <line class="ax" x1="110" y1="185" x2="330" y2="110"/>
+  <line class="ax" x1="110" y1="185" x2="330" y2="160"/>
+  <circle cx="50" cy="120" r="4" fill="#1a5276"/>
+  <circle cx="110" cy="60" r="4" fill="#1a5276"/><circle cx="110" cy="120" r="4" fill="#1a5276"/><circle cx="110" cy="185" r="4" fill="#1a5276"/>
+  <circle cx="330" cy="110" r="5" fill="#2e9e5b"/><circle cx="330" cy="160" r="5" fill="#c0392b"/>
+  <text class="sub2" x="18" y="124">起点</text>
+  <text class="sub2" x="118" y="50">B₁ (P=p₁)</text>
+  <text class="sub2" x="118" y="112">B₂ (P=p₂)</text>
+  <text class="sub2" x="118" y="200">B₃ (P=p₃)</text>
+  <text class="lbl" x="344" y="114" fill="#2e9e5b">A 发生</text>
+  <text class="lbl" x="344" y="164" fill="#c0392b">A 不发生</text>
+  <text class="sub2" x="150" y="70">×P(A|B₁)</text>
+  <text class="sub2" x="150" y="135">×P(A|B₂)</text>
+  <text class="sub2" x="150" y="190">×P(A|B₃)</text>
+  <text class="sub2" x="150" y="230">绿色路径相加 = P(A)；红色路径相加 = P(Ā)</text>
+</svg>
+<p class="cap"><b>图 3-1</b>　全概率树形图：先按「来路」B₁/B₂/B₃ 分叉，每条路上再分「到终点 / 不到终点」。到达 A 的所有路径概率之和 = P(A)。</p>
+</div>
+<div class="ex"><span class="lb">例3（工厂次品率）</span>甲、乙、丙三厂产品占全部供应的 50%、30%、20%，次品率分别为 1%、2%、3%。任取一件产品，求它是次品的概率。<details class="sol"><summary>解</summary>
+设 B₁/B₂/B₃ = 「来自甲/乙/丙厂」，A = 「次品」。B₁B₂B₃ 是完备事件组。<br>
+P(A) = P(B₁)P(A|B₁) + P(B₂)P(A|B₂) + P(B₃)P(A|B₃)<br>
+= 0.5×0.01 + 0.3×0.02 + 0.2×0.03 = 0.005 + 0.006 + 0.006 = <b>0.017（1.7%）</b>。<br>
+<b>体会</b>：整体次品率 = 各厂次品率的<b>加权平均</b>（权重是产量占比）——「先问从哪来，再算到哪去」。</details></div>
+</section>
+
+<section id="c3s3">
+<h3>3.3　贝叶斯公式</h3>
+<div class="def"><span class="lb">定义</span><b>贝叶斯公式</b>：在例3的设定下（B₁…Bₙ 完备事件组，P(Bᵢ)>0），已知 A 发生，反推它来自第 i 条来路的概率：
+<div class="f">P(Bᵢ | A) = <span class="frac"><span>P(Bᵢ)·P(A|Bᵢ)</span><span>Σⱼ P(Bⱼ)·P(A|Bⱼ)</span></span></div>
+其中 P(Bᵢ) 称<b>先验概率</b>（事前知道），P(Bᵢ | A) 称<b>后验概率</b>（见 A 之后更新）。分母就是全概率公式——<b>贝叶斯 = 条件概率 + 全概率</b>的合体。</div>
+<div class="thm"><span class="lb">原理</span><b>基础概率陷阱（base rate fallacy）</b>：即便检验手段「很准」，若疾病本身<b>罕见</b>，阳性之后真正患病的概率也可能很低。健康人基数太大，假阳性数量会压过真阳性。这是医学诊断、风控、垃圾邮件过滤里最经典的直觉翻车点——别只看「准不准」，还要看「病有多普遍」。</div>
+<div class="ex"><span class="lb">例4（罕见病检测）</span>某罕见病患病率 0.1%。检测法灵敏度 99%（患病者检出阳性），特异度 99%（健康者检出阴性）。某人检测阳性，求他真正患病的概率。<details class="sol"><summary>解</summary>
+设 D = 患病，+ = 阳性。P(D) = 0.001，P(+|D) = 0.99，P(+|D̄) = 0.01。<br>
+<b>第一步</b>（全概率，分母）：P(+) = P(D)P(+|D) + P(D̄)P(+|D̄) = 0.001×0.99 + 0.999×0.01 = 0.00099 + 0.00999 = <b>0.01098</b>。<br>
+<b>第二步</b>（贝叶斯）：P(D | +) = 0.00099 / 0.01098 ≈ <b>0.0901 ≈ 9%</b>。<br>
+<b>震撼点</b>：「99% 准」的检验，阳性者真正患病的概率却只有 9%！原因：10 万人里只有 100 个病人（检出 99 个阳性），而 99 900 个健康人贡献了约 999 个假阳性——假阳性把真阳性淹没了。<br>
+<b>对策</b>：阳性者<b>复检</b>（再乘一次 0.99：P ≈ 99%），或先用粗筛降低「健康人基数」。临床「初筛 + 确诊」两段流程正是这个原理。</details></div>
+<div class="tip"><span class="lb">贝叶斯的一句话</span>「先验 × 证据强度 ÷ 总证据 = 后验」。每次拿到新证据，就把后验当作下一轮的先验，继续更新——这就是「用数据说话」的数学化，也是机器学习里贝叶斯分类器、朴素贝叶斯垃圾邮件过滤的全部原理。</div>
+</section>
+
+<section id="c3s4">
+<h3>3.4　事件的独立性</h3>
+<div class="def"><span class="lb">定义</span><b>两事件独立</b>：P(AB) = P(A)P(B)。等价刻画（满足其一即全部满足，Ā/B̄ 情形亦然）：
+<div class="f">P(A|B) = P(A) ⇔ P(B|A) = P(B) ⇔ P(AB) = P(A)P(B)<br>
+且：A 与 B 独立 ⇔ A 与 B̄、Ā 与 B、Ā 与 B̄ 均独立</div>
+一句话：知道 A 发生与否，对 B 的概率毫无影响。</div>
+<div class="thm"><span class="lb">原理</span><b>互斥与独立通常不能兼得</b>：若 A、B 互斥且都非零概率，则 P(AB) = 0，但 P(A)P(B) > 0，独立不成立。直觉：A 发生<b>必然阻止</b> B 发生——这怎么可能「毫无影响」？「互斥 = 强相关（负）」，「独立 = 零相关」，二者是两种完全不同的关系。唯一的例外是其中一个概率为 0。</div>
+<div class="def"><span class="lb">定义</span><b>n 事件相互独立（强独立）</b>：对<b>任意</b>子集都有 P(A_{i₁}…A_{iₖ}) = Π P(A_{iⱼ})。注意：两两独立 <b>≠</b> 相互独立——
+<div class="f">反例：抛一枚均匀硬币两次。A=「第一次正面」，B=「第二次正面」，C=「两次相同」。<br>
+P(A)=P(B)=P(C)=1/2；P(AB)=P(AC)=P(BC)=1/4（两两独立 ✓）；<br>
+但 P(ABC) = P(HH) = 1/4 ≠ 1/8 = P(A)P(B)P(C) ✗ → 不相互独立</div></div>
+<div class="tip"><span class="lb">怎么用独立性</span>实际题目里，「独立」通常来自<b>试验机制</b>：重复抛硬币（每次独立）、不同人是否中彩票（机制互不干扰）、设备各部件故障（各自的老化过程）。做题时先问：机制上 A 的发生会不会改变 B 的概率？会 → 用条件概率；不会 → 直接相乘。</div>
+<div class="ex"><span class="lb">例5</span>甲、乙两射手命中率分别为 0.8 与 0.7，独立射击同一目标。求：① 目标被击中的概率；② 恰好被一人击中的概率。<details class="sol"><summary>解</summary>
+设 A/B = 甲/乙命中，A、B 独立。<br>
+① P(命中) = 1 − P(都没中) = 1 − 0.2×0.3 = 1 − 0.06 = <b>0.94</b>（取补最快）。<br>
+② P(恰一人) = P(A B̄) + P(Ā B) = 0.8×0.3 + 0.2×0.7 = 0.24 + 0.14 = <b>0.38</b>。<br>
+<b>易错点</b>：「命中 = A∪B」要用容斥 0.8+0.7−0.56 = 0.94，别直接 0.8+0.7 = 1.5（超 1 了立刻知道错）。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① P(A|B) = P(AB)/P(B)：条件概率的本质是<b>换分母</b>（样本空间缩小到 B）；条件概率满足与 P 相同的性质。<br>
+② 乘法公式 P(AB) = P(A)P(B|A)：联合概率拆成「先发生的 × 条件概率」；n 事件顺次相乘。<br>
+③ 全概率公式 P(A) = ΣP(Bᵢ)P(A|Bᵢ)：完备事件组「每条来路 × 到终点再加和」；工厂次品率是标准题。<br>
+④ 贝叶斯公式：「由果推因」；先验 → 后验；警惕<b>基础概率陷阱</b>（罕见病阳性也可能只有 9% 真患病）。<br>
+⑤ 独立 ⇔ P(AB) = P(A)P(B) ⇔ P(A|B) = P(A)；互斥与独立（非零概率时）不能兼得；两两独立 ⇏ 相互独立。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>P(A) = 0.4，P(B|A) = 0.6，则 P(AB) = ？</li>
+<li>Monty Hall 问题中，主持人开门后换门赢的概率 = ？</li>
+<li>工厂例（甲50%/次1%、乙30%/次2%、丙20%/次3%）中，已知取到的是次品，它来自乙厂的概率 = ？</li>
+<li>A、B 互斥且 P(A) = P(B) = 0.5，则 A 与 B 独立吗？</li>
+<li>抛硬币两次，A=「至少一个正面」。用乘法公式或取补求 P(A)。</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① P(AB) = P(A)P(B|A) = 0.4×0.6 = <b>0.24</b>。② <b>2/3</b>（换门 = 一次拿走 2/3；不换仍是 1/3）。③ 贝叶斯：P(B₂|次) = 0.3×0.02 / 0.017 = 0.006/0.017 = <b>6/17 ≈ 0.353</b>。④ <b>不独立</b>：P(AB) = 0 ≠ 0.25 = P(A)P(B)；A 发生必然阻止 B——强负相关。⑤ 取补：P(A) = 1 − P(两反) = 1 − 1/4 = <b>3/4</b>；乘法公式：P(正反)+P(反正)+P(正正) = 1/4+1/4+1/4 = 3/4（两条路互斥相加，结果一致）。</details></div>
+
+<h2 class="chapter" id="ch4">第四章　一维随机变量及其分布<small>「算术钥匙」：事件变数字，从此能求平均、能算极限</small></h2>
+<p>事件没法相加、没法求平均——「正面」+「反面」没有意义。但把每个结果<b>编上一个号</b>（随机变量），概率论就获得了做算术的能力：期望、方差、极限定理全都建在「数」上。本章是全书的计算重镇：分布函数把离散与连续统一起来，六大分布（0-1、二项、泊松、均匀、正态、指数）是后面所有章节的主力工具——它们的期望方差（第6章）、正态极限（第7章）、最大似然（第9章）都要反复用到。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章（独立性）+ <b>极限与一元积分</b>（高数：定积分求面积、求导）。<b>为什么排第四</b>：随机变量是让概率论能做算术的钥匙；分布刻画「数落在哪」，第5、6、7章都建在它上面。<b>支撑后续</b>：二项 → 泊松极限 → 第7章；正态 → 中心极限定理 → 第8章；六大分布的期望方差 → 第6章；正态分布的似然 → 第9章 MLE 的标准例题。</div>
+<div class="tip"><span class="lb">大白话</span>随机变量 = 「给每个结果发一个号码」。分布 = 「号码爱落在哪」：离散的是一张<b>频数表</b>（每个号占几成），连续的是一条<b>密度曲线</b>（哪段更密集）。分布函数 F(x) = P(X ≤ x) 是「累计进度条」——问任意一个 x，它告诉你「已经走到 x 及以前」的占比。六大分布各有「使用场景」：<b>0-1</b> = 一次是/否；<b>二项</b> = 重复 n 次同种试验；<b>泊松</b> = 稀有小事件（单位时间里的到达数）；<b>均匀</b> = 区间内任何点机会均等；<b>正态</b> = 大量微小独立因素叠加（自然界最常见的钟形）；<b>指数</b> = 「等待下一次发生」的时间（无记忆：过去的等待不改变未来的等待）。</div>
+
+<section id="c4s1">
+<h3>4.1　分布函数</h3>
+<div class="def"><span class="lb">定义</span><b>分布函数（CDF）</b>：设 X 为一维随机变量，对任意实数 x，定义
+<div class="f">F(x) = P(X ≤ x)　——「累计到 x 为止的概率」</div>
+F 把整个分布压成一个普通函数，是离散与连续的统一语言。</div>
+<div class="thm"><span class="lb">原理</span><b>分布函数的四条性质</b>：① 单调不减（x₁ &lt; x₂ ⇒ F(x₁) ≤ F(x₂)）；② 0 ≤ F(x) ≤ 1，且 lim(x→−∞) F(x) = 0，lim(x→+∞) F(x) = 1；③ <b>右连续</b>（F(x₀⁺) = F(x₀)）；④ 区间概率公式：
+<div class="f">P(a &lt; X ≤ b) = F(b) − F(a)　（左开右闭，与「右连续」配套）</div>
+离散型 X 的 F 是<b>阶梯函数</b>（在取值点跳跃，跳跃高度 = 该点概率）；连续型 X 的 F 是<b>连续</b>的 S 形曲线（处处可导时，导数就是密度）。</div>
+<div class="fig">
+<svg viewBox="0 0 420 280" role="img" aria-label="分布函数：阶梯与S形">
+  <line class="ax" x1="40" y1="240" x2="390" y2="240"/>
+  <line class="ax" x1="40" y1="240" x2="40" y2="20"/>
+  <text class="sub2" x="374" y="256">x</text>
+  <text class="sub2" x="16" y="28">F(x)</text>
+  <line x1="60" y1="60" x2="380" y2="60" stroke="#9db9d4" stroke-dasharray="4 4" stroke-width="1.2"/>
+  <text class="sub2" x="352" y="54">1</text>
+  <path class="cur" d="M 50 240 L 50 204 L 110 204 L 110 156 L 170 156 L 170 108 L 230 108 L 230 84 L 380 84 L 380 60 L 390 60" stroke="#c0392b" stroke-width="2"/>
+  <text class="sub2" x="120" y="196" fill="#c0392b" style="font-weight:700">阶梯 = 离散型</text>
+  <path class="cur" d="M 50 236 C 130 232, 160 228, 200 150 C 240 72, 270 64, 380 60" stroke="#2e86c1" stroke-width="2.4"/>
+  <text class="sub2" x="240" y="120" fill="#2e86c1" style="font-weight:700">S 形 = 连续型</text>
+  <text class="sub2" x="60" y="262">左端趋 0，右端趋 1；右连续：跳跃发生在「≤」侧</text>
+</svg>
+<p class="cap"><b>图 4-1</b>　两类分布函数：阶梯的每级跳跃高度 = 该点概率；S 形曲线任意处的斜率 = 密度（曲线最陡处 = 最密集处）。</p>
+</div>
+<div class="ex"><span class="lb">例1</span>设 X 的分布函数 F(x) = 0 (x &lt; 0)；x/2 (0 ≤ x &lt; 2)；1 (x ≥ 2)。求 P(X &lt; 1)、P(X ≥ 1)、P(0 &lt; X ≤ 1.5)，并判断 X 的类型。<details class="sol"><summary>解</summary>
+F 在 [0,2] 上连续线性 → X 是<b>连续型</b>（均匀分布 U(0,2)，下面 4.5 节会见到）。<br>
+P(X &lt; 1) = F(1⁻) = 1/2（连续型「&lt;」与「≤」无差别）；<br>
+P(X ≥ 1) = 1 − F(1⁻) = 1 − 1/2 = <b>1/2</b>；<br>
+P(0 &lt; X ≤ 1.5) = F(1.5) − F(0) = 0.75 − 0 = <b>0.75</b>。<br>
+<b>易错点</b>：若 F 在 x=1 处有跳跃（离散点），则 P(X &lt; 1) = F(1⁻) ≠ F(1) —— 「左极限」与「函数值」差的就是那个跳跃高度（该点概率）。</details></div>
+</section>
+
+<section id="c4s2">
+<h3>4.2　离散型随机变量与分布律</h3>
+<div class="def"><span class="lb">定义</span><b>离散型随机变量</b>：X 只取<b>有限个或可列无穷个</b>值 x₁, x₂, …，且 P(X = xᵢ) = pᵢ &gt; 0（其余点概率为 0），则称 X 离散型。数列为 {pᵢ} 称为 X 的<b>分布律（概率质量函数 PMF）</b>，常用表格表示：
+<div class="f">性质：① pᵢ ≥ 0；② Σᵢ pᵢ = 1（所有概率之和恰为 1）<br>
+区间概率：P(a &lt; X ≤ b) = Σ_{a &lt; xᵢ ≤ b} pᵢ（只数落在区间内的点）</div></div>
+<div class="ex"><span class="lb">例2</span>抛一枚均匀硬币 3 次，X = 正面朝上的次数。写出 X 的分布律。<details class="sol"><summary>解</summary>
+X 可取 0,1,2,3。总结果 2³ = 8 种（等可能），数正面个数恰好为 k 的有 C(3,k) 种：
+<table>
+<tr><th>X</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>P</th><td>1/8</td><td>3/8</td><td>3/8</td><td>1/8</td></tr>
+</table>
+验证：1/8+3/8+3/8+1/8 = 1 ✓。这正是<b>二项分布 B(3, 1/2)</b>（4.3 节）——「重复 n 次、每次成功概率 p」的通用公式 C(n,k)pᵏ(1−p)ⁿ⁻ᵏ 的一个实例。</details></div>
+</section>
+
+<section id="c4s3">
+<h3>4.3　三大离散分布：0-1、二项、泊松</h3>
+<div class="def"><span class="lb">定义</span><b>0-1 分布（伯努利分布）</b>：X 只取 0 或 1，P(X=1) = p，P(X=0) = 1−p（记 1−p 为 q）。描述「一次是/否」试验：中奖与否、命中与否、检验合格与否。0-1 分布是全部离散分布的「原子」。</div>
+<div class="def"><span class="lb">定义</span><b>二项分布 B(n, p)</b>：n 次<b>独立重复</b>试验，每次成功概率 p，X = 成功次数，则
+<div class="f">P(X = k) = C(n, k) · pᵏ · (1−p)ⁿ⁻ᵏ,　k = 0, 1, …, n</div>
+记忆：C(n,k) 选「哪 k 次成功」× pᵏ「成功的那些」× (1−p)ⁿ⁻ᵏ「失败的那些」。常用：P(X ≥ 1) = 1 − (1−p)ⁿ（至少一次）。</div>
+<div class="def"><span class="lb">定义</span><b>泊松分布 P(λ)</b>（λ &gt; 0）：
+<div class="f">P(X = k) = λᵏ e⁻λ / k!,　k = 0, 1, 2, …</div>
+来源：<b>泊松极限定理</b>——n → ∞、p → 0、np → λ 时，B(n,p) → P(λ)。场景：单位时间/区域内的<b>稀有事件</b>个数（电话呼叫、产品缺陷数、路口事故数、页面到达）。</div>
+<div class="thm"><span class="lb">原理</span><b>三大离散分布的关系</b>：0-1 = B(1,p)（一次试验）→ 二项 B(n,p)（n 次同种试验叠加）→ 泊松 P(λ)（n 很大、p 很小的极限）。一张表看懂：
+<table class="t-txt">
+<tr><th>分布</th><th>参数</th><th>适用场景</th><th>概率公式</th></tr>
+<tr><td>0-1（伯努利）</td><td>p</td><td>一次是/否</td><td>P(X=1)=p，P(X=0)=q</td></tr>
+<tr><td>二项 B(n,p)</td><td>n, p</td><td>独立重复 n 次</td><td>C(n,k)pᵏ(1−p)ⁿ⁻ᵏ</td></tr>
+<tr><td>泊松 P(λ)</td><td>λ = np</td><td>n 大 p 小 / 稀有事件</td><td>λᵏe⁻λ/k!</td></tr>
+</table></div>
+<div class="fig">
+<svg viewBox="0 0 420 260" role="img" aria-label="二项分布B(10,0.5)条形图">
+  <line class="ax" x1="40" y1="220" x2="400" y2="220"/>
+  <line class="ax" x1="40" y1="220" x2="40" y2="20"/>
+  <text class="sub2" x="384" y="236">k（成功次数）</text>
+  <rect x="52"  y="216" width="24" height="4"   fill="#2e86c1"/>
+  <rect x="88"  y="212" width="24" height="8"   fill="#2e86c1"/>
+  <rect x="124" y="198" width="24" height="22"  fill="#2e86c1"/>
+  <rect x="160" y="162" width="24" height="58"  fill="#2e86c1"/>
+  <rect x="196" y="118" width="24" height="102" fill="#2e86c1"/>
+  <rect x="232" y="98"  width="24" height="122" fill="#2e86c1"/>
+  <rect x="268" y="118" width="24" height="102" fill="#2e86c1"/>
+  <rect x="304" y="162" width="24" height="58"  fill="#2e86c1"/>
+  <rect x="340" y="198" width="24" height="22"  fill="#2e86c1"/>
+  <rect x="376" y="212" width="24" height="8"   fill="#2e86c1"/>
+  <text class="sub2" x="52" y="240">0</text><text class="sub2" x="196" y="240">4</text>
+  <text class="sub2" x="232" y="240" style="font-weight:700">5</text>
+  <text class="sub2" x="376" y="240">9</text><text class="sub2" x="404" y="240">10</text>
+  <text class="sub2" x="120" y="40" style="font-weight:700">B(10, 0.5)：对称钟形，峰值在 np = 5</text>
+</svg>
+<p class="cap"><b>图 4-2</b>　二项分布 B(10, 0.5) 的分布律：条形高度 = P(X=k)。p = 1/2 时对称；p 偏离 1/2 时向右/左倾斜。n 增大后形状趋向正态（第7章中心极限定理）。</p>
+</div>
+<div class="ex"><span class="lb">例3（二项）</span>某产品合格率 98%，每批 10 件。求：① 恰好 2 件不合格；② 至少 1 件不合格。<details class="sol"><summary>解</summary>
+X = 不合格件数 ~ B(10, 0.02)。<br>
+① P(X=2) = C(10,2)×(0.02)²×(0.98)⁸ = 45 × 0.0004 × 0.8508 ≈ <b>0.0153</b>。<br>
+② P(X≥1) = 1 − P(X=0) = 1 − (0.98)¹⁰ = 1 − 0.8171 ≈ <b>0.1829</b>。<br>
+<b>技巧</b>：「至少一个」永远先想取补；p 很小时 (1−p)ⁿ 用手算近似 e⁻ⁿᵖ 也可（0.98¹⁰ ≈ e⁻⁰·² = 0.8187，接近）。</details></div>
+<div class="ex"><span class="lb">例4（泊松）</span>某超市收银台平均每小时来 3 位顾客。求：① 下一小时无顾客的概率；② 来 5 位及以上的概率。<details class="sol"><summary>解</summary>
+X ~ P(3)。<br>
+① P(X=0) = e⁻³ ≈ <b>0.0498</b>。<br>
+② P(X≥5) = 1 − [P(0)+P(1)+P(2)+P(3)+P(4)] = 1 − [0.0498 + 0.1494 + 0.2240 + 0.2240 + 0.1680] = 1 − 0.8152 ≈ <b>0.1848</b>。<br>
+<b>体会</b>：泊松计算要把 e⁻λ 和 λᵏ/k! 逐项列出来，考试给 e 的数值；「≥k」用 1 − Σ(0 到 k−1) 取补。</details></div>
+</section>
+
+<section id="c4s4">
+<h3>4.4　连续型随机变量与概率密度</h3>
+<div class="def"><span class="lb">定义</span><b>连续型随机变量</b>：若存在非负可积函数 f(x)，使对任意 x 有
+<div class="f">F(x) = ∫_{−∞}^{x} f(t) dt　——则称 f(x) 为 X 的概率密度函数（PDF）</div>
+区间概率 = 曲线下面积：P(a &lt; X ≤ b) = ∫_a^b f(x) dx。特别地，<b>P(X = x₀) = 0</b>（单点面积为零）。</div>
+<div class="thm"><span class="lb">原理</span><b>密度的两条性质 + 一个易混点</b>：① f(x) ≥ 0；② ∫_{−∞}^{∞} f(x) dx = 1（整条曲线下的总面积为 1）。f 可导处 F′(x) = f(x)。
+<b>「概率为 0」≠「不可能事件」</b>：连续测量必然落在某个具体数值上，但事先指定那个数值概率为 0——「概率 0」说的是「无法预先命中」，不是「发生不了」。</div>
+<div class="ex"><span class="lb">例5</span>设 X 的密度 f(x) = kx (0 ≤ x ≤ 2)，其余为 0。求 k 与 P(X &gt; 1)。<details class="sol"><summary>解</summary>
+<b>第一步</b>（归一化定常数）：1 = ∫₀² kx dx = k·[x²/2]₀² = 2k → k = <b>1/2</b>。<br>
+<b>第二步</b>：P(X &gt; 1) = ∫₁² (x/2) dx = [x²/4]₁² = 1 − 1/4 = <b>3/4</b>。<br>
+<b>套路</b>：给密度求常数，永远先「全积分等于 1」；求区间概率，直接积那段。画图（f 是一条从 0 升到 1 的斜线）能防积分区间写错。</details></div>
+</section>
+
+<section id="c4s5">
+<h3>4.5　三大连续分布：均匀、正态、指数</h3>
+<div class="def"><span class="lb">定义</span><b>均匀分布 U(a, b)</b>：密度 f(x) = 1/(b−a) (a &lt; x &lt; b)，其余为 0。F(x) = (x−a)/(b−a) (a ≤ x ≤ b)。区间概率 = <b>长度比</b>：P(c &lt; X &lt; d) = (d−c)/(b−a)。场景：「区间内任何点等可能」（制造误差、随机抽样、取整舍入）。</div>
+<div class="def"><span class="lb">定义</span><b>正态分布 N(μ, σ²)</b>：密度
+<div class="f">f(x) = <span class="frac"><span>1</span><span>σ√(2π)</span></span> · e^{−(x−μ)² / 2σ²},　x ∈ ℝ</div>
+曲线关于 x = μ 对称（钟形），μ 定<b>中心</b>，σ 定<b>胖瘦</b>（σ 小瘦高、σ 大矮胖）。<b>标准化</b>：X ~ N(μ, σ²) ⇔ Z = (X−μ)/σ ~ N(0, 1)（标准正态）。标准正态分布函数 Φ(x) = P(Z ≤ x) 可查表，常用值：Φ(1) = 0.8413，Φ(1.96) = 0.975，Φ(2) = 0.9772，Φ(3) = 0.9987；对称性 Φ(−x) = 1 − Φ(x)。</div>
+<div class="fig">
+<svg viewBox="0 0 460 280" role="img" aria-label="正态分布曲线与68-95-99.7">
+  <line class="ax" x1="30" y1="230" x2="430" y2="230"/>
+  <path class="cur" d="M 40 229 C 120 228, 160 226, 185 210 C 205 196, 215 160, 222 120 C 228 84, 232 66, 235 64 C 238 66, 242 84, 248 120 C 255 160, 265 196, 285 210 C 310 226, 350 228, 420 229" stroke="#2e86c1" stroke-width="2.6"/>
+  <polygon points="163,230 163,215 307,215 307,230" fill="rgba(46,134,193,.25)"/>
+  <polygon points="110,230 110,222 360,222 360,230" fill="rgba(46,134,193,.15)"/>
+  <line x1="235" y1="64" x2="235" y2="230" stroke="#1a5276" stroke-dasharray="5 4" stroke-width="1.6"/>
+  <line x1="163" y1="230" x2="163" y2="212" stroke="#6a7480" stroke-width="1.4"/>
+  <line x1="307" y1="230" x2="307" y2="212" stroke="#6a7480" stroke-width="1.4"/>
+  <line x1="110" y1="230" x2="110" y2="220" stroke="#6a7480" stroke-width="1.4"/>
+  <line x1="360" y1="230" x2="360" y2="220" stroke="#6a7480" stroke-width="1.4"/>
+  <text class="sub2" x="226" y="252">μ</text>
+  <text class="sub2" x="152" y="252">μ−σ</text>
+  <text class="sub2" x="298" y="252">μ+σ</text>
+  <text class="sub2" x="96" y="252">μ−2σ</text>
+  <text class="sub2" x="350" y="252">μ+2σ</text>
+  <text class="lbl" x="212" y="150">±σ：68.3%</text>
+  <text class="sub2" x="180" y="205" fill="#2e86c1" style="font-weight:700">±2σ：95.4%　±3σ：99.7%</text>
+  <text class="sub2" x="60" y="120">钟形、关于 μ 对称；σ 决定胖瘦</text>
+</svg>
+<p class="cap"><b>图 4-3</b>　正态分布与经验法则：±σ 内 68.3%、±2σ 内 95.4%、±3σ 内 99.7%——「三西格玛」是质量控制（第12章）的底层依据。</p>
+</div>
+<div class="ex"><span class="lb">例6（正态）</span>某厂产品强度 X ~ N(70, 100)（均值 70，方差 100，即 σ = 10）。求：① P(60 ≤ X ≤ 80)；② 强度低于 60 的产品占比。<details class="sol"><summary>解</summary>
+<b>第一步</b>（标准化）：Z = (X − 70)/10 ~ N(0,1)。<br>
+① P(60 ≤ X ≤ 80) = P(−1 ≤ Z ≤ 1) = Φ(1) − Φ(−1) = 0.8413 − (1 − 0.8413) = 2×0.8413 − 1 = <b>0.6826</b>。<br>
+② P(X &lt; 60) = P(Z &lt; −1) = 1 − Φ(1) = <b>0.1587</b>（约 16%）。<br>
+<b>套路</b>：正态题固定三步「标准化 → 转成 Φ(正数) → 查表」；看到 σ² 先开根号拿 σ（本题 σ = 10，不是 100）。</details></div>
+<div class="def"><span class="lb">定义</span><b>指数分布 E(λ)</b>（λ &gt; 0）：密度 f(x) = λe^{−λx} (x &gt; 0)，F(x) = 1 − e^{−λx} (x ≥ 0)。<b>memorylessness（无记忆性）</b>：
+<div class="f">P(X &gt; s + t | X &gt; s) = P(X &gt; t)　——「已经等了 s 时刻，未来还要等 t 的概率，与从头等一样」</div>
+均值 = 1/λ，方差 = 1/λ²。场景：寿命（电子设备、灯泡）、排队间隔时间、放射性衰变等待。</div>
+<div class="ex"><span class="lb">例7（指数·无记忆）</span>某设备寿命 X ~ E(λ)，均值 1000 小时。设备已运行 1000 小时仍正常，求它再运行 500 小时仍正常的概率。<details class="sol"><summary>解</summary>
+λ = 1/1000。由无记忆性：P(X &gt; 1500 | X &gt; 1000) = P(X &gt; 500) = 1 − F(500) = e^{−500/1000} = e^{−0.5} ≈ <b>0.6065</b>。<br>
+<b>直觉</b>：指数分布的设备「不会老化」——无论已运行多久，未来寿命分布都一样（这正是它适合建模「突发故障」而非「磨损故障」的原因）。</details></div>
+</section>
+
+<section id="c4s6">
+<h3>4.6　随机变量函数的分布</h3>
+<div class="def"><span class="lb">定义</span>设 Y = g(X) 是 X 的函数，求 Y 的分布。<b>分布函数法（万能法）</b>：
+<div class="f">F_Y(y) = P(Y ≤ y) = P(g(X) ≤ y) → 把不等式「翻译」回 X 的区间 → 用 X 的分布计算</div>
+连续型且 g 单调时，有<b>变量变换公式</b>：若 x = h(y)（反函数），则 f_Y(y) = f_X(h(y)) · |h′(y)|。</div>
+<div class="ex"><span class="lb">例8</span>设 X ~ U(0, 1)，求 Y = X² 的分布。<details class="sol"><summary>解</summary>
+<b>第一步</b>：Y 的取值范围 [0, 1]。当 y &lt; 0，F_Y(y) = 0；当 y &gt; 1，F_Y(y) = 1。<br>
+<b>第二步</b>（0 ≤ y ≤ 1）：F_Y(y) = P(X² ≤ y) = P(0 ≤ X ≤ √y) = √y − 0 = <b>√y</b>（X 在 [0,1] 上均匀，P = 长度比）。<br>
+<b>第三步</b>（求密度）：f_Y(y) = F_Y′(y) = <b>1/(2√y)</b> (0 &lt; y &lt; 1)。<br>
+<b>验证</b>：∫₀¹ 1/(2√y) dy = [√y]₀¹ = 1 ✓。<br>
+<b>体会</b>：X 均匀但 X² 不均匀——「均匀经过非线性变换会变形」，越往 0 越密（小数的平方更挤）。</details></div>
+<div class="tip"><span class="lb">常用结论（背）</span>X ~ N(0,1) 时：Y = X² ~ χ²(1)（第8章主角）；Y = aX + b ~ N(aμ+b, a²σ²)（正态经线性变换仍是正态）；Y = e^X 叫<b>对数正态</b>（金融收益率常用）。做题优先「分布函数法」，单调变换可用公式省一步。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 分布函数 F(x) = P(X ≤ x)：单调、0→1、右连续；P(a &lt; X ≤ b) = F(b) − F(a)；离散=阶梯、连续=S 形。<br>
+② 离散型：分布律 pᵢ ≥ 0 且 Σpᵢ = 1；三大离散：0-1（一次）、二项 B(n,p)（n 次独立）、泊松 P(λ)（n 大 p 小 / 稀有事件，λ = np）。<br>
+③ 连续型：密度 f ≥ 0 且总积分为 1；<b>P(X=x) = 0</b>（单点无面积，但「概率 0 ≠ 不可能」）。<br>
+④ 均匀：区间概率 = 长度比；正态：标准化 Z = (X−μ)/σ 后查 Φ 表，±σ/±2σ/±3σ = 68/95/99.7%；指数：无记忆，P(X &gt; s+t | X &gt; s) = P(X &gt; t)。<br>
+⑤ 求 Y = g(X) 的分布：万能法 = 分布函数法 F_Y(y) = P(g(X) ≤ y)；单调变换可用 f_Y(y) = f_X(h(y))·|h′(y)|。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>X ~ B(10, 0.3)，P(X = 0) = ？（用计算器即可，保留 4 位小数）</li>
+<li>X ~ P(4)，P(X = 2) = ？（e⁻⁴ ≈ 0.0183）</li>
+<li>X ~ N(μ, σ²)，P(|X − μ| ≤ σ) = ？</li>
+<li>设备寿命 X ~ E(λ)，均值 5 小时，P(X &gt; 10) = ？（e⁻² ≈ 0.1353）</li>
+<li>X ~ U(0, 2)：① P(X &gt; 1) = ？② P(X = 1) = ？为什么？</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① P(X=0) = (0.7)¹⁰ ≈ <b>0.0282</b>。② P(X=2) = 4²e⁻⁴/2! = 8×0.0183 ≈ <b>0.1465</b>。③ P(−σ ≤ Z ≤ σ) = 2Φ(1) − 1 = <b>0.6826</b>（经验法则）。④ P(X&gt;10) = e^{−10/5} = e⁻² ≈ <b>0.1353</b>。⑤ P(X&gt;1) = (2−1)/(2−0) = <b>1/2</b>（长度比）；P(X=1) = <b>0</b>（连续型单点概率为 0——不是不可能发生，而是无法事先命中那个点）。</details></div>
+
+<h2 class="chapter" id="ch5">第五章　二维随机变量<small>现实都是多个变量一起变：联合、边缘、条件、独立</small></h2>
+<p>真实问题几乎从不是「一个数」在变：身高与体重、价格与销量、两个设备的寿命……二维（及更高维）随机变量就是同时跟踪「两个号码」。本章三件事：<b>联合分布</b>（一对数落在哪）、<b>边缘分布</b>（只盯其中一个时另一个「隐去」长什么样）、<b>条件分布与独立性</b>（知道一个后另一个怎么变、何时可以当作无关）。最后一节给出全书第一个重要的「和的分布」——Z = X + Y。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第4章 + <b>二重积分</b>（高数）。<b>为什么必须学</b>：「独立」的严格定义在随机变量层面成型——第7章的「独立同分布」、第11章回归的前提都用它；Z = X + Y 是和的分布的起点，中心极限定理正是「大量独立变量之和」的极限。<b>支撑后续</b>：边缘密度 = 对另一个变量积分 → 第6章期望的换序技巧；独立性判据 → 第7、11章。</div>
+<div class="tip"><span class="lb">大白话</span>把 X 和 Y 想成一张表上的「行与列」：<b>联合分布</b> = 整张表（每个格子「(X=行, Y=列)」占几成）；<b>边缘分布</b> = 只按行加总或只按列加总（「把另一个变量忽略掉」）；<b>条件分布</b> = 先锁住一行（或一列），再看这一行内部的占比——和第3章条件概率「换分母」是同一个思想。独立 = 「知道 X 是多少，对 Y 的分布<b>没有任何影响</b>」：联合 = 边缘 × 边缘，表里每个格子都等于「行占比 × 列占比」。</div>
+
+<section id="c5s1">
+<h3>5.1　联合分布与边缘分布</h3>
+<div class="def"><span class="lb">定义</span><b>二维随机变量 (X, Y)</b>：一次试验产生一对实数 (X, Y)。<b>联合分布函数</b>：F(x, y) = P(X ≤ x, Y ≤ y)。<br>
+<b>离散型</b>：联合分布律 pᵢⱼ = P(X = xᵢ, Y = yⱼ)（≥ 0，Σᵢⱼ pᵢⱼ = 1）；<b>边缘分布律</b>：
+<div class="f">P(X = xᵢ) = Σⱼ pᵢⱼ（把第 i 行全部加起来）；　P(Y = yⱼ) = Σᵢ pᵢⱼ（把第 j 列全部加起来）</div>
+<b>连续型</b>：联合密度 f(x, y)（≥ 0，二重积分为 1）；<b>边缘密度</b>：
+<div class="f">f_X(x) = ∫_{−∞}^{∞} f(x, y) dy；　f_Y(y) = ∫_{−∞}^{∞} f(x, y) dx　——「把另一个方向积掉」</div></div>
+<div class="ex"><span class="lb">例1（离散表）</span>设 (X, Y) 的联合分布律为：
+<table>
+<tr><th>X \ Y</th><td>0</td><td>1</td><td>2</td><th>边缘 P(X)</th></tr>
+<tr><th>0</th><td>0.10</td><td>0.20</td><td>0.20</td><td>0.50</td></tr>
+<tr><th>1</th><td>0.10</td><td>0.15</td><td>0.10</td><td>0.35</td></tr>
+<tr><th>2</th><td>0.10</td><td>0.05</td><td>0.00</td><td>0.15</td></tr>
+<tr><th>边缘 P(Y)</th><td>0.30</td><td>0.40</td><td>0.30</td><td>1.00</td></tr>
+</table>
+求 P(X + Y ≤ 1)、P(X | Y = 1)（为 5.2 节预热）。<details class="sol"><summary>解</summary>
+<b>P(X+Y ≤ 1)</b> = P(0,0) + P(0,1) + P(1,0) = 0.10 + 0.20 + 0.10 = <b>0.40</b>（在表上圈出满足 x+y≤1 的格子相加）。<br>
+<b>P(X | Y = 1)</b>：锁住「Y=1」这一列，列和 0.40 当分母：P(X=0|Y=1) = 0.20/0.40 = 0.5，P(X=1|Y=1) = 0.15/0.40 = 0.375，P(X=2|Y=1) = 0.05/0.40 = 0.125。<br>
+<b>套路</b>：离散联合分布 = 一张表，所有计算都是「圈格子」或「加行列」。</details></div>
+<div class="ex"><span class="lb">例2（连续）</span>设 (X, Y) 的联合密度 f(x, y) = 2，区域 D = {(x,y): 0 &lt; x &lt; 1, 0 &lt; y &lt; x}，其余为 0。求边缘密度 f_X(x) 与 f_Y(y)。<details class="sol"><summary>解</summary>
+先画区域：三角形（顶点 (0,0)、(1,0)、(1,1)），f 在三角形内恒为 2（面积 1/2 × 2 = 1 ✓ 归一化）。<br>
+<b>f_X(x)</b>：固定 x ∈ (0,1)，y 从 0 积到 x：f_X(x) = ∫₀ˣ 2 dy = <b>2x</b> (0 &lt; x &lt; 1)，其余 0。<br>
+<b>f_Y(y)</b>：固定 y ∈ (0,1)，x 从 y 积到 1：f_Y(y) = ∫_y¹ 2 dx = <b>2(1 − y)</b> (0 &lt; y &lt; 1)，其余 0。<br>
+<b>易错点</b>：积分限由<b>区域 D 的形状</b>决定，必须先画图。「竖着切」（先 y 后 x）得 f_X，「横着切」（先 x 后 y）得 f_Y——切线长度 × 密度就是边缘。</details></div>
+</section>
+
+<section id="c5s2">
+<h3>5.2　条件分布</h3>
+<div class="def"><span class="lb">定义</span><b>离散型</b>：在 P(Y = yⱼ) &gt; 0 时，
+<div class="f">P(X = xᵢ | Y = yⱼ) = <span class="frac"><span>pᵢⱼ</span><span>P(Y = yⱼ)（该列之和）</span></span>　——「锁住一列，看列内占比」</div>
+<b>连续型</b>：在 f_Y(y) &gt; 0 时，
+<div class="f">f_{X|Y}(x | y) = <span class="frac"><span>f(x, y)</span><span>f_Y(y)</span></span>　——「联合密度 ÷ 边缘密度」</div>
+本质与第3章条件概率同构：<b>分母换成「已发生部分」的概率</b>，分子是「两者同时发生」的概率。</div>
+<div class="ex"><span class="lb">例3</span>接例2：已知 Y = 0.5（连续型取一个点概率为 0，条件密度的读法是「在 Y 落在 0.5 附近一小段时 X 的密度」），求 X 的条件密度。<details class="sol"><summary>解</summary>
+f_Y(0.5) = 2(1 − 0.5) = 1。在 y = 0.5 处，联合密度沿「x 从 0.5 到 1」这段 = 2。
+f_{X|Y}(x | 0.5) = 2 / 1 = <b>2</b>，x ∈ (0.5, 1)——即在 Y ≈ 0.5 时，X 均匀落在 (0.5, 1) 上（密度 2，长度 0.5，积分为 1 ✓）。<br>
+<b>直觉</b>：把联合密度图「压扁」到 y = 0.5 那一横条，再按 f_Y(0.5) 归一——越密的横条权重越大。</details></div>
+</section>
+
+<section id="c5s3">
+<h3>5.3　两个随机变量的独立性</h3>
+<div class="def"><span class="lb">定义</span><b>(X, Y) 相互独立</b> ⇔ 对一切 x, y 有
+<div class="f">F(x, y) = F_X(x) · F_Y(y)<br>
+离散型 ⇔ pᵢⱼ = P(X=xᵢ)·P(Y=yⱼ)（每个格子 = 行占比 × 列占比）<br>
+连续型 ⇔ f(x, y) = f_X(x)·f_Y(y)（几乎处处）</div>
+一句话：知道 X 的取值，完全不能改变 Y 的分布。</div>
+<div class="thm"><span class="lb">原理</span><b>独立 vs 不相关：两个层次</b>：X 与 Y 独立 ⇒ 协方差 = 0（不相关，第6章）；但<b>不相关 ⇏ 独立</b>——
+<div class="f">反例：X ~ U(−1, 1)，Y = X²。Cov(X, Y) = 0（奇函数积分为 0，不相关），<br>
+但 Y 完全由 X 决定（知道 X 立刻知道 Y）——显然不独立。</div>
+例外：<b>二维正态</b>分布下「不相关 ⇔ 独立」（唯一能互推的分布，考试常考）。</div>
+<div class="tip"><span class="lb">独立性判据使用表</span>给一张联合分布表判独立：抽查「任一格 = 行边缘 × 列边缘？」——一个不等即不独立。给联合密度判独立：看能否<b>拆成只含 x 的函数 × 只含 y 的函数</b>，且区域是否「横平竖直」——区域若为斜带/三角形（如例2的 D），几乎必不独立。</div>
+<div class="ex"><span class="lb">例4</span>设 (X, Y) 联合密度 f(x, y) = 8xy (0 &lt; y &lt; x &lt; 1)，其余 0。判断 X 与 Y 是否独立。<details class="sol"><summary>解</summary>
+先求边缘：f_X(x) = ∫₀ˣ 8xy dy = 4x³ (0&lt;x&lt;1)；f_Y(y) = ∫_y¹ 8xy dx = 4y(1 − y²) (0&lt;y&lt;1)。<br>
+乘积 f_X·f_Y = 16x³y(1−y²) ≠ 8xy = f(x, y) → <b>不独立</b>。<br>
+（捷径：支持区域 0 &lt; y &lt; x &lt; 1 是三角形，不是「矩形」，X、Y 的取值范围互相牵制 → 直接判不独立，不必算边缘。）</details></div>
+</section>
+
+<section id="c5s4">
+<h3>5.4　两个随机变量函数的分布（Z = X + Y）</h3>
+<div class="def"><span class="lb">定义</span>设 X 与 Y <b>独立</b>，求 Z = X + Y 的分布：<b>卷积公式</b>
+<div class="f">连续型：f_Z(z) = ∫_{−∞}^{∞} f_X(x)·f_Y(z − x) dx　——「x 取遍所有值，y = z − x 跟着走，密度相乘再积掉 x」<br>
+离散型：P(Z = k) = Σᵢ P(X = i)·P(Y = k − i)</div></div>
+<div class="thm"><span class="lb">原理</span><b>独立同族分布的「和仍同族」三条</b>（独立前提！）：
+<table class="t-txt">
+<tr><th>若 X、Y 独立且</th><th>则 X + Y 服从</th><th>说明</th></tr>
+<tr><td>X~B(n₁,p)，Y~B(n₂,p)（p 相同）</td><td>B(n₁+n₂, p)</td><td>两组 n 次试验合并 = 做更多次</td></tr>
+<tr><td>X~P(λ₁)，Y~P(λ₂)</td><td>P(λ₁+λ₂)</td><td>两条泊松流合并 = 强度相加（呼叫台问题）</td></tr>
+<tr><td>X~N(μ₁,σ₁²)，Y~N(μ₂,σ₂²)</td><td>N(μ₁+μ₂, σ₁²+σ₂²)</td><td>注意方差<b>相加</b>（不是标准差相加）</td></tr>
+</table></div>
+<div class="fig">
+<svg viewBox="0 0 420 260" role="img" aria-label="两个均匀分布之和的三角分布">
+  <line class="ax" x1="40" y1="210" x2="390" y2="210"/>
+  <line class="ax" x1="40" y1="210" x2="40" y2="30"/>
+  <text class="sub2" x="374" y="226">z</text>
+  <path class="cur" d="M 70 210 L 215 60 L 360 210" stroke="#2e86c1" stroke-width="2.6"/>
+  <line x1="70" y1="210" x2="70" y2="200" stroke="#6a7480" stroke-width="1.4"/>
+  <line x1="215" y1="60" x2="215" y2="200" stroke="#6a7480" stroke-width="1.4"/>
+  <line x1="360" y1="210" x2="360" y2="200" stroke="#6a7480" stroke-width="1.4"/>
+  <text class="sub2" x="62" y="228">0</text><text class="sub2" x="208" y="228">1</text><text class="sub2" x="352" y="228">2</text>
+  <text class="sub2" x="120" y="120" style="font-weight:700">三角分布：峰值在 z=1</text>
+  <text class="sub2" x="90" y="248">f_Z(z) = z (0&lt;z&lt;1)；= 2−z (1&lt;z&lt;2)</text>
+</svg>
+<p class="cap"><b>图 5-1</b>　X~U(0,1)、Y~U(0,1) 独立时 Z = X+Y 的密度：两个「平的」加起来变「尖的」——叠加让中间值变多（能凑成 1 的组合最多），这是正态钟形的雏形。</p>
+</div>
+<div class="ex"><span class="lb">例5</span>X、Y 独立，都 ~ U(0, 1)。用分布函数法求 P(X + Y ≤ 1)，并验证卷积得 f_Z(z) = z (0 &lt; z &lt; 1)。<details class="sol"><summary>解</summary>
+<b>方法一（几何，快）</b>：(X,Y) 在单位正方形内均匀，X+Y ≤ 1 是左下半三角形，面积 1/2 → P = <b>1/2</b>。<br>
+<b>方法二（卷积，0&lt;z&lt;1 段）</b>：f_Z(z) = ∫ f_X(x)f_Y(z−x) dx。f_X(x)=1 要求 0&lt;x&lt;1；f_Y(z−x)=1 要求 0&lt;z−x&lt;1 即 z−1&lt;x&lt;z。两者交：0 &lt; x &lt; z（因 z&lt;1）。故 f_Z(z) = ∫₀^z 1·1 dx = <b>z</b> ✓。<br>
+<b>验证</b>：∫₀¹ z dz + ∫₁² (2−z) dz = 1/2 + 1/2 = 1 ✓（对称三角）。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 联合分布 = 整张表/整片密度；边缘分布 = 加总（离散）或积分（连续）掉另一个变量；连续题先画区域 D，再按「竖切/横切」定积分限。<br>
+② 条件分布 = 锁住一个变量看另一个的「内部占比」：离散 pᵢⱼ/列和，连续 f(x,y)/f_Y(y)——与条件概率同构（换分母）。<br>
+③ 独立 ⇔ F(x,y)=F_X(x)F_Y(y) ⇔ 联合 = 边缘之积；支持区域是「斜的」直接判不独立；独立 ⇒ 不相关，<b>不相关 ⇏ 独立</b>（二维正态除外，互推）。<br>
+④ Z = X+Y（独立）：卷积公式 f_Z(z) = ∫f_X(x)f_Y(z−x)dx；三大「和仍同族」：同 p 二项相加、泊松相加 λ₁+λ₂、正态相加（方差相加）。<br>
+⑤ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>接例1的表：P(X = 1, Y = 1) = ？P(X = 0 | Y = 2) = ？</li>
+<li>例2中（f=2 于三角形 0&lt;x&lt;1, 0&lt;y&lt;x）：P(X + Y &lt; 1) = ？</li>
+<li>X ~ U(0,1)，Y = 2X。X 与 Y 独立吗？为什么？</li>
+<li>X ~ P(2)、Y ~ P(3) 独立，则 X + Y ~ ？P(X+Y = 0) = ？</li>
+<li>「X、Y 独立」与「X、Y 不相关」哪个条件更强？二维正态下两者关系如何？</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① P(X=1,Y=1) = <b>0.15</b>（查表）；P(X=0|Y=2) = 0.20/0.30 = <b>2/3</b>（锁 Y=2 列）。② X+Y&lt;1 在三角形 D 内对应子三角形（顶点 (0,0),(1,0),(0.5,0.5)），面积 = ½×1×0.5 = 0.25，× 密度 2 → P = <b>0.5</b>。③ <b>不独立</b>：Y = 2X 完全由 X 决定（功能关系）；独立要求「知道 X 不改变 Y 的分布」。④ X+Y ~ <b>P(5)</b>（λ 相加）；P(X+Y=0) = e⁻⁵ ≈ <b>0.0067</b>。⑤ <b>独立更强</b>（独立 ⇒ 不相关）；二维正态下两者<b>等价</b>（不相关 ⇔ 独立）。</details></div>
+
+<h2 class="chapter" id="ch6">第六章　随机变量的数字特征<small>把一个分布压缩成两个数：均值与方差</small></h2>
+<p>一条完整的分布（一张表、一条曲线）信息量大但笨重。日常决策只需要两个数：<b>均值</b>（平均落在哪）与<b>方差</b>（散得多开）。本章把这两个量及其推广（矩、协方差、相关系数）讲透，并给出一个不依赖分布形状的不等式——切比雪夫不等式（第7章大数定律的跳板）。期望方差运算是全书使用率最高的一套工具：第7章极限定理用它，第9章 MLE 的偏差分析用它，第12章质控用它。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第4章（分布）+ 积分与级数求和。<b>为什么在这里</b>：均值方差是「分布的两个坐标」，没有它，第7章「样本均值为什么稳定」、第8章「统计量的分布」、第12章「控制限怎么画」都无从谈起。<b>支撑后续</b>：协方差 → 相关系数 → 第11章回归；切比雪夫不等式 → 大数定律的证明骨架。</div>
+<div class="tip"><span class="lb">大白话</span><b>期望</b> = 「反复做很多次，平均每次落在哪」——分布的重心。它不是「一定会出现的值」（抛硬币期望 0.5 次正面，没人掷出半次）。<b>方差</b> = 「离重心平均有多远」（平方的距离）——散布的度量，标准差开根号后和原变量同量纲（厘米、元、秒）。<b>协方差</b> = 「两个变量是否同涨同跌」，相关系数把它归一化到 [−1, 1]：+1 完全同向、0 无线性关系、−1 完全反向。切比雪夫不等式 = 「不管分布长什么样，离均值 2 个标准差之外的占比最多 1/4」——一个<b>对分布无所谓</b>的安全网。</div>
+
+<section id="c6s1">
+<h3>6.1　数学期望及其性质</h3>
+<div class="def"><span class="lb">定义</span><b>数学期望（均值）</b>：
+<div class="f">离散：E(X) = Σᵢ xᵢ pᵢ（级数绝对收敛时）<br>
+连续：E(X) = ∫_{−∞}^{∞} x f(x) dx（积分绝对收敛时）</div>
+意义：X 取值的「加权平均」，权 = 概率；大量重复试验下的<b>长期平均</b>（第7章给出严格版本）。</div>
+<div class="thm"><span class="lb">原理</span><b>期望的三条运算性质</b>（考试高频）：
+<div class="f">① E(aX + b) = aE(X) + b（线性）<br>
+② E(X + Y) = E(X) + E(Y)　——<b>不需要独立</b>！期望永远可拆和<br>
+③ E(XY) = E(X)·E(Y)　——<b>需要独立</b>（只乘的时候才敢拆）</div>
+<b>常用分布的期望一张表</b>：
+<table>
+<tr><th>分布</th><td>0-1</td><td>二项 B(n,p)</td><td>泊松 P(λ)</td><td>均匀 U(a,b)</td><td>正态 N(μ,σ²)</td><td>指数 E(λ)</td></tr>
+<tr><th>E(X)</th><td>p</td><td>np</td><td>λ</td><td>(a+b)/2</td><td>μ</td><td>1/λ</td></tr>
+</table></div>
+<div class="ex"><span class="lb">例1</span>抛 3 次硬币，X = 正面次数。两种方法求 E(X)。<details class="sol"><summary>解</summary>
+<b>方法一（定义）</b>：分布律 (1/8, 3/8, 3/8, 1/8)（第4章例2）：E(X) = 0×1/8 + 1×3/8 + 2×3/8 + 3×1/8 = 9/8。<br>
+<b>方法二（线性性）</b>：X = X₁+X₂+X₃，Xᵢ 是「第 i 次是否正面」~ 0-1(1/2)。E(X) = E(X₁)+E(X₂)+E(X₃) = 3×(1/2) = 3/2。<br>
+等等，两个答案不一样？——方法一算错了！重算：3/8 + 6/8 + 3/8 = 12/8 = 3/2 ✓。这正是「先按定义硬算、再用性质验算」的价值：两种方法结果必须一致，不一致说明手滑。<br>
+<b>体会</b>：「和的期望 = 期望的和」不需要独立，是解应用题最快的刀——遇到「总次数/总额/总数」先拆成单个再求和。</details></div>
+</section>
+
+<section id="c6s2">
+<h3>6.2　方差与标准差</h3>
+<div class="def"><span class="lb">定义</span><b>方差</b>：D(X) = E[(X − E(X))²]——「离均值距离的平方」的期望。<b>标准差</b> σ = √D(X)（与 X 同量纲，实际报告用它）。计算用等价公式：
+<div class="f">D(X) = E(X²) − [E(X)]²　——先算二阶原点矩 E(X²)，再减去均值的平方</div>
+<b>常用分布的方差一张表</b>（与期望表并背）：
+<table>
+<tr><th>分布</th><td>0-1</td><td>二项 B(n,p)</td><td>泊松 P(λ)</td><td>均匀 U(a,b)</td><td>正态 N(μ,σ²)</td><td>指数 E(λ)</td></tr>
+<tr><th>D(X)</th><td>pq</td><td>npq</td><td>λ</td><td>(b−a)²/12</td><td>σ²</td><td>1/λ²</td></tr>
+</table>
+观察：二项与泊松「参数少、记忆轻」——B 的方差 = 均值 × q，P 的<b>均值 = 方差 = λ</b>（用样本均方差可以初步识别泊松数据）。</div>
+<div class="thm"><span class="lb">原理</span><b>方差的运算性质</b>：
+<div class="f">① D(aX + b) = a²·D(X)（常数 b 不影响散布）<br>
+② D(X ± Y) = D(X) + D(Y)　——<b>需要独立</b>（不独立时加 ±2Cov(X,Y)，见 6.4）<br>
+③ X、Y 独立时 D(XY) = E(X)E(Y)D? ——不常用，记住 ①② 即可</div></div>
+<div class="ex"><span class="lb">例2</span>X ~ B(10, 0.3)。求 E(X)、D(X)、σ，以及 D(2X + 3)。<details class="sol"><summary>解</summary>
+E(X) = np = 10×0.3 = <b>3</b>；D(X) = npq = 10×0.3×0.7 = <b>2.1</b>；σ = √2.1 ≈ <b>1.449</b>。<br>
+D(2X+3) = 2²·D(X) = 4×2.1 = <b>8.4</b>（+3 不改变散布，×2 使散布放大 4 倍）。<br>
+<b>易错点</b>：D(aX+b) = a²D(X)，<b>不是</b> a·D(X)+b，更不是 aD(X)+b²。见到 D(2X+3) 先条件反射「平方 a、扔掉 b」。</details></div>
+</section>
+
+<section id="c6s3">
+<h3>6.3　矩</h3>
+<div class="def"><span class="lb">定义</span><b>矩（moment）</b>：E(Xᵏ) 称为 X 的 <b>k 阶原点矩</b>；E[(X − μ)ᵏ] 称为 <b>k 阶中心矩</b>（μ = E(X)）。
+<div class="f">1 阶原点矩 = 均值 μ；　2 阶中心矩 = 方差 σ²<br>
+桥梁公式：E(X²) = D(X) + [E(X)]²　——（2 阶原点矩 = 2 阶中心矩 + 均值²）</div>
+3 阶中心矩刻画<b>偏态</b>（左尾重还是右尾重），4 阶中心矩刻画<b>峰态</b>（尖瘦还是平胖）——金融风险分析里「偏度、峰度」就是它们。</div>
+<div class="tip"><span class="lb">解题角度</span>求 E(X²) 或 D(X) 时，「原点矩 ↔ 中心矩」的转换是标准动作：给 E(X)、D(X) 求 E(X²) 用 D + μ²；给 E(X)、E(X²) 求 D(X) 用 E(X²) − μ²。两式互为逆运算，写熟即可。</div>
+</section>
+
+<section id="c6s4">
+<h3>6.4　协方差与相关系数</h3>
+<div class="def"><span class="lb">定义</span><b>协方差</b>：Cov(X, Y) = E[(X − E(X))(Y − E(Y))] = E(XY) − E(X)E(Y)。衡量 X、Y <b>是否同涨同跌</b>：
+<div class="f">Cov &gt; 0 同向；Cov &lt; 0 反向；Cov = 0 称「不相关」<br>
+性质：Cov(aX+b, cY+d) = ac·Cov(X,Y)；D(X+Y) = D(X)+D(Y)+2Cov(X,Y)<br>
+（独立时 Cov = 0，且 D(X+Y) 退化为 D(X)+D(Y)）</div></div>
+<div class="def"><span class="lb">定义</span><b>相关系数</b>（把协方差归一化，去掉量纲）：
+<div class="f">ρ(X,Y) = <span class="frac"><span>Cov(X,Y)</span><span>σ<sub>X</sub>·σ<sub>Y</sub></span></span>，　−1 ≤ ρ ≤ 1（柯西不等式保证）</div>
+解读：|ρ| = 1 完全<b>线性</b>关系；ρ = 0 无<b>线性</b>关系（注意：可能仍有非线性关系）；经验分级 |ρ| &gt; 0.8 高度相关、0.5–0.8 中等相关、0.3–0.5 低相关、&lt; 0.3 相关性很弱。</div>
+<div class="fig">
+<svg viewBox="0 0 460 180" role="img" aria-label="相关系数散点示意">
+  <g transform="translate(30,0)">
+    <line class="ax" x1="0" y1="140" x2="120" y2="140"/><line class="ax" x1="0" y1="140" x2="0" y2="10"/>
+    <circle cx="15" cy="128" r="3.5" fill="#2e86c1"/><circle cx="28" cy="118" r="3.5" fill="#2e86c1"/><circle cx="42" cy="112" r="3.5" fill="#2e86c1"/><circle cx="55" cy="98" r="3.5" fill="#2e86c1"/><circle cx="70" cy="88" r="3.5" fill="#2e86c1"/><circle cx="82" cy="72" r="3.5" fill="#2e86c1"/><circle cx="98" cy="58" r="3.5" fill="#2e86c1"/><circle cx="110" cy="40" r="3.5" fill="#2e86c1"/><circle cx="35" cy="122" r="3.5" fill="#2e86c1"/><circle cx="90" cy="68" r="3.5" fill="#2e86c1"/>
+    <text class="sub2" x="20" y="162" style="font-weight:700">ρ ≈ +0.9 同向</text>
+  </g>
+  <g transform="translate(175,0)">
+    <line class="ax" x1="0" y1="140" x2="120" y2="140"/><line class="ax" x1="0" y1="140" x2="0" y2="10"/>
+    <circle cx="18" cy="40" r="3.5" fill="#c0392b"/><circle cx="35" cy="90" r="3.5" fill="#c0392b"/><circle cx="50" cy="120" r="3.5" fill="#c0392b"/><circle cx="60" cy="55" r="3.5" fill="#c0392b"/><circle cx="75" cy="110" r="3.5" fill="#c0392b"/><circle cx="90" cy="35" r="3.5" fill="#c0392b"/><circle cx="105" cy="85" r="3.5" fill="#c0392b"/><circle cx="28" cy="130" r="3.5" fill="#c0392b"/><circle cx="68" cy="75" r="3.5" fill="#c0392b"/><circle cx="110" cy="125" r="3.5" fill="#c0392b"/>
+    <text class="sub2" x="20" y="162" style="font-weight:700">ρ ≈ 0 无线性关系</text>
+  </g>
+  <g transform="translate(320,0)">
+    <line class="ax" x1="0" y1="140" x2="120" y2="140"/><line class="ax" x1="0" y1="140" x2="0" y2="10"/>
+    <circle cx="15" cy="42" r="3.5" fill="#2e9e5b"/><circle cx="30" cy="58" r="3.5" fill="#2e9e5b"/><circle cx="45" cy="78" r="3.5" fill="#2e9e5b"/><circle cx="60" cy="95" r="3.5" fill="#2e9e5b"/><circle cx="75" cy="110" r="3.5" fill="#2e9e5b"/><circle cx="90" cy="125" r="3.5" fill="#2e9e5b"/><circle cx="105" cy="132" r="3.5" fill="#2e9e5b"/><circle cx="50" cy="70" r="3.5" fill="#2e9e5b"/><circle cx="82" cy="120" r="3.5" fill="#2e9e5b"/>
+    <text class="sub2" x="20" y="162" style="font-weight:700">ρ ≈ −0.9 反向</text>
+  </g>
+</svg>
+<p class="cap"><b>图 6-1</b>　相关系数的三个档位：散点「抱团」成斜线 = |ρ| 大；越散 = |ρ| 越接近 0。注意 ρ 只捕捉<b>线性</b>关系——抛物线形数据可以 ρ = 0 却「关系很强」。</p>
+</div>
+<div class="ex"><span class="lb">例3</span>已知 E(X) = 1，E(Y) = 2，D(X) = 4，D(Y) = 9，Cov(X,Y) = −1.8。求 ρ 及 D(X + Y)。<details class="sol"><summary>解</summary>
+σ_X = 2，σ_Y = 3。ρ = Cov/(σ_Xσ_Y) = −1.8/6 = <b>−0.3</b>（负向低相关）。<br>
+D(X+Y) = D(X) + D(Y) + 2Cov = 4 + 9 + 2×(−1.8) = <b>9.4</b>。<br>
+<b>体会</b>：若 X、Y 独立（Cov=0），D(X+Y) 会是 13——负相关让「和」的散布<b>变小</b>（一涨一跌互相抵消），这是组合投资「分散风险」的数学本质。</details></div>
+</section>
+
+<section id="c6s5">
+<h3>6.5　切比雪夫不等式</h3>
+<div class="def"><span class="lb">定义</span><b>切比雪夫不等式（Chebyshev）</b>：设 E(X) = μ，D(X) = σ²，则对任意 ε &gt; 0：
+<div class="f">P(|X − μ| ≥ ε) ≤ σ²/ε²　⇔　P(|X − μ| &lt; ε) ≥ 1 − σ²/ε²</div></div>
+<div class="thm"><span class="lb">原理</span><b>为什么重要</b>：它不需要知道 X 的分布长什么样——只要均值方差存在，就能给「偏离均值太远」的概率上界。对比经验法则（仅正态可用）：
+<table>
+<tr><th>偏离范围</th><th>正态分布（经验法则）</th><th>切比雪夫（任意分布）</th></tr>
+<tr><td>|X−μ| &lt; 2σ</td><td>≈ 95.4%</td><td>≥ 1 − 1/4 = 75%</td></tr>
+<tr><td>|X−μ| &lt; 3σ</td><td>≈ 99.7%</td><td>≥ 1 − 1/9 ≈ 88.9%</td></tr>
+</table>
+切比雪夫更松，但<b>普适</b>——分布未知时的安全网。它是第7章大数定律证明的骨架。</div>
+<div class="ex"><span class="lb">例4</span>某随机变量 X 的均值 μ = 3，方差 σ² = 1。用切比雪夫不等式估计 P(1 &lt; X &lt; 5) 的下界。<details class="sol"><summary>解</summary>
+P(1 &lt; X &lt; 5) = P(|X − 3| &lt; 2)，ε = 2。<br>
+下界 = 1 − σ²/ε² = 1 − 1/4 = <b>3/4 = 0.75</b>。<br>
+<b>读法</b>：无论 X 是什么分布（只要均值方差如上），落在均值 2 个标准差内的概率<b>至少</b> 75%。若额外知道 X 正态，可升级答 95.4%——先给普适答案，有分布信息再升级，是答题的标准姿势。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① E(X) = 「长期平均」：离散 Σxᵢpᵢ、连续 ∫xf dx；E(aX+b) = aE+b；<b>和的期望恒可拆</b>（不需独立），<b>积的期望需独立才拆</b>。<br>
+② D(X) = E(X²) − μ²；D(aX+b) = a²D(X)；和的方差需独立才直接相加（否则 +2Cov）。六大分布的均值方差表背熟。<br>
+③ 矩：k 阶原点矩 E(Xᵏ)、k 阶中心矩 E[(X−μ)ᵏ]；方差 = 2 阶中心矩；E(X²) = D + μ² 是桥梁。<br>
+④ Cov = E(XY) − E(X)E(Y)；ρ = Cov/(σ_Xσ_Y) ∈ [−1,1]，只度量<b>线性</b>关系；独立 ⇒ 不相关，不相关 ⇏ 独立（二维正态互推）。<br>
+⑤ 切比雪夫：P(|X−μ| &lt; ε) ≥ 1 − σ²/ε²，分布无关的普适下界；2σ 至少 75%、3σ 至少 88.9%。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>X ~ B(20, 0.1)：E(X) = ？D(X) = ？</li>
+<li>E(X) = 2，D(X) = 5，则 E(X²) = ？D(3X − 1) = ？</li>
+<li>X ~ N(0, 1)：E(X²) = ？（不用积分，用 D + μ²）</li>
+<li>ρ(X,Y) = 0 能推出 X 与 Y 独立吗？举一个反例。</li>
+<li>X 均值 3、方差 1，P(1 &lt; X &lt; 5) ≥ ？（切比雪夫）</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① E = np = <b>2</b>；D = npq = 20×0.1×0.9 = <b>1.8</b>。② E(X²) = D + μ² = 5 + 4 = <b>9</b>；D(3X−1) = 9×5 = <b>45</b>。③ D + μ² = 1 + 0 = <b>1</b>（标准正态的二阶矩 = 1，MLE 与卡方分布都会用到）。④ <b>不能</b>。反例：X ~ U(−1,1)，Y = X²——Cov = 0 但 Y 完全由 X 决定。⑤ 1 − 1/4 = <b>3/4</b>。</details></div>
+
+<h2 class="chapter" id="ch7">第七章　大数定律与中心极限定理<small>「为什么平均数稳定得像钟形」——一切统计推断的合法性来源</small></h2>
+<p>前面算的都是「已知分布求概率」。但真实世界反过来：我们只拿到样本，凭什么相信样本均值代表总体？凭什么说样本均值的分布是正态？本章给出两个定理，是整个数理统计（第8–11章）的理论根基：<b>大数定律</b>（样本均值 → 总体均值，解释「平均数为什么稳定」）与<b>中心极限定理</b>（独立变量之和 → 正态，解释「正态为什么无处不在」）。学完这两节，你会明白：所有置信区间和假设检验，都建立在它们之上。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第6章（期望方差运算）+ 第4章（正态分布）。<b>为什么排第七</b>：第8章抽样分布、第10章检验、第12章质控，全部默认「样本均值近似正态」——这个默认的合法性就来自本章。<b>支撑后续</b>：CLT → 第8章 t/正态近似、第10章所有 z/t 检验、第12章控制限；大数定律 → 用样本估计总体的全部理由。</div>
+<div class="tip"><span class="lb">大白话</span><b>大数定律</b>：独立重复做很多次，样本平均会「越来越贴住」真实平均——抛一万次硬币正面频率一定在 0.5 附近晃，不会飘到 0.3。它回答「<b>均值为什么可信</b>」。<b>中心极限定理</b>：把<b>大量独立</b>的随机因素加起来，不管各自是什么分布，总和的形状都「自动变成钟形」——身高（基因+营养+睡眠…几十个因素叠加）、测量误差、考试成绩，全是「大量小因素之和」，所以都是正态。它回答「<b>正态为什么无处不在</b>」。两一定理，一个说「中心稳」，一个说「形状钟」。</div>
+
+<section id="c7s1">
+<h3>7.1　依概率收敛与切比雪夫不等式</h3>
+<div class="def"><span class="lb">定义</span><b>依概率收敛</b>：设 X₁, X₂, … 为随机变量序列，a 为常数。若对任意 ε &gt; 0 有
+<div class="f">lim(n→∞) P(|Xₙ − a| ≥ ε) = 0　——记作 Xₙ →ᵖ a（Xₙ 依概率收敛于 a）</div>
+读法：n 足够大时，Xₙ <b>几乎总</b>落在 a 的 ε 邻域内（偏离的概率可以任意小）。</div>
+<div class="thm"><span class="lb">原理</span><b>切比雪夫不等式 → 依概率收敛的判据</b>：若 E(Xₙ) → a 且 D(Xₙ) → 0，则 Xₙ →ᵖ a。证明只用第6章切比雪夫：P(|Xₙ−a| ≥ ε) ≤ [D(Xₙ) + (E(Xₙ)−a)²]/ε² → 0。<b>记住结论即可</b>——它是大数定律的标准证明骨架。</div>
+</section>
+
+<section id="c7s2">
+<h3>7.2　大数定律</h3>
+<div class="def"><span class="lb">定义</span><b>切比雪夫大数定律</b>：X₁, …, Xₙ 相互独立，E(Xᵢ) = μᵢ，D(Xᵢ) = σᵢ² 且方差有公共上界，则
+<div class="f">Sₙ/n = (X₁+…+Xₙ)/n →ᵖ (μ₁+…+μₙ)/n　——样本均值依概率收敛于「均值序列的均值」</div>
+特殊情形：独立同分布（均值 μ、方差 σ² 有限）时，Sₙ/n →ᵖ <b>μ</b>。</div>
+<div class="def"><span class="lb">定义</span><b>伯努利大数定律</b>（大数定律的最初形态）：n 次独立试验中 A 发生次数 Xₙ ~ B(n, p)，则
+<div class="f">Xₙ/n →ᵖ p　——「频率依概率收敛于概率」</div></div>
+<div class="thm"><span class="lb">原理</span><b>为什么重要（三个应用口径）</b>：
+<div class="f">① 质量估计：抽 n 件测平均重量，n 足够大时样本均值 ≈ 总体均值 μ ——「用样本代替总体」有了理论依据<br>
+② 民调/问卷：样本支持率 ≈ 总体支持率 p（n 越大越稳）<br>
+③ 保险精算：n 张保单的平均赔付 ≈ 期望赔付（大数定律是保险业的数学根基）</div>
+<b>边界提醒</b>：大数定律要求「独立 + 方差有限」。若个别观测可能极端大（如幂律分布的财富），方差无穷，大数定律失效——样本均值可能<b>永远不收敛</b>，这是「平均财富」这类统计量常骗人的原因。</div>
+<div class="fig">
+<svg viewBox="0 0 460 200" role="img" aria-label="大数定律：样本均值随n收敛">
+  <line class="ax" x1="30" y1="160" x2="440" y2="160"/>
+  <line x1="30" y1="70" x2="440" y2="70" stroke="#1a5276" stroke-dasharray="5 4" stroke-width="1.6"/>
+  <text class="sub2" x="380" y="60" style="font-weight:700">总体均值 μ</text>
+  <text class="sub2" x="30" y="180">n = 2</text><text class="sub2" x="130" y="180">n = 10</text><text class="sub2" x="240" y="180">n = 50</text><text class="sub2" x="350" y="180">n = 200</text>
+  <circle cx="60" cy="120" r="5" fill="#c0392b"/><circle cx="100" cy="35" r="5" fill="#c0392b"/>
+  <circle cx="150" cy="55" r="5" fill="#e67e22"/><circle cx="175" cy="105" r="5" fill="#e67e22"/><circle cx="200" cy="85" r="5" fill="#e67e22"/>
+  <circle cx="265" cy="62" r="5" fill="#2e9e5b"/><circle cx="285" cy="78" r="5" fill="#2e9e5b"/><circle cx="305" cy="70" r="5" fill="#2e9e5b"/><circle cx="325" cy="80" r="5" fill="#2e9e5b"/>
+  <circle cx="375" cy="68" r="5" fill="#2e86c1"/><circle cx="395" cy="73" r="5" fill="#2e86c1"/><circle cx="415" cy="66" r="5" fill="#2e86c1"/><circle cx="430" cy="71" r="5" fill="#2e86c1"/>
+  <text class="sub2" x="46" y="145">散布大</text><text class="sub2" x="150" y="145">小些</text><text class="sub2" x="262" y="145">更集中</text><text class="sub2" x="368" y="145">贴住 μ</text>
+</svg>
+<p class="cap"><b>图 7-1</b>　大数定律的直观：每次「样本均值」是一个点，n 越大点群越向 μ 收拢——偏离 μ 的概率趋于 0。</p>
+</div>
+<div class="ex"><span class="lb">例1</span>某厂产品重量 X 均值 500g、标准差 20g。随机抽 100 件，求「样本均值落在 498g 到 502g 之间」的概率（用切比雪夫下界估计）。<details class="sol"><summary>解</summary>
+样本均值 X̄ 的均值 = 500，方差 = σ²/n = 400/100 = 4（标准差 2）。<br>
+P(498 &lt; X̄ &lt; 502) = P(|X̄ − 500| &lt; 2) ≥ 1 − 4/2² = 1 − 1 = 0 —— 切比雪夫下界退化。<br>
+换 ε：用 P(|X̄−500| ≥ 2σ̄) ≤ 1/4，得 P(|X̄−500| &lt; 2σ̄) ≥ <b>3/4</b>。<br>
+<b>体会</b>：切比雪夫只给「至少」的安全下界；若知道 X 正态，第7.4节 CLT 会给出 ≈ 95.4% 的精确值——先安全后精确。</details></div>
+</section>
+
+<section id="c7s3">
+<h3>7.3　棣莫弗–拉普拉斯定理</h3>
+<div class="def"><span class="lb">定义</span><b>棣莫弗–拉普拉斯（De Moivre–Laplace）积分定理</b>：Xₙ ~ B(n, p)，q = 1−p，则标准化后
+<div class="f">(Xₙ − np) / √(npq) → N(0, 1)　（n → ∞）<br>
+即：P((a ≤ Xₙ ≤ b)) ≈ Φ((b+0.5−np)/√npq) − Φ((a−0.5−np)/√npq)　——<b>正态近似二项</b>（±0.5 为连续性修正）</div>
+<b>局部极限定理</b>（单点概率版本）：P(Xₙ = k) ≈ <span class="frac"><span>1</span><span>√(2πnpq)</span></span> · e^{−(k−np)²/(2npq)}——「用正态密度值 × 宽度 1 近似单点概率」。</div>
+<div class="ex"><span class="lb">例2</span>某射手命中概率 p = 0.4，独立射击 1000 次，求命中次数落在 380 到 420 次之间的概率。<details class="sol"><summary>解</summary>
+X ~ B(1000, 0.4)：np = 400，npq = 1000×0.4×0.6 = 240，√240 ≈ 15.49。<br>
+<b>连续性修正</b>：P(380 ≤ X ≤ 420) = P(379.5 &lt; X &lt; 420.5) → P((379.5−400)/15.49 &lt; Z &lt; (420.5−400)/15.49) = P(−1.32 &lt; Z &lt; 1.32)。<br>
+= 2Φ(1.32) − 1 = 2×0.9066 − 1 = <b>0.8132</b>。<br>
+<b>套路</b>：二项 n 大时，直接算 C(n,k) 不现实——「标准化 → 查 Φ 表」是固定动作。</details></div>
+</section>
+
+<section id="c7s4">
+<h3>7.4　林德伯格–列维中心极限定理</h3>
+<div class="def"><span class="lb">定义</span><b>林德伯格–列维中心极限定理（Lindeberg–Lévy CLT）</b>：X₁, …, Xₙ 独立同分布，E(Xᵢ) = μ，D(Xᵢ) = σ² &lt; ∞。记 Sₙ = X₁+…+Xₙ，则
+<div class="f">(Sₙ − nμ) / (σ√n) → N(0, 1)　（n → ∞）<br>
+等价地：Sₙ ≈ N(nμ, nσ²)（n 足够大时）</div></div>
+<div class="thm"><span class="lb">原理</span><b>为什么「和」总是钟形</b>：独立意味着各因素的波动<b>不串谋</b>——正负偏差互相抵消，极端值被摊薄。数学上（特征函数/斯特林公式）可证：无论 Xᵢ 是均匀、二项还是别的什么分布，标准化后的和都趋向标准正态密度。这就是「正态分布是极限分布」的严格含义。<b>应用条件三问</b>：① 能不能写成「独立项之和」？② 各项独立吗？③ n 够大吗（经验 n ≥ 30 常可用，偏态严重时需更大）？</div>
+<div class="ex"><span class="lb">例3（CLT 标准题）</span>设 X₁, …, X₁₀₀₀₀ 独立同分布，E(Xᵢ) = 0.2，D(Xᵢ) = 0.04。求 P(S &gt; 2400) 的近似值，其中 S = ΣXᵢ。<details class="sol"><summary>解</summary>
+<b>第一步</b>：S 的均值 nμ = 10000×0.2 = 2000；方差 nσ² = 10000×0.04 = 400，标准差 σ√n = 20。<br>
+<b>第二步</b>（标准化）：P(S &gt; 2400) = P((S−2000)/20 &gt; (2400−2000)/20) ≈ P(Z &gt; 20)。<br>
+<b>第三步</b>：Z &gt; 20 的概率 ≈ 0（正态 3σ 外已是 0.13%，20σ 几乎为零）→ P ≈ <b>0</b>。<br>
+<b>读法</b>：S 偏离均值 2400 相当于 20 个标准差——CLT 不仅给近似分布，还直接「宣判」这类事件几乎不可能发生。</details></div>
+<div class="tip"><span class="lb">两个定理的分工</span>大数定律说「<b>中心</b>稳」（Sₙ/n → μ，只管均值不漂移）；中心极限定理说「<b>形状</b>钟」（标准化后的和 → 正态，给出整个分布的形状）。大数定律是 CLT 的「一阶结论」（只要求方差有限），CLT 多给了「涨落的形状」。答题时：问「样本均值的收敛」→ 大数定律；问「样本均值/和的分布、概率区间」→ CLT。</div>
+</section>
+
+<div class="demo" id="demo7">
+<h4 style="margin:0 0 6px">🎮 动手试试：亲眼看见「稳定」与「钟形」</h4>
+<p style="margin:8px 0"><b>实验一 · 大数定律</b>：反复抛硬币，看正面频率从「乱晃」到「逐渐贴住 0.5」。抛得越多越接近 0.5——这就是「频率 →ᵖ 概率」的意思。</p>
+<div class="demo-row"><button type="button" class="coinbtn" data-n="10">抛 10 次</button><button type="button" class="coinbtn" data-n="100">抛 100 次</button><button type="button" class="coinbtn" data-n="1000">抛 1000 次</button><button type="button" class="coinbtn" data-n="10000">抛 1 万次</button></div>
+<div class="demo-bar"><div class="h" id="demoHeads" style="width:50%">正面</div></div>
+<p style="margin:8px 0">累计已抛 <b><span id="demoTrials">0</span></b> 次，当前正面频率 = <b><span id="demoFreq">0.5000</span></b>（绿条宽度 = 频率）</p>
+<p style="margin:8px 0"><b>实验二 · 中心极限定理</b>：从一个很歪的分布（指数分布）里抽 n 个数取平均，重复 600 次，看「平均数们」的分布（横轴标准化到 [−3.5, 3.5]）。n = 1 时是原分布的歪形状；n 变大后山越来越「钟形」——这就是「独立随机变量之和 → 正态」。</p>
+<div class="demo-row"><button type="button" class="histbtn" data-n="1">n = 1</button><button type="button" class="histbtn" data-n="5">n = 5</button><button type="button" class="histbtn on" data-n="25">n = 25</button><button type="button" class="histbtn" data-n="100">n = 100</button></div>
+<div class="demo-hist" id="demoHist"></div>
+<p style="margin:8px 0 0;font-size:13px;color:#4a5560">提示：多点几次会看到不同的「随机抖动」——<b>形状稳定、细节随机</b>。这正是概率与随机的差别：单次结果不可预测，长期规律可计算。</p>
+</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 依概率收敛：P(|Xₙ−a| ≥ ε) → 0；判据「均值收敛 + 方差 → 0」（切比雪夫骨架）。<br>
+② 大数定律：独立（同分布）时样本均值 Sₙ/n →ᵖ μ；伯努利版本：频率 →ᵖ p。「用样本代替总体」的合法性来源。<br>
+③ 棣莫弗–拉普拉斯：B(n,p) 标准化 → N(0,1)；n 大时用正态近似二项，<b>记得 ±0.5 连续性修正</b>。<br>
+④ CLT（林德伯格–列维）：i.i.d. 有均值 μ、方差 σ² → Sₙ ≈ N(nμ, nσ²)，(Sₙ−nμ)/(σ√n) ≈ N(0,1)。「大量独立因素之和 → 钟形」，正态无处不在的原因。<br>
+⑤ 两个定理分工：大数定律管「中心稳」，CLT 管「形状钟」；应用三问：能写成独立和？独立吗？n 够大吗？<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>抛 n 次硬币，正面频率依概率收敛于？（大数定律哪个版本）</li>
+<li>X₁…X₁₀₀₀₀ i.i.d.，μ = 0.2，σ² = 0.04，S = ΣXᵢ。S 的近似分布 = ？</li>
+<li>同一题：P(S &gt; 2400) ≈ ？</li>
+<li>X ~ B(200, 0.1)，用棣莫弗–拉普拉斯近似 P(X ≥ 25) = ？（Φ(1.06) ≈ 0.8554）</li>
+<li>「样本均值随 n 增大而稳定」对应哪个定理？「总和的形状趋近钟形」对应哪个定理？</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① <b>1/2</b>，伯努利大数定律（频率 →ᵖ p）。② S ≈ <b>N(2000, 400)</b>（均值 nμ = 2000，方差 nσ² = 400，σ_S = 20）。③ P(Z &gt; 20) ≈ <b>0</b>。④ np = 20，npq = 18，σ = √18 ≈ 4.24；P(X ≥ 25) = P(X &gt; 24.5) → Z &gt; (24.5−20)/4.24 = 1.06 → 1 − 0.8554 ≈ <b>0.1446</b>。⑤ 前者 = <b>大数定律</b>（中心稳），后者 = <b>CLT</b>（形状钟）。</details></div>
+
+<h2 class="chapter" id="ch8">第八章　抽样分布<small>把视角换成「统计量自己的分布」——三大分布登场</small></h2>
+<p>前七章研究的是「一个随机变量的分布」。从这一章开始，研究对象换成<b>从样本算出来的量</b>（样本均值、样本方差）——它们自己也是随机变量，也有分布。这个「统计量的分布」叫<b>抽样分布</b>，是假设检验与置信区间的直接原料。本章的三大分布（χ²、t、F）全部「出身正态」，是第10章所有检验统计量的分布来源——第10章的每一个检验，统计量都来自本章。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第4章（正态分布）、第6章（期望方差运算）、第7章（CLT）。<b>为什么排第八</b>：三大分布是第10章检验统计量的「分布身份证」，不先认识它们，检验就是无头苍蝇。<b>支撑后续</b>：t 分布 → 第10章均值检验（σ 未知）、第11章回归系数检验；F 分布 → 第11章回归显著性检验；χ² → 第10章方差检验。</div>
+<div class="tip"><span class="lb">大白话</span>总体 = 一大群人（或一大批产品）；样本 = 抽出来的 n 个人。每次抽的样本不同，算出的「样本均值」也不同——所以样本均值自己也是个随机变量，有它自己的分布（通常比总体<b>更集中</b>，标准差是 σ/√n）。三大分布都是「正态的亲戚」：<b>χ²</b> = 几个标准正态的<b>平方和</b>（总是正的，右偏胖尾巴，用来衡量「离均值多远」）；<b>t</b> = 「正态 ÷ 方差的平方根」（σ 用样本估计后尾巴变厚，小样本的保守版正态）；<b>F</b> = 「两个 χ² 各自除以自由度之比」（两个方差比的分布，恒为正）。自由度 = 数据里「自由摆动的个数」，被估计掉的参数每个扣 1 个。</div>
+
+<section id="c8s1">
+<h3>8.1　总体、样本与简单随机抽样</h3>
+<div class="def"><span class="lb">定义</span><b>总体（Population）</b>：研究对象的全体，用其分布 X 描述（个体取自总体）。<b>样本（Sample）</b>：X₁, X₂, …, Xₙ（n 个随机变量，不是具体数值；具体抽到的数值叫<b>样本观测值</b> x₁, …, xₙ）。<b>简单随机抽样</b>：X₁, …, Xₙ <b>相互独立</b>且与总体<b>同分布</b>——即独立同分布（i.i.d.），与总体同分布。本书后续默认都是简单随机抽样。</div>
+<div class="def"><span class="lb">定义</span><b>统计量（Statistic）</b>：样本 X₁, …, Xₙ 的函数 g(X₁,…,Xₙ)，且<b>不含任何未知参数</b>。常见统计量：样本均值 X̄、样本方差 S²、样本最大/最小值、极差 R = max − min、样本 k 阶矩 Aₖ = (1/n)ΣXᵢᵏ。统计量仍是随机变量（样本换一批，值就变），它的分布即<b>抽样分布</b>。</div>
+</section>
+
+<section id="c8s2">
+<h3>8.2　样本矩与样本方差</h3>
+<div class="def"><span class="lb">定义</span><b>样本均值</b>：X̄ = (1/n)ΣXᵢ。<b>样本二阶中心矩（样本方差）</b>：
+<div class="f">S² = <span class="frac"><span>1</span><span>n−1</span></span> · Σᵢ (Xᵢ − X̄)²　——注意分母是 n−1，不是 n！</div></div>
+<div class="thm"><span class="lb">原理</span><b>样本均值与样本方差的性质</b>（设总体均值 μ、方差 σ²）：
+<div class="f">E(X̄) = μ（无偏）；　D(X̄) = σ²/n（样本比个体「稳 √n 倍」）<br>
+E(S²) = σ²（无偏）——这正是分母取 n−1 的原因：Σ(Xᵢ−X̄)² 的期望是 (n−1)σ²（X̄ 本身是数据算出来的，「用掉了 1 个自由度」，把散布<b>算小</b>了，除以 n−1 校正回来）<br>
+特别地：X ~ N(μ, σ²) 时，X̄ 与 S² <b>相互独立</b>（正态的独有性质，一般分布不成立）</div></div>
+<div class="tip"><span class="lb">为什么 σ/√n</span>：「平均」天然摊薄波动——n 个独立波动取平均，标准差缩为 1/√n。这就是「样本量翻 4 倍，估计精度翻倍」的数学来源（√4 = 2），也是第12章 A/B 测试样本量公式的骨架。</div>
+</section>
+
+<section id="c8s3">
+<h3>8.3　三大分布：χ²、t、F</h3>
+<div class="def"><span class="lb">定义</span>设 X₁, …, Xₖ 独立且都 ~ N(0, 1)，则
+<div class="f">χ² 分布：X₁² + X₂² + … + Xₖ² ~ χ²(k)　——自由度为 k 的卡方分布<br>
+t 分布：X ~ N(0,1)，Y ~ χ²(k)，X 与 Y 独立 → <span class="frac"><span>X</span><span>√(Y/k)</span></span> ~ t(k)<br>
+F 分布：U ~ χ²(k₁)，V ~ χ²(k₂)，U 与 V 独立 → <span class="frac"><span>U/k₁</span><span>V/k₂</span></span> ~ F(k₁, k₂)</div>
+<b>性质速记</b>：
+<table class="t-txt">
+<tr><th>分布</th><th>取值范围</th><th>形状</th><th>均值 / 方差</th><th>极限性质</th></tr>
+<tr><td>χ²(k)</td><td>(0, +∞)</td><td>右偏，k 大趋对称</td><td>k ／ 2k</td><td>k→∞ 时 (χ²(k)−k)/√(2k) → N(0,1)</td></tr>
+<tr><td>t(k)</td><td>(−∞, +∞)</td><td>对称、比正态<b>尾巴厚</b></td><td>0 ／ k/(k−2)（k&gt;2）</td><td>k→∞ 时 t(k) → N(0,1)</td></tr>
+<tr><td>F(k₁,k₂)</td><td>(0, +∞)</td><td>右偏</td><td>k₂/(k₂−2)（k₂&gt;2）</td><td>若 X~F(k₁,k₂) 则 1/X ~ F(k₂,k₁)（倒数互换）</td></tr>
+</table></div>
+<div class="fig">
+<svg viewBox="0 0 460 260" role="img" aria-label="χ²分布曲线族">
+  <line class="ax" x1="40" y1="220" x2="430" y2="220"/>
+  <line class="ax" x1="40" y1="220" x2="40" y2="20"/>
+  <text class="sub2" x="400" y="236">x</text>
+  <path class="cur" d="M 42 220 C 44 120, 48 60, 56 48 C 70 30, 110 210, 170 216" stroke="#c0392b" stroke-width="2.2"/>
+  <text class="sub2" x="80" y="80" fill="#c0392b" style="font-weight:700">χ²(2)</text>
+  <path class="cur" d="M 42 220 C 50 150, 70 90, 92 78 C 120 63, 160 150, 230 216" stroke="#2e86c1" stroke-width="2.2"/>
+  <text class="sub2" x="120" y="120" fill="#2e86c1" style="font-weight:700">χ²(5)</text>
+  <path class="cur" d="M 42 220 C 60 190, 110 120, 150 112 C 200 103, 250 170, 320 218" stroke="#2e9e5b" stroke-width="2.2"/>
+  <text class="sub2" x="220" y="140" fill="#2e9e5b" style="font-weight:700">χ²(10)</text>
+  <text class="sub2" x="60" y="248">自由度 k 越大：曲线越靠右、越矮胖、越接近对称（均值 = k）</text>
+</svg>
+<p class="cap"><b>图 8-1</b>　χ² 分布族：全是正数（平方和），右偏；k 增大后峰值右移（均值=k）、形状趋于钟形。</p>
+</div>
+<div class="thm"><span class="lb">原理</span><b>三大分布的共同出身：正态</b>。正因为都从 N(0,1) 和正态总体的样本构造出来，它们才是<b>正态总体</b>推断的专属工具——总体非正态时，这三个分布的精确性不再成立（大样本可退回 CLT 的正态近似）。记住这条「出身论」，第10章选检验方法时就不会乱：正态 + 参数已知/未知 → N/t/χ²/F 精确；非正态 + 大样本 → z 近似。</div>
+</section>
+
+<section id="c8s4">
+<h3>8.4　正态总体的抽样分布</h3>
+<div class="def"><span class="lb">定义</span>设 X₁, …, Xₙ 来自正态总体 N(μ, σ²) 的简单随机样本，X̄ 为样本均值，S² 为样本方差。以下五个结论是<b>第10章全部检验的统计量来源</b>（默写级）：
+<div class="f">① X̄ ~ N(μ, σ²/n)<br>
+② (n−1)S²/σ² ~ χ²(n−1)<br>
+③ Z = (X̄ − μ)/(σ/√n) ~ N(0, 1)　——σ <b>已知</b>时用<br>
+④ T = (X̄ − μ)/(S/√n) ~ t(n−1)　——σ <b>未知</b>、用 S 替代 σ 时<br>
+⑤ X̄ 与 S² 相互独立</div>
+读法：①③④ 都是「样本均值减去它的期望、除以它的标准差」——标准化三件套，只是标准差用真值 σ（得 N）还是估计值 S（得 t）的区别。</div>
+<div class="tip"><span class="lb">自由度为什么是 n−1</span>：Σ(Xᵢ−X̄)² 里 Xᵢ 有 n 个，但它们被「X̄ 固定」这一个条件约束（离差和必为 0），只剩 n−1 个能自由摆动。一般规律：<b>自由度 = 观测数 − 被估计掉的参数数</b>。这个「自由度账本」是三大分布通用规则。</div>
+<div class="ex"><span class="lb">例1</span>从 N(μ, 4) 总体抽 n = 16 的样本（σ² = 4，σ = 2）。求：① X̄ 的分布；② (15S²)/4 的分布；③ (X̄−μ)/(S/4) 的分布。<details class="sol"><summary>解</summary>
+① X̄ ~ N(μ, 4/16) = <b>N(μ, 0.25)</b>（标准差 σ/√n = 2/4 = 0.5）。<br>
+② 由 ② 条：(n−1)S²/σ² = 15S²/4 ~ <b>χ²(15)</b>。<br>
+③ S/√n = S/4，故 (X̄−μ)/(S/4) ~ <b>t(15)</b>（σ 未知时把 Z 换成 T 的标准动作）。<br>
+<b>套路</b>：正态总体 + 样本 → 先写 n 与 n−1，再对号入座 ①–⑤。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 总体（分布 X）→ 样本（X₁…Xₙ，i.i.d.）→ 统计量（样本的函数、不含未知参数）→ 抽样分布（统计量的分布）。<br>
+② X̄：E = μ，D = σ²/n（平均摊薄波动，稳 √n 倍）；S² 分母 n−1 是为了<b>无偏</b>（E(S²) = σ²）。<br>
+③ 三大分布都出身正态：χ²(k) = 标准正态平方和（正、右偏，E=k, D=2k）；t(k) = 正态 ÷ √(χ²/k)（对称、尾巴厚，k→∞ → N）；F(k₁,k₂) = (χ²₁/k₁)/(χ²₂/k₂)（正、倒数互换）。<br>
+④ 正态总体五结论：X̄~N(μ,σ²/n)；(n−1)S²/σ²~χ²(n−1)；(X̄−μ)/(σ/√n)~N(0,1)；(X̄−μ)/(S/√n)~t(n−1)；X̄ ⊥ S²。<br>
+⑤ 自由度账本：自由度 = 观测数 − 被估计参数数。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>X ~ N(μ, σ²)，n = 25。X̄ 的均值与方差 = ？</li>
+<li>为什么样本方差分母是 n−1 而不是 n？（一句话）</li>
+<li>σ 未知时，(X̄−μ)/(S/√n) 服从什么分布？自由度 = ？</li>
+<li>χ²(8) 的均值与方差 = ？t(30) 与 N(0,1) 谁尾巴更厚？</li>
+<li>若 X ~ F(4, 9)，则 1/X ~ ？</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① E(X̄) = μ，D(X̄) = <b>σ²/25</b>。② 除以 n−1 使 E(S²) = σ²（<b>无偏估计</b>）——X̄ 用掉 1 个自由度，除以 n 会系统性低估。③ <b>t(n−1) = t(24)</b>（σ 被 S 替代，尾巴变厚，更保守）。④ χ²(8)：E = <b>8</b>，D = <b>16</b>；t(30) 尾巴更厚（t 永远比正态厚，k→∞ 才趋同）。⑤ <b>F(9, 4)</b>（F 分布倒数互换自由度）。</details></div>
+
+<h2 class="chapter" id="ch9">第九章　参数估计<small>「用样本猜参数」：矩估计与最大似然</small></h2>
+<p>分布的形状我们知道了（比如「是正态」），但参数是多少（μ、σ 几？）——只能从样本<b>猜</b>。参数估计就是给「猜」制定规则：本章学两个主流方法——<b>矩估计</b>（样本均值配总体均值，快而糙）与<b>最大似然估计 MLE</b>（「哪个参数值最可能产生这堆数据」，慢而准，机器学习的地基）。最后用三条标准（无偏、有效、相合）评判猜得好不好。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第4章（分布与密度——写似然要用）、第8章（样本矩）、求导运算。<b>为什么排第九</b>：估计是「从数据到参数」的第一步，检验（第10章）是它的姊妹篇——一个求值、一个做判断。<b>支撑后续</b>：MLE 的负对数似然 = 机器学习的交叉熵损失函数；MLE 的性质（一致性）→ 第12章大样本推断。</div>
+<div class="tip"><span class="lb">大白话</span><b>矩估计</b> = 「对号入座」：总体均值的公式里有参数，就让「样本均值 = 总体均值」解出来——简单直接，像用天平称平均重量。<b>最大似然</b> = 「哪个参数最像生出了这堆数据」：把每个数据点的密度乘起来（似然函数），看哪个参数让「这组数据同时出现的可能性」最大——就像侦探找「最符合现场证据的嫌疑人」。MLE 通常比矩估计更准（用满了数据的形状信息，不只用均值）。评价猜得好不好看三条：<b>无偏</b>（平均不偏不倚）、<b>有效</b>（波动最小）、<b>相合</b>（样本越多越接近真值）。</div>
+
+<section id="c9s1">
+<h3>9.1　点估计与矩估计法</h3>
+<div class="def"><span class="lb">定义</span><b>参数估计</b>：总体分布族 F(x; θ) 的形式已知，参数 θ（可以是向量）未知，利用样本 X₁,…,Xₙ 构造 θ 的估计值。<b>点估计</b>：给出一个数 θ̂；<b>区间估计</b>：给出一个区间 [L, U]（置信区间，见 9.4）。点估计给「一个数」，区间估计给「一个范围 + 可信度」。</div>
+<div class="def"><span class="lb">定义</span><b>矩估计法（Method of Moments）</b>：把<b>样本矩</b>对准<b>总体矩</b>，解方程得参数：
+<div class="f">A₁ = (1/n)ΣXᵢ 对准 E(X)；　A₂ = (1/n)ΣXᵢ² 对准 E(X²)　——k 个参数列 k 个方程</div></div>
+<div class="ex"><span class="lb">例1</span>设 X ~ U(0, θ)（θ &gt; 0 未知），样本 X₁,…,Xₙ。求 θ 的矩估计。<details class="sol"><summary>解</summary>
+<b>第一步</b>：E(X) = (0+θ)/2 = θ/2（均匀分布均值）。<br>
+<b>第二步</b>：令样本均值 = 总体均值：X̄ = θ/2。<br>
+<b>第三步</b>：解出 <b>θ̂ = 2X̄</b>。<br>
+<b>检验合理性</b>：若观测值 max(xᵢ) 比 2X̄ 还大（比如样本 {0.1, 0.1, 0.9}，2X̄ = 0.7 &lt; 0.9）——θ̂ 小于样本最大值，与「U(0,θ) 的取值不可能超过 θ」矛盾！矩估计<b>不用满数据的全部信息</b>（只用了均值），这种「小样本翻车」是它的固有缺陷——这正是 MLE 登场的理由。</details></div>
+<div class="ex"><span class="lb">例2</span>设 X ~ B(n, p)（n 已知，p 未知），求 p 的矩估计。<details class="sol"><summary>解</summary>
+E(X) = np → 令 X̄ = np → <b>p̂ = X̄/n</b> = 样本中「成功次数」/ 总试验数（即频率）。频率估计概率——伯努利大数定律的估计版。</details></div>
+</section>
+
+<section id="c9s2">
+<h3>9.2　最大似然估计法</h3>
+<div class="def"><span class="lb">定义</span><b>似然函数</b>：设样本独立，观测到 x₁,…,xₙ，把「联合密度/联合概率」看成 θ 的函数：
+<div class="f">L(θ) = Πᵢ f(xᵢ; θ)（连续）或 Πᵢ P(X=xᵢ; θ)（离散）——「在参数 θ 下，这批数据同时出现的概率」<br>
+<b>最大似然估计（MLE）</b>：使 L(θ) 取最大的 θ̂。等价地最大化对数似然 l(θ) = ln L(θ) = Σᵢ ln f(xᵢ; θ)（乘号变加号，求导方便；ln 单调不减，最优点不变）</div></div>
+<div class="thm"><span class="lb">原理</span><b>MLE 四步法（固定流程）</b>：
+<div class="f">① 写 L(θ)（把 n 个密度乘起来，代入观测值）<br>
+② 取对数 l(θ) = ln L(θ)<br>
+③ 求导令 l′(θ) = 0（<b>似然方程</b>），解出候选 θ̂<br>
+④ 验证：l″(θ̂) &lt; 0 或端点比较，确认是最大值（不是鞍点/最小值）</div>
+<b>不变性</b>：若 θ̂ 是 θ 的 MLE，则 g(θ̂) 是 g(θ) 的 MLE——估计 σ 不用重做，直接开根号。</div>
+<div class="ex"><span class="lb">例3（MLE 标准题）</span>设 X₁,…,Xₙ ~ N(μ, σ²)，μ、σ² 均未知。求两者的 MLE。<details class="sol"><summary>解</summary>
+<b>① 似然</b>：L(μ,σ²) = Π (1/√(2πσ²)) e^{−(xᵢ−μ)²/2σ²}。<br>
+<b>② 对数</b>：l = −(n/2)ln(2π) − (n/2)lnσ² − (1/2σ²)Σ(xᵢ−μ)²。<br>
+<b>③ 对 μ 求偏导</b>：∂l/∂μ = (1/σ²)Σ(xᵢ−μ) = 0 → Σxᵢ − nμ = 0 → <b>μ̂ = X̄</b>。<br>
+<b>对 σ² 求偏导</b>：∂l/∂σ² = −n/(2σ²) + (1/(2(σ²)²))Σ(xᵢ−μ)² = 0 → <b>σ̂² = (1/n)Σ(xᵢ−X̄)²</b>（把 μ 代入为 μ̂）。<br>
+<b>④ 验证</b>：∂²l/∂μ² = −n/σ² &lt; 0 ✓；∂²l/∂(σ²)² 在 σ̂² 处 &lt; 0 ✓。<br>
+<b>重要观察</b>：MLE 的 σ̂² 分母是 <b>n</b>，而样本方差 S² 分母是 n−1——MLE <b>有偏</b>（E(σ̂²) = (n−1)σ²/n），但一致性仍在（n→∞ 时偏差消失）。「无偏」与「似然最大」是两种价值取向，MLE 选了后者。</details></div>
+<div class="ex"><span class="lb">例4</span>设 X₁,…,Xₙ ~ E(λ)（指数分布，λ 未知），求 λ 的 MLE。<details class="sol"><summary>解</summary>
+l(λ) = Σ[ln λ − λxᵢ] = n ln λ − λΣxᵢ。<br>
+dl/dλ = n/λ − Σxᵢ = 0 → <b>λ̂ = n/Σxᵢ = 1/X̄</b>。<br>
+（验证：d²l/dλ² = −n/λ² &lt; 0 ✓。）指数分布「平均寿命 1/λ 的倒数」被样本平均倒数估计——直觉一致。</details></div>
+<div class="tip"><span class="lb">MLE 与机器学习的桥</span>：训练分类器/回归模型 = 最大化「模型产生观测数据的概率」= 最大化似然 = 最小化<b>负对数似然</b>。逻辑回归的损失函数（交叉熵）就是伯努利/多项分布的负对数似然；高斯噪声下的最小二乘损失就是正态似然的负对数似然（忽略常数项）。<b>你学的 MLE，就是深度学习训练目标的数学原型。</b></div>
+</section>
+
+<section id="c9s3">
+<h3>9.3　估计量的评价：无偏、有效、相合</h3>
+<div class="def"><span class="lb">定义</span>三条评价标准（设 θ̂ 是 θ 的估计量，X₁,…,Xₙ 可重复抽样）：
+<div class="f">① <b>无偏性</b>：E(θ̂) = θ——「长期平均不偏不倚」（单次可能偏，平均不偏）<br>
+② <b>有效性</b>：无偏估计量中，方差更小者更有效——「波动最小，最稳」<br>
+③ <b>相合性（一致性）</b>：θ̂ →ᵖ θ（n→∞）——「样本越多越接近真值」（大数定律的直接应用）</div></div>
+<div class="ex"><span class="lb">例5</span>设 X₁,…,Xₙ i.i.d.，E(X) = μ，D(X) = σ²。比较 μ 的两个估计量：θ̂₁ = X̄ 与 θ̂₂ = (X₁ + X₃)/2。<details class="sol"><summary>解</summary>
+<b>无偏性</b>：E(θ̂₁) = μ ✓；E(θ̂₂) = (μ+μ)/2 = μ ✓ ——都无偏。<br>
+<b>有效性</b>：D(θ̂₁) = σ²/n；D(θ̂₂) = (σ²+σ²)/4 = σ²/2。n &gt; 2 时 σ²/n &lt; σ²/2 → <b>θ̂₁（X̄）更有效</b>。<br>
+<b>相合性</b>：X̄ →ᵖ μ（大数定律）✓；θ̂₂ 只用 2 个观测，n 增大时信息不增加 → 不收敛到 μ 的「更准」值（相合性弱）。<br>
+<b>结论</b>：都用满数据（X̄）优于只用部分数据（θ̂₂）——「信息用满」是估计的普遍原则，与 MLE 的精神一致。</details></div>
+<div class="thm"><span class="lb">原理</span><b>三条标准的优先级</b>：相合性是「底线」（n 大时总得对）；无偏性是「公平」；有效性是「精度」。实践中：MLE 大样本下<b>既一致又渐近有效</b>（渐近正态：√n(θ̂−θ) → N(0, I(θ)⁻¹)，I 为 Fisher 信息量）——这是「为什么现代统计/机器学习默认用 MLE」的终极理由。</div>
+</section>
+
+<section id="c9s4">
+<h3>9.4　区间估计：置信区间</h3>
+<p>点估计给「一个数」，但没带误差范围的数像没有刻度的指针——知道方向不知道能偏多远。区间估计给「一个区间 + 一个可信度」：我有 95% 的把握说真值在这个区间里。它是 A/B 测试报告、质检报告、医学试验报告里最核心的输出。</p>
+<div class="def"><span class="lb">定义</span><b>（1−α）置信区间</b>：由样本构造的区间 [L(X₁,…,Xₙ), U(X₁,…,Xₙ)]，使得<b>抽样之前</b>它覆盖真值 θ 的概率恰为 1−α（常用 95%，α = 0.05）。三个标准形式（全是「中心 ± 临界值 × 标准误」）：
+<div class="f">均值，σ 已知：X̄ ± z_{α/2} · σ/√n　（z_{0.025} = 1.96）<br>
+均值，σ 未知（正态总体）：X̄ ± t_{α/2}(n−1) · S/√n　——与第10章检验同一口径：「σ 已知用 z、未知用 t」<br>
+比例 p（大样本）：p̂ ± z_{α/2} · √[p̂(1−p̂)/n]</div></div>
+<div class="thm"><span class="lb">原理</span><b>全书最经典的误读（必读）</b>：「95% 置信区间 [4.9, 5.2] 表示 μ 有 95% 的概率落在这个区间里」——<b>错</b>。区间算出来之后就固定了，μ 也是固定的：μ 要么在里面、要么不在，不存在「概率」。正确说法：若反复抽样、用同一方法反复构造区间，<b>长期看 95% 的区间会覆盖 μ</b>。95% 描述的是<b>方法的长期覆盖率</b>，不是这个区间的概率。<b>区间是随机的，μ 是固定的</b>——一句话记住。</div>
+<div class="fig">
+<svg viewBox="0 0 440 240" width="100%" role="img" aria-label="置信区间覆盖示意">
+<line x1="220" y1="18" x2="220" y2="212" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="220" y="12" font-size="12" fill="#2d3748" text-anchor="middle" font-weight="700">μ（固定）</text>
+<line x1="150" y1="34" x2="300" y2="34" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="150" y1="29" x2="150" y2="39" stroke="#2e9e5b" stroke-width="3"/><line x1="300" y1="29" x2="300" y2="39" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="120" y1="59" x2="260" y2="59" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="120" y1="54" x2="120" y2="64" stroke="#2e9e5b" stroke-width="3"/><line x1="260" y1="54" x2="260" y2="64" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="250" y1="84" x2="390" y2="84" stroke="#c0392b" stroke-width="3"/>
+<line x1="250" y1="79" x2="250" y2="94" stroke="#c0392b" stroke-width="3"/><line x1="390" y1="79" x2="390" y2="94" stroke="#c0392b" stroke-width="3"/>
+<line x1="180" y1="109" x2="330" y2="109" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="180" y1="104" x2="180" y2="114" stroke="#2e9e5b" stroke-width="3"/><line x1="330" y1="104" x2="330" y2="114" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="90" y1="134" x2="235" y2="134" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="90" y1="129" x2="90" y2="139" stroke="#2e9e5b" stroke-width="3"/><line x1="235" y1="129" x2="235" y2="139" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="200" y1="159" x2="350" y2="159" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="200" y1="154" x2="200" y2="164" stroke="#2e9e5b" stroke-width="3"/><line x1="350" y1="154" x2="350" y2="164" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="140" y1="184" x2="280" y2="184" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="140" y1="179" x2="140" y2="189" stroke="#2e9e5b" stroke-width="3"/><line x1="280" y1="179" x2="280" y2="189" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="110" y1="209" x2="240" y2="209" stroke="#2e9e5b" stroke-width="3"/>
+<line x1="110" y1="204" x2="110" y2="214" stroke="#2e9e5b" stroke-width="3"/><line x1="240" y1="204" x2="240" y2="214" stroke="#2e9e5b" stroke-width="3"/>
+<text x="408" y="88" font-size="11.5" fill="#c0392b" text-anchor="middle">漏了</text>
+<text x="220" y="232" font-size="12.5" fill="#2d3748" text-anchor="middle">每根横条 = 一次「抽样 → 构造区间」；长期约 95% 的横条盖住 μ，漏掉的 5% 就是误差率</text>
+</svg>
+<p class="cap"><b>图9-1</b>　置信区间的正确读法：μ（竖虚线）固定不动；每次抽样得到的区间（横条）是随机的。8 次里 1 次漏掉很正常——「95%」是这种漏法在长期中的比例，不是某一根横条的概率。</p>
+</div>
+<div class="ex"><span class="lb">例6（均值区间，σ 未知用 t）</span>正态总体，n = 36，X̄ = 500，S = 18。求 μ 的 95% 置信区间（t_{0.025}(35) = 2.030）。<details class="sol"><summary>解答</summary>
+标准误 = S/√n = 18/6 = 3。区间 = 500 ± 2.030×3 = 500 ± 6.09 → <b>[493.91, 506.09]</b>。<br>
+<b>规范表述</b>：「μ ≈ 500，95% CI [493.9, 506.1]」。<br>
+<b>读法</b>：用这个方法反复做，长期 95% 的区间会盖住 μ。不要说「μ 有 95% 概率在这个区间里」。</details></div>
+<div class="ex"><span class="lb">例7（比例区间）</span>随机抽 400 名访客，32 人下单。求转化率 p 的 95% 置信区间。<details class="sol"><summary>解答</summary>
+p̂ = 32/400 = 0.08。标准误 = √(0.08×0.92/400) = √0.000184 ≈ 0.01357。<br>
+0.08 ± 1.96×0.01357 = 0.08 ± 0.0266 → <b>[0.053, 0.107]</b>（即 5.3%–10.7%）。<br>
+<b>应用</b>：A/B 测试报告里一定要附区间：「转化率 8%（95% CI 5.3%–10.7%）」比单报「8%」诚实得多——区间宽度直接告诉你这个数字有多「悬」。</details></div>
+<div class="tip"><span class="lb">区间宽度回答三个问题</span>区间宽度 = 2 × 临界值 × 标准误。① 想要更窄？加大 n——宽度 ∝ 1/√n，样本量翻 4 倍宽度减半；② 想要更「自信」（99%）？临界值变大、区间变宽——<b>精度与可信度是跷跷板</b>；③ 给定目标半宽 d 反推样本量：n ≈ (z_{α/2}σ/d)²。实验设计前必问「要什么精度、预算多少样本」——第 12.2 节的样本量公式就是它的实战版。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 点估计 = 给参数一个数；矩估计 = 样本矩对准总体矩解方程（快，但可能浪费信息甚至出界）。<br>
+② MLE 四步：写 L → 取 ln → 求导置零 → 验证最大；MLE 具<b>不变性</b>（g(θ̂) 是 g(θ) 的 MLE）。<br>
+③ 正态 MLE：μ̂ = X̄，σ̂² = (1/n)Σ(xᵢ−X̄)²（分母 n，<b>有偏</b>但渐近最优）；指数 MLE：λ̂ = 1/X̄。<br>
+④ 三标准：无偏 E(θ̂)=θ；有效（无偏中方差最小）；相合 θ̂→ᵖθ（大数定律）。<br>
+⑤ MLE = 机器学习训练目标的数学原型（负对数似然 = 交叉熵/高斯最小二乘损失）。<br>
+⑥ 置信区间 = 中心 ± 临界值 × 标准误：σ 已知用 z、未知用 t、比例用 p̂ 的标准误；「95%」= 方法的长期覆盖率，不是「μ 在这个区间的概率」（区间随机、μ 固定）；宽度 ∝ 1/√n。<br>
+⑦ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>X ~ U(0, θ)，θ 的矩估计 = ？</li>
+<li>X ~ N(μ, σ²)，μ 已知、σ² 未知，σ² 的 MLE 分母是 n 还是 n−1？</li>
+<li>X ~ E(λ)，λ 的 MLE = ？（用 X̄ 表示）</li>
+<li>E(σ̂²) = ？（σ̂² 为 MLE，分母 n）σ̂² 无偏吗？</li>
+<li>「θ̂ 无偏」与「θ̂ 相合」哪个是更强的要求？举例说明。</li>
+<li>n = 36，X̄ = 500，S = 18，t_{0.025}(35) = 2.030：μ 的 95% 置信区间 = ？为什么用 t 不用 z？</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① <b>θ̂ = 2X̄</b>（X̄ = θ/2 解出）。② <b>n</b>（MLE 分母 n；n−1 是 S² 的无偏版本）。③ <b>λ̂ = 1/X̄</b>（n/Σxᵢ）。④ E(σ̂²) = <b>(n−1)σ²/n</b> → 有偏（低估 σ²），但偏差随 n→∞ 消失（相合）。⑤ 相合性更「实质」（n 大时真接近）；但无偏不保证相合（反例：θ̂ = X₁ 恒等于 μ，无偏但永不更准），相合也不一定无偏——两者独立，MLE 在大样本下两者兼得。⑥ 500 ± 2.030×(18/6) = 500 ± 6.09 → <b>[493.9, 506.1]</b>；σ 未知（用 S 代替）故用 t，n 大时 t 与 z 接近。</details></div>
+
+<h2 class="chapter" id="ch10">第十章　假设检验<small>「用数据审判一个主张」：A/B 测试的数学内核</small></h2>
+<p>参数估计回答「参数是多少」，假设检验回答「这个主张<b>站不站得住</b>」：均值真的是 500g 吗？新页面转化率<b>真的</b>提高了吗？新机器精度<b>真的</b>变差了吗？检验的逻辑是概率版<b>反证法</b>：先假定 H₀（原假设）为真，若此时观察到「极不可能」的数据，就拒绝 H₀。本章把框架（两类错误、显著性水平）、方向（单/双边）、正态总体的三类检验（均值 Z/t、方差 χ²）一次讲清——每一个检验统计量都来自第8章，学完本章你已能读懂任何 A/B 测试报告。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第8章（三大分布与正态总体五结论）、第9章（估计思想）。<b>为什么排第十</b>：检验 = 估计的姊妹篇；也是第11章回归系数检验、第12章 A/B 测试的直接工具。<b>支撑后续</b>：p 值思维 → 第12章；t/F 检验 → 第11章回归显著性。</div>
+<div class="tip"><span class="lb">大白话</span>假设检验像<b>法庭审判</b>：被告（H₀）先被推定无罪，控方要用证据（样本）证明「有罪」（H₁）；<b>显著性水平 α = 5%</b> 是「宁可错放，不可错判」的门槛——每 100 个无罪者最多误判 5 个（<b>第一类错误</b>）。漏掉真正的罪犯是<b>第二类错误</b>（β），两者跷跷板：门槛卡严了（α 小）误判少，但漏网也多。p 值 = 「假如被告真无罪，出现这么夸张证据的概率」——p 越小，证据越不利于 H₀，p &lt; α 就定罪。「显著」只说「不太可能是运气」，<b>不等于「效应很大」</b>（样本够大时，芝麻大的差异也会「显著」）。</div>
+
+<section id="c10s1">
+<h3>10.1　检验的基本框架：两类错误</h3>
+<div class="def"><span class="lb">定义</span><b>假设检验框架</b>：
+<div class="f">① 立假设：H₀（原假设，待检验的主张，如 μ = μ₀） vs H₁（备择假设，如 μ ≠ μ₀）<br>
+② 选检验统计量 T：在 H₀ 为真时分布<b>完全已知</b>（来自第8章：N / t / χ² / F）<br>
+③ 定显著性水平 α（常用 0.05、0.01）：H₀ 为真时拒绝 H₀ 的概率上限<br>
+④ 划拒绝域：T 的取值区域，使 P_{H₀}(T 落入拒绝域) = α<br>
+⑤ 下结论：样本算出的 T 落拒绝域 → 拒绝 H₀；否则 → <b>不拒绝</b>（≠ 接受 H₀！「证据不足」不等于「证明为真」）</div></div>
+<div class="def"><span class="lb">定义</span><b>两类错误</b>：
+<table>
+<tr><th></th><th>H₀ 为真</th><th>H₀ 为假</th></tr>
+<tr><th>拒绝 H₀</th><td><b>第一类错误（α）</b><br>「弃真」/ 冤案</td><td>正确决定<br>（检验功效 1−β）</td></tr>
+<tr><th>不拒绝 H₀</th><td>正确决定</td><td><b>第二类错误（β）</b><br>「取伪」/ 漏网</td></tr>
+</table>
+α 与 β <b>跷跷板</b>：固定 n 时，α 调小 → 拒绝域缩小 → β 增大；增大样本量 n 是唯一能同时压低 α 与 β 的办法。</div>
+<div class="def"><span class="lb">定义</span><b>p 值</b>：设 H₀ 为真，检验统计量取得<b>观测值或更极端</b>值的概率。p 值越小，数据对 H₀ 越不利。判定规则：<b>p &lt; α → 拒绝 H₀；p ≥ α → 不拒绝</b>。p 值报告「证据强度」，比「拒绝/不拒绝」的二值结论信息量更大。</div>
+<div class="tip"><span class="lb">三个高频误区</span>① 「不拒绝 H₀」≠「H₀ 为真」——只是证据不足（就像「证据不足，无罪释放」不代表「证明清白」）。② 「α = 0.05」≠「H₀ 为真的概率是 5%」——α 是 H₀ 为真时误拒的概率，方向反了。③ 「统计显著」≠「实际重要」——n = 10 万时转化率提升 0.05% 也「显著」，商业决策还要看<b>效应量</b>。</div>
+<div class="fig">
+<svg viewBox="0 0 440 205" width="100%" role="img" aria-label="p值与拒绝域示意">
+<path d="M 30 158 C 110 156, 150 142, 185 106 C 205 82, 213 58, 220 52 C 227 58, 235 82, 255 106 C 290 142, 330 156, 410 158" fill="none" stroke="#2e86c1" stroke-width="2"/>
+<line x1="30" y1="160" x2="410" y2="160" stroke="#9aa5b1" stroke-width="1.5"/>
+<path d="M30,160 L100,160 L100,153 C 80,155 50,157 30,157.5 Z" fill="#c0392b" opacity="0.55"/>
+<path d="M340,160 L410,160 L410,157.5 C 380,155 360,154 340,153 Z" fill="#c0392b" opacity="0.55"/>
+<path d="M365,160 L410,160 L410,157.5 C 390,156 375,155 365,150.5 Z" fill="#e67e22" opacity="0.95"/>
+<line x1="100" y1="160" x2="100" y2="150" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="340" y1="160" x2="340" y2="150" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="365" y1="160" x2="365" y2="148" stroke="#2d3748" stroke-width="2"/>
+<text x="62" y="146" font-size="11.5" fill="#c0392b" text-anchor="middle">拒绝域（每尾 α/2）</text>
+<text x="375" y="138" font-size="11.5" fill="#2d3748" text-anchor="middle">观测值 z₀</text>
+<text x="390" y="128" font-size="11.5" fill="#e67e22" text-anchor="middle" font-weight="700">p 值 = z₀ 右侧尾面积</text>
+<text x="220" y="176" font-size="11.5" fill="#4a5560" text-anchor="middle">H₀ 为真时，检验统计量的分布（中心在 μ₀ 对应的取值）</text>
+</svg>
+<p class="cap"><b>图10-1</b>　p 值就是「比观测值更极端」的尾面积：红 = 事先划好的拒绝域（两尾共 α）；观测值 z₀ 落进拒绝域 ⇔ p 值（橙色尾面积）&lt; α。z₀ 越往尾巴走，p 越小，证据越强。</p>
+</div>
+</section>
+
+<section id="c10s2">
+<h3>10.2　单边与双边检验</h3>
+<div class="def"><span class="lb">定义</span>检验方向由 H₁ 决定：
+<table class="t-txt">
+<tr><th>H₁ 形式</th><th>方向</th><th>拒绝域位置（α = 0.05）</th><th>典型问法</th></tr>
+<tr><td>μ ≠ μ₀</td><td>双边</td><td>两尾各 α/2 = 0.025</td><td>「有没有变化」（变好变坏都算）</td></tr>
+<tr><td>μ &gt; μ₀</td><td>右单（上单）</td><td>右尾 α</td><td>「是否提高了」</td></tr>
+<tr><td>μ &lt; μ₀</td><td>左单（下单）</td><td>左尾 α</td><td>「是否降低了」</td></tr>
+</table>
+<b>原则</b>：方向必须<b>在抽样前</b>由研究问题定死——事后看数据「哪边显著就报哪边」是 p 值操纵（p-hacking），A/B 测试规范明令禁止。</div>
+<div class="fig">
+<svg viewBox="0 0 460 150" role="img" aria-label="单边双边检验拒绝域">
+  <g transform="translate(20,0)">
+    <line class="ax" x1="0" y1="110" x2="120" y2="110"/>
+    <path class="cur" d="M 4 109 C 30 108, 42 106, 50 92 C 56 82, 59 60, 60 55 C 61 60, 64 82, 70 92 C 78 106, 90 108, 116 109" stroke="#2e86c1" stroke-width="2"/>
+    <polygon points="4,110 18,110 20,104 4,104" fill="#c0392b"/>
+    <polygon points="102,110 116,110 100,104" fill="#c0392b"/>
+    <text class="sub2" x="20" y="128" style="font-weight:700">双边：两尾各 α/2</text>
+  </g>
+  <g transform="translate(180,0)">
+    <line class="ax" x1="0" y1="110" x2="120" y2="110"/>
+    <path class="cur" d="M 4 109 C 30 108, 42 106, 50 92 C 56 82, 59 60, 60 55 C 61 60, 64 82, 70 92 C 78 106, 90 108, 116 109" stroke="#2e86c1" stroke-width="2"/>
+    <polygon points="98,110 116,110 96,103" fill="#c0392b"/>
+    <text class="sub2" x="30" y="128" style="font-weight:700">右单：右尾 α</text>
+  </g>
+  <g transform="translate(340,0)">
+    <line class="ax" x1="0" y1="110" x2="120" y2="110"/>
+    <path class="cur" d="M 4 109 C 30 108, 42 106, 50 92 C 56 82, 59 60, 60 55 C 61 60, 64 82, 70 92 C 78 106, 90 108, 116 109" stroke="#2e86c1" stroke-width="2"/>
+    <polygon points="4,110 22,110 24,103" fill="#c0392b"/>
+    <text class="sub2" x="30" y="128" style="font-weight:700">左单：左尾 α</text>
+  </g>
+</svg>
+<p class="cap"><b>图 10-1</b>　三种拒绝域：红色 = 拒绝域。双边检验「分赃」——α 劈成两半，单侧比双侧更「容易显著」，但只支持单方向的结论。</p>
+</div>
+</section>
+
+<section id="c10s3">
+<h3>10.3　正态总体均值的检验</h3>
+<div class="def"><span class="lb">定义</span>设 X₁,…,Xₙ ~ N(μ, σ²)，检验 H₀: μ = μ₀。检验统计量<b>完全由「σ 是否已知」决定</b>（第8章结论 ③④ 直接给出）：
+<table class="t-txt">
+<tr><th>情形</th><th>检验统计量（H₀ 下）</th><th>分布</th><th>双边 α=0.05 拒绝域</th></tr>
+<tr><td>σ <b>已知</b></td><td>Z = (X̄ − μ₀)/(σ/√n)</td><td>N(0,1)</td><td>|Z| &gt; z_{α/2} = 1.96</td></tr>
+<tr><td>σ <b>未知</b></td><td>T = (X̄ − μ₀)/(S/√n)</td><td>t(n−1)</td><td>|T| &gt; t_{α/2}(n−1)</td></tr>
+</table>
+单侧检验：右单 Z &gt; z_α（α=0.05 时 1.645）；左单 Z &lt; −z_α。口诀：<b>「σ 已知用 Z，σ 未知用 T；自由度 n−1」</b>。</div>
+<div class="ex"><span class="lb">例1（σ 已知，双边）</span>某厂产品重量 μ 应为 500g，σ = 20g 已知。质检抽 n = 49 件，样本均值 X̄ = 505g。在 α = 0.05 下检验「重量均值是否变化」。<details class="sol"><summary>解</summary>
+<b>① 假设</b>：H₀: μ = 500；H₁: μ ≠ 500（「是否变化」→ 双边）。<br>
+<b>② 统计量</b>（σ 已知 → Z）：Z = (505 − 500)/(20/√49) = 5/(20/7) = 5/2.857 = <b>1.751</b>。<br>
+<b>③ 临界值</b>：z_{0.025} = 1.96，拒绝域 |Z| &gt; 1.96。<br>
+<b>④ 判定</b>：|1.751| &lt; 1.96 → <b>不拒绝 H₀</b>。<br>
+<b>⑤ p 值</b>：p = 2[1 − Φ(1.751)] = 2 × 0.0400 = <b>0.080</b> &gt; 0.05，结论一致（证据不足以认为均值变化）。<br>
+<b>表述规范</b>：说「没有充分证据认为均值已变化」，不说「均值没变」。</details></div>
+<div class="ex"><span class="lb">例2（σ 未知，t 检验）</span>某新工艺 n = 16 件产品：X̄ = 51.0，S = 3.0，标准值 μ₀ = 50。在 α = 0.05 下检验「新工艺均值是否<b>高于</b>标准值」（右单侧）。<details class="sol"><summary>解</summary>
+<b>① 假设</b>：H₀: μ ≤ 50；H₁: μ &gt; 50（「是否高于」→ 右单侧）。<br>
+<b>② 统计量</b>（σ 未知 → T）：T = (51.0 − 50)/(3.0/√16) = 1/(3/4) = <b>1.333</b>，自由度 15。<br>
+<b>③ 临界值</b>：t_{0.05}(15) = 1.753，拒绝域 T &gt; 1.753。<br>
+<b>④ 判定</b>：1.333 &lt; 1.753 → <b>不拒绝 H₀</b>（没有充分证据认为均值提高；p ≈ 0.10）。<br>
+<b>体会</b>：小样本 + σ 未知 → t 临界值（1.753）比 z（1.645）更严——尾巴厚，「留了余地」，这是 t 检验对小样本的保守保护。</details></div>
+</section>
+
+<section id="c10s4">
+<h3>10.4　方差的检验与 P 值</h3>
+<div class="def"><span class="lb">定义</span><b>方差检验</b>（均值 μ 未知，只关心 σ²）：H₀: σ² = σ₀²，统计量
+<div class="f">χ² = (n−1)S²/σ₀² ~ χ²(n−1)　（第8章结论 ② 直接给出）<br>
+双边 α：拒绝域 χ² &lt; χ²_{1−α/2}(n−1) 或 χ² &gt; χ²_{α/2}(n−1)<br>
+右单侧（精度变差/方差变大）：χ² &gt; χ²_α(n−1)；左单侧相反</div>
+注意：χ² 分布<b>不对称</b>，两个分位数数值不同，别把 α/2 记混位置（小的分位数在左尾）。</div>
+<div class="ex"><span class="lb">例3（方差，双边）</span>某设备历史方差 σ₀² = 4。新维护后抽 n = 16 件，样本方差 S² = 5.5。α = 0.05 下检验「方差是否变化」。<details class="sol"><summary>解</summary>
+<b>统计量</b>：χ² = 15×5.5/4 = <b>20.625</b>，自由度 15。<br>
+<b>临界值</b>：χ²_{0.975}(15) = 6.262（左界），χ²_{0.025}(15) = 27.488（右界）。<br>
+<b>判定</b>：6.262 &lt; 20.625 &lt; 27.488 → <b>不拒绝 H₀</b>（没有充分证据认为方差改变）。</details></div>
+<div class="tip"><span class="lb">p 值怎么读（统一口径）</span>双边：p = 2 × min(P(T ≥ 观测值), P(T ≤ 观测值))；右单侧：p = P(T ≥ 观测值)；左单侧：p = P(T ≤ 观测值)。判读：<b>p &lt; α → 拒绝 H₀</b>。工程习惯再分级：p &lt; 0.001 「极显著」、&lt; 0.01 「高度显著」、&lt; 0.05 「显著」——分级只改措辞，不改判定标准（标准永远是 α）。</div>
+</section>
+
+<section id="c10s5">
+<h3>10.5　两样本检验：A/B 测试的核心</h3>
+<p>10.2–10.4 解决的是「一组 vs 一个标准值」。实战里更常见的是「<b>两组 vs 两组</b>」：新页面 vs 旧页面、新价 vs 旧价、培训前后。三个标准形式：比<b>比例</b>（A/B 转化）、比<b>均值</b>（独立两样本）、比<b>配对差</b>（同一批对象前后测）。</p>
+<div class="def"><span class="lb">定义</span>
+<div class="f">① 两样本比例（A/B 转化核心，大样本）：Z = (p̂_B − p̂_A) / √[p̄(1−p̄)(1/n_A + 1/n_B)] ~ N(0,1)<br>
+　　p̄ = (x_A + x_B)/(n_A + n_B)（合并比例：把两组拼起来当「共同基线」估计 p）<br>
+② 两样本均值（大样本或已知方差）：Z = (X̄₁ − X̄₂) / √(σ₁²/n₁ + σ₂²/n₂)<br>
+②′ 小样本、方差齐：合并 t 检验：t = (X̄₁ − X̄₂) / (S_p√(1/n₁ + 1/n₂)) ~ t(n₁+n₂−2)<br>
+　　S_p² = [(n₁−1)S₁² + (n₂−1)S₂²] / (n₁+n₂−2)（合并方差：把两组的「抖动」合成一个估计）<br>
+③ 配对 t 检验（同一对象前/后）：dᵢ = xᵢ − yᵢ，t = d̄ / (S_d/√n) ~ t(n−1)</div>
+判定流程与单样本完全相同：算统计量 → 比临界值（或看 p）。</div>
+<div class="thm"><span class="lb">原理</span><b>「能不能分出差别」的本质</b>：两组是否真有差异 = 均值差是否「大到盖过抖动」。只由两件事决定：① 差距本身（效应量 δ）② 样本量 n（越大抖动越小）。第 12.2 节的样本量公式就是反解「n 要多大，差距才看得见」。<b>配对 vs 独立怎么选</b>：两边是<b>同一批</b>对象（前后测、同一店铺两天、同一顾客用两方案）→ 用配对——它把「个体基线差异」减掉了，抖动小、更灵敏；两组<b>互相独立</b> → 用独立两样本。</div>
+<div class="fig">
+<svg viewBox="0 0 440 190" width="100%" role="img" aria-label="两样本分布重叠示意">
+<line x1="30" y1="150" x2="410" y2="150" stroke="#9aa5b1" stroke-width="1.5"/>
+<path d="M 160 150 C 210 148, 235 140, 255 110 C 265 92, 268 70, 270 65 C 272 70, 275 92, 285 110 C 305 140, 330 148, 380 150" fill="none" stroke="#7f8c8d" stroke-width="2"/>
+<path d="M 60 150 C 110 148, 135 140, 155 110 C 165 92, 168 70, 170 65 C 172 70, 175 92, 185 110 C 205 140, 230 148, 280 150" fill="none" stroke="#2e86c1" stroke-width="2"/>
+<rect x="170" y="60" width="100" height="90" fill="#c0392b" opacity="0.10"/>
+<line x1="170" y1="150" x2="170" y2="62" stroke="#2e86c1" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="270" y1="150" x2="270" y2="62" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="170" y="52" font-size="12" fill="#2e86c1" text-anchor="middle">μ̂_A</text>
+<text x="270" y="52" font-size="12" fill="#7f8c8d" text-anchor="middle">μ̂_B</text>
+<text x="220" y="120" font-size="11.5" fill="#c0392b" text-anchor="middle">重叠区 = 靠运气也可能的差距</text>
+<text x="220" y="172" font-size="12.5" fill="#2d3748" text-anchor="middle">两组的分布：间距越大、曲线越瘦（n 越大），重叠越小 → 越容易分出真差异</text>
+</svg>
+<p class="cap"><b>图10-2</b>　两样本检验的几何直觉：检验就是问「两个分布的重叠有多少」。重叠大 → 观测到的差距可能是运气（不显著）；间距大或 n 大 → 重叠小 → 差距「装不出来」（显著）。</p>
+</div>
+<div class="ex"><span class="lb">例4（A/B：两样本比例，单边 vs 双边）</span>新旧页面各随机分 n = 1000 人：A 转化 40 人（4.0%），B 转化 60 人（6.0%）。α = 0.05，B 更好吗？（单边、双边各判一次）<details class="sol"><summary>解答</summary>
+p̄ = (40+60)/2000 = 0.05。SE = √(0.05×0.95×(1/1000+1/1000)) = √0.000095 ≈ 0.00975。<br>
+Z = (0.06 − 0.04)/0.00975 ≈ <b>2.05</b>。<br>
+<b>双边</b>（H₁: p_B ≠ p_A）：临界值 1.96；2.05 &gt; 1.96 → 拒绝，p ≈ 0.040 —— 显著。<br>
+<b>单边</b>（H₁: p_B &gt; p_A）：临界值 1.645；2.05 &gt; 1.645 → 拒绝，p ≈ 0.020 —— 更显著。<br>
+<b>教学点</b>：同一份数据，单边比双边「更容易显著」——因为只押一个方向。所以<b>方向必须实验前定死</b>，看完数据再改方向就是 p-hacking（第 12.2 节）。</details></div>
+<div class="ex"><span class="lb">例5（合并 t 检验：方差齐的小样本）</span>两组各 n = 16：A 组客单均值 X̄₁ = 20、S₁ = 4；B 组 X̄₂ = 23、S₂ = 5。假设方差齐，α = 0.05 双边。有差异吗？（t_{0.025}(30) = 2.042）<details class="sol"><summary>解答</summary>
+S_p² = (15×16 + 15×25)/30 = 615/30 = 20.5 → S_p ≈ 4.53。<br>
+SE = 4.53×√(1/16 + 1/16) = 4.53×0.354 ≈ 1.60。<br>
+t = (23−20)/1.60 ≈ <b>1.87</b> &lt; 2.042 → <b>不显著</b>（p ≈ 0.07）。<br>
+<b>教学点</b>：均值差 3 听着「挺大」，但相对两组的抖动（S ≈ 4–5）和样本量（各 16），还不够——「差得多大」必须除以抖动才是 t。这就是小样本实验常「不显著」的原因：不是没差异，是<b>量不出来</b>。</details></div>
+<div class="ex"><span class="lb">例6（配对 t：同一批对象前后测）</span>10 名客服，新流程培训前后各自处理一单的时间（分钟）：差值均值 d̄ = 5（变快）、S_d = 4。改进是真的吗？（t_{0.025}(9) = 2.262）<details class="sol"><summary>解答</summary>
+t = 5/(4/√10) = 5/1.265 ≈ <b>3.95</b> &gt; 2.262 → 显著（p ≈ 0.003）。<br>
+<b>教学点</b>：同样的 20 个数据，若当成独立两样本分析，t 会明显缩水（因为每人「本来处理快慢不同」的个体差异混进了抖动里）；配对分析把个体基线减掉，<b>同一份数据更灵敏</b>。前后对比一律优先配对（除非「前」的另一组是独立人群）。</details></div>
+</section>
+
+<section id="c10s6">
+<h3>10.6　卡方检验：分类数据的检验</h3>
+<p>前面全在「数值」上打转。「分类」数据（渠道、是否购买、星级）用什么检验？——卡方检验。第 8 章的 χ² 分布终于在这里正式上岗：它天生就是「离中心多远」的度量，用来数「观测频率离「本应有的频率」有多远」最合适。</p>
+<div class="def"><span class="lb">定义</span><b>独立性检验（列联表）</b>：r×c 列联表，观测频数 Oᵢⱼ。H₀:「行分类与列分类独立（互不影响）」。
+<div class="f">χ² = Σᵢⱼ (Oᵢⱼ − Eᵢⱼ)² / Eᵢⱼ　~ χ²((r−1)(c−1))　（大样本近似）<br>
+Eᵢⱼ = (行 i 合计 × 列 j 合计) / 总数　——「若 H₀ 成立，这一格<b>理应</b>落多少」（期望频数）</div>
+逻辑：H₀ 成立时观测 ≈ 期望，χ² 小；χ² 大到超过临界值 → 两组分类「绑定」了，拒绝独立。</div>
+<div class="ex"><span class="lb">例7（2×2 电商案例）</span>4000 名访客：付费渠道 2000 人、购买 100 人；自然渠道 2000 人、购买 80 人。「是否购买」与渠道有关吗？（χ²_{0.05}(1) = 3.841）<details class="sol"><summary>解答</summary>
+总数 4000，总购买 180。期望频数：E(付费且购) = 2000×180/4000 = 90；E(自然且购) = 90；E(付费未购) = 2000×3820/4000 = 1910；E(自然未购) = 1910。<br>
+χ² = (100−90)²/90 + (80−90)²/90 + (1900−1910)²/1910 + (1920−1910)²/1910 = 1.11 + 1.11 + 0.05 + 0.05 = <b>2.32</b>。<br>
+2.32 &lt; 3.841 → <b>不显著</b>（p ≈ 0.13）：观测到的「付费渠道买得多一点」用运气就能解释——别急着把预算全押付费渠道。<br>
+<b>联系</b>：2×2 表做两样本比例 Z 检验（10.5）会得到同一结论，且 χ² = Z²（自由度 1 时）。2×2 用哪个都行，≥ 3 格分类必须用卡方。</details></div>
+<div class="tip"><span class="lb">两条使用纪律</span>① <b>期望频数太小的格子</b>：超过 20% 的格子 E &lt; 5（或任一 E &lt; 1）→ 卡方近似失效，合并类别或改用 Fisher 精确检验。② <b>拟合优度检验</b>是它的表亲：检验「数据是否符合某个分布」——如「每小时订单数是否符合泊松分布」：用 λ̂ 先估参数，再把频数按泊松概率分桶，χ² = Σ(O−E)²/E，自由度 = 桶数 − 1 − <b>估计掉的参数个数</b>（每估一个参数扣 1 个自由度）。</div>
+</section>
+
+<section id="c10s7">
+<h3>10.7　三组以上：方差分析 ANOVA</h3>
+<div class="def"><span class="lb">定义</span><b>单因素方差分析（one-way ANOVA）</b>：比较 k（≥ 3）组的均值是否「全相等」。
+<div class="f">F = MS<sub>组间</sub> / MS<sub>组内</sub>　~ F(k−1, n−k)<br>
+MS<sub>组间</sub> = 组均值彼此偏离的程度（大 = 组间真可能有差异）<br>
+MS<sub>组内</sub> = 每组内部数据绕组均值的抖动（噪声底）</div>
+H₀: μ₁ = μ₂ = … = μ_k。F 显著大 → 拒绝「全相等」→ 至少有两组不同（<b>不告诉你是哪两组</b>，需事后两两比较，如 Tukey HSD）。</div>
+<div class="thm"><span class="lb">原理</span><b>为什么 k 组不能直接两两 t 检验</b>：k 组要 C(k,2) 次 t 检验，每次误报率 α，「至少一次误报」的概率 = 1 − (1−α)^{C(k,2)}——3 组做 3 次，从 5% 涨到约 <b>14%</b>；5 组做 10 次，涨到 40%。这是多重比较陷阱（第 12.2 节）。ANOVA 把「所有数据」的组内抖动合成一个分母（自由度多、估计稳），用<b>一次</b> F 检验回答「有没有任意两组不同」，把总误报率控制在 α。</div>
+<div class="ex"><span class="lb">例8（完整算一遍）</span>三档价格各 n = 5 的客单均值样本：A {10,12,11,13,10}，B {15,14,16,15,15}，C {20,19,21,20,22}。α = 0.05。（F_{0.05}(2,12) = 3.885）<details class="sol"><summary>解答</summary>
+组均值：X̄_A = 11.2，X̄_B = 15，X̄_C = 20.4；总均值 = 15.53。<br>
+<b>组间</b>：SS<sub>组间</sub> = 5×[(11.2−15.53)² + (15−15.53)² + (20.4−15.53)²] = 5×(18.8+0.28+23.7) ≈ <b>213.8</b>；MS<sub>组间</sub> = 213.8/(3−1) ≈ 106.9。<br>
+<b>组内</b>：SS<sub>组内</sub> = 6.8 + 2 + 5.2 = <b>14.0</b>；MS<sub>组内</sub> = 14.0/(15−3) ≈ 1.17。<br>
+F = 106.9/1.17 ≈ <b>91.5</b> &gt;&gt; 3.885 → 极显著（p &lt; 0.001）：三档价格客单均值不全相等 → 再做两两比较定位哪两档不同。<br>
+<b>直觉</b>：组均值间距（11.2/15/20.4，相差 4 以上）是组内抖动（√1.17 ≈ 1.08）的 4 倍多——差距「远大于噪声」，F 自然巨大。若三组均值只差 1 左右（小于抖动），F 就会 &lt; 1，怎么都不显著。</details></div>
+<div class="tip"><span class="lb">工具说明</span>实际工作中 ANOVA 直接用软件（Excel 数据分析、SPSS、R 一行 aov()）；人需要掌握的是：① 什么时候用（≥ 3 组比均值）② 会读 F 和 p ③ 显著后记得做<b>事后两两比较</b>（别自己连做 k 次 t 检验）④ 前提：各组近似正态、方差大致齐（不满足时看 Welch ANOVA 或非参数 Kruskal–Wallis）。本节手算只为建立直觉。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 检验 = 概率版反证法：假定 H₀ 为真，看数据是否「极不可能」；五步流程（立假设 → 选统计量 → 定 α → 划拒绝域 → 判定）。<br>
+② 第一类错误（弃真）概率 = α，第二类错误（取伪）概率 = β，跷跷板；增大 n 才能同降。<br>
+③ 「不拒绝 H₀」≠「接受 H₀」；p 值 = H₀ 为真时见到该证据或更极端的概率；p &lt; α 拒绝。<br>
+④ 方向由 H₁ 定、抽样前定死：「≠」双边（α 劈两半）、「&gt;」右单、「&lt;」左单。<br>
+⑤ 统计量口诀（全来自第8章）：<b>σ 已知用 Z，σ 未知用 T，方差用 χ²</b>。<br>
+⑥ 两样本：比比例用合并 p̄（Z = (p̂_B−p̂_A)/√[p̄q̄(1/n_A+1/n_B)]）；比均值用合并 S_p（df = n₁+n₂−2）；同一对象前后测用配对 t（更灵敏）。<br>
+⑦ 分类数据 → 卡方：χ² = Σ(O−E)²/E，E = 行合计×列合计/总数，df = (r−1)(c−1)；格子 E&lt;5 偏多 → Fisher 精确检验。<br>
+⑧ 三组以上 → ANOVA：F = MS_组间/MS_组内 ~ F(k−1, n−k)；直接两两 t 检验会让 α 膨胀（3 组 ≈ 14% 误报）。<br>
+⑨ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>「第一类错误」指什么？其概率上限记作什么？</li>
+<li>某检验 p = 0.03，α = 0.05，结论 = ？α = 0.01 时呢？</li>
+<li>σ 未知、n = 25，检验均值用哪个统计量、什么分布？</li>
+<li>H₁: μ &gt; μ₀ 是几侧检验？α = 0.05 的 z 临界值 = ？</li>
+<li>只关心「方差是否变大」，用什么统计量、什么拒绝域？</li>
+<li>10.5 例4 的数据（n = 1000 各，转化 40 vs 60）：Z ≈ ？α = 0.05 双边结论？单边 p ≈ ？</li>
+<li>3×4 列联表做独立性检验，自由度 = ？若某格期望频数 E = 2，该怎么办？</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① H₀ 为真却拒绝 H₀（冤案），概率上限 = <b>α</b>。② α = 0.05 时 p &lt; α → <b>拒绝 H₀</b>；α = 0.01 时 p &gt; α → <b>不拒绝</b>（同一证据，门槛不同结论不同——α 必须事先定）。③ <b>T = (X̄−μ₀)/(S/√n) ~ t(24)</b>。④ <b>右单侧</b>；z_{0.05} = <b>1.645</b>（拒绝域 Z &gt; 1.645）。⑤ χ² = (n−1)S²/σ₀² ~ χ²(n−1)；<b>右单侧</b>拒绝域 χ² &gt; χ²_α(n−1)（方差变大 = 统计量偏大）。⑥ p̄ = 0.05，SE = √0.000095 ≈ 0.00975，Z = 0.02/0.00975 ≈ <b>2.05</b>：双边 p ≈ 0.040 &lt; 0.05 <b>显著</b>；单边 p ≈ <b>0.020</b>——方向必须实验前定死，事后换方向 = p-hacking。⑦ (3−1)×(4−1) = <b>6</b>；E = 2 &lt; 5 → 合并相邻类别，或（2×2 表时）改用 Fisher 精确检验。</details></div>
+
+<h2 class="chapter" id="ch11">第十一章　相关与回归分析<small>「两个变量到底什么关系、关系长什么样」——从相关系数到最小二乘</small></h2>
+<p>第5章说过：二维随机变量刻画「两个数一起变」。这一章把这件事<b>定量化</b>：先用<b>相关系数</b>回答「关系有多强、什么方向」（一个数 [−1,1]），再用<b>一元线性回归</b>回答「关系长什么样」（一条直线 ŷ = b₀ + b₁x），最后用 <b>R²</b> 评判「这条线拟合得好不好」。这是数据科学的第一块基石——广告费与销量、温度与空调耗电、训练时长与转化率，全是这套语言。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第6章（协方差、相关系数）、第4章（正态与残差假设）、求导（最小二乘）。<b>为什么排第十一</b>：回归 = 第6章协方差的「建模升级版」+ 第10章检验思想的「系数显著性检验」，是全课程综合应用章。<b>支撑后续</b>：多元回归、Logistic 回归、计量经济学、推荐/广告模型的底层。</div>
+<div class="tip"><span class="lb">大白话</span><b>相关</b> = 「两个变量是否同涨同跌」的程度：+1 完全同向（一人涨一人必涨）、0 无线性关系、−1 完全反向。注意三件事：① 相关<b>不是因果</b>（冰淇淋销量与溺水数强相关——共同原因是夏天，不是谁导致谁）；② 相关系数只抓<b>线性</b>关系（抛物线形可以 r = 0 却关系极强）；③ 换单位不影响 r（厘米换米，r 不变）。<b>回归</b> = 「画一条直线最好地穿过这些点」：「最好」= 所有点到直线的<b>竖直距离平方和最小</b>（最小二乘）。直线一定穿过数据中心 (x̄, ȳ)。R² = 「直线解释掉的波动占比」——0.9 说明 90% 的 y 波动被 x 说清楚了，剩下 10% 是直线管不了的噪声。</div>
+
+<section id="c11s1">
+<h3>11.1　相关系数</h3>
+<div class="def"><span class="lb">定义</span><b>相关程度四种</b>：完全相关（y 是 x 的确定性函数）、<b>线性相关</b>（点大致沿直线）、非线性相关（点沿曲线）、不相关（点杂乱无章）。<br>
+<b>样本相关系数</b>：给定观测 (xᵢ, yᵢ), i=1..n：
+<div class="f">r = <span class="frac"><span>Σᵢ (xᵢ − x̄)(yᵢ − ȳ)</span><span>√[Σᵢ (xᵢ − x̄)² · Σᵢ (yᵢ − ȳ)²]</span></span>　——协方差的样本版，除以两边标准差归一化</div>
+性质：−1 ≤ r ≤ 1；|r| = 1 完全线性；r = 0 无线性相关；<b>量纲不变性</b>（x、y 各自乘常数或加减常数，r 不变）。</div>
+<div class="thm"><span class="lb">原理</span><b>相关 ≠ 因果</b>：r 大只说明「共变」，不说明方向，更不说明机制。三类常见「伪因果」：① <b>共同原因</b>（冰淇淋 ↔ 溺水，共同原因：气温）；② <b>巧合/多重比较</b>（变量够多，总有一对碰巧相关）；③ <b>选择偏差</b>（幸存者数据天然扭曲关系）。要论证因果：随机对照实验（RCT）或严谨的因果推断设计——这也是第12章 A/B 测试存在的理由。</div>
+<div class="ex"><span class="lb">例1</span>广告费 x（万元）与销售额 y（万元）观测：(1,3), (2,4), (3,5), (4,6), (5,9)。求 r。<details class="sol"><summary>解</summary>
+x̄ = 3，ȳ = 5.4。<br>
+Σ(xᵢ−x̄)² = 4+1+0+1+4 = <b>10</b>（记 Lₓₓ）；Σ(yᵢ−ȳ)² = 5.76+1.96+0.16+0.36+12.96 = <b>21.2</b>（记 Lᵧᵧ）。<br>
+Σ(xᵢ−x̄)(yᵢ−ȳ) = (−2)(−2.4)+(−1)(−1.4)+0(−0.4)+1(0.6)+2(3.6) = 4.8+1.4+0+0.6+7.2 = <b>14.0</b>（记 Lₓᵧ）。<br>
+r = 14/√(10×21.2) = 14/√212 = 14/14.56 ≈ <b>0.96</b>——高度正线性相关。<br>
+记录 Lₓₓ、Lᵧᵧ、Lₓᵧ 这三个中间量：回归系数、R² 全由它们算出，别算两遍。</details></div>
+</section>
+
+<section id="c11s2">
+<h3>11.2　一元线性回归与最小二乘</h3>
+<div class="def"><span class="lb">定义</span><b>一元线性回归模型</b>：Y = β₀ + β₁X + ε，其中 β₀（截距）、β₁（斜率）为<b>总体参数</b>（待估），ε 为随机误差，经典假设：E(ε) = 0，D(ε) = σ² 常数（<b>同方差</b>），ε 相互独立且 ε ~ N(0, σ²)。<br>
+<b>最小二乘法（OLS）</b>：选 b₀, b₁ 使残差平方和最小
+<div class="f">Q(b₀, b₁) = Σᵢ (yᵢ − b₀ − b₁xᵢ)²　→ 对 b₀、b₁ 分别求偏导令其为零（正规方程）</div>
+解得：
+<div class="f">b₁ = <span class="frac"><span>Lₓᵧ</span><span>Lₓₓ</span></span> = <span class="frac"><span>Σ(xᵢ−x̄)(yᵢ−ȳ)</span><span>Σ(xᵢ−x̄)²</span></span>；　b₀ = ȳ − b₁x̄　——回归直线必过数据中心 (x̄, ȳ)<br>
+ŷᵢ = b₀ + b₁xᵢ（拟合值）；且 b₁ = r · sᵧ/sₓ（斜率 = 相关系数 × 标准差之比）</div></div>
+<div class="thm"><span class="lb">原理</span><b>「最小二乘」为什么合理</b>：① 平方惩罚大偏差（一个离群点比线性损失更「痛」，稳健性差但计算好）；② 若 ε ~ N(0,σ²)，最小二乘解恰是<b>最大似然解</b>（第9章）——正态误差下 OLS = MLE，这是它「又准又好算」的双重出身；③ b₀、b₁ 都是<b>无偏估计</b>，且 BLUE（线性无偏估计中方差最小，高斯–马尔可夫定理）。</div>
+<div class="fig">
+<svg viewBox="0 0 420 300" role="img" aria-label="一元线性回归散点与拟合直线">
+  <line class="ax" x1="40" y1="250" x2="390" y2="250"/>
+  <line class="ax" x1="40" y1="250" x2="40" y2="20"/>
+  <text class="sub2" x="374" y="268">x（广告费）</text>
+  <text class="sub2" x="14" y="28">y（销售额）</text>
+  <line x1="70" y1="170" x2="360" y2="40" stroke="#c0392b" stroke-width="2.4"/>
+  <text class="sub2" x="280" y="60" fill="#c0392b" style="font-weight:700">ŷ = 1.2 + 1.4x</text>
+  <circle cx="70" cy="190" r="5" fill="#2e86c1"/><line x1="70" y1="190" x2="70" y2="170" stroke="#6a7480" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <circle cx="128" cy="160" r="5" fill="#2e86c1"/><line x1="128" y1="160" x2="128" y2="145" stroke="#6a7480" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <circle cx="186" cy="130" r="5" fill="#2e86c1"/><line x1="186" y1="130" x2="186" y2="120" stroke="#6a7480" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <circle cx="244" cy="100" r="5" fill="#2e86c1"/><line x1="244" y1="100" x2="244" y2="95" stroke="#6a7480" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <circle cx="302" cy="45" r="5" fill="#2e86c1"/><line x1="302" y1="45" x2="302" y2="70" stroke="#6a7480" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <circle cx="186" cy="145" r="5" fill="#fff" stroke="#1a5276" stroke-width="2"/>
+  <text class="sub2" x="200" y="150">(x̄, ȳ) 中心点</text>
+  <text class="sub2" x="60" y="238">虚线 = 残差 eᵢ；最小二乘使 Σeᵢ² 最小</text>
+</svg>
+<p class="cap"><b>图 11-1</b>　最小二乘回归：蓝点为观测，红线为拟合直线（过中心点 (x̄,ȳ)），虚线为残差。斜率 b₁ = Lₓᵧ/Lₓₓ 回答「x 每多 1 单位，y 平均多几单位」。</p>
+</div>
+<div class="ex"><span class="lb">例2</span>接例1数据。求回归方程，并预测广告费 6 万元时的销售额。<details class="sol"><summary>解</summary>
+<b>第一步</b>（已有中间量）：Lₓₓ = 10，Lₓᵧ = 14。<br>
+<b>第二步</b>：b₁ = 14/10 = <b>1.4</b>；b₀ = ȳ − b₁x̄ = 5.4 − 1.4×3 = <b>1.2</b>。<br>
+<b>回归方程</b>：ŷ = 1.2 + 1.4x。解读：广告费每增加 1 万元，销售额平均增加 1.4 万元。<br>
+<b>第三步</b>（预测）：x₀ = 6 → ŷ₀ = 1.2 + 1.4×6 = <b>9.6 万元</b>。<br>
+<b>外推警告</b>：6 超出样本范围 (1,5) 略远——回归只在<b>样本范围内（插值）</b>可信，外推（extrapolate）时线性假设未必成立，报告结论时必须注明。</details></div>
+</section>
+
+<section id="c11s3">
+<h3>11.3　拟合优度与预测</h3>
+<div class="def"><span class="lb">定义</span><b>残差</b> eᵢ = yᵢ − ŷᵢ（观测 − 拟合）。三个平方和（恒等式）：
+<div class="f">SST = Σ(yᵢ−ȳ)²（总波动） = SSR = Σ(ŷᵢ−ȳ)²（回归解释的波动） + SSE = Σ(yᵢ−ŷᵢ)²（残差未解释的波动）</div>
+<b>判定系数（拟合优度）</b>：
+<div class="f">R² = SSR/SST = 1 − SSE/SST　——「x 解释了 y 波动的百分之几」，0 ≤ R² ≤ 1<br>
+一元回归中 R² = r²（相关系数的平方，方向信息丢失）</div>
+解读：R² = 0.9 → 90% 波动被直线解释（拟合好）；R² 低 → 线性模型不够（换非线性模型、加变量、或关系本就弱）。</div>
+<div class="ex"><span class="lb">例3</span>接例2。计算 SSE 与 R²。<details class="sol"><summary>解</summary>
+拟合值：ŷ = (2.6, 4.0, 5.4, 6.8, 8.2)；残差 e = (0.4, 0, −0.4, −0.8, 0.8)。<br>
+SSE = 0.16 + 0 + 0.16 + 0.64 + 0.64 = <b>1.6</b>。<br>
+SST = Lᵧᵧ = 21.2（例1已算）。<br>
+R² = 1 − 1.6/21.2 = 19.6/21.2 ≈ <b>0.925</b>——92.5% 的销售额波动被广告费解释；交叉验证：r² = 0.96² = 0.9216 ≈ 0.925（四舍五入差，一致 ✓）。<br>
+<b>体检动作</b>：画<b>残差图</b>（eᵢ 对 xᵢ）——理想是随机散点；若呈 U 形 → 线性假设不对（该上曲线）；若喇叭口（x 大残差大）→ 异方差（预测区间要加宽）。</details></div>
+<div class="thm"><span class="lb">原理</span><b>回归四假设与检验（预告口径）</b>：① 线性 ② 独立 ③ 同方差 ④ 正态残差。检验工具全在第10章现成：系数显著性 t 检验（b₁ 是否显著异于 0，t = b₁/SE(b₁) ~ t(n−2)）、模型整体 F 检验（一元时 F = t²）、残差正态性（直方图/Q-Q 图）。n ≥ 30 时 CLT 兜底，正态假设可放宽。</div>
+<div class="tip"><span class="lb">报告一条回归结论的标准姿势</span>：「广告费每增加 1 万元，销售额平均提高 1.4 万元（b₁ = 1.4，p &lt; 0.05，系数显著）；R² = 0.925，模型解释 92.5% 的波动；预测 6 万元广告费对应销售额约 9.6 万元（注意：6 已超出样本范围，外推仅供参考）」——<b>斜率 + 显著性 + 拟合度 + 范围警告</b>，四件齐全才是一条合格的回归结论。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 相关系数 r ∈ [−1,1]：量「线性相关强度与方向」；量纲不变；只抓线性（曲线关系可 r=0）。<br>
+② 相关 ≠ 因果：共同原因、巧合、选择偏差三类伪因果；证因果靠 RCT/实验设计。<br>
+③ 回归模型 Y = β₀+β₁X+ε（ε 独立、同方差、正态）；OLS 最小化残差平方和：b₁ = Lₓᵧ/Lₓₓ，b₀ = ȳ−b₁x̄，直线过 (x̄,ȳ)。<br>
+④ 正态误差下 OLS = MLE 且 BLUE（高斯–马尔可夫）；b₁ = r·sᵧ/sₓ。<br>
+⑤ SST = SSR + SSE；R² = 1 − SSE/SST（一元时 = r²）；残差图体检线性/同方差；预测注意<b>内插可信、外推警告</b>。<br>
+⑥ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>r = 0 能说明「x 与 y 完全没关系」吗？为什么？</li>
+<li>回归直线一定过哪个点？该点坐标 = ？</li>
+<li>接例1：若把 x 的单位从「万元」改成「千元」（数值×10），b₁ 变成多少？r 变吗？</li>
+<li>R² = 0.81 的回归，r = ？（已知 r &gt; 0）「0.81 的 y 波动被 x 解释」对吗？</li>
+<li>冰淇淋销量与溺水数 r = 0.8。能说「吃冰淇淋导致溺水」吗？为什么？</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① <b>不能</b>：r 只度量<b>线性</b>关系，y = x²（对称采样）可以 r ≈ 0 但关系极强。② 过<b>数据中心 (x̄, ȳ)</b>——由正规方程对 b₀ 求导直接得到。③ x 数值×10 → Lₓᵧ×10、Lₓₓ×100 → b₁ 变为 1.4/10 = <b>0.14</b>（斜率随单位缩放）；<b>r 不变</b>（量纲不变性）。④ r = √0.81 = <b>0.9</b>；说法<b>对</b>（R² 的读法就是「y 的总波动中被 x 解释的占比」）。⑤ <b>不能</b>：相关不是因果——共同原因（夏天同时推高两者）；要证因果需随机实验或排除混杂。</details></div>
+
+<h2 class="chapter" id="ch12">第十二章　统计实战：质控、A/B 与蒙特卡洛<small>把前 11 章的工具装进真实场景——学完直接能用</small></h2>
+<p>前面 11 章攒下的工具（分布、期望方差、极限定理、估计、检验、回归）在这一章集中「上岗」：<b>质量控制</b>（3σ 控制图——用中心极限定理画控制限）、<b>A/B 测试</b>（假设检验 + 样本量计算——电商/互联网的实验标配）、<b>蒙特卡洛模拟</b>（算不出来的概率就用随机模拟「扔骰子」算出来）。三个场景 = 三条最实用的工作流。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第7章（CLT → 控制限）、第10章（假设检验 → A/B）、第4章（分布 → 模拟生成随机数）。本章是<b>综合应用章</b>，不引入新理论，只把前面的零件装配成机器。<b>学完之后通向</b>：六西格玛质量管理、增长黑客实验体系、量化/风控模拟。</div>
+<div class="tip"><span class="lb">大白话</span><b>质控图</b>：给「样本均值」画上下两条控制线（中心 ± 3 个标准误），点子在线上晃 = 过程正常；点出线或连片偏一边 = 过程「出事了」（机器偏了、原料变了）——3σ 之外正常情况只有 0.27% 的概率，所以出线必是异常信号。<b>A/B 测试</b>：把用户随机分两半，一半用旧版一半用新版，比较两个转化率——「差别是真实提升还是运气」用第10章的检验回答；「要看多久/多少人」用样本量公式回答（样本不够时，真实提升也测不出来）。<b>蒙特卡洛</b>：复杂系统（供应链、定价、期权）算不出解析解，就用随机数模拟一百万次，拿频率当概率——误差按 1/√n 缩小，多跑 4 倍次数精度翻倍。</div>
+
+<section id="c12s1">
+<h3>12.1　质量控制：抽样检验与控制图</h3>
+<div class="def"><span class="lb">定义</span><b>抽样检验</b>：不逐件全检，随机抽 n 件按「接收数 c」判定整批（全检成本高且检验本身有损耗）。核心是<b>抽检方案 (n, c)</b> 的选择——用第4章二项分布精确计算：合格批被拒的概率（生产方风险 α）、不合格批被收的概率（使用方风险 β）。<br>
+<b>休哈特控制图（X̄ 图）</b>：过程处于「统计受控」状态时，定期抽 n 件算样本均值 X̄，把 X̄ 按时间画到图上，并画三条水平线：
+<div class="f">中心线 CL = μ；　控制限 UCL = μ + 3σ/√n，LCL = μ − 3σ/√n　——「3σ 法则」，CLT 保证 X̄ ≈ N(μ, σ²/n)</div>
+判异准则（常用）：① 点出控制限；② 连续 7 点落在中心线同侧（过程漂移的早期信号）。</div>
+<div class="thm"><span class="lb">原理</span><b>为什么是 3σ</b>：受控时 X̄ 落在 [μ−3σ/√n, μ+3σ/√n] 的概率 ≈ 99.73%（第4章经验法则/CLT），误报率 0.27%/组——足够小，让「出线」成为可信的异常警报。六西格玛（6σ）质量管理把「每百万次机会的缺陷数 ≤ 3.4」作为目标，本质是把过程波动 σ 压到规格限的 1/6，让缺陷概率指数级缩小。</div>
+<div class="fig">
+<svg viewBox="0 0 460 240" role="img" aria-label="X̄控制图">
+  <line class="ax" x1="40" y1="200" x2="440" y2="200"/>
+  <line class="ax" x1="40" y1="200" x2="40" y2="20"/>
+  <text class="sub2" x="400" y="216">批次（时间）</text>
+  <line x1="40" y1="110" x2="440" y2="110" stroke="#1a5276" stroke-width="1.8"/>
+  <text class="sub2" x="390" y="104" style="font-weight:700">CL = μ</text>
+  <line x1="40" y1="60" x2="440" y2="60" stroke="#c0392b" stroke-dasharray="6 4" stroke-width="1.6"/>
+  <text class="sub2" x="370" y="54" fill="#c0392b">UCL = μ+3σ/√n</text>
+  <line x1="40" y1="160" x2="440" y2="160" stroke="#c0392b" stroke-dasharray="6 4" stroke-width="1.6"/>
+  <text class="sub2" x="368" y="174" fill="#c0392b">LCL = μ−3σ/√n</text>
+  <polyline points="55,105 80,118 105,100 130,112 155,108 180,120 205,102 230,115 255,98 280,110 305,122 330,60" fill="none" stroke="#2e86c1" stroke-width="2.2"/>
+  <circle cx="55" cy="105" r="3.5" fill="#2e86c1"/><circle cx="80" cy="118" r="3.5" fill="#2e86c1"/><circle cx="105" cy="100" r="3.5" fill="#2e86c1"/><circle cx="130" cy="112" r="3.5" fill="#2e86c1"/><circle cx="155" cy="108" r="3.5" fill="#2e86c1"/><circle cx="180" cy="120" r="3.5" fill="#2e86c1"/><circle cx="205" cy="102" r="3.5" fill="#2e86c1"/><circle cx="230" cy="115" r="3.5" fill="#2e86c1"/><circle cx="255" cy="98" r="3.5" fill="#2e86c1"/><circle cx="280" cy="110" r="3.5" fill="#2e86c1"/><circle cx="305" cy="122" r="3.5" fill="#2e86c1"/>
+  <circle cx="330" cy="60" r="6" fill="#c0392b"/>
+  <text class="sub2" x="338" y="46" fill="#c0392b" style="font-weight:700">出限！停线排查</text>
+  <text class="sub2" x="60" y="192">限内上下波动 = 正常波动（随机原因），别瞎调</text>
+</svg>
+<p class="cap"><b>图 12-1</b>　X̄ 控制图：限内波动是「正常随机波动」——<b>过度调整</b>（每见波动就调机器）反而制造波动；点出限才是真正要查的异常信号。</p>
+</div>
+<div class="ex"><span class="lb">例1</span>某过程 μ = 500g，σ = 20g，每批抽 n = 4 件。求 X̄ 图控制限；若某批 X̄ = 536g，判异吗？<details class="sol"><summary>解</summary>
+标准误 σ/√n = 20/2 = 10g。控制限：UCL = 500 + 3×10 = <b>530g</b>；LCL = 500 − 30 = <b>470g</b>。<br>
+X̄ = 536 &gt; 530 → <b>出限，判异</b>——停线排查（原料批次？机器偏移？测量工具？）。<br>
+<b>体会</b>：n 越大控制限越窄（σ/√n 越小），监控越灵敏——用「平均」换精度，正是 CLT 的功劳。</details></div>
+</section>
+
+<section id="c12s2">
+<h3>12.2　A/B 测试：从显著到样本量</h3>
+<div class="def"><span class="lb">定义</span><b>A/B 测试</b>：用户<b>随机</b>分为 A（对照）B（实验）两组，只改一个变量（页面、价格、文案），比较指标（转化率 p_A vs p_B）。检验模型（第10章的双边两比例 z 检验）：
+<div class="f">H₀: p_B − p_A = 0　vs　H₁: p_B − p_A ≠ 0<br>
+Z = <span class="frac"><span>p̂_B − p̂_A</span><span>√[ p̄(1−p̄) · (1/n_A + 1/n_B) ]</span></span>，　p̄ = (x_A + x_B)/(n_A + n_B)（合并比例）</div>
+<b>样本量公式</b>（每组，给定最小可检测效应 δ、显著性 α、功效 1−β）：
+<div class="f">n ≈ <span class="frac"><span>2 (z_{α/2} + z_β)² · p̄(1−p̄)</span><span>δ²</span></span>　——δ 越小、α 越严、β 越小，需要的 n 越大（平方级！）</div></div>
+<div class="ex"><span class="lb">例2</span>落地页基线转化率 p = 2%。想检测 0.4 个百分点的提升（δ = 0.004，即 2% → 2.4%），α = 0.05 双边、功效 80%（β = 0.2）。每组需要多少用户？<details class="sol"><summary>解</summary>
+z_{0.025} = 1.96，z_{0.20} = 0.842。p̄ ≈ 0.02（保守取基线）。<br>
+n ≈ 2 × (1.96 + 0.842)² × 0.02 × 0.98 / 0.004² = 2 × 7.85 × 0.0196 / 1.6×10⁻⁵ ≈ 2 × 7.85 × 1225 ≈ <b>19,250 人/组</b>。<br>
+<b>两个教训</b>：① 想检测的效应越小，样本量按<b>平方</b>暴涨——检测 0.1pp 提升需要约 3 万人/组 × 16 ≈ 30 万级；② 样本量不够就跑实验 = 「注定测不出真实提升」（功效不足），结论两边都不可信。<br>
+<b>实验后判定</b>：两组各 2 万人，p̂_A = 2.01%，p̂_B = 2.43% → Z = 0.0042/√(0.0222×0.9778×10⁻⁴×2) ≈ 0.0042/0.00208 ≈ 2.02 &gt; 1.96 → 显著，宣布 B 胜出（报告时附 p 值与提升幅度 0.42pp）。</details></div>
+<div class="tip"><span class="lb">A/B 四大陷阱</span>① <b>偷看（peeking）</b>：实验跑到一半反复看「显著了吗」→ 第一类错误膨胀（可能远超 5%）——必须<b>预注册</b>样本量，跑满才看。② <b>样本比例失衡（SRM）</b>：50/50 分流实际跑出 52/48 → 分流有 bug，实验作废（χ² 检验分流比例）。③ <b>新奇效应</b>：新页面前几天数据虚高，要跑够完整周期。④ <b>多重比较</b>：同时看 10 个指标必有一个「显著」——主指标定一个，其余做 Bonferroni 校正（α 除以指标数）。</div>
+</section>
+
+<section id="c12s3">
+<h3>12.3　蒙特卡洛模拟：算不出来就扔骰子</h3>
+<div class="def"><span class="lb">定义</span><b>蒙特卡洛方法</b>：当概率/期望<b>没有解析解</b>（高维积分、复杂系统）时，用随机模拟估计：
+<div class="f">① 生成随机数（均匀 U(0,1) 起步）<br>
+② 变换成目标分布的随机数——<b>逆变换法</b>：u ~ U(0,1)，令 X = F⁻¹(u)（F 为目标分布函数），则 X 服从该分布<br>
+③ 独立模拟 n 次，用频率/样本均值估计目标量<br>
+④ 报告估计值 ± 置信区间（CLT：误差 ~ N(0, σ²/n)，95% CI = 均值 ± 1.96σ/√n）</div>
+大数定律保证 n→∞ 时收敛；CLT 给出<b>误差率 1/√n</b>：精度翻倍需要 4 倍模拟量。</div>
+<div class="ex"><span class="lb">例3（经典：估 π）</span>向单位正方形 [0,1]² 随机撒点 (X, Y)，X、Y ~ U(0,1) 独立。点落在四分之一圆 X²+Y² ≤ 1 内的频率 → 面积比 = π/4。求估计式与 n = 10000 时的误差量级。<details class="sol"><summary>解</summary>
+<b>估计式</b>：指示函数 Iᵢ = 1{Xᵢ²+Yᵢ² ≤ 1}，则 E(I) = P(落圆内) = π/4 → <b>π ≈ 4 × (ΣIᵢ/n)</b>。<br>
+<b>误差</b>：I ~ 0-1(π/4)，标准差 σ = √(π/4·(1−π/4)) ≈ √(0.785×0.215) ≈ 0.411；均值的标准误 = σ/√n = 0.411/100 = 0.00411 → π 估计的 95% CI 半宽 ≈ 1.96 × 4 × 0.00411 ≈ <b>0.032</b>。<br>
+<b>对照</b>：想要 π 精确到 0.001 半宽，需要 n ≈ (1.96×4×0.411/0.001)² ≈ 2.6×10⁷ 次——<b>1/√n 的代价</b>：蒙特卡洛简单普适，但精度增长「慢」。现代用法：先用解析/数值法粗估，蒙特卡洛处理其中「只有随机性能描述」的部分。</details></div>
+<div class="tip"><span class="lb">蒙特卡洛工作流（落地版）</span>① 把系统写成「可生成的随机过程」（每个随机环节选对分布：需求用泊松、等待用指数、比例用二项/正态）；② 固定随机种子（结果可复现！）；③ 先跑 100 次确认代码不崩，再放大到 10⁵–10⁶；④ 报告：均值 + 95% CI + 分位数（P5/P50/P95 比均值更有决策价值——「最坏 5% 的情形亏多少」比「平均赚多少」更能定安全库存）。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点 + 全书总结</span>
+① 控制图：X̄ 图控制限 = μ ± 3σ/√n（CLT）；限内波动是正常随机波动（<b>别过度调整</b>），出限/连续 7 点同侧 = 判异停查。<br>
+② A/B 测试：随机分组 + 单一变量 + 两比例 z 检验；样本量 n ∝ (z_{α/2}+z_β)²p̄q̄/δ²；四大陷阱：偷看、SRM、新奇效应、多重比较——<b>预注册实验设计</b>是纪律。<br>
+③ 蒙特卡洛：逆变换生成随机数 → 频率/均值估计 → CLT 给置信区间；误差 1/√n，精度翻倍 = 4 倍模拟量；报告分位数比均值更有决策价值。<br>
+④ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>μ = 500、σ = 20、n = 4 的 X̄ 图，UCL = ？</li>
+<li>3σ 控制图单次误报率 ≈ ？</li>
+<li>A/B 实验里「跑到一半就偷看是否显著」会使第一类错误率变高还是变低？</li>
+<li>蒙特卡洛估计想把误差缩小到 1/2，模拟次数要变成原来的几倍？</li>
+<li>基线转化率 2%，想检测 0.4pp 提升，α = 0.05 双边、功效 80%，每组约需多少样本？（量级即可）</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① 500 + 3×(20/2) = <b>530g</b>。② 1 − 0.9973 ≈ <b>0.27%</b>。③ <b>变高</b>（反复检验 = 多次掷骰子，至少一次假阳子的概率膨胀）。④ 误差 ∝ 1/√n，误差减半需 n × <b>4</b>。⑤ 约 <b>2 万人/组</b>（例2：19,250）——量级 10⁴。</details></div>
+
+<h2 class="chapter" id="ch13">第十三章　跨境电商广告实战<small>每一分广告费的概率学依据：亚马逊 / Meta / Google</small></h2>
+<p>前面 12 章学会了「概率的语言」，这一章把语言直接翻译成<b>跨境电商的广告操盘</b>。亚马逊广告、Meta 广告、Google 广告，表面是三个完全不同的后台，内核都是同一类问题：<b>在不确定下做决策——把钱押在「概率 × 价值」上</b>。第 3 章的条件概率、第 9 章的估计、第 10 章的检验、第 12 章的样本量，全部会以「规则」的形式在这里重新出现。学完本章，你能看懂平台算法在干什么，也能在自己每次调价、加预算、换创意的决定里找到统计学依据。</p>
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章（条件概率——漏斗的骨架）、第9章（估计——CTR/CVR 都是「估计值」）、第10章（检验——「真提升还是运气」）、第12章（A/B 与样本量）。本章是跨境方向的<b>终端应用章</b>：不引入新理论，只做装配与规则。每个平台的小节都给出「三大规则」——可以直接当操作手册用。</div>
+<div class="tip"><span class="lb">大白话</span>广告操盘的数学本质 = <b>买「概率 × 价值」</b>：一次展示值多少钱 = 点开的概率 × 点开购买的概率 × 客单预期。三大平台的算法都在做同一件事：估计这些概率，把钱分给「期望利润」最高的位置。你的工作也一样，只是手动做：小样本别急着下结论（Rule of 3：20 次 0 转化不代表完蛋，上限还有 15%）；数据忽高忽先问「置信区间包没包住」（控制图：限内别动）；看到「跑得最好的关键词」记住它有一截是运气（赢家诅咒），验证后再加仓。<b>看数三问</b>：① 分母够大吗？② 变化在置信区间内吗？③ 是不是两群人混在一起？</div>
+
+<section id="c13s1">
+<h3>13.1　广告漏斗 = 一条条件概率链</h3>
+<div class="def"><span class="lb">定义</span>电商广告漏斗：展示 → 点击 → 加购 → 下单 → 支付，每一步都是一个<b>条件概率</b>：
+<div class="f">CTR = P(点击 | 展示)<br>
+CVR = P(购买 | 点击)　（电商常用口径，注意别与 P(购买 | 展示) 混）<br>
+整体转化 = P(购买 | 展示) = CTR × P(加购 | 点击) × P(下单 | 加购) × P(支付 | 下单)</div>
+这就是第 3 章乘法公式 P(AB) = P(A)P(B|A) 串成一条链：<b>漏斗 = 条件概率链，整体 = 逐级相乘</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>漏斗诊断 = 对数分解</b>：整体转化率掉了，先别慌，取对数：ln(整体) = ln CTR + ln 加购率 + ln 支付率……对数把「连乘」变「连加」，每级对总跌幅的贡献可以<b>直接相加</b>——<b>哪一级对数掉得最多，断点就在哪</b>。这与第 11 章回归的 SST = SSR + SSE（总波动 = 已解释 + 未解释）是同一个思想：总量变化分解到各成分。</div>
+<div class="ex"><span class="lb">例1（对数分解找断点）</span>某广告 CTR 从 2.0% 掉到 1.5%，加购率 8% 不变，支付率从 30% 掉到 25%。整体 CVR：2.0%×8%×30% = 0.048% → 1.5%×8%×25% = 0.030%。先查哪里？<details class="sol"><summary>解答</summary>
+总跌幅对数：ln(0.030/0.048) = ln 0.625 = −0.470。<br>
+CTR 部分：ln(1.5/2.0) = −0.288 → 贡献 <b>61%</b>；支付率部分：ln(25/30) = −0.182 → 贡献 39%；加购率：0。<br>
+<b>结论</b>：先查 CTR（创意老化？定向跑偏？价格竞争力？），支付问题（收款失败？运费？）排第二。若直接看「CVR 从 0.048 掉到 0.03」，只会得到「转化差了」这种无法行动的结论——<b>分解把「差」变成「差在哪一步」</b>。</details></div>
+<div class="tip"><span class="lb">漏斗数字的两大坑</span>① <b>分母混用</b>：「CVR 3%」是购买/点击，还是购买/展示？平台后台、自己的表格、第三方工具的分母常不一致——<b>先统一分母再比较</b>，否则「提升了 1 个点」可能是口径变了。② <b>分母太小</b>：50 次点击 1 单，「CVR 2%」的 95% 置信区间约 [0.2%, 12%]（Rule of 3 见 13.5）——真值可能是 10% 也可能是 0.5%。<b>分母小只看区间，不看点</b>。</div>
+</section>
+
+<section id="c13s2">
+<h3>13.2　亚马逊广告（SP/SB/SD）</h3>
+<div class="def"><span class="lb">定义</span>三个核心指标（一个「比率」、一个「门槛」、一个「方向」）：
+<div class="f">ACoS = 广告花费 / 广告销售额　——广告端回报：「每一百块广告带来的销售额，我付了多少广告费」<br>
+TACoS = 广告花费 / 总销售额（广告 + 自然）　——经营端健康度：「总销售里靠广告燃料烧了百分之几」<br>
+ROAS = 广告销售额 / 广告花费 = 1 / ACoS</div></div>
+<div class="thm"><span class="lb">原理</span><b>ACoS 盈亏线 = 假设检验的临界值</b>：毛利率 m 时，每单利润 = 销售额 × m − 广告费 = 销售额 × (m − ACoS)。<b>ACoS &lt; m 盈利，ACoS &gt; m 亏损</b>——m 就是「临界值」，ACoS 是「检验统计量」，过线即「拒绝盈亏平衡假设」，与第 10 章完全同构（要覆盖固定成本则目标 ACoS 还要更低）。<b>新品期 = 故意买样本</b>：新 ASIN 没有销售数据，转化率置信区间极宽——推高 ACoS 买销量，n 增大、SE ∝ 1/√n 缩小，「盈亏线、真实转化率、客户画像」的估计都更快稳定。广告费在这里是买样本、加速学习的成本——第 12 章「样本量决定精度」直接落地亚马逊。</div>
+<div class="ex"><span class="lb">例2（盈亏 ACoS 与买样本）</span>某产品毛利率 40%。① ACoS 35% 与 45% 各盈利还是亏损？② 新品期 30 次点击 0 转化，CVR 的 95% 上限是多少？该立刻关广告吗？<details class="sol"><summary>解答</summary>
+① ACoS 35%：每单净赚 0.4 − 0.35 = <b>0.05</b>（盈利）；ACoS 45%：0.4 − 0.45 = −0.05（亏损）。40% 是分界线——ACoS 是统计量，毛利率是临界值。<br>
+② Rule of 3：上限 ≈ 3/30 = <b>10%</b>。「30 次点击 0 转化」只证明「CVR 以 95% 置信低于 10%」，不证明「死了」。若品类平均 CVR 12%，当前数据甚至不能排除「正常水平」——<b>先别关广告，看区间</b>；等到 100 次点击后上限仍只有 ≈3%（低于盈亏所需）再关。<br>
+<b>扩展 · 贝叶斯收缩</b>：新关键词的 CVR 估计应向「账户均值」收缩：p̃ = (n·p̂ + m·p̄₀)/(n + m)（m = 先验强度，如取 50）。0/30、账户均值 12% → (0 + 50×0.12)/80 ≈ <b>7.5%</b>，而不是天真的「0%」。n 小 → 贴账户均值；n 大 → 贴自身数据。平台的「竞价建议/预算建议」干的也是这件事。</details></div>
+<div class="tip"><span class="lb">亚马逊三大规则</span>① <b>小样本期（订单 &lt; 30）只看趋势、不动竞价</b>：n 这么小，波动全在置信区间内，频繁调价 = 追噪声（控制图「限内别动」同一纪律）。② <b>拓词 = 稀有事件扫描 + 赢家诅咒</b>：几千个词，多数「表现好」是运气（多重比较假阳性膨胀）；<b>「突然跑得好」的词要第二轮样本验证再放量</b>——样本冠军通常含运气水分。③ <b>预算 pacing</b>：预算中午烧完 ≠ 转化好——先按 13.1 分解：CTR、CVR 都正常但 ACoS 高 = 竞价把「最贵的展示位」全买走了，<b>先降竞价，不是加预算</b>。</div>
+</section>
+
+<section id="c13s3">
+<h3>13.3　Meta 广告（Facebook / Instagram）</h3>
+<div class="def"><span class="lb">定义</span>Meta 的广告竞价按 <b>eCPM</b>（千次展示期望价值）排序：
+<div class="f">eCPM = 出价 × 预估点击率 pCTR × 预估转化率 pCVR ×（价值修正）</div>
+两个「预估」就是第 9 章的<b>参数估计</b>——系统用历史数据估计「这条广告被这个人看到后，点开的概率 × 购买的概率」。eCPM 高的先拿到展示：<b>预估概率高的人，赢得展示更便宜</b>。</div>
+<div class="tip"><span class="lb">大白话</span>Meta 竞价 = 「系统猜你这条广告会被点击、被购买的概率，猜得高的优先且便宜」。所以选品、创意、定向不是「审美问题」，是<b>喂数据给系统的概率模型</b>：前期数据（CTR、早期转化）决定它猜得准不准 → 冷启动难 = 小样本难。前期 CTR 好，系统猜 pCTR 高 → 后面成本越跑越低（正向循环）；反过来一开局数据差，系统给你打「低质」标签 → 越跑越贵（负向循环）——这就是「冷启动定生死」的概率学解释。</div>
+<div class="thm"><span class="lb">原理</span><b>创意疲劳 = 分布漂移</b>：同一个人第 N 次看到同一条广告，P(点击 | 已见 N 次) 随 N 递减（重复的边际效用递减）。所以<b>按周切分</b>的 CTR 是一条下降曲线；而「总 CTR」= 新受众 + 老受众的混合（第 0 章「双峰 = 两群人混合」又回来了），会把下降藏起来。<b>检测</b>：拿「本周 CTR」和「上线周 CTR」做两样本比例检验（10.5），或看本周 CTR 的置信区间是否还压着上线周的基线——区间脱轨 = 疲劳确认，换创意，别等总量均值被拖垮。</div>
+<div class="ex"><span class="lb">例3（创意疲劳检验）</span>某素材上线周 CTR 3.2%（n = 5 万展示），第 3 周 CTR 1.9%（n = 5 万展示）。疲劳是真的吗？（α = 0.05 双边）<details class="sol"><summary>解答</summary>
+p̄ = (0.032 + 0.019)/2 = 0.0255。SE = √(0.0255×0.9745×(1/50000 + 1/50000)) ≈ 0.000997。<br>
+Z = (0.019 − 0.032)/0.000997 ≈ <b>−13.0</b>，|Z| 远超 1.96 → <b>极显著</b>：CTR 真实下降，不是抖动。<br>
+<b>操作</b>：换创意或扩新受众。若只有 5 千展示/周，同样 1.3pp 的差距 Z 只有 ≈ 4.1×… 不对，SE 变 √10 倍大 → Z ≈ 13/√10 ≈ 4.1 仍显著；若只有 500 展示/周，Z ≈ 1.3，<b>不显著</b>——同样的「看起来掉了」，样本量决定它是「事故」还是「噪声」。</details></div>
+<div class="tip"><span class="lb">Meta 三大规则</span>① <b>Frequency（频次）≥ 3 是疲劳预警线</b>：人均周频次 = 同一个人的重复伯努利实验次数，≥3 后第 4 次点击概率陡降——频次是「重复次数」的直观计数，比 CTR 更早发出信号。② <b>冷启动样本门槛</b>：系统需要足够优化事件（业内经验约每周 50 个转化事件/广告组）才能把 pCVR 估计稳——转化太稀（客单高、转化率低）的广告组先合并受众、放宽定向攒样本，别硬跑。③ <b>Lookalike 受众 = 系统的条件概率推断</b>：从购买者特征出发找「最像」的人，本质是估 P(购买 | 特征)——第 3 章贝叶斯 + 第 11 章回归的组合体；种子人群质量（是否混入退款/非目标客）直接决定这个条件概率估得准不准。</div>
+</section>
+
+<section id="c13s4">
+<h3>13.4　Google 广告（PPC / 智能出价）</h3>
+<div class="def"><span class="lb">定义</span>Google 搜索广告同样按「期望价值」排序（质量度 QS 高的广告 CPM 更低，与 Meta 的 eCPM 同原理）。<b>智能出价</b>（tROAS / tCPA）：你只给「目标」——目标回报 ROAS 或目标成交成本，系统对<b>每一次</b>展示实时估价并自动出价：
+<div class="f">第 i 次点击的期望利润 = pCVRᵢ × 期望客单（− 成本项）<br>
+系统出价 ≈ 期望利润 × 目标成本率　——「按期望价值出价」（value-based bidding）</div>
+pCTR、pCVR 仍是第 9 章的估计量，只是这次估计发生在<b>每一次请求</b>的粒度上（人 × 词 × 时刻 × 设备）。</div>
+<div class="thm"><span class="lb">原理</span><b>tROAS 的数学内核</b>：「把每一分预算花在期望利润最高的点击上」——这与 13.2 的「买样本」、13.3 的「系统预估」是同一个公式的三种视角：<b>钱 ∝ 概率 × 价值</b>。推论：你喂给系统的数据质量（转化信号准不准、客单传得全不全）= 它估 pCVR 和客单的质量 = 出价质量。<b>数据质量是智能出价的第一变量</b>，出价策略只是第二变量——垃圾数据进，垃圾出价出。</div>
+<div class="ex"><span class="lb">例4（期望价值出价）</span>同预算下两个产品：A：pCVR 5%、客单 200 元；B：pCVR 2%、客单 250 元。tROAS 目标相同，系统会怎么分配？<details class="sol"><summary>解答</summary>
+每次点击的期望利润：A = 5%×200 = <b>10 元</b>；B = 2%×250 = <b>5 元</b>。系统对 A 的出价约为 B 的 <b>2 倍</b>（同一目标成本率下，出价 ∝ 期望利润），预算自然向 A 倾斜。<br>
+<b>读法</b>：「把钱花在期望值最大的地方」= 凯利/价值出价原则的自动化版。人工操盘时同理：加预算、拓词、扩人群，都先算「期望利润 = 概率 × 客单」，而不是凭「哪个后台数字红」。若 A 的 pCVR 是 20 个转化估出来的（CI 宽），它的 10 元可能是虚高——<b>期望值带区间，仓位跟着区间走</b>（13.2 的贝叶斯收缩同样适用）。</details></div>
+<div class="tip"><span class="lb">Google 三大规则</span>① <b>转化追踪是命脉</b>：信号丢失/延迟（购买没回传、回传滞后 48h）→ pCVR 模型直接失真——先查数据完整性再谈策略（样本有偏，再好的算法也救不了，garbage in garbage out）。② <b>大促 = 分布漂移 + 旧先验失效</b>：黑五的 CVR 结构与日常完全不同，系统模型是用历史估的「先验」——大促前用专门广告组/预算重新学，大促中用<b>大促基线</b>（而不是日常基线）判断异常，别让系统「拿平时的尺子量节日」。③ <b>小变化先看 CI</b>：一周的 CTR、成本波动，区间与上周重叠 → 不动（控制图「限内别动」）；「频繁微调」= 反复对噪声重新调参，比不调更差。</div>
+</section>
+
+<section id="c13s5">
+<h3>13.5　定理与规则手册（实操工具箱）</h3>
+<p>把前 12 章的定理和这一章的场景对应成一张「规则表」——平时操盘不用翻书，查这张表就行：</p>
+<table class="t-txt">
+<tr><th>规则</th><th>一句话内容</th><th>什么时候用</th></tr>
+<tr><td><b>CLT（n ≥ 30）</b></td><td>独立数据的均值/总和 → 正态</td><td>样本量估计、构造 CI 的前提</td></tr>
+<tr><td><b>Rule of 3</b></td><td>n 次 0 事件 → 95% 上限 ≈ 3/n</td><td>新品/新词/新素材「20 次 0 转化」：上限 15%，别急着判死刑</td></tr>
+<tr><td><b>MDE 与功效</b></td><td>n ∝ 1/δ²：想测出的差距越小，样本越大</td><td>实验前必问「我要看到多小的差别」（12.2）</td></tr>
+<tr><td><b>Bonferroni</b></td><td>k 个检验同时做，每个用 α/k</td><td>同时看 20 个指标 → 门槛 0.05/20 = 0.0025，不是 0.05</td></tr>
+<tr><td><b>赢家诅咒</b></td><td>样本冠军的真实值通常低于观测值（运气灌水）</td><td>「突然跑得好」的词/品/素材 → 二轮样本验证再放量</td></tr>
+<tr><td><b>均值回归</b></td><td>极端值下一轮自然回落</td><td>评估「突然的好成绩」前先问「去掉运气剩多少」（附录A案例5）</td></tr>
+<tr><td><b>基础概率</b></td><td>罕见事件：先验是锚</td><td>稀有转化（新客首单）的误报陷阱——贝叶斯（第3章）</td></tr>
+<tr><td><b>辛普森悖论</b></td><td>总体结论与分组结论可以相反</td><td>任何「总体变好/变差」都要分渠道/分人群复核</td></tr>
+<tr><td><b>p-hacking / 偷看</b></td><td>反复检验膨胀 α</td><td>预注册、跑满再看（12.2）</td></tr>
+<tr><td><b>贝叶斯收缩</b></td><td>小样本估计向全局均值拉：p̃ = (np̂ + mp̄)/(n+m)</td><td>新 ASIN/新词/新素材的 CVR 估计（13.2）</td></tr>
+<tr><td><b>预算 ∝ 期望价值</b></td><td>钱 ∝ 概率 × 价值（凯利/价值出价）</td><td>跨 campaign/词/人群分配预算：比 pCVR × 客单</td></tr>
+<tr><td><b>3σ 控制图</b></td><td>限内波动 = 正常随机，别动</td><td>每日花费/CVR/ACoS 监控（12.1）</td></tr>
+</table>
+<div class="tip"><span class="lb">看数三问（每次打开后台先问）</span>① <b>分母够大吗？</b>（n &lt; 30 的数字只当信号，不当结论）② <b>变化在 CI 内吗？</b>（区间没脱轨 = 噪声，不动）③ <b>是不是两群人混在一起？</b>（新客/老客、大促/日常、付费/自然——混合分布会骗人，先拆再比）。三问都过了，才轮到「调整策略」。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>
+① 漏斗 = 条件概率链：整体 CVR = 逐级相乘（乘法公式）；诊断用<b>对数分解</b>找断点；先统一分母，分母小只看区间不看点。<br>
+② ACoS vs 毛利率 = 检验统计量 vs 临界值（ACoS &lt; 毛利率才盈利）；新品期高 ACoS = <b>买样本</b>（n↑ → SE↓ → 盈亏线估得更准）。<br>
+③ Meta eCPM = 出价 × pCTR × pCVR：系统按「预估概率」拍卖；冷启动 = 小样本问题（负向循环从开局数据差开始）；创意疲劳 = CTR 时间序列漂移，按周切分 + 检验/CI 检测。<br>
+④ Google 智能出价 = 按「期望利润」（pCVR × 客单）出价；<b>数据质量是智能出价的第一变量</b>；大促 = 分布漂移，用大促基线监控。<br>
+⑤ 看数三问：分母够大吗？变化在 CI 内吗？是不是两群人混在一起？<br>
+⑥ 12 条规则表：Rule of 3、MDE、Bonferroni、赢家诅咒、均值回归、基础概率、辛普森悖论、p-hacking、贝叶斯收缩、预算 ∝ 期望价值、CLT、3σ 控制图——当操作手册背。<br>
+⑦ <b>📝 随堂小测</b>（先全部做完再展开答案）：
+<ol style="margin:8px 0;padding-left:22px;font-size:14.5px">
+<li>毛利率 45% 的产品，盈亏 ACoS ≈ ？为什么？</li>
+<li>新关键词 20 次点击 0 转化，CVR 的 95% 上限 ≈ ？该立刻否掉它吗？</li>
+<li>eCPM = 出价 × pCTR × pCVR 中，pCTR 预估变高、出价不变，实际成本通常变贵还是变便宜？</li>
+<li>某广告 CTR 本周比上周高 0.3pp，但 CI 与上周重叠。该加预算吗？为什么？</li>
+<li>某词 CVR「从 2% 飙到 9%」（30 次点击 3 单），你立刻加了预算——违反了哪条规则？应该怎么做？</li>
+</ol>
+<details class="sol"><summary>参考答案与思路</summary>① <b>≈45%</b>：利润 = 销售额×(m − ACoS)，盈亏平衡 ACoS = 毛利率 m（要再覆盖固定成本则更低）。② 3/20 = <b>15%</b>（Rule of 3）：只证明「CVR 以 95% 置信低于 15%」，不证明「它死了」——若品类均值就在 10–12%，数据还不能排除正常水平，<b>不立即否</b>。③ <b>更便宜</b>：pCTR↑ → eCPM↑ → 赢得竞价的门槛降低，同样的钱买到更便宜的展示（系统按预估概率给「折扣」）。④ <b>不加</b>：CI 重叠 = 「与上周无法区分」，提升可能是噪声（控制图「限内别动」）——等区间分离或累积样本后再动。⑤ <b>赢家诅咒 + 小样本区间</b>：3/30 的 p̂ = 10%，95% CI（正态近似）≈ [0%, 21%]，真值完全可能还在 2–3% 基线附近；「样本冠军」含运气水分——<b>二轮样本验证（如再观察 100 次点击）</b>通过后再加预算。</details></div>
+
+<div class="sum" style="margin-top:40px"><span class="lb">全书完</span>
+先在第0章学会「描述手里的数据」，再从「随机事件」这颗种子出发，我们走完了：事件与运算（第1章）→ 概率模型（第2章）→ 条件概率与独立性（第3章）→ 分布（第4–5章）→ 均值方差（第6章）→ 大数定律与中心极限定理（第7章）→ 抽样分布（第8章）→ 参数估计（第9章）→ 假设检验（第10章）→ 相关与回归（第11章）→ 实战（第12章）→ 跨境电商广告实战（第13章）。<br>
+<b>三条主线回看</b>：① 「分布」贯穿全书——事件的分布、随机变量的分布、统计量的分布、检验统计量的分布；② 「均值方差」是通用语言——期望方差运算在第6章定型，被第7–12章反复调用；③ 「独立」是最大假设——二项、CLT、回归误差、A/B 随机化，全部以独立为前提，做题时永远先问「独立成立吗」。<br>
+<b>复习路线建议</b>：① 第一遍按章序学，例题遮住解答自己做（第1–3章慢工细活，第4、6章练计算）；② 第二遍只看各章「要点」框 + 重做错题；③ 考前用附录B防坑自查、附录C公式表过两遍；④ 应用导向（电商/运营）：优先吃透第2、3、6、10、12、13章这条「最短路线」，A/B 测试报告和三大广告后台从此都看得懂。祝学习顺利！</div>
+
+<h2 class="chapter" id="appA">附录A　大白话手册<small>卡壳时回来这里——每个概念一句人话</small></h2>
+
+<h3 id="appA1">A.1　一句话本质速查表</h3>
+<table class="t-txt">
+<tr><th style="width:22%">概念</th><th>一句话本质（说给自己听的版本）</th></tr>
+<tr><td>样本空间 Ω</td><td>试验所有可能结果的「清单」，先列清单再谈概率</td></tr>
+<tr><td>互斥</td><td>两圈不重叠——不可能同时发生（但不必拼满整圆）</td></tr>
+<tr><td>对立</td><td>两圈不重叠<b>且拼满整圆</b>——必有一个发生（互斥加强版）</td></tr>
+<tr><td>条件概率 P(A|B)</td><td>把世界缩小到「B 已发生」那一块，再看 A 占几成——分母换了</td></tr>
+<tr><td>乘法公式</td><td>联合概率 = 先发生的 × 条件概率（顺次相乘）</td></tr>
+<tr><td>全概率</td><td>先问从哪来（完备事件组），每条来路算到终点的概率，再加起来</td></tr>
+<tr><td>贝叶斯</td><td>看到终点反推来路：后验 = 先验 × 证据 ÷ 总证据</td></tr>
+<tr><td>独立性</td><td>知道 A 发生与否，B 的概率一点不动：P(AB) = P(A)P(B)</td></tr>
+<tr><td>0-1 分布</td><td>一次「是/否」：成功概率 p，失败 1−p</td></tr>
+<tr><td>二项 B(n,p)</td><td>独立重复 n 次、每次成功概率 p，数「成功了几次」</td></tr>
+<tr><td>泊松 P(λ)</td><td>稀有小事件的个数；均值 = 方差 = λ；n 大 p 小时二项的极限</td></tr>
+<tr><td>均匀 U(a,b)</td><td>区间里任何点机会均等，概率 = 长度比</td></tr>
+<tr><td>正态 N(μ,σ²)</td><td>「大量独立小因素之和」的钟形；μ 定中心、σ 定胖瘦</td></tr>
+<tr><td>指数 E(λ)</td><td>「等待下一次发生」的时间；无记忆：过去的等待不影响未来</td></tr>
+<tr><td>分布函数 F(x)</td><td>累计进度条：走到 x 及以前的占比</td></tr>
+<tr><td>概率密度 f(x)</td><td>曲线下的<b>面积</b>才是概率（高度不是！），单点面积为 0</td></tr>
+<tr><td>期望 E(X)</td><td>反复做很多次的「长期平均」= 分布重心；不一定取过的值</td></tr>
+<tr><td>方差 D(X)</td><td>离重心平均「平方距离」= 散布程度；标准差开根号回原量纲</td></tr>
+<tr><td>协方差/相关系数</td><td>是否同涨同跌及强度；r∈[−1,1] 只抓线性；<b>相关 ≠ 因果</b></td></tr>
+<tr><td>大数定律</td><td>频率 → 概率、样本均值 → 总体均值：「平均为什么稳定」</td></tr>
+<tr><td>中心极限定理</td><td>大量独立变量之和 → 正态：「正态为什么无处不在」</td></tr>
+<tr><td>抽样分布</td><td>统计量（X̄、S²）自己的分布；样本均值比个体稳 √n 倍</td></tr>
+<tr><td>三大分布</td><td>都出身正态：χ² = 平方和（正、右偏）；t = 正态÷√χ²（厚尾）；F = χ² 之比（方差比的分布）</td></tr>
+<tr><td>矩估计</td><td>样本矩对准总体矩解方程——快，但可能浪费信息</td></tr>
+<tr><td>MLE</td><td>哪个参数「最可能生出这批数据」——似然最大，机器学习的训练目标原型</td></tr>
+<tr><td>无偏/有效/相合</td><td>平均不偏 / 波动最小 / n 越大越准</td></tr>
+<tr><td>假设检验</td><td>概率版反证法：H₀ 真时「极不可能」的数据出现了 → 拒绝 H₀</td></tr>
+<tr><td>第一类错误 α</td><td>H₀ 真却拒了它（冤案率），上限自己定（0.05/0.01）</td></tr>
+<tr><td>p 值</td><td>H₀ 为真时见到这么极端数据的概率——<b>不是</b>「H₀ 为真的概率」</td></tr>
+<tr><td>R²</td><td>x 解释掉的 y 波动占比；一元回归 R² = r²</td></tr>
+<tr><td>控制图</td><td>给样本均值画 ±3σ/√n 控制线：限内别动（正常波动），出线停查</td></tr>
+<tr><td>A/B 测试</td><td>随机分组 + 单变量 + 两比例检验；先定样本量，跑满再看</td></tr>
+<tr><td>蒙特卡洛</td><td>算不出来就模拟一百万次，频率当概率；误差 1/√n，精度翻倍 = 4 倍量</td></tr>
+</table>
+
+<h3 id="appA2">A.2　生活中的概率案例</h3>
+<div class="tip"><span class="lb">案例 1 · Monty Hall</span>三门换门赢面 2/3（第3章例2）。直觉陷阱：以为开门后「剩两扇门各 1/2」。真相：主持人<b>永远不开有羊的门</b>，开门行为本身在传递信息，把 2/3 的概率集中到另一扇门上。应用：任何「有人按规则筛选了信息」的场景，都要用条件概率重算。</div>
+<div class="tip"><span class="lb">案例 2 · 罕见病假阳性</span>患病率 0.1%、检测「99% 准」，阳性后真患病仅约 9%（第3章例4）。教训：别只看「准不准」，还要看「病多普遍」（基础概率）。应用：风控误报、垃圾邮件过滤、体检解读——初筛阳性必须复检。</div>
+<div class="tip"><span class="lb">案例 3 · 生日悖论</span>23 人里至少两人生日相同的概率 > 50%（≈ 50.7%）；50 人时 ≈ 97%。直觉觉得「才 23 人哪有这么巧」，错在：配对有 C(23,2) = 253 个，每个配对都有机会撞上。应用：哈希冲突、网络撞 ID——「至少一对相同」远比「指定某对相同」容易得多（取补思想）。</div>
+<div class="tip"><span class="lb">案例 4 · 赌徒谬误</span>硬币连出 5 次正面，第 6 次正面概率仍是 1/2——每次独立，硬币没有「记忆」，不存在「欠你一次反面」。凡「该轮到 XX 了」的说法都是赌徒谬误（轮盘、开奖、投篮手感）；<b>例外</b>：非独立过程（如洗牌后的牌）不适用，此时条件概率真的会变。</div>
+<div class="tip"><span class="lb">案例 5 · 均值回归</span>上季度最差的门店换经理后业绩回升——多半不是经理有功，是「极值自然回落」：极端值里混着运气成分，下次运气回归，成绩向均值靠拢。应用：员工考核、广告效果复盘、投资「明星选手」——把「极端表现」和「真实能力」分开，先问「去掉运气还剩多少」。</div>
+<div class="tip"><span class="lb">案例 6 · 彩票与保险（同一大数定律，两种用法）</span>彩票：每次期望收益为负（返奖率约 50%），玩得越多期望亏损越大——大数定律站在赌场/发行方一边：n 越大，实际收益率越贴住期望（对玩家是坏消息）。保险：保险公司正是靠大数定律——个体风险随机，但大数保单的平均赔付稳定可预测，保费 = 期望赔付 + 风险加价。<b>同一枚硬币的两面：谁掌握大数，谁就有优势。</b></div>
+
+<h2 class="chapter" id="appB">附录B　防坑指南与口诀<small>考前最后一道防线：14 个坑 + 一张口诀表</small></h2>
+
+<h3 id="appB1">B.1　常见错误 TOP 14</h3>
+<div class="sum" style="background:#fff;border-color:var(--line)"><span class="lb">自查清单</span>
+① <b>互斥 ≠ 对立</b>：对立还要 A∪B = Ω；「掷出 1」和「掷出 2」互斥不对立。<br>
+② <b>「等可能」乱用</b>：两骰子「和」有 11 种取值但<b>不等可能</b>——样本点选最细粒度（有序对 36 个）再数。<br>
+③ <b>方差运算错</b>：D(aX+b) = a²D(X)，b 直接消失；D(X+Y) 独立才直接加，否则 ±2Cov。<br>
+④ <b>P(X=x) = 0 ≠ 不可能</b>：连续测量必然落在某点，只是无法事先命中那个点。<br>
+⑤ <b>不相关 ≠ 独立</b>：Y = X² 时 Cov = 0 但完全依赖；二维正态才互推。<br>
+⑥ <b>MLE 的 σ̂² 分母是 n</b>（有偏！），S² 分母才是 n−1（无偏）——两个「方差估计」别混。<br>
+⑦ <b>「不拒绝 H₀」≠「接受 H₀」</b>：证据不足 ≠ 证明为真（证据不足，无罪释放）。<br>
+⑧ <b>p 值 ≠ P(H₀ 为真)</b>：p 是「H₀ 真时见到该证据」的概率，方向反了是经典误读。<br>
+⑨ <b>A/B 偷看膨胀 α</b>：反复检验 = 多次掷骰子，假阳性率远超 5%——预注册、跑满再看。<br>
+⑩ <b>相关 ≠ 因果</b>：冰淇淋与溺水；报因果必须有实验设计（随机分组/排除混杂）。<br>
+⑪ <b>正态近似二项忘连续性修正</b>：P(X = k) ≈ P(k−0.5 &lt; Z &lt; k+0.5)，n 不大时 ±0.5 很关键。<br>
+⑫ <b>自由度算错</b>：t 检验自由度 n−1（估了 μ）；回归系数检验自由度 n−2（估了 β₀、β₁）——「被估计掉的参数每个扣 1」。<br>
+⑬ <b>置信区间误读</b>：「μ 有 95% 概率在这个区间里」是错的——95% 说的是方法的长期覆盖率；区间算出来后是固定的，μ 要么在内要么不在（区间随机、μ 固定）。<br>
+⑭ <b>三组以上直接两两 t 检验</b>：α 膨胀（3 组 3 次检验 ≈ 14% 误报）——先 ANOVA 总检验，显著后再做事后两两比较（Tukey HSD）。</div>
+
+<h3 id="appB2">B.2　记忆口诀总表</h3>
+<table class="t-txt">
+<tr><th>主题</th><th>口诀</th></tr>
+<tr><td>计数</td><td>「分类加、分步乘；有序用 A、无序用 C」</td></tr>
+<tr><td>「至少一个」</td><td>「取补最省力：1 − 全不」</td></tr>
+<tr><td>全概率</td><td>「先看从哪来，再看到哪去，条条相乘再加总」</td></tr>
+<tr><td>贝叶斯</td><td>「先验 × 证据 ÷ 总证据 = 后验；看到结果猜原因」</td></tr>
+<tr><td>独立性</td><td>「P(AB) = P(A)P(B)；知道 A 不影响 B」</td></tr>
+<tr><td>期望方差</td><td>「E 永远拆和；E 相乘要独立；D(aX+b) = a²D，b 走人」</td></tr>
+<tr><td>六大分布</td><td>「二项 np、npq；泊松 λ、λ；均匀中点、(b−a)²/12；正态 μ、σ²；指数 1/λ、1/λ²」</td></tr>
+<tr><td>极限定理</td><td>「大数管中心稳（均值→μ），CLT 管形状钟（和→正态）」</td></tr>
+<tr><td>三大分布</td><td>「χ² 平方和、t 正态除根χ²、F 两个χ²相除；都出身正态」</td></tr>
+<tr><td>自由度</td><td>「自由度 = 观测数 − 估掉的参数数」</td></tr>
+<tr><td>检验统计量</td><td>「σ 已知用 Z，σ 未知用 T，方差用 χ²，全在第8章」</td></tr>
+<tr><td>检验五步</td><td>「立假设、选统计量、定 α、划拒绝域、下结论」</td></tr>
+<tr><td>回归</td><td>「b₁ = Lxy/Lxx，直线过 (x̄, ȳ)；R² 一元等于 r²」</td></tr>
+<tr><td>A/B 测试</td><td>「随机分组单变量，预注册跑满别偷看；SRM 一查就作废」</td></tr>
+<tr><td>蒙特卡洛</td><td>「逆变换生成、频率当概率；4 倍模拟量 = 2 倍精度」</td></tr>
+<tr><td>控制图</td><td>「限内别动是正常，出线七连要停查」</td></tr>
+<tr><td>描述统计</td><td>「偏态用中位数，跨类比 CV；读图三问：峰、宽、山外的点」</td></tr>
+<tr><td>置信区间</td><td>「中心 ± 临界值 × 标准误；已知 z、未知 t、比例 p̂；区间随机 μ 固定」</td></tr>
+<tr><td>两样本</td><td>「比例合 p̄、均值合 S_p、同对象配对 t；方向实验前定死」</td></tr>
+<tr><td>卡方</td><td>「观测对期望：Σ(O−E)²/E；E = 行×列/总数；df = (r−1)(c−1)」</td></tr>
+<tr><td>ANOVA</td><td>「F = 组间/组内；先总检验后两两，别直接连打 t」</td></tr>
+</table>
+
+<h2 class="chapter" id="appC">附录C　全书公式与图形速查<small>一页纸过完全部公式——考前最后一站</small></h2>
+
+<h3>C.1　概率基础（第1–3章）</h3>
+<div class="f">P(Ā) = 1 − P(A)；　P(A∪B) = P(A) + P(B) − P(AB)；　P(A−B) = P(A) − P(AB)<br>
+古典：P(A) = m/n（有限 + 等可能）；几何：P = 有利区域度量 / 总区域度量<br>
+排列组合：A(n,m) = n!/(n−m)!；C(n,m) = n!/[m!(n−m)!] = C(n,n−m)；分类加、分步乘<br>
+条件：P(A|B) = P(AB)/P(B)；　乘法：P(AB) = P(A)P(B|A)<br>
+全概率：P(A) = Σᵢ P(Bᵢ)P(A|Bᵢ)（Bᵢ 完备事件组）<br>
+贝叶斯：P(Bᵢ|A) = P(Bᵢ)P(A|Bᵢ) / Σⱼ P(Bⱼ)P(A|Bⱼ)<br>
+独立：P(AB) = P(A)P(B) ⇔ P(A|B) = P(A)；互斥（非零）⇏ 独立</div>
+
+<h3>C.2　随机变量与分布（第4–5章）</h3>
+<div class="f">分布函数：F(x) = P(X ≤ x)；P(a &lt; X ≤ b) = F(b) − F(a)；右连续、0→1<br>
+0-1：P(X=1) = p；　二项 B(n,p)：P(X=k) = C(n,k)pᵏ(1−p)ⁿ⁻ᵏ；　泊松 P(λ)：λᵏe⁻λ/k!<br>
+均匀 U(a,b)：f = 1/(b−a)；　正态 N(μ,σ²)：f = (1/σ√2π)e^{−(x−μ)²/2σ²}，Z = (X−μ)/σ<br>
+Φ(1) = 0.8413，Φ(1.96) = 0.975，Φ(2) = 0.9772，Φ(3) = 0.9987；Φ(−x) = 1 − Φ(x)<br>
+指数 E(λ)：f = λe^{−λx}(x&gt;0)；无记忆 P(X&gt;s+t | X&gt;s) = P(X&gt;t)；E = 1/λ<br>
+Y = g(X)：F_Y(y) = P(g(X) ≤ y)；单调时 f_Y(y) = f_X(h(y))·|h′(y)|<br>
+边缘：f_X(x) = ∫f(x,y)dy；　独立 ⇔ f(x,y) = f_X(x)f_Y(y)（区域须「矩形」）<br>
+Z = X+Y（独立）：f_Z(z) = ∫f_X(x)f_Y(z−x)dx；二项+二项（同p）→二项，泊松+泊松→泊松(λ₁+λ₂)，正态+正态→正态（方差相加）</div>
+
+<h3>C.3　数字特征与极限定理（第6–7章）</h3>
+<div class="f">E(aX+b) = aE(X)+b；E(X+Y) = E(X)+E(Y)（恒成立）；E(XY) = E(X)E(Y)（需独立）<br>
+D(aX+b) = a²D(X)；D(X±Y) = D(X)+D(Y)（独立）；不独立：D(X+Y) = D(X)+D(Y)+2Cov<br>
+E(X²) = D(X) + [E(X)]²<br>
+常用：B(n,p)：E = np，D = npq；P(λ)：E = D = λ；U(a,b)：E = (a+b)/2，D = (b−a)²/12；E(λ)：E = 1/λ，D = 1/λ²<br>
+Cov(X,Y) = E(XY) − E(X)E(Y)；ρ = Cov/(σ_Xσ_Y) ∈ [−1,1]；b₁ = r·sᵧ/sₓ<br>
+切比雪夫：P(|X−μ| ≥ ε) ≤ σ²/ε²；2σ 内 ≥ 75%，3σ 内 ≥ 88.9%<br>
+大数定律：Sₙ/n →ᵖ μ（i.i.d.，σ² 有限）；频率 →ᵖ p（伯努利）<br>
+棣莫弗–拉普拉斯：(Xₙ−np)/√(npq) → N(0,1)（二项正态近似，±0.5 修正）<br>
+CLT（林德伯格–列维）：(Sₙ−nμ)/(σ√n) → N(0,1) ⇔ Sₙ ≈ N(nμ, nσ²)</div>
+
+<h3>C.4　统计推断（第8–11章）</h3>
+<div class="f">X̄：E = μ，D = σ²/n；　S² = [1/(n−1)]Σ(Xᵢ−X̄)²，E(S²) = σ²（无偏）<br>
+三大分布（正态出身）：χ²(k)：E = k，D = 2k；t(k)：E = 0，D = k/(k−2)；F(k₁,k₂)：1/X ~ F(k₂,k₁)<br>
+正态总体五结论：X̄ ~ N(μ, σ²/n)；(n−1)S²/σ² ~ χ²(n−1)；(X̄−μ)/(σ/√n) ~ N(0,1)；<br>
+(X̄−μ)/(S/√n) ~ t(n−1)；X̄ ⊥ S²<br>
+矩估计：样本矩 = 总体矩解方程（U(0,θ)：θ̂ = 2X̄）<br>
+MLE：L → ln → 求导置零 → 验证最大；正态：μ̂ = X̄，σ̂² = (1/n)Σ(xᵢ−X̄)²（分母 n，有偏）；指数：λ̂ = 1/X̄；不变性<br>
+检验统计量：均值 σ 已知 Z ~ N(0,1)；σ 未知 T ~ t(n−1)；方差 χ² = (n−1)S²/σ₀² ~ χ²(n−1)<br>
+判据：双边 |T| &gt; 临界值（α/2 两尾）；p &lt; α 拒绝；α/β 跷跷板，n 同降<br>
+回归：b₁ = Lₓᵧ/Lₓₓ，b₀ = ȳ − b₁x̄（过 (x̄,ȳ)）；SST = SSR + SSE；R² = 1 − SSE/SST = r²（一元）<br>
+A/B 样本量：n/组 ≈ 2(z_{α/2}+z_β)²p̄(1−p̄)/δ²；　控制图：CL = μ，UCL/LCL = μ ± 3σ/√n<br>
+蒙特卡洛：X = F⁻¹(u)（逆变换）；误差 ~ 1/√n，95% CI = 均值 ± 1.96σ/√n</div>
+
+<h3>C.5　描述统计与推断补充（第0章 / 9.4 / 10.5–10.7）</h3>
+<div class="f">描述：均值 Σxᵢ/n；中位数（排序中间值）；IQR = Q3−Q1；CV = σ/均值；离群点 = 超出 [Q1−1.5IQR, Q3+1.5IQR]；均值 &gt; 中位数 → 右偏<br>
+置信区间 (1−α)：σ 已知 X̄ ± z_{α/2}σ/√n；σ 未知 X̄ ± t_{α/2}(n−1)S/√n；比例 p̂ ± z_{α/2}√(p̂q̂/n)；宽度 = 2×临界值×SE ∝ 1/√n<br>
+两样本比例：Z = (p̂_B−p̂_A)/√[p̄q̄(1/n_A+1/n_B)]，p̄ = (x_A+x_B)/(n_A+n_B)；2×2 表时 χ² = Z²<br>
+两样本均值：Z = (X̄₁−X̄₂)/√(σ₁²/n₁+σ₂²/n₂)；合并 t：t = (X̄₁−X̄₂)/(S_p√(1/n₁+1/n₂)) ~ t(n₁+n₂−2)，S_p² = [(n₁−1)S₁²+(n₂−1)S₂²]/(n₁+n₂−2)；配对：t = d̄/(S_d/√n) ~ t(n−1)<br>
+卡方：χ² = Σ(O−E)²/E ~ χ²((r−1)(c−1))，E = 行合计×列合计/总数；拟合优度 df = 桶数 − 1 − 估掉的参数个数<br>
+ANOVA：F = MS_组间/MS_组内 ~ F(k−1, n−k)；F 显著 → 事后两两比较（Tukey HSD）</div>
+
+<h2 class="chapter" id="appD">附录D　术语中英对照表<small>读英文文献、看 A/B 报告不慌——核心术语一网打尽</small></h2>
+<table>
+<tr><th>中文</th><th>英文</th><th>中文</th><th>英文</th></tr>
+<tr><td>随机试验</td><td>random experiment</td><td>样本空间</td><td>sample space</td></tr>
+<tr><td>样本点</td><td>sample point</td><td>（随机）事件</td><td>event</td></tr>
+<tr><td>互斥（不相容）</td><td>mutually exclusive</td><td>对立（互补）</td><td>complement</td></tr>
+<tr><td>德摩根律</td><td>De Morgan's laws</td><td>完备事件组</td><td>partition of Ω</td></tr>
+<tr><td>频率</td><td>frequency</td><td>古典概型</td><td>classical probability model</td></tr>
+<tr><td>几何概型</td><td>geometric probability</td><td>排列 / 组合</td><td>permutation / combination</td></tr>
+<tr><td>条件概率</td><td>conditional probability</td><td>全概率公式</td><td>law of total probability</td></tr>
+<tr><td>贝叶斯公式</td><td>Bayes' theorem</td><td>先验 / 后验</td><td>prior / posterior</td></tr>
+<tr><td>基础概率陷阱</td><td>base rate fallacy</td><td>独立性</td><td>independence</td></tr>
+<tr><td>随机变量</td><td>random variable</td><td>分布函数（CDF）</td><td>cumulative distribution function</td></tr>
+<tr><td>分布律（PMF）</td><td>probability mass function</td><td>概率密度（PDF）</td><td>probability density function</td></tr>
+<tr><td>伯努利（0-1）分布</td><td>Bernoulli distribution</td><td>二项分布</td><td>binomial distribution</td></tr>
+<tr><td>泊松分布</td><td>Poisson distribution</td><td>泊松极限定理</td><td>Poisson limit theorem</td></tr>
+<tr><td>均匀分布</td><td>uniform distribution</td><td>正态分布</td><td>normal distribution</td></tr>
+<tr><td>标准正态</td><td>standard normal</td><td>指数分布</td><td>exponential distribution</td></tr>
+<tr><td>无记忆性</td><td>memoryless property</td><td>逆变换法</td><td>inverse transform method</td></tr>
+<tr><td>联合分布</td><td>joint distribution</td><td>边缘分布</td><td>marginal distribution</td></tr>
+<tr><td>条件分布</td><td>conditional distribution</td><td>卷积公式</td><td>convolution formula</td></tr>
+<tr><td>数学期望（均值）</td><td>expectation (mean)</td><td>方差 / 标准差</td><td>variance / standard deviation</td></tr>
+<tr><td>矩</td><td>moment</td><td>协方差</td><td>covariance</td></tr>
+<tr><td>相关系数</td><td>correlation coefficient</td><td>不相关</td><td>uncorrelated</td></tr>
+<tr><td>切比雪夫不等式</td><td>Chebyshev's inequality</td><td>依概率收敛</td><td>convergence in probability</td></tr>
+<tr><td>大数定律</td><td>law of large numbers</td><td>中心极限定理</td><td>central limit theorem (CLT)</td></tr>
+<tr><td>棣莫弗–拉普拉斯定理</td><td>De Moivre–Laplace theorem</td><td>连续性修正</td><td>continuity correction</td></tr>
+<tr><td>总体 / 个体</td><td>population / individual</td><td>样本</td><td>sample</td></tr>
+<tr><td>简单随机抽样</td><td>simple random sampling</td><td>统计量</td><td>statistic</td></tr>
+<tr><td>样本均值 / 方差</td><td>sample mean / variance</td><td>抽样分布</td><td>sampling distribution</td></tr>
+<tr><td>卡方分布</td><td>chi-squared distribution (χ²)</td><td>t 分布</td><td>Student's t distribution</td></tr>
+<tr><td>F 分布</td><td>F distribution</td><td>自由度</td><td>degrees of freedom</td></tr>
+<tr><td>矩估计法</td><td>method of moments</td><td>似然函数</td><td>likelihood function</td></tr>
+<tr><td>最大似然估计</td><td>maximum likelihood estimation (MLE)</td><td>负对数似然</td><td>negative log-likelihood</td></tr>
+<tr><td>无偏性</td><td>unbiasedness</td><td>相合性（一致性）</td><td>consistency</td></tr>
+<tr><td>假设检验</td><td>hypothesis testing</td><td>原假设 / 备择假设</td><td>null / alternative hypothesis</td></tr>
+<tr><td>显著性水平</td><td>significance level (α)</td><td>第一/二类错误</td><td>Type I / Type II error</td></tr>
+<tr><td>检验功效</td><td>statistical power (1−β)</td><td>p 值</td><td>p-value</td></tr>
+<tr><td>拒绝域</td><td>rejection region</td><td>单侧 / 双侧检验</td><td>one-sided / two-sided test</td></tr>
+<tr><td>回归模型</td><td>regression model</td><td>最小二乘法</td><td>least squares (OLS)</td></tr>
+<tr><td>残差</td><td>residual</td><td>判定系数</td><td>coefficient of determination (R²)</td></tr>
+<tr><td>控制图</td><td>control chart</td><td>六西格玛</td><td>Six Sigma</td></tr>
+<tr><td>A/B 测试</td><td>A/B testing</td><td>最小可检测效应</td><td>minimum detectable effect (MDE)</td></tr>
+<tr><td>蒙特卡洛模拟</td><td>Monte Carlo simulation</td><td>随机种子</td><td>random seed</td></tr>
+<tr><td>描述统计</td><td>descriptive statistics</td><td>推断统计</td><td>inferential statistics</td></tr>
+<tr><td>均值 / 中位数</td><td>mean / median</td><td>众数</td><td>mode</td></tr>
+<tr><td>四分位数</td><td>quartiles (Q1/Q3)</td><td>四分位距</td><td>interquartile range (IQR)</td></tr>
+<tr><td>箱线图</td><td>box plot</td><td>直方图</td><td>histogram</td></tr>
+<tr><td>变异系数</td><td>coefficient of variation (CV)</td><td>偏态</td><td>skewness</td></tr>
+<tr><td>离群点</td><td>outlier</td><td>双峰</td><td>bimodal</td></tr>
+<tr><td>置信区间</td><td>confidence interval (CI)</td><td>覆盖率</td><td>coverage probability</td></tr>
+<tr><td>标准误</td><td>standard error (SE)</td><td>两样本检验</td><td>two-sample test</td></tr>
+<tr><td>配对样本</td><td>paired sample</td><td>卡方独立性检验</td><td>chi-square test of independence</td></tr>
+<tr><td>列联表</td><td>contingency table</td><td>拟合优度检验</td><td>goodness-of-fit test</td></tr>
+<tr><td>单因素方差分析</td><td>one-way ANOVA</td><td>事后检验</td><td>post-hoc test (multiple comparisons)</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>背术语不用背整行：只记「中文 → 英文首字母 + 一句话含义」，例如「MLE = Maximum Likelihood = 哪个参数最像生出了这批数据」。读到英文 A/B 报告出现 power / p-value / MDE，先翻回对应章节的大白话框，10 秒找回直觉。</div>
+
+<h2 class="chapter" id="appE">附录E　前置数学工具箱<small>忘了怎么读积分？回来这里——30 分钟速成</small></h2>
+<p>第 4、5 章突然要用积分和导数，是 0-1 学习者最大的「断崖」。别慌：本书用到的微积分只有下面这几招，多一分都不用。花 30 分钟过一遍，全书再无数学拦路虎。</p>
+
+<h3>E.1　符号速查</h3>
+<div class="def"><span class="lb">定义</span>
+<div class="f">Σ（求和号）：Σᵢ₌₁ⁿ xᵢ = x₁ + x₂ + … + xₙ——「把它们全加起来」，期望的写法<br>
+阶乘：n! = n×(n−1)×…×1，约定 0! = 1；组合数 C(n,m) = n!/[m!(n−m)!]、泊松公式里都要用<br>
+e ≈ 2.718；ln 是它的「逆运算」（像 ÷ 之于 ×）：ln e = 1，e^{ln x} = x<br>
+必背五值：e ≈ 2.718、e² ≈ 7.389、ln 2 ≈ 0.693、√2 ≈ 1.414、√3 ≈ 1.732</div></div>
+<div class="tip"><span class="lb">为什么概率学爱 e</span>「连续复利」：每年利率 r、分 n 期复利，年终 (1 + r/n)ⁿ；n → ∞ 时极限 = e^r。同理，p 很小的 Bernoulli 试验做 n 次，「恰好 k 次」的概率 (1−p)ⁿ 部分极限里全是 e^{−np}——<b>泊松分布就是 e 的产物</b>。所以看到 e^{−λ} 别陌生，它是「稀有事件在长时间里慢慢累积」的数学形状。</div>
+
+<h3>E.2　积分怎么读（本书够用全部）</h3>
+<div class="def"><span class="lb">定义</span><div class="f">∫_a^b f(x) dx = 「曲线 y = f(x) 从 x = a 到 x = b 与 x 轴围成的<b>面积</b>」</div>
+只需三条常识（对应概率三条公理，一一呼应）：
+<div class="f">① 面积是正数 → 密度 f ≥ 0 时概率 = 面积 ≥ 0<br>
+② 大区间面积 = 小区间面积之和 → 互斥事件的概率相加<br>
+③ 一个点没有面积 → 连续变量 P(X = x) = 0</div></div>
+<div class="tip"><span class="lb">常碰的三个积分（背下来，不用会推导）</span><div class="f">∫₀ᵃ kx dx = ka²/2（均匀密度归一化用）<br>
+∫ e^{−λx} dx = −e^{−λx}/λ（指数分布归一化与 P(X&gt;s) = e^{−λs} 用）<br>
+正态密度曲线下总面积 = 1（常数 1/√(2π) 就是靠「总面积必须=1」定出来的）</div></div>
+
+<h3>E.3　导数怎么读（本书够用全部）</h3>
+<div class="def"><span class="lb">定义</span>f′(x) = 「曲线在那一点的<b>切线斜率</b>」；让导数 = 0 = 找「坡顶或坡底」。本书唯一用它的地方：MLE 四步法的第③步——似然 l(θ) 是一条曲线，它的最高点处斜率为 0。</div>
+<div class="tip"><span class="lb">三条导数公式（够用）</span>
+<div class="f">(xⁿ)′ = n·x^{n−1}　（常数幂下降一级）<br>
+(ln u)′ = u′/u　（对数导数 = 里层导数 ÷ 里层）<br>
+(eᵘ)′ = eᵘ·u′　（指数函数导数 = 自己 × 里层导数）</div>
+<b>完整走一遍</b>（指数 MLE）：l(λ) = n·ln λ − λ·Σxᵢ → l′(λ) = n/λ − Σxᵢ → 令其 = 0 → λ̂ = n/Σxᵢ = 1/X̄。就这么简单——你「会做 MLE」的全部微积分就这一行。</div>
+
+<h3>E.4　标准正态表怎么查</h3>
+<div class="def"><span class="lb">定义</span>Φ(x) = 「标准正态曲线从最左端到 x 的<b>面积</b>」。表是「x → Φ(x)」的对照（行 = 整数部分 + 一位小数，列 = 第二位小数）：查 Φ(1.96) = 0.9750。
+<div class="f">只给正 x 的表？用对称性：Φ(−x) = 1 − Φ(x)<br>
+P(a &lt; Z &lt; b) = Φ(b) − Φ(a)　（两段面积相减）</div></div>
+<div class="tip"><span class="lb">四个要背的值</span>Φ(1) = 0.8413（±1 共 68%）；Φ(1.96) = 0.975（±1.96 共 95%——<b>0.05 双侧检验临界值的出处</b>）；Φ(2.58) = 0.995（99%）；Φ(3) = 0.9987（99.7%）。t 表同理：行 = 自由度、列 = 尾概率；自由度越大 t 越贴 z（∞ 行就是 z 那一行）。</div>
+
+<h3>E.5　常见操作 + 两道「体检」</h3>
+<div class="tip"><span class="lb">操作库</span>
+① 「至少一个」→ 1 − 「全不发生」（德摩根律的工程版，全书最高频）<br>
+② C(n,k) 先展开再约分：C(10,3) = (10×9×8)/6，别硬套阶乘大数相乘<br>
+③ (1−p)ⁿ 用计算器：先输 (1−p) 再按 yˣ 键输 n；p 很小 → 心算近似 e^{−np} 校数量级<br>
+④ 泊松近似二项的条件：n 大（≥20）且 p 小（≤0.05），λ = np</div>
+<div class="tip"><span class="lb">每算完一步先「体检」两道</span>① 概率必须落在 [0, 1]——超过 1 必错，先找符号错误；② 一个分布的全部概率必须加总 = 1（或总积分 = 1）——不满足说明漏了某类或常数错。<b>先体检再往下算</b>，能砍掉 80% 的低级错误。</div>
+
+<p class="foot">《概率论与统计 完整教程》· 第0章–第13章 + 知识地图 + 附录A/B/C/D/E · 2026-12 修订 · 建议打印或浏览器全屏阅读（F11）</p>
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起（默认收起）
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+// 自测模式：一键展开/收起全部解答
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+/* 第7章交互演示：大数定律 + 中心极限定理 */
+(function(){
+var dh=document.getElementById('demoHeads'),df=document.getElementById('demoFreq'),dt=document.getElementById('demoTrials'),dhist=document.getElementById('demoHist');
+if(!dh||!dhist)return;
+var heads=0,trials=0;
+function coin(n){for(var i=0;i<n;i++){trials++;if(Math.random()<0.5)heads++;}
+var f=trails?heads/trials:0.5;
+dh.style.width=(f*100).toFixed(2)+'%';df.textContent=f.toFixed(4);dt.textContent=trials;}
+function bind(sel,fn){var bs=document.querySelectorAll(sel);
+bs.forEach(function(b){b.addEventListener('click',function(){
+bs.forEach(function(x){x.classList.remove('on')});
+b.classList.add('on');fn(parseInt(b.getAttribute('data-n'),10));});});}
+bind('#demo7 .coinbtn',coin);
+function hist(n){var m=600,bins=25,lo=-3.5,hi=3.5,cnt=[],k;
+for(k=0;k<bins;k++)cnt[k]=0;
+for(var i=0;i<m;i++){var s=0;for(var j=0;j<n;j++){s+=-Math.log(1-Math.random());}
+var z=(s-n)/Math.sqrt(n),idx=Math.floor((z-lo)/(hi-lo)*bins);
+if(idx>=0&&idx<bins)cnt[idx]++;}
+var mx=1;for(k=0;k<bins;k++)if(cnt[k]>mx)mx=cnt[k];
+var html='';for(k=0;k<bins;k++){html+='<div style="height:'+Math.max(2,cnt[k]/mx*100).toFixed(1)+'%"></div>';}
+dhist.innerHTML=html;}
+bind('#demo7 .histbtn',hist);
+hist(25);
+})();
+</script>
+</body>
+</html>

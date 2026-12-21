@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服装运营思路与节奏 · 学习报告</title>
+<style>
+  :root{--ink:#1f2933;--muted:#6b7688;--line:#e4e8ef;--bg:#faf7f8;--card:#fff;
+    --accent:#e11d48;--accent-dark:#9f1239;--accent-soft:#fff1f2;--warn-bg:#fff7ed;--warn:#ea580c;--case-bg:#f0fdf4;--green:#067a55;
+    --th-bg:#fff1f2;--zebra:#fffbfc;--note-bg:#f8fafc;
+    --shadow:0 1px 3px rgba(159,18,57,.06),0 4px 14px rgba(159,18,57,.05);
+    --shadow-hover:0 4px 10px rgba(159,18,57,.09),0 10px 28px rgba(159,18,57,.08);}
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#e8dfe3;--muted:#9b8f95;--line:#3f2b33;--bg:#170f12;--card:#211720;
+      --accent:#fb7185;--accent-dark:#fda4af;--accent-soft:#3a1220;--warn-bg:#2a1c10;--warn:#fb923c;--case-bg:#0e241a;--green:#34d399;
+      --th-bg:#3a1220;--zebra:#251a20;--note-bg:#2a1f24;
+      --shadow:0 1px 3px rgba(0,0,0,.35);--shadow-hover:0 4px 14px rgba(0,0,0,.5);}}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px;
+    -webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-wrap:break-word;}
+  ::selection{background:var(--accent);color:#fff;}
+  .wrap{max-width:1440px;margin:0 auto;padding:32px 32px 80px;}
+  .cols{display:flex;gap:24px;align-items:flex-start;}
+  nav#toc{position:sticky;top:16px;align-self:flex-start;width:232px;flex-shrink:0;
+    max-height:calc(100vh - 32px);overflow-y:auto;font-size:13.5px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;
+    box-shadow:var(--shadow);}
+  nav#toc h3{margin:0 0 8px;font-size:13px;color:var(--muted);letter-spacing:2px;padding-left:8px;}
+  nav#toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:8px;
+    border-left:3px solid transparent;transition:all .15s;}
+  nav#toc a:hover{background:var(--accent-soft);color:var(--accent);transform:translateX(2px);}
+  nav#toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:bold;border-left-color:var(--accent);}
+  main{flex:1;min-width:0;}
+  details#mtoc{display:none;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:10px 16px;margin-bottom:18px;font-size:14px;box-shadow:var(--shadow);}
+  details#mtoc a{display:block;color:var(--ink);text-decoration:none;padding:6px 4px;border-bottom:1px solid var(--line);}
+  details#mtoc a:last-child{border-bottom:none;}
+  details#mtoc summary{cursor:pointer;font-weight:bold;color:var(--accent-dark);}
+  @media (max-width:900px){
+    nav#toc{display:none;}
+    details#mtoc{display:block;position:sticky;top:0;z-index:60;
+      margin:-16px -14px 18px;border-radius:0;border-top:none;border-left:none;border-right:none;
+      padding:2px 16px 10px;}
+    section,h2,h3{scroll-margin-top:64px;}
+    .wrap{padding:16px 14px 60px;}
+    header.hero{padding:26px 20px;}
+    header.hero h1{font-size:22px;}
+    section{padding:20px 16px;}
+    h2{font-size:18.5px;}
+    h3{font-size:15.5px;}
+  }
+  header.hero{background:linear-gradient(135deg,#881337,#e11d48 60%,#fb7185);
+    color:#fff;border-radius:18px;padding:36px 40px;margin-bottom:26px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  header.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+    border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none;}
+  header.hero h1{margin:0 0 10px;font-size:28px;letter-spacing:.5px;}
+  header.hero p{margin:4px 0;opacity:.92;font-size:14.5px;}
+  .badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:3px 14px;font-size:12.5px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px 32px;margin-bottom:24px;box-shadow:var(--shadow);
+    scroll-margin-top:16px;transition:box-shadow .25s;}
+  section:hover{box-shadow:var(--shadow-hover);}
+  h2{font-size:21px;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);
+    color:var(--accent-dark);scroll-margin-top:16px;}
+  h3{font-size:16.5px;margin:24px 0 10px;color:var(--accent);
+    padding:7px 14px;background:var(--accent-soft);border-left:4px solid var(--accent);
+    border-radius:0 8px 8px 0;scroll-margin-top:16px;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+  th{background:var(--th-bg);color:var(--accent-dark);text-align:left;}
+  th,td{border:1px solid var(--line);padding:8px 12px;vertical-align:top;}
+  tr:nth-child(even) td{background:var(--zebra);}
+  @media (max-width:700px){
+    body{font-size:15px;line-height:1.75;}
+    table{display:block;overflow-x:auto;white-space:normal;-webkit-overflow-scrolling:touch;}
+    th,td{padding:7px 9px;font-size:13.5px;}
+    .warn,.case,.note{font-size:13.5px;padding:9px 13px;}
+    #backtop{right:14px;bottom:18px;width:40px;height:40px;}
+  }
+  .note{background:var(--note-bg);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;}
+  .warn{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;
+    padding:10px 16px;margin:10px 0;font-size:14.5px;}
+  .warn::before{content:"避坑";display:inline-block;font-size:12px;color:#fff;background:var(--warn);
+    border-radius:4px;padding:1px 8px;margin-right:8px;vertical-align:middle;}
+  .tip{background:var(--case-bg);border-left:4px solid var(--green);border-radius:0 10px 10px 0;
+    padding:10px 16px;margin:10px 0;font-size:14.5px;}
+  .tip::before{content:"要点";display:inline-block;font-size:12px;color:#fff;background:var(--green);
+    border-radius:4px;padding:1px 8px;margin-right:8px;vertical-align:middle;}
+  strong{font-weight:600;}
+  ul li,ol li{margin:6px 0;}
+  p{margin:10px 0;}
+  #backtop{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border:none;cursor:pointer;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:18px;box-shadow:var(--shadow-hover);
+    opacity:0;pointer-events:none;transition:all .25s;z-index:98;}
+  #backtop.show{opacity:.9;pointer-events:auto;}
+  #backtop:hover{opacity:1;transform:translateY(-3px);}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px;}
+  @media print{
+    #backtop{display:none!important;}
+    .wrap{max-width:100%;padding:0;}
+    section{box-shadow:none;border:none;break-inside:avoid-page;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<details id="mtoc">
+  <summary>📑 目录（点击展开/收起）</summary>
+  <a href="#s1">一、运营模式与目标</a>
+  <a href="#s2">二、备货节奏：6 批次库存法</a>
+  <a href="#s3">三、开售前准备①：库存规划与产品页面</a>
+  <a href="#s4">四、开售前准备②：词库搭建五分类</a>
+  <a href="#s5">五、广告投放 9 大板块</a>
+  <a href="#s6">六、广告三目的与三次测款</a>
+  <a href="#s7">七、产品运营三节奏（核心）</a>
+  <a href="#s8">八、链接诊断与关键指标</a>
+  <a href="#s9">九、公司经营指标与全文总结</a>
+  <a href="#s10">十、多变体广告策略（欧洲站）</a>
+  <a href="#s11">十一、变体合规·退货率·子体广告</a>
+</details>
+
+<div class="cols">
+<nav id="toc">
+  <h3>📑 目 录</h3>
+  <a href="#s1">一、运营模式与目标</a>
+  <a href="#s2">二、备货节奏：6 批次库存法</a>
+  <a href="#s3">三、库存规划与产品页面</a>
+  <a href="#s4">四、词库搭建五分类</a>
+  <a href="#s5">五、广告投放 9 大板块</a>
+  <a href="#s6">六、广告三目的与三次测款</a>
+  <a href="#s7">七、产品运营三节奏（核心）</a>
+  <a href="#s8">八、链接诊断与关键指标</a>
+  <a href="#s9">九、经营指标与总结</a>
+  <a href="#s10">十、多变体广告策略（欧洲站）</a>
+  <a href="#s11">十一、变体合规·退货率·子体广告</a>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>👗 服装运营思路与节奏 · 学习报告</h1>
+  <p>来源：《服装运营思路与节奏.pptx》（King，深圳坂田，服装类目品牌出海，39 页）</p>
+  <p>主线：运营模式 → 备货 6 批次 → 开售前四大准备 → 广告 9 板块 → 产品运营三节奏 → 链接诊断</p>
+  <div class="badges">
+    <span>🧵 服装类目专用</span>
+    <span>⏱️ 阅读 20 分钟</span>
+    <span>🗺️ 5 大模块 9 章</span>
+    <span>💹 含测款成功量化标准</span>
+  </div>
+</header>
+
+<section id="s1">
+  <h2>一、运营模式与目标：精铺偏精 / 精品</h2>
+  <p>分享人观点：亚马逊运营模式要<strong>适合自己的才是最好的</strong>——本课程采用"精铺偏精/精品"模式（要有利润的销量，挣钱）。学习建议：适合自己、测试实践、打开思路。</p>
+  <table>
+    <tr><th>分类</th><th>铺货模式</th><th>精铺模式</th><th>精品模式</th></tr>
+    <tr><td>核心策略</td><td>数量优势覆盖取胜</td><td>数量与质量之间平衡</td><td>打造爆款</td></tr>
+    <tr><td>产品管理</td><td>多产品多店铺矩阵</td><td>一定的产品数量与竞争力</td><td>精细化管理</td></tr>
+    <tr><td>广告投入</td><td>相对较少甚至没有</td><td>在广告预算内测试产品</td><td>广告投入大，注重节奏和效果</td></tr>
+    <tr><td>适用范围</td><td>适用蓝海、新颖款式</td><td>精铺偏铺—注重数量快速测品；<strong>精铺偏精—注重深度与竞争力</strong></td><td>针对特定市场实现快速突破</td></tr>
+  </table>
+</section>
+
+<section id="s2">
+  <h2>二、备货节奏：节日/季节款的 6 批次库存法</h2>
+  <p>服装是典型的季节/节日品，备货节奏按 <strong>6 个批次</strong>推进：</p>
+  <table>
+    <tr><th>批次</th><th>方式</th><th>要点</th></tr>
+    <tr><td>① 测款</td><td>提前海运备货测款</td><td>小批量先行，控制风险</td></tr>
+    <tr><td>② 二次备货</td><td>测款成功后迅速跟进</td><td>数据不多先小批量发，看数据再补</td></tr>
+    <tr><td>③ 海运大货</td><td>测款成功及时海运</td><td><strong>有重量的产品快递运费比采购还贵</strong>——分析节日趋势适当多发；动销不行可站外清一波</td></tr>
+    <tr><td>④ 最后一次海运</td><td>算好节日高峰 + 旺季爆仓排仓时间</td><td>不建议备太多——节日卖不到就只剩明年卖了</td></tr>
+    <tr><td>⑤ 空派大货</td><td>海运不够卖、又过了海运窗口</td><td>前提：产品价格能撑起快递运费、坑位稳定</td></tr>
+    <tr><td>⑥ 最后一次快递</td><td>时间来不及的兜底</td><td><strong>宁可高价少卖，也不低价多卖</strong>——利润额差不多，库存多了风险大</td></tr>
+  </table>
+  <div class="tip">总结：<strong>多批次、少批量</strong>，根据链接趋势的出单稳定性陆续备货；预测产品趋势计划好备货节奏，让<strong>库存节奏配合运营节奏</strong>。</div>
+</section>
+
+<section id="s3">
+  <h2>三、开售前期准备①：库存规划与产品页面</h2>
+  <h3>1. 库存规划（库存力度决定运营力度，库存节奏决定运营节奏）</h3>
+  <ul>
+    <li><strong>库存总量</strong>：按测款力度（选品数据表现、新品竞争情况、前期目标单量）规划；<strong>尽量分批备货</strong>，看销量数据、做货质量、退款率成熟度后再补（服装类目特性）；结合货期与物流时效做好二次备货衔接</li>
+    <li><strong>颜色尺码规划</strong>：多类目分析——以主类目和高相关竞品为主做颜色尺码排序；主打色必备，副色与竞品差异化或跟趋势新颜色（分色系和色度）；正常尺码正常备，按受众分析是否加加大/加小码</li>
+    <li><strong>侧重备货</strong>：子体分类管理——主打 ASIN / 利润 ASIN / 新 ASIN 测试 / 普通动销 ASIN；<strong>重点子体重点备货，重点子体决定链接的运营节奏</strong></li>
+  </ul>
+  <h3>2. 产品页面（点击率、转化率的决定因素）</h3>
+  <div class="note">电商第一售卖是<strong>卖图片</strong>。页面重要性排序：①主图（网红图）→ ②模特图/买家秀（场景感、代入感、搭配）→ ③视频（尽量要有）→ ④颜色图/尺寸图/其他页面布局。<strong>库存决定页面质量</strong>——有库存信心才值得打磨页面。</div>
+</section>
+
+<section id="s4">
+  <h2>四、开售前准备②：词库搭建五分类</h2>
+  <p>关键词步骤：<strong>埋词 → 跑词 → 筛词 → 压词/测词/否词</strong>。搭建方法：精准竞品批量反查与分析；类目榜单关键词收集与反查、品牌分析 ABA、搜索框下拉等。选词原则：<strong>选能出单、有坑位的词</strong>。</p>
+  <table>
+    <tr><th>分类</th><th>特征</th><th>打法</th></tr>
+    <tr><td>① 核心卖点词</td><td>差异化卖点、相关性强、搜索量不低，数量不多</td><td>优先针对性主打或侧重打几个</td></tr>
+    <tr><td>② 相关长尾词</td><td>相关性强、搜索量不高，数量较多</td><td>优先级第二：<strong>批量且分类分词根去打</strong></td></tr>
+    <tr><td>③ 通用流量词</td><td>类目词/属性词/风格词/季节词/颜色词/人群词组合，搜索量可大可小</td><td>测款成功后的第二梯队；有预算分类分词根侧重打，或低竞价捡漏</td></tr>
+    <tr><td>④ 暂时否定词</td><td>属于前三类但数据不好，或流量大词（前期竞争力/预算不足）</td><td>暂时否定，<strong>后期产品有竞争力了再重新测试</strong></td></tr>
+    <tr><td>⑤ 完全不相关词</td><td>不相关的类目词、尺寸词、品牌词但会跑出广告数据</td><td>登记进否定词库；自动广告和大词广泛时<strong>提前否定</strong></td></tr>
+  </table>
+  <div class="note"><strong>广告三个投放目的：埋词 / 跑词 / 筛词</strong>（测词/压词/拓词/否词）——<br>· <strong>拓词</strong>：由相关性高的关键词跑出长尾词；拓词数量要适中（太多吃不下，太少价值有限，数量取决于库存力度）<br>· <strong>测词</strong>：分精准/词组/广泛测词，非高相关大搜索量的词不建议广泛测；<strong>及时加法</strong>（数据好加竞价加预算加点击）与<strong>及时减法</strong>——精准测词点击 10–20 个即调整或否定，词组/广泛测词 20–40 个即调整/否定/关闭<br>· <strong>压词</strong>：广告数据不错、有一定自然坑位时，选择性压词确保关键词有足够数据量（按预算决定压词大小与多少）</div>
+</section>
+
+<section id="s5">
+  <h2>五、广告投放 9 大板块</h2>
+  <table>
+    <tr><th>板块</th><th>核心要点</th></tr>
+    <tr><td>① 目的</td><td>先想清楚：捡漏挣钱 / 稳推 / 正常竞价 / 大力度跑坑位 / �词拓词——不同目标不同投入，分析好投入产出比</td></tr>
+    <tr><td>② 投放 ASIN</td><td>好卖的主打 ASIN、测新颖的 ASIN、侧重 ASIN 分开管理</td></tr>
+    <tr><td>③ 投放词选择</td><td>打大词/中词/小词——不同的词花不同的钱，带来不同结果</td></tr>
+    <tr><td>④ 竞价方式</td><td><strong>提高降低</strong>：控好竞价上限，防 CPC 很高的流量入口，卡好预算；<strong>仅降低</strong>：前中后期都可用，低成本测词拓词、猥琐抢坑位；<strong>固定竞价</strong>；一个链接可以不同活动用不同竞价方式</td></tr>
+    <tr><td>⑤ ASIN 投放</td><td>熟悉类目直接选主要出单的颜色尺码 ASIN 集中测；不熟悉就部分放进去测。选标准：广告数据多且点击/转化优质的 ASIN、链接头部颜色和头部尺码、当下库存多的 ASIN。<strong>核心子体投主打词和通用词，其他子体投各自的颜色词与卖点词</strong></td></tr>
+    <tr><td>⑥ 展示位置</td><td>加百分比区间 10%–900%：<strong>首页</strong>——前期直接加或数据好再加（打关键词和竞品 ASIN 首页都有数据）；<strong>搜索其他位置</strong>——整体竞价偏低，只加这个位置的百分比倾斜数据；<strong>商品页面</strong>——最容易出数据的位置，可低竞价只跑商品页</td></tr>
+    <tr><td>⑦ 竞价</td><td>取决于运营节奏，建议初始竞价 <strong>0.25–0.8 区间、推荐 0.4 左右</strong>；高竞价活动必须重点跟进，不行及时否定或降价重跑</td></tr>
+    <tr><td>⑧ 匹配方式</td><td><strong>精准</strong>：确定核心卖点词/主要出单词就及时精准打，打不赢首页就打其他页；<strong>词组</strong>：主要拓词和批量测词，提前做否定；<strong>广泛</strong>：不建议打，除非产品成熟且是核心词——<strong>少打广泛，主精准，多跑词组</strong>。否定分前置否定（提前建否定词库）与陆续否定（表现差的及时否定并更新词库；相关性好但竞争力不够的可暂时否定）</td></tr>
+    <tr><td>⑨ 预算</td><td>总预算是否超标，分配到单链接、单活动的情况</td></tr>
+  </table>
+  <div class="warn">重点研究 5 个板块：选词、竞价方式、竞价出价、投放位置、匹配方式。广告数据不行一般都是这 5 个板块的问题，再不然就是页面问题（价格/主图/差评）——及时调价测试数据反馈，<strong>让链接动起来，让广告数据尽量都是有效数据；不要测试太久，及时做加减法！</strong></div>
+</section>
+
+<section id="s6">
+  <h2>六、广告三目的与三次测款</h2>
+  <h3>1. 广告为款式的具体情况服务：三次测款</h3>
+  <ul>
+    <li><strong>0 基础测款</strong>（新品零评论时）</li>
+    <li><strong>有一定评论时二次测款</strong></li>
+    <li><strong>清库存放养测款</strong></li>
+  </ul>
+  <h3>2. 广告三种数据：及时做加减法（小问题小调，大问题大调）</h3>
+  <table>
+    <tr><th>数据表现</th><th>动作</th></tr>
+    <tr><td>没有数据</td><td>等，或加竞价，或重开广告跑</td></tr>
+    <tr><td>数据好（做加法）</td><td>看关键词情况和坑位位置：加竞价或百分比 / 增预算 / 加长尾出单词投放 / 加匹配方式 / 加词根的多种匹配方式</td></tr>
+    <tr><td>数据不好（做减法）</td><td>等 / 减 CPC / 降预算 / 关掉换竞价重开 / 精准或词组否定</td></tr>
+  </table>
+  <h3>3. 关键词分类与打法（按搜索量）</h3>
+  <table>
+    <tr><th>词级</th><th>搜索量</th><th>打法</th></tr>
+    <tr><td>大词</td><td>5 万以上</td><td>大词测试 / 后期打</td></tr>
+    <tr><td>中词</td><td>5 千–5 万</td><td><strong>中词做主打</strong>；有一定评论时二次测款</td></tr>
+    <tr><td>小词</td><td>5 千以下</td><td>小词批量打</td></tr>
+  </table>
+  <div class="tip">词要精不要多：多打词组精准、少跑词组、少打广泛——关键词数据的作用要么直接抢坑位、要么间接加权重，否则不要。广告的主要目标：<strong>顺应市场节奏，找对出单词，抢住坑位，及时大货</strong>。</div>
+</section>
+
+<section id="s7">
+  <h2>七、产品运营三节奏（核心）</h2>
+  <table>
+    <tr><th>阶段</th><th>新品测款期</th><th>成长坑位期</th><th>成熟利润期</th></tr>
+    <tr><td>目的</td><td>测产品卖点 / 广告数据模型 / Listing 埋词页面 / 质量反馈退款率</td><td>抢坑位 / 拓流 / 备大货</td><td>出利润 / 稳坑位 / 持续备大货</td></tr>
+    <tr><td>时间区间</td><td>开售 7–60 天，正常 <strong>15–20 天</strong></td><td>开售 20–90 天，正常 <strong>30–60 天</strong></td><td>开售 30–150 天，正常 <strong>60–90 天</strong></td></tr>
+    <tr><td>广告占比</td><td>20–45%，最好 <strong>25% 左右</strong></td><td>10–20%，正常 <strong>12%</strong></td><td>5–12%，正常 <strong>6–8%</strong></td></tr>
+  </table>
+  <h3>1. 新品测款期：测款成功的 7 条标准</h3>
+  <ul>
+    <li><strong>出单趋势</strong>（3/7/15/30 天总量与连贯性）：3 天 ≥8 单、7 天 ≥20 单、15 天 ≥40 单、30 天 ≥60 单；<strong>30 天低于 10 单转放养，低于 5 单转清库存</strong></li>
+    <li><strong>利润率</strong>：测款不允许砸广告亏本出单——那是硬推不是测款成功。底线：近 7 天广告花费占销售额 ≤30%，或亏本不超过 5%</li>
+    <li><strong>产品卖点趋势</strong>：核心卖点的核心关键词 1–3 个月同比/环比搜索量波动、近期新品表现、老品月度销量趋势</li>
+    <li><strong>广告数据</strong>：对比测款成功广告的平均点击率/转化率/ACOS 是否达标类目平均</li>
+    <li><strong>核心关键词坑位</strong>：测款就是测核心卖点在精准人群中的表现——产品能否在核心卖点词跑出坑位是重要参考</li>
+    <li><strong>产品熟悉度与退款率</strong>：新类目/新主题/材质工艺的退款率需要时间积累，此类产品谨慎缓慢测款，不急于备大货</li>
+    <li><strong>运营经验与精力</strong>：评估运营经验、可同时跟进的链接数量与时间精力</li>
+  </ul>
+  <div class="case"><strong>测款期目标示例</strong>：日均 30 单 × 成交价 $14.99 = 日销售额 $450；广告占比 25% → 广告预算约 $100/天。<strong>投放策略</strong>：核心词广泛小预算偏其他页面位置；精准词小预算抢首页——偏打搜索页首页和其他位置。</div>
+  <h3>2. 成长坑位期：抢坑位 / 拓流 / 备大货</h3>
+  <ul>
+    <li>加大 <strong>SKAG 单词单组</strong>（或多词单组）广告活动；关键词按主打词根分词根集中投放</li>
+    <li>有基础后加自动定位/手动定位/SD 定位去挣钱和间接加权重；有一定评论销量可测试 SD 广告</li>
+    <li><strong>广告花费 70% 用于核心关键词坑位，30% 用于拓词和定位挣钱</strong></li>
+    <li>自然位已出且稳定 → 可测试减少广告投入；链接和品牌有基础 → 投 SB 关键词广告或旗舰店广告</li>
+    <li>大词捡漏广告低成本拿流量，ACOS 偏低的可以多打</li>
+  </ul>
+  <h3>3. 成熟利润期：稳推小冲</h3>
+  <ul>
+    <li>中词坑位稳住后转抢更大的词，保持 SKAG 针对性抢词</li>
+    <li>自然位稳定的陆续降竞价——低成本保持自然位，或降预算降点击</li>
+    <li><strong>ACOS 20% 以内</strong>的多开自动/手动/SD 定位挣钱；ACOS 差的 SD 及时关闭</li>
+    <li><strong>广告花费 60% 用于核心词坑位，40% 用于拓词和定位挣钱</strong></li>
+    <li>链接稳定后品牌广告必打：SB 关键词广告、旗舰店广告、品牌 + 季节类目词</li>
+  </ul>
+</section>
+
+<section id="s8">
+  <h2>八、链接诊断与关键指标</h2>
+  <p>两大核心指标：<strong>① 动销率　② 利润率（成交价 &amp; 广告占比）</strong>。诊断按四个板块推进：</p>
+  <table>
+    <tr><th>板块</th><th>诊断内容</th></tr>
+    <tr><td>① 市场分析</td><td>核心关键词搜索趋势；有代表性的竞品销量趋势（头部产品 / 趋势新品 / 同排名竞品）；大盘所有链接的销量趋势变化</td></tr>
+    <tr><td>② 产品板块</td><td>总库存数量与总可售天数；主打色当下/总可售天数与运输跟踪；常规 &amp; 滞销色动销率；配送费是否合格；链接退款率——决定能否二次大货</td></tr>
+    <tr><td>③ 变体管理</td><td>变体分类：利润款 / 引流坑位款 / 常规动销 / 滞销款；及时做变体加减确保链接竞争力；常用主打色与主打尺码，测试新趋势颜色和顺势尺码</td></tr>
+    <tr><td>④ 页面板块</td><td>价格折扣 / 评论；主图 / A+；页面完整性</td></tr>
+    <tr><td>⑤ 流量板块</td><td>免费流量：A+ 关联、Post、类目榜单、优惠券/会员折扣榜单；站外流量是否利用起来；站内 CPC 广告：关键词框架、广告框架、关键词坑位框架、流量是否支持溢出盈利</td></tr>
+  </table>
+</section>
+
+<section id="s9">
+  <h2>九、公司经营指标与全文总结</h2>
+  <h3>公司级经营指标（8 项）</h3>
+  <ol>
+    <li>单子体/单链接/单运营/单店铺/总公司在周/月/季/年度的利润率、成交价、广告占比、退款率、配送费、单件头程费用</li>
+    <li>子体/颜色/链接/运营不同维度的库存动销率与滞销率</li>
+    <li>不同级别链接的产品发货头程平均费用、海运发货占比</li>
+    <li>单链接/单类目/单店铺/总公司平均点击率、转化率、测款成功率</li>
+    <li>产品分类管理：主推款/趋势款/放养款/清库存（新品 1–2 个月定位评级），各类的库存周期、利润金额占比、亏损占比</li>
+    <li>月度/年度的单链接、单人、单类目投入产出比</li>
+    <li>新人 0–1 投入金额、盈利周期与年度利润总额（可复制性）</li>
+  </ol>
+  <div class="tip"><strong>全文一句话总结</strong>：服装运营 = 库存节奏（6 批次，多批次少批量）× 页面质量（卖图片）× 词库精度（五分类）× 广告节奏（三阶段广告占比 25%→12%→6–8%）——库存力度决定运营力度，库存节奏决定运营节奏；测款看数据说话（3/7/15/30 天出单标准 + 利润率红线），成功就抢坑位备大货，不成功及时转放养或清库存。</div>
+</section>
+
+<section id="s10">
+  <h2>🔂 十、多变体广告策略（欧洲服装类实操时间表）</h2>
+  <p>来源：《多变体广告策略（以服装为例子）.xlsx》——亚马逊欧洲站服装类多变体广告的<strong>按天执行时间表</strong>，与第七章的"运营三节奏"形成落地配合。</p>
+
+  <h3>1. 多变体低价引流：两种策略与关联流量</h3>
+  <table>
+    <tr><th>策略</th><th>做法</th><th>优势与风险</th></tr>
+    <tr><td>策略一：每款一码低价</td><td>多变体 SKU，每种款式投入一个尺码（最好最小码或最大码）并降低该尺码定价</td><td>优势：冷门尺码低价引流吸引点击，提升推广效率。风险：<strong>S 码不好备货，一旦断码影响广告曝光、点击和出单</strong>——补货时需要多补一些</td></tr>
+    <tr><td>策略二：某几个变体全尺码低价</td><td>例如黑色全尺码低价引流</td><td>规避单码断码风险，适合有明确主推色的链接</td></tr>
+  </table>
+  <div class="note"><strong>新品关联流量</strong>：新品上架即选 2–4 个变体设置关联购买折扣券（折扣 10%），与同店铺老品绑定形成关联流量——仅限店铺里有老品的情况。</div>
+
+  <h3>2. 第一个月：广告打基础（按天执行表）</h3>
+  <table>
+    <tr><th>时间</th><th>动作</th><th>参数与理由</th></tr>
+    <tr><td>天数 1</td><td><strong>自动广告开启</strong>（跑词：测链接被亚马逊识别的程度和买家接受度）</td><td>预算 15–20 欧；竞价 1.0–1.2；竞价策略只降低</td></tr>
+    <tr><td>天数 1</td><td><strong>手动广告开启</strong>（精准/词组——易管理和调整）</td><td>预算 20–25 欧；竞价 1.2–1.4；只降低。有丰富经验或历史数据参考的，可直接开手动放核心词测试</td></tr>
+    <tr><td>天数 2–6</td><td>每天下载广告报告，重点盯曝光量、点击率、转化率（<strong>新品期不必过分在意 ACOS</strong>）</td><td>表现好的参考线：曝光 8000、点击率 ≥0.35%、转化率 ≥15%（袜子 ≥18%）→ 可每次加预算 10–20 欧，第一周单日不超 80 欧</td></tr>
+    <tr><td>天数 7</td><td><strong>第一次整体优化</strong>（详见下表）</td><td>七天广告报告 + 竞价微调 ±0.1 欧 + 位置报告 + 四种自动匹配调整</td></tr>
+    <tr><td>第 2–4 周</td><td>每周下载报告、否定差词、与上周数据对比分析</td><td>核心词和优质长尾词逐渐出现 → 多创建几个手动组分类管理</td></tr>
+  </table>
+  <h3>3. 三种问题数据的应对（天数 2–6 每日诊断）</h3>
+  <table>
+    <tr><th>类型</th><th>数据特征</th><th>应对</th></tr>
+    <tr><td>低点击</td><td>曝光 10000+，点击率 &lt;0.35%，预算 50 欧+</td><td>反馈组长，<strong>针对主图调整优化</strong></td></tr>
+    <tr><td>低转化</td><td>广告转化率 &lt;15%（袜子类 &lt;18%）</td><td>①验证关键词与产品是否相符 ②对比竞品检查图片和描述 ③观察报告中 ASIN 与关键词的比例 ④观察产品所在广告位置</td></tr>
+    <tr><td>低曝光高转化高点击</td><td>曝光 5000–6000，点击率 ≥0.75%，转化率 ≥20%</td><td>只需检查前台标题、Search Terms 和描述是否埋入相关关键词——<strong>可能只是识别慢，不需要过多调整</strong></td></tr>
+  </table>
+  <h3>4. 天数 7 第一次整体优化（五步）</h3>
+  <ol>
+    <li>否定<strong>点击数高于 10 且转化率低于 12%</strong>的差词；曝光高、点击高、转化好的词从自动组挑出投入手动广告</li>
+    <li>分析男女广告词占比，对比两者广告表现并调整</li>
+    <li>大量品牌词出现且点击转化差 → 用词组否定筛掉</li>
+    <li>新增：自动广告可否定 ASIN——按报告中 ASIN 表现否定表现差的</li>
+    <li>根据词的表现调竞价（每次 ±0.1 欧上下）；分析广告组位置报告决定首页首位/商品详情页的竞价百分比；检查自动广告四种匹配（紧密/同类/宽泛/互补）是否需要调整</li>
+  </ol>
+  <div class="note"><strong>手动组建组规范（第二周起）</strong>：流量大词 1–2 词一组（如 socken herren）；核心关键词 1–3 词一组（如 socken herren 43-46）；中等流量词 3–4 词一组；长尾词 7–8 词一组。<strong>单个手动广告组里不要混多种匹配方式——精准/词组/广泛必须分开</strong>。</div>
+  <h3>5. 第二个月：冲刺阶段</h3>
+  <p>广告数据没有大问题的前提下，<strong>增加广告预算让广告拥有更充分展现</strong>。可尝试开启广泛匹配（投核心关键词或大词）：范围更大、展现更好、出单空间更多；缺点是会出现较多不相关词，容易拉低广告点击率和转化率。</p>
+</section>
+
+<section id="s11">
+  <h2>🧷 十一、补充：变体合规 · 退货率 · 子体级广告承接</h2>
+  <p>来源：SellerHow 变体指南、亚马逊官方变体政策与服装风格指南、Daniks.AI 服装 PPC、亚马逊全球开店时尚品类资料（2026）。针对服装多变体最容易踩的三大深水区：合规、退货、子体广告架构。</p>
+
+  <h3>1. 变体合规红线：2026 年评论共享新规必须知道</h3>
+  <ul>
+    <li><strong>官方判据两条硬线</strong>：①父子体必须是"同类型、同品牌、同款式"——功能不同的产品要分开挂；②<strong>换代/升级产品要开新 listing，不能挂进老款变体继承评论</strong></li>
+    <li><strong>2026 年 2 月 12 日起评论共享收紧</strong>（按类目分批，5 月 31 日推完）：颜色/图案变体继续共享；功能不变的尺寸变体继续共享；包装数量继续共享；<strong>有实质功能差异的变体不再共享评论</strong>——受影响卖家提前 30 天收到邮件通知</li>
+    <li>五种不合规情形（官方）：非基本相同的商品、变体主题命名错误、<strong>将长期不在售的 ASIN 组建进变体</strong>、子体主图看起来不一致、详情页被改得与最初发布差异过大。后果：变体强制拆开、政策警告、严重时限制 ASIN 创建权限</li>
+    <li><strong>建议动作</strong>：全面自查店铺所有父 ASIN——包含功能/材质差异的高风险组合，在系统强拆前<strong>主动拆分</strong>，把真实评论留在主力 ASIN 上（"断臂求生"）；拆分后的独立 ASIN 需强化图文差异卖点并为重要子体设独立广告</li>
+  </ul>
+
+  <h3>2. 尺码与退货率：服装的生死线（退货率 15–30%）</h3>
+  <div class="note"><strong>官方降退货最佳实践</strong>：</div>
+  <ul>
+    <li><strong>size_name 属性只填当地标准尺码</strong>（美国 S/M/L、欧洲 36/38/40），合身度等其他信息用其他属性表达——保证尺码下拉菜单干净、能被尺码筛选器命中</li>
+    <li><strong>每个子 ASIN 的最后一张附图放尺码表</strong>：含标签尺码 + 净体尺寸 + 其他国家尺码，英寸和厘米双单位，写明"偏小/偏大"（如 runs small, size up）；模特图注明模特身高体重与所穿尺码</li>
+    <li>品牌注册卖家可用 <strong>SIT 尺码表自助上传工具</strong>（卖家平台 → 目录 → 新增尺码表），数据日后自动生成图像尺码表</li>
+    <li>定期下载退货报告<strong>按子 ASIN 归因</strong>：同一父体下 2XL 退货率可能 40%，M 码只有 12%——"太小/太大/与描述不符"各自对应不同改法（尺码表 vs 供应商）</li>
+  </ul>
+  <div class="warn"><strong>扣掉退货后的盈亏平衡 ACOS</strong>——广告后台不会从归因销售额里扣退货，服装必须自己算：公式 = [(1−退货率 R) × 广告前利润 − R × 单次退货成本] ÷ 售价。案例：$39 售价、常规盈亏平衡 ACOS 48.4%；按 25% 退货率（单次退货亏 $9.60）重算后只有 <strong>30.1%</strong>——按 35% 目标投广告等于每单都亏。送礼季（11–12 月）买家不知道收礼人尺码，1 月退货率更高，目标要提前调。</div>
+
+  <h3>3. 子体级广告承接：只推"赚钱色、赚钱码"</h3>
+  <div class="case"><strong>Tom 案例</strong>：男士美利奴打底衣 5 尺码 × 8 颜色 = 40 个子 ASIN 全部投自动广告，花费被平摊到月销 2 单的颜色和常断货的尺码上。分析子 ASIN 数据发现：黑/炭灰/藏青三色的 M/L/XL 九个子体贡献 70% 销量、库存最深、退货率最低 → 围绕这九个子体重建广告，<strong>六周 ACOS 从 41% 降到 27%，总销量反而更高</strong>。</div>
+  <ul>
+    <li>推销售记录最好、<strong>库存最深</strong>的子体——买家点广告后仍可在详情页切换到其他变体</li>
+    <li><strong>别推常断货的子体</strong>：断货子体无法展示广告，常缺货尺码只带来"点了买不了"的无效点击</li>
+    <li>退货率异常的尺码先改尺码表，再考虑导流量；颜色用来做素材（主推 1–2 个畅销色），不铺覆盖面</li>
+    <li>关键词按"品类+性别+版型+材质+场景+季节"的属性叠加结构搭建；第一天就加否定：性别/年龄不符（men's、kids）、没有的尺码（plus size、petite）、用途不符（costume、scrubs）</li>
+  </ul>
+
+  <h3>4. 多变体测款三种方法与官方四步分离法</h3>
+  <table>
+    <tr><th>方法</th><th>做法</th><th>适用</th></tr>
+    <tr><td>① 分组逐一测试</td><td>变体分组分别建广告，数据相对精准</td><td>预算充足、精铺偏精/精品路线</td></tr>
+    <tr><td>② 一组通投</td><td>50 个变体放一个自动组，$10–20/天跑 14 天，按数据确认最受欢迎的颜色尺码，再对主推款开单体广告群组</td><td>省钱、简单易上手；但数据杂、周期长，适合铺货型</td></tr>
+    <tr><td>③ 潜力预测</td><td>市场调研后预测潜力款式，依次测试直到测出主推款</td><td>有市场经验的运营，钱花在刀刃上</td></tr>
+  </table>
+  <ul>
+    <li><strong>主推款 2–3 款，同一变体族不超过 3 款</strong>；两款都表现不错建议拆出来单独组合推进；不建议"通投式"投放除非预算充裕</li>
+    <li><strong>官方四步分离法</strong>（变体很多时）：给所有待测变体开测款广告（1 周）→ 观察数据，把花费多预算的变体分离出去（先暂停看原组走向）→ 优化原广告组（提竞价/加精准词/否定差投放）→ 为分离出的变体单独建手动精准/商品投放广告，适当提价观察 1–2 周</li>
+    <li><strong>架构建议</strong>：四个广告活动（自动广泛/手动广泛/词组/手动精准），每个活动下一个变体一个广告组——便于按变体分析、调竞价调预算、看报表；自动广告紧密和同类一组、宽泛和关联一组，避免数据乱</li>
+  </ul>
+
+  <h3>5. 库存—广告联动与断码管理</h3>
+  <ul>
+    <li><strong>防断货自动关停</strong>：某 SKU 的 FBA 可售天数 &lt;14 天 → 自动暂停该 SKU 相关广告；补货恢复到安全线再恢复——避免临近断货"越卖越亏"（成熟团队用规则自动化后广告费比从 14% 降到 8%）</li>
+    <li><strong>子体断码处理</strong>：临时降价促销清理另一子体库存腾资金 / 广告拉动有库存的子体 / 某子体库存低于 15 天预计销量立即补货；理想状态是各子体库存同步清完，实际需每周检查子体库存比例动态调整</li>
+    <li><strong>新品上架即时预警</strong>：库存入仓即通知广告团队，调用预置的测款广告模板快速上线——"库存上架即广告起量"</li>
+    <li><strong>前置否定词库</strong>：性别不符（men's/boys/girls）、人群不符（plus size/kids）、用途不符（wedding dress/bridesmaid）建词库，创建广告时批量应用——从源头给流量"体检"</li>
+  </ul>
+  <div class="tip"><strong>季节上新补充</strong>：时尚品类平均每个 ASIN 链接 10.6 个子变体（非时尚品类仅 2.3 个）——非标性 + 季节性 + 生命周期短是服装三大特性。上新至少提前 1–2 个季度布局研发/生产/上架；基础款常年销售备货稳定，季节款严格控制首单量靠返单补货；季末清仓在销售拐点出现前就启动，不要等彻底过季。Vine 注册时给 Vine Voice 提供清晰的尺码材质描述，能提升领取和留评速度。</div>
+</section>
+
+</main>
+</div>
+
+<button id="backtop" title="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  var backtop=document.getElementById('backtop');
+  window.addEventListener('scroll',function(){
+    backtop.classList.toggle('show',document.documentElement.scrollTop>600);
+  });
+  var links=[].slice.call(document.querySelectorAll('nav#toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  window.addEventListener('scroll',function(){
+    var cur=0;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=120)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  });
+</script>
+</div>
+</body>
+</html>

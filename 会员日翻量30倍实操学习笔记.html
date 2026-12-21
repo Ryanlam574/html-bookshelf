@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会员日单品翻30倍销量实操 - 学习笔记</title>
+<style>
+  :root {
+    --primary: #1a5fb4;
+    --accent: #e66100;
+    --bg: #f8f9fb;
+    --card: #ffffff;
+    --border: #e3e6ec;
+    --text: #2b3138;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.hero {
+    background: linear-gradient(135deg, #b34700, #1a5fb4);
+    color: #fff; border-radius: 14px; padding: 32px 28px; margin-bottom: 28px;
+  }
+  header.hero h1 { font-size: 26px; margin-bottom: 8px; }
+  header.hero p { opacity: .92; font-size: 14px; }
+  header.hero a { color: #ffd9a0; text-decoration: none; }
+  nav.toc {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+  nav.toc ol { padding-left: 22px; }
+  nav.toc li { margin: 4px 0; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  section.card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 26px; margin-bottom: 24px;
+  }
+  section.card h2 {
+    font-size: 20px; color: var(--primary);
+    border-left: 5px solid var(--accent); padding-left: 12px; margin-bottom: 16px;
+  }
+  section.card h3 { font-size: 17px; color: var(--text); margin: 18px 0 8px; }
+  p, li { font-size: 15px; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  .tag { display: inline-block; background: #eef4fc; color: var(--primary);
+         border-radius: 6px; padding: 2px 10px; font-size: 13px; margin-right: 6px; }
+  .tip {
+    background: #fff8ec; border-left: 4px solid var(--accent);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .warn {
+    background: #fdeaea; border-left: 4px solid #d64545;
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+  }
+  .formula {
+    background: #f0f6ff; border: 1px dashed var(--primary);
+    padding: 10px 16px; border-radius: 8px; margin: 10px 0; font-size: 15px; font-weight: bold;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: #eef4fc; color: var(--primary); }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: #f4f7fb; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .mini-card b { color: var(--primary); }
+  .step {
+    background: #f4f7fb; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px; margin: 12px 0;
+  }
+  .step h3 { margin-top: 0; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>实操经验：会员日单品翻 30 倍销量</h1>
+  <p>来源：<a href="https://mp.weixin.qq.com/s/9lB-qbCkCF8v1lS_JEr_2Q" target="_blank">微信公众号原文《实操经验分享：去年会员日我是怎么实现单品翻30倍销量？》</a>（原创：Vae666 · VAE运营乐享圈）· 案例：2023 年会员日</p>
+</header>
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#s1">案例产品的基本情况</a></li>
+    <li><a href="#s2">我理解的会员日是什么</a></li>
+    <li><a href="#s3">会员日之前的准备</a></li>
+    <li><a href="#s4">翻量 30 倍的三个主要原因</a></li>
+    <li><a href="#s5">翻量神器：List Price（划线价）实操</a></li>
+    <li><a href="#s6">结语</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s1">
+  <h2>一、案例产品的基本情况</h2>
+  <ul>
+    <li>客单价 <b>100+ 美金</b></li>
+    <li>单 SKU，无变体</li>
+    <li>截止 2023 年会员日当天，上架<b>一个半月</b>，日销大概 30 单左右</li>
+    <li>会员日当天出了 <b>1000 多单，翻了 30 多倍</b></li>
+    <li>一个相似款日常销量差不多，但会员日只翻了 10 倍</li>
+    <li>广告花费翻了一倍多，<b>TACOS 约 2%</b>，广告销售额占比 22%（说明主要依靠自然流量）</li>
+  </ul>
+  <div class="tip">💡 为何在这个时间点分享这个案例？在作者操盘的链接中效果相对较好，执行方法具备可操作性。临近会员日，抛砖引玉。</div>
+</section>
+
+<section class="card" id="s2">
+  <h2>二、我理解的会员日是什么</h2>
+  <p>会员日<b>本质上就是一个秒杀活动</b>——一个流量非常巨大的秒杀活动。秒杀更多是<b>锦上添花，而不是雪中送炭</b>。</p>
+  <div class="mini-card">现象：大多数情况下，排名好的链接在秒杀中的效果比排名差的产品好得多。比如你一天流量是 100，秒杀翻 5 倍，流量 500；如果你一天流量是 300，秒杀翻 5 倍，流量就达到 1500。</div>
+  <div class="formula">销量 = 流量 × 转化　→　秒杀特点是流量大、转化更高；转化上升时，拓展流量渠道可大幅拉升销量</div>
+  <h3>会员日不同时期的策略变化</h3>
+  <table>
+    <tr><th>时期</th><th>策略</th></tr>
+    <tr><td><b>大促前期</b></td><td>提高产品排名和关键词排名</td></tr>
+    <tr><td><b>大促中期</b></td><td>提高广告预算以拉动广告效果</td></tr>
+    <tr><td><b>大促后</b></td><td>适当做一些折扣和提高广告预算，稳住排名</td></tr>
+  </table>
+</section>
+
+<section class="card" id="s3">
+  <h2>三、会员日之前的准备</h2>
+  <p>大促前要把产品的「内功」做好。大促可能会翻量，但要想翻量效果最大化，一定程度是看<b>流量基数</b>。</p>
+  <ul>
+    <li>大促开始前可以加大广告、做折扣去拉动产品排名，也可以人为操控一下关键词排名。</li>
+    <li><b>注意：</b>提升关键词排名可以推动大促效果，大促也可以拉动关键词排名，<b>两者是相互作用的</b>。</li>
+    <li>文案优化细节不赘述：大方向就是优化点击率和转化率。核心观点：点击率和转化率<b>不是由单一因素决定的</b>，是综合因素汇总的结果。</li>
+    <li>一个细节点：做好<b>评价维护</b>，控制好首页和近期都不要有差评。</li>
+  </ul>
+  <div class="warn">优化是基于文案的，文案是基础。任何推广工作的落脚点都是 Listing，能否产生转化核心在于 Listing 是否满足买家需求。但要理清一个现实：文案是基础，但很难通过文案优化来大幅度提高销量——这里不是否定文案的重要性，而是强调<b>流量操控</b>的重要性。</div>
+  <p>📎 延伸阅读（原文推荐）：</p>
+  <ul>
+    <li><a href="https://mp.weixin.qq.com/s?__biz=MzkzODY0NzQ1NA==&mid=2247483822&idx=1&sn=61fb3772fba9275a66eda6f6e2ebc363&scene=21#wechat_redirect">精细化运营之点击率优化</a></li>
+    <li><a href="https://mp.weixin.qq.com/s?__biz=MzkzODY0NzQ1NA==&mid=2247483874&idx=1&sn=d9f8041fdd0db8d105a6df9176ab030b&poc_token=HJ2se2aj9vJD6il4-8WEioAIVn-4HhoiTec_Kh4H&scene=21#wechat_redirect">精细化运营之转化率优化</a></li>
+  </ul>
+</section>
+
+<section class="card" id="s4">
+  <h2>四、翻量 30 倍的三个主要原因</h2>
+
+  <div class="step">
+    <h3>原因一：大促前的自然排位稳定</h3>
+    <ul>
+      <li>该类目关键词具有一定垄断性：核心大词「A」的 ABA 排名小几百，其它关键词在几千名。</li>
+      <li>核心大词「A」只做到<b>首页中部</b>的位置，不算特别高；但<b>其它关键词基本都做到了首页位置</b>，可以做到流量的基本稳定。</li>
+      <li><b>流量逻辑：</b>假设一个大词一天贡献 100 个流量，那么逻辑上可以做 5 个一天各贡献 20 个流量的关键词，推广难度也没那么大。</li>
+      <li>当时运用的是<b>词海战术</b>：短期内大词「A」很难干上来，所以转变策略，把其它关键词的自然排位做好。</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <h3>原因二：会员日的广告动态调整</h3>
+    <p>秒杀期间转化率会上升，会员日秒杀期间上升幅度更大。基于转化率上升的逻辑，去做增加流量的动作，效果就会更好，广告就是很好的流量工具。</p>
+    <ul>
+      <li>会员日之前已把<b>广告框架搭建好</b>，原有广告活动的词/类型一般不再调整。</li>
+      <li>调整逻辑是追求更好的 <b>ROI</b>：关键词排名还 OK，没有特别需要打词；旺季是最好的收割时间，还是要盈利的——「拒绝内卷，从自身做起」。</li>
+    </ul>
+    <p><b>会员日通宵怎么调整广告（6 条实操）：</b></p>
+    <ol>
+      <li><b>不盲目提高 Bid 抢流量：</b>客单价高，转化率有一定上限。参考公式 ACOS = CPC / CR / 客单价——比如 CPC 是 0.5，提高到 1 美金，转化率可能只从 10% 到 15%，按此比例，加 Bid 抢流量投入产出不划算。</li>
+      <li><b>动态加预算：</b>根据预算花费走势及效果加预算，把预算投入到转化更好的广告活动。亚马逊的预算机制响应比较快，超预算能及时发现反应。一开始设置控制预算（5-10 美金），观察第一波流量：预算快速消耗完 = 流量慢慢起来了，这时才逐步加预算（幅度按满足 CPA 的比例增加）。<br>
+      <b>加一步操作——观察花费走势快慢：</b>比如一个关键词加 20 美金 10 分钟跑完，同样大小的关键词加 20 美金 30 分钟才跑完，就把第一个关键词的 Bid 降低、拉长预算持续时间，转化其实差别不大。</li>
+      <li><b>新增会员日专属广告：</b>自动、类目和大词广泛做瀑布流广告，策略选「提高和降低」，以降低的 Bid 获得更多流量——把 Bid 控制下来，ROI 也不错。</li>
+      <li><b>新增关键词广泛组</b>（部分流量的补充）：目的是触达不同的流量词，获取更多流量。</li>
+      <li><b>部分广告从固定转「提高或降低」控制 CPC：</b>动态竞价-提高和降低——亚马逊针对更有可能转化的点击提高竞价，同时针对不太可能转化的点击降低竞价。</li>
+      <li><b>SD 推广策略（会员日开始前制定）：</b>大促之前很多买家只浏览不下单，可通过 <b>SD 受众的再营销浏览定向</b>，定向推广自己的 ASIN 和类似商品，触达更多潜在买家；会员日再用 SP 或 SB 做流量收割。</li>
+    </ol>
+    <div class="tip">💬 SD 浏览再营销的回溯期有 7/14/30/60/90 天。提前两三个月观望的可能性不大，但一周、两周和一个月都有可能。直接选 90 天虽涵盖了所有买家，但其中部分人群不是精准人群，效果可能不好。</div>
+    <div class="tip">🔍 回溯期分析技巧：如果类目观望流量多、买家会员日前都在等待加购，可以结合品牌分析的搜索词表现看<b>每周的加购率变化</b>，加购率上升的日期可作为回溯期设置的参考（品牌分析 → 搜索词表现 dashboard 的 query-performance 页面）。</div>
+    <p>会员日是增加转化的节点，即使流量不太稳定的时候浮动也能跑出去（依照实际测试结果动态调整）。<b>捡漏广告效果也很不错！</b></p>
+    <p>📎 延伸阅读：<a href="https://mp.weixin.qq.com/s?__biz=MzkzODY0NzQ1NA==&mid=2247483766&idx=1&sn=56be60cd80ca8ce6afda177065f349eb&scene=21#wechat_redirect">全系列捡漏广告的基础逻辑与操作</a></p>
+    <div class="warn">此逻辑方法<b>不适用</b>于利用会员日去打关键词排名的链接。</div>
+  </div>
+
+  <div class="step">
+    <h3>原因三：翻量操作神器——List Price（划线价/市场价）</h3>
+    <p>两款类似产品，一款翻 30 多倍、一款翻 10 倍左右，主要差别就是：翻 30 多倍的产品做了 <b>List Price</b>。</p>
+    <ul>
+      <li>秒杀的价格优势是针对 List Price 显示折扣的（前提是前台要显示 List Price）。比如 List Price 是 100、售价 80、秒杀价 50 美金，就会显示 <b>50% 折扣</b>。</li>
+      <li>该小爆款实际做了 20% 的折扣，但秒杀显示折扣有 <b>45%+</b>。折后价和同行差不多，但折扣显示比竞品高很多，得到的流量推荐也更多。</li>
+      <li>前台页面可以根据折扣价格进行筛选——越高折扣，对没有明确需求的买家也有吸引力。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card" id="s5">
+  <h2>五、List Price 实操方法</h2>
+  <div class="mini-card"><b>市场价（List Price）定义：</b>制造商、供应商或销售商提供的新产品的建议零售价，由卖家提供，<b>需要通过验证</b>——如果亚马逊无法验证，就不会使用这个价格。</div>
+  <div class="warn">今年以来 List Price 没有去年那么稳了。让 List Price 稳定的最好办法就是<b>出单</b>——注意是「出单」而不是配送订单：按测试经验，下<b>取消订单</b>也是可以测出 List Price 的。</div>
+
+  <h3>具体实操（围绕出单逻辑）</h3>
+  <ol>
+    <li>先在后台填写 List Price。根据经验，<b>不建议填写 Sale Price</b>，只填 Your Price 和 List Price。</li>
+    <li>围绕出单逻辑执行，玩法有几种：
+      <table>
+        <tr><th>玩法</th><th>操作</th></tr>
+        <tr><td>a. 直接高价</td><td>让出一些单，「出一些单」是结果</td></tr>
+        <tr><td>b. 高价高 Coupon</td><td>Your Price = List Price，出单</td></tr>
+        <tr><td>c. 小号高价跟卖</td><td>让小号出单：大号正常售价，大号 List Price = 小号 Your Price</td></tr>
+        <tr><td>d. 站外补单</td><td>该类目曾有一个竞品通过大量站外订单做到 90% 以上的划线价；持续做站外有稳定单量补充，List Price 就会稳很多</td></tr>
+      </table>
+    </li>
+  </ol>
+
+  <h3>注意事项（6 条）</h3>
+  <ol>
+    <li>变体之间可能会互相影响 List Price：用有 List Price 的 A 产品合并没有 List Price 的 B 产品，有可能帮 B 获得 List Price（反过来也有可能）。</li>
+    <li>测试案例（包括竞品）中，<b>50% 以上的划线价很难出来</b>，即使出来也容易掉；40%-50% 有些产品很稳、有些会掉（掉的一般可维持 1-2 个月）。<b>不建议超过 30% 的折扣。</b></li>
+    <li>有更新价格的操作时（如进行秒杀），可能会掉 List Price。</li>
+    <li>Sale Price 不填，Your Price 设为正常销售价格（买家购物车看到的价格），List Price 为参考价格（不建议填 Sale Price）。</li>
+    <li>其它常规技巧：担心新品价格太高影响出单，可用<b>高价格 + 大 Coupon</b> 形式降低影响；影响较小的方式——产品快断货时把价格提高、让出一些单，因为链接本身快断货了，相对影响低一点。</li>
+    <li>用自发货跟卖，下单后 24 小时取消也会记录为「出单」，可以测出 List Price。</li>
+  </ol>
+  <p>📎 划线价官方解释：<a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GQ6B6RH72AX8D2TD&ref_=dp_hp">Amazon 官方帮助页面</a></p>
+</section>
+
+<section class="card" id="s6">
+  <h2>六、结语</h2>
+  <p>由于篇幅问题，像关键词排名的打造、秒杀前中后期的操作很难一一剖析，作者表示后续再展开聊。</p>
+  <div class="tip">📎 原文尾部信息：如果想了解其他玩法和话题可在公众号私信，作者会根据大多数人的需求整理文章分享；公众号推荐机制变了，不想错过文章可以关注 + 星标。</div>
+</section>
+
+<footer>整理自微信公众号文章《实操经验分享：去年会员日我是怎么实现单品翻30倍销量？》 · 仅供个人学习使用</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>认知心理学 完整教程（第1章–第12章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:22px 14px 40px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc::-webkit-scrollbar{width:6px}
+#toc::-webkit-scrollbar-thumb{background:#3d5a78;border-radius:3px}
+#toc::-webkit-scrollbar-track{background:transparent}
+#toc .tt{color:#fff;font-size:17px;font-weight:700;margin:0 0 14px;letter-spacing:1px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#toc .toc-body{display:flex;flex-direction:column;gap:2px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;border-radius:5px;transition:background .15s,color .15s,padding-left .15s}
+#toc a.act{background:rgba(255,255,255,.18);color:#fff;font-weight:600}
+#toc .ch{position:relative;cursor:pointer;user-select:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 30px 6px 10px;margin-top:9px;border-radius:8px;background:rgba(255,255,255,.05);transition:background .15s}
+#toc .ch:first-child{margin-top:0}
+#toc .ch:hover{background:rgba(255,255,255,.10)}
+#toc .ch a{flex:1;font-size:13.5px;font-weight:600;color:#e3eef8;line-height:1.45;padding:0}
+#toc .ch a:hover{background:none;color:#fff;padding-left:0}
+#toc .ch .cnt{flex:none;font-size:10.5px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:9px;padding:0 7px;line-height:1.6}
+#toc .ch::after{content:"❯";position:absolute;right:13px;top:9px;font-size:10px;opacity:.45;transition:transform .2s}
+#toc .ch.open::after{transform:rotate(90deg);opacity:.8}
+#toc .ch.flat::after{content:""}
+#toc .ch .sub{flex-basis:100%;width:100%;display:block;margin-top:3px;padding:2px 0 1px;border-top:1px dashed rgba(255,255,255,.12)}
+#toc .sub a{font-size:12.3px;font-weight:400;color:#b9d2e6;padding:3px 8px 3px 14px;opacity:.92}
+#toc .sub a:hover{background:none;color:#fff;padding-left:18px}
+#toc .grp{display:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 手绘风核心图形 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">认知心理学 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：心智这台机器怎么研究</a></div>
+<div class="ch"><a href="#ch1">第1章　认知心理学导论</a>
+ <div class="sub"><a href="#c1s1">1.1 认知心理学研究什么</a><a href="#c1s2">1.2 历史脉络：从内省到认知革命</a><a href="#c1s3">1.3 研究方法与范式</a></div>
+</div>
+<div class="ch"><a href="#ch2">第2章　认知的神经基础</a>
+ <div class="sub"><a href="#c2s1">2.1 神元与脑的基本结构</a><a href="#c2s2">2.2 与认知相关的脑区</a><a href="#c2s3">2.3 神经科学方法</a><a href="#c2s4">2.4 双加工与脑的可塑性</a></div>
+</div>
+<div class="ch"><a href="#ch3">第3章　知觉</a>
+ <div class="sub"><a href="#c3s1">3.1 知觉的组织与格式塔原则</a><a href="#c3s2">3.2 自下而上与自上而下加工</a><a href="#c3s3">3.3 模式识别</a><a href="#c3s4">3.4 知觉常性与失认症</a></div>
+</div>
+<div class="ch"><a href="#ch4">第4章　注意</a>
+ <div class="sub"><a href="#c4s1">4.1 选择性注意与瓶颈理论</a><a href="#c4s2">4.2 注意资源与任务切换</a><a href="#c4s3">4.3 注意捕获与走神</a><a href="#c4s4">4.4 注意训练与应用</a></div>
+</div>
+<div class="ch"><a href="#ch5">第5章　感觉记忆与工作记忆</a>
+ <div class="sub"><a href="#c5s1">5.1 感觉记忆</a><a href="#c5s2">5.2 短时记忆与复述</a><a href="#c5s3">5.3 工作记忆的多成分模型</a><a href="#c5s4">5.4 工作记忆与智力、应用</a></div>
+</div>
+<div class="ch"><a href="#ch6">第6章　长时记忆：结构与编码</a>
+ <div class="sub"><a href="#c6s1">6.1 长时记忆的类型</a><a href="#c6s2">6.2 编码：深度与精细</a><a href="#c6s3">6.3 组织与联结：语义网络</a><a href="#c6s4">6.4 有效学习的认知原理</a></div>
+</div>
+<div class="ch"><a href="#ch7">第7章　记忆过程：提取、遗忘与再认</a>
+ <div class="sub"><a href="#c7s1">7.1 提取线索与编码特异性</a><a href="#c7s2">7.2 遗忘的理论</a><a href="#c7s3">7.3 再认与回忆</a><a href="#c7s4">7.4 虚假记忆与目击证词</a></div>
+</div>
+<div class="ch"><a href="#ch8">第8章　知识表征</a>
+ <div class="sub"><a href="#c8s1">8.1 概念与类别</a><a href="#c8s2">8.2 网络模型</a><a href="#c8s3">8.3 图式与脚本</a></div>
+</div>
+<div class="ch"><a href="#ch9">第9章　心象</a>
+ <div class="sub"><a href="#c9s1">9.1 心理旋转与心理扫描</a><a href="#c9s2">9.2 心象之争：类比还是命题</a><a href="#c9s3">9.3 心象的应用</a></div>
+</div>
+<div class="ch"><a href="#ch10">第10章　语言</a>
+ <div class="sub"><a href="#c10s1">10.1 语言的结构层级</a><a href="#c10s2">10.2 句子理解与加工</a><a href="#c10s3">10.3 语篇与语用</a><a href="#c10s4">10.4 语言习得与双语</a></div>
+</div>
+<div class="ch"><a href="#ch11">第11章　问题解决与创造性</a>
+ <div class="sub"><a href="#c11s1">11.1 问题解决的三阶段</a><a href="#c11s2">11.2 策略：算法与启发式</a><a href="#c11s3">11.3 阻碍与顿悟</a><a href="#c11s4">11.4 创造性</a></div>
+</div>
+<div class="ch"><a href="#ch12">第12章　推理、判断与决策</a>
+ <div class="sub"><a href="#c12s1">12.1 演绎与归纳推理</a><a href="#c12s2">12.2 概率与启发式偏差</a><a href="#c12s3">12.3 框架与损失厌恶</a><a href="#c12s4">12.4 元认知与良好决策</a></div>
+</div>
+<div class="ch"><a href="#appA">附录A　大白话手册</a><div class="sub"><a href="#appA1">A.1 每章一句话本质</a><a href="#appA2">A.2 生活中的认知心理学</a></div></div>
+<div class="ch"><a href="#appB">附录B　防坑指南与口诀</a><div class="sub"><a href="#appB1">B.1 常见误区 TOP 12</a><a href="#appB2">B.2 记忆口诀总表</a></div></div>
+<div class="ch"><a href="#appC">附录C　核心实验与人物速查</a></div>
+<div class="ch"><a href="#appD">附录D　术语中英对照表</a></div>
+</div>
+</nav>
+<main>
+<div class="banner">
+<h1>认知心理学 完整教程</h1>
+<p>从第一性原理出发，把「看不见的心智」拆成可观察、可实验、可验证的系统：注意→记忆→知识→语言→思维→决策。</p>
+<p class="meta">共 12 章 + 4 个附录 · 例题可折叠自测 · 适合 0→1 自学 · 生成日期：2026-12-07</p>
+<div style="margin-top:10px"><button class="qbtn" id="btnOpen">🔓 展开全部解答</button><button class="qbtn" id="btnClose">🙈 收起全部解答（自测模式）</button><span style="font-size:12.5px;opacity:.85;margin-left:6px">自测时点开前先自己写答案</span></div>
+</div>
+<div class="tip"><span class="lb">📖 三步学习法（本书用法）</span><b>① 读章：先「大白话」tip 再正文</b>——每章开头一段告诉你这章解决「什么生活问题」，带着问题读；<b>② 做例题：遮住解答自己推</b>——每道例题的「解」都可折叠，先想再看，错了才知道差在哪；<b>③ 章末扫要点</b>——用「本章要点」框自测：每条都能给别人讲清楚才算过关。三类框卡：<span class="lb">📘</span>定义 / <span class="lb">🏛</span>原理 / <span class="lb">🧪</span>例题 / <span class="lb">🎯</span>要点。</div>
+<div class="tip"><span class="lb">🤔 自测模式</span>点击右下角「自测」按钮会隐藏所有解答，方便你检验；再点一次恢复。</div>
+
+<section id="map">
+<h2>知识地图：心智这台机器怎么研究</h2>
+<p>认知心理学的核心假设是 <b>「心智=信息加工系统」</b>：世界的信息经感官进来，被<b>注意</b>筛选、被<b>记忆</b>存储、组织成<b>知识</b>、被<b>语言</b>符号化、最终支撑<b>思维与决策</b>。所有章节都在这条流水线上。</p>
+<div class="def"><span class="lb">📘 主线</span><b>输入</b>（感觉→知觉，第3章）→ <b>守门</b>（注意，第4章）→ <b>暂存</b>（工作记忆，第5章）→ <b>入库</b>（长时记忆的编码与结构，第6章）→ <b>取用</b>（提取/遗忘/再认，第7章）→ <b>组织</b>（知识与图式，第8章；心象，第9章）→ <b>符号化</b>（语言，第10章）→ <b>高级加工</b>（问题解决与创造，第11章；推理决策，第12章）。第1–2章提供「研究什么」和「用什么硬件」。</div>
+<div class="def"><span class="lb">📘 概念支撑表</span></div>
+<table><thead><tr><th>后续概念</th><th>依赖的前置概念</th><th>出现处</th></tr></thead>
+<tbody>
+<tr><td>注意瓶颈（Early/late selection）</td><td>感觉记忆容量大、加工容量有限</td><td>4.1 ↔ 5.1</td></tr>
+<tr><td>工作记忆</td><td>短时记忆 + 复述 + 系列位置效应</td><td>5.2 → 5.3</td></tr>
+<tr><td>编码特异性</td><td>编码深度、精细加工、提取线索</td><td>6.2 → 7.1</td></tr>
+<tr><td>图式与脚本</td><td>语义网络、扩散激活</td><td>8.2 → 8.3</td></tr>
+<tr><td>心理旋转</td><td>心象的「类比编码」主张</td><td>9.1 → 9.2</td></tr>
+<tr><td>功能固着</td><td>图式（刻板使用习惯）</td><td>8.3 → 11.3</td></tr>
+<tr><td>代表性/可得性启发式</td><td>概念原型、图式的易提取性</td><td>8.1、8.3 → 12.2</td></tr>
+</tbody></table>
+<div class="def"><span class="lb">📘 学习路线</span>零基础：1 → 3 → 4 → 5 → 6（主线「输入→记忆」）→ 其余。有基础：2 → 5–7（记忆三连）→ 8–9 → 11–12。备考：每章「要点」框 + 附录B 误区口诀 + 附录C 速查表。</div>
+</section>
+
+<h2 class="chapter" id="ch1">第一章　认知心理学导论<small>心智=信息加工系统：研究对象、历史与方法</small></h2>
+<p>你在读这句话时，眼睛把光信号转成神经信号，注意把它筛进来，工作记忆把它暂时握住，长时记忆里的词汇知识被激活，语言系统把字串组合成意义——不到一秒，几十个「加工阶段」无缝协作。认知心理学（cognitive psychology）就是研究这套<b>看不见的信息加工系统</b>的科学：输入什么、怎么变换、输出什么、哪里会出错。它是「心理学中的软件工程」——行为主义只能看键盘敲出了什么，认知心理学要看屏幕背后的程序。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：无（0→1 起点章）。<b>为什么排第一</b>：本章给出全书的三块地基——①「心智=信息加工」的核心隐喻与<b>加工流程图</b>（第3–12章全部章节都在这张图上占位）；② 认知革命的历史（理解为什么「反应时」这种间接测量是本学科的法宝）；③ 方法论（实验、反应时、神经成像——后面每章的经典实验都用这些方法）。<b>支撑后续</b>：1.3 的「信息加工范式」是第5章（记忆的多阶段模型）与第4章（注意瓶颈）的直接母版；1.2 的图尔文/奈瑟等人将在第5–7章反复出场。</div>
+<div class="tip"><span class="lb">大白话</span><b>认知心理学=研究「脑内黑箱的程序」</b>。三个升级：① 行为主义说「别管黑箱，只看输入输出」，认知心理学说「黑箱里是<b>可以科学推测的加工程序</b>——用精心设计的实验让它的内部步骤暴露出来」；② 最经典的暴露手段是<b>反应时</b>（mental chronometry，心理计时法）：加工越复杂、阶段越多，反应越慢——用毫秒级的差异反推内部流程（「心理 Latency 就像通过水管漏水的时间估计水管有多长」）；③ 贯穿全书的比喻是<b>计算机</b>：硬件（脑）↔ 软件（认知程序），注意=内存调度、记忆=存储系统、语言=编程语言——但记住比喻的边界：人脑是并行、容错、具身的，不是串行硅机。</div>
+
+<section id="c1s1">
+<h3>1.1　认知心理学研究什么</h3>
+<div class="def"><span class="lb">定义</span><b>认知（cognition）</b>：获取、转换、存储、提取、使用信息的全部心理过程。研究对象六大块：① <b>知觉</b>（把感官原始信号组织成有意义的客体）；② <b>注意</b>（在信息洪流中选择与分配有限资源）；③ <b>记忆</b>（编码→存储→提取三阶段）；④ <b>知识表征</b>（概念、图式在大脑里怎么存）；⑤ <b>语言</b>（理解与产生的符号加工）；⑥ <b>思维与决策</b>（问题解决、推理、判断）。加上贯穿全部六块的<b>元认知</b>（对自己认知过程的监控，第12章）。</div>
+<div class="def"><span class="lb">定义</span><b>信息加工模型（information-processing model）</b>：把心智描述为一系列<b>加工阶段</b>——每一阶段接收输入、执行变换、把输出传给下一阶段。原型：外界刺激 → <b>感觉记忆</b>（大量、极快、消退快）→（注意选择）→ <b>工作记忆</b>（容量小、意识所在）→（复述/编码）→ <b>长时记忆</b>（容量大、持久）。这张图是全书的「操作系统」：第3章管第一道变换，第4章管箭头「选择」，第5–7章管三个存储器，第8–12章管存储器之上的高级加工。</div>
+<div class="thm"><span class="lb">原理</span><b>「加工阶段」如何被证明</b>：单纯的行为观察分不出阶段，要用<b>分离式实验设计</b>——只改变流程中某一环的负荷/条件，看哪种测量（准确率/反应时/错误模式）随之变化，从而推断该环节存在及其性质。这是全书所有经典实验（Sperling 的部分报告法、Stroop、Sternberg 检索）的共同逻辑。</div>
+</section>
+
+<section id="c1s2">
+<h3>1.2　历史脉络：从内省到认知革命</h3>
+<div class="def"><span class="lb">定义</span><b>构造主义与内省法（Wundt/铁钦纳，1879 起）</b>：冯特在莱比锡建立第一个心理学实验室——心理学脱离哲学成为实验科学。方法：<b>内省法</b>（训练有素的观察者报告自己的意识元素）。问题：<b>不可核验</b>（同一个刺激，两个内省者报告不同，谁对？）；「思维瞬间」的过程根本内省不到（你无法报告「识别一个词」的中间步骤，只能报告结果）。</div>
+<div class="def"><span class="lb">定义</span><b>行为主义（Watson 1913；Skinner）</b>：宣称「意识不可观察所以不是科学对象」，只研究<b>刺激(S)—反应(R)</b>及强化历史。功劳：把心理学推向严格实验与客观测量。代价：把「黑箱」整个<b>拉黑</b>——注意、记忆、语言等内部过程几十年无人研究，「为什么同一刺激产生不同反应」只能含糊带过。艾宾浩斯是例外中的先驱：他用自己作被试、无意义音节作材料，纯行为数据画出了著名的<b>遗忘曲线</b>（第7章）——证明「无内省也能科学地研究内部过程」。</div>
+<div class="def"><span class="lb">定义</span><b>认知革命（1950s–60s）</b>：多重因素把「黑箱」重新打开。① <b>计算机隐喻</b>（1948 Shannon 信息论、冯·诺依曼架构）：机器能「加工信息」→ 人脑的信息加工也可以成为科学对象，<b>加工过程≠意识内容</b>，所以不必内省也能研究；② <b>通讯工程</b>的带宽/通道概念直接催生注意理论（Broadbent 1958，第4章）；③ <b>战争需求</b>：雷达操作员漏报、飞行员失误催生了人因工程与注意研究；④ <b>语言学</b>：乔姆斯基（1959）评斯金纳《言语行为》——儿童学会的句子大多从未听过，S-R 无法解释，语言必然依赖内部规则系统（第10章）；⑤ <b>记忆研究复兴</b>：Miller（1956）「神奇的数字 7±2」、Bruner 的「走向新.look」宣言、奈瑟《认知心理学》（1967，命名学科）、图尔文对情节/语义记忆的划分（第6章）。1976 奈瑟《认知与现实》自我批评：实验室的syllable 记忆任务太人工，「生态效度」不足——推动了后来一切「真实世界认知」研究。</div>
+<div class="ex"><span class="lb">例1</span>① 乔姆斯基论证「S-R 无法解释语言」的核心证据是什么？用一个「孩子说过的句子」例子说明。② 内省法失败的根源为什么不是「人不会描述」而是「过程不可通达」？用「你识别『猫』这个字」的过程说明。③ 行为主义与认知心理学的分歧，本质上是「同一刺激为何产生不同反应」怎么解释——各给出一种解释思路。<details class="sol"><summary>解</summary>
+① 存在<b>无限多的新句子</b>：儿童（以及每个成人）每天理解并说出大量<b>从未听过、从未强化过</b>的句子（「穿袜子的大象在跳舞」），却能把它们当合法句子处理；若语言靠 S-R/强化习得，这些句子既无先例又无强化，应学不会也理解不了——所以必有内部的<b>规则系统（语法）</b>被掌握。反例更有力：儿童并非被「正确的句子」喂养大——听到的是零散、含错、不完整的输入，输出却系统正确（「贫乏刺激论证」）。<br>
+② 内省者只能报告加工的<b>结果</b>（「这是个动物的字」），报告不出中间步骤（特征检测→字形匹配→语义激活……）。这些步骤发生在<b>意识阈下</b>、毫秒级并行，且「报告行为本身」会干扰被报告的过程（反应性）。所以问题不是表达力差，而是<b>不可通达性</b>——像让你内省「CPU 怎么算加法」一样不可能。正确替代：用反应时等间接指标推测过程（心理计时法）。<br>
+③ 行为主义：差异来自<b>学习史/强化史</b>（不同的强化历程塑造了不同的反应倾向）——绕开内部状态。认知心理学：差异来自<b>内部加工</b>——同一输入被注意选择、被已有知识（图式/期待）解释、被当下目标引导，加工不同→输出不同。现代共识：学习史塑造内部表征（不否认经验），但必须用<b>内部过程</b>来解释行为。</details></div>
+</section>
+
+<section id="c1s3">
+<h3>1.3　研究方法与范式</h3>
+<div class="def"><span class="lb">定义</span><b>反应时法（reaction time, RT）</b>：从刺激出现到反应的时间=内部各阶段加工时间之和。经典范式：① <b>Sternberg 范式</b>：记忆集 1–6 个数字，探测数字是否在集中——结果 RT 随集合大小<b>线性</b>增加（每项约 +38ms）→ 支持「逐个比较」的串行检索（第5章）；② <b>Stroop 范式</b>：用红墨水写「蓝」字并命名墨水色——自动加工（读词）与控制加工（辨色）冲突→变慢变错（第4章）；③ <b>加因素法</b>（Sternberg）：若两个因素对 RT 的影响相加，则它们作用于<b>不同阶段</b>；若交互，则同一阶段。</div>
+<div class="def"><span class="lb">定义</span><b>其他核心方法</b>：① <b>双任务范式</b>：两任务同时做性能下降的程度=共享注意/工作记忆资源的量（第4章）；② <b>神经成像</b>：fMRI（血氧信号，空间好，时间慢）、EEG/ERP（电信号，毫秒级时间精度——N170、P300 等成分，第2章）；③ <b>个案研究</b>：脑损伤病人是「天然消融实验」——HM（切除海马后无法形成新长时记忆但工作记忆完好→分离出记忆系统，第5–6章）、KF（工作记忆受损而长时记忆正常→与 HM 双重分离，证明记忆系统不止一条通路）；④ <b>计算建模</b>：把理论写成可运行的程序（联结主义网络、ACT-R），看它能否复现人类的行为数据与错误模式——理论必须「跑得起来」才算明确。</div>
+<div class="thm"><span class="lb">原理</span><b>双重分离（double dissociation）</b>：病人 A 功能 X 受损而 Y 完好，病人 B Y 受损而 X 完好 → X 与 Y 是<b>可分离的两个系统</b>。这是认知心理学的「黄金证据」——行为相关不能证系统，只有双重分离能（HM vs KF 的经典组合）。限制：推论依赖任务的确切解释（任务纯度问题）。</div>
+<div class="ex"><span class="lb">例2</span>① 设计一个实验，用反应时证明「识别一个词比说出它的颜色快」（给出材料、任务、预期结果与推论）。② 病人 HM（新长时记忆不能形成，旧记忆与工作记忆保留）与病人 KF（工作记忆严重受损，长时记忆相对正常）构成什么证据？证明/证伪了什么？③ fMRI 与 EEG 各擅长什么？为什么说「fMRI 时间慢、EEG 空间糊」，两者互补而非替代？<details class="sol"><summary>解</summary>
+① <b>材料</b>：同一批色块+颜色词（红/蓝/绿）。<b>任务 A</b>：看到色块按颜色键（辨色）；<b>任务 B</b>：看到颜色词判断是否真词。控制物理刺激完全相同、只改任务。<b>预期</b>：词识别 RT 显著快于辨色（词的识别高度自动化、一步到位；颜色命名需把知觉转码为反应）。更强版本是 <b>Stroop</b>：在冲突条件（红字写「蓝」）下命名颜色变慢——证明读词是<b>不能被抑制的自动加工</b>，与辨色竞争资源。推论：两种加工深度不同、速度不同→存在分级的加工阶段/自动性差异。<br>
+② <b>双重分离</b>：HM 拆开「长时记忆的<b>形成</b>」与「工作记忆/旧记忆的<b>保持</b>」；KF 拆开「工作记忆」与「长时记忆系统」。合起来证明：<b>记忆不是单一系统</b>——至少工作记忆与长时记忆（及海马依赖的新记忆形成）是功能与神经基础都不同的分系统。这是第5–6章多成分记忆模型的核心证据。<br>
+③ fMRI：测<b>血氧水平依赖（BOLD）</b>信号，空间定位好（毫米级），但血流响应延迟数秒、只有间接关联——<b>「哪里」</b>强；EEG：神经元同步放电的头皮电场，毫秒级时间精度，能跟踪加工的<b>时间进程</b>（N170 面孔成分在 ~170ms 就分离），但颅内源定位差（厘米级模糊）——<b>「何时」</b>强。互补：认知加工既要问「何时发生」（EEG）也要问「在哪发生」（fMRI）——就像既有秒表又要定位仪。理想是多模态融合。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 认知=信息的获取/转换/存储/提取/使用；核心隐喻「心智=信息加工系统」，原型流程：感觉记忆→(注意)→工作记忆→(编码)→长时记忆；② 内省不可核验且过程不可通达→行为主义拉黑黑箱→认知革命（计算机隐喻+乔姆斯基对斯金纳的批评+信息论+战争人因）重新打开黑箱；③ 方法：反应时（Sternberg/Stroop/加因素法）、双任务、神经成像（fMRI 空间/EEG 时间）、脑损伤个案（HM/KF）、计算建模；④ <b>双重分离</b>是证明两个心理系统可分的黄金证据；⑤ 奈瑟的「生态效度」提醒：实验室任务要能外推到真实认知。</div>
+</section>
+
+<h2 class="chapter" id="ch2">第二章　认知的神经基础<small>心智的硬件：神经元、脑区、成像方法与可塑性</small></h2>
+<p>第1章说心智是「软件」，本章看它跑在什么「硬件」上：约 860 亿个神经元、每个约上千个突触连接——总连接数超过银河系恒星数的百倍。认知加工就分布在这张网络里。理解硬件不是背解剖，而是为后面每一章的实验证据找锚点：斯特鲁普效应发生在前扣带回、工作记忆与前额叶、海马管新记忆形成——知道「哪里」，才能把行为证据和脑证据拼成完整故事。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1章 1.3（方法——本章 2.3 是它的延伸）。<b>支撑后续</b>：2.2 的脑区在每章经典实验中反复出现（第4章前额叶与顶叶的注意网络、第5–6章海马与内侧颞叶、第9章顶叶心象、第10章布洛卡/威尔尼克区）；2.4 双加工（系统1/系统2）是第12章「启发式与偏差」的认知架构底座。</div>
+<div class="tip"><span class="lb">大白话</span><b>脑=一台并行、可改写、巨耗能的计算机</b>。三个升级：① 神经元只做一件小事——<b>放电或不放电</b>（全或无），复杂认知来自<b>亿万个简单单元怎么连</b>，而不是「某个细胞更聪明」；② 脑不是「一块均匀处理器」而是<b>分工+协作</b>的联邦：枕叶管看、颞叶管认、顶叶管空间、额叶管计划——但没有一个「脑中的小人」在总指挥，分工由网络涌现；③ <b>用进废退是真的</b>：突触「越用越强、不用就剪」（伦敦出租车司机的海马后部更大——经验会改硬件）。</div>
+
+<section id="c2s1">
+<h3>2.1　神经元与信号传递</h3>
+<div class="def"><span class="lb">定义</span><b>神经元结构</b>：<b>树突</b>（接收信号，天线）→ <b>胞体</b>（整合信号，CPU）→ <b>轴突</b>（传输出信号，电缆，末端为突触终末）→ <b>突触</b>（与下一神经元的树突之间的 ~20–40nm 间隙，化学信使过桥）。<b>动作电位</b>：胞体整合的兴奋超过阈值（约 −55mV）→ 触发全或无的尖峰信号（~1ms，沿轴突不变幅传导，速度因髓鞘而异：有髓纤维可 >100 m/s）。<b>静息电位 −70mV</b> 由钠钾泵维持。</div>
+<div class="def"><span class="lb">定义</span><b>突触传递</b>：动作电位到达终末 → 钙离子内流 → <b>神经递质</b>（如谷氨酸=主要兴奋性、GABA=主要抑制性、多巴胺、5-羟色胺、乙酰胆碱）释放进突触间隙 → 与后膜受体结合 → 后神经元<b>兴奋或抑制</b>。关键：单个突触的信号微小，神经元的「决定」取决于<b>所有输入的时间/空间整合</b>（兴奋性输入 − 抑制性输入 > 阈值 → 放电）。<b>学习=突触可塑</b>：赫布律（Hebb, 1949）「一起放电的神经元连在一起」——突触前神经元反复参与引发突触后放电 → 连接增强（长时程增强 LTP）→ 经验的物理痕迹。</div>
+<svg class="fig" viewBox="0 0 640 210" role="img" aria-label="图2-1 神经元结构与突触传递示意图">
+  <text x="320" y="20" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">图 2-1　神经元结构（左）与突触传递（右）</text>
+  <circle cx="80" cy="105" r="26" fill="#7d5ba6" opacity="0.85"/>
+  <text x="80" y="110" text-anchor="middle" font-size="11" fill="#fff">胞体</text>
+  <line x1="100" y1="90" x2="150" y2="55" stroke="#7d5ba6" stroke-width="3"/>
+  <line x1="100" y1="105" x2="155" y2="70" stroke="#7d5ba6" stroke-width="3"/>
+  <line x1="100" y1="120" x2="150" y2="155" stroke="#7d5ba6" stroke-width="3"/>
+  <text x="128" y="45" font-size="11" fill="#555">树突（接收）</text>
+  <rect x="106" y="99" width="360" height="12" rx="6" fill="#2e86c1"/>
+  <text x="286" y="95" text-anchor="middle" font-size="11" fill="#2e86c1">轴突（传导动作电位）</text>
+  <g stroke="#2e86c1" stroke-width="1.5">
+    <line x1="466" y1="100" x2="500" y2="88"/><line x1="466" y1="105" x2="505" y2="105"/><line x1="466" y1="110" x2="500" y2="122"/>
+  </g>
+  <line x1="60" y1="170" x2="520" y2="170" stroke="#999" stroke-dasharray="4 4"/>
+  <text x="70" y="188" font-size="10.5" fill="#777">树突（下一神经元）</text>
+  <circle cx="505" cy="105" r="14" fill="#c99a2e"/>
+  <text x="505" y="140" text-anchor="middle" font-size="11" fill="#c99a2e">突触终末</text>
+  <g font-size="10.5" fill="#555">
+    <text x="540" y="70">① 电位→化学：</text><text x="540" y="85">动作电位到达</text>
+    <text x="540" y="105">② 囊泡释放递质</text><text x="540" y="125">③ 与受体结合→</text><text x="540" y="140">后膜电位变化</text>
+  </g>
+  <circle cx="600" cy="95" r="5" fill="#2e9e5b"/><circle cx="610" cy="108" r="5" fill="#2e9e5b"/><circle cx="595" cy="120" r="5" fill="#2e9e5b"/>
+  <text x="320" y="205" text-anchor="middle" font-size="11" fill="#2e9e5b">全或无放电 · 谷氨酸（兴奋）/GABA（抑制）· 赫布律：共放电→连接增强（LTP）</text>
+</svg>
+<div class="ex"><span class="lb">例1</span>① 「神经元放电是全或无的，那它怎么编码刺激强度？」用放电<b>频率</b>与<b>募集</b>两条通路回答。② 用赫布律解释：为什么反复练同一首钢琴曲会「越弹越顺」（给出突触层面的机制链条）。③ 多巴胺递质失衡与哪类认知/临床现象相关？（结合第15章预告）<details class="sol"><summary>解</summary>
+① 单根纤维只能「放/不放」，强度信息编码于：<b>频率</b>（刺激越强→单位时间放电次数越多，从几 Hz 到几百 Hz）与<b>募集</b>（越强→越多同类感受器/纤维一起放电）。群体编码也类似：认知内容（如某个概念）常由<b>一组</b>神经元的放电模式表示，而非单个「祖母细胞」独扛。<br>
+② 链条：每次练习 → 指法对应的感觉/运动神经元<b>同时放电</b> → 赫布律：突触前反复触发突触后放电 → <b>LTP</b>（突触效率↑：递质释放↑+受体↑+新突触发芽）→ 相关神经元群形成<b>稳固的功能回路</b> → 动作所需的「整合+选择」越来越少地依赖额叶控制，逐渐<b>自动化</b>（第4章自动 vs 控制加工）→ 顺、快、省资源。不练则相反（修剪/削弱）。<br>
+③ 多巴胺：奖赏预测（「想要」系统，伏隔核通路）、工作记忆的门控（前额叶）。过多 ↔ 精神分裂的阳性症状倾向（第15章的多巴胺假说线索）；过少 ↔ 帕金森运动启动困难；奖赏通路失衡还与成瘾相关。5-HT 与情绪调节相关（第15章心境障碍的药物靶点）。</details></div>
+</section>
+
+<section id="c2s2">
+<h3>2.2　与认知相关的脑区</h3>
+<svg class="fig" viewBox="0 0 640 240" role="img" aria-label="图2-2 大脑四叶与关键脑区">
+  <text x="320" y="20" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">图 2-2　大脑四叶与关键认知脑区（左侧观）</text>
+  <ellipse cx="300" cy="130" rx="200" ry="85" fill="#dce9f5" stroke="#2e86c1" stroke-width="2"/>
+  <path d="M 130 130 A 170 85 0 0 0 300 45 L 300 130 Z" fill="#c9e4d4"/>
+  <path d="M 300 45 A 170 85 0 0 1 470 130 L 300 130 Z" fill="#e8d9ef"/>
+  <path d="M 130 130 A 170 85 0 0 0 300 215 L 300 130 Z" fill="#f5e6c8"/>
+  <path d="M 300 130 L 470 130 A 170 85 0 0 1 300 215 Z" fill="#f6d6d3"/>
+  <text x="200" y="95" font-size="12.5" fill="#2e9e5b" font-weight="bold">额叶</text>
+  <text x="205" y="110" font-size="10.5" fill="#555">计划·决策·工作记忆</text>
+  <text x="390" y="95" font-size="12.5" fill="#7d5ba6" font-weight="bold">顶叶</text>
+  <text x="360" y="110" font-size="10.5" fill="#555">空间·注意·心象</text>
+  <text x="200" y="180" font-size="12.5" fill="#c99a2e" font-weight="bold">颞叶</text>
+  <text x="190" y="195" font-size="10.5" fill="#555">听觉·语义·记忆（海马）</text>
+  <text x="390" y="180" font-size="12.5" fill="#d0655f" font-weight="bold">枕叶</text>
+  <text x="385" y="195" font-size="10.5" fill="#555">视觉加工起点</text>
+  <circle cx="258" cy="152" r="9" fill="#2e86c1"/><text x="258" y="175" text-anchor="middle" font-size="10" fill="#2e86c1">海马</text>
+  <circle cx="160" cy="130" r="9" fill="#d0655f"/><text x="132" y="134" font-size="10" fill="#d0655f">布洛卡区</text>
+  <circle cx="335" cy="160" r="9" fill="#2e9e5b"/><text x="345" y="175" font-size="10" fill="#2e9e5b">威尔尼克区</text>
+  <text x="320" y="232" text-anchor="middle" font-size="11" fill="#2e9e5b">前额叶=执行控制中枢 · 海马=新记忆形成 · 语言区多在左半球</text>
+</svg>
+<div class="def"><span class="lb">定义</span><b>四叶分工（功能偏重，非绝对）</b>：① <b>额叶</b>（尤其<b>前额叶</b>）——计划、工作记忆、抑制控制、决策（「执行功能」中枢；Phineas Gage 铁棍穿额叶后人格与决策剧变——情绪/决策神经基础的经典个案）；② <b>顶叶</b>——空间加工、注意分配（忽视症：右顶叶损伤→左半空间「消失」，第4章）、心象操作（第9章）；③ <b>颞叶</b>——听觉与语言理解（威尔尼克区）、语义知识、内侧含<b>海马</b>（新记忆形成，第5–6章）；④ <b>枕叶</b>——视觉加工起点（初级视皮层 V1→腹侧「是什么」通路→颞叶；背侧「在哪里/怎么做」通路→顶叶——双通路是第3章知觉与第9章心象的组织框架）。</div>
+<div class="def"><span class="lb">定义</span><b>语言区与皮层下结构</b>：<b>布洛卡区</b>（左额叶）损伤→<b>表达</b>费力、语法缺失但理解尚可；<b>威尔尼克区</b>（左颞叶）损伤→<b>理解</b>严重受损、说话流利但空洞（「词语沙拉」）——语言加工的经典双重分离（第10章）。皮层下：<b>海马</b>（编码新情节记忆）、<b>杏仁核</b>（情绪显著性，给认知事件「贴情绪标签」，第11章关联）、<b>基底神经节</b>（习惯/程序性学习，第6章技能化）、<b>丘脑</b>（除嗅外所有感觉的中继站）。</div>
+<div class="ex"><span class="lb">例2</span>① 病人 W.L. 说话费力、常漏「的/了」等虚词，但能听懂指令；病人 T.P. 说话流利但内容混乱、听不懂提问。分别定位损伤区并说出证据。② 「右顶叶损伤导致穿衣服只穿右边半身（左侧忽视症）」——用双通路与注意理论预告这会在哪些任务上出问题？③ 为什么说「海马损伤不影响旧长时记忆与技能学习」？（关联 HM 与基底神经节）<details class="sol"><summary>解</summary>
+① W.L.：表达性（非流畅）失语——<b>布洛卡区</b>（左额下回）。证据：产出受损（费力、语法词缺失）而理解保留。T.P.：感受性（流畅）失语——<b>威尔尼克区</b>（左颞上回后部）。证据：流利但无意义（理解与语义监控崩溃）。两者构成语言「产出 vs 理解」的双重分离——但注意：现代研究认为分工是程度而非绝对，两区通过弧束连通（传导性失语：复述差的桥上断路）。<br>
+② 忽视症影响<b>注意的空间分配</b>（第4章）：半侧空间内的刺激进不了有效加工——问题预计：穿衣/梳妆忽略左侧（背侧「怎么做」通路相关）；读句只读右半（「今天天气很好」读成「天气很好」）；书写从纸中段开始；对左耳呈现的忽视（双耳分听）。核心：不是「看不见」（感觉通路完好），而是<b>注意无法指向左半空间</b>——证据：双任务下忽视加重，提示竞争性注意资源分配缺陷。<br>
+③ HM 切除双侧内侧颞叶（含海马）后：<b>新的情节/语义记忆不能形成</b>（顺行性遗忘），但① 旧的长时记忆保留（已编码的不依赖海马提取）→ 提取与编码是<b>不同过程</b>；② 技能学习（镜画追踪、 rotary pursuit）逐日进步而本人「不记得练过」→ <b>程序性记忆走基底神经节通路，不经海马</b>——证明长时记忆内部还有「陈述性 vs 程序性」双系统（第6章 6.1 的证据基石）。</details></div>
+</section>
+
+<section id="c2s3">
+<h3>2.3　神经科学方法</h3>
+<div class="def"><span class="lb">定义</span><b>方法谱系（空间 vs 时间 vs 因果）</b>：① <b>单细胞记录</b>（动物/手术病人）：直接听一个神经元「说话」—— Hubel & Wiesel 发现 V1 的<b>特征检测器</b>（对特定朝向的光条反应最强，第3章）；② <b>fMRI/PET</b>：代谢血氧信号，空间毫米级，秒级延迟——认知任务的「地图」；③ <b>EEG/MEG/ERP</b>：电/磁信号，毫秒级——认知任务的「时间线」（ERP 成分：N170≈面孔加工、MMN≈偏差侦测、P300≈注意与更新）；④ <b>TMS</b>：经颅磁刺激<b>暂时干扰</b>某脑区=可逆「虚拟损伤」，能做<b>因果</b>推论（前两者只有相关）；⑤ <b>损伤研究</b>：天然消融（HM、Gage、忽视症）。<b>组合逻辑</b>：相关（成像）+因果（TMS/损伤）+高分辨率（单细胞） triangulate（三角互证）→ 推论才可靠。</div>
+<div class="thm"><span class="lb">原理</span><b>fMRI 的「血氧陷阱」</b>：BOLD 信号测的是<b>血流/代谢</b>，不是放电——它间接、慢（~2–5s 延迟）、可被血管因素干扰。所以「X 区在任务中亮了」≠「X 区是任务的唯一负责者」；脑区是<b>网络节点</b>，同一区域参与多种任务（前额叶什么任务都「亮」），解释必须结合连接与行为数据。统计上还要防「多重比较」（脑区数千个体素，不校正就会出现「死鲑鱼激活」假象——给一条不放脑的鲑鱼拍照也能「找到激活」，警示统计校正的重要性）。</div>
+<div class="ex"><span class="lb">例3</span>① 想确定「面孔识别是否依赖梭状回面孔区（FFA）」，分别用 fMRI、EEG、TMS 各怎么做？各提供什么类型证据？② Hubel & Wiesel 把电极插入猫的 V1，只在光条转到特定角度时该神经元才大量放电。这证明了什么？对第3章「特征检测」理论意味着什么？<details class="sol"><summary>解</summary>
+① <b>fMRI</b>：呈现面孔 vs 房子/鞋子等非面孔，看 FFA 血氧反应是否<b>选择性</b>更高——提供「面孔加工定位于 FFA」的<b>相关/定位</b>证据。<b>EEG</b>：记录 ERP，看面孔诱发成分（N170）是否在 ~170ms 就与非面孔分离——提供<b>时间进程</b>证据（面孔加工何时开始分化）。<b>TMS</b>：对 FFA 施加脉冲刺激临时干扰，若识别面孔的准确率/速度<b>选择性</b>下降而识别房子不变——提供<b>因果</b>证据（FFA 参与是必要条件）。三者合起来：定位（fMRI）+时程（EEG）+因果（TMS）→ 强推论。<br>
+② 证明 V1 存在<b>特征检测器</b>：神经元对<b>特定特征</b>（朝向）有选择性反应——「祖母看整只猫」不是起点，视觉的<b>第一站</b>是「拆特征」。推论链：知觉不是照相（不是整体直接映入），而是<b>由特征检测器逐级组合的建构过程</b>→直接支持第3章「自下而上加工=特征层次整合」与「模式识别的计算模型」；也提示盲点/错觉的来源：建构过程会被可利用的线索<b>欺骗</b>（错觉图形利用的正是特征推断的规则）。</details></div>
+</section>
+
+<section id="c2s4">
+<h3>2.4　双加工与脑的可塑性</h3>
+<div class="def"><span class="lb">定义</span><b>双加工理论（dual-process theory）</b>：认知由两套系统协作。<b>系统 1</b>（自动/直觉）：快、并行、省资源、自动触发、难抑制（Stroop 里读词的加工）、依赖联想与经验启发式；<b>系统 2</b>（控制/推理）：慢、串行、费资源、受意志控制、依赖工作记忆与前额叶（对应「执行控制」）。<b>协作</b>：多数时刻系统 1 高效管日常，系统 2 在冲突/新颖/高风险时介入（Stroop 冲突、复杂心算）；「系统 2 懒惰」是第12章「理性障碍」的机制根源——很多偏差不是「不会」，而是「没启动系统 2」。</div>
+<div class="def"><span class="lb">定义</span><b>脑的可塑性（plasticity）</b>：经验持续重塑结构与连接。① <b>突触层面</b>：LTP/修剪（发育期突触先爆发增长再大量修剪——「用进废退」的硬件基础）；② <b>皮层重组</b>：伦敦出租车司机海马后部更大（空间导航经验）；盲人读盲文时<b>视觉皮层</b>被触觉/听觉「征用」（甚至参与听觉加工）——皮层功能由输入塑造而非天定；③ <b>训练效应</b>：杂耍学习 3 个月→视觉运动区灰质变化；④ <b>关键期/敏感期</b>：视觉皮层对双眼输入的塑造在幼年最敏感（先天白内障晚摘除→永久视力损害）——「敏感期」是<b>更易塑</b>而非<b>只有此期</b>。</div>
+<div class="ex"><span class="lb">例4</span>① 你在嘈杂餐厅里仍能听清同伴说话（鸡尾酒会效应），但有人叫你名字时会立刻转头。用系统1/系统2与注意理论（预告第4章）解释。② 「成年后脑就不变了」为什么是错的？给两个经验重塑脑的证据。③ 为什么「只用 fMRI 找『诚实脑区』/『爱情脑区』」的科普结论要谨慎？（给三条方法学理由）<details class="sol"><summary>解</summary>
+① 餐厅噪音的<b>过滤</b>大多由系统 1 自动完成（基于声学线索如双耳强度差/频率差的早期选择，第4章 Broadbent 路线）；但<b>自我参照信息</b>（自己的名字）被<b>晚期的语义层</b>捕获——未注意的信息并非完全被过滤，其语义在低层被并行处理，一旦「重要」（自我相关）就触发系统 2 的注意切换（转头）。这同时支持「注意是<b>衰减/选择</b>而非全或无」（Treisman 路线，第4章）。<br>
+② 证据：① <b>结构变化</b>——伦敦出租车司机海马后部大于对照组且随驾龄增长（Maguire 等）；学杂耍 3 个月出现灰质变化，停练后回退；② <b>功能重组</b>——盲人视觉皮层被触觉/听觉征用（Braille 阅读、听觉定位任务中视皮层激活，且干扰它损害其触觉表现）；③ <b>突触/受体层面</b>——学习伴随 LTP 与受体表达变化（记忆的物理基础）。所以「可塑性是终身属性，只是年轻时窗口更宽」。<br>
+③ ① <b>相关≠充分/必要</b>：亮了≠该功能在此（同一区域多任务复用——前额叶几乎什么任务都亮）；② <b>BOLD 间接且慢</b>：血氧信号数秒延迟、受血管与代谢混杂，单次任务无法锁定瞬时认知操作；③ <b>统计与信度问题</b>：多重比较、小样本、低任务-再测信度（同一「脑区」在不同日子的激活不稳定，预测力被高估）；④ <b>反向推论谬误</b>：「X 区亮→X 功能发生」不成立（亮可能是抑制/监控）。正确姿势：结合 TMS 因果、行为分离、预注册大样本。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 神经元=树突（收）→胞体（整合）→轴突（传）→突触（递质过桥）；放电全或无，强度编码于<b>频率+募集</b>；谷氨酸/GABA/多巴胺是关键递质；② <b>赫布律</b>：共放电→连接增强（LTP）=学习的物理基础；③ 四叶：额（执行/前额叶）、顶（空间/注意）、颞（听觉/语义/海马）、枕（视觉）；腹侧「是什么」/背侧「哪里」双通路；布洛卡（表达）/威尔尼克（理解）分离；④ 方法：fMRI（哪里，血氧间接）、EEG/ERP（何时，毫秒）、单细胞（机制）、TMS/损伤（因果）；fMRI 有「血氧陷阱」与多重比较问题；⑤ <b>双重分离</b>（HM vs KF、布洛卡 vs 威尔尼克）证系统可分；⑥ 双加工：系统1 自动省资源、系统2 慢费资源（前额叶），认知偏差多源于「系统2 未启动」；⑦ 可塑性终身存在：赫布律→LTP→皮层重组（出租车司机海马、盲人视皮层征用）；「敏感期」是更易塑而非只有此期。</div>
+</section>
+
+<h2 class="chapter" id="ch3">第三章　知觉<small>从光子到「一只猫」：格式塔组织、双加工与模式识别</small></h2>
+<p>视网膜上的世界只是一片马赛克：不同波长、强度的光点。可你看到的却是稳定的物体、人脸、街道——「猫」这个字无论大小、字体、倒着印，你都能瞬间认出。知觉（perception）就是<b>把感觉信号组织成有意义客体的加工</b>，它不是「照相」，而是一场<b>推断</b>：感觉证据 + 先验知识的持续谈判。本章四块：格式塔组织原则（3.1）、自下而上 vs 自上而下（3.2）、模式识别理论（3.3）、知觉常性与失认症（3.4）。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章 2.3（Hubel & Wiesel 的特征检测器——知觉的「积木」）。<b>支撑后续</b>：双通路是第9章心象（视觉缓冲区）的基础；「自上而下的期待」是第4章注意衰减理论的机制、第7章虚假记忆（图式驱动的提取）的姐妹版；「知觉推断=假设检验」的框架与第12章贝叶斯推理一脉相承。</div>
+<div class="tip"><span class="lb">大白话</span><b>知觉=大脑的「最佳猜测」</b>。三个升级：① 感觉是「像素」，知觉才是「画面」——中间隔着组织、分割、命名三道加工；② 你看到的不只是「下面有什么」，还有「<b>你期待有什么</b>」——同一团墨迹，在「16」「B」「13」的不同语境里你看到不同东西（自上而下）；③ 错觉是「诚实的大脑在正常规则下推理出错误答案」——穆勒-莱尔错觉不是眼睛坏了，是大脑把三维深度的规则用到了二维图上——错觉因此成为「研究知觉规则」的实验窗口。</div>
+
+<section id="c3s1">
+<h3>3.1　知觉的组织与格式塔原则</h3>
+<div class="def"><span class="lb">定义</span><b>格式塔原则（Gestalt principles）</b>：整体不同于部分之和；知觉自动按规则把元素组织成组。<b>① 邻近律</b>（空间靠近的元素成组——超市货架上一排排同类商品）；<b>② 相似律</b>（相似的元素成组——同色按钮被看成一组）；<b>③ 连续律</b>（趋势连贯的元素被看成连续线——地图上的弯路）；<b>④ 闭合律</b>（缺口自动补全——虚线圆看成完整圆）；<b>⑤ 共同命运律</b>（同向运动的元素成组——鸟群）；<b>⑥ 良好图形律</b>（趋向简单、规则、对称的解释）。</div>
+<div class="def"><span class="lb">定义</span><b>图形-背景分割（figure-ground）</b>：知觉自动把视野分成「图形」（有边界、占据前景、被记住的形状）与「背景」（无边、可延续到图形之后、不占形状记忆）。可逆转图形（鲁宾花瓶：花瓶/两张脸）证明分割是一种<b>知觉决策</b>——同一刺激可两解，但<b>任一时刻只能取其一</b>（整体同时看到两解很难）→ 知觉是主动选择而非被动记录。</div>
+<div class="thm"><span class="lb">原理</span><b>知觉组织的「从属角色」</b>：格式塔原则不是「审美偏好」，而是<b>知觉系统的默认计算规则</b>——视网膜天然只拿到「局部碎片」（点、线段），系统必须靠统计规则（共现=同物体）拼合世界。规则是进化调校的（自然场景中共线、同质、同动的确实多为同一物体）——错觉（缪勒-莱尔、主观轮廓）就是规则在人工图形上的「合理过火」。</div>
+<div class="ex"><span class="lb">例1</span>① 三个场景：夜空中的星座连成「勺子」；一群人里穿同款 T 恤的自动被视为一队；斑马线遮住一半仍能看出整条。各对应哪条格式塔原则？② 「错觉说明知觉系统不可靠」——反驳：说明错觉恰恰证明了知觉系统的什么特性？用缪勒-莱尔错觉说明。③ 「主观轮廓」（如卡尼萨三角：三个缺角圆盘+位置关系让你「看见」一个白三角）证明了什么？<details class="sol"><summary>解</summary>
+① 星座=<b>连续律 + 良好图形律</b>（本来只是无关联的亮点，被组织成连续、规则的形状）；同款 T 恤=<b>相似律</b>（特征相同→成组）；半掩斑马线=<b>闭合律 + 连续律</b>（缺失部分被自动补全）。<br>
+② 错觉证明了知觉系统<b>不是瞎猜，而是按稳定规则推理</b>——规则在多数场景是对的，在人工构造的图形上被「触发错了对象」。缪勒-莱尔：两根等长线因箭头方向不同而「不等长」——因为大脑把带箭头的线解读为<b>三维空间的内外角</b>（一条远一条近）→ 自动做尺寸-距离换算（知觉常性的延伸）。<b>换算规则本身没错</b>，错的是这张二维图并不真是三维场景。结论：错觉=「正常规则在异常输入上的输出」，是研究知觉规则的最佳窗口，不是「知觉不可靠」的证据。<br>
+③ 主观轮廓证明：<b>知觉会「无中生有」地补全</b>——没有真实边界的三角被清晰地看到（甚至比背景亮），且边缘处缺角的圆盘被感知为「被遮住」而不是「缺角」。说明知觉输出是<b>基于整体一致解释的建构</b>：系统偏好「有一个遮挡物」的最简单解释，主动生成边界的神经表征（V1 及更高级区域对主观轮廓有真实反应——幻觉是「真的」）。</details></div>
+</section>
+
+<section id="c3s2">
+<h3>3.2　自下而上与自上而下加工</h3>
+<div class="def"><span class="lb">定义</span><b>自下而上（bottom-up）加工</b>：由<b>刺激数据驱动</b>——特征检测→组合→识别（第2章的「拆特征」路线：光感受器→边缘/朝向→几何→物体）。<b>自上而下（top-down）加工</b>：由<b>知识/期待/语境驱动</b>——已有的图式和期待主动引导对输入的解释。<b>两者始终同时</b>：真实知觉是持续的<b>贝叶斯式融合</b>（感觉证据 × 先验概率=后验最佳猜测）。语境效应：单词知觉优势（word superiority effect）——字母在真词（如「WORK」中的 K）中的识别快于孤立字母或假词（「OWRK」）——因为真词激活了整词表征，反过来「喂」给字母层。</div>
+<div class="def"><span class="lb">定义</span><b>「16/B/13」三重解读（自上而下的经典演示）</b>：同一个模糊字形，夹在「12, 14, _, 18」中读作 14；夹在「A, C, _」中读作 B。<b>含义</b>：识别结果由「感觉输入 × 语境先验」共同决定；语境直接改变的是<b>知觉</b>（不只是解释）。其他证据：语音恢复效应（缺失一个音素，整句语境会「脑补」出它，且听不出缺失）；跑步机上的句子语义启动（听到与之前语境相关的词更快）。</div>
+<div class="ex"><span class="lb">例2</span>① 医生看 X 光片找病灶：同一张片子，实习医生看到「正常」，放射科专家看到 3mm 微小结节。用自下而上/自上而下分别说明两人的差异。② 走进朋友家闻到烤鸡香味→推测「在做晚饭」；同一气味在化学实验室闻到→推测「泄漏？」。这体现了知觉的什么性质？③ 设计一个实验证明「语境可以改变（而非只是解释）知觉」。<details class="sol"><summary>解</summary>
+① <b>自下而上</b>（两人相同）：视网膜获得同样的图像（相同像素）。<b>自上而下</b>（两人不同）：专家的<b>先验知识</b>（解剖结构模板、病灶的典型形态/位置分布、读片策略）让他在低对比度区域「看见」结构——他的先验分布更接近真实，能对微弱证据赋予恰当权重；实习生先验贫乏，弱信号被噪声淹没。关键：差异不在「眼睛」，在<b>长时记忆中知识表征的密度与组织</b>（专家的图式更精细，第8章）。这说明自上而下加工是<b>专家优势的核心</b>（同样的观察，「看到了」不同的东西）。<br>
+② 知觉的<b>情境依赖性/主动性</b>：知觉不仅是「识别气味」这一感觉任务，还包括<b>在语境中的推断</b>——同一感觉输入（相同气味分子）在不同情境先验下被赋予不同的解释（食物 vs 危险）。这说明知觉是「假设-检验」：情境设定假设空间，感觉证据更新假设。与贝叶斯框架一致（第12章）。<br>
+③ 经典范式：<b>语境启动+歧义刺激</b>——系列实验：先呈现语境句（「厨房里」vs「实验室里」）再呈现同一歧义词/气味/模糊图片，测量识别速度、分类偏好、甚至 early ERP 成分。若语境组在<b>感觉阈限下</b>或极短呈现时间的识别准确率不同（不只是事后报告不同）→ 语境影响了<b>知觉编码阶段</b>而非仅是判断阶段。更硬的证据：单词优势效应中，真词语境下字母识别的<b>反应时</b>在孤立字母基线之下降（不只是报告率），且 ERP 的早成分（如 N170）受词性调制——语境已触及知觉的早期阶段。</details></div>
+</section>
+
+<section id="c3s3">
+<h3>3.3　模式识别</h3>
+<div class="def"><span class="lb">定义</span><b>模板匹配理论</b>：识别=输入与存储的<b>模板</b>（完整副本）逐一对配，最像的胜出。<b>问题</b>：① 需要海量模板（同一字母各种字体/大小/角度都要一个模板——组合爆炸）；② 无法解释<b>新字体、新手写</b>的识别（没有对应模板也能认）；③ 预处理假设（先归一化到标准大小/位置）虽缓解但不彻底。<b>结论</b>：模板匹配至多是「最后一道工序」，不是识别的机制。</div>
+<div class="def"><span class="lb">定义</span><b>特征分析理论（Selfridge 的鬼域模型 Pandemonium）</b>：识别分四层「鬼」：<b>映像鬼</b>（持画面）→<b>特征鬼</b>（各自监听一个特征：横线、斜线、曲线……找到就喊）→<b>认知鬼</b>（各自代表一个字母，统计自己特征的支持度，喊得最响的胜出）→<b>决策鬼</b>（宣布结果）。<b>优点</b>：① 经济（几十个特征组合出所有字母）；② 能解释新字体（同一组特征）；③ 自然容纳层级组合（特征→字母→单词）；④ 有神经基础（第2章特征检测器）。<b>问题</b>：① 忽视<b>整体结构关系</b>（P 与 d 特征相同只是位置不同——必须再加「关系特征」）；② 解释力弱的「纯特征累加」预测（一些识别现象显示整体先于部分——「全局优先效应」：先看整体（树/房）再看局部（枝/窗），对整体的判断快于对局部的判断，且整体自动影响局部）。</div>
+<div class="def"><span class="lb">定义</span><b>原型理论与识别-由-成分（RBC）</b>：① <b>原型理论</b>：存储的不是模板而是<b>原型</b>（类别典型/平均表征），识别=比较原型相似度——能解释「从未见过的新面孔也认得出是脸」、能解释<b>典型性效应</b>（越接近原型的实例识别越快：知更鸟比企鹅更快被判定为「鸟」，第8章）。② <b>识别-由-成分（Biederman, RBC）</b>：物体由<b>几何离子</b>（geons：圆柱、锥、块等 24 种基本体）按关系（上/下/侧接）组合；识别=提取边缘→解析 geons→匹配物体表征。<b>证据</b>：删掉一半轮廓线（只要保留 geons 可解析的顶点）仍能识别；<b>视角不变</b>。适用局限：自然物（树、山）与「非偶然视点」的快速识别仍需补充。</div>
+<div class="ex"><span class="lb">例3</span>① 用「鬼域模型」解释 Stroop 效应为什么发生（读词 vs 辨色）。② 简笔画（几条线的一只猫）能被立刻认出，但模板匹配预测不能——用原型/特征理论解释。③ Biederman 的实验：把物体图片删掉 50% 的轮廓线，只要保留「顶点/角」处不变，识别几乎不受影响；若删掉的是顶点处的线，识别骤降。这支持 RBC 的哪一条核心主张？<details class="sol"><summary>解</summary>
+① 鬼域模型里<b>认知鬼是互相竞争的</b>：红墨水写的「蓝」，颜色特征鬼（红）与字母特征鬼（蓝字的特征组）分别给各自的认知鬼加支持——「蓝色」认知鬼得到两路支持（字母特征+语义颜色）喊得最响；「红色」辨色任务要求决策鬼选「红」，但被「蓝」的强信号<b>自动干扰</b>→ 决策变慢变错。Stroop 冲突=两套自动特征加工（读词、辨色都对）在同一资源上竞争。<br>
+② 模板匹配要求输入与存储副本高度重合，简笔画与真实猫的像素/轮廓差异巨大→预测「认不出」（需要海量简笔画模板）。原型理论：识别=与<b>类别原型</b>（由经验抽取的典型特征集合）比对——简笔画保留了猫的高诊断性特征（尖耳、胡须、轮廓），与原型相似度仍高→识别成功。<b>特征理论</b>：同样的逻辑——少量诊断特征即可触发类别判断，不需要全部像素。共同结论：表征是<b>抽象的、经济的</b>，不是照片式的。<br>
+③ 支持「<b>geons 是由边缘的顶点/交点解析出来的</b>」：非偶然顶点（T、L、箭头型交点）是确定 geon 身份与其关系的关键信息——保留顶点=可解析 geons=可识别；删除顶点=geons 无法确定=识别崩溃。证明识别走的是「边缘→顶点→geon→物体」的<b>结构描述</b>路线，而非整体模板比对。</details></div>
+</section>
+
+<section id="c3s4">
+<h3>3.4　知觉常性与失认症</h3>
+<div class="def"><span class="lb">定义</span><b>知觉常性（perceptual constancy）</b>：感觉输入剧变而知觉不变。① <b>大小常性</b>：远处的人「看着小」但我们知道他没缩小（知觉系统用距离线索自动缩放——缪勒-莱尔错觉正是其规则被 2D 图欺骗）；② <b>形状常性</b>：斜视的门在视网膜是梯形，仍看成矩形；③ <b>颜色常性</b>：白衬衫在黄光/蓝光下反射光谱完全不同，仍看成白（视觉系统用场景估光源并「减掉」）；④ <b>亮度常性</b>：阴影里的雪仍白于阳光下的煤（基于对比与光照估计）。<b>功能</b>：常性=把「世界的不变量」从「视角/照明的偶然量」中分离——没有常性，每个视角/光照都是新世界，物体无法被稳定识别。</div>
+<div class="def"><span class="lb">定义</span><b>视觉失认症（visual agnosia）</b>：感觉通路完好但识别失败——知觉「拆得开、合不上」。① <b>统觉失认</b>：不能把特征组建成整体（临摹出轮廓却认不出画的是什么）；② <b>联结失认</b>：能复制整图但无法把「正确特征」联结到正确物体（把眼镜框和烟斗组成一个怪物体）；③ <b>面孔失认（prosopagnosia）</b>：识别一般物体正常、唯独自认不出（FFA/梭状回损伤，先天型亦有）——支持「面孔是专门化模块」（第2章 N170）。<b>双重分离</b>：面孔失认 vs 一般物体失认可独立出现→面孔与物体识别是<b>不同子系统</b>。</div>
+<div class="ex"><span class="lb">例4</span>① 用颜色常性解释「蓝黑/白金」裙子之争（The Dress）为什么同一张图两人看到不同颜色。② 病人 D.F.（胡伯-韦尔纳 case：得了脑缺氧后）不能判断一条缝的朝向（说不出/比划不准），却能伸手把信件准确投入那条缝（的大小和朝向都对）。这是哪种双通路分离？③ 面孔失认症病人认不出妻子，但听到她声音即可辨认——这说明什么系统分工？<details class="sol"><summary>解</summary>
+① 颜色常性要求视觉系统先<b>估计光源</b>再「减掉」它。裙子照片的<b>光源信息模糊</b>（过曝+无明确环境线索）→ 不同人的先验（「这是室外蓝天下蓝黑裙」vs「室内暖光下白金裙」）导向不同的光源估计→「减掉」不同的光→同一像素得到完全不同的表面色知觉。证据：先前见过日光场景的人更倾向白金，夜猫子/人工光经验者更倾向蓝黑——先验驱动知觉推断（自上而下）的经典案例。<br>
+② <b>腹侧（「是什么」）通路受损而背侧（「怎么做」）通路保留</b>：判断/报告朝向需要<b>知觉表征</b>（腹侧，把视觉信息转为概念/陈述），受损→「说不出」；而<b>动作引导</b>（伸手投递）由背侧通路实时计算物体大小/朝向与运动参数（顶叶-运动前区），不需要意识表征，保留→「做得到」。D.F. 是「知觉 vs 视觉引导动作」双重分离的经典个案（Goodale & Milner）——证明「看到」与「用来做」是两条并行流。<br>
+③ 分工：<b>面孔识别模块</b>（梭状回 FFA，视觉专用的「自传式」识别）受损，而<b>非视觉的身份识别通路</b>（声音识别、名字语义、人格记忆——颞上回/前颞叶与语义网络）完好。含义：① 「认识一个人」不是单一代码，而是多模态身份表征的集合；② 面孔是专门化加工（不是「视觉好」的通用品）；③ 病人的知识/情感联结（内隐）可能仍存在（皮肤电反应仍在——「认不出的妻子」仍有反应），提示存在意识外的熟悉感通路。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 格式塔六原则（邻近/相似/连续/闭合/共同命运/良好图形）=知觉组织的默认规则；图形-背景分割可逆→知觉是主动选择；② 自下而上（数据驱动）+自上而下（知识驱动）恒并存：单词优势效应、「16/B/13」、语音恢复；知觉=贝叶斯式最佳猜测（先验×证据）；③ 模式识别：模板匹配（组合爆炸，出局）→特征分析/鬼域（经济、有神经基础、缺关系结构）→原型（典型性效应）→RBC 几何离子（顶点关键、视角不变）；全局优先效应提示整体与部分并行；④ 知觉常性（大小/形状/颜色/亮度）=分离不变量与偶然量，The Dress=光源先验分歧；⑤ 失认症=感觉完好但识别崩溃：统觉/联结/面孔失认；D.F. 证明「知觉（腹侧）」与「视觉引导动作（背侧）」双通路分离。</div>
+</section>
+
+<h2 class="chapter" id="ch4">第四章　注意<small>守门员：选择、瓶颈、资源与走神</small></h2>
+<p>世界每秒向感官倾泻上千万比特的信息，意识只能握住其中极小一部分。注意（attention）就是那个<b>守门员</b>：决定什么进入深度加工、什么被扔掉。鸡尾酒会上你在嘈杂中听清同伴，却会被隔壁桌叫你的名字瞬间「拽」走——注意既像一道<b>瓶颈</b>，又像一汪<b>可以分配的水</b>，还常常<b>自己走掉</b>。本章四块：选择性注意与瓶颈理论（4.1）、资源与任务切换（4.2）、注意捕获与走神（4.3）、训练与应用（4.4）。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章自上而下加工（期待引导注意）；第2章顶叶（空间注意的硬件）。<b>支撑后续</b>：容量有限是第5章工作记忆模型的核心参数；注意与编码质量的关系是第6章「深度加工」与第7章「遗忘=未编码」的前置；双任务与驾驶是「认知负荷」应用的经典场景。</div>
+<div class="tip"><span class="lb">大白话</span><b>注意=意识的总闸门</b>。三个升级：① 「没注意=没看到」不只是比喻——非注意盲实验里，一只大猩猩从传球视频中间走过，约半数人<b>完全没看见</b>（Simons & Chabris）——注意不到的东西，感觉上「根本不存在」；② 注意不等于「闭眼挡住」：未注意的信息<b>没有被完全过滤</b>（自己的名字、你的母语仍能穿透）——所以过滤更像「调小音量」（衰减）而不是「拔线」（全滤）；③ 「一心二用」的真相不是「不能」，而是<b>代价</b>——两个任务抢同一批资源/反应出口时，谁都变慢变差，除非其中一个已完全自动化。</div>
+
+<section id="c4s1">
+<h3>4.1　选择性注意与瓶颈理论</h3>
+<div class="def"><span class="lb">定义</span><b>双耳分听范式（Broadbent, Cherry）</b>：两耳各播不同信息流，要求被试<b>复述一只耳（追随耳）</b>。结果：追随耳内容能复述，<b>非追随耳</b>只能报告出物理特征（男声/女声、音调变化），语义内容几乎丢失——但「自己的名字」「母语关键信息」仍常穿透。<b>结论</b>：选择发生在某一处，但屏障上「有洞」。</div>
+<div class="def"><span class="lb">定义</span><b>三个瓶颈理论</b>：① <b>早期选择（Broadbent, 1958）</b>：过滤发生在<b>感觉特征分析之前</b>——按物理特征（哪只耳）一次性选通，未选信息完全阻塞。能解释「非追随耳只剩物理特征」，解释不了「名字穿透」；② <b>衰减理论（Treisman, 1964）</b>：未注意信息不被阻断，而是<b>衰减</b>（音量调小），但不同信息的<b>激活阈限不同</b>（自己的名字阈限极低）——衰减后仍能激活，解释了穿透现象；③ <b>晚期选择（Deutsch & Deutsch）</b>：所有信息都被<b>完整分析到语义</b>，选择发生在<b>反应选择阶段</b>——只对被选中的信息做反应。证据倾向：取决于负荷——简单任务/高熟练度下晚期也能发生，高负荷时选择提前（负荷理论，Lavie：知觉负荷高→干扰物被过滤得早；负荷低→干扰物「漏进来」）。</div>
+<div class="ex"><span class="lb">例1</span>① 你在图书馆复习，邻座用极小声音聊天。突然有人提到你的名字，你立刻竖起耳朵。用<b>衰减理论</b>完整解释（含阈限概念），并说明为什么早期选择理论解释不了。② Lavie 的负荷理论如何同时「挽救」早期与晚期选择？设计一个日常例子。③ Stroop 效应里的读词是早期还是晚期自动加工？<details class="sol"><summary>解</summary>
+① 衰减理论：邻座聊天进入了你的双耳，但<b>非注意流被衰减</b>（信号变弱）——日常内容激活不了相应词典表征（阈限正常，衰减后的信号低于阈限）→ 意识不到内容；但「你的名字」在长时记忆中<b>阈限极低</b>（自我相关的永久高敏感词），即使衰减后的微弱信号也足以<b>跨过阈限</b>→ 语义激活→ 你「听见」了。早期选择理论预测未选流在特征分析<b>之前</b>就被物理特征过滤掉，语义内容根本没被分析——那么衰减的低音聊天不可能触发「名字」的语义识别，无法解释穿透。所以选择至少发生在<b>语义分析之后或并行</b>处，或衰减而非阻断。<br>
+② 负荷理论：选择<b>位置不是固定的</b>，由<b>当前主任务的知觉负荷</b>决定——负荷高（主任务占满知觉容量）→ 干扰物在<b>早期</b>就被过滤（没余力管它）；负荷低 → 容量有剩余，自动「漏」到干扰物上（相当于晚期）。日常例子：高手司机在简单空旷公路上（低负荷）会被路边广告牌吸引（晚漏），而在暴雨夜路（高负荷）上广告牌「形同虚设」（早滤）——同一个大脑，选择时机随负荷移动。这解释了为什么 Broadbent 与 Deutsch 各有实验支持：他们各测了不同负荷条件。<br>
+③ 读词是<b>自动加工</b>（熟练读者无法抑制——即使任务只要辨色，词义照样被激活并干扰反应）。从瓶颈角度看，它发生在对刺激的<b>充分语义分析</b>之后、与目标任务竞争<b>反应选择</b>——所以冲突表现为晚期（反应输出阶段）的竞争；但词义激活本身接近自动早期完成。更准确说法：读词=自动的、不占控制资源、无法按指令关闭的加工，与需控制的辨色在输出端冲突。</details></div>
+</section>
+
+<section id="c4s2">
+<h3>4.2　注意资源与任务切换</h3>
+<div class="def"><span class="lb">定义</span><b>资源理论（Kahneman, 1973）</b>：注意不是单通道过滤器，而是<b>容量有限的资源池</b>，可灵活分配给任务；任务难度↑→占用资源↑。预测：① 若两任务所需总量 < 容量 → 可「同时」做（双任务不损）；② 超出 → 性能随总量按比例劣化（比瓶颈理论更灵活——能解释「一边走路一边聊天没问题，一边算微积分一边写诗不行」）。<b>多资源模型</b>（Wickens）修正：资源不止一个池——视觉/听觉、空间/言语各有通道，<b>跨通道任务</b>冲突小（开车[视觉空间]+听播客[听觉言语]尚可，开车+打电话聊语义=冲突大——「免提也不安全」的认知学根据）。</div>
+<div class="def"><span class="lb">定义</span><b>自动加工 vs 控制加工（Schneider & Shiffrin）</b>：<b>自动</b>——快速、并行、不需注意、难改造（Stroop 的读词）；由大量练习塑造（描红到熟字的转变）。<b>控制</b>——慢、串行、占注意、灵活（学车初期每个动作都要想）。<b>练习的效应</b>：重复一致的映射练习可把控制任务<b>「降级」为自动</b>（打字、开车、母语阅读）——这是双任务能「并行」的唯一途径。交互验证：练习使 RT 遵循<b>幂律</b>（练习定律：RT = a·P^−b）。</div>
+<div class="def"><span class="lb">定义</span><b>任务切换代价（task-switching cost）</b>：交替做两个任务（AABBAABB）比分块连续做（AAA BBB）<b>更慢更易错</b>——差值即切换代价（几十至几百毫秒）。机制：① <b>任务定势重构</b>（需解除上一套规则、装载新规则，前额叶执行）；② 残留定势的<b>干扰</b>。含义：多任务的真实成本主要不是「同时做」，而是<b>反复切换的隐性税</b>——微信提醒一次=一次切换税；「工作被打断后平均需十几分钟才能回到深度状态」即其宏观版本。</div>
+<div class="ex"><span class="lb">例2</span>① 「免提打电话不占用眼睛，所以开车安全」——用多资源模型批驳。② 学生 A 写论文 25 分钟切换 8 次手机；学生 B 同样 25 分钟不分心。除「少写的内容」，A 还损失了什么（用切换代价说明）？③ 给「练琴→视奏自动化」过程标注：哪个阶段是控制加工、什么信号表明已转向自动加工？<details class="sol"><summary>解</summary>
+① 多资源模型：关键不在「眼睛」而在<b>认知资源与反应通道</b>。通话内容（尤其涉及空间描述、决策、情绪）占用<b>中央/言语资源</b>与执行控制——与驾驶的<b>路线规划、危险监控、反应决策</b>竞争同一池（跨通道只省了知觉输入，省不了中央加工）。实证：免提通话的驾驶者对前车刹车的<b>反应时显著变长</b>、漏视盲区增加——与醉驾相似程度有实验对比。「眼睛在路上」≠「注意在路上」。<br>
+② ① <b>切换税</b>：8 次切换×每次几百毫秒至数秒的重构时间+残留干扰；② <b>深度被打断</b>：每次切换后需要时间重建工作记忆中的任务状态（恢复到上次思路的成本远高于切换瞬间）；③ <b>错误率上升</b>：切换后立即产出的内容错误率更高；④ <b>注意残留</b>：看到通知后，注意并未完全回来（持续性减慢）。所以真实损失=8 次税+8 次恢复期+劣化产出，远大于「8 次几分钟」。<br>
+③ 初学：读谱→找键→指法全靠<b>控制加工</b>（串行、想一步动一步、不能同时数拍子）。自动化信号：① 能<b>双任务</b>（边弹边聊天/看谱速度远超手指速度）；② <b>RT 幂律下降</b>到平台期；③ 干扰模式改变——对「突然变调」的抵抗增强但<b>改谱子困难</b>（自动加工难改造的特征）；④ 主观上「手指自己知道」（无需逐音想指法）。</details></div>
+</section>
+
+<section id="c4s3">
+<h3>4.3　注意捕获与走神</h3>
+<div class="def"><span class="lb">定义</span><b>注意捕获的两种方式</b>：① <b>自下而上捕获（刺激驱动）</b>——突显刺激（亮、动、响、突异）自动抓住注意：突现物（突然出现/运动）捕获力强于静态醒目物；② <b>自上而下定向（目标驱动）</b>——当前目标决定找什么（找钥匙时红色突出）。关键发现：捕获不完全由刺激决定——<b>「突显但与任务无关」的刺激可被学会忽略</b>（注意定向集 attentional set：只捕获与当前目标相关的属性）；但情绪显著物（恐惧脸、自己的名字）几乎总能穿透——注意系统对<b>威胁/自我相关</b>有「硬连线」的优先级（进化的遗产）。</div>
+<div class="def"><span class="lb">定义</span><b>非注意盲与变化盲</b>：① <b>非注意盲（inattentional blindness）</b>——注意被占用时，视野中央的<b>完全意外物</b>也看不见（大猩猩实验：注意数传球→一半人没看见走过去的大猩猩；「看不见的大猩猩」成为「注意=知觉的必要条件」的教科书证据）；② <b>变化盲（change blindness)</b>——场景的巨大变化（换人、颜色反转）若恰逢眨眼/闪屏/视线转移就被忽略——说明我们对「连续完整视觉世界」的印象是<b>错觉</b>：每一瞥只编码极少信息，「连续感」由系统 1 的假设缝合。含义：目击证词、监控审阅、UI 设计的转折提示都要考虑这两个盲区。</div>
+<div class="def"><span class="lb">定义</span><b>走神（mind wandering）与默认网络</b>：注意从外部任务转入内部 thoughts（约 30–50% 清醒时间）。神经基础：<b>默认模式网络（DMN，内侧前额叶+后扣带+顶颞区）</b>在「无任务」时活跃，与执行网络（前额叶-顶叶，负责外部注意）呈<b>跷跷板</b>关系——DMN 活跃↑→外部任务表现↓。走神的双刃：① 成本——阅读/听讲的「假读」（眼睛在动、理解没了）、驾驶风险；② 收益——与<b>创造性孵化</b>（incubation，第11章）、未来规划、自我反思相关（「有效走神」取决于任务阶段：机械任务中走神可，精细任务中致命）。</div>
+<div class="ex"><span class="lb">例3</span>① 「追大猩猩的人为什么看不见大猩猩」——用「注意=知觉的必要条件 + 容量有限」给出完整链条。② 手机弹出通知（亮+动+响）总能抓住你，但同屏的静态广告不能——用两种捕获机制说明。③ 走神时「眼睛看着书、脑子在想晚饭」——用 DMN/执行网络跷跷板解释「假读」为什么发生、如何避免。<details class="sol"><summary>解</summary>
+① 链条：① 知觉容量有限→不可能深加工视野全部；② 数传球任务把注意定向到「队友之间抛球的手」（自上而下集）；③ 未被注意的信息只获<b>浅层感觉表征</b>——足以让你「知道有东西动」，但不足以建立可进入意识的客体表征；④ 大猩猩与任务无关（不是目标、不威胁）→ 自上而下不选它、自下而上（黑猩猩在黑背景中+被预期为「干扰」）未突破阈限 → <b>从未形成意识知觉</b>→事后问「有没有看到大猩猩」，编码里没有→报告「没有」。这不是遗忘（从未编码），是<b>知觉的发生以注意为前提</b>。<br>
+② 通知：① 物理上集合<b>突现（突然弹出=运动）+对比（亮）+多模态（声音）</b>——自下而上捕获的强组合，直接打破当前注意集；② 系统还给它「社会/奖赏显著性」（可能涉及人际/新奇=中等自我相关）→ 阈限低。静态广告：醒目但<b>无突现、无变化</b>，且经验中与目标无关→被「注意定向集」学会过滤（banner 盲，banner blindness）。核心：捕获力=物理突显×与目标/威胁的相关度，前者可被习惯化，后者难。<br>
+③ 机制：阅读需要执行网络维持「解码→语义整合→情境模型更新」的串行流；走神=注意资源被 DMN 的内部叙事抽走——执行网络供给不足 → 语义整合断档 → 眼动照常（低层自动加工仍在扫字）但<b>情境模型没更新</b>→「读了三页不记得说什么」。避免：① 检测（主动问自己「上一段讲了什么」=元认知监测，第12章）；② 外部化（做笔记/复述强制执行网络在线）；③ 阶段化——把走神允许在「机械抄写」等低负荷段， Reading/解题等高负荷段用环境（手机隔离）+ 番茄节律保护执行网络。走神不是敌人，<b>走错时机才是</b>。</details></div>
+</section>
+
+<section id="c4s4">
+<h3>4.4　注意训练与应用</h3>
+<div class="def"><span class="lb">定义</span><b>注意的可训练性（争议）</b>：① <b>工作记忆/注意训练</b>（Cogmed、n-back 等）——短期看，被训练任务表现提升确定；<b>远迁移</b>（提升到智力/学业）证据弱、效应量小且不稳定（2016 年后大样本 meta-analysis 共识：宣称「训练大脑变聪明」的强主张不被支持）；② 可靠的「训练」是<b>改变环境</b>而非「练肌肉」：降噪、批量处理消息、单一任务时段、减少突现刺激——省下的切换税远大于任何 App；③ <b>正念训练</b>是个有中等证据的例外：对注意稳定性（持续注意、走神检测）与情绪调节有可测效应（8 周课程量级，效应中小）。</div>
+<div class="def"><span class="lb">定义</span><b>应用场景</b>：① <b>驾驶</b>——任何认知分心（包括免提通话）都增加事故风险；自动驾驶的意义=把整个「监控任务」移出人的注意预算，而非只解放眼睛；② <b>教育</b>——学生注意力约 10–15 分钟一个自然波谷→教学应分段、在波谷插切换/互动；多媒体学习原则（Mayer）：同步呈现「图+解说」优于「图+屏幕长文」（图文争抢视觉通道；音画分开=多资源）；③ <b>UI/安全设计</b>——关键警示用突现+多模态（要捕获），装饰用静态（避免乱捕获）。</div>
+<div class="ex"><span class="lb">例4</span>① 老师问：「为什么我每 12 分钟换个例子/提问一次，学生听课效率反而比连讲 45 分钟高？」——用注意的自然节律与负荷回答。② 一款「记忆训练 App」广告称「每天 10 分钟，一个月 IQ 提升 10 分」。用训练迁移研究的三条证据拆解。③ 设计「防走神」的自习环境（给出 4 条，各注明利用/规避了本章哪个效应）。<details class="sol"><summary>解</summary>
+① ① <b>持续注意的自然衰减</b>：单一刺激流会让警觉度随时间下滑（唤醒衰减），10–15 分钟是常见波谷——切换/提问相当于「重置+自下而上捕获」（新例子=突现刺激，提问=自我相关）；② <b>负荷管理</b>：换例=轻微降低知觉负荷、恢复余量；提问=强制执行网络在线（提取练习顺带强化记忆，第6章「测试效应」）；③ 切换的代价在课堂里是<b>主动设计的收益</b>（不同于自习时的被动切换税——区别在于切换发生在自然波谷而非任务中段）。<br>
+② ① <b>近迁移真、远迁移弱</b>：训练任务本身变好确定；迁移到 n-back/未训练的工作记忆任务证据混杂；迁移到 IQ/学业的大样本研究（如训练后作于流体智力的 O(Span) 提升）效应量极小或为零；② <b>安慰剂与练习效应</b>：对照组若用「普通游戏」常同样提升——提升来自「被关注+做认知任务的练习效应」而非专有训练；③ <b>动机与依从</b>：付费用户期待效应强（期待驱动的自我报告改善）。替代方案：睡眠、运动、减少真实干扰的性价比远高于 App。<br>
+③ ① 手机放到另一个房间（<b>规避自下而上捕获</b>——通知的突现+声音组合是强捕获源）；② 桌面只留当前科目材料（<b>降低竞争/减少切换税</b>——多任务线索本身诱发定势切换）；③ 使用降噪耳机/白噪音（<b>削减听觉通道负荷</b>——语音是「硬连线」难过滤的信息流）；④ 用「任务卡+计时器」设定单一目标时段（<b>维持自上而下注意集</b>——明确目标使无关刺激不被捕获；完成时点=给执行网络明确的「下班」信号，减少监控消耗）。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 双耳分听→三瓶颈：早期全滤（Broadbent）/衰减（Treisman，阈限差异解释名字穿透）/晚期（语义后选择）；负荷理论统一：知觉负荷高→早滤，低→漏入；② 资源理论：注意=可分配的有限资源池；多资源模型→「免提也危险」；自动 vs 控制加工；练习幂律；<b>任务切换税</b>；③ 捕获=物理突显×目标相关度；非注意盲（大猩猩）与变化盲证明「连续视觉世界是错觉」；走神=DMN/执行网络跷跷板；④ 注意训练的远迁移证据弱；可靠策略是改环境（降噪/单任务/批量消息）与正念（中小效应）；应用：教学分段、多媒体学习原则、警示设计。</div>
+</section>
+
+<h2 class="chapter" id="ch5">第五章　感觉记忆与工作记忆<small>意识的桌面：Sperling 的余像、7±2 与巴德利的多成分模型</small></h2>
+<p>别人报一串电话号码，你靠嘴里反复念叨撑到拨号——那块「念叨的记事板」就是短时/工作记忆。本章从记忆流水线的第一站讲起：感觉记忆的巨大与瞬逝（Sperling 部分报告法）、短时记忆的 7±2 与复述、巴德利四成分工作记忆模型，最后看工作记忆容量与智力的关系及真实应用。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第4章（注意是信息进入工作记忆的闸门）；第2章（前额叶=工作记忆的硬件）。<b>支撑后续</b>：工作记忆是第6章编码的「入口」、第10章句子理解的「加工台」、第11章手段-目的分析的「画板」、第12章系统2的「引擎」——它是全书最高频的加工枢纽。</div>
+<div class="tip"><span class="lb">大白话</span><b>工作记忆=意识的桌面</b>：又小（只能摆几样东西）、又快（不整理就清空）、又万能（读句子、做心算、下棋全靠它）。三个升级：① 桌子后面还有个<b>巨型快门</b>——感觉记忆一秒内拍下全部画面（Sperling 证明「其实你看到了全部，只是记不住」）；② 桌子有<b>分区的抽屉</b>——语音板管声音、视空间画板管图像、情景缓冲器管整合，所以「边听播客边看地图」比「边听播客边听讲课」容易——不同抽屉不打架；③ 「记忆7±2」的正解是<b>组块</b>：能装几个「组块」而不是几个「字符」——把 1-9-4-9 打包成「1949」，容量瞬间翻倍——这是所有记忆术的地基。</div>
+
+<section id="c5s1">
+<h3>5.1　感觉记忆</h3>
+<div class="def"><span class="lb">定义</span><b>感觉记忆（sensory memory）</b>：各感觉通道对刺激的<b>高保真、极短暂</b>登记。<b>图像记忆（iconic）</b>：视觉，容量大（接近全部视野）、保留 ~250ms–1s；<b>声像记忆（echoic）</b>：听觉，保留 2–4s（「什么？哦没事」——问完对方已自动回放）。功能：给注意与识别系统<b>争取加工时间</b>，保证世界在眼中「连续稳定」（否则视欣赏电影成连续闪烁）。</div>
+<div class="def"><span class="lb">定义</span><b>Sperling 部分报告法（1960）——教科书级实验设计</b>：闪现 3×3 字母矩阵 50ms。<b>全部报告</b>（报出所有字母）→ 只能报 4–5 个 → 是否「其实只看到了 4–5 个」？<b>部分报告</b>：闪现后立刻播放高/中/低音，提示报告对应<b>那一行</b>——结果无论提示哪行，<b>该行准确率 ~75%</b>→外推总量 ≈ 9 个（几乎全部）！<b>变化报告延迟</b>：提示延迟超过 ~0.5–1 秒后，部分报告成绩滑落到全部报告水平——<b>余像衰减了</b>。<b>推论</b>：感觉记忆容量大但<b>消退极快</b>；「只记得 4–5 个」是<b>注意/转写速度</b>的限制，不是知觉容量的限制。此实验是「用 clever 设计推断不可见加工」的范本（呼应1.1）。</div>
+<div class="ex"><span class="lb">例1</span>① 为什么声像记忆（2–4s）比图像记忆（<1s）长？用「声音的时间性」解释。② Sperling 里若提示音延迟 2 秒才响，部分报告成绩会怎样？为什么这说明「消退」而不是「遗忘」？<details class="sol"><summary>解</summary>
+① 声音是<b>时间性信号</b>——没有「一帧」，语义必须在 ~几百毫秒的时窗上积分（音素、音高、旋律都在时间上展开），所以听觉系统演化出更长的缓冲；视觉是空间性信号，一「看」即得，无需长窗。<b>功能呼应</b>：声像记忆让你在「被分心一秒」后仍能回放刚听到的话（课堂上常发生）。<br>
+② 成绩滑落到 4–5 个（=全部报告水平）。因为余像在 ~1 秒内已消失，<b>提示到达时被提示行已不在感觉记忆里</b>，能报的只剩「已被注意转写进短时记忆」的那几个——部分报告的优势来自「在消退前按需读取」，消退后优势归零。用「消退」而非「遗忘」：是感觉记忆的<b>自动痕迹衰减</b>（毫秒-秒级、不依赖加工活动），而非长时记忆的检索失败——时间尺度与机制完全不同。</details></div>
+</section>
+
+<section id="c5s2">
+<h3>5.2　短时记忆与复述</h3>
+<div class="def"><span class="lb">定义</span><b>短时记忆（STM）</b>：容量极小（<b>7±2 个组块</b>，Miller 1956；现代估值为 <b>4±1 个</b>——Cowan，纯容量估计排除了复述）,保持时间 15–30 秒（不复述）。<b>组块（chunk）</b>：把离散元素按已有知识<b>打包</b>成单个有意义单元——「1-9-4-9」=4 字符或 1 组块；「FBICIA」=6 字母或 3 组块（FBI CIA）。<b>Ericsson 的天才数字跨度</b>：长跑运动员 SF 用跑步成绩打包数字，练到<b>跨度 82</b>——但阅读理解等其他任务毫无提升：组块能力<b>高度领域特定</b>，靠的是长时记忆知识，不是「内存升级」（第6章伏笔）。</div>
+<div class="def"><span class="lb">定义</span><b>复述的两种与系列位置效应</b>：① <b>维持性复述</b>（机械循环念）——只保鲜，不进长时；② <b>精细性复述</b>（联系意义/已有知识）——入长时（第6章深度加工的前奏）。<b>系列位置效应</b>：自由回忆中开头好（<b>首因</b>——已被转入长时）+ 结尾好（<b>近因</b>——还留在短时）中间差；<b>近因部分被尾随干扰任务（30 秒心算）消除，首因不受影响</b>——经典的双重分离，证明「序列末尾用 STM、开头用 LTM」两套系统并存（自由回忆曲线是「STM 存在」的行为学铁证）。</div>
+<div class="ex"><span class="lb">例2</span>① 记「149162536496481」——为什么聪明人一眼就看出它是 1,4,9,16,25,36,49,64,81 的连写？用组块说明容量为何「看起来」暴涨。② 设计证据证明「近因=短时记忆、首因=长时记忆」（用到干扰任务）。③ 为什么电话号码读成「138-XXXX-XXXX」比连续 11 位好记？<details class="sol"><summary>解</summary>
+① 数学敏感者把 16 位数字识别为「平方数序列」——已有长时记忆知识把它们<b>打包成 9 个高度关联的组块（甚至 1 个规则组块）</b>。工作记忆装的是「组块」，不是「字符」——打包后 16 字符只占 1–9 个槽位。SF 例子同源：他的「82」是长时记忆里跑步成绩结构借来的组块。结论：STM 容量恒定（组块数），<b>表现提升=长时记忆知识驱动的组块升级</b>——「聪明记性好」常是「知识多」。</details></div>
+</section>
+
+<section id="c5s3">
+<h3>5.3　工作记忆的多成分模型</h3>
+<div class="def"><span class="lb">定义</span><b>巴德利工作记忆模型（Baddeley & Hitch, 1974；2000 增补）——四个成分</b>：① <b>中央执行（central executive）</b>：无存储的<b>控制中枢</b>——分配注意、切换策略、抑制无关（前额叶；对应「系统2」）；② <b>语音回路（phonological loop）</b>：语音存储器（~2s 内衰声）+ 发音复述装置（心里默念刷新）——解释<b>词长效应</b>（长词列表记忆差：复述一遍耗时长、衰退多）、<b>无关语音效应</b>（背景说话声干扰，白噪音干扰小）、<b>语音相似性错误</b>（把 B 记成 D——存储编码是<b>语音的</b>）；③ <b>视空间画板（visuospatial sketchpad)</b>：视觉（形状颜色）+空间（位置）子部的心理画板——心理旋转、心象操作（第9章）；④ <b>情景缓冲器（episodic buffer, 2000）</b>：把语音、空间、长时记忆信息<b>整合成统一情景</b>的有限容量缓存（与海马协作）——解释「为什么能记住一句完整的话」（超过语音回路容量的组块）。</div>
+<div class="def"><span class="lb">定义</span><b>双任务证据与个体差异</b>：同时做「判断句子真伪+记数」对语音记忆影响小、对推理影响大→推理与语音回路是<b>不同资源</b>——支持多成分而非单一 STM。个体差异：<b>工作记忆广度任务</b>（运算广度：边做心算边记词）预测阅读理解、推理测验成绩的相关 <b>r≈0.5–0.6</b>——比简单跨度任务强得多（因为复杂广度同时测<b>容量+执行控制+抗干扰</b>）。</div>
+<div class="ex"><span class="lb">例3</span>① 边背单词边转魔方 vs 边背单词边背语法规则——哪个干扰大？用多成分模型说明。② 词长效应：「memory, university, refrigerator」列表 vs「sum, net, bus」列表，哪个更难记？为什么？给一个「时间恒定」的检验设计。③ 情景缓冲器解决旧模型的什么问题？<details class="sol"><summary>解</summary>
+① <b>背单词+背语法</b>干扰大：两者都占用<b>语音回路+中央执行</b>（同通道、同控制需求）→ 竞争同一槽位。<b>背单词+转魔方</b>干扰小：魔方主要是<b>视空间画板</b>任务，语音回路空闲、执行需求低 → 分区后可并行。核心预测：干扰量∝两任务的<b>成分重叠度</b>，而非表面难度。<br>
+② 长词列表更难（词长效应）。机制：复述装置以<b>固定速度</b>发音，长词一遍耗时久 → 列表读完时，最先读的词已衰减更多 → 可恢复的少。检验：控制<b>发音时间</b>而非音节数——用「读得一样快」的短假词 vs 长假词，或让被试<b>同步发音占用</b>（articulatory suppression）取消复述优势——若词长效应消失（无复述差异）→ 证明效应源自<b>复述速度</b>，不是长词「本身难」。<br>
+③ 旧模型（三成分）解释不了：① 为什么记住「The horse jumped over the fence」一句（>2s 语音回路容量）仍可能；② 语音与视空间信息如何<b>捆绑</b>（谁记得「红色三角形在圆的左边」）；③ 与长时记忆的接口。情景缓冲器=跨成分整合的<b>有限容量工作台</b>，与海马协作完成「打包情景」，把多源信息组成单一表征供意识与长时编码使用。</details></div>
+</section>
+
+<section id="c5s4">
+<h3>5.4　工作记忆与智力、应用</h3>
+<div class="def"><span class="lb">定义</span><b>工作记忆与流体智力</b>：工作记忆广度与<b>流体智力</b>（Gf：推理、解新题）相关 r≈0.6–0.8（认知心理学里最强的相关之一）。解释：复杂推理=在工作记忆中<b>同时维持多元素并操作它们</b>——容量与抗干扰决定推理上限（第9章智力章会回到这点）。<b>但注意</b>：训练工作记忆对智力的远迁移证据弱（第4章 4.4）——相关≠可训练提升。</div>
+<div class="def"><span class="lb">定义</span><b>日常应用三条</b>：① <b>教学</b>——新知识必须<b>组块化</b>呈现（先给整体图式再填细节）、一次不超过 3–4 个新元素、给复述时间（先提原则：减少不必要的加工负荷）；② <b>阅读</b>——长难句难不在词多而在<b>中间成分挂起</b>（「被..的..」嵌套让语音回路堆积未解析成分）；写作要控制从句嵌套深度；③ <b>人机交互</b>——验证码、一次性密码「边看边输」的失败=工作记忆过载；错误提示应集中一处而非分散多步。</div>
+<div class="ex"><span class="lb">例4</span>① 「工作记忆好=聪明」这句话哪里对哪里错？② 数学题「57×3」为什么有人不能心算？（工作记忆负荷分解）③ 一份考卷把题目说明写得很长很绕，导致学生「题还没读懂就忘了要求」——用工作记忆原理给命题人三条修改建议。<details class="sol"><summary>解</summary>
+① 对的部分：工作记忆广度与流体智力相关高（r≈0.6–0.8），容量+抗干扰是推理的瓶颈资源；错的推论：①相关≠因果可训练（训练远迁移证据弱）；② 智力还有知识晶体（Gc，靠长时记忆/经验）与动机维度——工作记忆只是引擎之一；③ 组块化可让「低容量」者借长时记忆知识完成「高容量」表现（SF 的 82）——<b>表现=容量×知识的组织质量</b>。<br>
+② 分解：需同时维持① 被乘数与乘数（57、3）；② 部分积（150、21）；③ 进位（2）；④ 递进组合规则——共 4+ 个组块且需<b>边算边更新</b>，超出 4±1 容量+执行控制带宽 → 中途丢项/进位错。熟练者的解法=借长时记忆规则压缩（57×3=「60×3-9」——借 arithmetic 组块减负荷）。<br>
+③ ① <b>把要求前置+结构化</b>（要点列表而非长段——减少「挂起」的未解析成分）；② <b>一次一个新概念</b>（旧知识复述后再上新负荷——尊重 4±1）；③ <b>语言去嵌套</b>：长句拆短句、代词就近指代（降低语音回路的存储+解析负担）；另可加：关键数字用加粗（外存给视觉，双通道分担负荷）。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 感觉记忆：图像 ~250ms–1s、声像 2–4s；Sperling 部分报告证明「容量大、消退快、受注意转写限制」；② STM：7±2（Miller）→现代 4±1（Cowan）；组块=性能的杠杆（SF 跨度 82，领域特定）；维持 vs 精细复述；系列位置效应+干扰任务=STM/LTM 双系统证据；③ 巴德利四成分：中央执行（控制）、语音回路（词长/相似/无关语音效应）、视空间画板、情景缓冲器（整合）；双任务+复杂广度预测智力 r≈0.5–0.8；④ 应用：教学组块化、长句解析负荷、界面减少挂起；「工作记忆训练提升 IQ」证据不足。</div>
+</section>
+
+<h2 class="chapter" id="ch6">第六章　长时记忆：结构与编码<small>图书馆的建筑与入库规则：类型、深度加工与有效学习</small></h2>
+<p>第5章的工作记忆是一张小桌子，本章走进它后面的<b>巨型图书馆</b>——长时记忆（LTM）。这座图书馆没有统一的「书架」，而是分馆、分层、甚至有些书架上锁（你需要钥匙=提取线索才能取书）。核心问题三个：图书馆怎么<b>分区</b>（6.1）、新书怎么<b>入库</b>才取得出（6.2）、书架怎么<b>组织</b>（6.3），以及由此导出的实用学习原理（6.4）。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第5章（工作记忆=入库前的必经台；系列位置效应已预告 LTM 存在）；第2章（海马=新记忆形成的关键；基底神经节=程序性系统）。<b>支撑后续</b>：语义网络与扩散激活（6.3）是第8章知识表征的直接母体；提取线索理论（6.2 与第7章7.1 同源）支撑第7章遗忘与虚假记忆；6.4 的测试效应与间隔效应是全书最「能赚钱」的实用内容。</div>
+<div class="tip"><span class="lb">大白话</span><b>长时记忆=一个多分馆、按需取书的图书馆</b>。三个升级：① 「长时记忆」不是一堵墙，是<b>好几个分馆</b>——「今天早餐吃了什么」（情节）、「三角形内角和 180°」（语义）、「怎么骑自行车」（程序），各自独立、有的书架（程序性）连「目录」都不要；② 能不能取到书，关键在<b>入库时留了多少「检索把手」</b>——死记硬背的孤儿书架、理解的四通八达书架（编码特异性的日常版）；③ 最反直觉的实用发现：<b>「再取一次书」比「再多读十遍」更能把书写牢</b>——测试效应；以及「分三天各读一遍」完胜「一天读三遍」——间隔效应。</div>
+
+<section id="c6s1">
+<h3>6.1　长时记忆的类型</h3>
+<div class="def"><span class="lb">定义</span><b>主要分类（Squire 层级 + Tulving 情节/语义二分）</b>：① <b>陈述性记忆</b>（可言传，海马依赖）：<b>情节记忆</b>（episodic——带时空标记的个人经历：「我昨天去了西湖」）与<b>语义记忆</b>（semantic——去情境化的知识与概念：「杭州在浙江」）；② <b>非陈述性记忆</b>（不依赖海马，难以言传）：<b>程序性记忆</b>（技能：骑车、打字——基底神经节）、<b>启动效应</b>（priming——先看过「医生」，后面「护士」识别变快，即使不记得看过）、<b>经典条件作用</b>、<b>习惯化/敏感化</b>。</div>
+<div class="def"><span class="lb">定义</span><b>情节 vs 语义的关系（Tulving）</b>：情节记忆像语义记忆的<b>「时间轴索引」</b>——儿童与某些病人先有语义后发展/保留情节；情节记忆编码时「贴」上时间地点标签，提取时可重建「当时情境」。语义记忆则从多次情节中<b>抽取共性</b>沉淀而成（多次「坐地铁刷卡」的经验→抽象出「地铁要刷卡」的语义知识）。<b>证据</b>：情节记忆随年龄/损伤先衰退，语义记忆保持较久（老年人与 KF/HM 类病例的分离模式）。</div>
+<div class="ex"><span class="lb">例1</span>① HM 的证据如何证明「陈述性（新记忆形成）」与「程序性」是独立系统？② 「启动效应在病人完全无意识时依然存在」意味着什么？③ 为什么「考试紧张时想不起公式，回家路上突然想起来」不是 LTM 丢了？<details class="sol"><summary>解</summary>
+① HM 海马切除后：新情节/语义<b>不能形成</b>（顺行性遗忘），但<b>技能学习正常进步</b>（镜画、旋转追踪——练习越来越好，却坚称「没做过这个任务」）。分离链：新陈述性 ✗、程序性 ✓——<b>双重分离</b>（陈述性依赖海马；程序性走基底神经节）→ 长时记忆不是单一体。<br>
+② 启动效应的表达<b>不需要（也不依赖）意识与情节记忆</b>——是 LTM 内部「独立于意识提取」的另一条表达通路（知觉表征系统）。对理论：LTM 的类型不止「记得/不记得」两个行为，还有「无意识易化」；对应用：广告/曝光效应正是在这条通路上工作（不必记住「看过」，只留下「更顺眼」）。<br>
+③ 这是<b>提取失败</b>（retrieval failure），不是存储丢失——考场的提取线索（题干、紧张、时间压力）与编码时的情境/状态不匹配（编码特异性，6.2/7.1）；回家路上放松、情境线索改变或内部联想链激活到该公式（扩散激活）。证据感：回想起来时内容<b>完整清晰</b>——若是「存储损坏」通常伴随残缺。对策：练习时就模拟提取条件（闭卷自测、限定时间）。</details></div>
+</section>
+
+<section id="c6s2">
+<h3>6.2　编码：深度与精细</h3>
+<div class="def"><span class="lb">定义</span><b>加工水平理论（Craik & Lockhart, 1972）</b>：记忆效果由<b>加工深度</b>决定，与「在短时记忆里停留多久」关系不大。三层：结构层（字是大写还是小写？）→ 语音层（与「check」押韵吗？）→ <b>语义层</b>（能放进「他把钱藏在___里」吗？）。<b>经典实验（Craik & Tulving, 1975）</b>：同样的词，语义问题组的再认显著最好——<b>深度>复述时长</b>。原因：语义编码产生更丰富的<b>联系与精细痕迹</b>，提取路径多。</div>
+<div class="def"><span class="lb">定义</span><b>精细加工（elaboration）与生成效应</b>：① <b>精细加工</b>——把新信息与已有知识做<b>有意义的连接</b>（「突触像两楼之间的人行桥——递质过桥」）：连接越多，提取线索越多；② <b>生成效应（generation effect）</b>——自己生成的内容记得牢（填空自己补的词 > 直接读到的词）；③ <b>编码特异性原则（encoding specificity, Tulving）</b>——提取成败取决于<b>提取线索是否与编码时的痕迹匹配</b>：水下/陆地学习再在水下/陆地回忆的经典实验（Godden & Baddeley）证明「在哪儿学的，哪儿回忆最好」——学习时就该按未来提取情境编码（考试=安静闭卷提取→练习就该闭卷自测）。</div>
+<div class="ex"><span class="lb">例2</span>① 用加工水平理论预言：三类学习单词法——抄写 10 遍 / 用单词造 3 个句子 / 想一个亲身经历用它——一周后再认率排序及理由。② 「考试在教室 A，复习在宿舍床上」——用编码特异性给出两条补救策略。③ 生成效应与「看答案很爽、自己写出很痛苦」的关系？<details class="sol"><summary>解</summary>
+① 排序：亲历 > 造句 > 抄写。深度：抄写=结构层（字形），造句=语义层（受句法语境约束），亲历=语义层+<b>自传体情节绑定</b>（自我参照效应——「与自己有关」的信息记忆优势最强，因为激活了最丰富、最熟悉的自我图式）。抄写 10 遍的维持性复述只保鲜于 STM，痕迹单薄、提取线索单一。<br>
+② ① <b>补全编码</b>：在复习时加入「考试情境」线索——限时闭卷、与考场类似的安静桌面、甚至穿类似衣物（状态依赖），使编码痕迹包含「提取态」；② <b>多重情境编码</b>：同一内容在 2–3 个不同地点/时间各复习一遍——痕迹附上多组线索，提取时任一路径都能触发（牺牲「最强单情境匹配」换「多路径冗余」）。考试的本质=编码特异性匹配任务，不是「再读一遍书」。<br>
+③ 生成效应正解释这种反差：<b>主观流畅感 ≠ 记忆效果</b>。读答案=接受成品，痕迹浅、与已有图式联结少；自己写（哪怕卡壳）=主动检索+生成，痕迹深、线索多。痛苦感来自「检索耗能」，而这正是编码最深的时刻。推论：复习时「看一眼答案觉得会了」是<b>最危险的流畅性错觉</b>（第7章判断流畅性、第12章元认知）。</details></div>
+</section>
+
+<section id="c6s3">
+<h3>6.3　组织与联结：语义网络</h3>
+<div class="def"><span class="lb">定义</span><b>层次网络模型（Collins & Quillian, 1969）</b>：语义记忆按「上位-下位」<b>层级</b>存储：动物→鸟→金丝雀，特征存<b>最高效层级</b>（「会飞」存「鸟」层，「有皮肤」存「动物」层）。<b>典型验证</b>：句子核证任务（「金丝雀是黄色的」vs「金丝雀是动物」）——层级越远（需跳级）越慢。<b>致命反例（典型性效应）</b>：「知更鸟是鸟」比「企鹅是鸟」<b>更快</b>——同层级内也有快慢，层级模型解释不了；还有「否句慢序」的违例。→ 模型需修正。</div>
+<div class="def"><span class="lb">定义</span><b>扩散激活模型（Collins & Loftus, 1975）</b>：概念=节点，以<b>语义距离/关联强度</b>连接（非固定层级）；<b>激活是扩散的</b>——激活一个概念，能量沿连接扩散到相邻概念（「听到医生」→「护士、医院、病」亚语义激活）。<b>证据</b>：① <b>启动效应</b>（先呈现「医生」，后面识别「护士」更快——扩散已部分激活它）；② 典型性效应（原型/高频概念连接强→激活快）；③ 邻近联想的「错误激活」（语义混淆）。这是第8章知识表征的底座。</div>
+<div class="ex"><span class="lb">例3</span>① 「医生→护士」启动实验：相比中性启动词（「面包→护士」），识别「护士」更快——用扩散激活说明，并预测「面包→吐司」的启动效果。② 层次模型与扩散激活模型对「企鹅是鸟」慢于「知更鸟是鸟」各给什么解释？<details class="sol"><summary>解</summary>
+① 「医生」被理解时激活，沿强连接扩散到「护士」（语义近邻）→ 当「护士」作为目标出现时，其<b>激活基线已被抬高</b>→ 识别阈值更易跨过→更快。预测：「面包→吐司」也是强关联对，启动效应同样显著（甚至更强，因共现频率高）——扩散激活模型预测<b>启动量∝关联强度</b>，与层级无关（对比：层次模型将两者归入不同分支、预测无启动——被数据否证）。<br>
+② 层次模型：两者同在「鸟」的下位层，「理论上应一样快」——与数据矛盾（这是其反例）。扩散激活：连接强度/使用频率不同——「知更鸟」是鸟的<b>典型成员</b>（高频共现、特征重叠多），连接强、激活快；「企鹅」非典型（不飞、特征离原型远），连接弱、激活慢——<b>典型性效应由「连接强度+原型相似度」自然导出</b>，不需要「跳层级」。</details></div>
+</section>
+
+<section id="c6s4">
+<h3>6.4　有效学习的认知原理</h3>
+<div class="def"><span class="lb">定义</span><b>两条黄金定律</b>：① <b>测试效应（testing effect / retrieval practice）</b>——提取练习比重复阅读更能巩固长时记忆（Roediger & Karpicke 2006：学后测一次（提取）比再读一遍，一周后成绩高 ~50%）；机制：成功提取<b>重塑并强化该表征的通路</b>（「使用导致可取性」），且暴露「哪些没学会」（校正元认知）；② <b>间隔效应（spacing effect）</b>——同样总时长，<b>分散</b>学习 >> 集中突击；机制：<b>合意困难（desirable difficulty）</b>——间隔后回忆略难，但每次「费力的成功提取」都是一次深度巩固；突击时记忆 「刚出炉」几乎不用提取、表象流畅。</div>
+<div class="def"><span class="lb">定义</span><b>配套技术</b>：① <b>交错练习（interleaving）</b>——混合不同题型/主题而非按块刷题（提升「识别该用哪招」的辨别力——考试恰恰考辨别）；② <b>自我解释与精细提问</b>（「为什么是这样？」）——强制生成因果连接；③ <b>双重编码</b>（文字+图像/示意）——语音与视觉双通路冗余存储；④ <b>睡眠</b>——睡眠纺锤波与慢波睡眠期间海马→皮层的<b>记忆巩固</b>（第5章补充：熬夜学习=放弃巩固窗口）。<b>反面</b>：重复阅读、下划线、抄笔记属于<b>低效用</b>技术（Dunlosky 等 2013 综述评级）——「熟悉感」骗了你。</div>
+<div class="ex"><span class="lb">例4</span>① 设计「用认知原理改造考前一周复习」的方案（至少 4 条，各注明原理）。② 「同一节课，教师甲讲完自答，教师乙讲完让学生闭卷写答案」——一周后谁班记得多？为什么？③ 为什么「交错练习当下感觉更差、考试表现更好」？<details class="sol"><summary>解</summary>
+① ① 每天 3×25 分钟分散到多日（<b>间隔效应</b>）；② 每个主题先<b>闭卷自测</b>再对答案（<b>测试效应</b>）；③ 题型混合刷（<b>交错练习</b>）；④ 每个概念写一句「为什么/与什么相似」（<b>精细加工/自我解释</b>）；⑤ 关键图示画出来（<b>双重编码</b>）；⑥ 考前夜正常睡眠不熬夜（<b>巩固</b>）；⑦ 模拟考场情境限时闭卷（<b>编码特异性</b>）。<br>
+② 乙班。乙班的「闭卷写」=一次<b>成功提取练习</b>——重塑通路+暴露盲区；甲班的「听自答」=再暴露一遍（重复阅读级别）。一周后测试本身是<b>提取</b>任务——乙班练的正是考试要用的动作，且其元认知校准更准（知道自己哪里空）。这节课的额外成本（几分钟）换来的是成倍的留存率（Roediger & Karpicke 效应量）。<br>
+③ 交错打乱主题→每次换题都要<b>重新检索策略</b>（合意困难↑→当下流畅度↓、出错率↑——主观「感觉差」）；但每道题因此练了「<b>识别问题类型并选择方法</b>」这一考试核心技能，且间隔化的重复提取多次发生；按块练习时「策略已在手边」，流畅是假象（针对性练习的机械重复），考试换题即懵。主观学习感与真实学习量<b>解耦</b>——这是全书反复出现的「流畅性错觉」的教学版。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① LTM 分系统：陈述性（情节/语义，海马）vs 非陈述性（程序性-基底节、启动、条件作用）；HM 的双重分离；② 加工水平：语义>语音>结构；精细加工+生成效应+自我参照；编码特异性=「提取线索须匹配编码痕迹」；③ 语义组织：层次网络（被典型性效应否证）→扩散激活（关联强度+启动效应）——第8章母体；④ 实用四件套：<b>测试效应</b>（提取练习>重复阅读）、<b>间隔效应</b>（合意困难）、<b>交错练习</b>（练辨别）、睡眠巩固；低效用：重复阅读/划线/抄笔记——「熟悉感」是流畅性错觉。</div>
+</section>
+
+<h2 class="chapter" id="ch7">第七章　记忆过程：提取、遗忘与再认<small>书没丢，是检索把手的故障：线索、遗忘理论与虚假记忆</small></h2>
+<p>「记不住」的真相大多是「取不出」。本章拆记忆的最后一站：提取为什么依赖线索（7.1）、遗忘的四种解释谁对（7.2）、再认与回忆是两回事（7.3），以及最令人不安的一节——记忆可以<b>无中生有</b>（7.4 虚假记忆与目击证词）。这一章直接关系司法、教育与你自己复习的姿势。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第6章（编码特异性、精细加工——本章「提取线索」是它的镜像）；第3章（自上而下加工=虚假记忆的机制原型）。<b>支撑后续</b>：7.4 直接支撑第14章（证人指认、传闻塑造）；「流畅性错觉」延续到第12章元认知。</div>
+<div class="tip"><span class="lb">大白话</span><b>遗忘≠删除，多半是「暂时找不到」</b>。三个升级：① 提取像开锁——<b>线索就是钥匙</b>：同样内容，换个钥匙就开（考场想不起、回家路上突然想起）；② 遗忘不只是坏事——<b>遗忘是过滤器的功劳</b>（Anderson 的「提取诱发遗忘」：总练一页会主动压制同主题其他页——「越练越窄」）；③ 最颠覆的一课：<b>记忆是重构不是回放</b>——每次回忆都是一次「再生成」，可能混入后来的信息、想象与暗示；「记得特别清楚」的闪存式记忆同样会错（9·11 研究：自信与准确性可以分道扬镳）。</div>
+
+<section id="c7s1">
+<h3>7.1　提取线索与编码特异性</h3>
+<div class="def"><span class="lb">定义</span><b>提取线索（retrieval cue）</b>：提取时呈现的、与目标记忆<b>编码时痕迹部分重叠</b>的信息。<b>Tulving 的线索依赖实验</b>：学习「黑-白」等词对，之后只给「白-?」——线索使回忆率远高于自由回忆。<b>编码特异性原则</b>：线索有效与否不看它「多相关」，看它与<b>当时编码的痕迹</b>匹配度（「白」能否作线索，取决于学习时是否建立了与它的连接）。<b>情境依赖与状态依赖记忆</b>：水下/陆地学习实验（Godden & Baddeley）；酒精/情绪状态（伤心时听悲歌更易勾起伤心往事——心境一致性记忆）。</div>
+<div class="ex"><span class="lb">例1</span>① 「 Totem 部落仪式上学的歌，回到仪式场地才能唱全」——用编码特异性解释。② 为什么「考试复习=把书重读一遍」几乎无效？（结合第6章测试效应）<details class="sol"><summary>解</summary>
+① 仪式场地的声音、气味、舞蹈动作都是<b>编码时的情境特征</b>，与歌词痕迹绑定（编码特异性）——回到该场地=重新呈现同组线索，多路径同时触发；离开场地（自由回忆）这些线索缺失、其他可取线索与编码痕迹不匹配→提取失败。这解释了「情境依赖记忆」的日常版本（「咦我进这屋干嘛来着」回原房间才想起）。<br>
+② 重读只做两件事：让材料「看着更熟」（流畅性错觉，12.4）和再次浅表暴露——<b>没有做考试要做的动作（提取）</b>，也没检验「哪些线索连不上」。有效复习=闭卷自测（一次提取练习）+ 按考试情境编码（限时/安静/题型交错）。重读的「熟悉感」是元认知误报，不是记忆变好。</details></div>
+</section>
+
+<section id="c7s2">
+<h3>7.2　遗忘的理论</h3>
+<div class="def"><span class="lb">定义</span><b>四种解释（可并存）</b>：① <b>衰退说</b>——痕迹随时间自动淡化（适用于感觉记忆/STM 的快速衰减；LTM 的纯粹衰退难以与干扰区分）；② <b>干扰说</b>——其他记忆的竞争：<b>前摄抑制</b>（旧干扰新：英文单词表背多了，刚学的西语词更难记）与<b>倒摄抑制</b>（新干扰旧：学新手机密码后记不起旧密码）；③ <b>提取失败说</b>——存储完好、线索不匹配（「话到嘴边说不出」的 TLE �象——给强线索后常能说出，甚至最后成功说出时能提前半秒「预感」出词形）；④ <b>动机性遗忘（压抑）</b>——临床概念，实验证据弱（记忆研究者共识：创伤记忆更常被<b>记得太牢</b>而非消失；「恢复的压抑记忆」极可能是暗示产物——见7.4）。</div>
+<div class="def"><span class="lb">定义</span><b>提取诱发遗忘（retrieval-induced forgetting, Anderson）</b>：练习「水果-香蕉」等部分条目后，<b>同主题未练习条目（水果-芒果）</b>回忆率反而低于基线——提取练习对竞争表征产生<b>主动压制</b>。含义：练习有「窄化」效应——练A压B；教育应用：按主题内部均衡练习，避免「只会讲义的几张页」。</div>
+<div class="ex"><span class="lb">例2</span>① 「换了新手机号，旧号想不起来」是哪种遗忘？设计一个区分「衰退 vs 干扰」的实验。② 「话到嘴边（TOT）」现象支持哪种遗忘理论？给一个实用对策。<details class="sol"><summary>解</summary>
+① 属<b>倒摄抑制</b>（新学习干扰旧提取）。区分实验：学习 A-B 词对（如「猫-苹果」），之后一组学 A-D（「猫-椅子」），另一组休息——延迟后测 A-?：若衰退主导，两组都同样遗忘（时间相同）；若干扰主导，<b>学 A-D 组的 A-B 回忆显著更差</b>（新联结竞争同一提取路径）。结果（大量研究）支持干扰——「遗忘量随插入活动增加」而不仅随时间增加（McGeoch 传统）。<br>
+② TOT：知道「有这个词」（元认知在）但检索不出——<b>存储完好、提取通路受阻</b>，支持提取失败说（部分激活：能报出首字母/音节数的比例远高于随机——目标词的部分特征已激活）。对策：① 换线索（从语境/同义词侧绕入——扩散激活多路径）；② 最忌「硬挤后马上查答案前反复错念」——错误发音也会被练习（错误传播），正确做法：停一下→查→<b>立即完整提取一次</b>加固。</details></div>
+</section>
+
+<section id="c7s3">
+<h3>7.3　再认与回忆</h3>
+<div class="def"><span class="lb">定义</span><b>回忆 vs 再认</b>：<b>回忆（recall）</b>——无外部线索自生输出（问答题）；<b>再认（recognition）</b>——呈现刺激判断「见过与否」（选择题、人脸）。再认通常更易（有线索、完整刺激呈现），但也可能<b>再认出而不记得来源</b>。<b>信号检测论（SDT）框架</b>：再认=信号（旧痕迹）+噪声（相似新项）的判断——分解为<b>辨别力 d'</b>（真记忆强度）与<b>判断标准 β</b>（「说见过」的松紧）两个独立指标——「击中率上升」可能只是标准变松（更爱说「是」），不是记忆变好（司法 eyewitness 指认的 d'/β 分解是标准工具）。</div>
+<div class="def"><span class="lb">定义</span><b>来源监测（source monitoring）</b>：判断记忆「从哪来」——真见过/想过/梦到/别人说的。<b>来源错误</b>：把想象当经历（「我明明关了煤气」其实只是想过）、把别人的话记成自己观点（如内隐抄袭）。机制：来源特征（时空标记）是记忆的<b>附加属性</b>，可丢失或从未绑定（第5章情景缓冲器整合失败），提取时凭「熟悉感+合理性」<b>推断</b>来源——推断就会错。</div>
+<div class="ex"><span class="lb">例3</span>① 考试中「选择题比问答题容易」的三个原因（用本章概念）。② 目击者说「我百分之百确定就是他」——用 SDT 说明为什么高自信≠高准确率。<details class="sol"><summary>解</summary>
+① ① 选择题提供<b>提取线索/刺激</b>（编码特异性：题目本身就是线索），问答题要自生线索；② 回忆需完成「检索→决策→组织输出」全链，再认只需匹配判断（负载更小）；③ 选择题的干扰项可通过排除法（部分线索）收敛——回忆没有部分线索兜底。补充：选择题的风险是<b>错误来源注入</b>（诱饵项若被误选并被复习，可能污染后续记忆）。<br>
+② SDT：确定度是<b>判断标准 β</b> 的函数（性格、暗示、重复问询都把它推紧），而准确率取决于<b>辨别力 d'</b>（编码质量、注意力、光线/距离、间隔）。两者可独立变化：重复指认+确认反馈（「就是他，好样的」）会抬高自信而 d' 不变甚至下降——「自信爆炸的记忆」可能来自事后信息植入（7.4）与重复提取的加固。所以司法上：指认应一次性、双盲列队（提示「真凶可能不在列」——防止标准过松），且自信度不作为可靠性证据。</details></div>
+</section>
+
+<section id="c7s4">
+<h3>7.4　虚假记忆与目击证词</h3>
+<div class="def"><span class="lb">定义</span><b>虚假记忆（false memory）的实验谱系</b>：① <b>DRM 范式（Deese-Roediger-McDermott）</b>：学「床、枕头、梦、打盹……」等与「睡」相关的词表，之后约半数被试<b>确信见过「睡」</b>——它从未出现，是语义网络的<b>原型激活</b>（扩散激活的产物，第6章）；② <b>错误信息效应（Loftus misinformation effect）</b>：看完事故片后问「两辆车<b>撞毁</b>时速度多快」vs「接触时」——前者一周后更多人「记得」碎玻璃（根本没有）；事后信息（提问动词、共谈内容）被混入原始记忆；③ <b>整个植入的记忆</b>（Loftus「在商场走丢」研究）：借助家人佐证+反复想象，约 1/4 成人逐渐「想起」从未发生的童年经历并给出细节——<b>重复想象=植入的手术刀</b>。</div>
+<div class="def"><span class="lb">定义</span><b>机制与含义</b>：记忆是<b>建构式</b>的——提取=依据图式与当下线索<b>重新生成</b>（第3章自上而下的记忆版）。含义：① 目击证词是<b>证据链一环</b>而非金标准（结构化问询、双盲列队、避免重复讨论）；② 「回忆治疗」中诱导出的创伤记忆可能完全虚假（20 世纪 90 年代「恢复记忆运动」酿成大量家庭冤案——心理学的自我纠错案例）；③ 自我层面：你「记得」的自己也在被每次提取改写——谦逊地对待自己的记忆。</div>
+<div class="ex"><span class="lb">例4</span>① 用扩散激活解释 DRM 的「睡」为何被「记得」。② 警方问询「车的颜色是什么？」（车其实无色信息）后，证人后来「记得」车是红色的——哪种效应？给警方两条预防建议。③ 为什么「闪存式记忆」（闪光灯记忆）也逃不掉？给证据。<details class="sol"><summary>解</summary>
+① 词表的每个词都激活语义近邻「睡」（原型/中心节点，连接强）；数十次激活累积使其<b>基线激活远高于阈值</b>，提取时它与真词同源地进入输出，且来源特征（「是听过还是想过」）丢失（来源监测失败）→ 高确信的「见过」。这是「语义网络组织良好」的副作用：网络越强，原型越易被误认。<br>
+② <b>错误信息效应</b>（Loftus）。建议：① <b>开放式问题</b>（「请描述该车」）而非引导性/暗示性问题（不注入未发生属性）；② <b>一次问询+分开取证</b>（避免证人间互相污染、避免重复问询把想象练习成记忆——每次复述都是一次再编码）；另可加：告知证人「不要猜」（降低标准 β 的过松）。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 提取线索=与编码痕迹重叠的信息；编码特异性（水下实验）；心境/状态依赖；② 遗忘=衰退+干扰（前摄/倒摄；Anderson 提取诱发遗忘「练A压B」）+提取失败（TOT）——动机性压抑证据弱；③ 再认 vs 回忆：SDT 分解 d'（真记忆）与 β（标准）——高自信≠高准确率；来源监测错误（想象/经历混淆）；④ 虚假记忆：DRM（原型激活）、错误信息效应（Loftus 撞毁/接触）、整段植入（走丢实验）；记忆=建构式重构，不是录像回放；司法与临床的三个教训：开放问询、双盲一次性指认、警惕诱导性「恢复记忆」。</div>
+</section>
+
+<h2 class="chapter" id="ch8">第八章　知识表征<small>概念的仓库：类别、网络与图式</small></h2>
+<p>「鸟」这个概念在你脑里是什么？一张平均鸟的图片？一组特征（有羽毛、会下蛋）？还是网络里的一个节点？知识表征（knowledge representation）研究<b>概念、命题、图式在头脑中如何存储与组织</b>——它是记忆的「书架结构」，也直接决定思维的快慢与错误（第11–12章的许多偏差根源在此）。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第6章 6.3（扩散激活——本章的动态机制）；第3章（原型——知觉与概念共用）。<b>支撑后续</b>：图式/脚本是第7章虚假记忆、第10章语篇理解、第11章功能固着、第12章代表性启发式的共同源头——「偏差 chapter」的偏差大多来自图式的正常工作方式。</div>
+<div class="tip"><span class="lb">大白话</span><b>知识不是一堆孤立词条，是带权重的网</b>。三个升级：① 概念没有「必要充分条件」——「单身汉」就躲不开「教皇是不是单身汉」的边界问题，所以头脑里的概念更像<b>典型样本+特征 Family Resemblance</b>；② 组织的最高原则是<b>省钱</b>——能靠默认值（鸟会飞）就不单独存（企鹅不会飞是例外补丁）；③ 遇到新事件时，我们自动调用<b>剧本</b>（去餐馆=点菜→吃→买单）——剧本让理解飞快，也让记忆「脑补」出从未发生的剧情（第7章的机制根源）。</div>
+
+<section id="c8s1">
+<h3>8.1　概念与类别</h3>
+<div class="def"><span class="lb">定义</span><b>经典（定义性特征）观及其失败</b>：概念=一组<b>必要且充分</b>的特征（单身汉=未婚+成年+男性）。<b>三大难题</b>：① 边界模糊（番茄是水果吗？教皇是单身汉吗？）；② 典型性效应（同属一类的成员有快慢——知更鸟>企鹅）；③ 有些自然类别（游戏、椅子）根本找不出公共定义特征——维特根斯坦：只有<b>家族相似性</b>（成员间像亲戚——两两有重叠特征，无全体的共同特征）。</div>
+<div class="def"><span class="lb">定义</span><b>原型观与样例观</b>：① <b>原型理论（Rosch）</b>：概念=典型样本的<b>抽象平均</b>；判断=与原型比相似度；预测<b>典型性效应</b>、模糊边界（离原型越远越慢/越难判）、原型学习快（Rosch 的合成类别实验：训练人学虚构的「猫样」类别，靠近平均特征的例子学得最快）。② <b>样例理论</b>：不存抽象平均，存<b>所有经历过的具体样例</b>，判断=与多个样例分别比对取最大——解释「新成员（如加州鸫）也能快判」（有具体经验可依）。两者可并存：经验少靠原型，经验多靠样例。③ <b>基本水平（Rosch 的层级）</b>：上位（家具）—<b>基本水平（椅子）</b>—下位（餐椅）；<b>基本水平最常用</b>：命名最快、最早习得、特征最被自然提取、图象识别首选——因为它是「一个形状/动作脚本」刚好对应的最经济层级。</div>
+<div class="ex"><span class="lb">例1</span>① 用「游戏」论证经典观失败，并用家族相似性说明为什么它仍是好概念。② 为什么「狗」是基本水平而「哺乳动物」不是？给三个行为学证据。③ 原型 vs 样例：只见过三只企鹅（很相似）的人判断「企鹅是鸟」和判断「这只新企鹅是企鹅」各靠什么？<details class="sol"><summary>解</summary>
+① 经典观找不到「游戏」的必要充分特征（奥林匹克竞赛、单人发呆、儿童过家家都算游戏，却没有公共特征；加「有输赢」会排除过家家）。家族相似性：成员像重叠的亲戚网——棋类与牌类共享「规则+输赢」，牌类与过家家共享「娱乐+虚构」，链式相连、两端可以很不像——概念由<b>相似性结构</b>而非定义式持有。<br>
+② 「狗」是基本水平。证据：① <b>命名偏好</b>——看到狗最先说「狗」而非「哺乳动物」或「柯基」；② <b>习得顺序</b>——儿童先说「狗狗」再说「哺乳动物」（基本水平最早习得）；③ <b>反应最快+特征列举最多</b>——对「狗」能立刻列出一串特征/有统一的心理图像，对上位「哺乳动物」图像模糊、对下位「柯基」需先过「狗」这一层。原因：基本水平=「一个动作脚本+一个视觉模板」的最优打包，认知经济。<br>
+③ 判断「这只新企鹅是企鹅」：靠<b>样例</b>——与头脑中三只具体企鹅逐个比对，相似即接受（样例理论的自然领域：经验少而具体时）。判断「企鹅是鸟」：靠<b>上位类别知识+原型</b>——与「鸟」的原型比对相似度低（不飞、不会唱歌）→ 判断更慢（典型性效应的负端），且可能依赖「鸟=有羽毛+会下蛋」等特征推断。含义：小样例经验下概念窄而具体，判断新类别成员靠特征推理——幼儿/新手与专家的知识结构差异（专家样例库大+抽象原型更强）。</details></div>
+</section>
+
+<section id="c8s2">
+<h3>8.2　网络模型</h3>
+<div class="def"><span class="lb">定义</span><b>从层次到扩散（第6章 6.3 的展开）</b>：① <b>层次网络</b>（认知经济：特征存最高层）——被典型性效应与「否句慢序违例」打击；② <b>扩散激活</b>（关联强度+激活扩散）——用「连接强度」替代「层级」，成功解释启动、典型性、联想流利度；③ <b>联结主义网络（parallel distributed processing, PDP）</b>：概念不是单个节点，而是<b>分布式表征</b>——一组神经元的激活模式；知识=连接权重；<b>能容忍部分损伤（优雅降级）</b>、能从样例中<b>自学</b>出类规则（训练后网络自动出现典型性效应——像人而不像手工规则）。联结主义是「概念=神经网络中的模式」这一现代共识的模型化（与第2章赫布律同源）。</div>
+<div class="ex"><span class="lb">例2</span>① 联结主义网络学习「金丝雀会唱/会飞/是黄色」后，删除部分连接再测试——性能缓慢下降而非某个「概念」全失。这模拟了人类的什么现象？② 用「认知经济」解释层次网络的初衷，再说明它为何被推翻。<details class="sol"><summary>解</summary>
+① <b>优雅降级</b>：脑损伤后能力的渐进丧失（而非「某个概念整体消失」）——对应真实病人的「语义痴呆」（某些概念先「糊」后「丢」：先丢低频/不典型成员、保住典型成员）。分布式表征下概念无单点存放，损伤=权重噪声→性能按相似度梯度下降——与人脑病理模式一致，是 PDP 的核心证据之一。<br>
+② 认知经济：全世界的鸟都「有羽毛、会飞…」，若每个概念都完整存特征=巨量冗余；层次网络把共享特征存到上位节点（「有羽毛」存「鸟」，「有皮肤」存「动物」），下位节点只存自己独有的——存储最省。<b>被推翻的原因</b>：① 预测「金丝雀是鸟（跳一层）」慢于「金丝雀有皮肤（跳两层）」——数据相反；② 典型性效应（同层内快慢差异）；③ 频率/典型性可以解释 RT，层级反而是多余假设——修正方向是<b>用关联强度取代层级</b>（扩散激活）。</details></div>
+</section>
+
+<section id="c8s3">
+<h3>8.3　图式与脚本</h3>
+<div class="def"><span class="lb">定义</span><b>图式（schema）</b>：关于某类对象/情境的<b>结构化知识包</b>——含槽位（slot：餐厅图式有「顾客、菜、买单」槽）与默认值（default：去餐厅默认有座位、默认付钱）。<b>脚本（script）</b>：事件序列的图式（「去餐馆」脚本=进门→点菜→吃→付钱；「看医生」脚本=挂号→等→就诊）。<b>功能与代价</b>：① 理解极快（一句话激活整个剧本，缺省部分自动补全——「他进了餐馆，点了汉堡」不需要说「他坐下、他看菜单」）；② 记忆经济（存「餐馆的一顿饭」而非每帧细节）；③ <b>代价=歪曲</b>：Brewer & Treyens——被试在「办公室」等待后回忆，约 30% 声称见过<b>根本没有的书</b>（办公室图式默认值）；Bartlett《幽灵之战》（1932）——英国被试复述北美民间故事，越复述越「英国化」（把独木舟说成船）——图式作为<b>记忆的「格式化滤镜」</b>。</div>
+<div class="ex"><span class="lb">例3</span>① Bartlett 的复述实验：为什么「每次复述都更短、更连贯、更偏离原文」？② 「去牙医」脚本有哪些槽位与默认值？脚本如何帮助理解这句话：「他坐在椅子上，护士递来那个杯子，他漱了口」？③ 用图式解释第7章 DRM 虚假记忆。<details class="sol"><summary>解</summary>
+① 复述=一次<b>重构</b>而非回放：① 原故事与被试自身图式（英国故事规范）冲突的细节（独木舟、狩猎神灵）被<b>转译或丢弃</b>（「合理化」）；② 图式默认值被填充（冒险故事=英雄、船）；③ 每次复述都以上一次的<b>重构产物</b>为输入（复述本身成为新的编码事件）→ 误差滚雪球、越讲越顺（图式化=更连贯）越失真。<b>结论</b>：记忆不是录音带，是<b>受图式塑造的重建</b>——Bartlett 是建构性记忆理论的起点（第7章 7.4 的先驱）。<br>
+② 槽位：挂号/预约、候诊、诊疗椅、器械、付费、医嘱；默认值：可能打麻药、有器械声音、医生戴手套、椅子上要张嘴。<b>理解演示</b>：「他坐在椅子上」被解析为<b>诊疗椅</b>（脚本槽位约束），「那个杯子」=漱口杯（脚本中的常规道具），「漱口」=治疗刚结束——整句在一个脚本下被<b>自动补全</b>成连贯事件（缺的主语「牙医的动作」、先前的钻牙声都由默认值补上）。代价：如果实际是「理发店」，同一句会被误读——脚本一错，理解全歪。<br>
+③ DRM 的「睡」=词表激活的<b>中心节点/原型槽位</b>：所有词都在「睡觉情景图式」内，图式的中心概念被反复激活却从未作为输入出现；提取时图式把「这一组词=关于睡的情景」整体重建，「睡」作为情景标题被<b>默认填入</b>（缺省值当作真事）→ 高确信虚假记忆。与 Brewer & Treyens 的「没见过的书」同机制：<b>图式的默认值在提取时被当作感知过的事实</b>。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 经典观（定义性特征）败于：模糊边界、典型性效应、家族相似性；② 原型=抽象典型（Rosch 合成类别）；样例=具体存货；<b>基本水平</b>最经济（命名最快、最早习得）；③ 网络演化：层次网络（认知经济）→扩散激活（关联强度、启动）→联结主义（分布式、优雅降级、可自学）；④ 图式=带槽位与默认值的知识包；脚本=事件序列图式；功能：理解快、记忆省；代价：默认值注入=虚假记忆（Brewer & Treyens 的办公室、Bartlett 的复述）；⑤ 图式是第7章虚假记忆、第10章语篇理解、第11章功能固着、第12章代表性偏差的<b>共同机制</b>。</div>
+</section>
+
+<h2 class="chapter" id="ch9">第九章　心象<small>脑内的画布：心理旋转、心象之争与记忆术</small></h2>
+<p>不看表也能「看见」表盘上指针的位置；闭上眼能「走」过自家客厅数出窗户数——这就是心象（mental imagery）：无外部刺激时的<b>类知觉体验</b>。核心争论：心象是<b>真像一张图</b>（类比/图画式表征），还是<b>只是命题（语言式描述）的伪装</b>？本章用心理旋转与心理扫描实验给双方证据，再落到记忆术的应用。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第5章视空间画板（心象的工作记忆硬件）；第2章顶叶与双通路。<b>支撑后续</b>：心象是第6章「双重编码」的原理、第11章顿悟与创造性（爱因斯坦的「追光想象」）的工具；「心象之争」是科学哲学中「理论与数据如何互证」的绝佳案例。</div>
+<div class="tip"><span class="lb">大白话</span><b>心象=没有屏幕的显示器</b>。三个升级：① 心象「像图」有实锤——心理旋转的反应时随旋转角度<b>线性增长</b>（转 120° 比转 60° 恰好多一倍时间——和真实转物体一模一样）；② 但它又「不是图」——图是死的，心象可以<b>被解释改写</b>（鸭兔图先报「鸭」再报「兔」，心象会重排——图不会）；③ 心象能力可以练，且最出名的用途是<b>记忆宫殿</b>——把要记的东西放在想象房间的位置上，用的是视空间通路的超大带宽。</div>
+
+<section id="c9s1">
+<h3>9.1　心理旋转与心理扫描</h3>
+<div class="def"><span class="lb">定义</span><b>心理旋转（Shepard & Metzler, 1971）</b>：呈现一对 3D 多面体图，问「是否同一物体（只差旋转）」。结果：<b>反应时与两图的角度差线性正相关</b>（每多 60°约多 1 秒），且被试主观报告「在心里转它」。<b>推论</b>：心象是<b>类比表征</b>（analogue——结构上对应所表征的对象，像地图之于地形）而非纯符号描述；「旋转」这个<b>模拟动作</b>在心象里真实发生。<b>后续</b>：旋转的是<b>整体刚体</b>（不是逐个部件）；有环境旋转效应（更好转「自己转过去」而非「物体转过来」——与身体图式一致）。</div>
+<div class="def"><span class="lb">定义</span><b>心理扫描（Kosslyn）</b>：先记住一张虚构岛屿地图（上面有树屋、湖泊等），再按提示「闭眼在心象中从 A 扫视到 B」按键反应。<b>结果</b>：扫描时间与两点<b>距离线性相关</b>——心象中「远的要扫更久」，正如真实视知觉的空间属性。<b>缩放效应</b>：想象一只大象旁边一只兔子 vs 一只兔子旁边一只苍蝇——后者回答「兔子有耳朵吗」更快（心象的<b>分辨率有限</b>：物体越相对小、越难「看清」细节，与真实知觉的视角效应同构）。<b>神经证据</b>：心象激活枕叶视皮层（TMS 干扰 V1 也会干扰心象判断——因果性证据）。</div>
+<div class="ex"><span class="lb">例1</span>① 为什么「反应时随角度线性增长」能支持类比表征而非命题表征？② Kosslyn 的「兔子-大象/苍蝇」实验预测什么结果？它说明心象的什么性质？<details class="sol"><summary>解</summary>
+① 若心象是命题（如「图A=图B旋转δ角」），判断只差<b>一次符号查对</b>——反应时应与角度值无关（60°与 120°一样快）。线性增长说明加工过程<b>连续地经过中间状态</b>（模拟旋转的每个中间角度）——表征的<b>结构</b>与真实物体的空间结构对应（类比），操作遵循<b>物理运动的约束</b>。这是「数据反推表征形式」的教科书案例（呼应 1.1）。<br>
+② 预测：兔子-苍蝇情境下判断兔子特征更快，兔子-大象情境下更慢（大象版中兔子的心象相对太小、细节分辨率不足）。说明心象有<b>有限且可分配的分辨率</b>——像一块固定大小的画布：物体占画面比例越大细节越清楚。也说明心象与知觉共享「缩放-清晰度」的规律（Kosslyn 的「视知觉缓冲区」假说）。</details></div>
+</section>
+
+<section id="c9s2">
+<h3>9.2　心象之争：类比还是命题</h3>
+<div class="def"><span class="lb">定义</span><b>两派主张</b>：<b>类比派（Kosslyn）</b>——心象是空间性的「画布」表征，保留知觉的部分机制（视缓冲区）；<b>命题派（Pylyshyn）</b>——底层一切表征都是<b>命题（语言式/符号式）</b>，「图画感」是幻觉：命题「猫在垫子左边」+显示函数足以产生一切心象实验结果；「心理旋转的线性 RT」可由<b>任务的隐性需求</b>（被试模拟实验者想要的策略）解释。交锋点：① <b>鸭兔图/双歧图形</b>——若心象是图，应像图一样难以自动重释；实验（Chambers & Reisberg）：先心象后看纸面，被试往往在心象中只看到鸭；但给出<b>另一种编码提示</b>后可重释——说明心象不是纯图（需命题解释介入）。② <b>隐性知识批评</b>——被试是否只是「知道旋转应费时」从而照做？反驳：儿童与未被告知假设的被试同样出现线性 RT；motor 干扰实验（边做不协调手动边旋转→旋转受损）证明过程真实发生。</div>
+<div class="def"><span class="lb">定义</span><b>现代调和</b>：<b>表征是多层次的</b>——心象=「类比的空间表征」与「命题/符号知识」<b>协作</b>的产物：画布（视空间画板）负责形状/空间维持与操作，命题系统负责解释、命名、推理。两派之争的实际遗产：确立了「表征形式可以实验检验」+「同一现象可多层级建模」——这是认知科学的成熟标志。</div>
+<div class="ex"><span class="lb">例2</span>① 用「鸭兔图」实验同时给两派各一记助攻（各自怎么用这个结果？）。② Pylyshyn 的「隐性知识」批评是什么？给出两条反驳证据。<details class="sol"><summary>解</summary>
+① <b>类比派被打击处</b>：若心象真是「图」，被试应像看纸面图一样<b>自发</b>看到两解——但多数先心象者只看到一解（图会「卡住」反而纸面也难——不，纸面重释更快）——说明心象缺乏图的「自动整体呈现」，需命题参与。<b>命题派被打击处</b>：一旦被试在心象中<b>换了解释</b>（被告知「注意鸭嘴的方向」），他们随后能在心象中「看见」兔——说明心象内容<b>不全是命题可预测的</b>（若全是命题，重释只需换命题，无需「看」心象）。双方各取所需：心象=类比画布+命题解释的混合体（现代调和立场）。<br>
+② 「隐性知识」批评：被试作为成年人<b>知道</b>「转更大幅度应花更多时间」，于是按此预期来调节自己的反应（假装/遵循物理规律），线性 RT 是<b>需求特征</b>（任务暗示）而非心象固有属性。反驳：① <b>发展证据</b>——幼儿（不懂「旋转耗时」的科学）同样出现线性 RT；② <b>干涉证据</b>——执行不相容的手部运动/同时视觉追踪会<b>选择性破坏</b>旋转过程（若只是「照剧本表演」，不应被运动负荷真实干扰）；③ <b>神经证据</b>——运动与视皮层在心象旋转中被激活，TMS 干扰 V1 影响心象作业（真实性超出「剧本」范围）。</details></div>
+</section>
+
+<section id="c9s3">
+<h3>9.3　心象的应用</h3>
+<div class="def"><span class="lb">定义</span><b>记忆宫殿（位置法/Method of Loci）</b>：把要记的条目<b>心象化并放到熟悉空间的位置</b>上（自家路线的第 1 站放「牛奶」、第 2 站放「鸡蛋」……），回忆时「再走一遍」取回。<b>原理</b>：① 调用<b>视空间通路+空间导航</b>的巨大带宽与自动性（人类对空间位置的进化优势）；② 为每条目附加<b>空间提取线索</b>（编码特异性：位置=强线索）；③ 把抽象词转成<b>怪异图像</b>（独特性+多重编码——语音与图像双通路）。世界记忆竞赛选手几乎都用此法（MOOC 里「记忆大师」的底层就是它）。</div>
+<div class="def"><span class="lb">定义</span><b>其他应用</b>：① <b>双重编码（Paivio）</b>：图像+言语双通道编码，回忆线索翻倍（「一个比喻+一幅图」学习法）；② <b>心象与运动/医学</b>：运动员的表象训练（激活与执行重叠的神经回路，中小效应）、外科医生术前心象演练；③ <b>心象的个体差异</b>：aphantasia（心象缺失症，约 2–4%——完全无视觉心象但记忆/推理正常！）——证明「心象能力」与「其他认知」可分离，也说明心象不是思维的必经之路（对命题派的一个意外注脚）。</div>
+<div class="ex"><span class="lb">例3</span>① 用本章至少三个原理，解释「记忆宫殿为什么有效」。② aphantasia 者往往无法做心理旋转实验的标准任务，但空间推理测验正常——这对「心象与思维」关系说明什么？<details class="sol"><summary>解</summary>
+① ① <b>视空间画板的空间锚定</b>：把抽象条目绑定到熟悉位置——为每条目附加<b>空间提取线索</b>（编码特异性）；② <b>双重编码</b>：图像+词语双通路存储（Paivio），回忆任一通路皆可触发；③ <b>怪异心象的独特性</b>：减少干扰（第7章干扰说——独特编码抗干扰）+ 情绪/唤醒增强（杏仁核标签）；④ <b>空间导航的自动性</b>：「沿路线走」是高度自动化、不占执行资源的检索脚本（第4章自动加工），只需顺序推进即可逐站提取。四效应叠加=记忆术之王的底层。<br>
+② aphantasia 者心理旋转/扫描的标准主观任务做不了（无「画布」体验），但空间推理（迷宫、地图、透视）正常——说明：① <b>类比空间表征不必然以「有意识的图像」形式存在</b>（可用非意识的空间计算——背侧通路式的）；② 有意识的心象是思维的<b>工具而非前提</b>（命题派获得现实注脚）；③ 同时其空间能力保留证明「视空间画板」可有<b>非视觉形态</b>的空间工作记忆（空间编码≠视觉心象）——支持把「心象」拆为「意识体验」与「底层空间表征」两个可分离层次。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 心理旋转（Shepard & Metzler）：RT 与角度线性→类比表征+模拟操作；② 心理扫描（Kosslyn）：扫描时间∝距离；缩放效应→心象分辨率有限；TMS 干扰 V1=因果证据；③ 心象之争：类比派 vs 命题派（Pylyshyn 隐性知识批评）；鸭兔重释各打五十大板；现代调和=类比画布+命题解释协作；④ 记忆宫殿=视空间带宽+空间线索+双重编码+独特性；aphantasia 证明心象与空间思维可分离。</div>
+</section>
+
+<h2 class="chapter" id="ch10">第十章　语言<small>符号的机器：从音素到语篇，理解与习得</small></h2>
+<p>你能在嘈杂中听清半截话并自动补全，能在 200 毫秒内决定「The horse raced past the barn fell」别扭在哪，能在从未见过的句子上瞬间判断对错——语言是认知系统里<b>自动化程度最高、组织最精巧</b>的加工器。本章沿层级走：语音与词汇（10.1）、句子加工（10.2）、语篇与语用（10.3）、习得与双语（10.4）。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章（布洛卡/威尔尼克区）；第3章（自上而下——语音恢复）；第5章（语音回路=句子理解的暂存器）；第6–8章（词汇就是语义网络+图式）。<b>支撑后续</b>：10.3 的语用是第12章决策与推理的语言载体（框架效应=措辞）；第14章社会心理的说服全是语言操作。</div>
+<div class="tip"><span class="lb">大白话</span><b>语言=一套无限生成器</b>。三个升级：① 有限的规则产生无限的句子——「无穷使用有限手段」（乔姆斯基）：你一生说的原创新句远多于重复句；② 理解是<b>即时、猜测式</b>的：听到「The old man the boat」多数人第一遍读不通——大脑边听边猜「the old man 是主语」，猜错了要回头改（花园幽径句）；③ 语言的意义一半在<b>字里、一半在言外</b>——「这里有点热」可以是个请求（关窗），语用就是那套「言外之意」的推理引擎。</div>
+
+<section id="c10s1">
+<h3>10.1　语言的结构层级</h3>
+<div class="def"><span class="lb">定义</span><b>五层结构（每层都是有限集生成无限上层）</b>：① <b>音素</b>（phoneme——区别意义的最小声音单位，如 /b/ 与 /p/；汉语普通话 ~32 个，英语 ~44 个）；② <b>音节与韵律</b>（重音、语调=韵律信息，携带情绪与句界）；③ <b>词素与词汇</b>（morpheme——最小意义单位：「不-可-思议」=4 个词素；词汇=大脑词典<b>心理词典</b>）；④ <b>句法</b>（syntax——组词成句的规则；核心现象：递归嵌入「我认为他知道我猜…」=无限生成的引擎）；⑤ <b>语义与语用</b>（意义组合+语境使用）。<b>要点</b>：每层独立可出错（听错=音素层；说错语序=句法层）——层级性是语言加工「分模块」的证据。</div>
+<div class="def"><span class="lb">定义</span><b>普遍性与个别性</b>：乔姆斯基的<b>普遍语法</b>假说——人类共享一个先天句法框架（儿童在贫乏输入下仍快速习得=「贫乏刺激论证」）；<b>语言相对论（Whorf）的现代版</b>——语言不决定思维但<b>有偏向</b>：俄语有两个蓝词者区分浅蓝/深蓝更快；语言中性别标记影响记忆物品的拟人化描述。立场：温和相对论——语言是思维的<b>放大器与滤镜</b>，不是牢笼。</div>
+<div class="ex"><span class="lb">例1</span>① 「Colorless green ideas sleep furiously」语法完全正确但无意义——这句话说明了句法与语义的什么关系？② 用「贫乏刺激论证」为普遍语法辩护，并给出一条批评。<details class="sol"><summary>解</summary>
+① 句法与语义是<b>可分离的两个层</b>：句法合规可独立于语义被判断（母语者瞬间判断「这句子合语法」），说明句法是<b>自主的形式系统</b>（不先查词典就能验结构）——乔姆斯基用它证明「句法自主性」。反方向同样分离：电报式语言（语义清楚、句法残缺）也能被理解。<br>
+② 辩护：儿童听到的输入零碎、含错、无系统纠错（父母多只纠正「说真话」而非语法），却在 ~4 岁前掌握复杂句法（递归、空范畴「这本书我想看_」），且周期内不同儿童输入差异巨大、产出高度一致——输出比输入有<b>更丰富的结构</b>，必有内部先验蓝图（普遍语法）补足。批评：① 结构可由<b>统计学习</b>获得（婴儿对音素转换概率的敏感、Saffran 的分词实验——8 个月婴儿靠转移概率切分词界）；② 「贫乏」被夸大——儿童实际输入的语料在结构上有丰富分布；③ 第三语言现象（如汉语量词）差异巨大，说明「普遍」成分比宣称的少。</details></div>
+</section>
+
+<section id="c10s2">
+<h3>10.2　句子理解与加工</h3>
+<div class="def"><span class="lb">定义</span><b>花园幽径句（garden path）与即时加工</b>：理解是<b>逐词增量进行</b>的——每来一个词就建结构、做预测。<b>The old man the boat</b>：分析器默认「the old man=名词短语主语」，读到 the boat 才发现「man」是动词（「老人驾驶船」）——必须<b>回头重析</b>（RT 变慢、眼动回跳）。<b>框架</b>：句法分析器遵循一些<b>默认策略</b>——最小附着、后关闭（late closure：新词优先挂到当前正在建构的成分上）——大多数时候省资源，偶尔把我们带进花园。<b>语义与句法并行</b>：ERP 的 N400（语义违反：他喝了**沙发**——400ms 负波）与 P600（句法违反）是不同成分——语义与句法加工部分独立（与布洛卡/威尔尼克分离呼应）。</div>
+<div class="def"><span class="lb">定义</span><b>预期与预测加工</b>：现代共识——理解是<b>主动预测机器</b>：语境生成对下一词的概率分布，输入只做更新（类似第3章知觉的贝叶斯式）。证据：高预期词的眼动停留更短、N400 更小；「他打了个喷嚏，于是有人递来一张___」→「纸」几乎零成本。这也解释了<strong>为什么熟练读者能跳读</strong>：预测对的词根本不必细看。</div>
+<div class="ex"><span class="lb">例2</span>① 「The horse raced past the barn fell」为什么难？说出加工过程。② 「他喝的是沙发」与「他喝的是水，很 sofa」——哪个诱发 N400，哪个诱发 P600？（自造区分例）③ 从「预测加工」视角说明为什么听小说时「被剧透」反而更好懂？<details class="sol"><summary>解</summary>
+① 分析器把 raced 先解析为主句动词（马跑过谷仓），读到 fell 才发现 raced 其实是<b>省略 that 的关系从句谓语</b>（那匹被赶着跑过谷仓的马摔了）——默认策略（主句动词优先）把结构带偏，需回头重析。说明句法分析<b>不等待全部证据</b>，即时承诺、错了返工。<br>
+② 「他喝的是沙发」=语义违反（喝的动作不匹配「沙发」的语义特征）→ <b>N400</b>（语义整合失败/异常）；「他喝的是水，很 sofa」=混合：若「sofa」出现在句法位置错误（形容词位）→ 形态句法违反 → <b>P600</b>。要点：N400=语义不匹配，P600=句法/形态异常——双通道证据。<br>
+③ 预测加工：已知结局→语境生成的<b>下一词概率分布更尖锐</b>——几乎每个词都被预测命中（N400 小、眼动快、回视少）→ 加工流畅、资源可投入「情境模型」的深层理解。代价：意外成分被「我已经知道」感冲淡（叙事乐趣问题）。说明理解成本主要花在<b>预测失准的修正</b>上。</details></div>
+</section>
+
+<section id="c10s3">
+<h3>10.3　语篇与语用</h3>
+<div class="def"><span class="lb">定义</span><b>语篇理解=情境模型（Johnson-Laird / Zwaan）</b>：读者构建的不是句子堆，而是<b>事件的心理模型</b>（谁、何时、何地、何因果）。证据：读「他把钢琴抬上楼」后再认「钢琴很重」（推论属性）与「钢琴很大」一样快——提取的是<b>情境模型里的对象</b>而非句子原文；时间/空间跳跃词（「一会儿后」「与此同时」）使加工变慢——模型更新有成本。<b>指代与省略</b>：代词「他」、省略句「也是」——都靠<b>在工作记忆中保持先行成分</b>并自动绑定（工作记忆容量预测指代理解）。</div>
+<div class="def"><span class="lb">定义</span><b>语用与格赖斯会话准则</b>：交流默认遵循<b>合作原则</b>——量（不多不少）、质（真实）、关系（相关）、方式（明晰）；违反准则→听话人自动推理<b>言外之意（会话含义）</b>：「这里有点冷」=请求关窗；「他写字不错」在「谁是好医生」问答中=否定。语用是<b>以合作为默认的假设检验</b>——也是反讽、客套、外交辞令的引擎。跨文化与 ASD 者的困难常在此层（字面理解，第二层推理失效）。</div>
+<div class="ex"><span class="lb">例3</span>① 「我饿了」在三个语境下：（a）做饭前（b）考试中（c）路过餐厅——分别传达什么？用什么机制？② 「他把钢琴抬上楼…钢琴真沉」与「他抬钟上楼」——Zwaan 的实验如何证明我们建的是「对象的心理模型」而非句子记忆？<details class="sol"><summary>解</summary>
+① （a）=请求做饭（量的准则：陈述→请求的会话含义）；（b）=抱怨/无关回应（违反关系准则→讽刺或拒绝）；（c）=提议去吃饭（关系准则+常识框架）。机制：听者默认<b>合作</b>——假定对方说的话<b>相关且必要</b>，于是把违反表面解释的句子<b>推断</b>出隐藏意图（格赖斯推理）。同句不同义=语用层以语境为输入的推理（句子语义不变，情境模型决定含义）。<br>
+② Zwaan 的对象属性实验：句子隐含对象属性（抬上楼→钢琴大且重；挂上墙→小且轻），随后对「钢琴很重」的再认判断——由<b>情境模型中的对象表征</b>驱动，与是否字面读过该句无关。含义：理解输出=事件/对象的心理模型（含推论属性），句子表层很快丢失（记忆的「要旨保留、表层遗忘」——Sachs 的经典证据）。对教学：让学生构建情境模型（画图、类比、举例）比背句面更接近理解的实质。</details></div>
+</section>
+
+<section id="c10s4">
+<h3>10.4　语言习得与双语</h3>
+<div class="def"><span class="lb">定义</span><b>习得的里程碑与敏感期</b>：咿呀期（~6 月，全部语言咿呀→母语化）→ 单词句（1 岁）→ 电报句（1.5–2 岁，丢功能词）→ 语法爆发（2–3 岁，过度规则化：「他 goed」——<b>过度规则化是规则习得的证据</b>：孩子没听过「goed」，是从规则生成的）。<b>敏感期效应</b>：青春期后习得第二语言<b>口音与句法</b>难以完全本地化（Johnson & Newport：2 岁前移民者≈母语，越晚越差；但词汇可终身习得良好）——「敏感期更易，非唯一窗口」的又一例（与第2章可塑性一致）。</div>
+<div class="def"><span class="lb">定义</span><b>双语认知</b>：双语者的两套语言<b>并行激活</b>（看跨语言同形词也被激活）→ 需要中央执行<b>持续抑制</b>无关语言。争议后的共识：双语经验对<b>执行控制的训练效应小且情境依赖</b>（「双语优势」的大效应多来自发表偏倚）；<b>明确的益处</b>：① 语言切换的元语言意识↑；② <b>认知储备</b>——终生双语与痴呆发病推迟的流行病学关联（机制：更密集的语义网络与控制经验）。双语的「干扰成本」是真实的（命名更慢、话到嘴边更多）——收益与成本并存。</div>
+<div class="ex"><span class="lb">例4</span>① 「他 falled down」——这个错误为什么反而证明语法在发展？② 「学外语要趁早」这句日常判断哪些部分对、哪些不准确？③ 双语者说话偶尔「卡壳、夹英文」——用并行激活+抑制机制解释。<details class="sol"><summary>解</summary>
+① 「goed」是<b>过度规则化</b>：孩子没有从输入听到过它，是把规则（动词+ed）主动应用于不规则动词——证明其头脑中存在<b>生成的规则表征</b>（而非逐句模仿）；错误出现在「先会 irregular（went）→学会规则→重新犯goed」的 U 形曲线——规则获得与词汇记忆两个系统交接的典型时刻（规则系统与样例记忆并存，呼应 8.1）。<br>
+② 对：① <b>语音</b>层面确有敏感期——青春期后习得新音素范畴极难（口音几乎不可消除）；② 早期双语的句法直觉更「母语化」。不准确：① <b>词汇与语义</b>可终身高效习得（成人词汇习得速度更快、策略更成熟）；② 「过了 7 岁学不会」是误读——各维度有不同敏感期曲线，成人习得是「路径不同、上限略低」，不是「不可能」。<br>
+③ 双语的两套词汇系统<b>并行激活</b>（听到「书」，德语 Buch 也被部分激活）→ 正确产出需要中央执行<b>抑制非目标语言</b>；抑制不完美或执行资源被占用（疲劳、注意力分散）→ 被抑制语言的部分激活「漏」出来——「卡壳」与「话到嘴边」增多、借词混入（夹英文）。这是<b>并行激活的正常代价</b>，不是语言混乱；长期看也正是这种「持续抑制练习」被认为与认知储备相关。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 五层级（音素/音节韵律/词素/句法/语义语用），每层独立可错；句法自主（Colorless green ideas）；② 递归=无限生成引擎；普遍语法（贫乏刺激）vs 统计学习；温和语言相对论；③ 理解=即时预测加工：花园幽径句、late closure、N400（语义）/P600（句法）双通道；④ 语篇=情境模型（对象属性实验）；语用=格赖斯合作原则+会话含义推理；⑤ 习得里程碑+过度规则化（规则习得证据）；敏感期（语音严、词汇松）；双语=并行激活+抑制成本+（小幅）执行训练与认知储备。</div>
+</section>
+
+<h2 class="chapter" id="ch11">第十一章　问题解决与创造性<small>从状态A到状态B：策略、阻碍与顿悟</small></h2>
+<p>写不出开头、修不好 bug、谈判卡住——问题解决的共同结构是：当前状态 → 目标状态之间隔着<b>你没有现成走法的路</b>。本章把这条路工程化：问题的定义与阶段（11.1）、算法与启发式策略（11.2）、阻碍与顿悟（11.3）、创造性的认知配方（11.4）。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第8章（图式与功能固着的关系）、第5章（工作记忆=手段-目的分析的操作台）、第2章（系统1/系统2）。<b>支撑后续</b>：第12章的判断与决策就是「目标不明确的问题解决」——启发式的双刃在两章贯穿；顿悟与孵化效应呼应第4章走神。</div>
+<div class="tip"><span class="lb">大白话</span><b>问题解决=在地图上找路</b>。三个升级：① 「问题」由三件套定义：初始状态、目标状态、<b>合法操作</b>——很多「难题」换一个操作定义就解了（重新表征的力量）；② 高手不是更聪明地「算」，而是<b>存</b>——棋类大师靠几万组块的模式库（第5章 SF 的强化版），新手靠通用搜索；③ 顿悟不是天降灵感，而是<b>表征的突然重构</b>（换一张地图）——重构可以被「孵化」（歇一歇）和「提示」促成。</div>
+
+<section id="c11s1">
+<h3>11.1　问题解决的三阶段</h3>
+<div class="def"><span class="lb">定义</span><b>问题的结构与阶段</b>：问题=初始状态+目标状态+<b>算子</b>（合法操作）+约束。阶段（Newell & Simon 的通用问题解决者 GPS 框架）：① <b>表征</b>（把问题在头脑中建成「问题空间」——这一步决定生死）；② <b>搜索</b>（在空间中找解路径）；③ <b>评估与定势</b>（验证解、复盘）。<b>问题空间的经典化：河内塔</b>——三根柱 n 个盘，规则一次移一盘、大盘不压小盘——用最小可控行为研究人的搜索策略（人的典型策略：由「子目标」驱动的手段-目的分析）。</div>
+<div class="def"><span class="lb">定义</span><b>表征决定成败：负启动问题的启示</b>：Kaplan & Simon 的<b>点响子问题</b>（四张牌的响子数：哪张牌特殊？）——把问题表征为「数对」的人秒解（16 = 唯一平方数），逐个尝试者死磕。含义：<b>换表征（数字/图形/关系）=换问题空间</b>；专家的「一看到题就知道怎么解」=识别出了正确的表征类型（与第5章组块、第8章图式同源）。</div>
+</section>
+
+<section id="c11s2">
+<h3>11.2　策略：算法与启发式</h3>
+<div class="def"><span class="lb">定义</span><b>算法（algorithm）vs 启发式（heuristic）</b>：算法=保证解出但可能天文数字成本（穷举：走遍迷宫每条路）；启发式=不保证最优但<b>快而省</b>（经验法则）。<b>三大通用启发式（Newell & Simon）</b>：① <b>手段-目的分析（means-ends analysis）</b>：比较当前与目标差异→选能缩小最大差异的算子→若有子障碍，先设<b>子目标</b>消障碍（河内塔、找航班转机的通用逻辑）；② <b>登山法（hill climbing）</b>：每步选「离目标更近」的一步——缺陷：<b>看不到全局、可能卡在局部峰值</b>（必须「先变差」才能到更优的路会被拒绝——对应顿悟题）；③ <b>逆向工作法（working backward）</b>：从目标倒推（证明题、数独、含明确终局的任务最高效）。</div>
+<div class="def"><span class="lb">定义</span><b>专家与新手差异（国际象棋，Chase & Simon）</b>：大师能 5 秒记住<b>真实棋局</b> ~20+ 子（≈新手 3–4 倍），但记<b>随机摆盘</b>与新手无异——记忆优势只在<b>有意义的模式</b>上（~5 万组块的棋局词典）。<b>专家优势的来源</b>：① 大量领域组块（识别 > 搜索）；② 按深层结构（物理原理）而非表层（题目外观）分类问题（Chi 的物理题分类实验）；③ 元认知：更擅长评估自己解题状态。<b>代价</b>：功能固着（对老工具的刻板用法）与 Einstellung（旧方法惯性）。</div>
+<div class="ex"><span class="lb">例1</span>① 「异地见客户」任务：用手段-目的分析分解（含一个子目标）。② 登山法在什么类型的问题上必然失败？举例。③ 逆向工作法最适合哪类问题？给两个日常例子。<details class="sol"><summary>解</summary>
+① 差异=「在客户所在城市 A」→ 选差异最小化算子「买票/开车去 A」→ 子障碍「没票」→ 设子目标「获得票」→ 选算子「线上抢/找代理/改签」→ 若再遇「支付失败」→ 子子目标……本质：把大差异分解为<b>可依次消除的小差异树</b>，每次操作都指向「缩小最大差异」，子目标只是中间垫脚石。<br>
+② 需要「先远离目标」的问题：迷宫里的<b>绕行</b>（必须暂时走远）、解开缠绕的绳结（先松后紧）、投资中的止损（短期看变差）。登山法只接受「每步更近」，在这些任务上会拒绝唯一正确的「先退后进」步——这正是它与手段-目的分析（允许子目标偏离）的本质区别。<br>
+③ 终局明确、前向分支爆炸的问题：① 数学证明（从结论倒推所需条件）；② 数独/逻辑谜题（从确定的终局约束反推）；③ 日常：装修（从「入住日」倒排工期）、离职谈判（从「想要的离职日」倒排交接与谈话时点）。</details></div>
+</section>
+
+<section id="c11s3">
+<h3>11.3　阻碍与顿悟</h3>
+<div class="def"><span class="lb">定义</span><b>功能固着（functional fixedness）</b>：只看到物体的<b>习惯功能</b>，看不到新用法——Duncker 的蜡烛问题（图钉盒当「平台」而非「容器」）；Maier 的双绳问题（钳子当「钟摆锤」）。<b>Einstellung（定势）</b>：旧解法惯性阻碍更优新解（Luchins 水壶题：连续多题用「B-A-2C」后，明显更简单的题仍用旧公式）。<b>本质</b>：两者都是<b>图式的阴影</b>（第8章）：图式给快捷，也预设了「东西是怎么用的」。</div>
+<div class="def"><span class="lb">定义</span><b>顿悟（insight）与表征重构</b>：顿悟=问题表征的<b>突然重构</b>——从「无效空间」跳到「有效空间」（Köhler 的黑猩猩苏丹：把「竿子」从「食物」重类为「加长的手臂」）。<b>经典任务</b>：九点连线（跳出「正方形」的隐式约束）、火柴算术（358-109=302 → 改一根火柴：把 9 改 5 的思路 vs 「改 3 为 2」……正解=把一根火柴从等号拿走成 ≠？不——「把一根火柴移到使 3 变 9」等变式——核心=重构「不能动哪根」的隐含假设）。<b>孵化效应（incubation）</b>：卡壳后搁置一段时间，回来解出率上升——机制：① <b>遗忘错误定势</b>（旧思路的活性衰减，不再压制新路）；② <b>选择性遗忘/无意识扩散激活</b>（休息时语义网络继续低强度扩散）。<b>不是「躺着就有灵感」</b>：孵化前必须有充分的<b>准备期</b>（知识密度），否则只是遗忘。</div>
+<div class="ex"><span class="lb">例2</span>① 蜡烛问题：为什么把图钉盒「倒空、钉墙上、当烛台」对多数人难？给出设计一个「预防功能固着」的教学提示。② 用「孵化效应」给「写论文卡住」制定策略（说明机制）。③ Einstellung 在「资深员工带新人」场景的表现与对策。<details class="sol"><summary>解</summary>
+① 图钉盒的<b>容器图式</b>压制了「平面/平台」表征——功能固着使「盒子=装东西」遮蔽「盒子=一块硬板」。预防提示：① <b>命名降格</b>——把物品叫成中性名（「一块硬纸板」而非「盒子」），去除功能词；② 列举属性（硬、轻、可钉——而非「装」）；③ 让他人（新手/儿童）先说想法——他们的图式负担更轻。<br>
+② ① <b>立刻写不下去时停</b>（20 分钟到一晚）：让「错误定势」的激活衰减（不是浪费时间——是清理搜索空间）；② 停时做<b>低相关任务</b>（散步/洗碗）而非刷相关资料（避免新干扰+占用工作记忆）——给扩散激活留通道；③ 回来后<b>换表征重入</b>（列大纲→口述→手写换打字）：强迫新问题空间；④ 备份策略：卡住前先留<b>「上次写到哪+下一步选项」备忘</b>（降低重启成本）。核心：孵化=遗忘错误路径+无意识激活，前提是先有充足准备期。<br>
+③ 资深者把「上次解决旧问题时成功的套路」自动套到新问题（Einstellung）：旧方案复杂但对新题「也能跑」，于是看不到更简单的路；还可能否定新人的「简单解」（「我试过/规矩就这样」）。对策：① 交代解法时<b>连「为什么这样选」一起交代</b>（把套路标为「当时的启发式」而非「真理」）；② 新人先提解法、老手后说（避免定势污染）；③ 定期用「从零开始你会怎么做」复盘现行流程。</details></div>
+</section>
+
+<section id="c11s4">
+<h3>11.4　创造性</h3>
+<div class="def"><span class="lb">定义</span><b>创造性的两个标准与发散思维</b>：创造性=<b>新颖 + 有用</b>（缺一不可：胡乱联想新颖无用）。<b>发散思维（divergent thinking）</b>：对一个开放问题生成多样答案的能力（「砖头的 100 种用法」—— Guilford 的经典测量：流畅性/灵活性/独创性/精致性）；与之相对<b>收敛思维</b>（收敛到唯一解）。<b>两者协作</b>：发散生成选项，收敛筛选与打磨（创造性=发散+领域知识+收敛执行）。</div>
+<div class="def"><span class="lb">定义</span><b>创造的过程观（Wallas 四阶段）</b>：<b>准备</b>（知识密度、深潜问题）→ <b>孵化</b>（搁置——第11.3 的机制）→ <b>顿悟/照亮</b>（重构出现）→ <b>验证</b>（收敛思维打磨，多数顿悟在此死掉或变好）。<b>远距离联想（Mednick）</b>：创造性者的语义网络「更平坦」——远距离概念间连接更易激活（「鞋-铅笔-梳子」→「刷子/头」式的远程关联能力）；证据：创造性个体在偏离典型词义的任务上更快，且有<b>更广的扩散激活</b>（与第6章网络同源）。</div>
+<div class="ex"><span class="lb">例4</span>① 设计「用认知科学原理提升一个团队的创造性产出」的流程（至少 4 条，各注明原理）。② 「创造性=发散思维」这句话哪里对哪里错？③ 从「远距离联想」与「组块」的张力说明：为什么创造性既需要知识又需要「忘掉知识」。<details class="sol"><summary>解</summary>
+① ① <b>准备期知识轰炸</b>（输入密度=孵化与顿悟的前提——Wallas）；② <b>发散阶段禁评判</b>（保护发散思维；把收敛思维后置——评判会压制生成）；③ <b>用「属性列举/中性命名」打破功能固着</b>（11.3）；④ <b>孵化节点</b>：发散后强制搁置 1 天再收敛（孵化效应：错误定势衰减）；⑤ <b>远距联想练习</b>（随机词强制关联——拉平语义网络）；⑥ 收敛时用「新颖+有用」双标准打分（创造性两标准）。<br>
+② 对的部分：发散思维确实是创造性的<b>必要成分</b>（生成选项、多样联想）且可测量（Guilford 任务）。错的部分：① 创造性还必须<b>收敛筛选+领域知识</b>（无知识的发散=无用的脑暴）；② 发散测验与真实创造性成就的相关弱（预测效度有限）；③ 创造性高度<b>领域依赖</b>（音乐创造不靠「砖头用法」的流畅度）。修正公式：创造性=领域知识 × 发散生成 × 收敛打磨 × 动机/环境。<br>
+③ 创造性需要<b>组块</b>（大量领域知识=专家的深层模式识别，Chi；没有知识则「新颖」空洞）与<b>「忘掉」部分知识</b>（Einstellung/功能固着的反面——知识以定势压制新路；远距离联想要求远概念可被激活而非被强组块封锁）。张力解法：<b>孵化（让旧定势衰减）+ 发散任务（拉平网络）+ 跨领域输入（增加远连接）</b>——「精通而后解放」（learn the rules like a pro, so you can break them like an artist）的认知学版本。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 问题=初始态+目标态+算子+约束；<b>表征决定生死</b>（点响子：换成「数对」表征秒解）；② 策略：算法（保证但贵）vs 启发式（快而省）：手段-目的分析（子目标）、登山法（局部峰值陷阱）、逆向工作法；③ 专家=模式词典（Chase & Simon 的真实/随机棋局分离）+深层结构分类+功能固着的代价；④ 阻碍：功能固着（蜡烛）、Einstellung（水壶）=图式的阴影；顿悟=表征重构；孵化=遗忘错误定势+扩散激活（需先有准备期）；⑤ 创造性=新颖+有用；发散+收敛；Wallas 四阶段；远距离联想（平坦语义网络）；「懂而后破」。</div>
+</section>
+
+<h2 class="chapter" id="ch12">第十二章　推理、判断与决策<small>理性的边界：演绎归纳、启发式偏差、框架效应与元认知</small></h2>
+<p>医生说「检查结果阳性」，你该担心到什么程度？「买涨价股还是跌价股」怎样被措辞操纵？本章是全书的收官——思维的<b>决策引擎</b>：演绎与归纳推理的结构（12.1）、启发式与偏差（12.2）、框架与损失厌恶（12.3），以及检视自身思维的<b>元认知</b>（12.4）。前十一章的图式、网络、工作记忆都在这里汇合成「人如何做决定」。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第8章（图式=代表性偏差的机制）、第6章（可得性=激活强度）、第2章（双加工：系统1自动/系统2控制）。<b>支撑后续</b>：决策偏差与经济行为（行为经济学）、司法（目击与证据评估）、医疗（诊断推理）、消费与政策（框架/默认选项设计）。</div>
+<div class="tip"><span class="lb">大白话</span><b>人不是「迷你计算器」，是「有套路的猜手」</b>。三个升级：① 大多数判断不走逻辑推理，走<b>捷径</b>（启发式）——捷径在多数场景高效，但 systematically（系统性地）在特定情境出错（偏差）；② 偏差不是「蠢」，是<b>系统1在错误场景的合理输出</b>（代表性=「像谁就归谁」，可得性=「好想起就觉得多」）；③ 对策不是「更努力」，而是<b>改条件</b>：用频率而非概率表达、用基数率而非综合印象、用损失/收益双框架复核、用元认知自查「我真的在思考还是只在感觉」。</div>
+
+<section id="c12s1">
+<h3>12.1　演绎与归纳推理</h3>
+<div class="def"><span class="lb">定义</span><b>演绎推理（deduction）</b>：从一般前提到必然结论（若前提真、形式有效，结论必真）。<b>三段论</b>：大前提+小前提→结论。<b>常见错误</b>：① <b>信念偏差</b>——逻辑有效但结论荒谬（或反之）时，人偏向按「结论可不可信」而非「形式是否有效」判断（Evans：违反逻辑但可信的结论更易被判「有效」）；② <b>气氛效应</b>——两前提都是「所有」，结论倾向也用「所有」；③ <b>肯定后件</b>（若P则Q；Q真→P真？错误——灯亮不一定因开关）。<b>沃森选择任务（Wason, 1966）</b>：四张牌（A、K、4、7），验证「若牌面字母则背面偶数」→ 多数人翻 A 和 4（错）——正确应翻 A（要否定后件：背面须偶数）和 7（背面须字母）；<b>4 不用翻</b>（背面字母不违反规则）。翻对率仅 ~10%。<b>但</b>：把规则改写成<b>社交契约</b>（「喝啤酒必须 18+」→ 翎啤酒者、未 18 者要查）——同一逻辑结构，翻对率飙升 ~70%！<b>解读</b>：人不是空逻辑机，是<b>领域专用</b>的推理器——对「欺骗检测」进化特化的模块（Cosmides & Tooby 的切斑理论）。</div>
+<div class="def"><span class="lb">定义</span><b>归纳推理（induction）</b>：从特例到一般（可被证伪，不能被证明）；关键参数：样本质、代表性、样本量敏感度。<b>贝叶斯推理</b>：判断「阳性结果有多少是真的」需结合<b>先验（基础率）</b>——<b>基础率谬误</b>的经典：某病患病率 0.1%（先验极低），检测灵敏度 99%、假阳率 5%——阳性后「真有病」概率？多数人（含医生）答 99%——<b>真值约 2%</b>（10000 人中：10 个患者→~10 阳性；9990 健者→~500 假阳；真患/总阳≈10/510）。机制：忽略先验，只看「检测有多准」（代表性：像不像「真有病」的典型）。</div>
+<div class="ex"><span class="lb">例1</span>① 沃森任务：为什么「啤酒-18岁」版本大家翻对了，抽象字母版不会？② 用基础率谬误解释「检测阳性别恐慌，先看这种病有多常见」。③ 「天鹅是白的→所有天鹅都是白的」暴露归纳推理的什么根本性质？<details class="sol"><summary>解</summary>
+① 抽象版需要纯粹的<b>形式逻辑运算</b>（否定后件）——系统2负担重、默认被系统1的「翻有字母的和偶数」代表性替代；社交版激活了<b>进化特化的「欺骗检测」模块</b>——「查可能违反契约的人」是现成的高阶启发式，无需形式推理。说明：推理表现的巨大差异由<b>内容的可适性</b>决定，而非逻辑能力本身——「理性=启用正确的领域模块」。<br>
+② 检测准确率（99%）是<b>条件概率</b>（有病→阳性），你面对的是<b>反向概率</b>（阳性→有病）——后者需用<b>先验（基础率）</b>折算。病越罕见，健康人数基数越大 → 假阳的绝对数（5%×9990≈500）远超真阳（99%×10≈10）→ 阳性大概率是假阳。对策：要求医生「用频次表达」（「每 10000 人测试，约 510 阳性，其中仅 10 真患病」）——频次格式大幅降低谬误。<br>
+③ 归纳推理的结论<b>永远不能被前提保证</b>（黑天鹅问题）：有限样本→普遍结论的跳跃依赖「样本代表性」假设，而该假设自身不可归纳证明（休谟的归纳问题）。实用：① 归纳结论应随<b>反例</b>更新（贝叶斯式）而非守恒；② 关键是「样本的代表性」而非「数量大」；③ 所有「我认识的都…」式概括都要过「基础率+样本偏差」两道检查。</details></div>
+</section>
+
+<section id="c12s2">
+<h3>12.2　概率与启发式偏差</h3>
+<div class="def"><span class="lb">定义</span><b>代表性启发式（Kahneman & Tversky）</b>：判断「某物属于类别A的概率」≈评估「它<b>像</b>A的典型样例的程度」。<b>衍生偏差</b>：① <b>忽视基础率</b>（上例）；② <b>合取谬误</b>——「琳达：哲学系毕业、参加社会运动」——判断「琳达是（a）银行柜员（b）银行柜员+女权主义者」谁更可能？多数人选（b）——但（b）是（a）的子集，概率必更小！机制：小故事「像不像典型女权者」压过了逻辑；③ <b>小数法则</b>——把小样本当成大样本（「连续 5 次正面后，下次反面的几率更大？」——独立性被忽视，赌徒谬误）。</div>
+<div class="def"><span class="lb">定义</span><b>可得性启发式</b>：判断「某事发生的频率/概率」≈评估「<b>能多快想到例子</b>」。受<b>激活强度</b>（第6章扩散激活）而非真实频率支配——<b>偏差源</b>：① <b>近因</b>（刚看过坠机新闻→高估坠机率）；② <b>媒体显著性</b>（暴力/奇异事件被过度报道）；③ <b>个人经历</b>（身边有人中彩票→高估中奖率）；④ <b>生动性</b>（细节生动的叙述更「可得」）。<b>相关偏差</b>：<b>锚定效应</b>——数值判断被初始值（锚）拉偏（轮盘转出 65 后问「非洲国家在联合国的占比」——估高；65 恰好是锚）——锚定与「调整不足」双机制。</div>
+<div class="ex"><span class="lb">例2</span>① 「琳达问题」多数人选子集（b）——写出「合取谬误」的逻辑矛盾，并用代表性说明。② 「新闻里都是诈骗，我身边就有人被骗 → 现在人人被骗」——用可得性+媒体显著性拆解。③ 「先出价的人占便宜」是什么效应？给谈判者两条对策。<details class="sol"><summary>解</summary>
+① 逻辑矛盾：「柜员+女权」是「柜员」的子集——<b>任何在子集里的人必在全集里</b>，故 P(柜员∩女权) ≤ P(柜员)。选（b）=认为子集概率更大=逻辑必错。代表性解释：琳达的描述（哲学+社会运动）高度匹配「女权主义者的典型画像」——判断被「故事的整体相似度」驱动（像一个典型），而非按集合关系计算概率。系统1输出的是<b>叙事合理性</b>，不是概率。<br>
+② ① <b>可得性</b>：判断诈骗率时，大脑用「想到例子的难易」代替「真实频率」；② <b>媒体显著性</b>：诈骗新闻因戏剧性被过量报道——「可想到的」严重超额（沉闷的诚实交易不上新闻）；③ <b>个人经历的样本偏差</b>：身边案例是小而有偏样本（且「被骗了会大谈」——幸存者偏差的反向版本）；④ 修正：查<b>基础率</b>（官方统计的实际受骗率）与<b>分母</b>（多少报道对应的总体人次数）。<br>
+③ <b>锚定效应</b>：先出价者设定锚，后续讨论被拉向该锚（即使锚任意）。对策：① <b>反锚</b>——尽快给出自己基于数据的锚，或让对手先亮牌；② <b>理由化偏离</b>——把出价理由（成本、市场数据）作为「锚的一部分」一起摆出，令对手的调整有据可依；③ 心里预设「对方的锚是策略性的」——主动下调其权重（元认知修正）。</details></div>
+</section>
+
+<section id="c12s3">
+<h3>12.3　框架与损失厌恶</h3>
+<div class="def"><span class="lb">定义</span><b>前景理论（Kahneman & Tversky, 1979）</b>：人对「得与失」的价值函数不对称——<b>损失厌恶</b>（loss aversion：损失的心理权重 ≈ 同额收益的 2 倍；「丢 100 的痛 > 得 100 的喜」）；<b>参照点依赖</b>（得/失不是绝对财富，是相对<b>参照点</b>的变化）；<b>递减敏感性</b>（价值函数呈 S 形——100 vs 200 的差距感 > 1100 vs 1200）。<b>框架效应（framing effect）</b>：同一事实因<b>措辞/参照点</b>不同而决策翻转——<b>亚洲疾病问题</b>：600 人生命，「方案 A 能救活 200 人」（72% 支持）vs「方案 A 会有 400 人死」（22% 支持）——同一方案！「救活」框架=收益域→风险规避；「死掉」框架=损失域→风险寻求。</div>
+<div class="def"><span class="lb">定义</span><b>其他经典效应与去偏</b>：① <b>沉没成本谬误</b>——已投入的成本不应影响未来决策，却强烈影响（「票都买了，不好看也得看完」）；② <b>确认偏差</b>——主动寻找支持已有观点的证据、冷落反证（Wason 的 2-4-6 任务）；③ <b>过度自信</b>——校准曲线低于对角线（「99% 确定」的事 ~80% 对）；④ <b>后见之明偏差</b>——事后觉得「早就知道」；⑤ <b>默认选项的强大</b>——器官捐献率在「默认同意」国家 ~90%，在「默认不同意」国家 ~10%——「选择架构」的力量（Thaler & Sunser 的「助推」nudge）。<b>去偏策略</b>：换格式（频次/因果）、换参照点（双框架复核）、预注册判断（防后见）、外部视角（base rate 先于个人直觉）、「如果是别人我会怎么建议」（去自我中心）。</div>
+<div class="ex"><span class="lb">例3</span>① 「手术成功率 90%」vs「手术死亡率 10%」——家属更愿接受哪个？这是什么效应？给出「医疗决策中的公平呈现」规则。② 「已投入 3 年的失败项目还要继续吗」——用沉没成本与理性决策给出分析框架。③ 「默认不勾选的隐私选项」为什么大多数人从不改？这对产品设计者提出什么伦理要求？<details class="sol"><summary>解</summary>
+① 更愿接受「成功率 90%」。这是<b>框架效应</b>（收益域 vs 损失域）+<b>损失厌恶</b>（「死 10%」被放大权重）。公平呈现规则：① <b>双框架并列</b>（同时给存活率与死亡率）；② 用<b>自然频次</b>（「每 100 位手术者，90 位存活，10 位死亡」）；③ 时间/质量维度都给（不只「手术成功率」，还有「5 年生存率、并发症率」）；④ 避免按偏好选择性呈现（那是框架操纵而非告知）。<br>
+② 理性决策只看<b>未来收益与成本</b>——已投入的 3 年是沉没成本，<b>与未来无关</b>（除非其带来新信息）。正确框架：「假如今天我还没做这个项目，以现在的信息我愿意投入剩下的资源吗？」若答案是否→ 停止；若是→ 继续（且与已投入无关）。沉没成本谬误的来源：① 损失厌恶（停=确认损失）；② 决策者避免「承认浪费」的自我形象成本；③ 社会问责（对他人解释成本）。对策：预注册「继续/退出标准」+ 让不相关同事做「局外评审」。<br>
+③ <b>默认选项/状态偏差（status quo bias）</b>：改变=要付出的努力+决策负担+可能的损失感；默认=无需决策的「损失厌恶安全区」+「选择的 Metadata」被解读为「官方推荐」。伦理要求：① 默认值=影响巨大（私人数据、长期金钱）→ 设计者承担<b>更高的透明与可逆性义务</b>（醒目提示、一键退出）；② 不应利用默认去实现用户明确会拒绝的目的（暗模式）；③ 「助推」的伦理边界=透明、可逆、公共利益（Thaler 的「自由家长制」）——因为「不设置默认」也是一种默认（不存在的无偏设计）。</details></div>
+</section>
+
+<section id="c12s4">
+<h3>12.4　元认知与良好决策</h3>
+<div class="def"><span class="lb">定义</span><b>元认知（metacognition）</b>：「对认知的认知」——<b>监测</b>（我知道什么？我理解了吗？）与<b>控制</b>（调整策略/时间分配）。核心工具：① <b>判断与感受的关系</b>——「流畅性」被当作「已掌握」的证据（读书时的「啊，好熟悉」=流畅感，非学会——第6章的回声）；② <b>校准（calibration）</b>——自信度与正确率的匹配度：良好校准需反馈+分散判断+避免过度自信；③ <b>学习的元认知错觉</b>——重读、划线产生高流畅感（错误地预测「记住」），而测试（提取）虽当下难，却真正提升长期保持（Dunlosky：实践测试 + 分散学习是<b>高效技术</b>）。</div>
+<div class="def"><span class="lb">定义</span><b>良好决策的「认知工具箱」</b>：① <b>识别哪个系统在运行</b>——重要决策主动<b>启动系统2</b>（慢下来、列利弊、外化表格）；② <b>找基率</b>——判断「某人/某事」前先问「这类事的普遍情况如何」；③ <b>双框架复核</b>——把问题同时表述为「收益」和「损失」各一次；④ <b>预验尸（pre-mortem）</b>——决策前假设「一年后失败了」，倒推原因（对抗确认偏差+过度自信）；⑤ <b>决策清单/外部化</b>——把权重写下来（对抗「叙事合理性」的代表性偏差）；⑥ <b>概率思维</b>——放弃「确定」，用区间与概率表达信念，用<b>反馈闭环</b>更新。</div>
+<div class="ex"><span class="lb">例4</span>① 「重读 5 遍感觉很牢，考出来很差；做 1 套题很痛苦，考得很好」——用元认知「流畅性 vs 真实掌握」拆解。② 「医生直觉：这个病人不对劲」——什么时候该信、什么时候该疑？③ 给「买不买这支股票」的决策清单（5 条，各基于本章一个偏差）。<details class="sol"><summary>解</summary>
+① 重读产生的「熟悉感」来自<b>感知流畅性</b>（再次看到很顺）——它被元认知<b>错误地当作</b>「我已掌握」的证据（元认知误报）；而做题产生的是<b>提取</b>动作（真正的记忆使用），当下难=合意困难，是对记忆通路的真实训练。考试测的恰是「提取」，而非「再认的流畅」。对策：用「自测成绩」而非「感觉熟」作为学习进度的仪表盘。<br>
+② <b>该信</b>：① 领域内、有大量模式库（专家组块，第11章）；② 有即时、明确反馈的环境（「直觉训练有效」的条件——Kahneman & Klein）；③ 线索间关系稳定。该疑：① 基率低的判断（报警系统的高假阳）；② 缺反馈/反馈滞后的领域（政治预测、选股）；③ 有强烈情绪/利益卷入时（可得性与确认偏差被放大）。实践：直觉用作「警报」，不直接用作结论——触发的是<b>系统2的专项检查</b>（「哪里不对劲？基率是什么？」）。<br>
+③ ① <b>基率检查</b>：这支股票所属行业/类别的历史回报分布？（对抗代表性——「这家公司像赢家」≠「高回报概率」）；② <b>可得性审查</b>：「我最近听到的都是利好新闻？」（媒体显著性）；③ <b>损失/收益双框架</b>：亏 30% 会怎样？（损失厌恶常让「怕错过」压过「怕亏损」的对称检查）；④ <b>预验尸</b>：一年后亏了 40%，最可能的原因是？（对抗过度自信+确认偏差）；⑤ <b>决策清单+预设退出</b>：写下买入理由与「卖出条件」（对抗事后合理化+沉没成本）；（⑥ 元认知：我在做「投资」还是在「娱乐/社交」？——识别决策的真实目标）。</details></div>
+<div class="sum"><span class="lb">本章要点</span>① 演绎=必然；错误：信念偏差、气氛效应、肯定后件；沃森任务+「社交契约版」飙升→<b>领域专用推理器</b>（欺骗检测模块）；② 归纳=可证伪；贝叶斯需先验——<b>基础率谬误</b>（用频次格式去偏）；③ 代表性（合取谬误、小数法则/赌徒谬误）、可得性（媒体显著/近因/生动）、锚定；④ 前景理论：损失厌恶（~2 倍）+参照点依赖 → <b>框架效应</b>（亚洲疾病问题）；沉没成本、确认偏差、过度自信、后见之明、默认选项的力量（助推）；⑤ 元认知=监测+控制；流畅性错觉（重读 vs 测试）；校准；良好决策=启动系统2+找基率+双框架+预验尸+外部化+概率思维。</div>
+</section>
+
+<h2 class="chapter" id="appA">附录A　大白话手册<small>每章一句话本质 + 生活中的认知心理学</small></h2>
+<h3 id="appA1">A.1　每章一句话本质</h3>
+<table>
+<tr><th style="width:18%">章节</th><th>一句话本质</th></tr>
+<tr><td>1 导论</td><td>心智是信息加工系统，看不见就用<b>反应时与设计</b>让它显形。</td></tr>
+<tr><td>2 神经基础</td><td>亿万个「放电/不放电」的单元连接出全部认知；<b>共放电的连接更牢</b>。</td></tr>
+<tr><td>3 知觉</td><td>知觉不是照相，是<b>感觉证据×先验知识</b>的最佳猜测——错觉是规则的合理过火。</td></tr>
+<tr><td>4 注意</td><td>注意是意识的守门员：<b>没被注意的东西，感觉上不存在</b>；切换有税。</td></tr>
+<tr><td>5 工作记忆</td><td>意识的桌面又小又快（4±1 个组块）——<b>组块化是性能的杠杆</b>。</td></tr>
+<tr><td>6 长时记忆</td><td>能否取到书，取决于入库时留了多少<b>检索把手</b>；「再取一次」胜过「再读十遍」。</td></tr>
+<tr><td>7 记忆过程</td><td>遗忘多半是<b>找不到</b>不是丢了；记忆是重构不是回放——「记得清楚」不等于「真」。</td></tr>
+<tr><td>8 知识表征</td><td>概念是带权重的网+剧本；剧本让理解飞快，也<b>自动脑补</b>从未发生的细节。</td></tr>
+<tr><td>9 心象</td><td>心象是没屏幕的显示器：像图（旋转要时间）又不是图（可被解释改写）。</td></tr>
+<tr><td>10 语言</td><td>有限规则生成无限句子；理解是<b>即时预测</b>，意义一半在言外。</td></tr>
+<tr><td>11 问题解决</td><td>先换表征再搜索；<b>阻碍来自图式</b>（功能固着），顿悟=地图换了。</td></tr>
+<tr><td>12 推理决策</td><td>人是<b>有套路的猜手</b>：捷径高效但系统性偏差；对策是改条件，不是更努力。</td></tr>
+</table>
+<h3 id="appA2">A.2　生活中的认知心理学</h3>
+<table>
+<tr><th style="width:30%">场景</th><th>用哪章解释</th></tr>
+<tr><td>进了厨房忘了要拿什么，回客厅又想起来</td><td>第7章编码特异性：门口的情境才是提取线索。</td></tr>
+<tr><td>读完一页完全不记得说了什么</td><td>第4章走神（DMN 抢占执行网络）+第5章工作记忆断档。</td></tr>
+<tr><td>「这个单词眼熟但想不起意思」</td><td>第7章话到嘴边（TOT）=提取失败，存储完好。</td></tr>
+<tr><td>「上次就是这么修好的」结果越修越坏</td><td>第11章 Einstellung 定势；旧套路的惯性。</td></tr>
+<tr><td>商品标「原价 999 现价 299」</td><td>第12章锚定+参照点依赖：原价只是个锚。</td></tr>
+<tr><td>「免费体验」之后忍不住办卡</td><td>第12章互惠与损失厌恶；免费是降低准入的框架。</td></tr>
+<tr><td>边开车边打电话（免提也觉得没事）</td><td>第4章多资源模型：省了眼睛，省不了中央资源。</td></tr>
+<tr><td>熬夜背书第二天全忘</td><td>第6章：睡眠=巩固窗口；熬夜=放弃归档。</td></tr>
+<tr><td>「这药 90% 有效」听着比「10% 无效」好</td><td>第12章框架效应：同一事实，参照点不同。</td></tr>
+<tr><td>背电话号码靠默念撑到拨号</td><td>第5章语音回路+维持性复述（保 15–30 秒）。</td></tr>
+<tr><td>看错人喊出名字（「认错了」）</td><td>第7章来源监测失败：熟悉感≠来源正确。</td></tr>
+<tr><td>认床、认椅子——换环境睡不好</td><td>第7章情境依赖：新环境的线索错位。</td></tr>
+</table>
+
+<h2 class="chapter" id="appB">附录B　防坑指南与口诀<small>常见误区 TOP 12 + 记忆口诀总表</small></h2>
+<h3 id="appB1">B.1　常见误区 TOP 12</h3>
+<table>
+<tr><th style="width:4%">#</th><th style="width:38%">误区</th><th>真相</th></tr>
+<tr><td>1</td><td>「工作记忆能装 7±2 个<b>东西</b>」</td><td>是 7±2 个<b>组块</b>（现代估值 4±1）；组块大小由知识决定——容量恒定，表现靠打包。</td></tr>
+<tr><td>2</td><td>「读书读顺了=记住了」</td><td>流畅性错觉：重读产生「熟悉感」而非记忆；测试才是真实掌握的仪表盘。</td></tr>
+<tr><td>3</td><td>「遗忘=记忆消失了」</td><td>多数是提取失败（线索不匹配）；TOT 现象证明存储完好、通路受阻。</td></tr>
+<tr><td>4</td><td>「记得越清楚越可信」</td><td>记忆是重构；闪存式记忆同样被事后信息污染——自信与准确率可以分离。</td></tr>
+<tr><td>5</td><td>「我们边走路边聊天，说明一心可以二用」</td><td>自动化任务可并行；两个都要控制资源的任务必互相抢——免提打电话也危险。</td></tr>
+<tr><td>6</td><td>「错觉=知觉系统有毛病」</td><td>错觉=正常规则用在人工图形上的合理输出——恰恰证明知觉按稳定规则推理。</td></tr>
+<tr><td>7</td><td>「大脑只用了 10%」</td><td>没有任何成像证据支持；脑区分工+全天候基线活动——全脑都在用。</td></tr>
+<tr><td>8</td><td>「脑区 X 亮了=X 负责这件事」</td><td>相关≠负责：同一区域多任务复用；需要 TMS/损伤等因果证据三角互证。</td></tr>
+<tr><td>9</td><td>「人决策靠逻辑推理」</td><td>多数判断走启发式（系统1）；偏差是捷径在特定情境的系统性输出，不是「蠢」。</td></tr>
+<tr><td>10</td><td>「积极性高的团队更理性」</td><td>动机不修正偏差：锚定、框架、损失厌恶在专家与高手身上照样出现。</td></tr>
+<tr><td>11</td><td>「背下定义=学懂概念」</td><td>概念是家族相似+典型性结构；能举正反例、能迁移到新情境才算懂。</td></tr>
+<tr><td>12</td><td>「跨时区/轮班只是『累一点』」</td><td>昼夜节律错乱是生理性健康风险（WHO 2A 类）；固定核心睡眠+光照管理是刚需。</td></tr>
+</table>
+<h3 id="appB2">B.2　记忆口诀总表</h3>
+<table>
+<tr><th style="width:30%">口诀</th><th>对应知识</th></tr>
+<tr><td>「先感觉，再工作，长时三兄弟」</td><td>感觉记忆→工作记忆→长时记忆三站流水线（第5–6章）。</td></tr>
+<tr><td>「Sperling 一声响：全都在，只是拿不完」</td><td>部分报告法证明感觉记忆容量大、消退快（第5章）。</td></tr>
+<tr><td>「语义深一寸，考试稳十分」</td><td>加工水平理论：语义编码>语音>结构（第6章）。</td></tr>
+<tr><td>「测一测，胜读十遍书」</td><td>测试效应（提取练习>重复阅读）（第6章）。</td></tr>
+<tr><td>「分三天，别一天」</td><td>间隔效应：合意困难换来长期保持（第6章）。</td></tr>
+<tr><td>「像谁归谁，忘了基数」</td><td>代表性启发式+基础率谬误（第12章）。</td></tr>
+<tr><td>「一想就有=一定很多？」</td><td>可得性启发式：媒体显著≠频率高（第12章）。</td></tr>
+<tr><td>「亏一千的痛，赚一千哄不动」</td><td>损失厌恶 ≈2:1；框架效应根源（第12章）。</td></tr>
+<tr><td>「换张地图再找路」</td><td>表征重构=顿悟；功能固着=旧地图的墙（第11章）。</td></tr>
+<tr><td>「翻 A 和 7，别碰 4」</td><td>沃森任务：验证规则要查「可能证伪」的牌（第12章）。</td></tr>
+<tr><td>「一起放电，越连越牢」</td><td>赫布律=LTP=学习的物理基础（第2章）。</td></tr>
+<tr><td>「格式塔六兄弟：近相相似连闭合」</td><td>邻近/相似/连续/闭合/共同命运/良好图形（第3章）。</td></tr>
+</table>
+
+<h2 class="chapter" id="appC">附录C　核心实验与人物速查<small>考前/复写作文/找素材必看</small></h2>
+<table>
+<tr><th style="width:22%">实验/效应</th><th style="width:18%">人物</th><th style="width:12%">章节</th><th>一句话内容</th></tr>
+<tr><td>部分报告法</td><td>Sperling</td><td>5.1</td><td>延迟提示后成绩跌回——证明感觉记忆容量大、消退快。</td></tr>
+<tr><td>神奇的数字 7±2</td><td>Miller</td><td>5.2</td><td>短时记忆容量 7±2 个组块（现代 4±1，Cowan）。</td></tr>
+<tr><td>系列位置效应</td><td>Murdock 等</td><td>5.2</td><td>首因（长时）+近因（短时，可被干扰消除）→双系统证据。</td></tr>
+<tr><td>词长/无关语音效应</td><td>Baddeley</td><td>5.3</td><td>语音回路的复述速度与存储编码证据。</td></tr>
+<tr><td>加工水平实验</td><td>Craik & Tulving</td><td>6.2</td><td>语义加工>语音>结构——深度决定记忆。</td></tr>
+<tr><td>水下学习实验</td><td>Godden & Baddeley</td><td>6.2</td><td>编码特异性：学习与提取情境匹配才最好。</td></tr>
+<tr><td>测试效应</td><td>Roediger & Karpicke</td><td>6.4</td><td>提取练习一周后胜过重复阅读约 50%。</td></tr>
+<tr><td>语义核证/扩散激活</td><td>Collins & Loftus</td><td>6.3/8.2</td><td>关联网络+启动效应，取代层级模型。</td></tr>
+<tr><td>遗忘曲线</td><td>Ebbinghaus</td><td>7.2</td><td>无意义音节+自己做被试——首张遗忘曲线。</td></tr>
+<tr><td>DRM 范式</td><td>Deese/Roediger/McDermott</td><td>7.4</td><td>学相关词表，半数人「记得」从未出现的中心词。</td></tr>
+<tr><td>错误信息效应</td><td>Loftus</td><td>7.4</td><td>「撞毁 vs 接触」——提问动词改写目击记忆。</td></tr>
+<tr><td>办公室回忆实验</td><td>Brewer & Treyens</td><td>8.3</td><td>30% 人「记得」没出现的书——图式默认值注入。</td></tr>
+<tr><td>幽灵之战</td><td>Bartlett</td><td>8.3</td><td>复述越来越短越「合理」——记忆是建构。</td></tr>
+<tr><td>心理旋转</td><td>Shepard & Metzler</td><td>9.1</td><td>反应时随角度线性增长——类比表征证据。</td></tr>
+<tr><td>心理扫描/大象兔子</td><td>Kosslyn</td><td>9.1</td><td>扫描时间∝距离；心象分辨率有限。</td></tr>
+<tr><td>花园幽径句</td><td>Bever 等</td><td>10.2</td><td>逐词即时分析+回工——预测式语言加工。</td></tr>
+<tr><td>蜡烛问题/双绳问题</td><td>Duncker / Maier</td><td>11.3</td><td>功能固着：看不见图钉盒的「平面」功能。</td></tr>
+<tr><td>水壶题</td><td>Luchins</td><td>11.3</td><td>Einstellung：旧解法惯性屏蔽更简单的新解。</td></tr>
+<tr><td>棋局记忆</td><td>Chase & Simon</td><td>11.2</td><td>大师只对真实棋局强——组块词典是专家优势。</td></tr>
+<tr><td>沃森选择任务</td><td>Wason</td><td>12.1</td><td>抽象版 10% 翻对；社交契约版 70%——领域专用推理。</td></tr>
+<tr><td>琳达问题</td><td>Tversky & Kahneman</td><td>12.2</td><td>合取谬误：故事合理性压过概率逻辑。</td></tr>
+<tr><td>亚洲疾病问题</td><td>Tversky & Kahneman</td><td>12.3</td><td>「救 200 人/死 400 人」翻转决策——框架效应。</td></tr>
+<tr><td>非洲国家锚定</td><td>Tversky & Kahneman</td><td>12.2</td><td>随机数字也能拉动数值估计——锚定效应。</td></tr>
+<tr><td>大猩猩实验</td><td>Simons & Chabris</td><td>4.3</td><td>非注意盲：数传球时约半数人看不见大猩猩。</td></tr>
+<tr><td>特征检测器</td><td>Hubel & Wiesel</td><td>2.3</td><td>V1 神经元只对特定朝向放电——知觉的积木。</td></tr>
+<tr><td>HM 个案</td><td>Scoville & Milner</td><td>6.1</td><td>海马切除：新陈述记忆不能形成、技能学习保留。</td></tr>
+</table>
+
+<h2 class="chapter" id="appD">附录D　术语中英对照表<small>读英文文献/听公开课的通行证</small></h2>
+<table>
+<tr><th>中文</th><th>English</th><th>中文</th><th>English</th></tr>
+<tr><td>认知心理学</td><td>cognitive psychology</td><td>信息加工</td><td>information processing</td></tr>
+<tr><td>认知革命</td><td>cognitive revolution</td><td>反应时</td><td>reaction time (RT)</td></tr>
+<tr><td>双重分离</td><td>double dissociation</td><td>功能磁共振</td><td>fMRI</td></tr>
+<tr><td>事件相关电位</td><td>ERP</td><td>经颅磁刺激</td><td>TMS</td></tr>
+<tr><td>神经元 / 突触</td><td>neuron / synapse</td><td>动作电位</td><td>action potential</td></tr>
+<tr><td>长时程增强</td><td>long-term potentiation (LTP)</td><td>赫布律</td><td>Hebbian rule</td></tr>
+<tr><td>前额叶皮层</td><td>prefrontal cortex</td><td>海马</td><td>hippocampus</td></tr>
+<tr><td>格式塔原则</td><td>Gestalt principles</td><td>图形-背景</td><td>figure-ground</td></tr>
+<tr><td>自上而下/自下而上加工</td><td>top-down / bottom-up processing</td><td>知觉常性</td><td>perceptual constancy</td></tr>
+<tr><td>原型 / 样例</td><td>prototype / exemplar</td><td>面孔失认症</td><td>prosopagnosia</td></tr>
+<tr><td>鸡尾酒会效应</td><td>cocktail party effect</td><td>衰减理论</td><td>attenuation theory</td></tr>
+<tr><td>非注意盲 / 变化盲</td><td>inattentional / change blindness</td><td>任务切换代价</td><td>task-switching cost</td></tr>
+<tr><td>斯特鲁普效应</td><td>Stroop effect</td><td>自动/控制加工</td><td>automatic / controlled processing</td></tr>
+<tr><td>感觉记忆（图像/声像）</td><td>sensory memory (iconic/echoic)</td><td>组块</td><td>chunk(ing)</td></tr>
+<tr><td>工作记忆</td><td>working memory</td><td>语音回路</td><td>phonological loop</td></tr>
+<tr><td>视空间画板</td><td>visuospatial sketchpad</td><td>情景缓冲器</td><td>episodic buffer</td></tr>
+<tr><td>中央执行</td><td>central executive</td><td>系列位置效应</td><td>serial position effect</td></tr>
+<tr><td>情节/语义记忆</td><td>episodic / semantic memory</td><td>程序性记忆</td><td>procedural memory</td></tr>
+<tr><td>启动效应</td><td>priming</td><td>加工水平</td><td>levels of processing</td></tr>
+<tr><td>编码特异性</td><td>encoding specificity</td><td>测试效应</td><td>testing effect (retrieval practice)</td></tr>
+<tr><td>间隔效应</td><td>spacing effect</td><td>扩散激活</td><td>spreading activation</td></tr>
+<tr><td>提取诱发遗忘</td><td>retrieval-induced forgetting</td><td>话到嘴边</td><td>tip-of-the-tongue (TOT)</td></tr>
+<tr><td>信号检测论</td><td>signal detection theory (SDT)</td><td>来源监测</td><td>source monitoring</td></tr>
+<tr><td>虚假记忆</td><td>false memory</td><td>错误信息效应</td><td>misinformation effect</td></tr>
+<tr><td>图式 / 脚本</td><td>schema / script</td><td>心理词典</td><td>mental lexicon</td></tr>
+<tr><td>音素 / 词素</td><td>phoneme / morpheme</td><td>花园幽径句</td><td>garden-path sentence</td></tr>
+<tr><td>会话含义</td><td>conversational implicature</td><td>语言相对论</td><td>linguistic relativity</td></tr>
+<tr><td>心象 / 心理旋转</td><td>mental imagery / rotation</td><td>记忆宫殿</td><td>method of loci</td></tr>
+<tr><td>心像缺失症</td><td>aphantasia</td><td>双重编码</td><td>dual coding</td></tr>
+<tr><td>功能固着</td><td>functional fixedness</td><td>手段-目的分析</td><td>means-ends analysis</td></tr>
+<tr><td>孵化效应</td><td>incubation effect</td><td>发散/收敛思维</td><td>divergent / convergent thinking</td></tr>
+<tr><td>代表性启发式</td><td>representativeness heuristic</td><td>可得性启发式</td><td>availability heuristic</td></tr>
+<tr><td>合取谬误</td><td>conjunction fallacy</td><td>基础率谬误</td><td>base-rate fallacy</td></tr>
+<tr><td>锚定效应</td><td>anchoring effect</td><td>框架效应</td><td>framing effect</td></tr>
+<tr><td>损失厌恶</td><td>loss aversion</td><td>沉没成本</td><td>sunk cost</td></tr>
+<tr><td>前景理论</td><td>prospect theory</td><td>助推</td><td>nudge</td></tr>
+<tr><td>元认知</td><td>metacognition</td><td>校准</td><td>calibration</td></tr>
+<tr><td>双加工理论</td><td>dual-process theory</td><td>默认模式网络</td><td>default mode network (DMN)</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>背术语不用背整行：<b>只记「中文 → 英文首字母 + 一句话含义」</b>，例如「TOT = Tip-of-the-tongue = 话到嘴边说不出」。读英文文献遇到这些词，先翻回对应章节的大白话框，10 秒找回直觉。</div>
+
+<p class="foot">《认知心理学 完整教程》· 12 章 + 知识地图 + 附录A/B/C/D · 生成于 2026-12-07 · 建议打印或浏览器全屏阅读（F11）</p>
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起（默认收起）
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  if(!grp.querySelector('.sub'))ch.classList.add('flat');
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); ch.classList.toggle('open'); });
+  grp.classList.add('open');ch.classList.add('open');
+});
+// 自测模式：一键展开/收起全部解答
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

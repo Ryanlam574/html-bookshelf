@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify 店铺后台操作完全指南（按运营阶段分篇）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘功能说明 🧪操作步骤 🏛后台入口 👉提醒/避坑 🎯阶段要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+::selection{background:#bfe0f5}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">Shopify 后台指南 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">运营地图：五个阶段怎么走</a></div>
+<div class="ch"><a href="#ch1">阶段一 开店筹备期</a></div>
+<a href="#c1s1">1.1 登录与后台界面</a>
+<a href="#c1s2">1.2 店铺信息与套餐</a>
+<a href="#c1s3">1.3 收款设置 Payments</a>
+<a href="#c1s4">1.4 结账流程 Checkout</a>
+<a href="#c1s5">1.5 域名管理</a>
+<a href="#c1s6">1.6 员工账户与权限</a>
+<div class="ch"><a href="#ch2">阶段二 商品上架期</a></div>
+<a href="#c2s1">2.1 新建商品</a>
+<a href="#c2s2">2.2 批量操作与 CSV</a>
+<a href="#c2s3">2.3 库存管理</a>
+<a href="#c2s4">2.4 系列与导航</a>
+<a href="#c2s5">2.5 礼品卡</a>
+<a href="#c2s6">2.6 多语言与多币种</a>
+<div class="ch"><a href="#ch3">阶段三 订单履约期</a></div>
+<a href="#c3s1">3.1 订单状态与详情</a>
+<a href="#c3s2">3.2 处理发货</a>
+<a href="#c3s3">3.3 退款与取消</a>
+<a href="#c3s4">3.4 草稿订单</a>
+<a href="#c3s5">3.5 物流进阶与退换货</a>
+<div class="ch"><a href="#ch4">阶段四 增长营销期</a></div>
+<a href="#c4s1">4.1 折扣码与自动折扣</a>
+<a href="#c4s2">4.2 Email 营销与自动化</a>
+<a href="#c4s3">4.3 社媒渠道</a>
+<a href="#c4s4">4.4 主题装修</a>
+<a href="#c4s5">4.5 页面、导航与 SEO</a>
+<a href="#c4s6">4.6 应用管理</a>
+<div class="ch"><a href="#ch5">阶段五 数据与团队管理期</a></div>
+<a href="#c5s1">5.1 数据仪表盘</a>
+<a href="#c5s2">5.2 自定义报表与利润</a>
+<a href="#c5s3">5.3 客户管理与复购</a>
+<a href="#c5s4">5.4 通知与安全</a>
+<div class="ch"><a href="#ch6">进阶篇 B2B · 自动化 · 内容 · Headless</a></div>
+<a href="#c6s1">6.1 B2B 批发功能</a>
+<a href="#c6s2">6.2 Shopify Flow 自动化</a>
+<a href="#c6s3">6.3 Metaobjects 元对象</a>
+<a href="#c6s4">6.4 Hydrogen / Headless</a>
+<a href="#c6s5">6.5 遗留脚本废弃自查</a>
+<div class="ch"><a href="#appA">附录A 上线检查清单</a></div>
+<div class="ch"><a href="#appB">附录B 2026 最新版重要变更</a></div>
+</div>
+</nav>
+<main>
+<div class="banner">
+<h1>Shopify 店铺后台操作完全指南</h1>
+<p class="sub">按运营阶段分篇 · 覆盖筹备 → 上架 → 履约 → 营销 → 数据全流程</p>
+<p class="use">使用说明：界面以 Shopify Admin（admin.shopify.com）为准，功能名括号内为后台英文标签；按你所处阶段点击左侧目录跳转学习即可。⚠️ 为高风险操作提醒，涉及资金或不可逆设置。</p>
+</div>
+
+<h2 class="chapter" id="map">运营地图：五个阶段怎么走</h2>
+<p>Shopify 后台功能虽多，但按运营节奏看只有一条主线。建议对照自己当前所处阶段学习，不必一口气读完：</p>
+<div class="flow">
+<span class="fnode last">① 开店筹备<br><small>收款 · 域名 · 权限</small></span><span class="farr">→</span>
+<span class="fnode">② 商品上架<br><small>商品 · 库存 · 多币种</small></span><span class="farr">→</span>
+<span class="fnode">③ 订单履约<br><small>发货 · 退款 · 退换</small></span><span class="farr">→</span>
+<span class="fnode">④ 增长营销<br><small>折扣 · 装修 · 引流</small></span><span class="farr">→</span>
+<span class="fnode hi">⑤ 数据与团队<br><small>报表 · 客户 · 复盘</small></span>
+</div>
+
+<h2 class="chapter" id="ch1">阶段一 · 开店筹备期<small>目标：把收款、域名、权限等基础设施配好，店铺具备收钱能力</small></h2>
+
+<h3 id="c1s1">1.1 登录与后台界面</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. 打开浏览器访问 <code>admin.shopify.com</code>，输入注册邮箱和密码，或用 Google / Apple 一键登录；开启了两步验证（2FA）时输入动态码。</p>
+<p>2. 登录后地址为 <code>admin.shopify.com/store/店铺名/…</code>。建议在 Settings → Users → Security 绑定验证器 App 开启两步验证，防止账号被盗。</p>
+</div>
+<div class="thm"><span class="lb">后台入口</span>
+<p>左侧主导航从上到下：<b>Home</b>（首页概览）、<b>Orders</b>（订单）、<b>Products</b>（商品/库存/系列/礼品卡）、<b>Customers</b>（客户）、<b>Content</b>（内容与文件）、<b>Analytics</b>（数据分析）、<b>Marketing</b>（营销）、<b>Discounts</b>（折扣）、<b>Online Store</b>（在线商店）、<b>Apps</b>（应用）；左下角齿轮图标进入 <b>Settings</b>（全部基础设置）。</p>
+</div>
+<div class="tip"><span class="lb">提醒</span>首页顶部会显示待办卡片（待发货、库存告急、客户提问等）；顶部搜索框支持搜索订单、商品、客户等一切后台对象，键盘快捷键 <b>Ctrl+K</b>（Mac 为 Cmd+K）可快速跳转任意功能，是最常用的效率工具。</div>
+
+<h3 id="c1s2">1.2 店铺信息与套餐（Store details / Plan）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Settings → <b>Store details</b>：填写店铺名称、法人主体、店铺地址、联系电话；设置 Customer contact email（订单通知默认发往此邮箱）。</p>
+<p>2. <b>Store currency</b>：⚠️ 货币只能改一次且需满足条件，开店时务必选对。同时设置时区与单位制。</p>
+<p>3. Settings → <b>Plan</b>：查看当前套餐与账单周期；<b>Change plan</b> 可升降级（降级在当前账期结束后生效）。💬 2025 年起原 <b>Shopify 套餐已更名为 Grow</b>，现行为 Starter / Basic / Grow / Advanced / Plus 五档；月费与交易费率随地区浮动（美国参考：Basic $36/月 + 第三方网关 2% 交易费，Grow $105/月 + 1%，Advanced $384/月 + 0.6%），以后台 Plan 页显示为准。</p>
+<p>4. Plan → <b>Billing</b>：查看历史账单、下载发票、修改账单信息。</p>
+</div>
+
+<h3 id="c1s3">1.3 收款设置 Payments</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Settings → <b>Payments</b> → <b>Shopify Payments</b>（推荐）：点 Complete account setup，填写银行账户（收款用）、法人信息、税务信息（如美国 SSN/EIN、中国卖家 W-8BEN 表单）。激活后货款按 payout 周期打入银行账户。</p>
+<p>2. <b>第三方支付</b>：Add payment provider，选择 PayPal、支付宝、Stripe 等服务商并按提示绑定商户账户。</p>
+<p>3. <b>Manual payments（手工方式）</b>：支持银行转账（Bank Deposit）、货到付款（COD）、汇票，适合 B2B 或本地市场。</p>
+<p>4. <b>Test mode（测试模式）</b>：调试主题时开启，用测试卡号下单不产生真实扣款。</p>
+<p>5. <b>Payouts</b> 页查看每笔打款状态（In transit / Paid / Failed）。</p>
+</div>
+<div class="tip"><span class="lb">避坑</span>PayPal 常作为第二收款渠道与 Shopify Payments 并存；两者都激活后结账页自动展示对应按钮。上线前务必用真实流程下一单小额测试，确认钱能正常到账。</div>
+
+<h3 id="c1s4">1.4 结账流程 Checkout</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Settings → <b>Checkout</b> → <b>Customer accounts</b>：<b>New customer accounts</b>（一次性验证码登录，免密码）为现行默认；<b>旧版客户账户（Legacy）已于 2026 年废弃</b>，不再获得功能更新，仍在使用的店铺应尽快切换；也可选 Guest（仅游客结账）。</p>
+<p>2. <b>Checkout form</b>：设置结账表单必填项（邮箱、电话、公司名）与收货地址字段；<b>结账页默认为一页式（One-page）布局</b>，可在设置中切回三页式。</p>
+<p>3. <b>Checkout editor</b>：Basic 及以上套餐均可编辑结账与账户页的 Logo、配色、字体、背景（Checkout Extensibility 体系）；Plus 可通过 GraphQL API 深度自定义。💬 旧版 checkout.liquid 与 Additional Scripts 已全面停用，<b>2026 年 8 月 26 日为结账升级截止线</b>，遗留自定义需迁移到 Checkout Blocks / 扩展。</p>
+<p>4. <b>按市场区分结账</b>（Advanced/Plus）：可为不同国家、B2B 客群配置不同结账流（本地支付方式、分期等）；<b>购买后追加销售（Post-purchase upsells）已从 Plus 下放到更多套餐</b>。</p>
+<p>5. 附加项：订单留言框、优惠码默认展示、小费（Tips，线下 POS 场景）；欧盟/英国使用 Shopify Tax 可开启 <b>VAT 税号自动校验</b>，B2B 合格订单自动反向征收免税。</p>
+</div>
+
+<h3 id="c1s5">1.5 域名管理（Domains）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Settings → <b>Domains</b> → <b>Buy new domain</b>：直接购买新域名（自动 DNS 托管，按年续费）。</p>
+<p>2. <b>绑定第三方域名</b>（阿里云/GoDaddy 等购买）：点 Connect existing domain → 输入域名；回到域名服务商添加解析记录——A 记录 <code>@ → 23.227.38.65</code>，CNAME 记录 <code>www → shops.myshopify.com</code>；回到 Shopify 点 Verify connection，验证通过最长需 24–48 小时。</p>
+<p>3. 域名列表中点击 <b>Set as primary</b> 设为主域名，其余（含 .myshopify.com）自动 301 跳转。</p>
+<p>4. 所有域名由 Shopify 自动提供免费 SSL；还可在域名下设置 <b>Email forwarding</b>（如 info@你的域名 转发到常用邮箱，仅转发）。</p>
+</div>
+
+<h3 id="c1s6">1.6 员工账户与权限（Users）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Settings → <b>Users → Staff → Add staff</b>：填写员工姓名与邮箱发送邀请，员工经邮件链接设置密码后登录。</p>
+<p>2. 按模块勾选权限：Orders（查看/编辑/退款/取消）、Products（商品与库存）、Customers、Discounts、Analytics；Settings 权限一般只给管理员。</p>
+<p>3. 员工上限依套餐而定（可付费加购）；员工离职时在列表中 <b>Remove staff</b> 即时失效。</p>
+<p>4. <b>Collaborators（协作者）</b>：给外包人员/代理发送协作者请求码，仅授权所需模块，不占用员工名额。</p>
+</div>
+<div class="sum"><span class="lb">阶段一要点</span>筹备期交付标准：收款渠道激活并通过真实测试单 ✔ 主域名绑定且 SSL 生效 ✔ 店主开启 2FA ✔ 政策页（Settings → Policies）与套餐账单确认 ✔</div>
+
+<h2 class="chapter" id="ch2">阶段二 · 商品上架期<small>目标：把商品、库存、系列结构搭好，为前台展示和下单做准备</small></h2>
+
+<h3 id="c2s1">2.1 新建商品（Products → Add product）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. <b>Title / Description</b>：商品标题建议含核心关键词；描述用富文本编辑器，可插图、表格，支持 HTML 模式。</p>
+<p>2. <b>Media</b>：拖拽上传图片（≤20MB/张）、视频、3D 模型；第一张为主图，可拖动排序。</p>
+<p>3. <b>Pricing</b>：Price 售价；Compare at price 划线原价（高于售价时前台显示折扣感）；Charge tax 是否征税；Cost per item 成本价（仅用于利润报表，买家不可见）。</p>
+<p>4. <b>Inventory</b>：填 SKU、条形码；勾选 <b>Track quantity</b> 才统计库存；<b>Continue selling when out of stock</b> 售罄后仍可下单（预售常用）；选择存放位置 Locations。</p>
+<p>5. <b>Shipping</b>：实物商品填重量（决定运费计算）；类型选 Physical / Digital / Service。</p>
+<p>6. <b>Variants（变体）</b>：Add options 最多 3 个规格维度（如颜色/尺码/材质），单商品变体上限 100 个（Plus 可扩至 2048）；每个变体可单独设价格、库存、SKU、图片。</p>
+<p>7. <b>Search engine listing</b>：编辑搜索引擎展示的标题与描述（标题建议 ≤60 字符）。</p>
+<p>8. <b>Organization</b>：设商品类型 Product type、供应商 Vendor、标签 Tags。</p>
+<p>9. <b>Sales channels</b>：勾选上架渠道。最后点 <b>Save</b>，Status 设为 <b>Active</b> 上架（Draft 为草稿）。</p>
+</div>
+
+<h3 id="c2s2">2.2 批量操作与 CSV</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Products 列表勾选多个商品 → 顶部批量条：设为 Active/Draft（上下架）、加/清标签、分配到系列、删除。</p>
+<p>2. 复杂批量编辑：点 <b>Bulk edit</b>，进入类 Excel 表格批量改价格、库存、SKU，改完 Save。</p>
+<p>3. 导入/导出：列表页 <b>Import / Export</b> 支持 CSV。首次建议先 <b>Export</b> 一份模板再填写，避免列名不符导致导入失败。</p>
+</div>
+
+<h3 id="c2s3">2.3 库存管理（Inventory）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Products → <b>Inventory</b>：按位置查看所有商品库存；在 Quantity 列直接改数字 → Save，支持 Adjust（增减）/ Set（设值）/ Revert（撤销）。</p>
+<p>2. <b>Transfers（调拨单）</b>：记录仓库间移库，跟踪在途库存。</p>
+<p>3. <b>Purchases（采购单）</b>：向供应商下采购订单，收货后自动入库。</p>
+<p>4. 库存告警：Settings → Notifications 配置低库存提醒（更细的告警可借助应用）。</p>
+</div>
+
+<h3 id="c2s4">2.4 系列与导航（Collections）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Products → Collections → <b>Create collection</b> → 选 <b>Automated</b>（自动系列）：设置条件（如标签包含 sale、价格低于某值），满足条件的商品自动归入。</p>
+<p>2. <b>Manual</b>（手动系列）：手动添加商品，适合精品推荐位。</p>
+<p>3. 设置系列标题、描述、封面图、SEO、排序规则（标题/价格/销量等）。</p>
+<p>4. 前台展示：Online Store → <b>Navigation</b> 中把系列挂到菜单，顾客才能浏览到。</p>
+</div>
+
+<h3 id="c2s5">2.5 礼品卡（Gift cards）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Products → Gift cards → 创建礼品卡商品，设置面额（如 $50/$100）。</p>
+<p>2. 售出后系统自动生成卡密，买家结账时输入抵扣。</p>
+<p>3. 在 Gift cards 列表查看余额、手动作废或调整余额。</p>
+</div>
+
+<h3 id="c2s6">2.6 多语言与多币种（Markets）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. <b>多语言</b>：Settings → Languages 添加语言（最多 20 种）→ 安装免费应用 <b>Translate & Adapt</b> → 选语言后自动/手动翻译页面、商品、导航 → Publish。</p>
+<p>2. <b>Markets</b>：Settings → Markets → Add market（如 Europe、Asia），为每个市场设置货币（汇率自动换算或手动调价）、域名/子目录（如 example.com/eu）、语言与商品可见性。</p>
+<p>3. 市场内可单独配置运费模板与税费规则。</p>
+</div>
+<div class="tip"><span class="lb">提醒</span>主题需支持对应语言/币种，前台才会完整切换。做全球市场时优先配置主市场的商品与运费，再复制扩展，避免一开始就铺得太散。</div>
+<div class="sum"><span class="lb">阶段二要点</span>上架期交付标准：核心商品 Active 且图片/描述完整 ✔ 成本价已填（为后续利润报表）✔ 系列结构挂到导航 ✔ 目标市场的语言/币种配置完成 ✔</div>
+
+<h2 class="chapter" id="ch3">阶段三 · 订单履约期<small>目标：稳定处理订单——发货、退款、退换货一条龙不出错</small></h2>
+
+<h3 id="c3s1">3.1 订单状态与详情（Orders）</h3>
+<div class="thm"><span class="lb">后台入口</span>
+<p>订单列表两列关键状态：<b>Payment（付款）</b>——Paid 已付款 / Pending 待付款 / Refunded 已退款 / Voided 已作废；<b>Fulfillment（履约）</b>——Fulfilled 已发货 / Unfulfilled 待发货 / Partial 部分发货。顶部可按 Unfulfilled、Unpaid 快速筛选；搜索框支持按订单号、客户邮箱查找。</p>
+</div>
+<div class="tip"><span class="lb">提醒</span>点击订单号进入详情页：商品明细、收货地址、付款流水、发货与退款记录都在这里；底部 Timeline 自动记录操作历史，可用 <code>@同事</code> 添加内部评论，也可给订单打 Tags（如 VIP、问题单）配合筛选使用。</div>
+
+<h3 id="c3s2">3.2 处理发货（Fulfill）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. 打开待发货订单 → 右上角 <b>Fulfill items</b>；或 Orders 列表勾选多单批量 <b>Fulfill orders</b>。</p>
+<p>2. 确认发货商品与数量（支持<b>部分发货</b>：取消勾选缺货商品，余货到后再补发，生成第二个履约记录）。</p>
+<p>3. 填运单号（Tracking number）并选择承运商，系统自动识别；勾选 <b>Notify customer</b> 自动发发货确认邮件。</p>
+<p>4. 点 <b>Fulfill items</b> 完成，订单变 Fulfilled。</p>
+</div>
+<div class="tip"><span class="lb">提醒</span>订单页点 <b>Create shipping label</b> 可直接在后台购买承运商折扣运费标签并打印面单，运单号自动回填（按国家可用）。未付款订单可点 <b>Send payment reminder</b> 发催款邮件；"授权未收款"的订单在 Payment 区点 <b>Capture payment</b> 手动收款。</div>
+
+<h3 id="c3s3">3.3 退款与取消（Refund / Cancel）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. 打开订单 → <b>Refund</b>：勾选退货商品与数量，选是否 <b>Restock</b>（退货入库）；可扣 Restocking fee 或调整运费退款；填原因后 <b>Send refund</b>，款项原路退回（数个工作日到账）。</p>
+<p>2. <b>More actions → Cancel order</b>：取消未发货订单，可选同时退款、是否回补库存。</p>
+<p>3. 未付款订单可 <b>Void sale</b>（作废收款，用于授权未捕获的支付）。</p>
+<p>4. 未发货前可 <b>Edit order</b> 增减商品，系统自动计算差价并发起补充收款或退款。</p>
+</div>
+
+<h3 id="c3s4">3.4 草稿订单（Draft orders）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>适合 B2B 报价、电话下单、手动补单：</p>
+<p>1. Orders → <b>Drafts → Create draft order</b>；添加商品（可自定义价格），也可加 Custom item 自定义条目。</p>
+<p>2. 填写客户信息、备注。</p>
+<p>3. 发送方式：<b>Send invoice</b>（邮件账单给客户付款）或 <b>Mark as paid / Collect payment</b>（线下收款后手动标记）。</p>
+</div>
+
+<h3 id="c3s5">3.5 物流进阶与退换货</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. <b>承运商对接</b>：Settings → Shipping and delivery → Add carrier（USPS、DHL、UPS 等），结账页可显示实时运费。</p>
+<p>2. <b>第三方仓（3PL）</b>：Shipping 页 → Fulfillment services 添加履约服务商（如 ShipBob），商品页勾选由该服务履约。</p>
+<p>3. <b>团队批量发货</b>：Orders 筛选 Unfulfilled → 勾选多单 → 打印拣货单（Print pick lists）或用扫码模式发货。</p>
+<p>4. <b>运费模板</b>：Shipping and delivery → General shipping rates → Manage；按区域（Zones）设固定运费（Flat rate）、满额免邮（Free shipping 条件）、实时计价（Calculated rates）；另可配同城配送（Local delivery）与到店自提（Local pickup）。💬 2026 年 4 月起<b>物流设置界面完成重设计</b>，若截图教程与后台不一致，以新界面的分区入口为准。</p>
+<p>5. <b>退换货</b>：订单页 → <b>Return items</b> → 选退货商品与原因 → 可生成退货标签与退货单；收到货后办理退款与入库。</p>
+</div>
+<div class="sum"><span class="lb">阶段三要点</span>履约期交付标准：发货流程明确（谁打包、谁贴单、谁点 Fulfill）✔ 运单号必填且自动通知买家 ✔ 退款规则（是否入库、扣费）有书面约定 ✔ 每日清理 Unfulfilled / Unpaid 列表 ✔</div>
+
+<h2 class="chapter" id="ch4">阶段四 · 增长营销期<small>目标：用折扣、邮件、社媒和店铺装修持续拉新与转化</small></h2>
+
+<h3 id="c4s1">4.1 折扣码与自动折扣（Discounts）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Discounts → <b>Create discount</b>，常用类型：<b>Amount off</b>（按金额/百分比减）、<b>Buy X get Y</b>（买赠）、<b>Free shipping</b>（免邮）。</p>
+<p>2. 以"金额折扣"为例：Discount code 自定义码（如 WELCOME10）或 Generate 随机生成；Type 选 Percentage / Fixed amount；Applies to 选所有商品、指定系列或商品；Value 填折扣值。</p>
+<p>3. 设置条件：<b>Minimum requirements</b>（无门槛/最低消费/最低数量）、<b>Customer eligibility</b>（所有人/指定客群/指定邮箱）、<b>Combinations</b>（能否与其他折扣叠加）、<b>Active dates</b>（起止时间），保存即可。</p>
+<p>4. <b>自动折扣</b>：类型处选 Automatic discount，无需输码，购物车满足条件自动生效；同时生效的自动折扣有限，注意避免冲突（系统会提示）。</p>
+<p>5. 批量一次性码：Import codes 导入，适合给不同用户发放不同码。</p>
+</div>
+
+<h3 id="c4s2">4.2 Email 营销与自动化（Marketing）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Marketing → <b>Create campaign → Shopify Email</b>：选模板（新品上市、弃单提醒等）→ 拖拽编辑内容 → 选收件人（全部订阅者或某个 Segment）→ 先 Send test email 预览，再定时/立即发送。每月有免费发送额度。</p>
+<p>2. <b>Automations（自动化）</b>：启用预设流程——弃单挽回、欢迎邮件、订单感谢、补货提醒；点模板 → 连接邮件内容 → <b>Turn on</b> 启用。</p>
+<p>3. Marketing → <b>Campaigns</b>：统一管理各营销活动并查看销售归因。</p>
+</div>
+
+<h3 id="c4s3">4.3 社媒渠道</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Settings → Sales channels 添加 Facebook & Instagram / TikTok / Google 等渠道。</p>
+<p>2. 授权对应广告账户后，可同步商品目录（Catalog）、创建 Shop、配置像素追踪。</p>
+<p>3. 营销概览页查看各渠道带来的会话与销售额（需开启数据共享）。</p>
+</div>
+
+<h3 id="c4s4">4.4 主题装修（Online Store → Themes）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Online Store → <b>Themes</b>：<b>Visit Theme Store</b> 选免费/付费主题安装，或 Upload zip file 上传第三方主题。</p>
+<p>2. 点 <b>Customize</b> 进入可视化编辑器：左侧为页面分区（Header、Slideshow、Featured collection、Footer 等），点区块在右侧编辑文字、图片、商品绑定；<b>Add section / Add block</b> 增加新区块。</p>
+<p>3. 顶部下拉切换编辑对象：首页 / 商品页 / 集合页 / 页面 / 博客 / 404；改完 <b>Save</b>，Preview 或分享预览链接查看。</p>
+<p>4. 主题卡片 … 菜单：Preview 预览、Rename、Duplicate、Download（备份）、<b>Publish</b>（发布上线）、<b>Edit code</b>（改 Liquid/CSS/JS）。</p>
+</div>
+<div class="tip"><span class="lb">避坑</span>改代码前务必先 <b>Duplicate</b> 一份备份主题；线上店发布新主题前先用 Preview 确认移动端与结账入口正常。</div>
+
+<h3 id="c4s5">4.5 页面、导航与 SEO</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. <b>Pages</b>：Online Store → Pages → Add page，写标题与正文，设置 SEO；保存后地址为 <code>域名/pages/handle</code>，要在导航显示需加入 Navigation。常用页面：About Us、Contact、Privacy Policy、Refund Policy、Shipping Policy、Terms of Service。</p>
+<p>2. <b>Navigation</b>：编辑 Main menu / Footer menu；Add menu item 的 Link to 可选商品、系列、页面、政策页或自定义 URL；拖拽建立多级下拉。</p>
+<p>3. <b>Blog</b>：Blog posts → Create blog post 写文章，设封面图、作者、标签、SEO，用于 SEO 引流。</p>
+<p>4. <b>Preferences</b>：首页标题与描述（Homepage title & meta description）、社交分享图、Favicon；店铺未上线时在 Themes 页 <b>Restrict access to your store</b> 开启密码保护，正式开店后移除。</p>
+<p>5. <b>政策页</b>：Settings → Policies 填内置模板（退款/隐私/条款/运费），自动在结账页脚展示。</p>
+</div>
+
+<h3 id="c4s6">4.6 应用管理（Apps）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. 左侧 Apps → All apps 查看已装应用；Apps → <b>Shopify App Store</b> 按评分/评论筛选 → Install app → 授权。</p>
+<p>2. 安装后应用出现在 Apps 菜单或 Sales channels 中，按其向导配置。</p>
+<p>3. <b>卸载</b>：Uninstall；⚠️ 记得到应用官网取消订阅，否则可能继续扣费。</p>
+<p>4. 常用方向（示例）：评论 Judge.me / Loox；邮件营销 Klaviyo；追加销售 ReConvert；多语言 Translate & Adapt；客服 Tidio / Gorgias。安装前在 App Store 页查看应用的 Privacy & Data 说明。</p>
+</div>
+<div class="sum"><span class="lb">阶段四要点</span>营销期交付标准：至少一套折扣策略（新客码 + 自动折扣）✔ 弃单挽回自动化已开启 ✔ 主导航与政策页完整 ✔ 主题备份后再改代码 ✔</div>
+
+<h2 class="chapter" id="ch5">阶段五 · 数据与团队管理期<small>目标：用数据复盘生意，用客户运营放大复购</small></h2>
+
+<h3 id="c5s1">5.1 数据仪表盘（Analytics → Dashboard）</h3>
+<div class="thm"><span class="lb">后台入口</span>
+<table class="t-txt">
+<tr><th>指标</th><th>含义</th></tr>
+<tr><td><b>Total sales</b></td><td>总销售额（口径可切换是否含税费运费）</td></tr>
+<tr><td><b>Orders</b></td><td>订单数；Orders funnel 展示转化漏斗</td></tr>
+<tr><td><b>Conversion rate</b></td><td>会话→下单转化率</td></tr>
+<tr><td><b>AOV</b></td><td>客单价（Average order value）</td></tr>
+<tr><td><b>Returning customer rate</b></td><td>复购率</td></tr>
+<tr><td><b>Gross profit / margin</b></td><td>毛利与毛利率（需已填商品成本）</td></tr>
+</table>
+</div>
+
+<h3 id="c5s2">5.2 自定义报表与利润</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Analytics → <b>Reports</b>：内置 60+ 报表（销售按商品/渠道/地区、库存快照、客户分布、营销归因）；打开任一报表可筛选日期、设置对比区间（Compare）。</p>
+<p>2. <b>Custom report</b>：基于任意指标/维度自建报表并保存；<b>Explore</b> 支持拖拽维度与指标自由探索。</p>
+<p>3. 报表可 <b>Export</b> 为 CSV；进阶用户可用 ShopifyQL 编写查询。</p>
+<p>4. <b>利润口径</b>：商品填了 Cost per item 后，Margins 报表自动算每单毛利；广告费、运费可手动导入或经第三方应用同步，得到净利润。</p>
+</div>
+
+<h3 id="c5s3">5.3 客户管理与复购（Customers）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. <b>Customers</b> 列表：姓名、邮箱、消费总额、订单数；点进资料页可看收货地址簿、全部订单、备注与 LTV 统计；<b>Add customer</b> 可手动建档（如线下收集的客户）。</p>
+<p>2. <b>Segments（客群细分）</b>：用条件语法圈人群，例如 <code>total_spent &gt; 1000</code>（高消费）、<code>last_order_date &gt;= 30_days_ago</code>（近期活跃）、<code>email_subscribed = true</code>（订阅者）；保存常用 Segment 并导出 CSV，供广告投放或 EDM 使用。</p>
+<p>3. 重复客户：客户详情 → More actions → <b>Merge customers</b> 合并。</p>
+<p>4. <b>合规</b>：注意客户的 Email/SMS 订阅许可状态，只向已订阅者发营销信息；可按要求对单个客户执行数据删除/脱敏（GDPR/CCPA）。</p>
+</div>
+
+<h3 id="c5s4">5.4 通知与安全（Notifications / Security）</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Settings → <b>Notifications</b> → Order notifications：配置新订单邮件/短信发往店主或团队邮箱，可添加多个收件人；Staff order notifications 可按订单金额、标签等条件让不同员工接收。</p>
+<p>2. <b>Customer notifications</b>：编辑发给买家的邮件模板（订单确认、发货、妥投、退款、弃单挽回），可自定义主题、正文与品牌色。</p>
+<p>3. <b>安全习惯</b>：店主账号开启 2FA；使用企业邮箱并定期改密；定期导出商品/客户/订单 CSV 备份。</p>
+<p>4. <b>客服支持</b>：后台右下角对话气泡联系 Shopify 24/7 在线客服；帮助中心 help.shopify.com；社区 community.shopify.com；免费课程 Shopify Academy。</p>
+</div>
+
+<h2 class="chapter" id="ch6">进阶篇 · B2B / 自动化 / 内容 / Headless<small>五个深化方向：店铺稳定出单后按需解锁</small></h2>
+
+<h3 id="c6s1">6.1 B2B 批发功能</h3>
+<div class="def"><span class="lb">功能说明</span>2026 年 B2B 功能已从 Plus 下放到更多套餐。核心对象是「公司账户（Company profiles）」：一个 B2B 客户可包含多个地点（Company locations）、多个买家，各持有独立价格表与付款条款。</div>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. 后台左侧出现 <b>B2B</b> 入口（或经 Settings → Sales channels 启用）：先 <b>Add company</b> 创建公司账户，填写公司名、地点、联系人，绑定或新建客户账号。</p>
+<p>2. <b>价格表（Price lists）</b>：为某公司/客群设定批发价（按固定价、按零售价折扣百分比或数量分段价），替代早期的 wholesale 商品复制方案。</p>
+<p>3. <b>付款条款</b>：设置净付款期（Net 7/30/60）、PO 号必填、开票信息；B2B 结账页自动展示对应条款。</p>
+<p>4. <b>目录与规则</b>：按公司控制可见商品（Catalog）、起订量（MOQ）、一页式 B2B 结账。</p>
+<p>5. 日常运营：B2B 订单在 Orders 中带公司标签，可与零售单共用履约流程；对公转账用 Settings → Payments 的 Manual payment（银行转账）配合 Net 条款。</p>
+</div>
+
+<h3 id="c6s2">6.2 Shopify Flow 自动化</h3>
+<div class="def"><span class="lb">功能说明</span>Shopify Flow 是后台自带的工作流编排器（Apps 中打开），按「触发器 Trigger → 条件 Condition → 动作 Action」搭建自动化，无需代码。</div>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Apps → <b>Flow</b> → Create workflow，从模板库起步（高价值模板：大额订单加急打标、高风险订单暂停履约、库存不足提醒、VIP 客户识别、差评退货打标）。</p>
+<p>2. 自建示例——「大额订单加急」：触发器 Order created → 条件 Total price 大于某值 → 动作 Add order tag（加急）+ Send internal email（通知团队）。</p>
+<p>3. 常用动作覆盖：订单（打标/暂停履约/备注）、商品与库存（改标签、告警）、客户（加 Segment、备注）、通知（内部邮件、Slack 集成）。</p>
+<p>4. 工作流保存后点 <b>Turn on</b> 启用；运行记录可在 Flow 内逐单追溯（成功/失败/跳过），排错方便。</p>
+</div>
+<div class="tip"><span class="lb">提醒</span>Flow 与 Marketing → Automations 的区别：后者只管客户触达类邮件自动化；涉及订单处理、库存、打标等运营编排用 Flow。两者可配合（如 Flow 打标 → 邮件自动化按标签分流）。</div>
+
+<h3 id="c6s3">6.3 Metaobjects 元对象</h3>
+<div class="def"><span class="lb">功能说明</span>Metaobject 是自定义内容模型，用于结构化管理重复出现的内容：成分故事、清洗指南、品牌 FAQs、门店档案、护肤品成分表等，一次定义、多处引用。2026 年起自定义 Metafield 还能作为 Analytics 的维度与筛选器，数据价值进一步提升。</div>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Content → <b>Metaobjects</b> → Add definition：定义字段（如"成分说明"：名称、图片、功效描述、来源链接）。</p>
+<p>2. 定义后创建条目（Entries），每条填一份内容。</p>
+<p>3. 关联到商品：在商品编辑页的 Metafields 区引用该元对象，或用 Metafield definition 挂到商品/系列/页面。</p>
+<p>4. 前台展示：主题 Customize 中添加引用该元字段的区块（新主题普遍支持），或在 Edit code 中用 Liquid 读取。</p>
+<p>5. 进阶：在 Analytics 中把自定义 Metafield 设为报表维度（如按"面料类型"统计销量）。</p>
+</div>
+
+<h3 id="c6s4">6.4 Hydrogen / Headless</h3>
+<div class="def"><span class="lb">功能说明</span>Headless 架构指前台展示层与 Shopify 后台解耦：用 Storefront API 读取商品、购物车与结账数据，前端可用 Shopify 官方 <b>Hydrogen</b> 框架（基于 React）自行渲染，适合对体验和 SEO 有极致要求、有开发资源的品牌。</div>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. 前置条件：店铺需开通 <b>Headless 渠道</b>（Settings → Sales channels 中出现 Hydrogen/Headless）。</p>
+<p>2. 本地创建项目：<code>npx @shopify/create-hydrogen@latest</code>，按向导连接店铺（OAuth 授权 Storefront API）。</p>
+<p>3. 开发要点：路由用 loader 预取数据（2026 版最佳实践）；购物车用 Cart API；结账跳转到 Shopify 托管结账页（Checkout Kit 也支持把结账嵌入自有端）。</p>
+<p>4. 部署到 Oxygen（Shopify 官方托管，含免费额度），再把自定义域名指向 Oxygen。</p>
+<p>5. 权衡：损失 Shopify 主题生态的免维护性与 App 直接装进前台的能力，主题类应用（评论、推荐位）需改用 API 方案接入——先算清收益再上 Headless。</p>
+</div>
+
+<h3 id="c6s5">6.5 遗留脚本废弃自查</h3>
+<div class="ex"><span class="lb">操作步骤</span>
+<p>1. Settings → <b>Checkout</b>：如果后台出现 <b>checkout customizations report（结账自定义报告）</b>，说明检测到遗留自定义；报告会按用途（如订单追踪、像素埋点）自动分类旧 Additional Scripts。</p>
+<p>2. 逐项迁移：追踪类 → Checkout Extensibility 的 Web Pixel；界面定制 → Checkout Blocks；营销脚本 → 结账扩展或应用。Shopify Functions 迁移截止线已过，未迁移的自定义已失效。</p>
+<p>3. 快速自检三问：主题代码里有无 <code>checkout.liquid</code>？有无依赖 Scripts 的结账脚本？客户账户是否仍是"注册+密码"旧版？任一是 → 对照附录B处理。</p>
+<p>4. 迁移后：用测试订单核对转化埋点、订单追踪页内容是否与迁移前一致，再关闭遗留通道。</p>
+</div>
+<div class="sum"><span class="lb">进阶篇要点</span>B2B 用价格表+公司账户，不复制商品 ✔ Flow 接管重复性运营动作并留存运行日志 ★ 内容型需求优先用 Metaobjects 而非硬编码 ✔ Headless 是团队决策，不是技术尝鲜 ★ 每季度做一次遗留脚本自查 ★</div>
+
+<h2 class="chapter" id="appA">附录A · 上线检查清单<small>正式对外营业前逐项打勾</small></h2>
+<div class="sum"><span class="lb">上线 Checklist</span>
+<p>☐ 删除所有示例商品与页面</p>
+<p>☐ 设置收款（用真实流程下一单测试）与运费模板</p>
+<p>☐ 配置政策页（退款/隐私/条款/运费）</p>
+<p>☐ 检查 SEO：首页标题描述、商品 SEO、sitemap（<code>域名/sitemap.xml</code>）并提交 Google Search Console</p>
+<p>☐ 确认域名解析生效、SSL 正常</p>
+<p>☐ 移除密码保护，正式发布</p>
+<p>☐ 全流程实测：下单 → 收款 → 收到确认邮件 → 后台发货 → 买家收到物流邮件</p>
+</div>
+<div class="tip"><span class="lb">提醒</span>本指南按运营阶段组织，建议收藏后按当前阶段查阅；Shopify 后台更新较频繁，个别菜单名称可能与实际有细微差异，文中均保留英文标签便于对照。</div>
+
+<h2 class="chapter" id="appB">附录B · 2026 最新版重要变更<small>基于 2026 年公开信息整理，保持后台操作与最新版同步</small></h2>
+<div class="def"><span class="lb">功能说明</span>
+<p><b>1. 套餐更名与定价</b>：原 Shopify 套餐更名为 <b>Grow</b>，新增 Retail（实体门店）档；费率与月费随地区/账期浮动，以后台 Plan 页为准（详见 1.2）。</p>
+<p><b>2. 结账体系全面切换</b>：旧版 checkout.liquid 与 Additional Scripts 已停用，<b>2026-06-30 Shopify Scripts 关闭、2026-08-26 结账升级截止</b>；一切结账自定义走 Checkout Extensibility / Checkout Blocks；一页式结账为默认布局（详见 1.4）。</p>
+<p><b>3. 旧版客户账户废弃</b>：Legacy customer accounts 停止更新，统一使用一次性验证码的新版客户账户（详见 1.4）。</p>
+<p><b>4. AI 购物（Agentic Storefronts）</b>：后台新增 Agentic Storefronts 区块，AI 购物代理可搜索商品、加购甚至代客结账；Catalog 与 Universal Commerce Protocol 对合格商家默认开启，应在此管理 AI 渠道、查看表现并控制商品曝光。</p>
+<p><b>5. 物流设置重设计</b>：2026 年 4 月起新版物流设置界面分批上线，旧截图教程的入口位置可能不同（详见 3.5）。</p>
+<p><b>6. 分析增强</b>：自定义 Metafield 可作为 Analytics 的维度与筛选器，无需离开后台即可细分数据。</p>
+<p><b>7. 税务更新</b>：Shopify Tax 支持欧盟/英国结账 VAT 税号自动校验与反向征收豁免，并新增加州电池回收费等地区性税目自动计算（详见 1.4）。</p>
+<p><b>8. 转化类功能下放</b>：购买后追加销售（原 Plus 专属）扩展到更多套餐；Shop Pay 分期扩展至英国（最长 24 期）；Shop Pay 内支持 Apple Pay 一键支付。</p>
+<p><b>9. 主题 Rollouts</b>：可对主题发布进行排期与 A/B 测试，降低改版风险。</p>
+<p><b>10. POS 11.0</b>：更快的收银体验，支持按设备开启离线结账模式（含操作审计）、POS 侧发货履约调拨。</p>
+</div>
+<div class="tip"><span class="lb">避坑</span>网上大量教程基于旧版后台（旧套餐名、三页式结账、Legacy 账户、Scripts 代码）。判断教程是否过时的快速方法：① 是否出现 checkout.liquid / Additional Scripts；② 套餐列表里有没有 Grow；③ 客户账户是否还是"注册+密码"。出现任一即应对照 Shopify 官方 Changelog（shopify.com/changelog）核实。</div>
+
+<div class="foot">Shopify 店铺后台操作完全指南 · 按运营阶段分篇 · 整理于 2026-12</div>
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');});
+);
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

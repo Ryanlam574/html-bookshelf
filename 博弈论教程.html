@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博弈论 完整教程（第1章–第12章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 图形与公式 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:10px 0 0;background:#ffffff;border:1px solid var(--exb);border-radius:8px;padding:8px 16px 10px}
+details.sol summary{cursor:pointer;color:#207a48;font-weight:600}
+details.sol[open]{padding-bottom:12px}
+details.sol[open] summary{margin-bottom:4px}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">博弈论 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：博弈论怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 什么是博弈：要素与分类</a></div>
+<a href="#c1s1">1.1 博弈的三要素</a>
+<a href="#c1s2">1.2 理性与共同知识</a>
+<a href="#c1s3">1.3 博弈的分类地图</a>
+<div class="ch"><a href="#ch2">第二章 策略式博弈与占优分析</a></div>
+<a href="#c2s1">2.1 收益矩阵的读法</a>
+<a href="#c2s2">2.2 严格占优与弱占优</a>
+<a href="#c2s3">2.3 重复剔除劣策略</a>
+<div class="ch"><a href="#ch3">第三章 纳什均衡</a></div>
+<a href="#c3s1">3.1 定义与直觉</a>
+<a href="#c3s2">3.2 最优反应法求解</a>
+<a href="#c3s3">3.3 纳什定理与存在性</a>
+<div class="ch"><a href="#ch4">第四章 经典博弈教科书</a></div>
+<a href="#c4s1">4.1 囚徒困境</a>
+<a href="#c4s2">4.2 性别之战</a>
+<a href="#c4s3">4.3 智猪博弈</a>
+<a href="#c4s4">4.4 胆小鬼博弈</a>
+<div class="ch"><a href="#ch5">第五章 混合策略</a></div>
+<a href="#c5s1">5.1 为什么需要随机化</a>
+<a href="#c5s2">5.2 无差异原则</a>
+<a href="#c5s3">5.3 例题：点球大战</a>
+<div class="ch"><a href="#ch6">第六章 多重均衡与协调</a></div>
+<a href="#c6s1">6.1 聚点与沟通</a>
+<a href="#c6s2">6.2 风险占优 vs 收益占优</a>
+<div class="ch"><a href="#ch7">第七章 序贯博弈与逆向归纳</a></div>
+<a href="#c7s1">7.1 博弈树</a>
+<a href="#c7s2">7.2 逆向归纳</a>
+<a href="#c7s3">7.3 子博弈完美均衡</a>
+<div class="ch"><a href="#ch8">第八章 可信性：威胁与承诺</a></div>
+<a href="#c8s1">8.1 空口威胁</a>
+<a href="#c8s2">8.2 承诺的价值</a>
+<a href="#c8s3">8.3 进入威慑</a>
+<div class="ch"><a href="#ch9">第九章 重复博弈与合作</a></div>
+<a href="#c9s1">9.1 有限重复与末端博弈</a>
+<a href="#c9s2">9.2 无限重复与贴现</a>
+<a href="#c9s3">9.3 触发策略与无名氏定理</a>
+<div class="ch"><a href="#ch10">第十章 不完全信息博弈</a></div>
+<a href="#c10s1">10.1 类型与贝叶斯纳什均衡</a>
+<a href="#c10s2">10.2 信号传递</a>
+<a href="#c10s3">10.3 逆向选择与柠檬市场</a>
+<div class="ch"><a href="#ch11">第十一章 拍卖与机制设计</a></div>
+<a href="#c11s1">11.1 四种基本拍卖</a>
+<a href="#c11s2">11.2 收入等价与真实竞价</a>
+<a href="#c11s3">11.3 机制设计直觉</a>
+<div class="ch"><a href="#ch12">第十二章 演化博弈与博弈思维总纲</a></div>
+<a href="#c12s1">12.1 演化稳定策略</a>
+<a href="#c12s2">12.2 合作如何涌现</a>
+<a href="#c12s3">12.3 博弈论思维方式总纲</a>
+<div class="ch"><a href="#appA">附录A 大白话手册</a></div>
+<a href="#appA1">A.1 一句话本质速查表</a>
+<a href="#appA2">A.2 生活中的博弈案例</a>
+<div class="ch"><a href="#appB">附录B 防坑指南与口诀</a></div>
+<a href="#appB1">B.1 常见错误 TOP 10</a>
+<a href="#appB2">B.2 记忆口诀总表</a>
+<div class="ch"><a href="#appC">附录C 术语中英对照表</a></div>
+<div class="ch"><a href="#appD">附录D 学习资源指南</a></div>
+<a href="#appD1">D.1 推荐书单（由易到难）</a>
+<a href="#appD2">D.2 公开课与视频</a>
+<a href="#appD3">D.3 网站与工具</a>
+<a href="#appD4">D.4 学习路线建议</a>
+</div>
+</nav>
+<main>
+<header class="banner">
+<h1>博弈论 完整教程</h1>
+<p class="sub">从「什么是博弈」到「机制设计」，共 12 章 + 4 个附录，零基础循序渐进的自学教材</p>
+<p class="use"><b>如何使用本教程：</b>每章按「直觉引入 → 定义 → 核心方法 → 例题（含完整解题步骤）→ 本章要点」组织。颜色约定：<b>蓝色</b>=定义，<b>紫色</b>=原理/定理，<b>绿色</b>=例题，<b>黄色</b>=易错提醒，<b>红色</b>=章节总结。每类框都有固定图标：<span style="white-space:nowrap">📘定义 · 🏛原理 · 🧪例题 · 👉大白话 · 🎯要点</span>，扫一眼图标就知道这块要不要精读。</p>
+<div style="margin-top:10px"><button class="qbtn" id="btnOpen">🔓 展开全部解答</button><button class="qbtn" id="btnClose">🙈 收起全部解答（自测模式）</button><span style="font-size:12.5px;opacity:.85;margin-left:6px">自测时点开前先自己写答案</span></div>
+</header>
+
+<div class="tip" style="margin-top:14px"><span class="lb">三步学习法（照做就能学会）</span><b>第 1 步 · 只看黄色</b>：每章开头读「大白话」框，用生活例子把直觉建立起来，不懂术语也能看懂。<b>第 2 步 · 蓝紫配对</b>：读📘定义问「它到底在定义什么」，读🏛原理问「为什么这条规则成立」——书里都给了背后的直觉，跟着问下去即可。<b>第 3 步 · 绿框动手</b>：例题先遮住「🔓 解」自己画收益矩阵、自己找最优反应，再逐行对照步骤；卡住就回第 1 步重读大白话。<b>节奏</b>：一次学一节，学完一节看一眼🎯要点自测；卡壳超过 10 分钟就先标记跳过，读完下一节常会豁然开朗。</div>
+
+<h2 class="chapter" id="map" style="margin-top:34px">知识地图：博弈论怎么串起来<small>先学什么、谁和谁关联、为什么这样安排、学完之后通向哪里——建议先读这一节再开始正文</small></h2>
+
+<h3 style="border:0;padding:0">① 全课程主线：一条「互动决策」的线</h3>
+<p>12 章看起来话题分散，其实是 <b>四条主线 + 两个高潮</b>：</p>
+<ul>
+<li><b>主线一：静态博弈（第1–3章）</b>——先学会把一个互动局面「翻译」成玩家、策略、收益三要素（第1章），再用策略式（收益矩阵）表达它（第2章），最后找到所有人都「不想单方面改主意」的稳定点：纳什均衡（第3章）。这是全课程的「语言层」。</li>
+<li><b>主线二：经典模型与随机化（第4–6章）</b>——用四个经典博弈把工具练熟（第4章）；当纯策略均衡不存在或不够用时，引入概率、学会算混合策略（第5章）；当均衡不唯一时，讨论如何协调（第6章）。这是「手感层」。</li>
+<li><b>主线三：动态与信息（第7–10章）</b>——现实中博弈有先后（第7章顺序、第8章可信性）、有重复（第9章）、有信息差（第10章）。每加一层现实，对均衡的要求就更严一格：纳什均衡 → 子博弈完美 → 序贯理性 → 完美贝叶斯均衡。这是「进阶层」。</li>
+<li><b>主线四：设计与演化（第11–12章）</b>——从「给定规则猜结果」反过来玩「想要结果就设计规则」：拍卖与机制设计（第11章）；再看没有理性的动物也会「收敛」到均衡的演化视角（第12章）。这是「高阶层」。</li>
+</ul>
+<p>一句话总结主线关系：<b>三要素 → 占优 → 纳什均衡 → 加时间（序贯）→ 加重复（合作）→ 加信息（信号）→ 反过来设计规则</b>。全书反复出现的一个母题是「<b>最优反应</b>」：在别人的选择给定时，我怎么做最好——均衡就是所有人的最优反应互相对得上号的状态，换的只是场景。</p>
+
+<h3>② 各章先修表（学这一章之前需要什么）</h3>
+<table>
+<tr><th>章节</th><th>本书内先修</th><th>生活先修</th><th>为什么必须先学</th></tr>
+<tr><td>第1章 博弈要素</td><td>—</td><td>下过棋、打过牌更好</td><td>玩家/策略/收益三要素是后面所有模型共用的「语法」</td></tr>
+<tr><td>第2章 策略式与占优</td><td>第1章</td><td>会看表格</td><td>收益矩阵是全书的「通用画布」，占优分析是最快的求解刀</td></tr>
+<tr><td>第3章 纳什均衡</td><td>第2章</td><td>—</td><td>此后每一章的每一种均衡都是纳什均衡的「加强版」</td></tr>
+<tr><td>第4章 经典博弈</td><td>第3章</td><td>—</td><td>囚徒困境等结构会反复出现在第9–12章的一切应用里</td></tr>
+<tr><td>第5章 混合策略</td><td>第3章</td><td>基本概率</td><td>没有纯策略均衡时唯一的解法；体育竞技、审计抽查的核心工具</td></tr>
+<tr><td>第6章 多重均衡</td><td>第3、4章</td><td>常识直觉</td><td>现实博弈很少解唯一；协调失败是宏观萧条的文化底层</td></tr>
+<tr><td>第7–8章 序贯与承诺</td><td>第3章（纳什）</td><td>先手后手的棋感</td><td>引入时间维度；「可信性」是谈判、威慑、进入壁垒的理论核心</td></tr>
+<tr><td>第9章 重复博弈</td><td>第4、7章</td><td>与人长期打交道的经验</td><td>解释囚徒困境里合作如何可能；贴现因子是全章引擎</td></tr>
+<tr><td>第10章 不完全信息</td><td>第3、7章</td><td>二手市场常识</td><td>信息不对称是信号、广告、学位、担保等一切「烧钱姿态」的母题</td></tr>
+<tr><td>第11–12章 设计与演化</td><td>第3、5、10章</td><td>拍卖常识</td><td>「猜均衡」学完了才能「设计规则逼出均衡」；演化视角给理性假设松绑</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>横着读 = 学某章前该准备什么；竖着读 = 某块知识会「卡」住后面哪些章节。最关键的两条链：<b>第3章纳什均衡</b>被后面全部章节约用；<b>第4章囚徒困境</b>是全书出场率最高的模型——这两块务必练到「闭眼能画矩阵、能写定义」。</div>
+
+<h3>③ 为什么课程这样安排（设计逻辑）</h3>
+<p><b>1. 为什么从「三要素」讲起？</b>因为博弈论的一切难题都死在「翻译」上：现实局面五花八门，但翻译成「玩家、策略、收益」之后就都能用同一套工具。第1章不教任何解法，只教这副「翻译眼镜」。</p>
+<p><b>2. 为什么占优分析排在纳什均衡前面？</b>占优是「逐个看」，纳什是「一起看」：先练会不会看单个策略的好坏，再练看双方策略的互相咬合，台阶才不陡。而且重复剔除占优本身常常就是求均衡的第一刀。</p>
+<p><b>3. 为什么先静态后动态？</b>博弈论的历史也是这个顺序：纳什均衡（1950）先于子博弈完美（1965）。静态学到的最优反应思想，到动态里只是加了一句「每一步都要是最优反应」——逆向归纳不过是它的时间版。</p>
+<p><b>4. 为什么信息不对称放在拍卖之前？</b>拍卖的本质是「对手的估值我看不见」的不完全信息博弈。先在第10章建立「类型—信念」的语言，第11章的收入等价定理才不是咒语而是推论。</p>
+<p><b>5. 为什么最后是演化？</b>它是对全书的「反思章」：纳什均衡可以不用理性假设、靠试错演化也能达成。学完它你会明白博弈论的结论为什么在动物、植物、市场里同样成立——也是给「理性人」这个全书最大假设的交代。</p>
+
+<h3>④ 衍生地图：每章学完通向哪里</h3>
+<table>
+<tr><th>本章</th><th>延伸去向</th><th>怎么延伸</th></tr>
+<tr><td>纳什均衡</td><td>中级微观、产业组织</td><td>寡头定价、Cournot/Bertrand 竞争全是纳什均衡的应用</td></tr>
+<tr><td>重复博弈</td><td>合谋经济学、反垄断</td><td>卡特尔稳定性分析 = 触发策略 + 贴现因子</td></tr>
+<tr><td>序贯与承诺</td><td>产业组织、谈判理论</td><td>产能扩张威慑、Rubinstein 讨价还价都靠子博弈完美</td></tr>
+<tr><td>信号与筛选</td><td>信息经济学、劳动经济学</td><td>学历信号模型（Spence）、保险筛选合约是第10章的直接下游</td></tr>
+<tr><td>拍卖与机制设计</td><td>拍卖设计、匹配市场</td><td>频谱拍卖、医学院匹配、电商平台规则设计</td></tr>
+<tr><td>演化博弈</td><td>行为经济学、计算社会科学</td><td>文化演化、平台生态、多智能体仿真</td></tr>
+</table>
+<div class="tip"><span class="lb">能不能直接跳到后面？</span>一般<b>不行</b>——本书依赖是链式的。第6章（协调）和第12章（演化）相对独立可跳；但第3、7、10章是三根承重柱，跳过任何一根，后面的均衡概念都会塌。其余请按顺序学。</div>
+
+<h3>⑤ 学习路径图（推荐顺序）</h3>
+<div class="flow">
+<span class="fnode hi">零基础<br><small>会算术、懂一点点概率</small></span><span class="farr">→</span>
+<span class="fnode">第1章 要素</span><span class="farr">→</span>
+<span class="fnode">第2章 占优</span><span class="farr">→</span>
+<span class="fnode">第3章 纳什</span><span class="farr">→</span>
+<span class="fnode">第4章 经典</span><span class="farr">→</span>
+<span class="fnode">第5章 混合</span><span class="farr">→</span>
+<span class="fnode">第6章 协调</span><span class="farr">→</span>
+<span class="fnode">第7章 序贯</span><span class="farr">→</span>
+<span class="fnode">第8章 承诺</span><span class="farr">→</span>
+<span class="fnode">第9章 重复</span><span class="farr">→</span>
+<span class="fnode">第10章 信息</span><span class="farr">→</span>
+<span class="fnode">第11章 拍卖</span><span class="farr">→</span>
+<span class="fnode last">第12章 演化</span>
+</div>
+<p>配套节奏建议：第1–4章是「黄金四章」，第3章纳什均衡全书复用率最高，值得用最慢的速度；第5章的混合策略和第9章的贴现不等式是全书仅有的两处「要动手算」的硬骨头，例题务必亲手算一遍再进入下一章。<b>例题的思路比记住答案重要得多</b>。卡壳时与考前：看 <a href="#appA">附录A 大白话手册</a>找直觉、用 <a href="#appB">附录B 防坑指南</a>自查、靠 <a href="#appC">附录C 术语对照表</a>对齐英文文献、用 <a href="#appD">附录D 学习资源</a>配公开课加深。</p>
+
+<h2 class="chapter" id="ch1">第一章　什么是博弈：要素与分类<small>全课程的「语法课」：学会把任何互动局面翻译成玩家、策略、收益</small></h2>
+<p>博弈论研究的是<b>一个人的最优选择取决于别人的选择</b>的局面。买菜时价格是固定的，你的最优决策和店家无关——这不是博弈；砍价时你的出价会影响对方的还价，对方还价又反过来影响你——这才是博弈。这一章不求解任何模型，只做三件事：拆出博弈的三要素、说清「理性」假设的分量、给出全书的分类地图。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：零门槛——会算术即可，玩过棋牌、砍过价更有体感。<b>为什么排第一</b>：此后每一章的每个模型，都先要把局面「翻译」成三要素再动手；翻译错了，后面的解法再熟也是白算。<b>支撑后续</b>：三要素 → 第2章收益矩阵；共同知识 → 第10章不完全信息；理性假设 → 第12章演化视角的反思对象。</div>
+<div class="tip"><span class="lb">大白话</span><b>博弈论 = 研究互动局面的「下棋学」。</b>你的每一步都要想「如果我这么走，对方会怎么应对，我最后落到哪儿」。三个问题就能拆开任何博弈：谁在玩（玩家）？每个人能出哪些招（策略）？每套组合拳打完，谁爽谁亏（收益）？以后看任何商业、政治、人际冲突，先默念这三问。</div>
+
+<section id="c1s1">
+<h3>1.1　博弈的三要素</h3>
+<div class="def"><span class="lb">定义</span><b>博弈（Game）的三要素</b>：① <b>玩家（Players）</b>——做决策的主体，可以是个人、公司、国家甚至基因；② <b>策略（Strategies）</b>——每个玩家可选择的<b>完整行动方案</b>；③ <b>收益（Payoffs）</b>——每种策略组合下每个玩家得到的结果（效用/利润/胜率），必须能排出好坏。</div>
+<div class="thm"><span class="lb">原理</span><b>策略是「完整方案」，不是单步动作</b>：策略必须穷尽到「任何可能的情况下我该怎么做」。国际象棋的策略是一棵从开局到终局的完整决策树，而不是「跳马」这一步。在简化模型里，我们常把策略简化为一次性的选择（如「坦白/抵赖」），但脑子里要留这根弦：很多误解来自把「行动」当成了「策略」。</div>
+<div class="ex"><span class="lb">例1</span>把「两家奶茶店在同一商圈是否降价促销」翻译成博弈三要素，并写出收益矩阵（设降价时自家客流量翻倍，但每杯利润减半；均降价时客流对半分）。<details class="sol"><summary>解</summary>
+<b>第一步（玩家）</b>：A 店与 B 店。<br>
+<b>第二步（策略）</b>：各有 {降价，不降价} 两种。<br>
+<b>第三步（收益）</b>：设基期两家各赚 10；单方降价者客流翻倍但单杯利润减半 → 20×? 用「利润 = 客流×单杯利润」设定：基期各 10。若 A 降、B 不降：A = 10×2×0.5 = 10？为了让例子有意义，设客流翻倍为净效应 → A = 15，B = 5（客源被抢走）。若都降价：各 = 10×0.5×(客流2÷2家) = 5。<br>
+<b>矩阵</b>：(A降,B降)=(5,5)；(A降,B不降)=(15,5)；(A不降,B降)=(5,15)；(都不降)=(10,10)。<br>
+<b>易错点</b>：收益不必是钱本身，只要<b>能比较大小</b>即可；双方收益也不必零和——这个例子里「都不降」对双方最好，正说明现实商业博弈不是打仗。</details></div>
+</section>
+
+<section id="c1s2">
+<h3>1.2　理性与共同知识</h3>
+<div class="def"><span class="lb">定义</span><b>共同知识（Common Knowledge）</b>：某个信息不仅「人人都知道」，还是「人人都知道<b>人人都知道</b>」，且此意涵层层无穷递归下去。博弈论的多数结论建立在「理性是共同知识」之上——我知道你会算最优反应，且你知道我知道你会算。</div>
+<div class="thm"><span class="lb">原理</span><b>理性人假设</b>：玩家在给定约束与信息下追求自身收益最大化，且推理能力无瑕疵。这不要求人「善良」，只要求人「会算账」。第12章会看到：即使玩家不理性，试错演化也会把结果推向均衡——所以这个假设比它看上去耐用。</div>
+<div class="tip"><span class="lb">提醒</span><b>「共同知识」最著名的应用是「脸上沾泥的孩子」与「红眼睛问题」</b>：一句人人早已知道的话（「你们中有人脸是脏的」）因为制造了共同知识，能引发连锁反应。节税通知、行业自律公约的公开宣布，本质都是在制造共同知识——「公开」本身会改变博弈结构，哪怕没传递任何新信息。</div>
+</section>
+
+<section id="c1s3">
+<h3>1.3　博弈的分类地图</h3>
+<div class="def"><span class="lb">定义</span><b>四个分类维度</b>：① 按<b>顺序</b>：静态（同时出招，互相不知道对方选择）vs 动态（有先后、能观察到之前的行动）；② 按<b>信息</b>：完全信息（收益结构人人皆知）vs 不完全信息（有人知道些别人不知道的）；③ 按<b>态度</b>：零和（你赢=我亏）vs 非零和（存在共同利益）；④ 按<b>重复</b>：一次性 vs 重复博弈。</div>
+<table>
+<tr><th>维度</th><th>A 极</th><th>B 极</th><th>对应本书</th></tr>
+<tr><td>顺序</td><td>静态（同时）</td><td>动态（先后）</td><td>第2–6章 vs 第7–8章</td></tr>
+<tr><td>信息</td><td>完全</td><td>不完全</td><td>第2–9章 vs 第10–11章</td></tr>
+<tr><td>态度</td><td>零和</td><td>非零和</td><td>猜硬币 vs 囚徒困境</td></tr>
+<tr><td>重复</td><td>一次性</td><td>重复</td><td>第2–8章 vs 第9章</td></tr>
+</table>
+<div class="tip"><span class="lb">大白话</span>记住一句顺口溜：<b>「先后看时间，真假看信息，输赢看零和，长短看重复。」</b>拿到任何局面先按这四问归类，就知道该用第几章的工具。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 博弈 = 互动决策：最优选择依赖于别人的选择；② 三要素：玩家、策略（完整方案！）、收益（可排序）；③ 理性与共同知识是均衡推理的地基，公开宣布本身就能改变博弈；④ 四维分类（顺序/信息/零和/重复）是选工具的指南针。</div>
+
+<h2 class="chapter" id="ch2">第二章　策略式博弈与占优分析<small>把博弈画成矩阵，用「占优」这把快刀先砍三刀</small></h2>
+<p>静态博弈的标准画布是<b>策略式博弈</b>（也叫标准式）：一张收益矩阵。本章先教你读矩阵，再教第一个求解工具——占优策略分析。它是「先看单方面」的分析法：不猜对方怎么选，只看「无论对方怎么选，哪个策略对我更好」。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第1章三要素。<b>为什么排第二</b>：收益矩阵是全书通用画布；占优分析常常是求均衡的<b>第一刀</b>，砍完再上纳什均衡事半功倍。<b>支撑后续</b>：重复剔除占优 → 第3章最优反应法；「占优不唯一」的现象 → 第3章纳什均衡的必要性。</div>
+<div class="tip"><span class="lb">大白话</span><b>严格占优策略 = 「闭着眼都该选」的策略</b>：不管对手出什么，它都比别的招好。就像考试时有一道题「不管题目多难都值得先做」，那它就是占优动作。反过来，不管对手出什么都不如人家的招，就是<b>劣策略</b>——理性人永远不会选它，于是可以整行整列划掉。</div>
+
+<section id="c2s1">
+<h3>2.1　收益矩阵的读法</h3>
+<div class="def"><span class="lb">定义</span><b>策略式博弈（Strategic-form game）</b>：用一个二维表格表达静态博弈。行 = 玩家 1 的策略，列 = 玩家 2 的策略；每个格子左半是玩家 1 的收益、右半是玩家 2 的收益，形如 (u₁, u₂)。<b>读法口诀：行看前者，列看后者。</b></div>
+<div class="tip"><span class="lb">提醒（全书最高频阅读错误）</span>找玩家 1 的最优反应时，要<b>固定列</b>（对方策略不动），<b>沿行比较</b>；找玩家 2 的最优反应时，<b>固定行</b>，<b>沿列比较</b>。十个新手九个在这里把比较方向搞反。</div>
+</section>
+
+<section id="c2s2">
+<h3>2.2　严格占优与弱占优</h3>
+<div class="def"><span class="lb">定义</span><b>严格占优策略</b>：策略 s 满足「对对手的<b>每一种</b>策略，s 都严格优于你的其他所有策略」。<b>弱占优</b>：至少处处不差、且至少在一种情况下严格更好。<b>严格劣策略</b>：被某策略严格压制，理性人永不选。</div>
+<div class="thm"><span class="lb">原理</span><b>理性人绝不选严格劣策略</b>——这是博弈论里最不需要争议的假设，因此重复剔除劣策略（下节）最稳。但弱占优策略不能放心选：它「不输」却可能「平手」，用它剔除时可能连带砍掉别的均衡。</div>
+<div class="ex"><span class="lb">例2</span>甲的策略 {上，下}，乙的策略 {左，右}。收益 (甲,乙)：(上,左)=(3,2)，(上,右)=(1,1)，(下,左)=(4,0)，(下,右)=(2,2)。甲、乙有没有严格占优策略？<details class="sol"><summary>解</summary>
+<b>第一步（看甲）</b>：固定乙的每一列，沿行比。乙选左：甲上=3 &lt; 下=4；乙选右：甲上=1 &lt; 下=2。→ <b>下」严格占优于「上」，甲有严格占优策略「下」</b>。<br>
+<b>第二步（看乙）</b>：固定甲的每一行，沿列比。甲选上：乙左=2 &gt; 右=1；甲选下：乙左=0 &lt; 右=2。→ 乙没有占优策略（左在对甲「上」时好，右在对甲「下」时好）。<br>
+<b>结论</b>：甲会选「下」；乙预见到这一点，只需在「甲选下」那一行里挑更好的——右（2&gt;0）。<br>
+<b>易错点</b>：判断乙时忘了固定行、沿列比，或者把「对手没有占优策略」误解成「这题没法解」——此时应继续用后续工具（第3章最优反应）。</details></div>
+</section>
+
+<section id="c2s3">
+<h3>2.3　重复剔除劣策略</h3>
+<div class="def"><span class="lb">定义</span><b>重复剔除劣策略（Iterated Elimination）</b>：先剔除某玩家的严格劣策略（该策略永不会被选）→ 在缩小的博弈里继续找别人的严格劣策略 → 反复进行，直到砍无可砍。若最后只剩一个策略组合，称为<b>占优可解</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>剔除的逻辑是「我笃定你不选劣策略，你笃定我知道……」</b>——它一层层消费理性假设：剔除第一层只用「你是理性的」，剔除第二层要用「我知道你是理性的」，层层递进都要求理性是共同知识（呼应 1.2 节）。剔除严格劣策略不改变原博弈的均衡集合，非常安全；剔除弱劣策略则可能把某些均衡误砍掉。</div>
+<div class="ex"><span class="lb">例3</span>收益 (甲,乙)：甲{上,中,下}，乙{左,中,右}。(上,左)=(2,1)，(上,中)=(0,3)，(上,右)=(1,0)；(中,左)=(1,2)，(中,中)=(3,0)，(中,右)=(2,1)；(下,左)=(0,1)，(下,中)=(1,2)，(下,右)=(0,3)。用重复剔除求解。<details class="sol"><summary>解</summary>
+<b>第一刀（甲的行内比较）</b>：对乙的每一列：左列 2&gt;1&gt;0，中列 0&lt;3&gt;1（中列甲选中=3 最大），右列 2&gt;1&gt;0。逐列看：「下」在左、中、右三列都不严格差于其他？左列下=0 最差，但中列下=1 优于上=0——「下」没有处处被压制，<b>不是严格劣策略</b>。再检查「上」：左列 2 最大、右列 1 最大、中列 0 最小——也不是严格劣。甲暂无严格劣策略。<br>
+<b>第二刀（乙的列内比较）</b>：对甲的每一行：上列行 1&lt;3&gt;0？上行乙收益：左1、中3、右0——「中」在上行最好；中行：左2、中0、右1——「中」最差；下行：左1、中2、右3——「中」居中。乙也无严格劣策略。<br>
+<b>结论</b>：本博弈<b>占优不可解</b>——光靠这把刀砍不动，必须用第3章的纳什均衡（答案提示：存在多个均衡，包括 (上，中)=(0,3)？不——用最优反应法验证后发现 (中，左) 与 (上，中) 各是一个纯策略均衡，详见第3章例5）。<br>
+<b>要点</b>：占优分析不是万能刀。当它失效，我们就需要「互为最优反应」的思想——这正是下一章的主角。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 收益矩阵读法：行看前者、列看后者；找最优反应要「固定对方、比较自己」。② 严格占优 = 无论对手怎样都严格更好；弱占优要小心。③ 重复剔除严格劣策略最安全，每剔除一层消费一层共同知识。④ 占优可解很好，但多数博弈占优不可解——需要纳什均衡登场。</div>
+
+<h2 class="chapter" id="ch3">第三章　纳什均衡<small>全书承重柱：所有人「互为最优反应」的稳定点</small></h2>
+<p>占优分析砍不动大多数博弈，我们需要一个更普适的解概念。1950 年，21 岁的约翰·纳什提出：<b>均衡就是每个玩家的策略，都是对其他人策略的最优反应</b>——在均衡处，谁都不想单方面改主意。本章教两件事：什么是纳什均衡、怎么用「最优反应法」把它找出来。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第2章收益矩阵读法。<b>为什么排第三</b>：此后每一种均衡（子博弈完美、完美贝叶斯……）都是纳什均衡的加强版；第4章起的每个经典模型都在用它。<b>支撑后续</b>：最优反应 → 第7章逆向归纳；「无纯策略均衡」的缺口 → 第5章混合策略。</div>
+<div class="tip"><span class="lb">大白话</span><b>纳什均衡 = 「谁先反悔谁吃亏」的僵局。</b>就像十字路口双方都停下来，谁也不敢单独先动：你知道只要自己偷偷改招、而别人不变，你会更差——那这个组合就是稳定的。注意两点：① 均衡<b>不保证大家好</b>（囚徒困境的均衡是双输）；② 均衡<b>可以不止一个</b>（第6章专门处理）。</div>
+
+<section id="c3s1">
+<h3>3.1　定义与直觉</h3>
+<div class="def"><span class="lb">定义</span><b>纳什均衡（Nash Equilibrium）</b>：策略组合 (s₁*, s₂*, …, sₙ*) 满足——在其他人选择 s₋ᑦ* 不变的条件下，每个玩家 i 的 s<sub>i</sub>* 都是自己的最优反应，即对一切 s<sub>i</sub>≠s<sub>i</sub>* 都有 u<sub>i</sub>(s<sub>i</sub>*, s₋<sub>i</sub>*) ≥ u<sub>i</sub>(s<sub>i</sub>, s₋<sub>i</sub>*)。等价说法：<b>没有任何人能靠单方面偏离获益</b>。</div>
+<div class="thm"><span class="lb">原理</span><b>「最优反应」是定义的核心工具</b>：固定对手策略 s₋<sub>i</sub>，玩家 i 收益最大的选择 R<sub>i</sub>(s₋<sub>i</sub>) 称为最优反应。一个组合是纳什均衡，当且仅当<b>每个分量都在别人的均衡分量上取到最优反应</b>——「互为最优反应」是它的口语版。判错一个均衡，往往就是忘了检验某一方。</div>
+<div class="tip"><span class="lb">提醒（两个高频误解）</span>① 纳什均衡 ≠ 对大家最好的结果：均衡讲的是「稳定」，不是「好」。② 单方面偏离的前提是「其他人不动」——不能两人商量着一起改。理解囚徒困境的关键就在这里：双方都想合谋抵赖，但那个组合经不起单方面偏离的检验。</div>
+</section>
+
+<section id="c3s2">
+<h3>3.2　最优反应法求解</h3>
+<div class="thm"><span class="lb">方法（三步找齐所有纯策略均衡）</b></span>① 对<b>每个玩家的每个策略</b>，标出对手的最优反应（在矩阵里圈出对应格子收益）；② 双方最优反应<b>交叉碰撞</b>的格子——两个圈落在同一格——就是纳什均衡；③ 有几个圈重合就有几个均衡，一格都不重合则没有纯策略均衡（→ 第5章）。</div>
+<div class="ex"><span class="lb">例4</span>甲{上,下}，乙{左,右}，收益 (甲,乙)：(上,左)=(4,3)，(上,右)=(1,2)，(下,左)=(2,1)，(下,右)=(3,4)。求所有纳什均衡。<details class="sol"><summary>解</summary>
+<b>第一步（甲的最优反应）</b>：乙选左（比左列）：甲上=4 &gt; 下=2 → 圈「上」；乙选右（比右列）：甲下=3 &gt; 上=1 → 圈「下」。<br>
+<b>第二步（乙的最优反应）</b>：甲选上（比上行）：乙左=3 &gt; 右=2 → 圈「左」；甲选下（比下行）：乙右=4 &gt; 左=1 → 圈「右」。<br>
+<b>第三步（找重合）</b>：(上,左) 格子里甲、乙的圈都命中 → 均衡 ①；(下,右) 同理 → 均衡 ②。<br>
+<b>结论</b>：本博弈有两个纯策略纳什均衡 (上,左) 和 (下,右)，各自稳定：谁单方面偏离谁吃亏。<br>
+<b>易错点</b>：只找到 (上,左) 就停笔——纳什均衡题目永远要问一句「还有没有别的」；以及圈反了方向（固定行去圈甲）。</details></div>
+<div class="ex"><span class="lb">例5</span>回到第2章例3（甲{上,中,下}，乙{左,中,右}），用最优反应法求全部纯策略均衡。<details class="sol"><summary>解</summary>
+甲的最优反应：乙左→上(2)；乙中→中(3)；乙右→中(2)。<br>
+乙的最优反应：甲上→中(3)；甲中→左(2)；甲下→右(3)。<br>
+重合格子：<b>(上,左)=(2,1)</b> 与 <b>(中,中)=(3,0)</b>——两处圈重合，即两个纳什均衡。占优分析砍不动的博弈，最优反应法三步解决。</details></div>
+</section>
+
+<section id="c3s3">
+<h3>3.3　纳什定理与存在性</h3>
+<div class="thm"><span class="lb">定理</span><b>纳什定理（1950）</b>：任何<b>有限博弈</b>（玩家有限、每人策略有限）<b>至少存在一个纳什均衡</b>（允许混合策略）。这就是说：像「猜硬币」这种没有纯策略均衡的博弈，也一定有均衡——只是它藏在概率里（第5章揭晓）。</div>
+<div class="tip"><span class="lb">提醒</span>存在性说的是「一定有解」，不保证「解唯一」更不保证「解是好结局」。定理的证明用了不动点定理（布劳威尔），不必会证，但要知道它的分量：它保证博弈论不是一门「经常无解」的学问。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 纳什均衡 = 无人能靠单方面偏离获益；② 口语版：互为最优反应；③ 最优反应法三步：各自圈最优反应 → 找重合 → 数清所有均衡；④ 有限博弈必存在均衡（混合意义下），但均衡可能多个、也可能双输——「稳定」和「好」是两回事。</div>
+
+<h2 class="chapter" id="ch4">第四章　经典博弈教科书<small>四个结构性模型：此后一切应用都是它们的变装出场</small></h2>
+<p>博弈论的「单词量」极小——真正反复出现的结构只有十来个。本章讲其中最基础的四个，它们像乐高积木：第 9–12 章的应用（合谋、威慑、信号、拍卖）全是这几个积木的拼装。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章最优反应法。<b>为什么排第四</b>：不先认熟这四个结构，后面每次遇到「变体」都要重学一遍；认熟了，后面只是在旧结构上换参数。<b>支撑后续</b>：囚徒困境 → 第9章重复博弈；性别之战 → 第6章协调；胆小鬼 → 第8章承诺；智猪 → 搭便车问题。</div>
+<div class="tip"><span class="lb">大白话</span>四个模型记四个画面：囚徒困境=<b>警察分开审讯</b>；性别之战=<b>情侣各想去自己喜欢的地方</b>；智猪=<b>小猪躺着大猪跑</b>；胆小鬼=<b>两个少年开车对冲</b>。见到现实局面先想「像哪个画面」。</div>
+
+<section id="c4s1">
+<h3>4.1　囚徒困境</h3>
+<div class="def"><span class="lb">定义</span><b>囚徒困境（Prisoners' Dilemma）</b>：两个囚徒各自选择「坦白/抵赖」。结构特征：对每个人，<b>坦白严格占优</b>（无论对方怎样），但 (坦白,坦白) 的收益<b>严格差于</b> (抵赖,抵赖)——个体理性导致集体非理性。</div>
+<table>
+<tr><th></th><th>乙：抵赖</th><th>乙：坦白</th></tr>
+<tr><td><b>甲：抵赖</b></td><td>(−1, −1)</td><td>(−9, 0)</td></tr>
+<tr><td><b>甲：坦白</b></td><td>(0, −9)</td><td>(−6, −6)</td></tr>
+</table>
+<div class="thm"><span class="lb">原理</span><b>为什么会陷进去</b>：设 (抵赖，抵赖)=(−1,−1)。各自盘算：若对方抵赖，我坦白从 −1 升到 0；若对方坦白，我坦白从 −9 升到 −6。<b>两个方向上坦白都更好</b>——于是 (坦白，坦白) 是唯一纳什均衡，尽管双方都更想去 (−1,−1)。困境的根源是「无法执行不背叛的承诺」：合谋协议没有第三方强制，所以不算数。第9章将看到：把博弈重复起来、让未来足够重要，合作就能自己长出来。</div>
+<div class="ex"><span class="lb">例6</span>两个寡头都可选择「维持高价/降价抢客」。都高价各赚 500 万；一方降价可抢到 800 万，对手跌到 200 万；都降价各赚 300 万。①写出收益矩阵并求均衡；②现实里哪些机制在帮企业「逃出」这个困境？<details class="sol"><summary>解</summary>
+<b>①</b> 矩阵：(维,维)=(500,500)；(降,维)=(800,200)；(维,降)=(200,800)；(降,降)=(300,300)。对每家：对方维时 800&gt;500 降更好；对方降时 300&gt;200 降更好 → 降价严格占优，均衡 (降,降)=(300,300)，双方都比 (500,500) 差——典型的价格战囚徒困境。<br>
+<b>②</b> 逃逸机制（对应第9章）：长期重复互动+「你不降价我也不降」的 retaliatory 安排；行业公开的价格基准、公开报价制造共同知识；最惠客户条款把「偷偷降价」变成可观察行为。注意：公开合谋违法，这些机制在现实里常以合法形式出现（公开价目表、价格匹配承诺），分析时记住结构而不复制手段。</details></div>
+</section>
+
+<section id="c4s2">
+<h3>4.2　性别之战</h3>
+<div class="def"><span class="lb">定义</span><b>性别之战（Battle of the Sexes）</b>：两人都想「一起」，但偏好不同（一个想看球、一个想看演出）。结构特征：两个纯策略均衡 (一起看球、一起看演出)，<b>都不是</b>（各自偏爱自己那份），且另有一个对称的混合均衡。核心议题：<b>协调 + 分配</b>。</div>
+<table>
+<tr><th></th><th>乙：看球</th><th>乙：演出</th></tr>
+<tr><td><b>甲：看球</b></td><td>(2, 1)</td><td>(0, 0)</td></tr>
+<tr><td><b>甲：演出</b></td><td>(0, 0)</td><td>(1, 2)</td></tr>
+</table>
+<div class="ex"><span class="lb">例7</span>用最优反应法验证上表的均衡。<details class="sol"><summary>解</summary>
+甲的最优反应：乙球→球(2)；乙演出→演出(1)。乙的最优反应：甲球→球(1)；甲演出→演出(2)。<br>
+重合：<b>(看球,看球)=(2,1)</b> 与 <b>(演出,演出)=(1,2)</b>。两个均衡，分配上甲偏爱前者、乙偏爱后者——这就是「如何协调到同一个均衡 + 在两个均衡间如何分配」的问题原型，第6章继续。</details></div>
+</section>
+
+<section id="c4s3">
+<h3>4.3　智猪博弈</h3>
+<div class="def"><span class="lb">定义</span><b>智猪博弈（Boxed Pigs）</b>：大猪小猪按同一个按钮才有食吃，按按钮者要消耗体力、还会晚一步吃。结构特征：小猪<b>「按按钮」是严格劣策略</b>——它最终均衡是「小猪等、大猪按」，即<b>搭便车（free-riding）</b>结构。</div>
+<table>
+<tr><th></th><th>小猪：按</th><th>小猪：等</th></tr>
+<tr><td><b>大猪：按</b></td><td>(4, 1)</td><td>(2, 3)</td></tr>
+<tr><td><b>大猪：等</b></td><td>(9, −1)</td><td>(0, 0)</td></tr>
+</table>
+<div class="ex"><span class="lb">例8</span>验证上表的均衡并解释现实对应。<details class="sol"><summary>解</summary>
+小猪视角：大猪按时，等(3)&gt;按(1)；大猪等时，等(0)&gt;按(−1) → 「等」严格占优。大猪预判小猪必等：自己按时得 2 &gt; 等得 0 → 均衡 <b>(大猪按，小猪等)=(2,3)</b>。<br>
+现实对应：行业里小企业等大企业开拓市场再跟进；合租屋里爱干净的总是打扫；国际气候谈判中小国搭大国减排的车。对策：改变收益结构（让按按钮者独享、或对「等」者收费），比道德说教有效。</details></div>
+</section>
+
+<section id="c4s4">
+<h3>4.4　胆小鬼博弈</h3>
+<div class="def"><span class="lb">定义</span><b>胆小鬼博弈（Chicken）</b>：两车对冲，先转向者为「胆小鬼」。结构特征：两个纯策略均衡 (直行，转向) 与 (转向，直行)——<b>都偏向对方退让自己</b>；都直行是最坏结局。核心议题：<b>威慑与冒险</b>。</div>
+<table>
+<tr><th></th><th>乙：转向</th><th>乙：直行</th></tr>
+<tr><td><b>甲：转向</b></td><td>(0, 0)</td><td>(−10, 5)</td></tr>
+<tr><td><b>甲：直行</b></td><td>(5, −10)</td><td>(−100, −100)</td></tr>
+</table>
+<div class="ex"><span class="lb">例9</span>求均衡，并解释「把方向盘拆掉扔出窗外」为什么是致胜策略（先记结论，第8章给出理论名字）。<details class="sol"><summary>解</summary>
+甲的最优反应：乙转→直(5)；乙直→转(−10)。乙对称。重合：<b>(转向,直行)=(−10,5)</b> 与 <b>(直行,转向)=(5,−10)</b>——两个均衡，各偏向一方。博弈没有「平分」的好结局：总要有一个人先眨眼。<br>
+<b>拆方向盘</b>：把自己的「转向」选项销毁，让对方面对「你绝不眨眼」的现实——对方的最优反应从「也直行」变成「转向」。「自断退路」把博弈从胆小鬼改写成对自己有利的性别之战——这是<b>承诺（commitment）</b>的威力，第8章专门拆解。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 囚徒困境：占优 → 双输，病根是无法执行承诺；② 性别之战：两个好均衡难协调；③ 智猪：小者搭便车是结构性的；④ 胆小鬼：两均衡各偏一方，自断退路能改写博弈。四个结构 = 囚徒困境（背叛诱惑）、性别之战（都想一起）、智猪（强按弱等）、胆小鬼（比谁先眨眼）。</div>
+
+<h2 class="chapter" id="ch5">第五章　混合策略<small>当纯策略均衡不存在：把「选择」升级为「概率分布」</small></h2>
+<p>猜硬币这种零和博弈，每个纯策略组合都有一方想偷偷改招——纯策略纳什均衡不存在。但纳什定理（3.3节）保证均衡一定存在，它藏在哪？答案：让玩家<b>随机化</b>。本章是全书第一处要动手算的地方，工具只有一个——无差异原则。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章最优反应法 + 一点初等概率（期望值=各取值乘概率求和）。<b>为什么排第五</b>：纯策略解决不了零和与审计、点球、抽查类问题；「无差异原则」也是第10章信息博弈的常用推手。<b>支撑后续</b>：随机化思想 → 第11章拍卖的报价策略、第12章动物行为中的混合频率。</div>
+<div class="tip"><span class="lb">大白话</span><b>混合策略 = 「让人猜不透」的打法。</b>猜硬币时如果总出正面，对手就总会出反面赢你。最优打法是「出一半正一半反」——<b>让对手在两种应对之间无所谓</b>。注意一个反直觉点：你随机化的概率，<b>不是为了让自己无差异，而是为了让对手无差异</b>！</div>
+
+<section id="c5s1">
+<h3>5.1　为什么需要随机化</h3>
+<div class="def"><span class="lb">定义</span><b>混合策略（Mixed Strategy）</b>：在策略集上给出的概率分布，如 σ<sub>甲</sub>=(正面 ½，反面 ½)。纯策略是混合策略的特例（概率全押一处）。<b>混合策略纳什均衡</b>：各玩家的（混合）策略互为最优反应——给定对手的随机化，你按概率加权算出的期望收益最大化。</div>
+<div class="ex"><span class="lb">例10</span>猜硬币：同时出正/反，同面甲赢 1，异面乙赢 1。验证四个纯策略组合都不是纳什均衡。<details class="sol"><summary>解</summary>任取一个组合，如 (正,正)：甲赢，但乙只要改成反就反而赢——乙想偏离。(正,反)：甲想改成反。同理逐格检验，<b>每个组合都有一个玩家想偏离</b>。纯策略均衡不存在，而纳什定理保证混合意义下必有一个——下一节把它算出来。</details></div>
+</section>
+
+<section id="c5s2">
+<h3>5.2　无差异原则</h3>
+<div class="thm"><span class="lb">原理</span><b>无差异原则（Indifference Principle）</b>：在混合策略均衡中，被随机化的每个纯策略带来的<b>期望收益必须相等</b>——否则你就把概率全押到最好的那个上，不是「混合」了。用这个等式<b>解对手的概率</b>：你的混合概率要让<b>对手</b>在两个纯策略之间无差异。</div>
+<div class="f">让对手无差异：u(对手选A) = u(对手选B)　→　解出你的概率分布</div>
+<div class="tip"><span class="lb">提醒（最高频错误）</span>混合策略里的概率是「你的概率、对手用」：甲出正面的概率是<b>乙</b>用来算自己期望收益的。列方程时，永远站在「让对方无差异」的角度，别拿自己的收益列方程。</div>
+</section>
+
+<section id="c5s3">
+<h3>5.3　例题：点球大战</h3>
+<div class="ex"><span class="lb">例11</span>罚球者（甲）可射左/右，守门员（乙）可扑左/右。甲收益（进球概率×10）：同侧 2，异侧 8（设甲左路更强：即使被猜对也还有 2 的期望，猜错 8）。求混合策略均衡。<details class="sol"><summary>解</summary>
+<b>第一步（乙无差异，解甲的概率）</b>：设甲射左概率为 p。乙扑左的期望 = 2p + 8(1−p)（乙收益=甲不进球），乙扑右 = 8p + 2(1−p)。无差异：2p+8(1−p) = 8p+2(1−p) → 8−6p = 6p+2 → p = ½。<br>
+<b>第二步（甲无差异，解乙的概率）</b>：设乙扑左概率为 q。甲射左期望 = 2q + 8(1−q)，射右 = 8q + 2(1−q)。无差异：8−6q = 6q+2 → q = ½。<br>
+<b>结论</b>：均衡是各以 ½ 随机化——虽然甲左路技术更强，但<b>均衡概率仍是五五开</b>：技术优势被对手的扑救方向抵消，可变的是各自的期望收益水平（甲 5、乙 5）。<br>
+<b>易错点</b>：想当然认为「左路强就该多射左」——恰恰错。均衡的精髓是让对手猜不透；技术不对称改变的是 payoff 水平而非混合比例（本例参数下）。现实点球数据（守门员约 ½ 扑右、罚球者近 ½ 射右）与该理论惊人吻合。</details></div>
+<div class="ex"><span class="lb">例12</span>审计博弈：企业可「合规/偷税」，税务局可「检查/不检查」。检查成本 c，偷税款 t（t&gt;c），企业偷税被查罚款 2t。求混合均衡并解释概率的含义。<details class="sol"><summary>解</summary>
+设收益（企业，税务）：(合规,任意)=(0,−c 或 0？)——设合规时税务不检查也得 0，检查则 −c；企业偷税：不被查 (t,0)，被查 (−2t, t−c)。<br>
+<b>企业无差异（解税务检查概率 q）</b>：合规得 0；偷税期望 = q(−2t)+(1−q)t。令 0 = t−3tq → q = ⅓。<br>
+<b>税务无差异（解企业偷税概率 p）</b>：不查期望 = p·0 = 0？不查时若偷税税务得 0；查期望 = p(t−c)+(1−p)(−c) = pt−c。令 0 = pt−c → p = c/t。<br>
+<b>解读</b>：① 税务检查概率均衡在 ⅓——比 ⅓ 更勤的稽查是浪费，企业已足够守法到边际；② 企业偷税概率 = c/t：<b>稽查成本越低、欠税额越大，逃税越少</b>。提高罚款不改变 p（取决于成本/税额之比），但改变税务的期望收益——这解释了为什么现实政策「重罚款」与「降成本」效果不同。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 纯策略均衡不存在时，均衡藏在随机化里（纳什定理）；② 无差异原则：你的概率要让对手无差异；③ 混合均衡中个人的具体行动无法预测，预测的是<b>频率</b>；④ 现实应用：点球、审计、安检抽查、假动作——凡「猜心」处皆混合。</div>
+
+<h2 class="chapter" id="ch6">第六章　多重均衡与协调<small>均衡不唯一时：怎么挑、怎么协调、失败会怎样</small></h2>
+<p>性别之战给过我们预警：很多博弈不止一个均衡。纳什理论说「一定有解」，却没说「该选哪个解」。这一章处理现实里的协调问题——从交通靠右行到键盘布局 QWERTY，从银行挤兑到软件生态。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3、4章。<b>为什么排第六</b>：它补上静态博弈的最后一块拼图，之后全书进入动态博弈。<b>支撑后续</b>：协调失败 → 宏观经济学中的多重均衡萧条观；聚点 → 谈判与定价（尾数定价、公开价目）。</div>
+<div class="tip"><span class="lb">大白话</span><b>多重均衡的世界里，「猜你想什么」本身就是本事。</b>大家约好在商场碰头，商场有十个门——最后大家都在「正门」见，不是因为正门更好，而是因为<b>人人都知道别人会选正门</b>。这种靠显著性实现的默契，叫聚点。</div>
+
+<section id="c6s1">
+<h3>6.1　聚点与沟通</h3>
+<div class="def"><span class="lb">定义</span><b>聚点均衡（Focal Point, Schelling 1960）</b>：当多个均衡并存时，参与者凭借<b>显著性、惯例、对称性或共同文化背景</b>共同聚焦的那个均衡。它不需要强制，只需要「人人都知道别人也会选它」。</div>
+<div class="thm"><span class="lb">原理</span><b>博奕前沟通（Cheap Talk）改变均衡选择</b>：无成本的语言承诺（「我去正门等你」）不改变收益结构，却能在多个均衡中指定一个——它制造共同知识（呼应1.2节）。注意：沟通不可信时（第8章的空口威胁），它也可能什么也改变不了。</div>
+<div class="ex"><span class="lb">例13</span>新学期两个同学要合写作业，各自独立决定「今晚 7 点在一食堂还是二食堂」见面。两个均衡 (一,一)、(二,二)，前者略优。若没有任何沟通，猜结局；若一方昨晚发消息「我在一食堂等你」呢？<details class="sol"><summary>解</summary>
+无沟通：聚点在「一食堂」（略优+更常见的默认地点），大多数人收敛到 (一,一)；若两校各半的群体混在一起、无默认地点，则可能协调失败。有消息：消息制造共同知识，均衡立即跳到 (一,一)——<b>即使消息没有改变任何收益</b>。启示：标准、规范、公告的价值常在于「指认同一个均衡」，而非「改变好处」。</details></div>
+</section>
+
+<section id="c6s2">
+<h3>6.2　风险占优 vs 收益占优</h3>
+<div class="def"><span class="lb">定义</span><b>收益占优（Payoff Dominance）</b>：均衡 A 对每个人都不差于均衡 B、且至少一人才更好 → A 更「好」。<b>风险占优（Risk Dominance, Harsanyi &amp; Selten）</b>：当对方可能出错时更「保险」的均衡——靠猜错对方行为的损失来排序。两个标准会打架：<b>好的未必稳，稳的未必好</b>。</div>
+<div class="ex"><span class="lb">例14</span>收益 (甲,乙)：(合作,合作)=(9,9)，(合作,大胆)=(0,8)，(大胆,合作)=(8,0)，(大胆,大胆)=(7,7)。(合作,合作) 显然收益占优。求风险占优。<details class="sol"><summary>解</summary>
+固定对方五五乱猜：选「合作」的期望 = ½×9+½×0 = 4.5；选「大胆」的期望 = ½×8+½×7 = 7.5。猜错代价小的是「大胆」→ <b>风险占优是 (大胆,大胆)=(7,7)</b>。<br>
+<b>解读</b>：(9,9) 需要<b>双方都确信对方会合作</b>才敢去；(7,7) 一个人去也稳赚。现实对应：新旧技术之争——新标准更好（收益占优），但用户怕别人不换而固守旧标准（风险占优），于是 QWERTY、化石燃料基础设施这类「次优但稳」的均衡长期锁死。破局靠<b>协调装置</b>：补贴、公开承诺、临界规模——把「大家都会换」变成共同知识。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 多均衡是常态；② 聚点靠显著性协调，沟通制造共同知识即可选中均衡；③ 收益占优与风险占优可能冲突，现实常锁死在「次优但稳」的均衡上；④ 协调失败（银行挤兑、标准之争、恐慌踩踏）不是谁坏，而是大家各自理性地「怕对方不来」。</div>
+
+<h2 class="chapter" id="ch7">第七章　序贯博弈与逆向归纳<small>引入时间维度：能观察对方行动的博弈怎么解</small></h2>
+<p>到目前为止我们默认双方同时出招。但现实中大量博弈有先后：你出招、我看、我再出招。换一张新画布——<b>博弈树</b>，换一个新方法——<b>逆向归纳</b>（倒推法），就能解这类动态博弈。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章最优反应思想。<b>为什么排第七</b>：时间顺序引入后，「可信性」问题浮出水面（第8章），重复博弈（第9章）也建立在这套树上。<b>支撑后续</b>：逆向归纳 → 讨价还价、可置信威胁；博弈树 → 一切算法博弈与决策分析的底层结构。</div>
+<div class="tip"><span class="lb">大白话</span><b>逆向归纳 = 「从最后一步倒着推」。</b>下棋时高手先想「终局我怎么能赢」，再倒推「为此这步该走哪」。动态博弈的解法就是把这个直觉机械化：从树的末梢开始，每个节点的行动者在其后续分支里挑最好的，剪掉其余，一层层推回起点。</div>
+
+<section id="c7s1">
+<h3>7.1　博弈树</h3>
+<div class="def"><span class="lb">定义</span><b>序贯博弈（Sequential Game）</b>：玩家按顺序行动，后行动者能观察此前所有行动（完美信息的动态博弈）。<b>博弈树（Game Tree）</b>：由节点（行动点）、分支（行动）、叶子（终局，标注各方收益）构成的表达方式。策略式表达「谁有哪些招」，博弈树额外表达「什么时候、看着什么、轮到谁」。</div>
+<div class="fig">
+<svg viewBox="0 0 420 190" role="img">
+<line class="ax" x1="40" y1="95" x2="180" y2="40"/>
+<line class="ax" x1="40" y1="95" x2="180" y2="150"/>
+<line class="ax" x1="220" y1="40" x2="360" y2="15"/>
+<line class="ax" x1="220" y1="40" x2="360" y2="65"/>
+<line class="ax" x1="220" y1="150" x2="360" y2="125"/>
+<line class="ax" x1="220" y1="150" x2="360" y2="175"/>
+<circle cx="40" cy="95" r="5" fill="#1a5276"/>
+<circle cx="220" cy="40" r="5" fill="#c99a2e"/>
+<circle cx="220" cy="150" r="5" fill="#c99a2e"/>
+<text x="18" y="100" class="lbl">甲</text>
+<text x="232" y="30" class="lbl">乙</text>
+<text x="232" y="165" class="lbl">乙</text>
+<text x="368" y="19" class="sub2">(3,1)</text>
+<text x="368" y="69" class="sub2">(1,0)</text>
+<text x="368" y="129" class="sub2">(2,2)</text>
+<text x="368" y="179" class="sub2">(0,3)</text>
+<text x="100" y="52" class="lbl">买</text>
+<text x="100" y="145" class="lbl">不买</text>
+<text x="290" y="20" class="sub2">保修</text>
+<text x="290" y="52" class="sub2">不保修</text>
+<text x="290" y="120" class="sub2">保修</text>
+<text x="290" y="162" class="sub2">不保修</text>
+<text x="210" y="185" class="cap"><b>图</b>：甲先决定买不买，乙看到后决定保修与否——博弈树</text>
+</svg>
+</div>
+</section>
+
+<section id="c7s2">
+<h3>7.2　逆向归纳</h3>
+<div class="thm"><span class="lb">方法（三步倒推）</span>① 找到离终局最近的决策节点，行动者在自己的分支里选收益最高的，<b>剪掉</b>其余分支；② 把剪完的树视为新博弈，重复 ①；③ 推到根节点，剩下的唯一路径就是预测的博弈结局。</div>
+<div class="ex"><span class="lb">例15</span>用上图：甲先决定买不买产品，乙随后决定是否提供保修。收益 (甲,乙)：（买，保修）=(3,1)，(买,不保修)=(1,0)，(不买,保修)=(2,2)，(不买,不保修)=(0,3)。求解。<details class="sol"><summary>解</summary>
+<b>第一步（乙的节点）</b>：若甲买：乙保修得 1 &gt; 不保修 0 → 乙选保修；若甲不买：乙保修 2 &gt; 不保修 3？——保修 2 &lt; 不保修 3 → 乙选不保修。<br>
+<b>第二步（甲倒推）</b>：甲预判「我买则乙保修、我不买则乙不保修」，比较 买=3 与 不买=2 → 甲选买。<br>
+<b>结论</b>：路径为「买 → 保修」，收益 (3,1)。<br>
+<b>易错点</b>：第二步的比较要用<b>第一步剪枝后的结果</b>（甲买→(3,1)），不是原始叶子里的随便一个数。</details></div>
+</section>
+
+<section id="c7s3">
+<h3>7.3　子博弈完美均衡</h3>
+<div class="def"><span class="lb">定义</span><b>子博弈（Subgame）</b>：博弈树中从某个<b>单独决策节点</b>出发、包含其全部后续的子树（原博弈本身也是自己的子博弈）。<b>子博弈完美均衡（Subgame Perfect Equilibrium, SPE）</b>：策略组合在每个子博弈里都构成纳什均衡——「每个子博弈上都不能有事后想反悔的空话」。</div>
+<div class="thm"><span class="lb">原理</span><b>SPE = 纳什均衡 + 逆向归纳的可信性筛选</b>：纳什均衡只要求「整局无人想偏离」，允许玩家在树中间「计划一个到了那一刻并不想执行的行动」；SPE 把这些口水策略全部剔除。检验一个纳什均衡是不是 SPE：对每个子博弈单独验一遍互为最优反应。</div>
+<div class="ex"><span class="lb">例16</span>序贯版性别之战：甲先宣布「我看球」，乙随后选跟或不跟。收益同4.2节：(球,球)=(2,1)，(演出,演出)=(1,2)，其余 (0,0)。求 SPE，并说明「先手优势」。<details class="sol"><summary>解</summary>
+乙的节点：甲已选球，乙跟得 1、不跟得 0 → 乙跟。甲预判后选球得 2 &gt; 选演出（乙随后跟，甲得 1）。SPE：甲球、乙跟，(2,1)。<br>
+<b>先手优势</b>：静态版里乙本可争取 (1,2) 的均衡；变成甲先动后，结局被锁定在甲的偏爱。把「同时」改为「先后」本身就能改写分配——议程设置、抢先发布的理论根源。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 动态博弈用博弈树表达「何时、看着什么、轮到谁」；② 逆向归纳从末梢倒推，机械化「高手下棋先看终局」；③ SPE 剔除了「计划了却不会执行」的空话策略，是纳什均衡的动态加强版；④ 行动顺序本身就是策略资源——先手可以锁定分配。</div>
+
+<h2 class="chapter" id="ch8">第八章　可信性：威胁与承诺<small>动态博弈的灵魂一问：这句话，他真的会执行吗</small></h2>
+<p>动态博弈里人人都会放话：「你再降一次价我就跟你打到底」「你敢进来我就烧钱」。这些话改变别人的行动，前提是<b>可信</b>。本章给出判断可信性的标尺（上一章的 SPE），并教博弈论里最锋利的武器——承诺。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第7章博弈树与 SPE。<b>为什么排第八</b>：可信性是从「解博弈」走向「用博弈」的枢纽——谈判、威慑、壁垒、管教孩子全是它。<b>支撑后续</b>：不可信的报复承诺 → 第9章有限重复博弈的崩溃；可信惩罚 → 第9章无限重复中的合作。</div>
+<div class="tip"><span class="lb">大白话</span><b>空口威胁 = 到时候自己都不想执行的狠话。</b>「你再闹我就不要你了」——真到那一刻，家长舍不得，孩子早就看穿了。可信的做法是<b>事前把退路堵死</b>（押金、签合同、当众立誓、花钱建产能），让「执行惩罚」变成事到临头你<b>自己乐意</b>的事。可信性不是嗓门问题，是激励结构问题。</div>
+
+<section id="c8s1">
+<h3>8.1　空口威胁</h3>
+<div class="def"><span class="lb">定义</span><b>空口威胁（Non-credible Threat）</b>：均衡策略中包含的「在相应子博弈里并不最优」的行动计划。它能吓住不懂倒推的对手，但被 SPE 检验识破：真到执行那一刻，威胁者自己会违反它。</div>
+<div class="ex"><span class="lb">例17</span>父亲说：「不写完作业就别想吃晚饭。」画出博弈树（孩子：写/玩；若玩，父亲：真不给饭/心软给饭），收益 (孩子,父亲)：(写)=(2,2)，(玩,给饭)=(3,1)，(玩,不给)=(−1,−1)。空口威胁能撑住吗？<details class="sol"><summary>解</summary>
+父亲的节点：孩子已玩，给饭 1 &gt; 不给 −1 → 父亲会心软。孩子倒推：玩=3 &gt; 写=2 → 玩。<b>SPE：玩 → 心软</b>，「不给饭」的威胁是空口的——威胁的成本若高于收益，威胁者自己会撤。父亲的威胁要可信，需要把「心软」变得昂贵：当众立规矩（心软丢面子）、让孩子在饭前先完成（改变顺序）。</details></div>
+</section>
+
+<section id="c8s2">
+<h3>8.2　承诺的价值</h3>
+<div class="def"><span class="lb">定义</span><b>承诺（Commitment）</b>：事前采取的、<b>限制自己未来选择集</b>的行动。悖论式的好处：<b>主动烧掉某些选项，反而让你处境更好</b>——因为对手看见了你的「不得不」，会调整对你的最优反应（如 4.4 节拆方向盘）。</div>
+<div class="thm"><span class="lb">原理</span><b>承诺的机制</b>：承诺不改变自己「实际做什么」，而是改变对手<b>相信你会做什么</b>。合同押金、 burned ships（破釜沉舟）、公开预算、法律上的不可撤销条款，本质都是把「事后的灵活」换成「事前的可信」。灵活不是免费的：能变卦的承诺一文不值。</div>
+<div class="ex"><span class="lb">例18</span>谈判：买方想以低价成交，威胁「不降价就去找别家」。买方如何用承诺让威胁可信？<details class="sol"><summary>解</summary>
+空口说「我去别家」不可信：真去要付搜寻成本、且未必更便宜。可行做法是把替代安排在事前做实：<b>已签好别家的意向书/付了定金</b>，或者公开带两家的报价单来。此刻「走人」的选项已付费存在，卖方倒推后接受降价的概率大增。注意代价：定金也让你在卖方接受后少了退路——承诺是双刃剑，买之前想清楚。</details></div>
+</section>
+
+<section id="c8s3">
+<h3>8.3　进入威慑</h3>
+<div class="def"><span class="lb">定义</span><b>进入威慑（Entry Deterrence）</b>：在位者威胁「你敢进入市场我就价格战」。若威慑不可信，进入照常发生。可信的威慑通常需要事前投资：超额产能（一旦开战就能放量压价）、长期低价的合同、把固定成本一次性花掉——让「战」成为到时的最优选择。</div>
+<div class="ex"><span class="lb">例19</span>在位者先建不建大产能；潜在进入者随后进/不进。收益 (进入者,在位者)：建产能时 (进)=(0,2)，(不进)=(0?,…)——具体地：(进,战)=(−2,1)，(进,忍)=(4,4)，(不进,战)=(0,5)，(不进,忍)=(0,5)？取清晰版：建产能后开战相对收益更高，不建时相反。求：① 不建产能时的 SPE；② 建产能（承诺）后的 SPE；③ 解释何时该花钱建产能。<details class="sol"><summary>解</summary>
+<b>① 不建产能</b>：进入者的节点——在位者战得 1、忍得 4 → 忍。进入者倒推：进(4) &gt; 不进(0) → 进。<b>SPE：进 → 忍</b>，「开战」是空口威胁。<br>
+<b>② 建产能后</b>：参数变为战得 3 &gt; 忍得 2（产能让降价便宜）→ 在位者到时真会战。进入者倒推：进(−2) &lt; 不进(0) → 不进。<b>SPE：不进</b>。在位者收益 5 &gt; 忍耐均衡里的 4。<br>
+<b>③ 何时该承诺</b>：当「威慑成功的收益」−「产能投资成本」 &gt; 「和平分享的收益」时。承诺决策要看三样：投资成本、对手的进入成本、威慑成功后市场够不够大。这也是为什么反垄断审查盯「超额产能」——它可能不是浪费，而是威慑装置。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 可信性由 SPE 定义：到执行那一刻依然是你的最优选择，才算数；② 空口威胁能骗没有倒推能力的对手，骗不动会倒推的；③ 承诺 = 事前限制自己，把「事后的灵活」换成「事前的可信」；④ 进入威慑的成败取决于威慑到时是否真是最优——所以聪明的威慑都提前花钱。</div>
+
+<h2 class="chapter" id="ch9">第九章　重复博弈与合作<small>囚徒困境的解药：让「以后还有下次」</small></h2>
+<p>第 4 章的囚徒困境宣告：个体理性导致集体双输。但现实里人们明明大量合作——老顾客与老店铺、长期供应商、互相 reputations 的同事。差别在哪？<b>重复</b>。同一个困境被玩很多遍时，「下次再见」本身就成了执行合作的机制。本章是全书第二处硬计算（贴现），也是理解合谋、声誉、长期关系的钥匙。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第4章囚徒困境、第7章逆向归纳。<b>为什么排第九</b>：它解释「合作如何在无强制下涌现」，是囚徒困境的直接续集。<b>支撑后续</b>：触发策略 → 合谋与反垄断分析；无名氏定理 → 声誉机制、国际关系中的互惠。</div>
+<div class="tip"><span class="lb">大白话</span><b>一次博弈靠良心，重复博弈靠算账。</b>陌生城市小饭馆宰客不怕——你不会再来；你家楼下饭馆不敢——回头客是命根子。合作的数学条件只有一句：<b>未来足够重要</b>（贴现因子够大）。今天的背叛爽一次，明天起被永久冷落，一算总账不划算，于是合作。</div>
+
+<section id="c9s1">
+<h3>9.1　有限重复与末端博弈</h3>
+<div class="def"><span class="lb">定义</span><b>重复博弈</b>：同一个阶段博弈（stage game，如囚徒困境）按顺序进行 T 次，总收益 = 各阶段收益的（贴现）加总。已知「回合数 T」的是有限重复，否则为无限重复。</div>
+<div class="thm"><span class="lb">原理</span><b>逆向归纳的残忍推论：有限重复的囚徒困境没有合作</b>。最后一轮就是普通的一次性囚徒困境 → 必然互相背叛；倒数第二轮：反正最后一轮大家都背叛，不存在「下轮补偿」，所以这轮也背叛……从终点向前推，每一轮都背叛。这就是<b>末端博弈效应（End-game Effect）</b>：大家都知道「这是最后一次」时，合作瞬间瓦解——毕业生撕简历关系、退休前一年的懈怠、套餐最后一天疯狂违反自律公约，同一根神经。</div>
+<div class="tip"><span class="lb">提醒</span>「有限重复必背叛」依赖「回合数确定 + 理性是共同知识」。现实中只要<b>结束时间不确定</b>（每轮还有下次的概率 δ），等效于无限重复——合作之门立刻打开。</div>
+</section>
+
+<section id="c9s2">
+<h3>9.2　无限重复与贴现</h3>
+<div class="def"><span class="lb">定义</span><b>贴现因子（Discount Factor）δ</b>：下一期 1 元（或 1 单位收益）相当于本期 δ 单位，0&lt;δ&lt;1。它综合了耐心、下次相遇的概率与利率。<b>总收益</b>：x₁ + δx₂ + δ²x₃ + …（几何级数：每期 x 的终身流值 = x/(1−δ)）。</div>
+<div class="f">永久合作流的现值 = <span class="frac"><span>合作每期收益</span></span> ÷ (1 − δ)</div>
+<div class="ex"><span class="lb">例20</span>囚徒困境参数如 4.1 节（合作各得 −1？改用商业参数：合作各得 5/期；背叛当期得 8，此后被冷落每期得 1）。问 δ 多大时「一直合作」优于「背叛一次然后被冷落」？<details class="sol"><summary>解</summary>
+一直合作的总现值 V<sub>C</sub> = 5/(1−δ)。<br>
+背叛一次再被冷落：V<sub>D</sub> = 8 + δ·1/(1−δ) = 8 + δ/(1−δ)。<br>
+合作条件：5/(1−δ) ≥ 8 + δ/(1−δ) → 5 ≥ 8(1−δ) → <b>δ ≥ 3/8</b>。<br>
+<b>解读</b>：背叛诱惑越大（8 越大）、被冷落的损失越小（1 越大），δ 的门槛就越高。「下次不重要」（δ 小）的关系里，别指望合作——提高 δ 的现实办法：拉长关系期限、提高再遇概率（会员制、绑定社区）、建立让未来收益「看得见」的机制。</details></div>
+</section>
+
+<section id="c9s3">
+<h3>9.3　触发策略与无名氏定理</h3>
+<div class="def"><span class="lb">定义</span><b>触发策略（Trigger Strategy）</b>：先合作；<b>一旦</b>有人背叛，此后永久转入互相背叛（永久惩罚）。也常用「一两期惩罚后恢复」的宽限版（tit-for-tat：以牙还牙，如「锤子-镰刀」锦标赛冠军策略）。</div>
+<div class="thm"><span class="lb">定理</span><b>无名氏定理（Folk Theorem）</b>：在无限重复博弈中，只要 δ 足够大，任何「对大家都不算太差」的收益组合（个人理性可行的）都可以作为均衡出现——包括合作。名字源于长期只在研究者口头流传。它反过来读更有味道：<b>重复博弈里几乎什么都可能是均衡</b>——既解释了合作的普遍，也解释了黑帮内部的稳定与「坏均衡」的顽固。</div>
+<div class="ex"><span class="lb">例21</span>两个厂商轮流「今日你降价我容忍、明日我降价你容忍」的默契安排，每期默契利润 4，背刺者单期可抢 10，此后利润跌回 1。δ=0.5 时该安排稳吗？δ=0.8 呢？<details class="sol"><summary>解</summary>
+守约现值 = 4/(1−δ)。背刺现值 = 10 + δ/(1−δ)。<br>
+δ=0.5：守约 = 8；背刺 = 10+1 = 11 &gt; 8 → <b>不稳定</b>，会背刺。<br>
+δ=0.8：守约 = 20；背刺 = 10+4 = 14 &lt; 20 → <b>稳定</b>。<br>
+结论：同样的安排，「关系更长久/更耐心」（δ 大）时才守得住。反垄断视角：这正是高毛利率、高复购行业中默契合谋更常见的原因——也是分析「为什么有的行业打价格战、有的行业心照不宣」的解剖刀。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 有限重复 + 已知终点 → 从最后一轮起全线背叛（末端博弈效应）；② 无限重复（或结束不确定）时，合作是均衡——条件是 δ 足够大：背叛收益/(合作收益−冷落收益) 之比决定门槛；③ 触发策略是执行机制，无名氏定理说「δ 大时一切皆可能」；④ 现实杠杆：拉长期限、提高再遇概率、让背叛变得可观察。</div>
+
+<h2 class="chapter" id="ch10">第十章　不完全信息博弈<small>信息差的世界：类型、信念、信号与柠檬</small></h2>
+<p>此前我们都假设收益结构人人皆知。但现实中双方常不知道对方是谁：求职者不知道公司给的顶薪，公司不知道求职者的真本事，二手车买家不知道车况，银行不知道借款人会不会还。引入「类型」这个概念后，博弈论完成它的最后一次大扩展。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章纳什、第7章博弈树、第5章无差异原则。<b>为什么排第十</b>：「类型—信念」语言是拍卖（第11章）与一切信号现象的地基。<b>支撑后续</b>：信号模型 → 学历、广告、担保、品牌烧钱；筛选 → 保险定价、菜单合约。</div>
+<div class="tip"><span class="lb">大白话</span><b>信息差的世界里，「你做了什么」比「你说了什么」可信。</b>卖方能撒谎时，夸产品没有信息量；但<b>「烧得起无回报的广告」这种昂贵行为</b>只有真有底气的产品才敢做——于是花钱本身成了证据。同样，保不保修、敢不敢全额退款，都是把「我对自己有信心」翻译成对手看得见的动作。</div>
+
+<section id="c10s1">
+<h3>10.1　类型与贝叶斯纳什均衡</h3>
+<div class="def"><span class="lb">定义</span><b>类型（Type）</b>：玩家私有信息的全部——自身成本、估值、能力、意图等。各人的类型从公开的先验分布中抽出。<b>不完全信息博弈</b>：有人不知道别人的类型（但知道分布）。<b>策略</b>升级为「类型 → 行动」的完整计划；<b>贝叶斯纳什均衡（BNE）</b>：每个人的策略都是对他人策略（按类型加权）的最优反应。</div>
+<div class="thm"><span class="lb">原理</span><b>信念（belief）补上缺口</b>：看不见你的类型，就按分布与你的行为<b>更新信念</b>（贝叶斯法则）。均衡里策略与信念互相咬合：策略要最优于信念，信念要一致于策略。这就是「分析信息博弈永远两步走：先猜对方会怎么动，再想对方这么动说明他是谁」。</div>
+</section>
+
+<section id="c10s2">
+<h3>10.2　信号传递</h3>
+<div class="def"><span class="lb">定义</span><b>信号传递（Signaling, Spence）</b>：知情方（好类型/坏类型）先行动，采取一种<b>成本与类型相关</b>的行动，让不知情方据此推断类型。有效信号的条件（<b>分离均衡</b>）：好类型做得起、坏类型学不起——信号成本差刚好把两类隔开。</div>
+<div class="ex"><span class="lb">例22</span>教育信号：求职者能力强（占人口 50%）读学位成本 5，能力弱读学位成本 10。雇主付高薪 10 给「有学位者」、低薪 4 给「无学位者」，两类人的直接生产力都是 4。学位成本 5（能力强）能支撑分离吗？<details class="sol"><summary>解</summary>
+<b>分离均衡猜想</b>：强的拿学位、弱的不拿。检验：弱的模仿读学位 → 成本 10 − 工资 10 = 0 &lt; 不读的 4 → 弱的不愿模仿？——弱者读学位净 = 10−10 = 0 &lt; 不读 4，不模仿 ✓。强者读：10−5 = 5 &gt; 4（不读被当弱者）→ 读 ✓。<b>分离成立</b>：学位信号有效，即使它不增加任何生产力！<br>
+<b>反例边界</b>：若弱者读学位成本仅 6，模仿净 = 10−6 = 4 ≥ 4，弱者也读 → 混同，信号崩溃。含义：<b>信号要贵到「装不起」才有效</b>——这解释了为什么信号总是浪费性的（奢侈品广告、无意义的加班时长、不能转让的沉没投资），以及为什么「人人都有学位」时信号失效、教育军备竞赛向上加码。</details></div>
+</section>
+
+<section id="c10s3">
+<h3>10.3　逆向选择与柠檬市场</h3>
+<div class="def"><span class="lb">定义</span><b>逆向选择（Adverse Selection, Akerlof 1970）</b>：不知情方只能按<b>平均质量</b>出价 → 高于平均的卖方退出 → 剩下的平均质量下降 → 出价再降 → 市场萎缩甚至消失。「柠檬」= 二手破车。它是<b>知情方被动暴露类型</b>导致的失灵，与信号（知情方主动证明）方向相反；不知情方设计菜单引导自选的做法叫<b>筛选（Screening）</b>。</div>
+<div class="ex"><span class="lb">例23</span>二手车市场：车价值 v 均匀分布于 [0,10]，只有卖家知道。买家竞争性出价 p，只有当 p ≥ v 时车被卖出。求均衡成交与市场存亡。<details class="sol"><summary>解</summary>
+出价 p 时，只有 v ≤ p 的车入市，平均质量 = p/2；买家愿付 = p/2 &lt; p → 任何正的价格都亏 → 均衡 <b>p=0，市场消失</b>。<br>
+<b>救治机制</b>：① 卖方信号（保修、检测报告、品牌——把「我 ok」变成昂贵可信的行为）；② 筛选菜单（车商提供「全款保价」与「低价不保」两档，让好车坏车自选自报）；③ 第三方治理（认证、平台评分、押金与追索权——淘宝担保交易、PayPal 的本质就是给柠檬市场装上机制）。<br>
+<b>保险对照</b>：保险公司是「买方」，投保人是「卖方」（卖出自己的风险）：统一定价 → 病人最爱买 → 亏损 → 提价 → 更多健康人退出……筛选的做法是设计「高免赔低保费/低免赔高保费」菜单，让风险自报家门。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 不完全信息用「类型+信念」表达，均衡是策略与信念的互相咬合（BNE）；② 信号 = 知情方花「类型相关的成本」自证：贵到装不起才有效；③ 逆向选择 = 平均定价驱逐好类型，市场可能彻底消失；④ 筛选 = 不知情方设计菜单让类型自选；⑤ 三板斧对策：信号、菜单、第三方治理。</div>
+
+<h2 class="chapter" id="ch11">第十一章　拍卖与机制设计<small>把博弈论反过来用：想要什么结果，就设计什么规则</small></h2>
+<p>前十章都在「给定规则找均衡」；这一章反其道而行：<b>给定想要的结果，设计规则</b>。拍卖是最经典的应用现场——eBay、Google 广告位、频谱牌照、电商秒杀，全是拍卖。学完本章，你看电商平台的活动规则会换一副眼睛。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第3章纳什、第5章无差异原则、第10章类型与信念。<b>为什么排第十一</b>：拍卖的本质是「对手估值不可见」的不完全信息博弈，必须有第10章的语言。<b>支撑后续</b>：机制设计 → 广告竞价系统、平台规则、匹配市场（学校录取、器官捐献）。</div>
+<div class="tip"><span class="lb">大白话</span><b>机制设计 = 当裁判的艺术。</b>选手都想赢，你没法命令他们好好表现；但你可以改规则，让「好好表现」恰好成为他们自己的最优策略。好机制的秘诀永远是：<b>让说真话/出真价变成均衡策略</b>——省下的揣摩与伪装成本，就是机制的效率。</div>
+
+<section id="c11s1">
+<h3>11.1　四种基本拍卖</h3>
+<div class="def"><span class="lb">定义</span><b>四种基本拍卖（单件物品，私人价值模型）</b>：① <b>英式（升价公开）</b>：喊价上行，最后留在场内者以次高价（对手放弃处）成交；② <b>荷兰式（降价公开）</b>：价格下行，第一个喊「要」者按当时价格成交；③ <b>一级价格密封（First-price）</b>：各自密封报价，最高者按<b>自己的报价</b>成交；④ <b>二级价格密封（Second-price / Vickrey）</b>：最高者按<b>第二高的报价</b>成交。eBay 代理竞价 ≈ 英式/二级；Google 广告位（GSP）≈ 二级价格的变体。</div>
+<div class="thm"><span class="lb">原理</span><b>二级价格拍卖中「报真价」是占优策略</b>：你报高了自己的估值，赢了可能付出高于自身价值的价格（亏）；报低了可能被对手以高于你该付的次高价截走（白丢）。报真价，则「该赢的赢、付的永远不超过自己估值」——无需揣测对手，这就是机制设计「让真话成为均衡」的样板。英式拍卖同理：留在场内直到价格到达自己估值是占优策略。</div>
+<div class="ex"><span class="lb">例24</span>你的估值 100，对手估值 60（你不知道）。① 二级密封下你该怎么报？② 一级密封下「报低一点」的动力是什么？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+<b>①</b> 报真价 100：若对手报价高于 100 你输了不亏（反正值不值 100 你自己知道）；若对手低于 100，你赢且只付对手报价（≤60）&lt; 100，稳赚。报 120：若对手（不知情乱报）报 110，你要付 110 &gt; 100，亏。报 50：可能被报 60 的对手抢走，损失 100−60 的剩余。<b>报 100 是占优策略</b>。<br>
+<b>②</b> 一级密封中你的报价 = 成交价：报 100 若赢，净剩 0。占优策略是<b>压价</b>——报得刚好压过对手预期（如 70）。压价让你期望赢且留剩余，代价是偶尔被截走。这解释了为什么一级拍卖的买方会费尽心思侦查对手（信息有价值），而二级拍卖不需要。</details></div>
+</section>
+
+<section id="c11s2">
+<h3>11.2　收入等价与真实竞价</h3>
+<div class="thm"><span class="lb">定理</span><b>收益等价定理（Revenue Equivalence）</b>：在「风险中性 + 估值独立同分布 + 报价反映真实估值」等标准假设下，四种基本拍卖给卖方带来的<b>期望收入相同</b>。惊人结论：形式完全不同，收入一样——那么拍卖设计的重点就从「选形式」转向「假设不成立的地方」：参与者风险厌恶、估值有共同成分（Oil company 对同一块油田的估值都受油储量影响）时，形式差异真实存在。</div>
+<div class="ex"><span class="lb">例25</span>卖一件古董，两位买家估值独立同分布，均匀分布于 [0,100]。① 二级密封拍卖下卖家的期望收入？② 若两个买家的估值高度相关（都取决于同一份鉴定报告），哪种拍卖收入更高？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+<b>①</b> 二级密封下每人报真价，成交价 = 第二高估值。第二高估值的期望（两个 U[0,100] 取大者的次序统计量）= 100/3 ≈ 33.3。<br>
+<b>②</b> 估值高度相关时，赢家诅咒（赢者常是估值报得最乐观的人）在一级拍卖中最重，理性的买方会猛烈压价 → 卖方收入受损；英式/二级拍卖中信息在过程中逐步公开，诅咒较轻。<b>答：公开升价（英式）</b>。现实对应：油田拍卖常用升价公开形式，正是因为估值含共同成分。</details></div>
+<div class="tip"><span class="lb">提醒</span>「赢家诅咒」：在共同价值拍卖里，赢家的报价往往是所有人对物品价值最乐观的估计——赢了本身就说明你出贵了。对策：赢得拍卖后下调乐观度（向均值收缩），或干脆设计成英式让信息透明化。</div>
+</section>
+
+<section id="c11s3">
+<h3>11.3　机制设计直觉</h3>
+<div class="def"><span class="lb">定义</span><b>机制设计（Mechanism Design）</b>：把博弈倒过来解——先定目标（效率/收入/公平），再构造博弈规则（谁在何时可做什么、结果如何分配），使得参与者的均衡行为恰好实现目标。三条常用原则：① <b>激励相容</b>（说真话是均衡，如二级拍卖）；② <b>个体理性</b>（参与不吃亏，否则人家不来玩）；③ <b>预算平衡</b>（机制自身不亏钱——VCG 机制的痛点）。</div>
+<div class="ex"><span class="lb">例26</span>某平台要分配「黄金广告位」给两位商家，估值未知。比较三种规则：先到先得、抽签、按报价付费（GSP 简化版：报最高者得，付第二名的报价）。哪种像「拍卖」？为什么主流平台都用第三种？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+先到先得 → 均衡是比谁手快（比拼的不是价值而是抢的技术，位置可能落到低价值商家）；抽签 → 期望上位置随机分配，高价值商家没有多付钱换取确定性的通道。<br>
+按报价付费：商家有动力如实报出位置对自己的价值（次价规则压低了虚报的收益），<b>位置流向估值最高者（效率）且平台拿走第二高的估值（收入）</b>。加上「点击才付费」把风险转给商家，降低参与门槛（个体理性）。这就是 Google 广告系统背后的博弈论——你平时烧的广告费，运行在第10章的类型、第5章的无差异和本节的激励相容上。</details></div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① 四种拍卖：英式/荷兰式/一级/二级密封；② 二级价格密封让报真价成为占优策略——机制设计的样板；③ 标准假设下四种拍卖期望收入相等，假设被打破处才是设计重点；④ 机制设计三原则：激励相容、个体理性、预算平衡；⑤ 赢家诅咒提醒共同价值拍卖要压低乐观度。</div>
+
+<h2 class="chapter" id="ch12">第十二章　演化博弈与博弈思维总纲<small>给「理性人」松绑：没有脑子也能收敛到均衡</small></h2>
+<p>全书最大假设是「理性」。可动物不会算收益矩阵，市场里的新手也不读博弈论——为什么均衡概念在生物界和市场上依然惊人地准？本章给出答案：<b>不靠理性靠淘汰</b>。不均衡的策略被时间淘汰，均衡是试错剩下的化石。最后我们把全书十二串成一纲。</p>
+
+<div class="tip"><span class="lb">前置与关联</span><b>先修</b>：第4章（性别之战/胆小鬼会被重访）。<b>为什么排最后</b>：它是对全书假设层的反思与收官，也给第3章的纳什均衡补上「非理性的解释路径」。<b>支撑后续</b>：行为经济学、多智能体仿真、平台生态研究。</div>
+<div class="tip"><span class="lb">大白话</span><b>演化博弈 = 「策略会遗传、会变异、被淘汰」。</b>不需要任何人理解局势：遵循好策略的个体活得久、后代多，坏策略自动萎缩。就像市场竞争淘汰低效企业——<b>没有一个企业需要「理性」，市场替它们理性了</b>。</div>
+
+<section id="c12s1">
+<h3>12.1　演化稳定策略</h3>
+<div class="def"><span class="lb">定义</span><b>演化稳定策略（Evolutionarily Stable Strategy, ESS）</b>：一个（混合）策略 x 满足——群体几乎全用 x 时，任何小规模变异 y 都比不过 x：<b>x 对 y 的收益 ≥ y 对 y 的收益</b>（抵抗初始入侵），且若取等号则 x 对 x 严格优于 y 对 x（抵抗二次入侵）。ESS 必是纳什均衡；纯策略纳什均衡（配单群、无角色区分时）必是 ESS。</div>
+<div class="thm"><span class="lb">原理</span><b>鹰鸽博弈（Hawk–Dove）</b>：鹰（打到底）遇鸽（撤退）赢 v；鹰遇鹰两败俱伤 −c/2；鸽遇鸽平分。当战斗成本 c &gt; 资源价值 v 时，纯鹰、纯鸽都不是 ESS——均衡是<b>混合</b>：群体以 p = v/c 的比例用鹰。性别之战、胆小鬼、领地争夺在动物界都长这样。<b>要点</b>：动物不知道自己在「博弈」，频率 v/c 照样出现——均衡不靠理性，靠淘汰。</div>
+<div class="ex"><span class="lb">例27</span>资源 v=6，重伤成本 c=12（c&gt;v）。求鹰的均衡比例，并解释「鸽性群体可被少量鹰入侵、鹰性群体可被少量鸽入侵」。</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+均衡鹰比例 p = v/c = 6/12 = <b>0.5</b>。<br>
+全鸽群体：鹰入侵必胜（v 对 0），迅速扩散 → 鸽性不稳；全鹰群体：每场战斗期望 −3，鸽虽单场全输但输 0 &gt; −3，入侵后混合收益反超 → 鹰性不稳。只有 5:5 混合下，鹰的期望收益 = 鸽的期望收益（无差异原则第5章的演化版），谁也吃不掉谁。<br>
+<b>现实回声</b>：维权者与从众者、低价店与高价店的长期共存，都可以先算 v/c 再看比例是否在附近波动。</details></div>
+</section>
+
+<section id="c12s2">
+<h3>12.2　合作如何涌现</h3>
+<div class="thm"><span class="lb">原理</span><b>Axelrod 锦标赛与「一报还一报」</b>：让各种策略在重复囚徒困境（第9章）里循环对战，冠军是<b>以牙还牙（tit-for-tat）</b>：第一步合作，之后镜像对方上一步。它的胜利靠四条品德：<b>善良</b>（不先背叛）、<b>可激怒</b>（被背叛立刻反击）、<b>宽容</b>（对方回头就既往不咎）、<b>清晰</b>（规则简单到对手一学就会）。这是第9章触发策略的「演化优化版」。</div>
+<div class="ex"><span class="lb">例28</span>为什么「永久报复」的触发策略在演化锦标赛里输给「以牙还牙」？这给长期合作关系的经营什么提示？</div>
+<div class="ex"><details class="sol"><summary>解</summary>
+永久报复（grim trigger）在对抗故意挑衅的对手时同样有效，但<b>一次误判</b>（手滑背叛/消息误解）就会把关系永久锁死在互相背叛——它不宽容、过于严苛，在充满噪音的环境里两败俱伤。以牙还牙只惩罚一轮就给机会，误判的损失是暂时的。<br>
+<b>经营提示</b>：长期合作关系中，惩罚要<b>快、短、可恢复</b>；把规则做得简单透明（清晰），比复杂精巧的条款更耐用；对首次背叛不要一票否决。</details></div>
+</section>
+
+<section id="c12s3">
+<h3>12.3　博弈论思维方式总纲</h3>
+<div class="sum"><span class="lb">全书一页总纲</span>
+<b>第一步 · 翻译</b>（第1章）：拆出玩家、策略、收益；四问定类别——先后看时间、真假看信息、输赢看零和、长短看重复。<br>
+<b>第二步 · 画布</b>（第2、7章）：同时行动画矩阵，有先有后画树。<br>
+<b>第三步 · 求解</b>（第3、5章）：先砍占优刀，再找最优反应的重合点；没有纯策略就上无差异原则算混合。<br>
+<b>第四步 · 加现实</b>：加顺序 → 逆向归纳 + 剔除空话（第7–8章）；加重复 → δ 够大则合作（第9章）；加信息差 → 信号、筛选、柠檬（第10章）。<br>
+<b>第五步 · 反用</b>（第11章）：想要什么均衡，就设计什么规则——激励相容是第一美德。<br>
+<b>第六步 · 校准</b>（第12章）：均衡不必理性也能达成；好策略四品德——善良、可激怒、宽容、清晰。</div>
+<div class="tip"><span class="lb">学完去哪</span>往应用走：产业组织（寡头竞争）、信息经济学（合约与组织）、拍卖与匹配（平台与市场设计）、国际关系（威慑与互惠）；往理论走：Osborne–Rubinstein 与 Fudenberg–Tirole 的研究生教材；往实证走：实验经济学与多智能体仿真。附录D 给出配套书单与课程。</div>
+</section>
+
+<div class="sum"><span class="lb">本章要点</span>① ESS = 经得起变异入侵的策略，等价于「演化版纳什均衡」，不依赖理性；② 鹰鸽博弈给出 v/c 混合频率——淘汰机器自动完成随机化；③ 合作策略的演化冠军四品德：善良、可激怒、宽容、清晰；④ 全书方法六步：翻译 → 画布 → 求解 → 加现实 → 反用设计 → 演化校准。</div>
+
+<h2 class="chapter" id="appA">附录A　大白话手册<small>不用术语也能讲清楚：一句话本质 + 生活案例</small></h2>
+<section id="appA1">
+<h3>A.1　一句话本质速查表</h3>
+<table class="t-txt">
+<tr><th>概念</th><th>一句话大白话</th></tr>
+<tr><td>纳什均衡</td><td>谁先单方面改主意谁吃亏的僵局——稳定，但不一定好</td></tr>
+<tr><td>占优策略</td><td>不管对手出什么招，它都是我最好的招</td></tr>
+<tr><td>囚徒困境</td><td>各想各的好处的结果，比不上一起忍一忍</td></tr>
+<tr><td>混合策略</td><td>让人猜不透的随机化；你的概率是为了让对方无所谓</td></tr>
+<tr><td>逆向归纳</td><td>从最后一步倒着推：先想终局，再决定现在</td></tr>
+<tr><td>子博弈完美</td><td>每个节点上都要经得起「事到临头你会真做吗」的拷问</td></tr>
+<tr><td>承诺</td><td>主动烧掉退路，对手就会相信你豁出去了</td></tr>
+<tr><td>触发策略</td><td>你不惹我我一直合作，你惹我一次我从此翻脸</td></tr>
+<tr><td>贴现因子 δ</td><td>「以后还有没有下次」的数学化身，够大才有合作</td></tr>
+<tr><td>信号传递</td><td>花钱做一个只有真有底气的人才装得起的动作</td></tr>
+<tr><td>逆向选择</td><td>按平均水平出价，把高于平均的都请走了，市场自己消失</td></tr>
+<tr><td>机制设计</td><td>改规则让「好好表现」成为每个人自己的最优选择</td></tr>
+<tr><td>ESS</td><td>试错和淘汰剩下的稳定策略——不需要任何人聪明</td></tr>
+</table>
+</section>
+<section id="appA2">
+<h3>A.2　生活中的博弈案例</h3>
+<div class="ex"><span class="lb">例A-1</span><b>楼下便利店为什么不敢宰你</b>：一次性博弈（旅游区）敢宰，重复博弈（社区店）不敢——回头客是 δ。选长期供应商、培养老客户，本质都是提高对方的 δ。</div>
+<div class="ex"><span class="lb">例A-2</span><b>为什么店庆「最后一天」没人信</b>：商家年年喊最后一天，等于把「假紧张」变成共同知识——空口威胁的口碑破产。要可信就真倒计时、真限量。</div>
+<div class="ex"><span class="lb">例A-3</span><b>面试疯狂加班到深夜</b>：一个强弱通吃的信号就无效；加班贵到「摸鱼的人装不起」（身体/真实产出撑不住）才是有效信号。判断任何「烧钱姿态」：两类人的成本差够不够。</div>
+<div class="ex"><span class="lb">例A-4</span><b>为什么大家都在同一个群里聊</b>：网络效应 = 收益占优但靠聚点协调的均衡；换平台是协调问题不是技术问题——需要的是共同知识的迁移（名人、事件、官宣）。</div>
+</section>
+
+<h2 class="chapter" id="appB">附录B　防坑指南与口诀<small>十个最常见的错误 + 一张口诀总表</small></h2>
+<section id="appB1">
+<h3>B.1　常见错误 TOP 10</h3>
+<div class="tip"><span class="lb">坑1</span><b>找最优反应时比较方向搞反</b>：行玩家固定列沿行比，列玩家固定行沿列比。十个新手九个栽这。</div>
+<div class="tip"><span class="lb">坑2</span><b>把纳什均衡当「好结果」</b>：均衡指稳定，不指双赢。囚徒困境的均衡是双输。</div>
+<div class="tip"><span class="lb">坑3</span><b>只找一个均衡就收笔</b>：必须问「还有没有别的」；多重均衡要谈协调（第6章）。</div>
+<div class="tip"><span class="lb">坑4</span><b>混合策略用自己收益列方程</b>：你的概率要让<b>对手</b>无差异，方程是替对方列的。</div>
+<div class="tip"><span class="lb">坑5</span><b>把「行动」当「策略」</b>：策略是覆盖所有情况的完整计划，博弈树里每个节点的应对都算在内。</div>
+<div class="tip"><span class="lb">坑6</span><b>相信空口威胁</b>：评估威胁只看一件事——执行那一刻对威胁者是不是最优。不是，就是口水。</div>
+<div class="tip"><span class="lb">坑7</span><b>以为重复必然带来合作</b>：终点已知的有限重复照样全背叛；合作需要 δ 够大或结束不确定。</div>
+<div class="tip"><span class="lb">坑8</span><b>贴现计算用算术平均</b>：未来收益要乘 δ、δ² 折现，永久流是 x/(1−δ)，不是 n×x。</div>
+<div class="tip"><span class="lb">坑9</span><b>把昂贵信号当浪费</b>：信号的价值恰在于「别人装不起」；省钱到人人能模仿，信号就死了。</div>
+<div class="tip"><span class="lb">坑10</span><b>平均定价对付信息差</b>：平均价赶走高类型（逆向选择）；要用菜单筛选或让类型自证。</div>
+</section>
+<section id="appB2">
+<h3>B.2　记忆口诀总表</h3>
+<table class="t-txt">
+<tr><th>主题</th><th>口诀</th></tr>
+<tr><td>三要素</td><td>谁在玩、有什么招、谁爽谁亏</td></tr>
+<tr><td>四维分类</td><td>先后看时间，真假看信息，输赢看零和，长短看重复</td></tr>
+<tr><td>矩阵读法</td><td>行看前者，列看后者</td></tr>
+<tr><td>最优反应</td><td>固定对方，比较自己</td></tr>
+<tr><td>均衡本质</td><td>互为最优反应，谁动谁吃亏</td></tr>
+<tr><td>混合策略</td><td>我随机，你无所谓</td></tr>
+<tr><td>逆向归纳</td><td>先看终局，倒着下棋</td></tr>
+<tr><td>可信性</td><td>听其言，更要算其「到时做不做」</td></tr>
+<tr><td>重复合作</td><td>下次够重要，今天不背叛</td></tr>
+<tr><td>信息博弈</td><td>真话靠机制，信号靠装不起</td></tr>
+<tr><td>机制设计</td><td>别劝人向善，改规则让善有回报</td></tr>
+</table>
+</section>
+
+<h2 class="chapter" id="appC">附录C　术语中英对照表<small>阅读英文文献的检索表：按教材章节顺序排列</small></h2>
+<table>
+<tr><th>中文</th><th>英文</th><th>首次出现</th></tr>
+<tr><td>玩家 / 策略 / 收益</td><td>Player / Strategy / Payoff</td><td>第1章</td></tr>
+<tr><td>共同知识</td><td>Common Knowledge</td><td>第1章</td></tr>
+<tr><td>策略式（标准式）博弈</td><td>Strategic-form (Normal-form) Game</td><td>第2章</td></tr>
+<tr><td>严格（弱）占优策略</td><td>Strictly (Weakly) Dominant Strategy</td><td>第2章</td></tr>
+<tr><td>重复剔除劣策略</td><td>Iterated Elimination of Dominated Strategies</td><td>第2章</td></tr>
+<tr><td>纳什均衡</td><td>Nash Equilibrium</td><td>第3章</td></tr>
+<tr><td>最优反应</td><td>Best Response</td><td>第3章</td></tr>
+<tr><td>囚徒困境 / 性别之战</td><td>Prisoners' Dilemma / Battle of the Sexes</td><td>第4章</td></tr>
+<tr><td>搭便车</td><td>Free-riding</td><td>第4章</td></tr>
+<tr><td>混合策略</td><td>Mixed Strategy</td><td>第5章</td></tr>
+<tr><td>无差异原则</td><td>Indifference Principle</td><td>第5章</td></tr>
+<tr><td>聚点 / 廉价磋商</td><td>Focal Point / Cheap Talk</td><td>第6章</td></tr>
+<tr><td>收益占优 / 风险占优</td><td>Payoff / Risk Dominance</td><td>第6章</td></tr>
+<tr><td>序贯博弈 / 博弈树</td><td>Sequential Game / Game Tree</td><td>第7章</td></tr>
+<tr><td>逆向归纳</td><td>Backward Induction</td><td>第7章</td></tr>
+<tr><td>子博弈完美均衡</td><td>Subgame Perfect Equilibrium (SPE)</td><td>第7章</td></tr>
+<tr><td>可信（空口）威胁 / 承诺</td><td>Credible (Non-credible) Threat / Commitment</td><td>第8章</td></tr>
+<tr><td>进入威慑</td><td>Entry Deterrence</td><td>第8章</td></tr>
+<tr><td>阶段博弈 / 贴现因子</td><td>Stage Game / Discount Factor</td><td>第9章</td></tr>
+<tr><td>触发策略 / 以牙还牙</td><td>Trigger Strategy / Tit-for-tat</td><td>第9、12章</td></tr>
+<tr><td>无名氏定理</td><td>Folk Theorem</td><td>第9章</td></tr>
+<tr><td>类型 / 信念</td><td>Type / Belief</td><td>第10章</td></tr>
+<tr><td>贝叶斯纳什均衡</td><td>Bayesian Nash Equilibrium</td><td>第10章</td></tr>
+<tr><td>信号传递 / 筛选</td><td>Signaling / Screening</td><td>第10章</td></tr>
+<tr><td>逆向选择 / 柠檬市场</td><td>Adverse Selection / Market for Lemons</td><td>第10章</td></tr>
+<tr><td>一级 / 二级价格拍卖</td><td>First-price / Second-price Auction</td><td>第11章</td></tr>
+<tr><td>收益等价定理</td><td>Revenue Equivalence Theorem</td><td>第11章</td></tr>
+<tr><td>赢家诅咒</td><td>Winner's Curse</td><td>第11章</td></tr>
+<tr><td>机制设计 / 激励相容</td><td>Mechanism Design / Incentive Compatibility</td><td>第11章</td></tr>
+<tr><td>演化稳定策略</td><td>Evolutionarily Stable Strategy (ESS)</td><td>第12章</td></tr>
+</table>
+
+<h2 class="chapter" id="appD">附录D　学习资源指南<small>书单、公开课、网站与工具，按入门到进阶排列</small></h2>
+<section id="appD1">
+<h3>D.1　推荐书单（由易到难）</h3>
+<table class="t-txt">
+<tr><th>书名</th><th>作者</th><th>定位与读法</th></tr>
+<tr><td>《策略思维》（Thinking Strategically）</td><td>Dixit &amp; Nalebuff</td><td><b>最佳第一本</b>。零公式讲透博弈直觉，与本教程第1–8章同步读；案例极多，适合通勤时读</td></tr>
+<tr><td>《艺术的对策》（The Art of Strategy）</td><td>Dixit &amp; Nalebuff</td><td>《策略思维》的升级修订版，案例更新（拍卖、谈判、商业竞争），二选一即可</td></tr>
+<tr><td>《博弈论平话》/ 谢识予《经济博弈论》</td><td>谢识予</td><td>中文教材里最友好的；矩阵与推导完整，适合作为本教程的「课后加练」</td></tr>
+<tr><td>《游戏中的强者：囚犯的困境与cutthroat竞争》？→《趣题中的博弈》替代：Games of Strategy</td><td>Dixit, Skeath &amp; Reiley</td><td>标准本科教材，章节结构与本书相近，例题丰富；英文原版或中译本均可</td></tr>
+<tr><td>A Primer in Game Theory</td><td>Gibbons</td><td><b>进阶首选</b>。薄而精，四章恰好对应本书的静态/动态/重复/信息四大主线；研究生入学必读</td></tr>
+<tr><td>《张维迎：博弈论与信息经济学》</td><td>张维迎</td><td>中文世界信息经济学部分最好的教材，第10章的深度版</td></tr>
+<tr><td>An Introduction to Game Theory</td><td>Osborne</td><td>严谨的本科高年级教材，定义精确、习题扎实</td></tr>
+<tr><td>Game Theory</td><td>Fudenberg &amp; Tirole</td><td>研究生标准参考书。工具书性质，遇到具体概念按章查阅，不必通读</td></tr>
+<tr><td>《合作的进化》（The Evolution of Cooperation）</td><td>Axelrod</td><td>第12章的完整展开，通俗可读，讲透「一报还一报」与合作的涌现</td></tr>
+</table>
+</section>
+<section id="appD2">
+<h3>D.2　公开课与视频</h3>
+<table class="t-txt">
+<tr><th>资源</th><th>讲者/平台</th><th>特点与用法</th></tr>
+<tr><td>耶鲁公开课：Game Theory（ECON 159）</td><td>Ben Polak / YouTube·B站·网易公开课</td><td><b>最经典的博弈论公开课</b>，24 讲，讲义免费。讲授风格生动，习题课质量极高；与本书 1–9 章几乎一一对应。中文可在 B 站搜索「耶鲁 博弈论」看全集</td></tr>
+<tr><td>Game Theory 101（系列短课）</td><td>William Spaniel / YouTube·B站</td><td>每集 5–10 分钟只讲一个概念，配《Game Theory 101》同名书；卡在某个概念时的「急救站」</td></tr>
+<tr><td>Coursera: Game Theory</td><td>Stanford &amp; UBC（Jackson, Leyton-Britov 等）</td><td>偏计算机与机制设计视角，含习题与证书；适合第10–11章方向的深入</td></tr>
+<tr><td>MIT OCW 14.12 / 6.207</td><td>MIT OpenCourseWare</td><td>免费讲义与习题答案；14.12 偏经济学、6.207（ Networks ）偏网络与算法博弈</td></tr>
+<tr><td>《(updated) 博弈论》系列 · B站各up主精讲</td><td>Bilibili</td><td>搜索「博弈论 纳什均衡」「囚徒困境」有大量中文可视化讲解；当「动画版词典」用，注意甄别质量</td></tr>
+</table>
+</section>
+<section id="appD3">
+<h3>D.3　网站与工具</h3>
+<table class="t-txt">
+<tr><th>名称</th><th>用途</th></tr>
+<tr><td>Gambit（gambit-project.org）</td><td>开源博弈论求解器：画博弈树、算纳什均衡（含混合策略），验证本教程例题的利器</td></tr>
+<tr><td>Nobel Prize 官网（nobelprize.org）博弈论相关页</td><td>纳什、哈萨尼、泽尔腾、维克里、迈尔森等颁奖科普文，权威且通俗</td></tr>
+<tr><td>MIT OCW（ocw.mit.edu）</td><td>全免费课程讲义库，按课程号检索博弈论相关课</td></tr>
+<tr><td>中国大学MOOC / 学堂在线</td><td>搜索「博弈论」，有清华、北大等中文系统课，含作业与考试</td></tr>
+<tr><td>Excel / Python（numpy）</td><td>做混合策略与重复博弈的数值实验：矩阵求期望收益、扫描 δ 门槛，动手一次胜过看十遍</td></tr>
+</table>
+</section>
+<section id="appD4">
+<h3>D.4　学习路线建议</h3>
+<div class="flow">
+<span class="fnode hi">第 1 周</span><span class="farr">→</span>
+<span class="fnode">本教程第1–4章<br><small>配《策略思维》前半本</small></span><span class="farr">→</span>
+<span class="fnode">第 2 周</span><span class="farr">→</span>
+<span class="fnode">第5–8章<br><small>配耶鲁公开课前10讲</small></span><span class="farr">→</span>
+<span class="fnode">第 3–4 周</span><span class="farr">→</span>
+<span class="fnode">第9–12章<br><small>配《合作的进化》+公开课后半</small></span><span class="farr">→</span>
+<span class="fnode last">进阶：Gibbons 教材<br><small>或 Coursera 机制设计方向</small></span>
+</div>
+<p>给时间紧张者的<b>最小路线</b>：只学第3章（纳什）+ 第4章（四个经典）+ 第8章（可信性）+ 第9章（重复博弈），即可覆盖商业实践里 80% 的博弈思维。给要考试者：例题全部遮解自测一遍（顶部按钮切换自测模式），附录B 的坑逐条对照。</p>
+</section>
+
+<p class="foot">《博弈论 完整教程》· 12 章 + 知识地图 + 附录A/B/C/D · 生成于 2026-12-07 · 建议打印或浏览器全屏阅读（F11）</p>
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起（默认收起）
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+// 自测模式：一键展开/收起全部解答
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>

@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>财务学与会计学 完整教程（第1章–第14章）</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:1380px;margin:18px auto 26px;padding:38px 64px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 🏛原理 🧪例题 👉大白话/提醒 🎯要点 */
+.def .lb::before{content:"📘 "}
+.thm .lb::before{content:"🏛 "}
+.ex .lb::before{content:"🧪 "}
+.tip .lb::before{content:"👉 "}
+.sum .lb::before{content:"🎯 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+details.sol summary::before{content:"🔓 "}
+::selection{background:#bfe0f5}
+/* 自测模式按钮 */
+.qbtn{display:inline-block;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;margin:4px 8px 0 0}
+.qbtn:hover{background:rgba(255,255,255,.28)}
+/* 核心图形 */
+.fig{margin:22px 0;padding:16px 18px 10px;background:var(--fml);border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:10px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+.fig .cap b{color:var(--acc)}
+.fig text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.fig .ax{stroke:#6a7480;stroke-width:1.6}
+.fig .cur{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fig .lbl{font-size:13px;font-weight:700;fill:var(--acc)}
+.fig .sub2{font-size:11.5px;fill:var(--muted)}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;line-height:1.15;font-size:.92em}
+.frac>span{padding:1px 6px 0}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+details.sol{margin:8px 0}
+details.sol summary{cursor:pointer;color:var(--acc);font-weight:600}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:16px;background:var(--fml);border:1px solid var(--line);border-radius:10px}
+.fnode{background:#fff;border:1.5px solid var(--acc2);color:var(--acc);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.5}
+.fnode small{font-weight:400}
+.fnode.hi{border-color:#c99a2e;color:#8a6d1f;background:#fffbe9}
+.fnode.last{background:var(--acc);color:#fff;border-color:var(--acc)}
+.farr{color:var(--acc2);font-weight:700;font-size:15px}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+.flow{padding:12px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<nav id="toc">
+<p class="tt">财务学与会计学 · 目录</p>
+<div class="toc-body">
+<div class="ch"><a href="#map">知识地图：两门课怎么串起来</a></div>
+<div class="ch"><a href="#ch1">第一章 会计学导论：商业的语言</a></div>
+<a href="#c1s1">1.1 会计是什么、为谁服务</a>
+<a href="#c1s2">1.2 四大基本假设与权责发生制</a>
+<a href="#c1s3">1.3 会计信息质量要求</a>
+<a href="#c1s4">1.4 会计职业与伦理</a>
+<div class="ch"><a href="#ch2">第二章 会计要素与会计等式</a></div>
+<a href="#c2s1">2.1 六大会计要素</a>
+<a href="#c2s2">2.2 会计等式：资产负债表的心跳</a>
+<a href="#c2s3">2.3 扩展等式与经济业务类型</a>
+<a href="#c2s4">2.4 会计科目与账户</a>
+<div class="ch"><a href="#ch3">第三章 复式记账与会计循环</a></div>
+<a href="#c3s1">3.1 借贷记账法</a>
+<a href="#c3s2">3.2 会计循环八步</a>
+<a href="#c3s3">3.3 完整例题：一家小公司的一个月</a>
+<a href="#c3s4">3.4 试算平衡与错账查找</a>
+<div class="ch"><a href="#ch4">第四章 财务报表：三张表的阅读</a></div>
+<a href="#c4s1">4.1 资产负债表：存量的快照</a>
+<a href="#c4s2">4.2 利润表：一段时间的录像</a>
+<a href="#c4s3">4.3 现金流量表：真金白银</a>
+<a href="#c4s4">4.4 三张表的勾稽关系</a>
+<div class="ch"><a href="#ch5">第五章 资产：从现金到固定资产</a></div>
+<a href="#c5s1">5.1 货币资金与应收款项</a>
+<a href="#c5s2">5.2 存货与计价方法</a>
+<a href="#c5s3">5.3 固定资产与折旧</a>
+<a href="#c5s4">5.4 无形资产与减值</a>
+<div class="ch"><a href="#ch6">第六章 负债与所有者权益</a></div>
+<a href="#c6s1">6.1 流动负债</a>
+<a href="#c6s2">6.2 非流动负债与债券</a>
+<a href="#c6s3">6.3 所有者权益</a>
+<a href="#c6s4">6.4 会计的稳健底线</a>
+<div class="ch"><a href="#ch7">第七章 收入、费用与利润</a></div>
+<a href="#c7s1">7.1 收入确认五步法</a>
+<a href="#c7s2">7.2 费用与配比原则</a>
+<a href="#c7s3">7.3 利润的形成与分配</a>
+<a href="#c7s4">7.4 税会差异与所得税</a>
+<div class="ch"><a href="#ch8">第八章 财务报表分析</a></div>
+<a href="#c8s1">8.1 分析的框架与方法</a>
+<a href="#c8s2">8.2 四大能力指标体系</a>
+<a href="#c8s3">8.3 杜邦分析：ROE 的拆解</a>
+<a href="#c8s4">8.4 报表粉饰与识别</a>
+<div class="ch"><a href="#ch9">第九章 财务学导论与货币时间价值</a></div>
+<a href="#c9s1">9.1 财务管理要解决什么问题</a>
+<a href="#c9s2">9.2 终值与现值</a>
+<a href="#c9s3">9.3 年金四大件</a>
+<a href="#c9s4">9.4 时间价值的应用</a>
+<div class="ch"><a href="#ch10">第十章 风险与收益</a></div>
+<a href="#c10s1">10.1 收益率的度量</a>
+<a href="#c10s2">10.2 风险：方差与标准差</a>
+<a href="#c10s3">10.3 组合理论与 CAPM</a>
+<a href="#c10s4">10.4 有效市场</a>
+<div class="ch"><a href="#ch11">第十一章 债券与股票估值</a></div>
+<a href="#c11s1">11.1 估值总原理：未来现金流的现值</a>
+<a href="#c11s2">11.2 债券估值</a>
+<a href="#c11s3">11.3 股票估值</a>
+<a href="#c11s4">11.4 估值方法的适用与陷阱</a>
+<div class="ch"><a href="#ch12">第十二章 资本预算</a></div>
+<a href="#c12s1">12.1 投资决策的流程与现金流识别</a>
+<a href="#c12s2">12.2 NPV 与 IRR</a>
+<a href="#c12s3">12.3 回收期与盈利指数</a>
+<a href="#c12s4">12.4 情景分析与实物期权思想</a>
+<div class="ch"><a href="#ch13">第十三章 资本结构与股利政策</a></div>
+<a href="#c13s1">13.1 资本成本 WACC</a>
+<a href="#c13s2">13.2 杠杆：财务的双刃剑</a>
+<a href="#c13s3">13.3 资本结构理论</a>
+<a href="#c13s4">13.4 股利政策</a>
+<div class="ch"><a href="#ch14">第十四章 营运资本与财务规划</a></div>
+<a href="#c14s1">14.1 营运资本管理总览</a>
+<a href="#c14s2">14.2 现金与有价证券管理</a>
+<a href="#c14s3">14.3 应收账款与存货管理</a>
+<a href="#c14s4">14.4 财务预测与预算</a>
+<div class="ch"><a href="#appA">附录A 大白话手册</a></div>
+<div class="ch"><a href="#appB">附录B 防坑指南与口诀</a></div>
+<div class="ch"><a href="#appC">附录C 全书公式与报表速查</a></div>
+<div class="ch"><a href="#appD">附录D 术语中英对照表</a></div>
+<div class="ch"><a href="#appE">附录E 学习资源指南</a></div>
+</div>
+<div class="ch"><a href="#p2head">第二部分 大白话保姆级专题</a></div>
+<a href="#s1">专题1 会计到底是什么：奶茶店的故事</a>
+<a href="#s2">专题2 借和贷：左手换右手</a>
+<a href="#s3">专题3 三张表：照片、录像、日记</a>
+<a href="#s4">专题4 利润≠钱</a>
+<a href="#s5">专题5 折旧：机器慢慢坏掉</a>
+<a href="#s6">专题6 存货：先买的先卖吗</a>
+<a href="#s7">专题7 今天的钱和明天的钱</a>
+<a href="#s8">专题8 风险与心跳</a>
+<a href="#s9">专题9 估值：股票值多少钱</a>
+<a href="#s10">专题10 报表分析：体检报告</a>
+<a href="#res">配套资源：课程/频道/论坛/书单</a>
+<div class="ch"><a href="#p3head">第三部分 经典案例集</a></div>
+<a href="#cs1">案例一 安然：表外负债的雪崩</a>
+<a href="#cs2">案例二 世通：被资本化吞掉的费用</a>
+<a href="#cs3">案例三 瑞幸：虚构的收入</a>
+<a href="#cs4">案例四 乐视：利润与现金流背离</a>
+<a href="#cs5">案例五 杜邦三面镜子</a>
+<a href="#cs6">案例六 沃尔玛：CCC为负</a>
+<a href="#cs7">案例七 房贷三十年</a>
+<a href="#cs8">案例八 恒大：杠杆的尽头</a>
+<a href="#cs9">案例九 苹果：史上最大的回购</a>
+<a href="#cs10">案例十 惠普Autonomy：商誉减值</a>
+<a href="#csr">复盘总表：一句话教训</a>
+<div class="ch"><a href="#p4head">第四部分 知识网站与资源大全</a></div>
+<a href="#w1">一、学习知识类网站</a>
+<a href="#w2">二、准则与监管官方网站</a>
+<a href="#w3">三、数据与行情平台</a>
+<a href="#w4">四、专业媒体与研究</a>
+<a href="#w5">五、练习、工具与模板</a>
+<a href="#plan">六、三套现成组合方案</a>
+</nav>
+<main>
+<header class="banner">
+<h1>财务学与会计学 完整教程</h1>
+<p class="sub">会计篇（第1–8章）+ 财务篇（第9–14章），共 14 章 + 5 个附录，零基础循序渐进的自学教材</p>
+<p class="use"><b>如何使用本教程：</b>每章按「直觉引入 → 定义 → 核心公式/报表 → 例题（含完整解题步骤）→ 本章要点」组织。颜色约定：<b>蓝色</b>=定义，<b>紫色</b>=原理/定理，<b>绿色</b>=例题，<b>黄色</b>=易错提醒，<b>红色</b>=章节总结。每类框都有固定图标：<span style="white-space:nowrap">📘定义 · 🏛原理 · 🧪例题 · 👉大白话 · 🎯要点</span>，扫一眼图标就知道这块要不要精读。</p>
+<div style="margin-top:10px"><button class="qbtn" id="btnOpen">🔓 展开全部解答</button><button class="qbtn" id="btnClose">🙈 收起全部解答（自测模式）</button><span style="font-size:12.5px;opacity:.85;margin-left:6px">自测时点开前先自己写答案</span></div>
+</header>
+
+<div class="tip" style="margin-top:14px"><span class="lb">三步学习法（照做就能学会）</span><b>第 1 步 · 只看黄色</b>：每章开头读「大白话」框，用生活例子把直觉建立起来，不懂术语也能看懂。<b>第 2 步 · 蓝紫配对</b>：读📘定义问「它到底在定义什么」，读🏛原理问「为什么这条规则成立」——书里都给了背后的直觉。<b>第 3 步 · 绿框动手</b>：例题先遮住「🔓 解」自己动笔算，再逐行对照步骤；会计要动手记账，财务要动手按计算器，看会不等于会做。<b>节奏</b>：一次学一节，学完一节看一眼🎯要点自测；卡壳超过 10 分钟就先标记跳过，读完下一节常会豁然开朗。</div>
+
+<h2 class="chapter" id="map" style="margin-top:34px">知识地图：两门课怎么串起来<small>先学什么、谁和谁关联、为什么这样安排、学完之后通向哪里——建议先读这一节再开始正文</small></h2>
+
+<h3 style="border:0;padding:0">① 全课程主线：一条「记录 → 报告 → 决策」的线</h3>
+<p>14 章其实是 <b>两大板块 + 一座桥</b>：</p>
+<ul>
+<li><b>会计篇（第1–8章）：把商业活动「翻译」成数字</b>——先立规则（假设与权责发生制，第1章）、搭骨架（会计要素与等式，第2章）、学手艺（复式记账与会计循环，第3章）、产出成果（三张报表，第4章）；再深入报表内部的每一根支柱：资产（第5章）、负债与权益（第6章）、收入费用与利润（第7章）；最后学会反过来用报表（报表分析，第8章）。</li>
+<li><b>财务篇（第9–14章）：用数字做「面向未来」的决策</b>——一切决策的地基是货币时间价值（第9章），在不确定世界里权衡风险与收益（第10章），给资产定价（债券与股票，第11章），替公司挑选投资项目（资本预算，第12章），决定钱从哪来、分不分（资本结构与股利，第13章），管好日常的现金流（营运资本，第14章）。</li>
+<li><b>桥（第8章）</b>：报表分析既收官会计、又开启财务——财务决策的一切输入（偿债能力、盈利能力、周转速度）都从会计数字中来。学完它你会明白：会计是财务的「仪表盘」，财务是会计的「方向盘」。</li>
+</ul>
+<p>一句话总结主线关系：<b>记账（规则+循环）→ 报表（三张表）→ 分析（指标）→ 决策（时间价值 + 风险 → 估值、投资、筹资、营运）</b>。全书反复出现的一个母题是「<b>未来现金流的现值</b>」：债券估值、股票估值、项目 NPV、企业价值，全是同一把尺子量的——换的只是现金流长什么样。</p>
+
+<h3>② 各章先修表（学这一章之前需要什么）</h3>
+<table>
+<tr><th>章节</th><th>本书内先修</th><th>生活先修</th><th>为什么必须先学</th></tr>
+<tr><td>第1章 会计学导论</td><td>—</td><td>买卖经验</td><td>权责发生制是全书一切账务处理的「总开关」</td></tr>
+<tr><td>第2章 要素与等式</td><td>第1章</td><td>—</td><td>会计等式是复式记账和三张表共同的「骨架」</td></tr>
+<tr><td>第3章 复式记账</td><td>第2章</td><td>—</td><td>借贷规则是会计的手艺本体，此后每章都在用它</td></tr>
+<tr><td>第4章 三张表</td><td>第2、3章</td><td>见过年报</td><td>三张表是第5–8章的地图，也是财务篇一切分析的输入</td></tr>
+<tr><td>第5–7章 报表要素</td><td>第3、4章</td><td>—</td><td>逐项搞清三张表上每个数字是怎么「做」出来的</td></tr>
+<tr><td>第8章 报表分析</td><td>第4–7章</td><td>—</td><td>指标全部由前面各章的报表科目构成；是通向财务的桥</td></tr>
+<tr><td>第9章 货币时间价值</td><td>—（可与会计篇并行）</td><td>房贷利率常识</td><td>终值/现值/年金是第11–13章所有估值公式的零件</td></tr>
+<tr><td>第10–11章 风险与估值</td><td>第9章</td><td>炒股常识</td><td>折现率从 CAPM 来，估值公式从第9章来</td></tr>
+<tr><td>第12–14章 决策</td><td>第8、9、10章</td><td>—</td><td>投资、筹资、营运三类决策共用「现值 + 报表分析」两件工具</td></tr>
+</table>
+<div class="tip"><span class="lb">用法</span>横着读 = 学某章前该准备什么；竖着读 = 某块知识会「卡」住后面哪些章节。最关键的三条链：<b>第2章会计等式</b>撑起全部报表；<b>第3章借贷规则</b>是会计篇的手艺本体；<b>第9章时间价值</b>是财务篇所有公式的发动机——这三块务必练到「闭眼能算」。</div>
+
+<h3>③ 为什么课程这样安排（设计逻辑）</h3>
+<p><b>1. 为什么先学会计再学财务？</b>财务决策的输入是会计数字：不知道折旧怎么做，就算不准项目现金流；看不懂资产负债表，就算不出 WACC 里的权重。会计提供「事实」，财务处理「判断」——没有事实的判断是空中楼阁。</p>
+<p><b>2. 为什么会计等式排在复式记账前面？</b>先理解「资产 = 负债 + 所有者权益」这个恒等式，借贷记账只是给恒等式装上了机械手臂：每笔交易两边同动，所以永远平衡。顺序反了就会沦为死记「借方贷方」。</p>
+<p><b>3. 为什么第4章就讲三张表？</b>先给全景图再填细节。学第5–7章每个科目时，你都知道它最终落在报表的哪个位置、影响哪张表——学习有了「锚」，不会淹没在科目明细里。</p>
+<p><b>4. 为什么权责发生制是总开关？</b>收入不一定等于收钱、费用不一定等于付钱——报表与现金流的全部差异都源于此。理解了它，第4章「利润高≠现金多」、第14章「利润好的公司也会倒闭」都会不点自通。</p>
+<p><b>5. 为什么财务篇从时间价值讲起？</b>「今天的一块钱比明天的一块钱值钱」是财务学的第一性原理。估值（第11章）、投资（第12章）、筹资（第13章）的全部公式，都只是把不同形状的现金流折现——第9章学透，后面三章就是套模板。</p>
+<p><b>6. 为什么第8章放在两篇之间？</b>它向后看：把会计篇的成果（报表）读出含义（能力与风险）；它向前看：财务篇的一切分析习惯（比率思维、比较基准）在这里养成。一桥双关。</p>
+
+<h3>④ 衍生地图：每章学完通向哪里</h3>
+<table>
+<tr><th>本章</th><th>延伸去向</th><th>怎么延伸</th></tr>
+<tr><td>会计循环与报表</td><td>中级财务会计、审计</td><td>本教程的记账是精简版；中级会计逐科目展开，审计回答「报表可信吗」</td></tr>
+<tr><td>报表分析</td><td>财务报表分析、信用分析</td><td>银行授信、股权尽调都是第8章指标体系 + 行业深耕</td></tr>
+<tr><td>时间价值与估值</td><td>投资学、固定收益</td><td>债券久期、期权定价都是折现框架的高级形态</td></tr>
+<tr><td>风险与 CAPM</td><td>投资组合管理</td><td>马科维茨有效前沿、多因子模型是第10章的进阶</td></tr>
+<tr><td>资本预算</td><td>公司估值、并购分析</td><td>DCF 企业估值 = 项目 NPV 的公司级放大版</td></tr>
+<tr><td>资本结构与股利</td><td>公司治理、兼并收购</td><td>LBO 杠杆收购 = 第13章杠杆思想 + 估值框架的实战</td></tr>
+</table>
+<div class="tip"><span class="lb">能不能直接跳到财务篇？</span>不建议——会计篇的<b>第4章（三张表）</b>是财务篇的硬依赖（报表分析、资本结构都直接读表）。若时间紧，最低限度学完第1–4章再进财务篇；时间充裕请按顺序学全。</div>
+
+<h3>⑤ 学习路径图（推荐顺序）</h3>
+<div class="flow">
+<span class="fnode hi">零基础<br><small>生活常识即可</small></span><span class="farr">→</span>
+<span class="fnode">会计篇 1–4章<br><small>规则·骨架·手艺·成果</small></span><span class="farr">→</span>
+<span class="fnode">会计篇 5–8章<br><small>报表内部+分析</small></span><span class="farr">→</span>
+<span class="fnode">财务篇 9–11章<br><small>时间价值·风险·估值</small></span><span class="farr">→</span>
+<span class="fnode">财务篇 12–14章<br><small>投资·筹资·营运</small></span><span class="farr">→</span>
+<span class="fnode last">会用财务语言<br><small>看懂生意、做好决策</small></span>
+</div>
+<p>学完本教程你可以：读懂一家上市公司的年报三张表并用指标体系评价它；用 NPV 评估一个投资项目该不该做；给一只债券、一只股票算出内在价值；理解公司「为什么借钱、分不分红」背后的权衡。这正是财务学与会计学交给每个人的两件武器：<b>看清过去，决策未来</b>。</p>
+
+<h3 id="mapdiff">⑥ 一个先回答的问题：会计学和财务学有什么区别？</h3>
+<div class="tip"><span class="lb">🖼 一句话先说清</span><b>会计学管「回头看」，财务学管「往前看」。</b>会计学侧重于对企业经济活动的<b>记录、核算与报表编制</b>——「算账、记账、报账」；财务学（通常指财务管理或公司金融）侧重于<b>资金的筹集、投资、配置与风险管理</b>——「管钱、用钱、增值」。两者紧密相连：<b>会计学提供基础财务信息，财务学基于这些信息做决策</b>——就像体检报告（会计）和治疗方案（财务）的关系：没有准确的报告，方案就是瞎开；没有方案，报告只是一沓纸。</div>
+<table>
+<tr><th>对比维度</th><th>会计学</th><th>财务学（财务管理/公司金融）</th></tr>
+<tr><td>核心任务</td><td>记录、核算、编制报表</td><td>筹资、投资、配置资金、管理风险</td></tr>
+<tr><td>一句话</td><td>算账、记账、报账</td><td>管钱、用钱、增值</td></tr>
+<tr><td>时间视角</td><td>回头看：如实反映已发生的经营</td><td>往前看：面向未来的估计与决策</td></tr>
+<tr><td>服务对象</td><td>内外部信息使用者（股东、税局、银行…）</td><td>主要为企业内部的经营决策服务</td></tr>
+<tr><td>约束规则</td><td>受会计准则严格约束，讲合规与可验证</td><td>以价值最大化为导向，讲权衡与性价比</td></tr>
+<tr><td>代表问题</td><td>这笔账记在哪？利润是多少？报表是否真实公允？</td><td>这个项目投不投？钱从哪来？分红还是回购？</td></tr>
+<tr><td>本书对应</td><td>第1–8章（会计篇）</td><td>第9–14章（财务篇）</td></tr>
+</table>
+<div class="def"><span class="lb">定义 · 职业路线怎么选</span>两者不是二选一的敌手，而是一条河的上下游。按兴趣分流：<b>偏爱规则、细节、合规，对审计、税务、财报体系感兴趣</b>——更贴近会计学路线（出纳/会计→财务经理→财务总监，或事务所审计→CPA）；<b>偏爱商业分析、投融资、资本运作、预算与战略决策</b>——更贴近财务学路线（财务分析/资金管理→投融资岗→CFO，或投行、基金、企业估值方向）。无论走哪条路，两边的底子都要有：会计不懂财务只是账房，财务不懂会计就是空中楼阁——本教程第8章「报表分析」正是两者的会师点。</div>
+<div class="ex"><span class="lb">例题 · 分清两边的问题</span>下列问题各属于会计学还是财务学？① 公司今年净利润是多少？② 新生产线要不要上马？③ 这笔广告费该记当期费用还是资产？④ 分红还是回购？<details class="sol"><summary>🔓 解</summary>
+<p>① <b>会计学</b>（核算与报告）；② <b>财务学</b>（投资决策，第12章资本预算）；③ <b>会计学</b>（资本化 vs 费用化，第7.2节）；④ <b>财务学</b>（股利政策，第13.4节）。<br>判断标准：问题问的是「<b>发生了什么、怎么记</b>」→ 会计；问的是「<b>怎么做、值不值</b>」→ 财务。</p></details></div>
+<div class="tip"><span class="lb">提醒 · 本书的编排</span>正因为「会计供料、财务决策」，本书才先学会计（第1–8章）再学财务（第9–14章）：先掌握记录的规则，才谈得上用这些数字做判断——知识地图第①节的「记录 → 报告 → 决策」主线，说的就是这件事。</div>
+
+<h2 class="chapter" id="ch1">第一章 会计学导论：商业的语言<small>会计是什么、为谁服务 · 四大假设与权责发生制 · 信息质量要求 · 职业与伦理</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>开一家奶茶店，进货、卖茶、发工资、交房租……一个月下来「赚没赚、赚多少、钱花哪了」——你得记下来，而且要<b>按大家都懂的规矩记</b>，别人（银行、税局、投资人）才能看懂。这套「大家都懂的规矩」就是会计。会计不是算术，是<b>一门把商业活动翻译成标准数字的语言</b>：有词汇（科目）、有语法（规则）、有文章（报表）。</p></div>
+
+<h3 id="c1s1">1.1 会计是什么、为谁服务</h3>
+<div class="def"><span class="lb">定义 · 会计</span>会计是以<b>货币为主要计量单位</b>，运用专门方法，对经济主体的经济活动进行<b>确认、计量、记录和报告</b>，向信息使用者提供决策有用信息的管理活动。俗称「商业的语言」（the language of business）。</div>
+<p>会计的完整链条是四步：<b>确认</b>（这件事算不算会计事项）→ <b>计量</b>（算多少钱）→ <b>记录</b>（记到哪笔账）→ <b>报告</b>（汇总成报表）。信息使用者分两类：</p>
+<table>
+<tr><th>使用者</th><th>身份</th><th>关心什么</th><th>服务它的会计</th></tr>
+<tr><td>投资人、股东</td><td>外部</td><td>赚不赚钱、值不值得投</td><td rowspan="4"><b>财务会计</b>：对外，受准则约束，按期出报表</td></tr>
+<tr><td>银行、债权人</td><td>外部</td><td>还不还得起钱</td></tr>
+<tr><td>政府与监管（税务局、证监会）</td><td>外部</td><td>交没交够税、披露是否真实</td></tr>
+<tr><td>管理层、员工</td><td>内外皆有</td><td>经营状况、业绩考核</td></tr>
+<tr><td>经理人对内的决策支持</td><td>内部</td><td>成本多少、定价多高、预算怎么编</td><td><b>管理会计</b>：对内，不受准则约束，只为决策服务</td></tr>
+</table>
+<div class="thm"><span class="lb">原理 · 会计的两大分支</span><b>财务会计</b>面向外部，核心是「合规与可比」——必须按统一准则说话，像公开发言；<b>管理会计</b>面向内部，核心是「相关与及时」——怎么有用怎么说，像内部会议。本教程第1–8章以财务会计为主线，最后落到报表分析。</div>
+
+<h3 id="c1s2">1.2 四大基本假设与权责发生制</h3>
+<div class="def"><span class="lb">定义 · 四大基本假设</span>会计在记账前先默认四件事成立：<br>① <b>会计主体</b>：只记「这个主体」的账，老板个人花钱不能记进公司账（主体边界）；<br>② <b>持续经营</b>：假设企业会一直经营下去，不会明天清算（所以机器可以按十年慢慢折旧）；<br>③ <b>会计分期</b>：把连续的经营切成一段段（年/季/月）来报告（所以才有「年末」「季度报表」）；<br>④ <b>货币计量</b>：一切用货币统一计量（所以品牌、团队士气这类难定价的资产进不了报表）。</div>
+<div class="def"><span class="lb">定义 · 权责发生制（Accrual Basis）</span>收入与费用按<b>「归属期」</b>确认，而不是按「收付钱的时间」确认：赚到了就算收入（哪怕还没收款）；耗费了就算费用（哪怕还没付款）。与之相对的是<b>收付实现制</b>（收钱才算收入，只用于行政事业单位的部分业务）。</div>
+<div class="ex"><span class="lb">例题 1-1</span>12 月发生的三笔业务：① 12 月卖出商品 10 万元，客户 1 月才付款；② 12 月预付明年全年房租 12 万元；③ 11 月已预收货款 5 万元，12 月发货。问：12 月按<b>权责发生制</b>确认的收入和费用各是多少？<details class="sol"><summary>🔓 解</summary>
+<p>① 商品 12 月已卖出、已「赚到」——确认 <b>收入 10 万</b>（没收款也算）；<br>② 房租属于明年，今年「没耗费」——<b>费用 0</b>，12 万记为预付款（资产）；<br>③ 钱是 11 月收的，货 12 月发的，义务 12 月才履行——<b>12 月确认收入 5 万</b>（11 月收钱时只是负债「预收款」）。<br>小结：权责发生制问的是「<b>权利义务哪月发生</b>」，不是「钱哪月过手」。这条规则吃透，第4章「利润与现金流为什么对不上」就已有答案。</p></details></div>
+
+<h3 id="c1s3">1.3 会计信息质量要求</h3>
+<div class="def"><span class="lb">定义 · 八项质量要求</span>衡量会计信息好不好，有八把尺子：<b>可靠性</b>（真实、可验证）、<b>相关性</b>（对决策有用）、<b>可理解性</b>（清楚明白）、<b>可比性</b>（同一企业前后期一致、不同企业口径一致）、<b>实质重于形式</b>（按经济实质而非法律形式记账）、<b>重要性</b>（重要的细报，琐碎的合并简化）、<b>谨慎性</b>（不高估资产和收益、不低估负债和费用）、<b>及时性</b>（不迟到）。</div>
+<div class="ex"><span class="lb">例题 1-2</span>判断下列各体现了哪项质量要求：① 融资租入的设备虽法律上不归企业所有，仍记为本企业固定资产；② 一支几十元的签字笔直接计入当期费用，不做固定资产逐年折旧；③ 对可能收不回的应收账款提前计提坏账准备。<details class="sol"><summary>🔓 解</summary>
+<p>① <b>实质重于形式</b>——实质上你控制并使用它，就按你的资产记账；<br>② <b>重要性</b>——金额太小，逐期折旧的成本大于其信息价值，简化处理；<br>③ <b>谨慎性</b>——宁可先承认损失的可能，不高估资产。</p></details></div>
+<div class="tip"><span class="lb">提醒 · 谨慎性是「压秤砣」</span>谨慎性不是让你故意少报利润，而是「两可之间往下报」：两种合理估计选影响小的那一个。它是报表可信度的护栏，也是第8章识别粉饰的对照物——利润总是漂亮得恰到好处的公司，反而要警惕。</div>
+
+<h3 id="c1s4">1.4 会计职业与伦理</h3>
+<p>会计职业三条主要路径：<b>企业会计</b>（出纳→会计→财务经理→财务总监/CFO）、<b>事务所审计</b>（审计员→注册会计师 CPA）、<b>金融与咨询</b>（投行、基金里的财务分析岗）。在中国，执业注册会计师（CPA）考试六科：会计、审计、财管、税法、经济法、战略——本教程的「会计篇 + 财务篇」恰好对应其中最重要的两科基础。</p>
+<div class="thm"><span class="lb">原理 · 伦理是会计的承重墙</span>会计数字是所有人决策的依据，数字造假会传染给银行（放错贷款）、投资人（买错股票）、政府（收错税）。所以会计有不成文的第一原则：<b>如实反映，宁可丢工作也不做假账</b>。历史上安然（Enron，2001）事件：虚增利润、隐瞒负债，暴露后公司破产、审计巨头安达信解体——造假的代价从来不只是一家公司。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 会计是把商业活动翻译成标准数字的语言，四步：确认 → 计量 → 记录 → 报告；对外叫财务会计，对内叫管理会计。<br>② 四大假设：会计主体、持续经营、会计分期、货币计量。<br>③ <b>权责发生制 = 按权利义务的归属期记账</b>，不是按收付款时间——这是全书最重要的一条规则。<br>④ 八项质量要求里，最常考也最常用的是：实质重于形式、重要性、谨慎性。<br>⑤ 会计的公信力建立在「如实反映」的伦理底线上。</p></div>
+
+<h2 class="chapter" id="ch2">第二章 会计要素与会计等式<small>六大要素 · 会计等式 · 经济业务类型 · 科目与账户</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>想知道一家公司「家底」如何，只需回答三个问题：它<b>有什么</b>（资产）？这些家底里<b>欠别人的</b>有多少（负债）？<b>真正归自己的</b>有多少（所有者权益）？——这三个问题的答案永远满足一个恒等式：有什么 = 欠的 + 自己的。这个等式撑起了整个会计大厦。</div>
+
+<h3 id="c2s1">2.1 六大会计要素</h3>
+<div class="def"><span class="lb">定义 · 反映财务状况的三要素（资产负债表）</span><br>① <b>资产</b>：企业<b>拥有或控制</b>、由<b>过去的交易</b>形成、<b>预期带来经济利益</b>的资源。按流动性分流动资产（现金、应收款、存货，一年内变现）与非流动资产（固定资产、无形资产，长期使用）。<br>② <b>负债</b>：过去的交易形成的、预期导致经济利益<b>流出</b>的现时义务（欠供应商的应付账款、欠银行的借款）。<br>③ <b>所有者权益</b>：资产扣除负债后<b>归股东所有</b>的剩余权益，包括实收资本（股东投入）和留存收益（历年赚下未分的利润）。</div>
+<div class="def"><span class="lb">定义 · 反映经营成果的三要素（利润表）</span><br>④ <b>收入</b>：日常活动中形成的、导致所有者权益增加的、与投入无关的经济利益总流入（卖货收入、服务费）。<br>⑤ <b>费用</b>：日常活动中导致的、与分配利润无关的经济利益总流出（成本、工资、租金）。<br>⑥ <b>利润</b>：一定期间的经营成果 = <b>收入 − 费用 + 直接计入当期利得/损失</b>。</div>
+<div class="tip"><span class="lb">提醒 · 三道「不算数」的关卡</span>收入的定义里藏着三个否定词：与「<b>日常活动</b>」相对——卖设备（偶然处置）不是收入，是利得；「<b>所有者权益增加</b>」相对——股东投入的钱不是收入（那是权益）；「<b>总流入</b>」相对——代收的税款不是收入（那是负债）。费用同理镜像。考试里挖坑全在这三个词。</p></div>
+
+<h3 id="c2s2">2.2 会计等式：资产负债表的心跳</h3>
+<div class="f">资产 = 负债 + 所有者权益　　<span style="color:#6a7480">（静态等式：任一时点恒成立）</span></div>
+<div class="thm"><span class="lb">原理 · 为什么恒成立</span>等式右边回答「<b>钱从哪来</b>」（借来的 + 股东投的），左边回答「<b>钱到哪去</b>」（变成现金、存货、设备……）。同一笔钱的两个视角，当然永远相等。左边排序是<b>流动性</b>（从最容易变现到最难），右边排序是<b>求偿顺序</b>（债权人先于股东——破产清算时先还债，剩下的才归股东，这正是「剩余权益」的含义）。</div>
+<div class="fig"><svg viewBox="0 0 460 210"><rect x="30" y="40" width="400" height="34" fill="#eef5ff" stroke="#b9d5f2"/><rect x="230" y="40" width="200" height="34" fill="#f4f0fb" stroke="#d0c0e8"/><rect x="230" y="74" width="200" height="34" fill="#fff9e8" stroke="#e8d394"/><text x="215" y="62" text-anchor="end" class="lbl">资产 = 100</text><text x="330" y="62" text-anchor="middle" class="lbl">负债 60</text><text x="330" y="96" text-anchor="middle" class="lbl">所有者权益 40</text><text x="130" y="62" text-anchor="middle" class="sub2">钱到哪去（怎么花的）</text><text x="330" y="130" text-anchor="middle" class="sub2">钱从哪来（借的+股东的）</text><text x="230" y="170" text-anchor="middle" class="sub2">同一笔钱，两个视角，所以恒等</text></svg><div class="cap"><b>会计等式的双面视角</b>：左边看资金去向，右边看资金来源</div></div>
+
+<h3 id="c2s3">2.3 扩展等式与经济业务类型</h3>
+<div class="f">资产 = 负债 + 所有者权益 + （收入 − 费用）<br>→ <b>资产 = 负债 + 所有者权益 + 利润</b>　　<span style="color:#6a7480">（动态等式：把赚钱过程也装进来）</span></div>
+<p>任何经济业务发生后，等式仍然平衡。业务只有四种基本类型：</p>
+<table>
+<tr><th>类型</th><th>例子</th><th>等式变化</th></tr>
+<tr><td>① 两边同增</td><td>向银行借款 50 万（资产↑ 负债↑）</td><td>两边同时变大，仍相等</td></tr>
+<tr><td>② 两边同减</td><td>用银行存款还货款 10 万（资产↓ 负债↓）</td><td>两边同时变小，仍相等</td></tr>
+<tr><td>③ 左边一增一减</td><td>用现金买设备 20 万（现金↓ 设备↑）</td><td>总额不变</td></tr>
+<tr><td>④ 右边一增一减</td><td>把欠款转成股本（负债↓ 权益↑）</td><td>总额不变</td></tr>
+</table>
+<div class="ex"><span class="lb">例题 2-1</span>开业时：资产 100 万，负债 60 万。本月：卖货收款 30 万（成本 18 万，钱已收、货已发），支付工资 5 万，购买设备 12 万（存款支付）。月末的资产、负债、所有者权益各是多少？<details class="sol"><summary>🔓 解</summary>
+<p>期初所有者权益 = 100 − 60 = 40 万。<br>本月利润 = 收入 30 − 成本 18 − 工资 5 = <b>7 万</b> → 期末所有者权益 = 40 + 7 = <b>47 万</b>。<br>期末负债 = 60（未变）。期末资产 = 47 + 60 = <b>107 万</b>。<br>验算过程：存款 +30 −5 −12 = 现金类变化 +13；存货 −18；设备 +12 → 资产净变 100 +13 −18 +12 = 107 ✓。等式 107 = 60 + 47 恒成立。</p></details></div>
+
+<h3 id="c2s4">2.4 会计科目与账户</h3>
+<div class="def"><span class="lb">定义 · 会计科目</span>对会计要素的<b>细分类目</b>：要素是「大类」，科目是「标签」。例如资产要素下有「库存现金」「应收账款」「固定资产」等科目；科目再细化是明细科目（应收账款—A公司）。<b>账户</b>则是按科目开设的「记账格子」，记录增减与结余。</div>
+<div class="tip"><span class="lb">提醒 · 类比记忆</span>要素 = 衣柜的三个抽屉（资产/负债/权益）；科目 = 抽屉里的格子（现金格、存货格）；账户 = 每个格子里的记账本。第3章的借贷记账，就是在这些记账本上左右各记一笔。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 六大要素：资产、负债、所有者权益（存量三件套）+ 收入、费用、利润（流量三件套）。<br>② <b>资产 = 负债 + 所有者权益</b> 恒成立：左边「钱到哪去」，右边「钱从哪来」。<br>③ 扩展等式把利润装进去：资产 = 负债 + 所有者权益 + 利润。<br>④ 业务只有四种类型：同增、同减、左边内换、右边内换——怎么动都平衡。<br>⑤ 科目是要素的细分标签，账户是记账的格子。</p></div>
+
+<h2 class="chapter" id="ch3">第三章 复式记账与会计循环<small>借贷记账法 · 会计循环八步 · 完整例题 · 试算平衡</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>「复式记账」听着玄，其实就一句：<b>每一笔钱的事，都从两个角度同时记</b>。你用 1000 元现金买了个椅子——钱少了 1000（一个角度），家当多了把椅子（另一个角度）。两笔记录互相咬合，谁也漏不掉、改不了，这就是「复式」的含义：双保险的记账术。</div>
+
+<h3 id="c3s1">3.1 借贷记账法</h3>
+<div class="def"><span class="lb">定义 · 借与贷</span>账户左右两栏：左边叫<b>借方</b>（Dr），右边叫<b>贷方</b>（Cr）。「借」「贷」只是方向符号，<b>不含</b>「借钱/贷款」的日常含义。规则只有一条：<b>有借必有贷，借贷必相等</b>——每笔业务在至少一个账户的借方、至少一个账户的贷方各记一笔，金额相等。</div>
+<div class="thm"><span class="lb">原理 · 哪边记增哪边记减</span>增记哪边，取决于账户性质：<br>· <b>资产、费用类：借方记增，贷方记减</b>（余额在借方）<br>· <b>负债、权益、收入类：贷方记增，借方记减</b>（余额在贷方）<br>为什么？「资产 = 负债 + 权益」中，资产在等式左边，就往左（借）方加；负债权益在右边，就往右（贷）方加。费用可理解为「权益的减项」所以与资产同向；收入是「权益的增项」所以与负债同向。<b>一个等式推到底，不用背。</b></div>
+<table>
+<tr><th>账户类型</th><th>增加记</th><th>减少记</th><th>余额方向</th><th>典型科目</th></tr>
+<tr><td>资产</td><td>借方</td><td>贷方</td><td>借方</td><td>库存现金、银行存款、应收账款、存货、固定资产</td></tr>
+<tr><td>负债</td><td>贷方</td><td>借方</td><td>贷方</td><td>应付账款、预收账款、借款</td></tr>
+<tr><td>所有者权益</td><td>贷方</td><td>借方</td><td>贷方</td><td>实收资本、留存收益</td></tr>
+<tr><td>收入</td><td>贷方</td><td>借方</td><td>期末结转入利润，无余额</td><td>主营业务收入</td></tr>
+<tr><td>费用</td><td>借方</td><td>贷方</td><td>期末结转入利润，无余额</td><td>主营业务成本、管理费用</td></tr>
+</table>
+
+<h3 id="c3s2">3.2 会计循环八步</h3>
+<div class="def"><span class="lb">定义 · 会计循环</span>每个会计期间重复一遍的记账流程：<br>① <b>识别原始凭证</b>（发票、合同、银行回单）→ ② <b>编制记账凭证</b>（判断借什么贷什么）→ ③ <b>登记账簿</b>（过入总账/明细账）→ ④ <b>编制试算平衡表</b>（借方合计 = 贷方合计？）→ ⑤ <b>期末调整</b>（计提折旧、分摊预提、坏账准备——权责发生制在此落地）→ ⑥ <b>调整后试算平衡</b> → ⑦ <b>结账</b>（收入费用全部结转「本年利润」）→ ⑧ <b>编制报表</b>。</div>
+<div class="tip"><span class="lb">提醒 · 调整分录是灵魂</span>第⑤步「期末调整」最能区分死记与理解：预付房租跨期要摊、已耗用未付款（如电费）要计提、机器每月要折旧——这些<b>当天没有凭证、不影响现金</b>，但权责发生制要求必须记。第1章的权责发生制，全靠调整分录兑现。</div>
+
+<h3 id="c3s3">3.3 完整例题：一家小公司的一个月</h3>
+<div class="ex"><span class="lb">例题 3-1</span>甲公司 1 月发生以下业务（1 月 1 日所有者投入 10 万元已入账）：<br>① 1 月 3 日，购入商品一批 4 万元，货款未付；<br>② 1 月 10 日，销售商品收款 9 万元，该批商品成本 3.5 万元（当日同时结转成本）；<br>③ 1 月 25 日，支付上月所欠货款 4 万元；<br>④ 1 月 31 日，计提本月办公室房租 1 万元（尚未支付）。请写出每笔的会计分录。<details class="sol"><summary>🔓 解（逐笔分录 + 月末结转）</summary>
+<p><b>①</b> 借：库存商品 40 000　贷：应付账款 40 000　<span style="color:#6a7480">（资产↑，负债↑）</span><br>
+<b>②a 收款</b> 借：银行存款 90 000　贷：主营业务收入 90 000<br>
+<b>②b 结转成本</b> 借：主营业务成本 35 000　贷：库存商品 35 000<br>
+<b>③</b> 借：应付账款 40 000　贷：银行存款 40 000　<span style="color:#6a7480">（两边同减）</span><br>
+<b>④</b> 借：管理费用 10 000　贷：应付账款 10 000　<span style="color:#6a7480">（用了才记，付款在下月——权责发生制）</span><br>
+<b>月末结转损益</b>：借：主营业务收入 90 000　贷：本年利润 90 000；借：本年利润 45 000　贷：主营业务成本 35 000、管理费用 10 000。<br>
+<b>本月利润 = 90 000 − 45 000 = 45 000 元</b>。检查：每笔分录借贷相等，全月必然试算平衡。</p></details></div>
+
+<h3 id="c3s4">3.4 试算平衡与错账查找</h3>
+<div class="def"><span class="lb">定义 · 试算平衡</span>全部账户的<b>借方发生额合计 = 贷方发生额合计</b>，<b>借方余额合计 = 贷方余额合计</b>。这是复式记账自带的「自动纠错器」：只要借贷不平衡，必出错。</div>
+<div class="tip"><span class="lb">提醒 · 平了不等于对</span>试算平衡只能发现「借贷不等」的错误（漏记一边、单边金额错）。以下错误<b>试算不出</b>：整笔漏记、整笔重记、借贷方向记反、记错科目（借了应收账款本该借现金）、两处错误恰好抵消。所以会计循环第①步「凭证审核」永远不能省。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 复式记账：每笔业务同时记两个角度，<b>有借必有贷，借贷必相等</b>。<br>② 增记哪边由账户性质决定：资产费用<b>借增贷减</b>；负债、权益、收入<b>贷增借减</b>——由会计等式的左右位置推出，不必死背。<br>③ 会计循环八步：凭证 → 分录 → 过账 → 试算 → <b>调整</b> → 再试算 → 结账 → 报表；调整分录是权责发生制的兑现处。<br>④ 试算平衡查不出整笔漏记/重记、记反方向、记错科目。</p></div>
+
+<h2 class="chapter" id="ch4">第四章 财务报表：三张表的阅读<small>资产负债表 · 利润表 · 现金流量表 · 勾稽关系</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>看一家公司就像看一个人：<b>资产负债表</b>是他「现在有多少家当、欠多少债」（一张照片）；<b>利润表</b>是他「这一年干了多少活、赚了多少」（一段录像）；<b>现金流量表</b>是他「钱包里的钱实际怎么进出」（现金日记）。三样合起来，一家公司的全貌就齐了。</div>
+
+<h3 id="c4s1">4.1 资产负债表：存量的快照</h3>
+<div class="def"><span class="lb">定义 · 资产负债表（Balance Sheet）</span>反映企业<b>某一时点</b>（如 12 月 31 日）财务状况的报表，结构就是会计等式：左边资产按流动性排列，右边负债按偿还期排列、再所有者权益。故又称「财务状况表」。</div>
+<table>
+<tr><th>资产（流动性从高到低）</th><th>负债与权益（求偿顺序）</th></tr>
+<tr><td>流动资产：货币资金、交易性金融资产、应收账款、存货</td><td>流动负债：应付账款、短期借款、一年内到期的长期借款</td></tr>
+<tr><td>非流动资产：固定资产、在建工程、无形资产、长期股权投资</td><td>非流动负债：长期借款、应付债券</td></tr>
+<tr><td></td><td>所有者权益：实收资本、资本公积、留存收益</td></tr>
+</table>
+<div class="tip"><span class="lb">提醒 · 流动性排序有讲究</span>资产从上到下「越好变现」，负债从上到下「越快要还」。把两列上下对着看，一眼就能看出<b>期限匹配</b>问题：如果「一年内要还的钱」远大于「一年内能变现的钱」，再好的公司也可能「黑字破产」（有利润但还不上钱）。</div>
+
+<h3 id="c4s2">4.2 利润表：一段时间的录像</h3>
+<div class="def"><span class="lb">定义 · 利润表（Income Statement）</span>反映企业<b>一段期间</b>经营成果的报表，逻辑是逐步「剥洋葱」（多步式）：<br>营业收入 − 营业成本 − 税金及附加 = <b>毛利</b>；<br>毛利 − 销售费用 − 管理费用 − 研发费用 − 财务费用 = <b>营业利润</b>；<br>营业利润 + 营业外收支 = <b>利润总额</b>；利润总额 − 所得税 = <b>净利润</b>。</div>
+<div class="tip"><span class="lb">提醒 · 三层利润各看什么</span><b>毛利</b>看产品本身赚不赚钱（定价力与成本控制）；<b>营业利润</b>看主业整体赚不赚钱（含三费管理）；<b>净利润</b>看最终落袋多少。一家公司毛利高、营业利润低 → 产品好但开销失控；营业利润高、净利润低 → 财务费用或税负重。层层对比，病灶自现。</div>
+
+<h3 id="c4s3">4.3 现金流量表：真金白银</h3>
+<div class="def"><span class="lb">定义 · 现金流量表（Cash Flow Statement）</span>反映一段期间<b>现金及现金等价物</b>增减变动的报表，按活动分三类：<br>① <b>经营活动现金流</b>（CFO）：卖货收钱、付工资货款——「主营业务造血吗」；<br>② <b>投资活动现金流</b>（CFI）：买设备、买股权、收回投资——「扩张还是收缩」；<br>③ <b>筹资活动现金流</b>（CFF）：借款、还债、分红、增发——「靠谁输血」。</div>
+<div class="thm"><span class="lb">原理 · 利润是观点，现金是事实</span>利润经过权责发生制的一层层「确认」（估计坏账、摊销折旧、确认时点），而现金最难伪装。<b>长期看：净利润合计 ≈ 经营现金流合计</b>；若一家公司连年「利润高、经营现金流差」，应收账款和存货多半在堆积——第8章粉饰识别的核心线索在此。</div>
+<div class="ex"><span class="lb">例题 4-1</span>某公司当年：净利润 100 万；应收账款增加 40 万；存货减少 10 万；计提折旧 20 万（非付现费用）。间接法下经营活动现金流是多少？<details class="sol"><summary>🔓 解</summary>
+<p>净利润 100 − 应收账款增加 40（赚了没收到钱）+ 存货减少 10（卖了库存收回钱）+ 折旧 20（当年根本不付现的费用，加回）= <b>CFO = 90 万</b>。<br>结论：利润 100，真金白银只有 90——40 万趴在客户欠条里。这正是间接法的全部逻辑：<b>从利润出发，把「非现金项目」和「营运资本变动」调回来</b>。</p></details></div>
+
+<h3 id="c4s4">4.4 三张表的勾稽关系</h3>
+<div class="thm"><span class="lb">原理 · 三表互相咬合</span>① 利润表的<b>净利润</b> → 流入资产负债表的<b>留存收益</b>（未分配则滚存）；② 现金流量表的<b>现金净增加额</b> = 资产负债表<b>货币资金的期末 − 期初</b>；③ 现金流量表本质上是把权责发生制的利润「还原」成收付实现制（例题 4-1）。三张表同源同根，任何一张对不上，账就有问题——审计师第一件事就是核对勾稽。</div>
+<div class="fig"><svg viewBox="0 0 460 190"><defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2e9e5b"/></marker></defs><rect x="20" y="30" width="130" height="46" rx="8" fill="#eef5ff" stroke="#2e86c1"/><text x="85" y="58" text-anchor="middle" class="lbl">利润表</text><rect x="165" y="30" width="130" height="46" rx="8" fill="#fff9e8" stroke="#c99a2e"/><text x="230" y="58" text-anchor="middle" class="lbl">现金流量表</text><rect x="310" y="30" width="130" height="46" rx="8" fill="#f4f0fb" stroke="#7d5ba6"/><text x="375" y="58" text-anchor="middle" class="lbl">资产负债表</text><path d="M85 76 C85 130 375 130 375 76" fill="none" stroke="#2e9e5b" stroke-width="2.2" marker-end="url(#a1)"/><text x="230" y="125" text-anchor="middle" class="sub2">净利润 → 留存收益</text><path d="M230 76 L230 130" fill="none" stroke="#2e9e5b" stroke-width="2.2"/><text x="230" y="155" text-anchor="middle" class="sub2">现金净增加额 = 货币资金期末 − 期初</text></svg><div class="cap"><b>三张表的勾稽关系</b>：净利润与现金都汇入资产负债表</div></div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 资产负债表 = 时点快照（等式结构）；利润表 = 期间录像（逐层剥洋葱：毛利 → 营业利润 → 净利润）；现金流量表 = 现金日记（经营/投资/筹资三类）。<br>② 资产按流动性排、负债按偿还期排——上下对照看期限匹配。<br>③ <b>利润是观点，现金是事实</b>：长期净利润 ≈ 经营现金流；背离即线索。<br>④ 勾稽：净利润 → 留存收益；现金净增加额 = 货币资金变动。三表互相咬合。</p></div>
+
+<h2 class="chapter" id="ch5">第五章 资产：从现金到固定资产<small>货币资金与应收款 · 存货计价 · 固定资产与折旧 · 无形资产与减值</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>资产这一章要回答一个问题：<b>报表上每个「家当」的数字是怎么定下来的</b>。难点不在「有什么」，而在「算多少」——客户欠的钱收不回怎么办？同样一批货，先买的先卖还是后买的先卖？机器每年「用掉」多少？这些计算方法的选择，直接改变利润。</div>
+
+<h3 id="c5s1">5.1 货币资金与应收款项</h3>
+<div class="def"><span class="lb">定义 · 应收账款与坏账准备</span>应收账款是赊销形成的客户欠款。为体现<b>谨慎性</b>，要按预期收不回的金额计提<b>坏账准备</b>：借：信用减值损失，贷：坏账准备。报表上应收账款按「账面余额 − 坏账准备」的净额列示。常用的账龄分析法：欠得越久，收回概率越低，计提比例越高（如 1 年内 5%、1–2 年 20%、3 年以上 80%）。</div>
+<div class="ex"><span class="lb">例题 5-1</span>应收账款账龄：100 万欠 1 年内（计提 5%）、40 万欠 1–2 年（计提 20%）、10 万欠 3 年以上（计提 80%）。计提前坏账准备已有余额 6 万，本期应补提多少？<details class="sol"><summary>🔓 解</summary>
+<p>应有准备 = 100×5% + 40×20% + 10×80% = 5 + 8 + 8 = <b>21 万</b>。<br>本期补提 = 21 − 已有 6 = <b>15 万</b>。分录：借：信用减值损失 15 万，贷：坏账准备 15 万。<br>注意「应补提 = 应有余额 − 已有余额」——坏账准备是「水池」，每期只调水位差。</p></details></div>
+
+<h3 id="c5s2">5.2 存货与计价方法</h3>
+<div class="def"><span class="lb">定义 · 存货发出的计价</span>同样的货不同批次进价不同，卖出去按哪个价算成本？<b>先进先出法（FIFO）</b>：假定先买的先卖——物价上涨时，成本取的是旧低价，<b>毛利偏高、期末存货接近市价</b>。<b>月末一次加权平均法</b>：全月混一起算平均单价——利润与存货都取中庸。个别计价法：大件贵重物品逐个认定。</div>
+<div class="ex"><span class="lb">例题 5-2</span>月初库存 100 件 @10 元；10 日购入 200 件 @13 元；本月共销售 250 件。分别用先进先出法和加权平均法算销售成本与期末存货。<details class="sol"><summary>🔓 解</summary>
+<p><b>先进先出</b>：卖 250 件 = 先出 100 件 @10 + 再出 150 件 @13 → 成本 = 1000 + 1950 = <b>2950 元</b>；期末存货 = 剩下 50 件 @13 = <b>650 元</b>。<br><b>加权平均</b>：单价 = (100×10 + 200×13) ÷ 300 = 3600 ÷ 300 = <b>12 元/件</b>；成本 = 250×12 = <b>3000 元</b>；期末存货 = 50×12 = <b>600 元</b>。<br>物价上涨时 FIFO 成本更低（2950 &lt; 3000）→ 利润更高、存货更高。结论：计价方法的选择就是利润的「调节旋钮」，跨期比较必须确认口径一致（可比性）。</p></details></div>
+<div class="thm"><span class="lb">原理 · 成本与可变现净值孰低</span>期末存货按「<b>成本与可变现净值孰低</b>」计量：如果存货的市场卖价跌到成本之下（预期售价 − 销售费用），要计提存货跌价准备，把损失确认在当期——又是谨慎性。固定资产、长期资产同理有「减值测试」。</div>
+
+<h3 id="c5s3">5.3 固定资产与折旧</h3>
+<div class="def"><span class="lb">定义 · 折旧（Depreciation）</span>把固定资产的成本在其使用期间<b>系统分摊</b>为费用的过程。注意：折旧不是给资产「重新估值」，而是把已经花掉的钱分期计入损益（配比原则）。常用方法：<br>· <b>直线法</b>：年折旧额 =（原值 − 预计净残值）÷ 预计使用年限——每年一样；<br>· <b>双倍余额递减法</b>：年折旧额 = 期初账面净值 × 2/年限（前期多提、后期少提，加速折旧）；<br>· <b>工作量法</b>：按实际使用量（如行驶里程、机器小时）分摊。</div>
+<div class="ex"><span class="lb">例题 5-3</span>设备原值 12 万元，预计残值 2 万，使用 4 年。用直线法算每年折旧；再用双倍余额递减法算第 1 年折旧。<details class="sol"><summary>🔓 解</summary>
+<p><b>直线法</b>：(120 000 − 20 000) ÷ 4 = <b>25 000 元/年</b>，四年累计 10 万，期末账面净值 = 残值 2 万。<br><b>双倍余额递减</b>：年折旧率 = 2 ÷ 4 = 50%；第 1 年 = 120 000 × 50% = <b>60 000 元</b>（注意：不扣残值）。<br>对比：加速法第 1 年多提 3.5 万 → 当期利润更低、但未来年度利润更高——折旧方法同样改变「利润的时间分布」。</p></details></div>
+
+<h3 id="c5s4">5.4 无形资产与减值</h3>
+<div class="def"><span class="lb">定义 · 无形资产</span>没有实物形态、可辨认的非货币性资产：专利权、商标权、著作权、土地使用权、软件等。取得的按成本入账；使用寿命确定的分期<b>摊销</b>（类似折旧），不确定的不摊销、每年做减值测试。企业内部产生的大多数无形支出（研发、品牌口碑）按谨慎性直接费用化，<b>不入账</b>——所以报表大大低估了优秀公司的真实家底。</div>
+<div class="thm"><span class="lb">原理 · 减值不可逆</span>长期资产（固定资产、无形资产、长期股权投资）的减值损失一经计提，<b>不得转回</b>——防止企业先提减值「洗大澡」、下年再转回「造利润」。存货跌价准备例外，可以转回。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 应收账款按净额列示（余额 − 坏账准备）；坏账准备每期「补水位差」。<br>② 存货计价：物价涨时 FIFO 利润偏高；方法选择改变利润时间分布，跨期比较看口径。<br>③ 折旧是把已花成本分期配比，直线法平、加速法前重后轻。<br>④ 无形资产按成本入账、确定的摊销；内部品牌研发多被费用化——报表低估好公司。<br>⑤ 谨慎性贯穿全章：坏账、跌价、减值，都是「先承认可能的损失」。</p></div>
+
+<h2 class="chapter" id="ch6">第六章 负债与所有者权益<small>流动负债 · 非流动负债与债券 · 所有者权益 · 稳健底线</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>资产负债表的右边是「钱从哪来」：借来的叫<b>负债</b>——到期必须还本付息，不还有麻烦；股东给的叫<b>权益</b>——不用还，但要把利润分人家、亏了先亏人家。右边这两类的比例，就是第13章「资本结构」的原料。</div>
+
+<h3 id="c6s1">6.1 流动负债</h3>
+<div class="def"><span class="lb">定义 · 一年（或一个营业周期）内要偿还的义务</span>常见四件套：<b>应付账款</b>（欠供应商，通常无息——供应商白给你的融资）、<b>短期借款</b>（银行的钱，有息）、<b>预收账款/合同负债</b>（客户先付的钱——收到时不是收入，是「欠货」的义务）、<b>应付职工薪酬与应交税费</b>（欠员工和国家的）。判断题要点：是否「一年内」、是否「有息」。</div>
+<div class="tip"><span class="lb">提醒 · 合同负债是负债不是收入</span>预收款（健身房年卡、开发商预售房款）收进来时<b>不能确认收入</b>——货还没交、服务还没做，你欠的是「义务」。履行多少，才转多少收入。这是第7章收入确认五步法的伏笔，也是预收多的公司现金流好看的原因：钱先收了。</div>
+
+<h3 id="c6s2">6.2 非流动负债与债券</h3>
+<div class="def"><span class="lb">定义 · 长期借款与应付债券</span>超过一年偿还的债务。公司发债券向公众借钱，涉及三个词：<b>面值</b>（到期还的本，如 100 元/张）、<b>票面利率</b>（债券上印的付息率）、<b>市场利率</b>（当下同类资金的真实价格）。发行价由市场利率决定——这是第11章债券估值的会计面镜像。</div>
+<div class="ex"><span class="lb">例题 6-1</span>面值 100 元、票面利率 5% 的债券，若发行时市场利率升到 6%，发行价高于还是低于面值？<details class="sol"><summary>🔓 解</summary>
+<p><b>低于面值（折价发行）</b>。投资者在别处能拿到 6%，你这只只给 5%，只有便宜卖（低于 100 元买入）才能把实际收益补到 6%。<br>记忆：<b>票面 &lt; 市场 → 折价；票面 &gt; 市场 → 溢价</b>。折价部分在存续期内逐步摊销，增厚利息费用——利息费用 = 实际利率 × 账面价值，而不是票面 × 面值。</p></details></div>
+
+<h3 id="c6s3">6.3 所有者权益</h3>
+<div class="def"><span class="lb">定义 · 权益四件套</span>① <b>实收资本（股本）</b>：股东按面值缴入的本金；② <b>资本公积</b>：超面值的缴入（发行溢价）等；③ <b>留存收益</b>：历年净利润减去分掉的红利，滚存下来的「家底积累」，含盈余公积与未分配利润；④ <b>其他综合收益</b>：不计入利润、直接计权益的波动（如部分金融资产公允价值变动）。</div>
+<div class="thm"><span class="lb">原理 · 权益是一条「河流账」</span>权益 = 股东投入（股本 + 资本公积）+ 历年赚的（留存收益）± 直接计权益的波动。每期：期初权益 + 本期净利润 − 本期分红 = 期末权益。这条河把利润表和资产负债表连起来（第4章勾稽之一），也是第13章「分不分红」争论的战场。</div>
+
+<h3 id="c6s4">6.4 会计的稳健底线</h3>
+<div class="tip"><span class="lb">提醒 · 负债的「完整性」最要紧</span>资产审计怕高估（虚增家底），负债审计怕<b>低估</b>（藏起来的债最危险）。少数财务造假的手法是「表外负债」：关联方代垫、担保或有、明股实债——所以读报表别只看「应付」科目，要同时读附注里的<b>担保、诉讼、承诺</b>。负债看全了，第8章的偿债能力指标才算得了数。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 流动负债四件套：应付账款（无息）、短期借款（有息）、预收（欠义务不欠钱）、薪酬税费。<br>② 债券发行价随市场利率反向变动：票面 &lt; 市场 → 折价，反之溢价。<br>③ 权益四件套：股本、资本公积、留存收益、其他综合收益；留存收益是利润表与资产负债表的河。<br>④ 负债最大的风险是被低估——读报表必读附注的担保与或有事项。</p></div>
+
+<h2 class="chapter" id="ch7">第七章 收入、费用与利润<small>收入确认五步法 · 费用与配比 · 利润的形成与分配 · 税会差异</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>「赚钱了」三个字，在会计里要回答得非常精确：<b>什么时候算「赚到了」？赚的是「收入」还是「别人替你垫的钱」？</b>本章把利润表从上到下拆开：收入怎么认、费用怎么配、利润怎么一层层算出来、最后怎么分配。</div>
+
+<h3 id="c7s1">7.1 收入确认五步法</h3>
+<div class="def"><span class="lb">定义 · 五步法（IFRS 15 / 中国收入准则）</span>① 识别<b>合同</b> → ② 识别合同中的<b>履约义务</b>（承诺交付几样东西）→ ③ 确定<b>交易价格</b> → ④ 把价格<b>分摊</b>到各履约义务 → ⑤ 在<b>履约时</b>（控制权转移时）确认收入。</div>
+<div class="ex"><span class="lb">例题 7-1</span>某公司卖一台设备（单独售价 90 万）并附赠三年维保（单独售价 30 万），合同总价 120 万，设备已交付、维保逐期提供。当年应确认多少收入？<details class="sol"><summary>🔓 解</summary>
+<p>合同有两项履约义务：设备 + 维保。把 120 万按单独售价比例分摊：<br>设备：120 × 90/120 = <b>90 万</b>（交付即确认）；维保：120 × 30/120 = <b>30 万</b>，先记为合同负债，三年内按期确认（每年 10 万）。<br>当年收入 = 90 + 10 = <b>100 万</b>，而不是 120 万。五步法的核心：<b>钱先收 ≠ 收入确认</b>——只有履约了的那部分才变成收入。</p></details></div>
+
+<h3 id="c7s2">7.2 费用与配比原则</h3>
+<div class="def"><span class="lb">定义 · 费用的两大类别</span>① <b>营业成本</b>：与收入直接对应的产品/服务成本（卖了才结转）；② <b>期间费用</b>：不管卖没卖都得花——销售费用（推广运输）、管理费用（行政办公）、研发费用、财务费用（借款利息）。<b>配比原则</b>：成本跟着收入走（这批货的成本对这批货的收入），期间费用跟着时间走（当期发生当期认）。</div>
+<div class="thm"><span class="lb">原理 · 资本化 vs 费用化</span>一笔支出，受益期超过一年的要「资本化」（先记资产，再分期摊：买设备、大额开发支出），只受益当期的「费用化」（当期一次认：广告、日常修理）。<b>资本化 = 把费用往后挪</b>。企业若把该费用化的支出资本化，当期利润就虚高——这是利润粉饰的经典手法之一（世界通信事件即由此造假）。</div>
+
+<h3 id="c7s3">7.3 利润的形成与分配</h3>
+<div class="f">毛利 = 营业收入 − 营业成本<br>营业利润 = 毛利 − 税金及附加 − 期间费用（+ 其他收益）<br>利润总额 = 营业利润 + 营业外收入 − 营业外支出<br><b>净利润 = 利润总额 − 所得税费用</b></div>
+<p>净利润的去向（利润分配顺序）：先弥补以前年度亏损 → 提取法定盈余公积（税后利润的 10%）→ 向股东分配股利 → 剩余滚存为未分配利润。分配完成后，「本年利润」各科目清零结转，权益一侧的留存收益相应增加——回到第6章的权益河流。</p>
+
+<h3 id="c7s4">7.4 税会差异与所得税</h3>
+<div class="def"><span class="lb">定义 · 税会差异</span>会计利润（按准则算）与应纳税所得额（按税法算）不一致：有的是<b>永久性差异</b>（如行政罚款，会计算费用、税法不让抵，永远差）；有的是<b>暂时性差异</b>（如折旧方法不同，今年多缴将来少缴，会反转）——后者产生递延所得税资产/负债，即「会计先认税、税局后收钱」的挂账。</div>
+<div class="tip"><span class="lb">提醒 · 所得税费用 ≠ 实际缴税</span>利润表上的「所得税费用」是配比出来的会计数字，实际缴给税局的是按税法算的。读年报时看「实际税率 = 所得税费用 ÷ 利润总额」，长期明显偏低或波动大，要查附注找原因。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 收入确认五步法：合同 → 履约义务 → 价格 → 分摊 → 履约时确认；核心是<b>履约了才确认</b>。<br>② 配比原则：成本跟收入走，期间费用跟时间走；资本化 = 费用后移，警惕滥用。<br>③ 利润四层：毛利 → 营业利润 → 利润总额 → 净利润；净利润先补亏、提公积、再分红。<br>④ 税会差异分永久性与暂时性；所得税费用 ≠ 实缴税。</p></div>
+
+<h2 class="chapter" id="ch8">第八章 财务报表分析<small>分析框架 · 四大能力指标 · 杜邦分析 · 粉饰识别</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>三张表是「原材料」，报表分析是「做菜」：把生数字切成比率，加上「比较」这把火——跟自己的过去比（趋势）、跟同行比（横向）、跟合理范围比（基准）。单看「净利润 5000 万」没有意义：对路边店是天文数字，对银行巨头可能意味着衰退。<b>财务数字必须放进比率里才说话。</b></div>
+
+<h3 id="c8s1">8.1 分析的框架与方法</h3>
+<div class="def"><span class="lb">定义 · 三种基本方法</span>① <b>趋势分析</b>（水平分析）：本期 vs 前期，看变化方向与幅度；② <b>结构分析</b>（垂直分析）：各项占总数比重，如资产结构、收入构成；③ <b>比率分析</b>：两个数字相除得出「能力」，是本章主体。所有比率都逃不开四个问题：<b>偿债能力如何？赚钱效率如何？资产转得快不快？成长能不能持续？</b></div>
+
+<h3 id="c8s2">8.2 四大能力指标体系</h3>
+<div class="def"><span class="lb">定义 · 偿债能力</span><b>流动比率</b> = 流动资产 ÷ 流动负债（约 2 为传统经验值）；<b>速动比率</b> = (流动资产 − 存货) ÷ 流动负债（约 1，剔除最难变现的存货）；<b>资产负债率</b> = 总负债 ÷ 总资产（越低越稳，但过低说明没利用财务杠杆）。</div>
+<div class="def"><span class="lb">定义 · 营运能力（周转）</span><b>应收账款周转率</b> = 营业收入 ÷ 平均应收账款（次数；天数 = 365 ÷ 次数）——客户多久付钱；<b>存货周转率</b> = 营业成本 ÷ 平均存货——货卖多快；<b>总资产周转率</b> = 营业收入 ÷ 平均总资产——每 1 元资产创造几元收入。</div>
+<div class="def"><span class="lb">定义 · 盈利能力</span><b>毛利率</b> = (收入 − 成本) ÷ 收入——产品赚不赚；<b>净利率</b> = 净利润 ÷ 收入——整体赚不赚；<b>ROA</b> = 净利润 ÷ 平均总资产——资产的回报；<b>ROE</b> = 净利润 ÷ 平均净资产——<b>股东的钱的回报，全体系最核心的指标</b>。</div>
+<div class="def"><span class="lb">定义 · 成长能力</span>营收增长率、净利润增长率、总资产增长率。成长要看质量：靠主业增长（健康）还是靠并购、涨价、放宽信用（透支未来）。</div>
+<div class="ex"><span class="lb">例题 8-1</span>某公司：收入 2000 万，成本 1200 万，净利润 240 万；平均存货 400 万，平均应收 500 万，平均总资产 4000 万，平均净资产 2500 万，负债 1500 万。求：毛利率、净利率、存货周转天数、应收周转天数、ROA、ROE、资产负债率，并作一句话评价。<details class="sol"><summary>🔓 解</summary>
+<p>毛利率 = 800/2000 = <b>40%</b>；净利率 = 240/2000 = <b>12%</b>；<br>存货周转 = 1200/400 = 3 次 → 天数 365/3 ≈ <b>122 天</b>；应收周转 = 2000/500 = 4 次 → 天数 ≈ <b>91 天</b>；<br>ROA = 240/4000 = <b>6%</b>；ROE = 240/2500 = <b>9.6%</b>；资产负债率 = 1500/4000 = <b>37.5%</b>。<br>一句话评价：毛利不错、负债不高（稳健），但存货压了近四个月、应收三个月才回款——<b>资金效率是短板</b>。</p></details></div>
+
+<h3 id="c8s3">8.3 杜邦分析：ROE 的拆解</h3>
+<div class="f">ROE = <span class="frac"><span>净利润</span><span>净资产</span></span> = <span class="frac"><span>净利润</span><span>收入</span></span> × <span class="frac"><span>收入</span><span>总资产</span></span> × <span class="frac"><span>总资产</span><span>净资产</span></span><br>= <b>净利率 × 总资产周转率 × 权益乘数</b></div>
+<div class="thm"><span class="lb">原理 · 赚钱只有三条路</span>杜邦公式把 ROE 拆成三个杠杆：<b>净利率</b>（产品溢价与成本控制，茅台模式）、<b>周转率</b>（薄利多销跑得快，零售模式）、<b>权益乘数</b>（加杠杆借钱放大，银行/地产模式）。任一行业的高 ROE 必然走其中一两条路；靠第三条（加杠杆）抬起来的 ROE 也伴随高风险（乘数同时放大亏损）。看懂 ROE 的「成分」，比只看 ROE 高低深刻得多。</div>
+<div class="fig"><svg viewBox="0 0 460 150"><rect x="150" y="12" width="160" height="34" rx="8" fill="#fdeeed" stroke="#d0655f"/><text x="230" y="34" text-anchor="middle" class="lbl">ROE</text><rect x="20" y="90" width="120" height="34" rx="8" fill="#eef5ff" stroke="#2e86c1"/><text x="80" y="112" text-anchor="middle" class="lbl">净利率</text><rect x="170" y="90" width="120" height="34" rx="8" fill="#eef5ff" stroke="#2e86c1"/><text x="230" y="112" text-anchor="middle" class="lbl">周转率</text><rect x="320" y="90" width="120" height="34" rx="8" fill="#eef5ff" stroke="#2e86c1"/><text x="380" y="112" text-anchor="middle" class="lbl">权益乘数</text><text x="80" y="140" text-anchor="middle" class="sub2">卖得赚吗</text><text x="230" y="140" text-anchor="middle" class="sub2">转得快吗</text><text x="380" y="140" text-anchor="middle" class="sub2">敢借钱吗</text><path d="M230 46 L80 90 M230 46 L230 90 M230 46 L380 90" stroke="#6a7480" fill="none" stroke-width="1.6"/></svg><div class="cap"><b>杜邦三分法</b>：ROE = 净利率 × 周转率 × 权益乘数</div></div>
+
+<h3 id="c8s4">8.4 报表粉饰与识别</h3>
+<div class="thm"><span class="lb">原理 · 常见粉饰手法与照妖镜</span>手法：<b>虚增收入</b>（提前确认、虚构交易、关联方输血）、<b>费用资本化</b>（该进费用挂进资产）、<b>少提准备</b>（坏账、跌价、减值不提足）、<b>藏负债</b>（表外担保、明股实债）。照妖镜三件套：<br>① <b>利润 vs 经营现金流</b>——连续背离即红灯（第4章原理）；<br>② <b>应收/存货增速 vs 收入增速</b>——应收猛增可能在「塞货」给渠道；<br>③ <b>毛利率异常高于同行且持续</b>——要么真有独家优势，要么在编故事。审计意见类型（保留意见、无法表示意见）与频繁更换审计师也是警示。</div>
+<div class="tip"><span class="lb">提醒 · 比率的「合理范围」因行业而异</span>超市（现款现货）应收周转天数天然近零；软件公司 60 天很正常。负债率：地产 70%+ 常见，软件公司 30% 已高。<b>比率永远要跟同行业比较</b>，跨行业的绝对数对比没有意义。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 数字必须放进比率和比较里才说话：趋势、结构、比率三板斧。<br>② 四大能力：偿债（流动/速动/资产负债率）、营运（三大周转）、盈利（毛利/净利/ROA/ROE）、成长。<br>③ <b>杜邦公式：ROE = 净利率 × 周转率 × 权益乘数</b>——赚钱三条路，成分比高低更重要。<br>④ 粉饰照妖镜：利润与经营现金流背离、应收存货增速异常、毛利率离谱、审计意见。<br>⑤ 比率的基准永远在「同行业」里找。</p></div>
+
+<h2 class="chapter" id="ch9">第九章 财务学导论与货币时间价值<small>财务管理的问题 · 终值与现值 · 年金四大件 · 应用</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>今天的 100 元和明年的 100 元，你选哪个？当然选今天——拿到钱可以存银行吃利息，而且明年的钱还可能贬值。<b>「今天的钱比明天的钱值钱」，这就是货币时间价值。</b>整个财务学的一切公式（估值、投资、贷款）都建立在这一个直觉上：不同时间的钱不能直接相加，必须先「搬到」同一时点。</div>
+
+<h3 id="c9s1">9.1 财务管理要解决什么问题</h3>
+<div class="def"><span class="lb">定义 · 财务管理的三大决策与一个目标</span>三大决策：<b>投资决策</b>（钱投到哪：第12章）、<b>筹资决策</b>（钱从哪来：第13章）、<b>营运决策</b>（日常资金怎么转：第14章）。一个目标：<b>股东财富最大化</b>——表现为企业价值（未来现金流现值）最大化。为什么不是「利润最大化」？因为利润是会计观点（可操纵、不看时间、不看风险），而现值同时考虑了<b>金额、时间、风险</b>三要素。</div>
+<div class="thm"><span class="lb">原理 · 财务学的第一性原理</span>任何资产、任何项目的价值 = <b>其未来全部现金流的现值之和</b>。第11章的债券股票、第12章的项目投资、第13章的企业价值，全是这一个公式换不同形状的现金流。学财务学，就是学「现金流长什么样、折现率取多少」。</div>
+
+<h3 id="c9s2">9.2 终值与现值</h3>
+<div class="f">单利：FV = PV × (1 + r × n)<br>复利：<b>FV = PV × (1 + r)ⁿ</b>（利滚利）<br>贴现（求现值）：<b>PV = FV ÷ (1 + r)ⁿ</b></div>
+<p>复利下，钱按几何级数增长——「72 法则」：翻倍年数 ≈ 72 ÷ 利率（年化 8% 约 9 年翻倍）。贴现是复利的逆运算：<b>把未来的钱除以 (1+r)ⁿ，就是它今天值多少</b>，r 叫折现率，代表资金的机会成本（含无风险利率 + 风险补偿）。</p>
+<div class="ex"><span class="lb">例题 9-1</span>三年后要还别人 10 万元，年利率 5%（复利）。现在一次性存入多少钱刚好够？<details class="sol"><summary>🔓 解</summary>
+<p>PV = 100 000 ÷ 1.05³ = 100 000 ÷ 1.157 625 ≈ <b>86 384 元</b>。<br>理解：今天的 86 384 元按 5% 滚三年正好变 10 万——所以「三年后的 10 万」今天就值 8.64 万。折现率越高，现值越低：r = 10% 时 PV ≈ 75 131 元。</p></details></div>
+
+<h3 id="c9s3">9.3 年金四大件</h3>
+<div class="def"><span class="lb">定义 · 年金（Annuity）</span>每隔相同时间、收付<b>等额</b>款项的系列现金流（房贷月供、养老金、租金）。四大件：<br>① <b>普通年金终值</b>：每期末存 A 元，n 年后共有多少 → FV = A × [(1+r)ⁿ − 1]/r<br>② <b>普通年金现值</b>：未来 n 期每期收 A 元，今天值多少 → PV = A × [1 − (1+r)⁻ⁿ]/r<br>③ <b>预付年金</b>：每期<b>初</b>收付，比普通年金多滚一期 → 普通年金结果 × (1+r)<br>④ <b>永续年金</b>：无限期每期收 A → PV = <b>A ÷ r</b>（优先股、永久债息）</div>
+<div class="ex"><span class="lb">例题 9-2</span>房贷 100 万元，年利率 6%（月利率 0.5%），贷 30 年（360 期），每月等额还款。月供多少？<details class="sol"><summary>🔓 解</summary>
+<p>月供 A 满足：100 万 = A × [1 − 1.005⁻³⁶⁰]/0.005。<br>1.005³⁶⁰ ≈ 6.022 6 → 年金现值系数 = (1 − 1/6.0226)/0.005 ≈ 0.833958/0.005 ≈ 166.79。<br>A = 1 000 000 ÷ 166.79 ≈ <b>5 996 元/月</b>。<br>30 年总还款 ≈ 5 996 × 360 ≈ 215.8 万——比本金多出 115.8 万全是利息，且前期月供里利息占大头（第一个月利息 = 100 万 × 0.5% = 5000 元，月供里本金只还了 996 元）。这就是「等额本息」前几年还得很慢的原因。</p></details></div>
+<div class="tip"><span class="lb">提醒 · 期数与利率要配套</span>用公式前先自查：期数是「月」还是「年」？利率是「月利率」还是「年利率」？必须同口径（月供配月利率）。再分清<b>期初还是期末</b>付（房贷默认期末、房租通常期初）。90% 的计算错误出在这两处口径。</div>
+
+<h3 id="c9s4">9.4 时间价值的应用</h3>
+<p>① <b>名义利率 vs 实际利率</b>：年名义利率 12% 按月复利，实际年利率 = (1 + 0.12/12)¹² − 1 ≈ 12.68%——复利频率越高，实际越贵。② <b>增长年金</b>：现金流每年按 g 增长（如分红增长的股票，第11章戈登模型的底座）。③ <b>不规则现金流</b>：逐年折现再求和——这就是 NPV 的雏形（第12章）。</p>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 财务三决策（投资/筹资/营运）服务于一个目标：企业价值 = 未来现金流现值最大化。<br>② 复利终值 FV = PV(1+r)ⁿ；贴现是它的逆运算；折现率 = 资金的机会成本。<br>③ 年金四大件：普通年金终值/现值、预付年金（×(1+r)）、永续年金（A÷r）。<br>④ 计算三查：期数利率同口径、期初期末分清楚、复利频率算实际。<br>⑤ 所有估值与投资决策 = 把不同形状的现金流折现。</p></div>
+
+<h2 class="chapter" id="ch10">第十章 风险与收益<small>收益率度量 · 方差与标准差 · 组合与 CAPM · 有效市场</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>两条路都能「平均赚 10%」：一条是稳稳的 10%，一条是忽赚忽亏、平均 10%。<b>你想选哪条？大多数人选稳的。</b>这就是风险与收益的基本关系：风险是「结果的波动」，而投资者要求为承担波动获得补偿——<b>风险越高，要求收益率越高</b>。整个估值的折现率，就来自这一节。</div>
+
+<h3 id="c10s1">10.1 收益率的度量</h3>
+<div class="f">持有期收益率 = <span class="frac"><span>期末价格 − 期初价格 + 期间收益（如股息）</span><span>期初价格</span></span></div>
+<p>多期比较用<b>几何平均</b>（复利口径，真实年化）而非算术平均（各年简单平均，总是偏高）。（1+50%）×(1−50%) = 0.75——两年各 ±50%，算术平均 0%，几何平均却约 −13.1%：波动本身在吞噬收益。</p>
+
+<h3 id="c10s2">10.2 风险：方差与标准差</h3>
+<div class="def"><span class="lb">定义 · 方差与标准差</span>风险用结果的<b>离散程度</b>度量：方差 = 各结果偏离期望的平方的加权平均；标准差 σ = √方差（与收益率同单位，用得更多）。σ 越大，结果越不可预测，风险越高。比较两个投资时，用「单位风险的报酬」更公平：<b>变异系数 CV = σ ÷ 期望收益</b>，越小越好。</div>
+<div class="ex"><span class="lb">例题 10-1</span>A、B 两资产：A 期望收益 10%、标准差 5%；B 期望 20%、标准差 16%。选哪个？<details class="sol"><summary>🔓 解</summary>
+<p>CV(A) = 5/10 = <b>0.5</b>；CV(B) = 16/20 = <b>0.8</b>。<br>A 的「每单位风险换到的收益」更高。若只能在两者中选，风险厌恶者选 A；若 B 的期望收益提到 25%（CV = 0.64），风险补偿才说得过去。结论：<b>高收益必须连带问一句「风险贵不贵」。</b></p></details></div>
+
+<h3 id="c10s3">10.3 组合理论与 CAPM</h3>
+<div class="thm"><span class="lb">原理 · 分散化与协方差</span>组合的风险不是各资产风险的加权平均：只要两个资产的收益<b>不完全同步（相关系数 ρ &lt; 1）</b>，组合的标准差就小于加权平均——一家的坏消息常被另一家的好消息抵消。「不要把鸡蛋放在一个篮子里」在数学上严格成立。但分散化<b>只能消除非系统性风险</b>（公司特有风险）；整个市场的风险（系统性风险，β 代表）无法靠多买几只股票消除。</div>
+<div class="def"><span class="lb">定义 · CAPM 资本资产定价模型</span><div class="f">要求收益率 R = R<sub>f</sub> + β × (R<sub>m</sub> − R<sub>f</sub>)</div>R<sub>f</sub> 无风险利率（国债），(R<sub>m</sub> − R<sub>f</sub>) 市场风险溢价，<b>β</b> 度量个股跟随大盘波动的程度（β=1 与市场同步；β&gt;1 放大波动；β&lt;1 抗跌也抗涨）。<b>CAPM 是折现率的默认来源</b>：第11章股票估值、第12章项目折现率、第13章股权资本成本，全用它。</div>
+<div class="ex"><span class="lb">例题 10-2</span>无风险利率 3%，市场风险溢价 6%。求 β = 1.5 的股票的要求收益率；若该股预期明年分红 2 元、分红年增 4%，按戈登模型算它的理论价值。<details class="sol"><summary>🔓 解</summary>
+<p>R = 3% + 1.5 × 6% = <b>12%</b>（这是投资者要求的折现率）。<br>P = D₁ ÷ (R − g) = 2 ÷ (0.12 − 0.04) = 2 ÷ 0.08 = <b>25 元</b>。<br>链条完整：风险（β）→ 要求收益率（CAPM）→ 折现率 → 股票价值。第10章与第11章就是这样咬合的。</p></details></div>
+
+<h3 id="c10s4">10.4 有效市场</h3>
+<div class="def"><span class="lb">定义 · 有效市场假说（EMH）</span>股价已充分反映可得信息：弱式（反映历史价格 → 技术分析无用）、半强式（反映全部公开信息 → 看年报选股难有超额）、强式（反映一切信息）。推论：市场难以持续战胜，<b>对普通人「买指数、长期持有、控制成本」反而是理性策略</b>；估值分析的价值在于识别明显错价，而非预测明天涨跌。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 风险 = 结果的波动（标准差），比较用变异系数 CV = σ ÷ 期望。<br>② 分散化消除非系统性风险，消除不了系统性风险（β）。<br>③ <b>CAPM：R = R<sub>f</sub> + β × 市场风险溢价</b>——折现率的来源，全书财务篇的枢纽。<br>④ 几何平均才算真实年化；波动本身吞噬收益。<br>⑤ 有效市场下，普通人的理性是低成本、分散、长期。</p></div>
+
+<h2 class="chapter" id="ch11">第十一章 债券与股票估值<small>估值总原理 · 债券估值 · 股票估值 · 方法适用与陷阱</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>任何「生钱的东西」值多少钱？财务学的答案只有一句：<b>它未来能吐回给你多少钱，折算成今天</b>。债券吐的是利息和本金，股票吐的是分红（和转卖时的价钱）。方法一模一样，只是现金流形状不同。</div>
+
+<h3 id="c11s1">11.1 估值总原理：未来现金流的现值</h3>
+<div class="f">价值 = Σ 未来各期现金流 ÷ (1 + r)ᵗ　　<span style="color:#6a7480">（第9章的贴现公式，用在一切资产上）</span></div>
+<p>三步估值法：① 画出未来现金流（金额、时间）→ ② 确定折现率 r（风险越高 r 越高，来源：CAPM 或债券收益率）→ ③ 逐年折现求和。与市场价格的差，就是你的判断：价格低于价值 → 值得买。</p>
+
+<h3 id="c11s2">11.2 债券估值</h3>
+<div class="f">债券价值 P = Σ 每期票息 ÷ (1+r)ᵗ + 面值 ÷ (1+r)ⁿ<br>= 年金现值（票息）+ 复利现值（面值）　<span style="color:#6a7480">（第9章两大零件直接拼装）</span></div>
+<div class="thm"><span class="lb">原理 · 债券三定律</span>① 票面利率 = 折现率 → 平价；票面 &lt; 市场 → 折价；票面 &gt; 市场 → 溢价（与第6章会计结论互为镜像）。<br>② 市场利率变化时，<b>期限越长的债券价格波动越大</b>（现金流等得越久，折得越狠）。<br>③ 越接近到期日，债券价格越向面值收敛（到期日必然等于面值）。</div>
+<div class="ex"><span class="lb">例题 11-1</span>面值 1000 元、票面利率 8%（每年付息 80 元）、3 年后到期，市场利率 10%。求债券价值。<details class="sol"><summary>🔓 解</summary>
+<p>票息 80 元 × 3 年 = 年金；面值 1000 元 3 年后一次性收。<br>年金现值系数（10%，3 年）= 2.4869；复利现值系数 = 0.7513。<br>P = 80 × 2.4869 + 1000 × 0.7513 = 198.95 + 751.3 ≈ <b>950 元</b>（折价——票面 8% &lt; 市场 10%，与定律①一致）。<br>反过来若市场利率跌到 6%，P ≈ 80 × 2.6730 + 1000 × 0.8396 ≈ 1053 元（溢价）。买折价债的额外收益来自「低买 + 票息」两截。</p></details></div>
+
+<h3 id="c11s3">11.3 股票估值</h3>
+<div class="def"><span class="lb">定义 · 股利贴现模型（DDM）与戈登模型</span>股票价值 = 未来全部分红的现值。若分红以固定速度 g 永续增长（且 R &gt; g），无穷级数收敛为：<div class="f">P₀ = D₁ ÷ (R − g)　　<span style="color:#6a7480">（戈登稳定增长模型）</span></div>D₁ 是下一期分红。分文不派的高成长公司可用两阶段模型（高速期逐年折现 + 稳定期戈登收尾）。</div>
+<div class="ex"><span class="lb">例题 11-2</span>某股刚分红 1 元/股（D₀），今后每年增长 5%，要求收益率 10%。求理论价值；若市价 15 元，市场隐含什么预期？<details class="sol"><summary>🔓 解</summary>
+<p>D₁ = 1 × 1.05 = 1.05 元；P₀ = 1.05 ÷ (0.10 − 0.05) = <b>21 元</b>。<br>市价 15 元 &lt; 21 元：要么低估，要么市场隐含更悲观的 g（反解：15 = 1.05 ÷ (0.10 − g) → g ≈ 3%）。<b>戈登模型对 g 极其敏感</b>（分母 R − g 很小），差 1 个百分点，价值差 25% 以上——用模型，更要审视假设。</p></details></div>
+<div class="def"><span class="lb">定义 · 市盈率与市净率（相对估值）</span><b>P/E = 价格 ÷ 每股收益</b>：市场愿为 1 元盈利付几元；<b>P/B = 价格 ÷ 每股净资产</b>。相对估值不折现，靠「可比公司的倍数」定价，快但粗糙——倍数里同样藏着增长与风险的假设（高增长配高 P/E）。绝对估值（折现）与相对估值（倍数）互相印证使用。</div>
+
+<h3 id="c11s4">11.4 估值方法的适用与陷阱</h3>
+<div class="tip"><span class="lb">提醒 · 三大陷阱</span>① <b>对 g 和 r 的过度敏感</b>：R − g 分母极小，假设稍微一变价值大变——估值结果请永远给「区间」而非一个点。② <b>负数与失效场景</b>：亏损公司、分红无规律时 DDM 失效，改用 P/B 或现金流折现（DCF）。③ <b>把「模型价格」当「真实价格」</b>：模型输出的是「在假设成立时的价值」，假设（增长率、折现率）才是灵魂。估值的产出不是数字，是<b>对生意的判断</b>。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 估值总公式：价值 = 未来现金流的现值；三步：现金流 → 折现率 → 求和。<br>② 债券 = 票息年金 + 面值复利现值；利率与价格反向，期限越长波动越大，价格到期收敛于面值。<br>③ 股票：戈登模型 P = D₁/(R − g)，对假设极敏感；P/E、P/B 是相对估值快照。<br>④ 折现率从 CAPM 来（第10章），现金流形状从第9章来——财务篇在估值处完成合流。</p></div>
+
+<h2 class="chapter" id="ch12">第十二章 资本预算<small>流程与现金流识别 · NPV 与 IRR · 回收期与盈利指数 · 情景分析</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>公司要不要开新店、上新生产线？逻辑跟个人买房一样：<b>今天掏出去的钱，未来能不能赚回更多</b>。资本预算就是把「未来赚回的」折成现值，跟「今天掏的」比大小。前面学的复利折现（第9章）、折现率（第10章），在这里正式上岗。</div>
+
+<h3 id="c12s1">12.1 投资决策的流程与现金流识别</h3>
+<div class="def"><span class="lb">定义 · 资本预算流程</span>提出方案 → 估计现金流 → 计算评价指标 → 决策 → 事后审计。关键是第二步的现金流识别，三条铁律：<br>① <b>只算增量现金流</b>（有项目才有的现金流，没项目也发生的不算）；<br>② <b>沉没成本不算</b>（已经花掉、覆水难收的钱与决策无关）；<br>③ <b>机会成本要算</b>（用自有厂房做项目，就放弃了出租收入）；垫付的营运资本、税后口径，都要计入。</div>
+<div class="ex"><span class="lb">例题 12-1</span>公司花 50 万做的市场调研已完成，拟用自有闲置仓库（若出租年收 10 万）上马新项目：设备 200 万，每年新增收入 180 万、付现成本 100 万，项目期 3 年，折现率 10%，期末无残值。项目期初现金流是多少？每年营业现金流是多少？<details class="sol"><summary>🔓 解</summary>
+<p>期初：设备 −200 万；<b>调研 50 万是沉没成本，不算</b>；仓库租金是机会成本（若不出租，隐含每年 −10 万计入经营现金流）。<br>每年营业现金流 = (180 − 100 − 10 机会成本) = 税前 70 万（简化，先不计税与折旧的非付现调整）。<br>本例要点：决策只向前看——<b>沉没成本不回头，机会成本要入账</b>。</p></details></div>
+
+<h3 id="c12s2">12.2 NPV 与 IRR</h3>
+<div class="def"><span class="lb">定义 · 净现值（NPV）</span>NPV = Σ 未来各期现金流 ÷ (1+r)ᵗ − 初始投资。<b>NPV &gt; 0 → 采纳</b>（项目赚的钱超过资金的机会成本，股东财富增加）；互斥项目选 NPV 最大者。NPV 是绝对数，直接度量「能多赚多少钱」。</div>
+<div class="def"><span class="lb">定义 · 内含报酬率（IRR）</span>使 NPV = 0 的折现率，即项目自身的年化收益率。<b>IRR &gt; 资本成本 → 采纳</b>。直观好懂（「这项目本身年化多少」），但有缺陷：再投资假设不现实；互斥项目与 NPV 可能给出相反结论（此时<b>听 NPV 的</b>）。</div>
+<div class="ex"><span class="lb">例题 12-2</span>项目投资 100 万，未来三年每年末现金流 50 万，资本成本 10%。求 NPV，并判断是否可行。<details class="sol"><summary>🔓 解</summary>
+<p>NPV = −100 + 50 × 年金现值系数(10%,3) = −100 + 50 × 2.4869 = −100 + 124.35 = <b>+24.35 万</b>。<br>NPV &gt; 0 → <b>采纳</b>。顺带看 IRR：使 NPV=0 的折现率约 23%（50×系数 = 100 → 系数 2.0，对应 3 年期约 23%）远高于 10%，项目相当安全。<br>互斥项目冲突时：NPV 用「再投资按资本成本」的假设更现实，<b>以 NPV 为准</b>。</p></details></div>
+
+<h3 id="c12s3">12.3 回收期与盈利指数</h3>
+<div class="def"><span class="lb">定义 · 辅助指标</span><b>回收期</b> = 收回初始投资所需年数（例题 12-2 中 = 100 ÷ 50 = 2 年）。优点：直观、度量流动性风险；缺点：不折现（或即使折现也）、忽略回收期后的现金流。<b>盈利指数 PI</b> = 未来现金流现值 ÷ 初始投资（例题 12-2 中 = 1.24，&gt;1 可行）。资本受限时，按 PI 排序选项目组合。</div>
+<div class="tip"><span class="lb">提醒 · 各指标的角色分工</span><b>NPV 是唯一「永不犯错」的主裁判</b>；IRR 用来说服人、方便沟通；回收期看风险与流动性；PI 用于资金限额下的排序。实务建议：主用 NPV，其余当佐证——两个指标打架时，先查现金流估计，再信 NPV。</div>
+
+<h3 id="c12s4">12.4 情景分析与实物期权思想</h3>
+<p>点估计的现金流都是「拍脑袋」，严谨的做法给它们做压力测试：<b>情景分析</b>（最好/基准/最差三套现金流，各算一个 NPV）、<b>敏感性分析</b>（单变量上下浮动 10%，看 NPV 谁最敏感——找出项目的「命门」）、<b>盈亏平衡分析</b>（NPV = 0 时的销量/价格）。再往深一步是<b>实物期权</b>思想：项目往往「可扩张、可放弃、可等待」，这些管理灵活性本身有价值——最差/最好情景差越大、且可以等一等再决定的项目，其实际价值高于 NPV 显示。</p>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 现金流三铁律：只算增量、沉没成本不算、机会成本要算。<br>② <b>NPV = 未来现金流现值 − 初始投资；NPV &gt; 0 采纳</b>；互斥项目以 NPV 为准。<br>③ IRR 是 NPV=0 的折现率（项目自身收益率），直观但有再投资与互斥缺陷；回收期看流动性，PI 用于资金受限排序。<br>④ 点估计之外做情景、敏感性与盈亏平衡分析；管理灵活性（实物期权）有额外价值。</p></div>
+
+<h2 class="chapter" id="ch13">第十三章 资本结构与股利政策<small>WACC · 杠杆 · 资本结构理论 · 股利政策</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>公司的钱从两边来：借的（债）和股东的（股）。<b>债便宜但刚性</b>（到点必须还本付息），<b>股安全但贵</b>（股东承担了更多风险要更高回报）。两类钱各占多少——资本结构；赚了钱分不分给股东、分多少——股利政策。这两问没有标准答案，但有一整套权衡逻辑。</div>
+
+<h3 id="c13s1">13.1 资本成本 WACC</h3>
+<div class="f">WACC = <span class="frac"><span>债务</span><span>总资本</span></span> × R<sub>债务</sub> × (1 − 税率) + <span class="frac"><span>股权</span><span>总资本</span></span> × R<sub>股权</sub></div>
+<div class="def"><span class="lb">定义 · 加权平均资本成本</span>公司全部资金的「综合价格」：债与股的成本按市值权重加权。债务利息<b>抵税</b>，所以乘 (1 − 税率) 后是税后成本——这就是债比股「便宜」的原因。股权成本用 CAPM 估计（第10章）。<b>WACC 是投资决策的折现率默认值</b>（第12章的 r）。</div>
+<div class="ex"><span class="lb">例题 13-1</span>公司市值 1000 万：债 400 万（税前成本 6%）、股 600 万（CAPM 算得 12%），税率 25%。求 WACC。<details class="sol"><summary>🔓 解</summary>
+<p>税后债务成本 = 6% × (1 − 25%) = 4.5%。<br>WACC = 0.4 × 4.5% + 0.6 × 12% = 1.8% + 7.2% = <b>9%</b>。<br>含义：这家公司每借 100 元资金，年综合成本 9 元——第12章折现率低于 9% 的项目才值得做（风险与公司主业相当时）。</p></details></div>
+
+<h3 id="c13s2">13.2 杠杆：财务的双刃剑</h3>
+<div class="thm"><span class="lb">原理 · 财务杠杆的放大效应</span>借钱放大股东回报的波动：<b>经营好的年份，ROE 被放大</b>（赚的钱远超利息，全归股东）；<b>经营差的年份，固定利息会吞掉利润甚至压垮公司</b>。杠杆提高期望 ROE 的同时，一定提高 ROE 的波动率与破产风险——所以「权益乘数」在杜邦分析（第8章）里既可能是功臣也可能是隐患。杠杆程度用「利息保障倍数 = EBIT ÷ 利息费用」等指标监测。</div>
+<div class="ex"><span class="lb">例题 13-2</span>资产 100 万，EBIT 20 万，利率 5%。方案 A：全权益；方案 B：借 50 万。比较两方案的 ROE（忽略税）。<details class="sol"><summary>🔓 解</summary>
+<p><b>方案 A</b>：利息 0，净利润 20 万，ROE = 20/100 = <b>20%</b>。<br><b>方案 B</b>：利息 = 50 × 5% = 2.5 万，股东可得 17.5 万，权益只有 50 万 → ROE = 17.5/50 = <b>35%</b>。<br>若 EBIT 跌到 4 万：A 的 ROE = 4%；B 利息 2.5 万后只剩 1.5 万，ROE = 3%——<b>好年景杠杆锦上添花，坏年景雪上加霜</b>。EBIT = 5 万（= 利率的杠杆平衡点）时两方案 ROE 相同。</p></details></div>
+
+<h3 id="c13s3">13.3 资本结构理论</h3>
+<div class="def"><span class="lb">定义 · 三大理论</span>① <b>MM 理论</b>（无税世界）：资本结构与企业价值无关——一张饼怎么切都不变大。引入公司税后：利息抵税使「多借钱」增加企业价值，债越多越好（极端结论）。<br>② <b>权衡理论</b>：真实的最佳负债率 = 抵税收益 与 财务困境成本（破产风险、客户流失、高利贷式再融资）之间的平衡点。<br>③ <b>优序融资理论</b>：企业融资的真实偏好是<b>内部留存 → 借债 → 发股</b>（发股常被市场解读为「管理层觉得股价高估」，成本最高）。</div>
+<div class="tip"><span class="lb">提醒 · 没有通用的最佳比例</span>现金流稳定（公用事业）可高负债；盈利波动大（科技、周期股）宜低负债；有大量无形资产、清算价值低的行业更难借债。最佳资本结构是「行业特征 + 税率 + 管理层风险偏好」的函数，教科书给的是框架，不是数字。</div>
+
+<h3 id="c13s4">13.4 股利政策</h3>
+<div class="def"><span class="lb">定义 · 分红的三种立场</span>① <b>股利无关论</b>（MM）：分不分红不影响价值（钱反正是股东的）；② <b>手中鸟论</b>：确定的分红胜过画饼的资本利得，分红降低投资者不确定性；③ <b>信号论</b>：分红是管理层不敢乱发的信号——<b>分红增加被解读为信心，削减引发恐慌</b>。所以成熟公司倾向「稳定、可预期的分红」（股利黏性），而非随利润大起大落。</div>
+<div class="thm"><span class="lb">原理 · 分红 vs 回购的取舍</span>现金充裕且无好项目时，钱应还给股东：形式二选一——<b>现金分红</b>（普遍、但接收方涉及税负）或<b>股票回购</b>（注销股份、提升每股指标，且给留着的股东复利）。判断标准回归第一性：<b>留在公司内部再投资的回报率，是否高于股东自己拿去投资的回报率</b>。是 → 留存；否 → 还给股东。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① WACC = 债权重 × 税后债务成本 + 股权重 × 股权成本（CAPM）；是投资决策的默认折现率。<br>② 杠杆双刃剑：放大 ROE 也放大波动；利息保障倍数监测偿付压力。<br>③ 资本结构三论：MM（无关/抵税）→ 权衡（抵税 vs 困境成本）→ 优序（内源 → 债 → 股）。<br>④ 股利政策的核心是信号与黏性；分红 vs 回购的标尺是「留在体内的回报率」。</p></div>
+
+<h2 class="chapter" id="ch14">第十四章 营运资本与财务规划<small>营运资本总览 · 现金管理 · 应收与存货 · 财务预测与预算</small></h2>
+
+<div class="tip"><span class="lb">大白话开场</span>大项目是「大事」，平时柴米油盐是「日子」：工资每周发、房租每月交、客户三个月才回款——<b>利润表很漂亮的公司，可能死在「这个月的工资发不出」</b>。营运资本管理管的就是「日子」：让每一块钱在现金 → 存货 → 应收 → 现金的循环里转得更快、断档更短。</div>
+
+<h3 id="c14s1">14.1 营运资本管理总览</h3>
+<div class="def"><span class="lb">定义 · 营运资本与现金周期</span>净营运资本 = 流动资产 − 流动负债。<b>现金转换周期（CCC）</b> = 存货周转天数 + 应收账款周转天数 − 应付账款周转天数——<b>钱被「压」在生意里的天数</b>。CCC 越短，同样规模的生意占用的资金越少；CCC 为负（先收钱后付款，如大型零售）则供应商在替你融资。</div>
+<div class="fig"><svg viewBox="0 0 460 150"><rect x="20" y="50" width="90" height="44" rx="8" fill="#eef5ff" stroke="#2e86c1"/><text x="65" y="76" text-anchor="middle" class="lbl">付现金</text><rect x="140" y="50" width="90" height="44" rx="8" fill="#eef5ff" stroke="#2e86c1"/><text x="185" y="76" text-anchor="middle" class="lbl">买存货</text><rect x="260" y="50" width="90" height="44" rx="8" fill="#eef5ff" stroke="#2e86c1"/><text x="305" y="76" text-anchor="middle" class="lbl">卖出赊销</text><rect x="380" y="50" width="70" height="44" rx="8" fill="#fffbe9" stroke="#c99a2e"/><text x="415" y="76" text-anchor="middle" class="lbl">收现金</text><path d="M110 72 L140 72 M230 72 L260 72 M350 72 L380 72" stroke="#2e86c1" stroke-width="2" marker-end="url(#a2)"/><text x="230" y="30" text-anchor="middle" class="sub2">← 存货天数 + 应收天数 = 钱被压住的时间；能拖供应商多少天就减多少 →</text><text x="230" y="130" text-anchor="middle" class="sub2">CCC = 存货周转天数 + 应收周转天数 − 应付周转天数（越小越好）</text><defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2e86c1"/></marker></defs></svg><div class="cap"><b>现金转换周期</b>：钱从付出去到收回来被压了几天</div></div>
+
+<h3 id="c14s2">14.2 现金与有价证券管理</h3>
+<div class="def"><span class="lb">定义 · 持有现金的三个动机与管理办法</span>动机：<b>交易</b>（日常支付）、<b>预防</b>（突发）、<b>投机</b>（等低价机会）。管理目标：在「流动性安全」与「资金收益」之间平衡——留足保底，余钱放货币基金等高流动性资产。工具：现金预算（按周/月预测收支，提前发现缺口）、银行授信备用额度。</div>
+
+<h3 id="c14s3">14.3 应收账款与存货管理</h3>
+<div class="def"><span class="lb">定义 · 信用政策的权衡</span>放宽信用（更长账期、更低门槛）→ 销量上升，但占用资金、坏账风险上升。<b>放宽信用的边际判断：新增利润 vs 新增成本（资金占用 + 坏账 + 收账费用），前者大才放宽</b>。管理手段：信用评估与限额、现金折扣（如 2/10, n/30——10 天内付款打 98 折）、账龄监控（第5章坏账的账龄表 reused）。</div>
+<div class="ex"><span class="lb">例题 14-1</span>客户 30 天账期，现考虑提供「10 天内付款 2% 折扣」。客户资金成本年化 18%。折扣对客户有吸引力吗？对供应商呢？<details class="sol"><summary>🔓 解</summary>
+<p>客户提前 20 天付款，放弃 2% 换来 20 天资金占用。<br>客户的年化成本 = 2% ÷ (20 ÷ 365) ≈ <b>36.5%</b> 远高于其资金成本 18% → 客户应该吃折扣（提前付款）。<br>对供应商：加速回款、缩短 CCC，代价是让渡 2%——只要折让成本低于释放资金的收益，政策划算。<b>「2/10, n/30」这类条款，本质是买卖双方资金成本的博弈。</b></p></details></div>
+<div class="def"><span class="lb">定义 · 存货管理的权衡</span>存货多：缺货少、采购批量优惠，但占用资金、仓储与跌价风险大；存货少反之。经典工具是经济订货批量（EOQ）：在「订货成本」与「持有成本」此消彼长中求总成本最低的批量；JIT（准时制）则追求把存货压到近零（依赖供应链可靠性，参考第5章存货计价与第8章周转指标）。</div>
+
+<h3 id="c14s4">14.4 财务预测与预算</h3>
+<div class="def"><span class="lb">定义 · 销售百分比法与全面预算</span>预测融资需求：<b>随销售变动的资产、负债按增长率同比例外推</b>，利润按销售利润率估计，滚动出留存收益增量 → 资产缺口即<b>外部融资需求（AFN）</b>。落地为全面预算：销售预算 → 生产/成本/费用预算 → 现金预算 → 预计三张表。预算的价值不在「准」，而在<b>把全公司对齐到同一套数字上</b>，并给事后分析提供基准。</div>
+<div class="tip"><span class="lb">提醒 · 回到第4章的警告</span>本章全部动作服务于一个目标：别让「利润」变成「拿不到手的账面数字」。CCC 压短、现金预算做实、信用政策算清——「黑字破产」的故事就不会发生在你管理的公司里。</div>
+
+<div class="sum"><span class="lb">本章要点</span>
+<p>① 净营运资本 = 流动资产 − 流动负债；<b>CCC = 存货天数 + 应收天数 − 应付天数</b>，越短越省资金。<br>② 现金管理：留足交易与预防动机的底仓，余钱生息；现金预算提前发现缺口。<br>③ 信用政策按「新增利润 vs 新增成本」放宽或收紧；现金折扣是资金成本的博弈（2/10, n/30 ≈ 36.5% 年化）。<br>④ 存货在缺货风险与持有成本间求平衡（EOQ/JIT）。<br>⑤ 销售百分比法预测融资需求，全面预算让全公司对齐同一套数字。</p></div>
+
+<h2 class="chapter" id="appA">附录A 大白话手册<small>用一句话把每个概念说回人话</small></h2>
+<h3 id="appA1">A.1 一句话本质速查表</h3>
+<table>
+<tr><th style="width:34%">概念</th><th>一句话大白话</th></tr>
+<tr><td>权责发生制</td><td>赚到了就算、花掉了就认，不管钱哪天过手</td></tr>
+<tr><td>会计等式</td><td>钱到哪去（左边）= 钱从哪来（右边）</td></tr>
+<tr><td>借贷记账</td><td>每件事从两个角度各记一笔，永远对得上</td></tr>
+<tr><td>资产负债表</td><td>某天家底的快照</td></tr>
+<tr><td>利润表</td><td>一段时间干活的录像，层层剥洋葱</td></tr>
+<tr><td>现金流量表</td><td>真金白银的日记，最难化妆</td></tr>
+<tr><td>折旧</td><td>把已经花掉的钱分期计入损益</td></tr>
+<tr><td>收入确认五步法</td><td>活干到哪一步，收入认到哪一步</td></tr>
+<tr><td>杜邦分析</td><td>赚钱只有三条路：卖得赚、转得快、敢借钱</td></tr>
+<tr><td>货币时间价值</td><td>今天的钱比明天的钱值钱，不同时间的钱要搬家了才能加</td></tr>
+<tr><td>风险</td><td>结果的波动幅度，波动要收「补偿」</td></tr>
+<tr><td>CAPM</td><td>要求收益率 = 无风险打底 + 波动大的多要</td></tr>
+<tr><td>估值</td><td>值多少钱 = 未来吐回的钱折成今天</td></tr>
+<tr><td>NPV</td><td>把未来赚的折成今天，比掏出去的多不多</td></tr>
+<tr><td>WACC</td><td>公司全部资金的综合「价格」</td></tr>
+<tr><td>杠杆</td><td>借钱放大好坏两种结果的双刃剑</td></tr>
+<tr><td>现金转换周期</td><td>钱被生意压住的天数</td></tr>
+</table>
+<h3 id="appA2">A.2 生活中的财务与会计</h3>
+<p><b>房贷月供</b>是年金现值（第9章例题 9-2）；<b>花呗/信用卡分期</b>要先算实际年化利率（名义利率 × 12 只是近似）；<b>买国债</b>就是给债券估值（第11章）；<b>「这家店值不值得盘下来」</b>是一次微型资本预算（第12章）；<b>「先给彩礼还是先办酒」式的两难</b>本质是权衡与机会成本（第12.1节）；<b>信用卡只还最低还款额</b>的账单，是「复利吞噬」的活教材（第9.2节）。</p>
+
+<h2 class="chapter" id="appB">附录B 防坑指南与口诀<small>常见错误 TOP 与记忆口诀</small></h2>
+<h3 id="appB1">B.1 常见错误 TOP 12</h3>
+<table>
+<tr><th>#</th><th>错误</th><th>纠正</th></tr>
+<tr><td>1</td><td>把收钱当收入（预收款直接认收入）</td><td>权责发生制：履约了才认（第1、7章）</td></tr>
+<tr><td>2</td><td>「借」理解为借钱、「贷」理解为贷款</td><td>只是左右方向符号（第3章）</td></tr>
+<tr><td>3</td><td>资产类记贷方增加</td><td>资产费用借增贷减；负债权益收入贷增借减（第3章）</td></tr>
+<tr><td>4</td><td>试算平了就以为账没错</td><td>漏记重记记反科目错，试算查不出（第3章）</td></tr>
+<tr><td>5</td><td>利润高 = 有钱、安全</td><td>利润是观点现金是事实，黑字破产（第4章）</td></tr>
+<tr><td>6</td><td>折旧是给资产跌价记账</td><td>是成本分摊，与市价无关（第5章）</td></tr>
+<tr><td>7</td><td>跨期比较忘了存货计价/折旧口径</td><td>方法改变利润时间分布，先核对口径（第5章）</td></tr>
+<tr><td>8</td><td>拿绝对数字跨行业比</td><td>比率必须与同行业比（第8章）</td></tr>
+<tr><td>9</td><td>月利率年利率、期初期末混用</td><td>公式前先查口径（第9章）</td></tr>
+<tr><td>10</td><td>用算术平均算多年收益率</td><td>用几何平均（第10章）</td></tr>
+<tr><td>11</td><td>把沉没成本算进项目决策</td><td>只向前看：增量现金流 + 机会成本（第12章）</td></tr>
+<tr><td>12</td><td>估值给出「一个精准数字」</td><td>对 R−g 极敏感，永远给区间（第11章）</td></tr>
+</table>
+<h3 id="appB2">B.2 记忆口诀总表</h3>
+<table>
+<tr><th>主题</th><th>口诀</th></tr>
+<tr><td>借贷方向</td><td>「资产费用借方起，负债权益收入去」</td></tr>
+<tr><td>会计等式</td><td>「左边花钱右边筹，两边永远手拉手」</td></tr>
+<tr><td>三张表</td><td>「照片、录像、现金账；净利润、现金流，两头都要进家当」</td></tr>
+<tr><td>债券定价</td><td>「票面比市场，低则折价高则涨」</td></tr>
+<tr><td>杜邦</td><td>「赚不赚、快不快、敢不敢」</td></tr>
+<tr><td>折现</td><td>「未来钱 ÷（1+r）ⁿ = 今天的钱」</td></tr>
+<tr><td>永续年金</td><td>「年年 A 除以 r，简单到不会错」</td></tr>
+<tr><td>项目决策</td><td>「沉没不管，机会要算，NPV 说话」</td></tr>
+<tr><td>资本结构</td><td>「抵税是甜头，困境是代价，中间找平衡」</td></tr>
+<tr><td>营运资本</td><td>「存货慢、应收拖，欠供应商越多越快活」</td></tr>
+</table>
+
+<h2 class="chapter" id="appC">附录C 全书公式与报表速查<small>考前/决策前最后过一遍</small></h2>
+<h3>C.1 会计篇核心公式</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>出处</th></tr>
+<tr><td>会计等式</td><td>资产 = 负债 + 所有者权益（+ 利润）</td><td>第2章</td></tr>
+<tr><td>净利润形成</td><td>毛利 → 营业利润 → 利润总额 → 净利润</td><td>第4、7章</td></tr>
+<tr><td>直线法折旧</td><td>（原值 − 预计净残值）÷ 年限</td><td>第5章</td></tr>
+<tr><td>坏账补提</td><td>应有余额 − 已有余额</td><td>第5章</td></tr>
+<tr><td>间接法 CFO</td><td>净利润 − 应收增加 − 存货增加 + 折旧摊销 ± …</td><td>第4章</td></tr>
+<tr><td>主要比率</td><td>流动比率、速动比率、资产负债率、三大周转、毛利率、净利率、ROA、ROE</td><td>第8章</td></tr>
+<tr><td>杜邦</td><td>ROE = 净利率 × 总资产周转率 × 权益乘数</td><td>第8章</td></tr>
+</table>
+<h3>C.2 财务篇核心公式</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>出处</th></tr>
+<tr><td>复利终值 / 现值</td><td>FV = PV(1+r)ⁿ；PV = FV ÷ (1+r)ⁿ</td><td>第9章</td></tr>
+<tr><td>普通年金现值</td><td> PV = A × [1 − (1+r)⁻ⁿ] ÷ r</td><td>第9章</td></tr>
+<tr><td>永续年金</td><td>PV = A ÷ r</td><td>第9章</td></tr>
+<tr><td>CAPM</td><td>R = R<sub>f</sub> + β(R<sub>m</sub> − R<sub>f</sub>)</td><td>第10章</td></tr>
+<tr><td>戈登模型</td><td>P₀ = D₁ ÷ (R − g)</td><td>第11章</td></tr>
+<tr><td>债券价值</td><td>票息年金现值 + 面值复利现值</td><td>第11章</td></tr>
+<tr><td>NPV / IRR / PI</td><td>NPV = Σ CFᵗ ÷ (1+r)ᵗ − I₀；IRR 使 NPV=0；PI = 现值 ÷ I₀</td><td>第12章</td></tr>
+<tr><td>WACC</td><td>权重<sub>债</sub> × R<sub>债</sub>(1−t) + 权重<sub>股</sub> × R<sub>股</sub></td><td>第13章</td></tr>
+<tr><td>现金转换周期</td><td>CCC = 存货天数 + 应收天数 − 应付天数</td><td>第14章</td></tr>
+</table>
+
+<h2 class="chapter" id="appD">附录D 术语中英对照表</h2>
+<table>
+<tr><th>中文</th><th>英文</th><th>中文</th><th>英文</th></tr>
+<tr><td>会计循环</td><td>Accounting Cycle</td><td>权责发生制</td><td>Accrual Basis</td></tr>
+<tr><td>资产 / 负债</td><td>Assets / Liabilities</td><td>所有者权益</td><td>Owners' Equity</td></tr>
+<tr><td>借 / 贷</td><td>Debit (Dr) / Credit (Cr)</td><td>试算平衡</td><td>Trial Balance</td></tr>
+<tr><td>资产负债表</td><td>Balance Sheet</td><td>利润表</td><td>Income Statement</td></tr>
+<tr><td>现金流量表</td><td>Cash Flow Statement</td><td>留存收益</td><td>Retained Earnings</td></tr>
+<tr><td>应收账款</td><td>Accounts Receivable</td><td>坏账准备</td><td>Allowance for Doubtful Accounts</td></tr>
+<tr><td>存货</td><td>Inventory</td><td>先进先出法</td><td>FIFO</td></tr>
+<tr><td>折旧 / 摊销</td><td>Depreciation / Amortization</td><td>减值</td><td>Impairment</td></tr>
+<tr><td>应付账款</td><td>Accounts Payable</td><td>合同负债</td><td>Contract Liability</td></tr>
+<tr><td>终值 / 现值</td><td>Future / Present Value</td><td>年金</td><td>Annuity</td></tr>
+<tr><td>标准差 / 贝塔</td><td>Standard Deviation / Beta</td><td>资本资产定价模型</td><td>CAPM</td></tr>
+<tr><td>净现值 / 内含报酬率</td><td>NPV / IRR</td><td>加权平均资本成本</td><td>WACC</td></tr>
+<tr><td>股利贴现模型</td><td>Dividend Discount Model</td><td>市盈率 / 市净率</td><td>P/E / P/B</td></tr>
+<tr><td>财务杠杆</td><td>Financial Leverage</td><td>股票回购</td><td>Share Repurchase</td></tr>
+<tr><td>净营运资本</td><td>Net Working Capital</td><td>现金转换周期</td><td>Cash Conversion Cycle</td></tr>
+</table>
+
+<h2 class="chapter" id="appE">附录E 学习资源指南</h2>
+<h3>E.1 视频课程</h3>
+<table>
+<tr><th style="width:26%">资源</th><th style="width:20%">类型</th><th>特点与建议用法</th></tr>
+<tr><td>① Khan Academy「Finance & Capital Markets」<br>khanacademy.org ✓</td><td>官方课程 · 英文</td><td>时间价值、估值、报表的<b>最佳免费入门视频</b>，每段几分钟配练习，与本书第9–12章逐节对照。</td></tr>
+<tr><td>② 中国大学 MOOC「会计学原理」「财务管理」<br>icourse163.org ✓</td><td>官方课程 · 中文</td><td>国内高校完整公开课，中文授课有作业考试；想跟中文课堂节奏的首选。</td></tr>
+<tr><td>③ MIT OpenCourseWare 15.401 Finance Theory<br>ocw.mit.edu ✓</td><td>官方课程 · 英文</td><td>MBA 级财务理论讲义+习题，检验本书第9–13章是否真正学懂的自测器。</td></tr>
+<tr><td>④ 网易公开课「耶鲁：金融市场」<br>open.163.com ✓</td><td>官方课程 · 中文字幕</td><td>Shiller 的经典课偏制度与实战，适合学完本书后拓宽视野。</td></tr>
+</table>
+<h3>E.2 数据与工具</h3>
+<table>
+<tr><th style="width:26%">资源</th><th style="width:20%">类别</th><th>怎么用</th></tr>
+<tr><td>① 巨潮资讯网 / 上交所、深交所官网 ✓</td><td>年报原文 · 中文</td><td>A 股年报一手来源：下载 3–5 份年报，把本书第4、8章的读表动作完整做一遍。</td></tr>
+<tr><td>② SEC EDGAR（sec.gov）✓</td><td>年报原文 · 英文</td><td>美股 10-K/10-Q 原文，练习英文三张表与附注阅读。</td></tr>
+<tr><td>③ Investopedia ✓</td><td>术语词典 · 英文</td><td>查术语最快，配附录 D 对照使用。</td></tr>
+<tr><td>④ Yahoo Finance / 理杏仁、同花顺</td><td>行情与比率 · 中英</td><td>查现成财务比率与同行业对比，验证自己第8章的计算。</td></tr>
+<tr><td>⑤ Excel / WPS + PV/FV/IRR 函数</td><td>计算工具</td><td>把第9–12章每道例题用函数重算一遍：=PV() =FV() =RATE() =NPV() =IRR()——学财务不开计算器等于没学。</td></tr>
+</table>
+<h3>E.3 推荐书籍书单（由浅入深）</h3>
+<table>
+<tr><th style="width:24%">阶段</th><th style="width:30%">书目</th><th>说明</th></tr>
+<tr><td><b>阶段一 · 入门直觉</b></td><td>《一本书读懂财报》肖星；《财务报表一本通》</td><td>中文世界最友好的财报入门，与本书第4–8章同路。</td></tr>
+<tr><td rowspan="2"><b>阶段二 · 正经教材</b></td><td>《会计学：企业决策的基础》（财务会计分册）</td><td>经典会计原理教材，逐科目展开本书第5–7章。</td></tr>
+<tr><td>《公司理财》罗斯（Ross）<br>《财务管理基础》布里格姆</td><td>公司财务的两大标准教材；罗斯覆盖第9–13章全部主题，习题极好。</td></tr>
+<tr><td><b>阶段三 · 视野拓展</b></td><td>《手把手教你读财报》唐朝；《聪明的投资者》格雷厄姆</td><td>前者把报表分析落到实处，后者是价值估值的源头，配第11章。</td></tr>
+<tr><td><b>阶段四 · 思想深度</b></td><td>《证券分析》格雷厄姆 & 多德；《财务报表分析与证券估值》佩因曼</td><td>把会计与估值彻底打通的殿堂级著作：报表不是目的，估值才是。</td></tr>
+</table>
+<div class="tip"><span class="lb">读法</span>每阶段先读完一本再进下一本；教材类必须配习题。若只选三本：<b>《一本书读懂财报》→《公司理财》（罗斯）→《手把手教你读财报》</b>，对应「基础 → 工具 → 实战」。</div>
+
+<div class="sum" style="margin-top:48px"><span class="lb">全书完</span>
+从「商业的语言」出发，我们走完了：<b>规则与骨架（第1–2章）→ 记账手艺（第3章）→ 三张报表（第4章）→ 报表内部（第5–7章）→ 分析与决策之桥（第8章）→ 时间价值与风险（第9–10章）→ 估值（第11章）→ 投资与筹资与营运（第12–14章）</b>。<br>
+<b>复习路线建议</b>：① 第一遍按章序学，例题遮住解答自己做、自己算；② 第二遍只看各章「要点」框 + 重做错题；③ 考前用附录 B 防坑自查、把附录 C 公式表过两遍；④ 找一份真实上市公司年报，把第4、8章的动作完整做一遍——报表读三份，胜过教材读三遍。祝学习顺利！</div>
+
+<p class="foot">《财务学与会计学 完整教程》· 14 章 + 知识地图 + 附录A/B/C/D/E · 生成于 2026-12-05 · 建议打印或浏览器全屏阅读（F11）</p>
+<h2 class="chapter" id="p2head" style="background:linear-gradient(135deg,#6c3483,#a569bd);margin-top:90px">第二部分 大白话保姆级专题<small>10 个专题：用生活比喻与手把手计算，把最难的概念再讲一遍（配🖼🙋图标）</small></h2>
+
+<h2 class="chapter" id="howBM" style="margin-top:34px">怎么用这份保姆级教程<small>和主教程的配合方式</small></h2>
+<p>学习规则很简单：<b>在主教程里每学完一章，如果有一个概念「好像懂了又没懂」，就回本册找对应的专题</b>。每个专题只做三件事：</p>
+<div class="flow">
+<span class="fnode hi">🖼 一个比喻<br><small>先把画面感建立起来</small></span><span class="farr">→</span>
+<span class="fnode">🔢 一步一步算<br><small>数字小到口算都行</small></span><span class="farr">→</span>
+<span class="fnode last">🙋 疑问快答<br><small>把最容易卡壳的地方提前拆掉</small></span>
+</div>
+<div class="tip"><span class="lb">写给「觉得自己学不会」的你</span>财务和会计之所以显得难，不是因为你笨，而是因为它是「外语」——每个词都像话，意思却和日常用法不一样（「借」「贷」「应收」全是「假朋友」）。本册的任务就是当你随时可查的翻译。看不懂就慢一点，数字全部自己重算一遍，<b>算过一遍的才是你的</b>。</div>
+
+<h2 class="chapter" id="s1">专题1 会计到底是什么：奶茶店的故事<small>对应主教程第1章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻</span>想象你开了家奶茶店。每天发生的事多到记不住：进了多少茶叶、卖了多少杯、哪位朋友还欠着奶茶钱、这个月水电费交了没……你的脑子装不下，于是请了一个「管家」。这个管家有三条规矩：① 只记<b>用钱能数出来的</b>事（你夸奶茶好喝，这不记账）；② 每件事<b>当场记</b>，别拖；③ 记完要<b>能对得上</b>。这三条规矩合起来，就是会计。管家每个月写给你的一页纸总结，就是财务报表。</div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：会计和财务到底差在哪？</b><br>A：会计是「<b>回头看</b>」——把已经发生的事记清楚、算明白；财务是「<b>往前看</b>」——拿着记好的账，决定明天这钱怎么花、要不要借、项目投不投。会计管「记录历史」，财务管「决策未来」。主教程前 8 章是回头看，后 6 章是往前看。<br><b>Q：一定要会数学吗？</b><br>A：会计用到的数学最高级形式是<b>乘除法和一点指数</b>（复利）。真正难的不是算，而是「判断这笔账该不该记、记在哪」——那是规则和逻辑，靠理解，不靠天赋。</div>
+<div class="ex"><span class="lb">例题 · 带傻子入门版</span>今天发生三件事：① 卖出奶茶收入 100 元（现金）；② 早上进原料花了 30 元（现金）；③ 好友赊了一杯 15 元的奶茶说下周给。奶茶店今天「赚」了多少？<details class="sol"><summary>🔓 解</summary>
+<p>收入 = 100 + 15 = <b>115 元</b>（赊的那杯也算——你已经把奶茶给出去了，赚钱的权利已发生，这就是<b>权责发生制</b>）。<br>费用 = 30 元。今天的利润 = 115 − 30 = <b>85 元</b>。<br>但摸摸口袋：现金 = 100 − 30 = <b>70 元</b>（那 15 元还在朋友兜里）。<br>看到了吗？<b>利润 85 元 ≠ 现金 70 元</b>——这一句话就是整个会计学的钥匙，后面专题4还会回来敲它。</p></details></div>
+
+<h2 class="chapter" id="s2">专题2 借和贷：左手换右手<small>对应主教程第2–3章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻：天平</span>把公司想成一台天平。<b>左盘永远放「家当」</b>（现金、存货、设备——钱变成了什么），<b>右盘永远放「这些家当的来源」</b>（借来的 + 股东给的）。左盘 = 右盘，天平永远平。会计上的「借」「贷」根本不是「借钱、贷款」的意思，它只是天平的<b>左</b>和<b>右</b>——就像「+」和「−」，是符号，别脑补。</div>
+<div class="thm"><span class="lb">🏛 一条规则走天下</span>每件事都在左右两盘<b>同时</b>记一笔，且金额相等。至于「增加记左还是记右」，只看它是哪一类：<table>
+<tr><th>类型</th><th>增加记</th><th>减少记</th><th>记忆法</th></tr>
+<tr><td>家当类（资产）＋花掉类（费用）</td><td>左（借）</td><td>右（贷）</td><td>在等式左边，就往左加</td></tr>
+<tr><td>欠的（负债）＋股东的（权益）＋赚的（收入）</td><td>右（贷）</td><td>左（借）</td><td>在等式右边，就往右加</td></tr>
+</table></div>
+<div class="ex"><span class="lb">例题 · 一步一步带算</span>你刷自己的银行卡 3000 元买了台二手咖啡机（银行卡里有余额，但那是「公司的钱要从银行出来」）。分录怎么记？<details class="sol"><summary>🔓 解</summary>
+<p>第 1 步问：家当（左盘）变了什么？——多了一台咖啡机（资产↑，记左/借）。<br>第 2 步问：钱从哪来（右盘）？——存款少了 3000（资产↓，减少记右/贷）。<br><b>借：固定资产——咖啡机 3000　贷：银行存款 3000</b><br>第 3 步验：左边一增一减、右边没动，天平依然平。✅<br>看到了吧：整笔业务里根本没有「借贷款」，但「借」「贷」二字照样出现——它们只是左右。再念一遍口诀：<b>资产费用借方起（增加），负债权益收入去（增加）</b>。</p></details></div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：为什么非要记两边？记一边（现金多了1000）不行吗？</b><br>A：单边记账（流水账）只能告诉你「钱动了」，说不出「钱为什么动、动到哪去了」。复式记账等于给每笔钱拍了「前后对比照」：一张照片在左盘、一张在右盘，永远对得上。对不上 = 有错，这就是它的防盗功能。</div>
+
+<h2 class="chapter" id="s3">专题3 三张表：照片、录像、日记<small>对应主教程第4章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻</span>认识一家公司 = 认识一个人：<br>📷 <b>资产负债表 = 照片</b>：某一天（比如 12 月 31 日）按下的快门——他有多少家当、欠多少债、净剩多少。照片只代表「那一瞬间」，今天肝、明天可能就变了。<br>🎬 <b>利润表 = 录像</b>：这一年他干了什么活、赚了多少。录像是「一段时间」的事，所以表头写「2026 年度」。<br>📓 <b>现金流量表 = 现金日记</b>：钱包实际怎么进、怎么出。利润可以「观点不同」，日记不会骗人。</div>
+<div class="ex"><span class="lb">例题 · 三句话各配哪张表？</span>①「公司账上现在还剩多少现金？」②「上个月卖货赚了多少？」③「买设备的钱花出去之后，到底靠经营赚回来的现金够不够补？」<details class="sol"><summary>🔓 解</summary>
+<p>① 照片 → <b>资产负债表</b>（「货币资金」科目）；② 录像 → <b>利润表</b>（营业收入 − 成本费用）；③ 日记 → <b>现金流量表</b>（经营现金流 vs 投资现金流）。<br>顺手记住三表的「握手」：利润表的净利润流进资产负债表的留存收益；现金流量表算出的「现金净增加」必须等于资产负债表里货币资金的变动。三张表必须互相咬合，咬合不上 = 账有问题。</p></details></div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：为什么照片排最前面？</b><br>A：因为资产负债表是「底片」，利润表和现金流量表都是围绕它转的：利润表解释「留存收益这一年怎么变的」，现金流量表解释「货币资金这一年怎么变的」。看懂照片，录像和日记才有挂靠的地方。</div>
+
+<h2 class="chapter" id="s4">专题4 利润≠钱：最反直觉的一课<small>对应主教程第4.3、14章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻</span>利润是「<b>你说你赚了多少</b>」，现金是「<b>你兜里实际多了多少</b>」。赊出去的货、还没收回的账，都算进「利润」里，但兜里是空的。就像减肥：体重秤上的数字是「利润」，能穿进去年的裤子才是「现金」——中间可能有巨大的、危险的落差。</div>
+<div class="ex"><span class="lb">例题 · 一家「赚钱却倒闭」的公司</span>某公司今年收入 100 万（全部赊销，一分钱没收到），进货和工资付了 60 万现金，利润 40 万。明年客户跑路，100 万收不回。这公司赚钱了吗？<details class="sol"><summary>🔓 解</summary>
+<p>账面上：今年利润 +40 万，很漂亮。现金上：收入 0，支出 60 万，<b>净流出 60 万</b>。如果公司只有 60 万现金，现在已经发不出下个月工资了；客户跑路后利润再被打回原形。<br>这就是「<b>黑字破产</b>」：账面黑色（盈利）、现金断流而死。所以老财务只信一句话：<b>利润是观点，现金是事实</b>。看公司先看现金流量表的经营现金流是否为正、能否长期追上净利润。</p></details></div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：那利润表还有什么用？干脆只看现金流不就完了？</b><br>A：不行。现金流只告诉你「今年进出了多少」，不告诉你「这生意长期赚不赚钱」。一次性卖出 3 年的服务（收了 3 年的钱）会让今年现金流爆表，但其中 2/3 是「欠未来的活」。利润表把收益分摊到真正「干活」的年份——两张表合着看才知道真相。</div>
+
+<h2 class="chapter" id="s5">专题5 折旧：机器是怎么「慢慢坏掉」的<small>对应主教程第5.3章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻</span>花 12 万买了台奶茶机，能用 4 年。难道第 1 年「亏 12 万」、后 3 年「白用」？不合理。更公平的做法是把 12 万<b>切成 4 份</b>，每年认领 3 万——就像机器每年「上交」3 万的使用费。<b>折旧不是给机器「跌价记账」，而是把已经花掉的钱分期摊进成本</b>（钱在第 1 天就花了，账上只是慢慢认）。</div>
+<div class="ex"><span class="lb">例题 · 两种切法</span>同样这台 12 万、残值 2 万、用 4 年的机器：① 每年平摊认多少？② 「前重后轻」的切法第 1 年认多少？<details class="sol"><summary>🔓 解</summary>
+<p>① 直线法：(12 万 − 2 万) ÷ 4 = <b>每年 2.5 万</b>。4 年后账面正好剩残值 2 万。<br>② 加速折旧（双倍余额递减）：折旧率 = 2÷4 = 50%，第 1 年认 12 万 × 50% = <b>6 万</b>（注意不扣残值）。<br>两种切法 4 年累计都是 10 万——<b>折旧方法不改变「一共认多少」，只改变「每年认多少」</b>：前期认得多 → 前期利润低、后期利润高；反之亦然。这就是为什么跨公司比利润，先要看折旧政策是否一致。</p></details></div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：折旧不花钱，为什么算「费用」？</b><br>A：折旧是「<b>非付现费用</b>」——钱早就付过了（买机器那天）。它进利润表只为「配比」：机器帮着赚了今年 100 万的收入，理应从收入里分掉它的一份成本。也正因为不付现，算现金流时要把折旧<b>加回来</b>（主教程例题 4-1）。这是初学者最容易懵的点，记住「<b>折旧只动利润，不动钱包</b>」即可。</div>
+
+<div class="sum"><span class="lb">前五个专题的一句话总结</span>① 会计是给生意请的「规矩管家」；② 借贷是天平的左右，每笔记两边；③ 三张表是照片、录像、日记；④ 利润是观点、现金是事实；⑤ 折旧是分期认账，只动利润不动钱包。</div>
+
+<h2 class="chapter" id="s6">专题6 存货：先买的先卖吗<small>对应主教程第5.2章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻：香蕉摊</span>你的香蕉摊，早上 10 元/斤进了 100 斤，中午涨价后 13 元/斤又进了 100 斤。下午卖出去 150 斤——这 150 斤的「成本」按多少算？反正都是香蕉，谁知道哪根是早上进的！于是有了两种「认法」：<b>先买的先卖</b>（先进先出）——150 斤 = 100 斤旧价 + 50 斤新价；或者<b>全搅在一起算平均</b>——按均价 11.5 元/斤认。两种都是「合理的猜测」，但算出的利润不一样。</div>
+<div class="ex"><span class="lb">例题 · 两个认法的差别</span>接上题：卖 150 斤、售价 15 元/斤。两种认法各赚多少？<details class="sol"><summary>🔓 解</summary>
+<p>收入 = 150 × 15 = 2250 元。<br><b>先进先出</b>：成本 = 100×10 + 50×13 = 1650 → 利润 = <b>600 元</b>。<br><b>加权平均</b>：成本 = 150 × 11.5 = 1725 → 利润 = <b>525 元</b>。<br>涨价时「先进先出」卖的是便宜货 → 成本低、利润高。两家公司比利润时，若存货计价方法不同，就像一个用体重秤、一个用身高尺——先统一口径再比。</p></details></div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：实际仓库里的货真的「先进先出」吗？</b><br>A：不重要！这只是一种<b>算账的假设</b>，不是仓库管理规则。真仓库里香蕉可能随便放（只要不烂），但算成本时你约定「假定先买的先卖」即可。会计里充满了这种「约定的假设」——学的是约定，不是物理。</div>
+
+<h2 class="chapter" id="s7">专题7 今天的钱和明天的钱<small>对应主教程第9章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻：会生蛋的鸡</span>今天的 100 元不是普通的 100 元，它是一只「会下蛋的鸡」：存进银行年利率 10%，一年后变成 110 元。所以「明年今天的 100 元」今天只值 <b>100 ÷ 1.1 ≈ 90.9 元</b>。把未来的钱「除回去」的动作叫<b>折现</b>，除数 (1+r)ⁿ 叫折现因子，r 是你「钱的机会成本」。<b>财务学所有公式，本质上都在做一件事：把不同时间出现的钱，搬到现在来比较。</b></div>
+<div class="ex"><span class="lb">例题 · 一口算了三年</span>三年后你能收到 1331 元，年利率 10%。它今天值多少？<details class="sol"><summary>🔓 解</summary>
+<p>一年前值：1331 ÷ 1.1 = 1210；两年前值：1210 ÷ 1.1 = 1100；三年前值：1100 ÷ 1.1 = <b>1000 元</b>。<br>反过来验：1000 × 1.1 × 1.1 × 1.1 = 1331。✅<br>这就是全部：「<b>未来的钱 ÷ (1+r)ⁿ = 今天的钱</b>」。房贷月供、股票估值、项目投资，全是这一招换着花样用。</p></details></div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：年金的公式一长串，背不下来怎么办？</b><br>A：不用背。理解成「<b>把每一期的钱分别折现再求和</b>」就够了——Excel 的 =NPV() 函数、财务计算器都在替你干这活。要背的只有一个思想：钱有时间价格；要会的只有一个动作：除以 (1+r)ⁿ。永续年金（无限期每年收 A 元）例外地简单：价值 = A ÷ r，比如每年 5 元、利率 5%，值 100 元。</div>
+
+<h2 class="chapter" id="s8">专题8 风险：为什么高收益一定伴随心跳<small>对应主教程第10章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻：过山车</span>两条路都「平均年赚 10%」：A 是观光电梯，每年稳稳 10%；B 是过山车，一年 +50%、一年 −30%。理性人选 A——因为「结果的波动」本身就是成本：你的心脏、你的耐心、你可能在低谷被迫卖出。<b>风险 = 波动的大小（标准差）</b>。市场因此形成一条铁律：想要别人坐你的过山车，就得付更高的「期望收益」作门票——这就是「风险补偿」。</div>
+<div class="thm"><span class="lb">🏛 CAPM：给心跳定价的公式</span><div class="f">要求收益率 = 无风险利率 + β ×（市场平均风险补偿）</div>β（贝塔）衡量「这只股票比大盘颠多少」：β=1 跟大盘一起颠；β=1.5 大盘涨 10% 它大约涨 15%、跌也跌得狠；β&lt;1 更稳。无风险利率（国债）是「不坐过山车白拿的」，风险补偿是「坐过山车应得的津贴」。算出这个数，它就是<b>折现率</b>——第7专题的公式立刻有了 r。</div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：分散投资「不把鸡蛋放一个篮子」，篮子之间就不怕了吗？</b><br>A：分散只能消除「单个篮子摔了」的风险（公司特有风险：老板跑路、产品翻车）。但如果<b>地震了</b>（整个市场下跌），所有篮子一起摔——这部分叫系统性风险，买再多股票也躲不掉，只能靠降低仓位或配置国债等低相关资产。<b>β 度量的正是这场「地震」的风险，所以市场只给 β 补偿</b>——特有风险你分散掉就行了，没人为它付钱。</div>
+
+<h2 class="chapter" id="s9">专题9 估值：一只股票到底值多少钱<small>对应主教程第11章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻：下蛋鸡的挂牌价</span>一只鸡每年下蛋，蛋还会越来越多。它值多少钱？——「<b>它这辈子能下的所有蛋，折算到今天</b>」。股票同理：把未来每年的分红折现加总。若分红以固定速度 g 永续增长，数学家替我们把无穷加总收敛成了一个除法：<div class="f">股价 = 下一年的分红 ÷（折现率 − 增长率）　即 P = D₁ ÷ (R − g)</div>分母 (R − g) 越小，股价越贵——<b>增长 g 越接近折现率 R，股价越是飞起</b>。这也解释了为什么「成长股」贵得吓人。</div>
+<div class="ex"><span class="lb">例题 · 三个数定生死</span>明年每股分红 2 元，折现率 12%，增长率 4%，股价多少？若你把 g 改成 6% 呢？<details class="sol"><summary>🔓 解</summary>
+<p>g = 4%：P = 2 ÷ (0.12 − 0.04) = 2 ÷ 0.08 = <b>25 元</b>。<br>g = 6%：P = 2 ÷ (0.12 − 0.06) = 2 ÷ 0.06 ≈ <b>33 元</b>。<br>增长率只差 2 个百分点，股价差 33%！所以严肃的估值永远给「区间」并写明假设，而不是拍一个精确数字。<b>模型输出的不是答案，是「在假设成立时的推论」</b>——假设才是灵魂。</p></details></div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：不分红的公司怎么办？那 P/E 是什么？</b><br>A：不分公司有三条路：改用自由现金流折现（DCF，把「分红」换成「公司能自由支配的现金」）、用两阶段模型（熬到它开始分红）、或者用相对估值——<b>P/E（市盈率）= 市场愿意为 1 元年利润付几块钱</b>，P/B（市净率）= 愿为 1 元净资产付几块。相对估值快但粗糙：倍数高可能因为市场预期它增长快，也可能单纯因为贵——所以倍数要和同行比、和自己的历史比。</div>
+
+<h2 class="chapter" id="s10">专题10 报表分析：像医生一样看体检报告<small>对应主教程第8章</small></h2>
+<div class="tip"><span class="lb">🖼 比喻</span>三张表就是公司的「体检报告」：利润表是新陈代谢、资产负债表是骨架与体重、现金流量表是心肺功能。而<b>比率就是「血压、心率、BMI」</b>——单看身高没用，单看体重也没用，相除才有含义。看报告的医生思维有三条：① <b>和正常范围比</b>（行业基准）；② <b>和自己上一次比</b>（趋势）；③ <b>指标之间交叉印证</b>（一项异常不算病，多项异常指向同一个器官才是病）。</div>
+<div class="ex"><span class="lb">例题 · 三分钟体检</span>某公司：毛利率 40%、净利率 4%、存货周转 122 天、经营现金流 90 万而净利润 240 万。发现什么？<details class="sol"><summary>🔓 解</summary>
+<p>① 毛利 40% 但净利只有 4% → 「产品赚钱、公司漏钱」：三费或财务费用把肉吃了，查费用明细；<br>② 存货 122 天才周转一次 → 货压得久，可能在降价甩卖或滞销，对照第6专题的口径查库存结构；<br>③ 净利 240 万但经营现金流只有 90 万 → 大量「纸面利润」趴在应收款里，警惕放宽信用换来的虚假繁荣（第4专题！）。<br>这就是医生式读表：<b>不是一个数字定生死，而是几个异常互相指认</b>。</p></details></div>
+<div class="qa"><span class="lb">🙋 疑问快答</span><b>Q：杜邦分析 ROE = 净利率 × 周转率 × 权益乘数，到底怎么用？</b><br>A：它是「体检报告的总分拆解」：ROE 高，先问是靠哪一项——<b>卖得赚（茅台）、转得快（沃尔玛）、还是敢借钱（银行地产）</b>？靠前两项的健康，靠第三项的在还债/有风险。同行业的两家公司 ROE 相同，成分不同，就是两种完全不同的生意。记住口诀：「<b>赚不赚、快不快、敢不敢</b>」。</div>
+
+<div class="sum"><span class="lb">十个专题通关合影</span>① 管家记账（会计）② 天平借贷（记账）③ 照片录像日记（三表）④ 利润≠现金 ⑤ 折旧分期认账 ⑥ 存货是假设 ⑦ 钱有时间价（折现）⑧ 心跳要收补偿（风险）⑨ 值多少=蛋折现（估值）⑩ 比率是体检指标（分析）。<br>把这十句话讲给朋友听能讲明白，你就已经「入门」了。</div>
+
+<h2 class="chapter" id="res">资源收集总库<small>官方课程 · YouTube · B站 · 论坛 · 书单——按「怎么学」分类，不按名气分类</small></h2>
+
+<h3 id="res1">R.1 官方课程平台（体系化打底）</h3>
+<table>
+<tr><th style="width:26%">资源</th><th style="width:20%">类型</th><th>特点与建议用法</th></tr>
+<tr><td>① Khan Academy「Finance & Capital Markets」「Accounting」<br>khanacademy.org ✓</td><td>免费课程 · 英文</td><td>时间价值、报表、估值的<b>最佳第一遍视频</b>：短小、有配图、带练习。与主教程第9–12章逐节对照。</td></tr>
+<tr><td>② MIT OpenCourseWare 15.401 Finance Theory<br>ocw.mit.edu ✓</td><td>免费大学课 · 英文</td><td>MIT 真实讲义+习题+考试（附答案）。学完主教程财务篇后用来自测「是真懂还是假懂」。</td></tr>
+<tr><td>③ 中国大学 MOOC / 学堂在线<br>icourse163.org · xuetangx.com ✓</td><td>免费/认证 · 中文</td><td>搜「会计学原理」「财务管理」「财务报表分析」，可选北大、清华、上财、对外经贸等校课程，有作业与考试。</td></tr>
+<tr><td>④ 网易公开课（open.163.com）<br>含耶鲁《金融市场》中字幕版 ✓</td><td>公开课 · 中文字幕</td><td>耶鲁 Shiller《金融市场》偏制度与实战，适合学完本书后拓宽；站内还有大量名校财经课。</td></tr>
+<tr><td>⑤ 国家会计学院/财政部会计司官网<br>kjs.mof.gov.cn ✓</td><td>官方 · 中文</td><td>查企业会计准则<b>原文与解读</b>的一手来源；做题时对准则有疑问，以此为准。</td></tr>
+<tr><td>⑥ CPA/中级会计考试官方系统（中国注册会计师协会 aicpa.org.cn）✓</td><td>考试大纲 · 中文</td><td>想系统化学习的人直接用 CPA《会计》《财管》的大纲当学习清单——本教程 14 章正好覆盖两科核心。</td></tr>
+</table>
+
+<h3 id="res2">R.2 YouTube 频道精选（英文，从易到难）</h3>
+<table>
+<tr><th style="width:26%">频道</th><th style="width:20%">定位</th><th>特点与建议用法</th></tr>
+<tr><td>① Accounting Stuff（James）<br>youtube.com/@AccountingStuff ✓</td><td>会计基础 · 动画简洁</td><td>公认对新手最友好：借贷、T账户、会计循环讲得干净利落，配小测验。对应主教程第1–4章，<b>看不懂主教程时来看它</b>。</td></tr>
+<tr><td>② Edspira（Dr. McLaughlin）<br>youtube.com/@Edspira ✓</td><td>会计+财务全覆盖</td><td>1200+ 视频，从入门会计到公司理财、估值；讲清「为什么」，学术又通俗。对应主教程第5–13章的换讲法复习。</td></tr>
+<tr><td>③ Farhat Accounting Lectures<br>youtube.com/@FarhatLectures ✓</td><td>大学课堂级 · CPA 向</td><td>2200+ 视频像坐在大学教室：GAAP 准则逐条讲透，配习题直播。想考 CPA 的宝藏频道。</td></tr>
+<tr><td>④ Tony Bell<br>youtube.com/@tonybell ✓</td><td>基础课程 · 板书型</td><td>「FA1 Accounting Basics」系列从零讲起，节奏慢、推导细，特别适合<b>自学者跟着一支笔一起算</b>。</td></tr>
+<tr><td>⑤ The Accounting Student<br>youtube.com ✓</td><td>5 分钟速览</td><td>单条 5 分钟以内：T账户、坏账、现金流量表……通勤时当「概念卡片」用。</td></tr>
+<tr><td>⑥ The Finance Storyteller<br>youtube.com/@FinanceStoryteller ✓</td><td>财报叙事 · 轻松</td><td>用故事和真实公司案例讲报表科目，适合建立「数字背后的生意感」。</td></tr>
+<tr><td>⑦ Two Cents（PBS）<br>youtube.com/@TwoCentsPBS ✓</td><td>个人理财 · 轻娱乐</td><td>不是专业课，但把「钱的时间价值、复利、信用卡」讲得生动，正好对应主教程第7、9专题的生活版。</td></tr>
+</table>
+<div class="tip"><span class="lb">看英文视频的姿势</span>① 开英文字幕、速度 0.75×；② 听不懂的术语先查附录 D 对照表再回看；③ <b>暂停自己先算</b>——视频里的每道例题都在屏幕上给你留了计算时间，别浪费。每周 2–3 集足够，重在跟主教程章节对应着看。</div>
+
+<h3 id="res3">R.3 B站中文课程精选（免费、成体系）</h3>
+<table>
+<tr><th style="width:30%">课程/UP</th><th style="width:22%">类型</th><th>特点与建议用法</th></tr>
+<tr><td>① 中央财经大学《会计学基础》全52讲（搜索关键词：央财 会计学基础）</td><td>高校公开课 · 零基础</td><td>专为非会计专业设计：基础知识→日常业务→报表分析三段式，含课后练习与案例分析。与主教程第1–8章几乎同构，<b>中文首选打底课</b>。</td></tr>
+<tr><td>② 清华 肖星《财务思维课》/《一本书读懂财报》配套课</td><td>财报入门 · 通俗</td><td>把三张表讲成「商业故事」，逻辑清楚不枯燥；适合第4、8章配合食用，书可配套购读。</td></tr>
+<tr><td>③ 对外经贸 张新民《财务报表分析》全32讲</td><td>高校公开课 · 进阶</td><td>报表分析名家的体系课，讲「战略—报表—风险」联动，是主教程第8章的最佳进阶。</td></tr>
+<tr><td>④ 复旦 徐晔《会计学原理》全78讲 / 东北财大《基础会计学》国家级精品课</td><td>高校公开课 · 全面</td><td>换讲法复习与查漏：同一个借贷记账，多听一位老师，理解更牢。</td></tr>
+<tr><td>⑤ 跟刘老师学会计实操（UP主）</td><td>做账报税实操</td><td>手工账/软件账/报税全流程演示。想「学完就能上岗」或给自己公司记账的看这里——本教程教「懂」，它教「做」。</td></tr>
+<tr><td>⑥ 财务报表零基础 3 小时速通类合集（如「零基础读懂财务报表」系列）</td><td>速成 · 案例</td><td>含茅台型/沃尔玛型/银行型公司报表对比解读，适合学完第8章后做「读真实报表」的引导。</td></tr>
+</table>
+<div class="tip"><span class="lb">筛选建议</span>B站搜索时认准：① 高校官方号或国家精品课标识；② 播放/收藏比正常、评论区无大量「课程贩卖」诱导；③ 合集完整（别学一半断更）。速成课只当「地图」，正经打底请用 ①③④ 这类完整课。</div>
+
+<h3 id="res4">R.4 论坛与问答社区（把疑问拿出来验证）</h3>
+<table>
+<tr><th style="width:26%">社区</th><th style="width:20%">语言</th><th>特点与提问姿势</th></tr>
+<tr><td>① Accounting Stack Exchange<br>accounting.stackexchange.com ✓</td><td>英文</td><td>最严肃的会计问答站，回答常附准则出处。提「为什么这样记账」的概念问题命中率高；先搜历史提问。</td></tr>
+<tr><td>② r/Accounting · r/Finance · r/personalfinance（Reddit）✓</td><td>英文</td><td>从业者聚集：r/Accounting 看行业生态，r/Finance 谈估值与职业，r/personalfinance 的 Wiki 是个人理财（时间价值、复利）的免费宝库。</td></tr>
+<tr><td>③ 知乎「会计」「财务分析」话题 · CPA 圈子<br>zhihu.com ✓</td><td>中文</td><td>只看高赞并交叉验证；搜术语找通俗解释、搜「注册会计师 备考经验」找学习方法帖。</td></tr>
+<tr><td>④ 会计视野论坛（esnai.com）<br>中国会计视野 ✓</td><td>中文</td><td>国内<b>最专业的会计人社区</b>：准则实务讨论、CPA 考试版块质量极高，从业者真实案例多。</td></tr>
+<tr><td>⑤ 中国注册会计师协会官网 · 财政部会计准则委员会<br>cicpa.org.cn · kjs.mof.gov.cn ✓</td><td>中文官方</td><td>不算论坛但是「最终裁判」：准则原文、解答公告、考试大纲。争论不下的概念，来这里查原文。</td></tr>
+<tr><td>⑥ Investopedia（准词典）<br>investopedia.com ✓</td><td>英文</td><td>术语不会、概念混淆时第一站；条目短、例子多，配主教程附录 D 使用。</td></tr>
+</table>
+
+<h3 id="res5">R.5 推荐书籍书单（四阶段，由浅入深）</h3>
+<p>原则：<b>每阶段先读完一本再买下一本</b>；教材类必须配习题，遮住解答自己算。若只选三本：《一本书读懂财报》→《公司理财》（罗斯）→《手把手教你读财报》，对应「直觉 → 工具 → 实战」。</p>
+<table>
+<tr><th style="width:22%">阶段</th><th style="width:30%">书目</th><th>说明</th></tr>
+<tr><td rowspan="3"><b>阶段一 · 入门直觉</b><br>把「钱的事」看 friendly</td><td>《一本书读懂财报》肖星</td><td>中文最好读的财报入门，与主教程第4章完美互补。</td></tr>
+<tr><td>《小狗钱钱》博多·舍费尔</td><td>像童话一样讲储蓄、复利与理财观，零门槛。</td></tr>
+<tr><td>《牛奶可乐经济学》弗兰克</td><td>顺手补上「成本收益」的经济学直觉。</td></tr>
+<tr><td rowspan="3"><b>阶段二 · 正经教材</b><br>系统打底，配习题</td><td>《会计学：企业决策的基础》（财务会计分册）</td><td>经典会计原理教材，把主教程第5–7章逐科目展开。</td></tr>
+<tr><td>《公司理财》罗斯（Ross）</td><td>公司财务的「圣经」：时间价值、CAPM、NPV、资本结构全覆盖主教程第9–13章，习题极好。</td></tr>
+<tr><td>《初级会计实务+经济法基础》教材（财政部编）</td><td>想考初级会计职称的直接用官方教材，知识点即考点。</td></tr>
+<tr><td rowspan="2"><b>阶段三 · 实战应用</b><br>把知识用回真实公司</td><td>《手把手教你读财报》唐朝</td><td>用真实 A 股年报教你逐科目读表，与主教程第8章互为印证。</td></tr>
+<tr><td>《聪明的投资者》格雷厄姆</td><td>价值投资源头，配第11章估值后阅读，建立安全边际思维。</td></tr>
+<tr><td rowspan="2"><b>阶段四 · 思想深度</b><br>回到源头</td><td>《财务报表分析与证券估值》佩因曼</td><td>把会计与估值彻底打通的殿堂级著作：报表不是目的，估值才是。</td></tr>
+<tr><td>《证券分析》格雷厄姆 & 多德</td><td>不必通读，精读「资产负债表分析」「收益与股利」等核心章节即可。</td></tr>
+</table>
+<div class="tip"><span class="lb">资源搭配的最终建议</span>别贪多，1+1+1 就够：<b>一个视频课</b>（央财会计学基础 或 Khan Academy）跟着进度换讲法、<b>一个社区</b>（会计视野 或 r/Accounting）丢问题、<b>一本教材</b>（罗斯 或 主教程）配习题。资源贵在持续，不在收藏。</div>
+
+<div class="sum" style="margin-top:48px"><span class="lb">全书完</span>
+本册是《财务学与会计学 完整教程》的配套：前十个专题用比喻和手算帮你「听懂」每个硬概念，资源总库替你省去大海捞针。<br>
+<b>下一步行动</b>：① 挑一个官方课程（R.1）+ 一个视频频道（R.2/R.3）固定跟更；② 打开任意一家上市公司的最新年报，用专题10的「医生思维」做一次三分钟体检；③ 遇到卡壳的概念，回主教程对应章节 + 本册对应专题，双管齐下。祝学习顺利！</div>
+
+<p class="foot">《财务学与会计学 大白话保姆级教程》· 10 个大白话专题 + 资源收集总库 · 生成于 2026-12-05 · 与主教程配套使用 · 建议浏览器全屏阅读（F11）</p>
+<h2 class="chapter" id="p3head" style="background:linear-gradient(135deg,#7d6608,#d4ac0d);margin-top:90px">第三部分 经典案例集<small>10 个真实案例：🖼背景 → 经过 → 🏛财务学解释 → 例题 → 🎯教训</small></h2>
+
+<h2 class="chapter" id="howc" style="margin-top:34px">怎么用这本案例集<small>和主教程的配合方式</small></h2>
+<div class="tip"><span class="lb">使用方法</span>两个时机翻这本册子：<b>① 学完对应章节后</b>——用真实公司的成败把刚学的概念「焊牢」（每个案例标题旁都标了对应章节）；<b>② 复习阶段</b>——先遮住「🏛解释」部分，看案例自己先用财务语言复述一遍，再对照。案例是最好的复述练习题。</div>
+<div class="flow">
+<span class="fnode hi">🖼 背景<br><small>这家公司是谁、当时在做什么</small></span><span class="farr">→</span>
+<span class="fnode">发生了什么<br><small>事实经过，只讲和财务有关的</small></span><span class="farr">→</span>
+<span class="fnode">🏛 解释<br><small>用主教程哪一章的知识解释</small></span><span class="farr">→</span>
+<span class="fnode last">🎯 教训<br><small>一条能带走的话</small></span>
+</div>
+
+<h2 class="chapter" id="cs1">案例一 安然（Enron）：表外负债的雪崩<small>对应主教程第8.4节 · 报表粉饰与识别</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>安然曾是全美最大的能源交易公司之一，《财富》连续多年评它为「最具创新精神的企业」，2000 年营收约 1000 亿美元，股价一度逼近 90 美元。华尔街的明星，机构投资者的宠儿。</div>
+<div class="qa"><span class="lb">🙋 发生了什么</span>1990 年代末，安然把大量亏损业务和负债塞进「特殊目的实体（SPE）」——名义上独立的合伙企业。因为「实质重于形式」当时执行得不严，这些 SPE 不用并入安然的资产负债表：亏损和债务瞬间「消失」在表外，而关联交易带来的「收益」却计入利润表。2001 年 SPE 资不抵债、窟窿合并回表，公司被迫重述利润、股价崩到 1 美元以下，2001 年 12 月破产（当时美国史上最大破产案），审计巨头安达信亦随之解体。</div>
+<div class="thm"><span class="lb">🏛 财务学解释（第8.4节）</span>安然踩中的正是「粉饰照妖镜三件套」的每一条：① <b>藏负债</b>——表外 SPE 隐藏真实杠杆，资产负债率被严重低估；② <b>虚增利润</b>——关联交易的「经济收益」按市值法立即确认，利润漂亮得反常；③ <b>审计失灵</b>——审计师同时是咨询服务提供商，独立性丧失。识别信号早就摆在那：利润与经营现金流长期背离、回报率远超同行、审计师辞职更换。事件后出台的 SOX 法案（2002）直接改写了整个行业的内控与审计规则。</div>
+<div class="ex"><span class="lb">例题 · 算一算被藏起来的杠杆</span>安然表内负债 130 亿美元，表外 SPE 又隐藏约 130 亿；股东权益 20 亿。真实的资产负债率是多少？表内口径又是多少？<details class="sol"><summary>🔓 解</summary>
+<p>真实资产负债率 = (130 + 130) ÷ (260 + 20) = 260 ÷ 280 ≈ <b>93%</b>；<br>表内口径 = 130 ÷ (130 + 20) ≈ <b>87%</b>。<br>两个口径都不低，但 93% 与 87% 在高杠杆行业里是「能不能活」的差别——高杠杆公司的死亡率是非线性的（见案例八恒大）。这正是第8.4节「负债看全了，偿债能力指标才算得了数」的现实版。</p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>报表的边界 = 实质的边界。凡是「会计上看不见、法律上看是别人的」实体，都要追问一句：风险真的转移了吗？读报表永远要读附注——安然的真相不在表内，在附注里。</div>
+
+<h2 class="chapter" id="cs2">案例二 世通（WorldCom）：被资本化吞掉的费用<small>对应主教程第7.2节 · 资本化 vs 费用化</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>世通是美国长途电话巨头，1990 年代靠并购狂飙成第二大长途运营商，市值一度超过 1000 亿美元，是华尔街「成长股」的代言人。</div>
+<div class="qa"><span class="lb">🙋 发生了什么</span>2000 年前后互联网泡沫破裂，电信行业产能过剩、股价承压，管理层为维持「持续增长」的神话，把本应计入当期费用的<b>线路使用费约 38 亿美元做成了「资本支出」</b>——挂到固定资产上，分年慢慢折旧；连同其他手法，造假总额最终超过 110 亿美元。2002 年事发，公司破产，CEO 判刑——这是「资本化滥用」教科书级的案例。</div>
+<div class="thm"><span class="lb">🏛 财务学解释（第7.2节）</span>复习主教程的判断句：<b>资本化 = 把费用往后挪</b>。线路使用费是「按用付费」的经营性支出，不形成任何长期资产，理应全额费用化。把它资本化后，当年利润表上少认了 38 亿费用 → 利润虚高 38 亿；同时固定资产凭空多出 38 亿 → 资产虚高。两边一起骗。识别方法就是第8.4节那条：<b>固定资产/总资产异常攀升、折旧增速与业务量脱节、利润与经营现金流持续背离</b>——费用化改资本化不付现金，所以现金流暴露一切。</div>
+<div class="ex"><span class="lb">例题 · 算一算挪了多少利润</span>某年世通线路费 40 亿全部应费用化；实际资本化了 19 亿，按 5 年直线折旧，当年提折旧 3.8 亿。当年利润被抬高了多少？<details class="sol"><summary>🔓 解</summary>
+<p>应认费用 40 亿；实际只认了折旧 3.8 亿。<br>利润被抬高 = 40 − 3.8 = <b>36.2 亿美元</b>。<br>而且这只是「第一年」：只要继续资本化，每年都能重复这个把戏——但账上那 19 亿「资产」从第一天起就是假的，迟早要减值爆雷。<b>资本化游戏只能骗时间，不能改结局。</b></p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>看利润表先问一句：这些「资产」真的是资产吗？把费用往资产里塞，是最容易做、也最容易查（现金流 vs 利润）的造假手法之一。</div>
+
+<h2 class="chapter" id="cs3">案例三 瑞幸咖啡：虚构的收入<small>对应主教程第7.1节 · 收入确认五步法</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>瑞幸 2017 年创立、18 个月后上市，创下最快 IPO 纪录；2019 年门店数一度超过 4500 家，对标星巴克的「中国咖啡神话」。</div>
+<div class="qa"><span class="lb">🙋 发生了什么</span>2020 年 1 月，浑水（Muddy Waters）公布匿名做空报告：动员 92 名全职和 1400 名兼职调查员，蹲点数了 620 个城市的 981 家门店客流、监控了 25843 个小时门店录像、追踪了 2583 张小票。结论：2019 年第三、四季度<b>虚构销售额约 22 亿元人民币</b>，单店日销量被夸大数倍。调查核实后，公司承认造假，股价从 26 美元跌到 1 美元附近，被纳斯达克摘牌，后续经历重整。</div>
+<div class="thm"><span class="lb">🏛 财务学解释（第7.1、8.4节）</span>虚增收入绕不开三张表的一致性，而瑞幸的破绽全在「勾稽」上：① <b>收入 ↔ 现金</b>：虚增的单量对应的是关联方刷单与预付资金，经营现金流撑不起收入；② <b>收入 ↔ 实物</b>：卖出的杯数对应不了采购的咖啡豆、牛奶与纸杯用量——做空报告用<b>物量守恒</b>直接算出销量天花板；③ <b>单店数据异常</b>：自提/外送比、小票金额分布与同业显著不同。这正是主教程第7.1节五步法的精神：<b>每 1 元收入都必须有真实的履约（货真出去了）和现金流对得上，否则五步法任何一步都是断的。</b></div>
+<div class="ex"><span class="lb">例题 · 用物量守恒抓造假</span>瑞幸被抽查的门店：报告日均单店销量 444 杯，但小票推算实际约 280 杯；每杯原料成本约 4 元。按门店数 4500 家、一年 365 天估算：年度虚增收入规模多大（单杯均价按 11 元）？<details class="sol"><summary>🔓 解</summary>
+<p>单店日虚增杯数 ≈ 444 − 280 = 164 杯；<br>年度虚增杯数 ≈ 164 × 4500 × 365 ≈ 2.69 亿杯；<br>对应虚增收入 ≈ 2.69 亿 × 11 ≈ <b>29 亿元量级</b>——与实际承认的约 22 亿元同一量级（真实分布不均，此处为量级估算）。<br>注意方法论：<b>用「原料采购量」这种造假者控制不了的第三方数据去约束收入</b>，是财报打假的经典思路。</p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>收入必须「履约对得上、现金对得上、实物对得上」。三张表 + 实物守恒，任何一处对不上的数字，都不是数字问题，是诚信问题。</div>
+
+<h2 class="chapter" id="cs4">案例四 乐视：利润与现金流的背离<small>对应主教程第4.3、14章 · 黑字破产</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>乐视网曾是 A 股「创业神话」：视频起家，随后一口气铺开手机、电视、体育、汽车七大生态，2015 年市值一度超过 1500 亿元，是创业板的旗帜。</div>
+<div class="qa"><span class="lb">🙋 发生了什么</span>扩张靠的是「亏损换规模」：硬件贴钱卖、版权大笔买、七大板块全靠输血。2016 年底资金链危机爆发，2017 年供应商上门讨债、股价崩塌、创始人出走，公司最终退市。值得注意的是，退市前几年乐视的<b>净利润并非一直亏损</b>——通过版权摊销方式等会计处理，报表利润长期比「造血能力」好看得多，而<b>经营现金流常年为负</b>、靠融资输血。</div>
+<div class="thm"><span class="lb">🏛 财务学解释（第4.3节）</span>这就是主教程第4.3节那条铁律的完美教材：<b>利润是观点，现金是事实</b>。版权资产的摊销政策可激可缓（观点），但每年真金白银的版权采购支出与内容亏损是事实（现金流）。当经营现金流连续多年大额为负、全靠筹资活动「输血」时，企业的生死就押在「还能不能借到钱」上——一旦融资停摆，利润表再漂亮也会倒下，这就是「黑字破产」（账面盈利却现金断流）。</div>
+<div class="ex"><span class="lb">例题 · 算一算还能撑几个月</span>某公司账面现金 12 亿元，每月经营性净流出 1 亿元，未来 12 个月内有一笔 6 亿元借款到期要还。它的现金还能撑多久？<details class="sol"><summary>🔓 解</summary>
+<p>未来 12 个月真实需求 = 经营净流出 12 亿 + 偿债 6 亿 = <b>18 亿元</b>，而账上只有 12 亿。<br>缺口 6 亿；若每月继续净流出 1 亿且不安排新融资，<b>大约只能撑 6 个月</b>。<br>利润表上它可能还在「盈利」——但现金的倒计时从不停歇。这正是第14章要求编制<b>现金预算</b>、提前发现缺口的原因。</p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>看公司先看三件事：经营现金流是否为正、能撑几个月、还款日历排得开吗。利润决定「体面」，现金决定「生死」。</div>
+
+<h2 class="chapter" id="cs5">案例五 杜邦三面镜子：茅台、沃尔玛、银行<small>对应主教程第8.3节 · ROE 的拆解</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>同样是年赚几十上百亿的公司，赚钱的「姿势」可以完全不同。拿三家代表公司看杜邦公式的三条路：<b>贵州茅台</b>（高端白酒）、<b>沃尔玛</b>（零售巨头）、<b>商业银行</b>（以零售银行为代表）。</div>
+<div class="qa"><span class="lb">🙋 发生了什么（各自怎么赚钱）</span>茅台：毛利率长期 90% 上下、周转慢（酒要存五年）、几乎不靠借钱经营——靠<b>净利率</b>；沃尔玛：毛利率 24% 左右、净利率只有 2–3%，但存货一年周转 8–10 次、门店资产转得飞快——靠<b>周转率</b>；银行：净利率、周转都平平，但吸储放贷，「权益乘数」动辄 10 倍以上——靠<b>杠杆</b>。</div>
+<div class="thm"><span class="lb">🏛 财务学解释（第8.3节）</span>杜邦公式 ROE = 净利率 × 周转率 × 权益乘数，三家都做高 ROE，成分天差地别：<table>
+<tr><th>路径</th><th>代表</th><th>特征</th><th>风险点</th></tr>
+<tr><td>卖得赚</td><td>茅台</td><td>品牌溢价 → 高净利率</td><td>品牌受损、政策变化</td></tr>
+<tr><td>转得快</td><td>沃尔玛</td><td>薄利多销 → 高周转</td><td>规模不经济、电商冲击</td></tr>
+<tr><td>敢借钱</td><td>银行</td><td>吸储放贷 → 高权益乘数</td><td>坏账与流动性危机</td></tr>
+</table>分析任何一家公司，先把它放进三面镜子前照一照：ROE 的成色，比 ROE 的高低重要得多。</div>
+<div class="ex"><span class="lb">例题 · 给三家算成分</span>已知：茅台 ROE≈30%，权益乘数≈1.2；沃尔玛 ROE≈20%，权益乘数≈2.5；某银行 ROE≈12%，权益乘数≈12。各家的「无杠杆回报」（净利率×周转）大约多少？<details class="sol"><summary>🔓 解</summary>
+<p>无杠杆回报 = ROE ÷ 权益乘数：<br>· 茅台 ≈ 30% ÷ 1.2 ≈ <b>25%</b>——几乎全靠产品赚钱；<br>· 沃尔玛 ≈ 20% ÷ 2.5 ≈ <b>8%</b>——净利率仅 2.5%，全靠周转换来；<br>· 银行 ≈ 12% ÷ 12 ≈ <b>1%</b>——剩下的全是杠杆撑起来的。<br>同一张成绩单，三种完全不同的生意。权益乘数大的，坏账一来 ROE 会以同样倍数向下放大。</p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>「赚不赚、快不快、敢不敢」——高 ROE 必走三条路之一或组合。成分即风险：靠杠杆抬起来的回报，也在等一次反向放大。</div>
+
+<h2 class="chapter" id="cs6">案例六 沃尔玛：现金转换周期为负的小生意教科书<small>对应主教程第14.1节 · CCC</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>沃尔玛全球上万个门店、年营收超 6000 亿美元，卖的大多是低毛利日用品，却能把「薄利多销」做成印钞机。秘密之一藏在营运资本管理里。</div>
+<div class="qa"><span class="lb">🙋 发生了什么（它怎么管现金）</span>沃尔玛的玩法：<b>商品周转极快</b>（货上架几十天就卖掉）→ 供应商先用货、后结款（账期 30 天以上）→ 卖货当天就收现金。结果是：<b>现金转换周期 CCC 长期接近零甚至为负</b>——钱先收进来，货款后付出去，等于供应商在给它提供无息融资。</div>
+<div class="thm"><span class="lb">🏛 财务学解释（第14.1节）</span>CCC = 存货天数 + 应收天数 − 应付天数。沃尔玛：存货约 40 天、应收几乎为 0（现款零售）、应付 35 天以上 → CCC ≈ 40 + 0 − 35 ≈ <b>5 天甚至更低</b>（部分年份为负）。这意味着：<b>规模越大，从供应商手里拿到的「免费资金池」越大</b>——门店扩张反而花的是供应商的钱。这也是为什么大型零售商越开越多的本质财务原因。</div>
+<div class="ex"><span class="lb">例题 · 算一算免费资金池</span>某零售商年采购 365 亿元（按每天 1 亿元匀速采购），CCC 为 −5 天。它占用的供应商资金大约多少？<details class="sol"><summary>🔓 解</summary>
+<p>CCC 为 −5 天 = 平均比「货卖掉」晚 5 天付款。<br>占用资金 ≈ 5 天 × 1 亿元/天 = <b>5 亿元</b>——这是一笔永远滚动、不付利息的融资。<br>若 CCC 从 +10 天改善到 −5 天，等于释放 15 亿资金；按 5% 的资金成本，一年省下约 7500 万利息——<b>营运资本管理就是利润</b>。</p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>CCC 是零售的命脉：把「存货快一点、应收短一点、应付慢一点」三件事各做一小步，就等于白捡一笔无息资本。学完第14章，先算算自己生意（或目标公司）的 CCC。</div>
+
+<h2 class="chapter" id="cs7">案例七 房贷三十年：等额本息 vs 等额本金<small>对应主教程第9.3节 · 年金</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>贷款 100 万元、年利率 6%（月利率 0.5%）、30 年（360 期）。房贷的两种主流还款方式：<b>等额本息</b>（每月还款额固定）与<b>等额本金</b>（每月还固定本金 + 剩余本金利息，月供递减）。几乎每个家庭都会遇到这道选择题。</div>
+<div class="qa"><span class="lb">🙋 发生了什么（两种方式各还多少）</span>等额本息：每月约 5996 元，30 年总还款约 215.8 万（利息约 115.8 万）。等额本金：首月月供约 7194 元、逐月递减，总还款约 190.5 万（利息约 90.5 万）。<b>等额本金总利息少 25 万左右，但前期月供高出一大截</b>——银行把它包装成「哪种划算」的选择题，其实是现金流安排题。</div>
+<div class="thm"><span class="lb">🏛 财务学解释（第9.3节）</span>两种方式的利率完全相同、<b>谁也不比谁「划算」</b>——利息多少只取决于「本金余额×时间」：等额本金前期还掉的本金多，欠得快、利息自然少，代价是前期压力大。等额本息的本质是把整笔债做成一个<b>年金</b>（主教程例题 9-2 的公式），用「月供恒定」换你前期的现金流安全。真正该问的不是「哪种省利息」，而是：<b>以我的收入曲线，前 10 年每月多掏 1200 元会不会挤压生活质量与应急储备？</b></div>
+<div class="ex"><span class="lb">例题 · 提前还款划不划算</span>等额本息贷 100 万（月供 5996 元），已还 5 年（60 期），现想提前还 20 万。划不划算？<details class="sol"><summary>🔓 解</summary>
+<p>先看账：5 年共还 5996 × 60 ≈ 36 万元，其中利息约 27.8 万，<b>本金只还了约 8.2 万</b>——还欠银行约 91.8 万。<br>提前还 20 万后，剩余本金约 71.8 万。在利率不变的前提下，<b>提前还款的「收益率」恰好等于贷款利率 6%</b>——比任何无风险理财都高，所以只要闲钱没有超过 6% 的稳妥去处，提前还就是划算的（不计流动性需求）。<br>关键洞察：<b>等额本息前几年大部分月供都在付利息</b>——不是银行黑，是本金还没来得及还多少。</p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>月供问题是财务学送进每个家庭的活教材：年金现值定月供，「本金余额×时间」定利息。先排好自己的现金流，再谈省利息。</div>
+
+<h2 class="chapter" id="cs8">案例八 恒大：杠杆的尽头<small>对应主教程第13.2节 · 杠杆双刃剑</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>恒大曾是中国销售规模最大的房地产开发商，「高负债、高杠杆、高周转」的三高模式是行业标配的极致：拿地—抵押—借钱—再拿地，规模滚雪球式膨胀，2017 年前后销售额登顶行业，董事多年登顶富豪榜。</div>
+<div class="qa"><span class="lb">🙋 发生了什么</span>2021 年，三道红线等融资监管收紧 + 期房销售遇冷，恒大的滚动融资模式断链：公开违约、数以万亿计的负债（含大量预收房款与供应商欠款）暴露在阳光下，项目停工、财富管理产品兑付困难，进入债务重整。行业性的问题在恒大身上集中引爆：<b>杠杆放大了规模，也把生存押在「融资永不中断」上。</b></div>
+<div class="thm"><span class="lb">🏛 财务学解释（第13.2节）</span>第13.2节说过：杠杆在好年景锦上添花，坏年景雪上加霜，且高杠杆公司的死亡是非线性的。恒大有三重杠杆叠加：① <b>经营杠杆</b>——土地与在建工程是巨量固定投入；② <b>财务杠杆</b>——有息负债加供应链欠款；③ <b>结构杠杆</b>——预收房款本质是「对购房者的负债」，楼市一冷，来源枯竭。三条杠杆同向收紧时，第13.2节例题里「EBIT 微跌 → ROE 崩塌」的机制以万亿级重演。第8章的照妖镜同样有效：利息保障倍数恶化、经营现金流依赖「再融资闭环」、表外（合作开发、明股实债）藏债——年报附注里早有痕迹。</div>
+<div class="ex"><span class="lb">例题 · 算一算杠杆的反向放大</span>某地产公司资产 1000 亿：有息负债 700 亿（利率 8%），权益 300 亿。若项目毛利下行使 EBIT 从 120 亿降到 40 亿，两种年景的 ROE 各多少（税率按 25%，简化按期末数）？<details class="sol"><summary>🔓 解</summary>
+<p>好年景：利息 = 700 × 8% = 56 亿；税后利润 = (120 − 56) × 0.75 = 48 亿 → ROE = 48/300 = <b>16%</b>。<br>坏年景：税后利润 = (40 − 56) × 0.75 = <b>−12 亿</b> → ROE = <b>−4%</b>。<br>EBIT 跌了 67%，ROE 从 +16% 直接转负——<b>杠杆把 67% 的经营波动放大成了更猛烈的权益波动</b>；若 EBIT 再低，亏损会以同样机制继续放大。这就是「双刃剑」的数学形状。</p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>高杠杆模式能赢很多年，但只要输一次就可能出局。评估任何高杠杆公司（包括自己的家庭财务），先做「压力测试」：收入/利润跌一半，还得起利息吗？</div>
+
+<h2 class="chapter" id="cs9">案例九 苹果：史上最大的回购<small>对应主教程第13.4节 · 股利与回购</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>苹果在 2012 年前几乎不.flat 分红——乔布斯时代信条是「现金留着再投资」。随着现金储备累积到千亿美元级、而新业务的再投资回报有限，公司从 2012 年恢复分红，2013 年起启动大规模股票回购，此后累计向股东回馈超过 2 万亿美元量级，成为史上最大的资本回报计划。</div>
+<div class="qa"><span class="lb">🙋 发生了什么（为什么发债也要回购）</span>有趣的是：苹果账上现金虽然多，但大头在海外（旧税制下汇回要缴税）；与此同时美国本土发债利率极低。于是出现教科书级操作：<b>一边借钱（发债），一边回购股票</b>——用 2–3% 成本的债，置换回报远高于此的「自家股票」。回购注销股份 → 每股收益 EPS 被动提升 → 股价长期受益。</div>
+<div class="thm"><span class="lb">🏛 财务学解释（第13.4节）</span>这正是第13.4节「分红 vs 回购的取舍标尺」的完美演示：<b>留在公司内部的再投资回报率，是否高于股东自己拿钱去投资的回报率？</b>苹果的现实是：账上千亿现金找不到高于资本成本的再投资项目 → 钱应该还给股东；而「回购优于分红」的部分原因是税负效率与灵活性（回购可停，削减分红会被市场解读为坏信号——股利黏性）。发债回购则用上了第13.1节的 WACC 思想：债务成本低（还抵税），只要 WACC 低于股东回报，杠杆式回购在财务上自洽。</div>
+<div class="ex"><span class="lb">例题 · 回购如何抬高 EPS</span>某公司净利润 100 亿，股本 20 亿股，EPS = 5 元；股价 50 元。现以 50 元回购 2 亿股（100 亿元）注销。新 EPS 多少？<details class="sol"><summary>🔓 解</summary>
+<p>回购后股本 = 18 亿股；净利润不变 → EPS = 100 ÷ 18 ≈ <b>5.56 元</b>，提升约 <b>11%</b>。<br>代价：少 100 亿现金，若这 100 亿原本每年只赚 2%（2 亿），而公司整体回报要求 6%，回购就是理性分配。<br>注意边界：<b>回购提升 EPS 的前提是净利润不因回购而同等比例下滑</b>——借钱回购时利息会吃掉一部分利润，所以实赚幅度 = 退出资金的低回报与利率之差。</p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>分红与回购没有绝对优劣，标尺只有一根：钱留在体内创造的回报，是否跑得赢股东自己拿去的回报。现金充裕而无好项目时，「还给股东」才是负责任。</div>
+
+<h2 class="chapter" id="cs10">案例十 惠普 Autonomy：并购与商誉减值<small>对应主教程第5.4、12章 · 估值与减值</small></h2>
+<div class="tip"><span class="lb">🖼 背景</span>2011 年，惠普（HP）宣布以约 111 亿美元收购英国软件公司 Autonomy，溢价约为其市值的一倍以上——看重的是它「企业搜索与大数据」的高增长故事。</div>
+<div class="qa"><span class="lb">🙋 发生了什么</span>收购完成后仅一年多，惠普先后宣布：Autonomy 业务远不及预期，并指控其存在会计问题；对相关资产计提约 <b>88 亿美元</b>的减值（大部分与商誉相关），管理层动荡、股价重挫。这成为「高溢价并购 → 商誉悬顶 → 集中减值」的全球经典样本；国内 A 股 2018 年前后也出现过成批的商誉减值「爆雷潮」，逻辑一模一样。</div>
+<div class="thm"><span class="lb">🏛 财务学解释（第5.4、12章）</span>两个知识点串成一条线：① <b>并购定价</b>：111 亿买的是未来现金流的现值——本质上是一个超大型资本预算（第12章），出价时的折现假设（增长率、折现率）只要乐观一点，溢价就能合理化任何价格；② <b>商誉</b>：收购价超出被收购方可辨认净资产公允价值的部分记为商誉（第5.4节），它不是「虚无」，而是「对未来业绩的预付款」。被收购公司达不到预期 → 商誉减值 → 收购方利润被一次性砸穿。<b>买贵的代价，最后一定在利润表上现形。</b></div>
+<div class="ex"><span class="lb">例题 · 算一算商誉与减值</span>HP 以 111 亿收购，Autonomy 可辨认净资产公允价值仅 20 亿。商誉多少？若一年后评估：未来现金流现值仅剩 30 亿（减值测试）。该确认多少减值？<details class="sol"><summary>🔓 解</summary>
+<p>商誉 = 111 − 20 = <b>91 亿</b>（近八成的收购价买的是「未来」）。<br>减值测试：可收回金额 30 亿 vs 账面 111 亿 → 减值 ≈ <b>81 亿量级</b>（实际案例因具体口径略有差异，惠普计提约 88 亿）。<br>这笔减值当年直接把收购方利润打成巨亏——<b>付的是今天的现金，坏的是未来某年的利润</b>。</p></details></div>
+<div class="sum"><span class="lb">🎯 教训</span>并购是最贵的资本预算：出价那一刻就已决定结局。读年报看到巨额商誉，就问一句「它对应的那份未来业绩，兑现了吗？」——兑现不了，减值只是时间问题。</div>
+
+<h2 class="chapter" id="csr">复盘总表：十个案例一句话教训<small>考前/分析公司前最后过一遍</small></h2>
+<table>
+<tr><th>案例</th><th>对应章节</th><th>一句话教训</th></tr>
+<tr><td>安然</td><td>第8.4节 粉饰识别</td><td>表外藏债最危险——真相在附注里</td></tr>
+<tr><td>世通</td><td>第7.2节 资本化</td><td>费用塞进资产能骗时间，骗不了结局</td></tr>
+<tr><td>瑞幸</td><td>第7.1节 收入确认</td><td>收入要对上履约、现金和实物，三处有一处断就不成立</td></tr>
+<tr><td>乐视</td><td>第4.3、14章 现金流</td><td>利润决定体面，现金决定生死</td></tr>
+<tr><td>茅台/沃尔玛/银行</td><td>第8.3节 杜邦</td><td>ROE 的成分比高低重要：卖得赚、转得快、敢借钱</td></tr>
+<tr><td>沃尔玛</td><td>第14.1节 CCC</td><td>营运资本转得快，就是白捡无息资本</td></tr>
+<tr><td>房贷月供</td><td>第9.3节 年金</td><td>月供是年金现值，先排现金流再谈省利息</td></tr>
+<tr><td>恒大</td><td>第13.2节 杠杆</td><td>高杠杆能赢很多年，但输一次就出局</td></tr>
+<tr><td>苹果</td><td>第13.4节 股利回购</td><td>钱留在体内的回报跑不赢股东，就该还回去</td></tr>
+<tr><td>惠普 Autonomy</td><td>第5.4、12章 商誉</td><td>巨额商誉是对未来的预付款，兑现不了必然减值</td></tr>
+</table>
+<div class="tip"><span class="lb">延伸练习</span>挑最近一年财经新闻里的一家热点公司，模仿本书格式自己写一份「迷你案例」：🖼 背景 → 发生了什么 →🏛 用主教程哪一章解释 →🎯 一句话教训。写完三个，你对财务语言的运用就超过大多数只看新闻的人。</div>
+
+<div class="sum" style="margin-top:48px"><span class="lb">全书完</span>
+十个案例走完，主教程的知识点全部落地：<b>舞弊三条路（安然、世通、瑞幸）</b>教你看穿报表；<b>经营四堂课（乐视、杜邦、沃尔玛、房贷）</b>教你管理现金与理解生意；<b>决策三面镜（恒大、苹果、惠普）</b>教你评估杠杆、回报与出价。<br>
+<b>使用建议</b>：① 每读完一个案例，遮住🏛解释自己复述一遍；② 案例数字是量级近似，重要的是逻辑链；③ 找一份最新财经新闻，亲手写一份迷你案例——能输出，才是真的学会。</div>
+
+<p class="foot">《财务学与会计学经典案例集》· 10 个案例 + 复盘总表 · 生成于 2026-12-07 · 与主教程、保姆级教程、知识网站大全配套使用 · 建议浏览器全屏阅读（F11）</p>
+<h2 class="chapter" id="p4head" style="background:linear-gradient(135deg,#1e8449,#52be80);margin-top:90px">第四部分 知识网站与资源大全<small>学习 · 准则 · 数据 · 媒体 · 工具五类 40+ 网站与三套组合方案</small></h2>
+
+<h2 class="chapter" id="howWZ" style="margin-top:34px">怎么用这本网站大全<small>先搞清楚「我现在需要什么」，再去翻对应类别</small></h2>
+<div class="tip"><span class="lb">先问自己一句话</span>查财务资料卡住，永远只有五种情况：<b>① 概念看不懂</b>（→ 第一类：学习站）；<b>② 规则不确定</b>（→ 第二类：准则官方站）；<b>③ 数字找不到</b>（→ 第三类：数据平台）；<b>④ 行情/政策跟不上了</b>（→ 第四类：专业媒体）；<b>⑤ 想算不会算</b>（→ 第五类：工具模板）。对应到主教程的章节，每类网站下面都注明了「配哪一章用」。</div>
+<div class="flow">
+<span class="fnode hi">概念卡住<br><small>第一类 学习站</small></span><span class="farr">→</span>
+<span class="fnode">规则存疑<br><small>第二类 官方准则</small></span><span class="farr">→</span>
+<span class="fnode">查数字<br><small>第三类 数据平台</small></span><span class="farr">→</span>
+<span class="fnode">跟动态<br><small>第四类 专业媒体</small></span><span class="farr">→</span>
+<span class="fnode last">动手算<br><small>第五类 工具模板</small></span>
+</div>
+
+<h2 class="chapter" id="w1">一、学习知识类网站（看懂概念）<small>配主教程第1–11章 · 概念卡住时的第一站</small></h2>
+
+<h3 id="w1s1">1.1 英文综合学习站（免费为主）</h3>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:14%">语言/费用</th><th>内容与用法</th></tr>
+<tr><td>① AccountingCoach<br>accountingcoach.com 🌠💠</td><td>英文 · 主体免费</td><td><b>自学会计的标杆站</b>：33 个主题（借贷、调整分录、报表、比率……），每篇解释都配练习测验与 Q&A 库，由资深 CPA Harold Averkamp 创办。免费部分已足够自学全程；PRO 才含视频与证书。<b>用法</b>：按它的 A–Z 大纲过一遍，配主教程第1–8章。</td></tr>
+<tr><td>② Investopedia<br>investopedia.com 🌠🌐</td><td>英文 · 免费</td><td>财务金融的「在线词典之王」：几十万条术语、概念、教程文章。查术语最快（如 what is WACC），条目短、例子多。<b>用法</b>：当词典用，配主教程附录 D 中英对照表。</td></tr>
+<tr><td>③ Corporate Finance Institute（CFI）<br>corfinstitute.com 🌠💠</td><td>英文 · 部分免费</td><td>免费课程包含 Accounting Fundamentals（约 2.5 小时）、Reading Financial Statements（约 1.5 小时）等，自定进度、带模板。<b>用法</b>：财务报表方向第9–13章的换讲法复习。</td></tr>
+<tr><td>④ OpenStax《Principles of Accounting》<br>openstax.org 🌠🌐</td><td>英文 · 完全免费</td><td>同行评审的<b>免费正版教科书</b>（PageOne 资助项目），财务+管理会计两卷，可在线读、可下 PDF。<b>用法</b>：不想买教材的人，用它当系统课本。</td></tr>
+<tr><td>⑤ Coursera / edX<br>coursera.org · edx.org 🌠💠</td><td>英文 · 旁听免费</td><td>名校课程免费旁听（付费才要证书）：推荐宾大沃顿《Introduction to Financial Accounting》（Bushee 教授）。<b>用法</b>：想要课堂节奏与作业的人选它。</td></tr>
+<tr><td>⑥ Accountancy Knowledge<br>accountancyknowledge.com 🌠🌐</td><td>英文 · 免费</td><td>五门免费课（会计原理、财务会计、成本会计、财务原理、报表分析）+ 大量选择题与习题解答，结构清爽。<b>用法</b>：找题刷、自测用。</td></tr>
+<tr><td>⑦ Learn Accounting For Free<br>learnaccountingforfree.com 🌠🌐</td><td>英文 · 免费</td><td>全程视频课程（75+ 小时），带同步图示与随堂测验，速度可调。<b>用法</b>：喜欢「视频从头教到尾」的人。</td></tr>
+<tr><td>⑧ My Accounting Course<br>myaccountingcourse.com 🌠🌐</td><td>英文 · 免费</td><td>会计科目词典 + 比率计算器（现场输入数字就出结果），短平快。<b>用法</b>：查科目含义、快速验证比率计算。</td></tr>
+</table>
+
+<h3 id="w1s2">1.2 中文学习站</h3>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:14%">类型/费用</th><th>内容与用法</th></tr>
+<tr><td>① 中国大学 MOOC<br>icourse163.org 🌠🌐</td><td>高校课程 · 旁听免费</td><td>搜「会计学原理」「财务管理」「审计学」，多所高校完整开课，有测验与考试。</td></tr>
+<tr><td>② 学堂在线<br>xuetangx.com 🌠🌐</td><td>高校课程 · 旁听免费</td><td>清华系平台，财经类课程丰富；与 MOOC 二选一即可。</td></tr>
+<tr><td>③ 国家高等教育智慧教育平台<br>higher.smartedu.cn 🌠🌐</td><td>官方聚合 · 免费</td><td>教育部官方课程聚合站：国家级精品课（如东北财大基础会计学）都在这里能找到入口。</td></tr>
+<tr><td>④ 会计视野（中国会计视野）<br>esnai.com 🌠🌐</td><td>专业社区 · 免费</td><td>国内最专业的会计人社区：准则实务讨论、CPA 考试版块、实务问答，从业者浓度极高。</td></tr>
+<tr><td>⑤ 知乎 · 会计/财务话题<br>zhihu.com 🌠🌐</td><td>问答社区 · 免费</td><td>搜术语找通俗解释、搜「零基础学会计」找学习方法；只看高赞并交叉验证。</td></tr>
+<tr><td>⑥ B站（bilibili.com） EDUCATION 区 🌠🌐</td><td>视频 · 免费</td><td>央财会计学基础 52 讲、清华肖星财务思维课、对外经贸张新民报表分析等完整公开课（详见保姆级教程 R.3 的精选清单与防坑建议）。</td></tr>
+</table>
+<div class="tip"><span class="lb">英文站要不要怕？</span>不要。学习站的英文比新闻简单得多（句式固定、术语重复），配合浏览器「划词翻译」完全可读。而且<b>同一概念多读一次英文定义，中文理解反而更深</b>——很多中文译名（如「谨慎性/Prudence」「应付账款/Payables」）对照着看才明白本义。路线建议：中文打底 → 英文查证。</div>
+
+<h2 class="chapter" id="w2">二、准则与监管官方网站（查原文）<small>规则拿不准时，这里是一审终审</small></h2>
+
+<h3 id="w2s1">2.1 中国官方</h3>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:20%">主管/性质</th><th>查什么、怎么用</th></tr>
+<tr><td>① 财政部会计司<br>kjs.mof.gov.cn 🌠🌐</td><td>政府 · 免费</td><td><b>企业会计准则的中文权威原文与解读</b>：准则正文、应用指南、修订征求意见。对某个处理方式有疑问时，来这里找原文条款。</td></tr>
+<tr><td>② 中国注册会计师协会<br>cicpa.org.cn 🌠🌐</td><td>行业协会 · 免费</td><td>CPA 考试大纲、报名、行业通告。想系统学习的人，直接用其《会计》《财务成本管理》大纲当学习清单。</td></tr>
+<tr><td>③ 中国证券监督管理委员会<br>csrc.gov.cn 🌠🌐</td><td>政府 · 免费</td><td>上市公司信息披露规则、处罚公告。研究「这家公司为什么被罚」是学报表粉饰（主教程第8.4节）的活教材。</td></tr>
+<tr><td>④ 国家税务总局<br>chinatax.gov.cn 🌠🌐</td><td>政府 · 免费</td><td>税法原文与办税指南；主教程第7.4节「税会差异」的政策依据都在这里。</td></tr>
+<tr><td>⑤ 全国人大财经委/国务院国资委相关频道 🌠🌐</td><td>政府 · 免费</td><td>关注《会计法》《证券法》修订动态；法律层面的最终依据。</td></tr>
+</table>
+
+<h3 id="w2s2">2.2 国际准则与监管（学英文披露用）</h3>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:20%">机构/性质</th><th>查什么、怎么用</th></tr>
+<tr><td>① IFRS 基金会<br>ifrs.org 💠</td><td>准则制定机构 · 部分免费</td><td>国际财务报告准则（IFRS/IAS）原文与释义；基础摘要在「Standards」区可免费浏览。读美股以外国际公司年报时对照。</td></tr>
+<tr><td>② FASB<br>fasb.org 💠</td><td>准则制定机构 · 部分免费</td><td>美国公认会计原则（US GAAP，ASC 准则汇编）；免费版可查条款编号与基本内容。</td></tr>
+<tr><td>③ SEC EDGAR<br>sec.gov/edgar 🌠🌐</td><td>美国政府 · 免费</td><td><b>美股年报（10-K）、季报（10-Q）一手原文库</b>，全部免费下载。学英文三张表与附注阅读的第一现场；查一家美国公司就搜它的名字。</td></tr>
+<tr><td>④ 巨潮资讯网<br>cninfo.com.cn 🌠🌐</td><td>官方指定披露平台 · 免费</td><td><b>A 股年报、公告一手原文库</b>（证监会指定）。把主教程第4、8章的读表动作拿真实年报练手，就从这里下载 3–5 份年报。</td></tr>
+<tr><td>⑤ 港交所披露易<br>hkexnews.hk 🌠🌐</td><td>官方披露平台 · 免费</td><td>港股年报与公告原文；想读「中英双语的成熟公司披露」可从蓝筹股入手。</td></tr>
+</table>
+<div class="tip"><span class="lb">用法提醒</span>准则站是「字典」不是「课本」：不要试图从准则原文入门（那是给已有基础的人查证用的）。正确姿势：先用学习站/主教程学概念 → 有分歧时来官方站查原文 → 查到原文那种「原来如此」的感觉，就是概念真正扎稳的标志。</div>
+
+<h2 class="chapter" id="w3">三、数据与行情平台（查数字）<small>配主教程第4、8、11章 · 分析一家公司从这里取数</small></h2>
+
+<h3 id="w3s1">3.1 宏观与经济数据</h3>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:20%">机构/语言</th><th>查什么、怎么用</th></tr>
+<tr><td>① FRED（圣路易斯联储）<br>fred.stlouisfed.org 🌠🌐</td><td>美联储 · 英文</td><td>全球最好用的宏观经济数据库：GDP、CPI、利率、汇率，一键作图可下载。<b>用法</b>：学完宏观相关内容后，拿真实数据重画一遍走势。</td></tr>
+<tr><td>② 世界银行公开数据<br>data.worldbank.org 🌠🌐</td><td>国际组织 · 英文</td><td>跨国比较（增长、通胀、债务水平）的第一站，口径统一、可导出。</td></tr>
+<tr><td>③ IMF 数据站<br>imf.org 🌠💠</td><td>国际组织 · 英文</td><td>World Economic Outlook 数据库：各国增长与通胀预测，写比较分析时的权威引用源。</td></tr>
+<tr><td>④ 国家统计局<br>stats.gov.cn 🌠🌐</td><td>政府 · 中文</td><td>国内 GDP、CPI、PPI、PMI 一手数据；「国家数据」子站可查时间序列。</td></tr>
+<tr><td>⑤ 中国人民银行<br>pbc.gov.cn 🌠🌐</td><td>央行 · 中文</td><td>社融、M2、LPR、货币政策执行报告——分析国内流动性环境的一手来源。</td></tr>
+</table>
+
+<h3 id="w3s2">3.2 公司与市场数据</h3>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:20%">覆盖/语言</th><th>查什么、怎么用</th></tr>
+<tr><td>① Yahoo Finance<br>finance.yahoo.com 🌠🌐</td><td>全球 · 英文</td><td>美股与全球行情、财报摘要、关键比率现成表（P/E、ROE 等）。<b>用法</b>：快速看一眼公司概况，深究仍要回年报原文。</td></tr>
+<tr><td>② Stock Analysis<br>stockanalysis.com 🌠🌐</td><td>美股 · 英文</td><td>界面干净的免费财报数据库：十年财务序列、同行对比，导出方便。学第8章比率时拿它验算。</td></tr>
+<tr><td>③ Macrotrends<br>macrotrends.net 🌠🌐</td><td>美股 · 英文</td><td>把每个财务科目画成 10–50 年长曲线，看「长期趋势」的绝佳工具；毛利率、周转率的行业横向比较一目了然。</td></tr>
+<tr><td>④ 东方财富 / 同花顺<br>eastmoney.com · 10jqka.com.cn 💠🌐</td><td>A股 · 中文</td><td>国内行情与现成财务指标，F10 页面一页看全公司股本、分红、报表摘要。数据以「快」见长，深读仍回巨潮原文。</td></tr>
+<tr><td>⑤ 雪球<br>xueqiu.com 💠🌐</td><td>跨市场 · 中文</td><td>社区+数据混合体：看讨论贴学「别人怎么读财报」（保持独立判断），个股页有基本财务数据。</td></tr>
+<tr><td>⑥ 理杏仁<br>lixinger.com 💠</td><td>A股/港股 · 中文</td><td>量化化的财务数据站：历史估值分位（P/E、P/B 百分位）做得好，配主教程第11章的相对估值使用。</td></tr>
+</table>
+<div class="ex"><span class="lb">例题 · 五步取数流程</span>想分析一家 A 股公司，从查数据到算比率，网站怎么串起来用？<details class="sol"><summary>🔓 解</summary>
+<p>① 巨潮资讯下载<b>最近三年年报</b>（原文最可靠）→ ② 东方财富/同花顺 F10 快速扫一眼关键指标现成值 → ③ 理杏仁查当前估值的<b>历史分位</b>（贵不贵）→ ④ 用 Macrotrends/Stock Analysis 的方法（若它有美股同行，直接对比）→ ⑤ 自算核心比率（第8章）与平台给的数对账，<b>对不上就说明口径不同——查明口径再做比较</b>。<br>原则：<b>现成数据平台管「快」，年报原文管「准」，两者都要。</b></p></details></div>
+
+<h2 class="chapter" id="w4">四、专业媒体与研究（跟动态）<small>配主教程第8、11章 · 学完之后靠它保持手感</small></h2>
+<table>
+<tr><th style="width:26%">网站</th><th style="width:20%">定位/语言</th><th>读什么、怎么用</th></tr>
+<tr><td>① The Economist《经济学人》<br>economist.com 💠🌐</td><td>财经综合 · 英文</td><td>每周用框架分析时事；读法：先猜作者用什么模型/逻辑，再看论证是否成立。</td></tr>
+<tr><td>② The Wall Street Journal<br>wsj.com 💠</td><td>财经日报 · 英文</td><td>美国财经新闻标准源；每月有少量免费额度，公司版块与「数字解读」值得跟。</td></tr>
+<tr><td>③ Bloomberg<br>bloomberg.com 💠🌐</td><td>市场资讯 · 英文</td><td>部分新闻与视频免费；行情页免登录可查，做「市场发生了什么」的快速参考。</td></tr>
+<tr><td>④ 财新网<br>caixin.com 💠🌐</td><td>深度财经 · 中文</td><td>国内深度财经报道代表（部分付费）；读公司调查与政策解读，练「从报道回到报表」的功夫。</td></tr>
+<tr><td>⑤ 第一财经<br>yicai.com 💠🌐</td><td>日常财经 · 中文</td><td>日常免费、更新快；当国内财经新闻的默认源，读完用第8章框架核对数字。</td></tr>
+<tr><td>⑥ MarketWatch / 财联社<br>marketwatch.com · cls.cn 💠🌐</td><td>快讯 · 中英</td><td>快讯型：看盘时段的动态源。注意快讯只给「事件」，不给「分析」——分析要自己回报表。</td></tr>
+</table>
+<div class="tip"><span class="lb">媒体使用纪律</span>三个一律：① 媒体说某公司「暴雷/大涨」，一律先回数据平台核对关键数字；② 媒体的「专家点评」一律当假设而非结论；③ 每周固定 2–3 篇深度稿即可，快讯刷多只会焦虑不会长进。<b>媒体负责提出问题，报表负责回答问题。</b></div>
+
+<h2 class="chapter" id="w5">五、练习、工具与模板（动手算）<small>配主教程第9–14章 · 财务是算出来的，不是看出来的</small></h2>
+<table>
+<tr><th style="width:26%">工具/网站</th><th style="width:20%">类型/费用</th><th>怎么用</th></tr>
+<tr><td>① Excel / WPS 财务函数 💠🌐</td><td>本地工具</td><td>必会五函数：<b>=PV() =FV() =RATE() =NPV() =IRR()</b>——把主教程第9–12章每道例题用函数重算一遍；再加数据透视表做第8章的报表结构分析。</td></tr>
+<tr><td>② AccountingCoach 练习区<br>accountingcoach.com/quizzes 💠🌐</td><td>题库 · 大量免费</td><td>每个主题配测验、填字、闪卡；学完主教程一章做一次对应测验。</td></tr>
+<tr><td>③ 财务计算器 App（金融计算器类）💠🌐</td><td>手机 App</td><td>NPV/IRR/年金随时算；选支持「P/Y 设置」的标准财务计算器（如 BA II Plus 模拟器）。</td></tr>
+<tr><td>④ Google Sheets / 在线模板 🌠💠</td><td>模板 · 免费</td><td>搜「personal balance sheet」「monthly cash flow template」拿现成模板，把自己的家庭账套进资产负债表/现金流量表的框架——<b>用自己的数据学得最快</b>。</td></tr>
+<tr><td>⑤ CFI 免费模板库<br>corporatefinanceinstitute.com 💠🌐</td><td>模板 · 部分免费</td><td>三表联动、折旧表、DCF 模板可下载；学完第11–12章后照着模板搭一次自己的模型。</td></tr>
+<tr><td>⑥ AnnualReports.com 🌠🌐</td><td>年报聚合 · 英文</td><td>全球公司年报聚合下载站；做「同行业三家对比」作业时的取材地。</td></tr>
+</table>
+
+<h2 class="chapter" id="plan">六、三套现成组合方案<small>别收藏就完事——选一套，本周就开始</small></h2>
+<table>
+<tr><th style="width:18%">方案</th><th>组合</th><th>适合谁</th></tr>
+<tr><td><b>方案 A：中文速成</b></td><td>主教程（体系）+ B站央财《会计学基础》（视频）+ 巨潮资讯（年报原文）+ 东方财富（数据）</td><td>零基础、习惯中文、想快速读懂 A 股年报</td></tr>
+<tr><td><b>方案 B：双语系统</b></td><td>主教程 + OpenStax 会计两卷（教材）+ AccountingCoach（练习）+ SEC EDGAR/巨潮（原文）</td><td>有考研/求职需求、能接受英文阅读</td></tr>
+<tr><td><b>方案 C：投资实战</b></td><td>主教程第9–14章 + 理杏仁/Macrotrends（估值分位与长趋势）+ 财新/第一财经（动态）+ Excel 五函数（动手）</td><td>目标是自管投资组合、评估公司价值</td></tr>
+</table>
+<div class="sum"><span class="lb">全书要点回顾</span>
+<p>① 五类网站对应五种需求：<b>学习 → 准则 → 数据 → 媒体 → 工具</b>，卡住时先判断自己属于哪一类，别盲目乱搜。<br>② 官方站是「最终裁判」：准则看财政部/IFRS，数据看统计部门/披露平台，媒体说法一律回原文核对。<br>③ 免费资源已足够完成从零到入门的全部学习；付费只买「省时间」的服务，不买「安全感」。<br>④ 最重要的一条：<b>网站再多，动手才算数</b>——挑一套组合方案，把每学完的一章拿真实数据重算一遍。</p></div>
+
+<p class="foot">《财务学与会计学知识网站大全》· 五类 40+ 网站 + 三套组合方案 · 生成于 2026-12-05 · 与主教程、保姆级教程配套使用 · 建议浏览器全屏阅读（F11）</p>
+</main>
+</div>
+<button id="top" title="回到顶部">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 移动端：目录为顶部细条，点按标题展开/收起（默认收起）
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 目录章节分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=document.createElement('div');grp.className='grp open';ch.after(grp);
+  let n=grp.nextSibling;
+  while(n && !(n.classList && n.classList.contains('ch'))){const nx=n.nextSibling;grp.appendChild(n);n=nx;}
+  const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=grp.children.length+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return; grp.classList.toggle('open'); });
+});
+// 自测模式：一键展开/收起全部解答
+const allSol=document.querySelectorAll('details.sol');
+document.getElementById('btnOpen').onclick=()=>allSol.forEach(d=>d.open=true);
+document.getElementById('btnClose').onclick=()=>allSol.forEach(d=>d.open=false);
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>
+
+
+
+
+

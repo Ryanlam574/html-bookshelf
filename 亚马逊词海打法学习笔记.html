@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊词海打法 · 学习笔记</title>
+<style>
+  :root {
+    --accent: #e47911;
+    --dark: #232f3e;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --border: #e3e6ea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: #2d3436;
+    line-height: 1.75;
+  }
+  header {
+    background: linear-gradient(135deg, var(--dark) 0%, #37475a 100%);
+    color: #fff;
+    padding: 40px 24px 32px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 8px; font-size: 28px; }
+  header p { margin: 0; opacity: .85; font-size: 14px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
+  nav.toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 24px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { margin: 0 0 10px; font-size: 16px; color: var(--accent); }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 40px; }
+  nav.toc a { color: #2d3436; text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  section h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+  }
+  section h3 { font-size: 16px; margin: 20px 0 8px; color: var(--dark); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #f0f3f7; font-weight: 600; }
+  .tip {
+    background: #fff8ee;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .warn {
+    background: #fdecec;
+    border-left: 4px solid #d63031;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .good {
+    background: #eafaf1;
+    border-left: 4px solid #27ae60;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .checklist { list-style: none; padding-left: 0; font-size: 14px; }
+  .checklist li { padding: 4px 0 4px 26px; position: relative; }
+  .checklist li::before {
+    content: "☐";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 16px;
+  }
+  .summary {
+    background: var(--dark);
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  code { background: #eef1f5; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  footer { text-align: center; color: #999; font-size: 12px; padding-bottom: 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>亚马逊词海打法 · 学习笔记</h1>
+  <p>整理自 7 份词海专项文档 · 2026-12</p>
+</header>
+<div class="wrap">
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">什么是词海：核心认知</a></li>
+    <li><a href="#s2">词海词 vs 漏斗词</a></li>
+    <li><a href="#s3">词库从哪来：三类提示词</a></li>
+    <li><a href="#s4">三万词打法：完整链路</a></li>
+    <li><a href="#s5">词海广告设置 8 条铁律</a></li>
+    <li><a href="#s6">假 ACoS 排查：一词一活动</a></li>
+    <li><a href="#s7">新品 2-3 评破冰</a></li>
+    <li><a href="#s8">老链接激活词海 SOP</a></li>
+    <li><a href="#s9">词海与漏斗共存规则</a></li>
+    <li><a href="#s10">三阶段预算分配</a></li>
+    <li><a href="#s11">案例：3 大词换 120 词</a></li>
+    <li><a href="#s12">案例集：Rufus/Alexa 实测</a></li>
+    <li><a href="#s13">案例：床架 AEO 优化</a></li>
+    <li><a href="#s14">广告花不出去三步排查</a></li>
+    <li><a href="#s15">词海的三个不变本质</a></li>
+    <li><a href="#s16">四种翻车与避坑总表</a></li>
+    <li><a href="#s17">补充篇：词源工具箱</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2>一、什么是词海：核心认知</h2>
+  <p><strong>词海</strong>是建立在亚马逊 AI 导购（Alexa / Rufus 对话框）上的广告打法：不是手动开几千个广告，而是通过少量广告活动，让系统按<strong>词根语义</strong>去匹配海量用户提问，从而"打出"成千上万个触发词。</p>
+  <div class="tip">两句话总结：<br>① 3 万个词不是开 3 万个广告，而是通过开广告，打出 3 万个词（触发词数量 ≠ 后台投放词数量）。<br>② 一个成熟的词海卖家，平均一条链接打 1 万个词完全没有问题。</div>
+  <h3>底层流量逻辑变化</h3>
+  <p>亚马逊流量逻辑已从「固定核心大词出单」升级为「海量语义搜索意图匹配出单」。固守传统几个大词引流的链接，流量结构单一、ACOS 居高不下，会被词海的长尾流量全面反超。</p>
+  <h3>词海打的是什么流量</h3>
+  <p>买家登录账号后，页面右上角的 AI 导购（Alexa 对话框）。用户带着明确问题提问，亚马逊推荐 6~8 条产品——<strong>词海抢的就是这个推荐位</strong>。一句话即一个关键词类型，如 <code>what lighting is good for reading in bed without glare</code>。</p>
+  <div class="summary">一句话记住：词海做的不是"排名"，是"词量"——把词量从少打到多，海量命中用户的购物意图。</div>
+</section>
+
+<section id="s2">
+  <h2>二、词海词 vs 漏斗词：五维度对照</h2>
+  <table>
+    <tr><th>维度</th><th>漏斗关键词</th><th>词海关键词</th></tr>
+    <tr><td>底层算法</td><td>A9 关键词检索（文字匹配）</td><td>Alexa / Rufus AI 导购算法</td></tr>
+    <tr><td>流量来源</td><td>亚马逊搜索框、搜索页</td><td>AI 对话框问答</td></tr>
+    <tr><td>词形态</td><td>名词短语，短、实体词为主，搜索量大但偏泛</td><td>属性词根、场景描述、完整口语问句，长句居多</td></tr>
+    <tr><td>投放思路</td><td>抢占关键词搜索席位，冲排名冲销量</td><td>海量覆盖购物意图，不冲排名也没有排名</td></tr>
+    <tr><td>流量特点</td><td>词量有限，大词内卷严重，CPC 高</td><td>海量动态 query，长尾多，竞争低、CPC 低、转化率更高</td></tr>
+  </table>
+  <div class="tip">考核口径不同：漏斗的词有搜索量数据可看，核心动作是冲排名；词海的词没有搜索量数据可看，核心动作是海量覆盖意图，<strong>考核出单和 CPA，不是排名</strong>。</div>
+</section>
+
+<section id="s3">
+  <h2>三、词库从哪来：三类提示词</h2>
+  <p>词海的主力词库 = <strong>Alexa 对话框里的自然问句 / 短语 / 口语化提示词</strong>。这类词在 ABA 和第三方工具里查不到（它们只收录有搜索量的词），必须用八面马 AI 的 Alexa 导购洞察抓取。</p>
+  <table>
+    <tr><th>类型</th><th>用户提问示例</th><th>机制说明</th></tr>
+    <tr><td>完整问句</td><td>推荐一下适合徒步不漏水的保温杯</td><td>场景+痛点俱全的口语长句，系统据此推荐 6~8 条产品</td></tr>
+    <tr><td>组合问句</td><td>哪一个杯子适合小孩上学防摔</td><td>人群+场景+需求组合；广告里开同一句 = 完全命中</td></tr>
+    <tr><td>词根组合</td><td>杯子 / 不锈钢 / 防漏 / 登山</td><td>1 个产品词根 + 3 个属性词根，不是完整关键词，数量庞大</td></tr>
+  </table>
+  <div class="warn"><strong>命门：</strong>这类提示词几乎没搜索量，ABA / 第三方工具查不到。也正因如此，竞争低、CPC 低、转化高。</div>
+  <h3>为什么要投词根组合和问句</h3>
+  <p>只有开了广告，亚马逊才知道你的链接有这些词根可以匹配，AI 才会把你推荐给提问的买家。验证方法：翻广告后台的<strong>客户搜索词报告</strong>——里面偶尔冒出的词根组合和问句，就是你运气好碰到过的 Alexa 对话框流量。词海要做的，就是把这点运气变成系统性放量。</p>
+  <h3>词根问句挖掘四步</h3>
+  <ol>
+    <li><strong>列词根</strong>：产品词根（杯子/保温壶/儿童水壶）+ 属性词根（材质/功能/场景/人群）全列出来</li>
+    <li><strong>做组合</strong>：词根两两、三三组合；属性+场景+人群组装成完整口语问句</li>
+    <li><strong>开投放</strong>：全部拿去开词海广告，竞价给低位，靠词量取胜</li>
+    <li><strong>循环放大</strong>：每周看搜索词报告，跑出单的保留加量，长期无曝光的清理替换</li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2>四、三万词打法：完整链路</h2>
+  <p>这是一个循环：<strong>抓提示词库 → Listing 埋词喂 AI → 词海拓词 → 持续筛选 + 否定 + 扩词根</strong></p>
+  <table>
+    <tr><th>步骤</th><th>动作</th></tr>
+    <tr><td>STEP 1 · 采集词库</td><td>用八面马把类目里所有提示词采集一遍，拆解属性：人群 / 场景 / 痛点 / 适配</td></tr>
+    <tr><td>STEP 2 · Listing 前置适配</td><td>开广告前先让 Alexa / Rufus 读懂这条链接。标题、五点、A+、Search Term、QA 全部<strong>场景化、问答式</strong>描述，不堆词；补齐产品参数与对比信息</td></tr>
+    <tr><td>STEP 3 · 词海广告</td><td>投 Alexa 提示词，形式 SP 广泛 / 词组。系统按词根语义匹配海量提问：匹配到 1 个提问 = 1 个词，3 万个提问 = 3 万个词</td></tr>
+    <tr><td>STEP 4 · 持续迭代</td><td>每周拉搜索词报告：好词保留放大，差词坚决否定，每周补新提示词根</td></tr>
+  </table>
+  <div class="warn"><strong>词源红线：</strong>词海用的词库 ≠ ABA 高搜词 ≠ 第三方反查关键词。给 Alexa 的词必须来自对话框内容本身，否则投出去不触发——看着几千词，实际触发率接近 0。</div>
+  <div class="summary">3 万个词是广告触发的词的数量，不是你在后台手动设置的投放词数量，两者有本质区别。</div>
+</section>
+
+<section id="s5">
+  <h2>五、词海广告设置 8 条铁律</h2>
+  <table>
+    <tr><th>#</th><th>设置项</th><th>要点</th></tr>
+    <tr><td>1</td><td>关键词属性分类</td><td>先拆属性再分级别：核心泛词 → 一级 → 二级 → 三级</td></tr>
+    <tr><td>2</td><td>活动结构</td><td><strong>一词一活动</strong>，从二级词开始投放</td></tr>
+    <tr><td>3</td><td>匹配类型</td><td>广泛 / 词组视类目而定；<strong>绝不能开精准</strong>——精准是漏斗广告放大词、冲排名时才用的</td></tr>
+    <tr><td>4</td><td>竞价模式</td><td>「提高和降低」，容易出数据</td></tr>
+    <tr><td>5</td><td>出价与百分比</td><td>出价不重要，重要的是百分比</td></tr>
+    <tr><td>6</td><td>Sponsored Prompts</td><td>后台不能手动设置，是词海打出来后系统默认生成；绑定 ASIN / 品牌，依赖 Listing 语义质量承接 Alexa 推荐流量</td></tr>
+    <tr><td>7</td><td>否定</td><td>优先否定完全无关的品类 + 纯咨询无购买意图的词（如"尺寸怎么量""质保政策"这类纯问答词）</td></tr>
+    <tr><td>8</td><td>避坑红线</td><td><strong>不要把成千上万条词批量导入后台做精准投放</strong></td></tr>
+  </table>
+  <h3>第 1 条展开：属性分级与投放起点</h3>
+  <table>
+    <tr><th>级别</th><th>例子</th><th>投放定位</th></tr>
+    <tr><td>核心泛词</td><td>bluetooth earbuds</td><td>属性最宽，不做主力投放</td></tr>
+    <tr><td>一级大词</td><td>waterproof bluetooth earbuds</td><td>人群仍偏杂，谨慎</td></tr>
+    <tr><td>二级词</td><td>IP68 waterproof earbuds</td><td>★ 词海从这里开始投</td></tr>
+    <tr><td>三级及以下</td><td>IP68 waterproof earbuds for swimming</td><td>属性叠加，匹配与出单概率最高</td></tr>
+  </table>
+  <div class="warn"><strong>第 8 条展开：</strong>把上万条词导入后台做精准投放——这不是词海，跟词海一点关系都没有。后果：广告要么跑不出来，要么花费巨高不出单，还容易高 ACoS、限流、匹配混乱。</div>
+</section>
+
+<section id="s6">
+  <h2>六、假 ACoS 排查：多词一活动 = 高花费捡漏</h2>
+  <h3>现象</h3>
+  <p>广告面板 ACoS 11%、转化率 10%，数据好到不像话。点开活动一看，里面塞了 3 个词：</p>
+  <table>
+    <tr><th>词</th><th>曝光</th><th>点击</th><th>订单</th><th>真相</th></tr>
+    <tr><td>词A</td><td>8,000</td><td>20</td><td>1 单</td><td>能拿流量但转化率只有 5%，实际 ACoS 很高</td></tr>
+    <tr><td>词B</td><td>30</td><td>1</td><td>1 单</td><td>捡漏运气单，转化率 100% 但完全不可参考</td></tr>
+    <tr><td>词C</td><td>0</td><td>0</td><td>0 单</td><td>同活动内预算被大词抢走，长期 0 曝光</td></tr>
+  </table>
+  <p>整体 ACoS 11% 被词 B 的运气单强行拉低；转化率 10% 同理被强行拉高。把 B、C 拿掉，表现其实很差。</p>
+  <h3>多词一活动的四重伤害</h3>
+  <ul>
+    <li>关键词独立竞价失效：词A 转化差，也无法单独压价止损</li>
+    <li>独立权重失效：每个词无法分别积累数据和表现</li>
+    <li>预算被大词垄断：同活动内亚马逊把预算倾斜给搜索量大的词，词B 一个月可能只有 30 个曝光</li>
+    <li>词海「铺量、多点开花、匹配精准搜索意图」的框架被彻底废掉——变成高花费捡漏</li>
+  </ul>
+  <div class="tip">判断标准：一天 30 个曝光还能接受；<strong>一个月只有 30 个曝光，那就不是词海，是捡漏。</strong></div>
+  <h3>正确调整：一词一活动</h3>
+  <ul>
+    <li><strong>词A 类（有量无质）</strong>：独立活动，预算压到 10 点击/天以内（5 点击也行），先止损再观察</li>
+    <li><strong>词B / 词C 类（精准意图）</strong>：独立活动，曝光保底 100/天，独立预算独立竞价——这类词转化率会非常高</li>
+    <li><strong>规模化</strong>：开到上百个广告活动各自积累权重，轮番出单（100 个活动里 30 个出单、每个出 1 单，单量稳、订单来源分散）</li>
+  </ul>
+  <div class="good">关于「开 100 个会不会太多」：投产高、每天花费不多、转化率高——为什么不开？不要把自己陷在思维陷阱里。</div>
+</section>
+
+<section id="s7">
+  <h2>七、新品 2-3 评破冰</h2>
+  <div class="good"><strong>核心结论：</strong>词海不是靠堆评论数量起量，对评论数量门槛远低于传统漏斗广告。新品仅 2-3 条高质量评论、4.7~4.8 评分，就有机会直接跑出单量。</div>
+  <h3>底层原理</h3>
+  <p>词海打的是 Alexa 对话框的问答式自然流量。Alexa 推不推你，看的是：</p>
+  <ol>
+    <li><strong>评论质量</strong>——评论真实、高分，内容匹配产品核心诉求</li>
+    <li><strong>QA 质量</strong>——问答是否覆盖买家核心痛点、产品卖点</li>
+    <li><strong>关键词命中</strong>——Listing 文案是否埋好用户真实提问的长尾词</li>
+  </ol>
+  <h3>词海对新链接友好的三个原因</h3>
+  <ul>
+    <li><strong>绕开评论数量短板</strong>：靠 QA 和 Listing 文案承接用户问题，用少量高质量评论建立 Alexa 推荐</li>
+    <li><strong>流量意向更精准</strong>：对话框用户带着明确问题来，早期订单快速积累转化信号，为后续漏斗广告铺路</li>
+    <li><strong>早期广告成本更低</strong>：少评新品直接开漏斗 CPC 高、转化差；词海可低成本拿种子订单。典型对比：漏斗点 20 次出一单，词海点 3-5 次出一单，ACoS 拉开数倍</li>
+  </ul>
+  <h3>启动前必做 4 件事</h3>
+  <ol>
+    <li><strong>词库准备</strong>：用八面马抓 Alexa 对话框内容，搭专属词海词库（不是 ABA、不是反查词）</li>
+    <li><strong>打磨 QA</strong>：至少 5 条，把 Alexa 高质量推荐的形式挖出来埋进文案</li>
+    <li><strong>优化 Listing</strong>：标题、五点、A+ 埋好核心长尾词，适配问答式搜索</li>
+    <li><strong>高质量评论</strong>：至少 2-3 条真实评论，评分 4.7+，紧扣核心卖点（工艺/芯片/结构 + 具体好处）</li>
+  </ol>
+  <div class="warn"><strong>典型避坑：</strong>① 词海灌 ABA 大词 → 触发率接近 0；② QA 是客服口吻 → Alexa 不会引用你；③ 评论全是 good / bad 灌水 → 看不到核心卖点 = 不推荐。</div>
+</section>
+
+<section id="s8">
+  <h2>八、老链接激活词海 SOP</h2>
+  <p>认知纠偏：词海不只适合新品。在 Alexa AI 算法体系下<strong>没有类目不适合词海</strong>。老品破局 = 复盘流量结构 + 针对性补短板。</p>
+  <h3>第一步：流量结构复盘（三类）</h3>
+  <table>
+    <tr><th>结构</th><th>特征</th><th>词海解法</th></tr>
+    <tr><td>大词为主、花费高</td><td>依赖大词、CPC 高、利润薄，传统调价已无空间</td><td>批量布局 2-5 级精准长尾稀释大词占比；用 SBC 品牌广告承接部分大词精准流量</td></tr>
+    <tr><td>大词为主、花费低</td><td>权重好、成本优，但流量入口单一</td><td>重点切入三四五级精细化长尾（细分场景/人群/属性），快速拉升流量体量</td></tr>
+    <tr><td>长尾词为主</td><td>看是一二级长尾还是三四五级长尾出单</td><td>三四五级为主 → 补一二级词根精准广告冲大词排名；一二级为主 → 深耕下沉三四五级超细分长尾</td></tr>
+  </table>
+  <div class="warn"><strong>误区：</strong>开一级、二级长尾广泛 ≠ 词海。一级二级词根范围太大，无法精准控制 AI 词条匹配范围。</div>
+  <h3>第二步：Listing 轻优化（适配 AI 算法）</h3>
+  <ul>
+    <li><strong>词根精准聚焦</strong>：不盲目堆词，优先布局搜索量大、成交高、转化稳定的核心词根，叠加场景/人群/属性词根</li>
+    <li><strong>详情页重写</strong>：语句通顺、贴合口语化表达、自然植入高价值词根；重点适配 Specific Info 板块（AI 重点抓取权重位）</li>
+    <li><strong>配套优化</strong>：QA、Review 持续布局口语化问答、场景化痛点、高频用户疑问</li>
+  </ul>
+  <div class="summary">老品介入词海无需重起链接、无需大额投入，微调结构即可实现单量回升、广告成本下降、利润提升。</div>
+</section>
+
+<section id="s9">
+  <h2>九、词海与漏斗共存规则</h2>
+  <div class="good"><strong>核心结论：</strong>不存在竞争。不抢位置 → 不抢 CPC → 不存在「词海打乱漏斗」。而且相互促进：词海做得好，漏斗会更好；漏斗做得好，词海更轻松。</div>
+  <h3>两套广告的定位分工</h3>
+  <table>
+    <tr><th></th><th>漏斗广告</th><th>词海广告</th></tr>
+    <tr><td>战场</td><td>搜索结果页（TOS / ROS / PP）</td><td>Alexa / Rufus 对话框推荐流量</td></tr>
+    <tr><td>核心动作</td><td>核心词卡位、冲首页、拉动自然排名</td><td>拿 AI 推荐的、无搜索或超低搜索但数量庞大的提示词</td></tr>
+    <tr><td>一句话</td><td>做排名的：把排名从这里打到那里</td><td>做词量的：把词量从这么少打到这么多</td></tr>
+  </table>
+  <h3>为什么不竞争：三个硬规则</h3>
+  <ol>
+    <li>竞争的前提：必须是<strong>同一个词 + 竞争同一个位置</strong>，两条都要满足</li>
+    <li>同一个 ASIN 开两条广告，不可能出现在同一个广告位置（开 1000 条，某个位置也只有 1 条能上）</li>
+    <li>词海既不打 TOS 也不打 ROS，它打 Audience、SPV、AMC（人群）——人群维度与搜索页位置完全不相关</li>
+  </ol>
+  <h3>觉得「谁抢谁」的两大设置错误</h3>
+  <div class="warn">
+    <strong>错误 1 · 投的词不对：</strong>词海里投了核心泛词和一级大词 → 把词海打成了漏斗 → 真的出现位置竞争。<br>
+    <span class="good" style="display:block;margin-top:8px">✅ 正确：词海最差也从二级词起投，包含二三四五级词 + Alexa 对话框词根、问句词。</span>
+    <strong>错误 2 · 设置不对：</strong>在 TOS / ROS 上拼命加百分比 → 把词海拉回搜索页抢位置。<br>
+    <span class="good" style="display:block;margin-top:8px">✅ 正确：设置 Audience（受众）、AMC（人群）、SPV（视频广告）——词海打的是人群，不是搜索页面位置。</span>
+  </div>
+  <h3>为什么现在必须做词海</h3>
+  <p>AI 算法盛行，大量流量从漏斗搜索页的核心大词跑到 Alexa 对话框交给亚马逊推荐。眼看漏斗流量下滑又不抢对话框流量，结果就是慢慢被淘汰。</p>
+</section>
+
+<section id="s10">
+  <h2>十、三阶段预算分配（词海 + 漏斗）</h2>
+  <table>
+    <tr><th>阶段</th><th>时间/条件</th><th>核心目标</th><th>词海</th><th>漏斗</th><th>漏斗打什么</th></tr>
+    <tr><td>冷启动</td><td>0~3 个月，少评低权重</td><td>积累词库、打标签、测转化</td><td><strong>80%</strong></td><td>20%</td><td>高搜长尾（高搜+长尾双条件同时满足）</td></tr>
+    <tr><td>成长期</td><td>3~12 个月，20+ 评论</td><td>放大好词、压 ACOS、抢自然排名</td><td><strong>65%</strong></td><td>35%</td><td>高搜一级词</td></tr>
+    <tr><td>成熟期</td><td>BSR 稳定、评论充足</td><td>守利润、持续拉新、稳 TACoS</td><td><strong>50%</strong></td><td>50%</td><td>核心泛词</td></tr>
+  </table>
+  <h3>各阶段词海侧设置（不变项）</h3>
+  <ul>
+    <li>词：冷启动投二级/三级词+问句 → 成长期深化到四级/五级词+问句 → 成熟期持续跟随对话框新问题扩词库</li>
+    <li>广告：SP 广泛 / 词组，一律开受众，不用精准</li>
+  </ul>
+  <h3>三个典型误区</h3>
+  <div class="warn">
+    ❶ <strong>新品上来就砸核心泛词</strong>：评论少、转化弱、大词 CPC 贵，ACOS 原地爆炸。<br>
+    ❷ <strong>以为词海和漏斗冲突，冲排名就把词海关掉</strong>：两套流量并行独立、各跑各的，千万不要关。<br>
+    ❸ <strong>成熟期还猛砸广告</strong>：广告在总单量里的占比要从 50% 降到 30% 左右，把位置让给自然流——否则是在用广告费买自然流本来就能拿到的单。
+  </div>
+  <div class="summary">一句话记住：链接越新，越重词海（80%）；链接越成熟，越重漏斗（50%）。同时广告占总单量的占比从 50% 一路降到 30%，把位置让给自然流。判断链接阶段看评论数、转化稳定性、BSR，不是看上线时间。</div>
+</section>
+
+<h2 style="border-left:5px solid var(--accent);padding-left:12px;margin:32px 0 16px;">附录：执行自查总清单</h2>
+<section>
+  <h3>词库与 Listing</h3>
+  <ul class="checklist">
+    <li>已用八面马 AI 的 Alexa 导购洞察采集完类目提示词</li>
+    <li>已按人群 / 场景 / 痛点 / 适配拆解词属性并分类</li>
+    <li>标题、五点、A+、Search Term、QA 已做场景化、问答式改写（不是堆词）</li>
+    <li>产品参数与对比信息已补齐，方便 AI 做横向推荐</li>
+  </ul>
+  <h3>广告设置</h3>
+  <ul class="checklist">
+    <li>词海活动一词一活动，全部从二级词起投</li>
+    <li>匹配类型为广泛 / 词组，没有开精准</li>
+    <li>竞价模式已设为「提高和降低」；重心在调百分比，不是反复改出价</li>
+    <li>已设置 Audience / AMC / SPV；没有在 TOS / ROS 上加百分比</li>
+    <li>已否定无关品类词 + 纯咨询无购买意图词</li>
+    <li>没有批量导入上万条词做精准投放</li>
+  </ul>
+  <h3>持续迭代</h3>
+  <ul class="checklist">
+    <li>每周固定拉搜索词报告：好词放大、差词否定、补新提示词根</li>
+    <li>检查有词长期 0 曝光或个位数曝光（月维度）→ 立即拆活动</li>
+    <li>把运气单拿掉，单独计算剩余词的 ACoS，判断是否其实很高</li>
+    <li>已确认：3 万是触发词数量，不是后台投放词数量</li>
+    <li>定期检查 Alexa 对话框新问题，扩充词海词库；发现漏斗流量下滑时同步加大词海投放</li>
+    <li>成熟期看 TACoS 而不是只看 ACOS，同步下调广告总占比</li>
+  </ul>
+</section>
+
+<section id="s11">
+  <h2>十一、案例：3 个大词换成 120 个词，预算没变，一天从 20 单到 100 单</h2>
+  <div class="good"><strong>案例背景：</strong>预算 200 美金/天没变，把投的 3 个大词换成 120 个词海词后，日单量从 20 单涨到 100 单。核心是词海用大量低 CPC 的长尾词、问句替代昂贵的大词，同等单量下整体 ACoS / TACoS 更低。</div>
+  <h3>为什么词海省钱</h3>
+  <table>
+    <tr><th>对比</th><th>漏斗大词</th><th>词海提示词</th></tr>
+    <tr><td>投放结构</td><td>预算砸在 2-5 个大词上</td><td>100+ 条提示词广告，单条竞价极低、曝光极少，一天 1~5 个点击封顶</td></tr>
+    <tr><td>花费特征</td><td>短时间内烧空预算，ACoS 爆炸</td><td>给 100 美金预算可能一天只跑 3 美金——提示词不是关键词，系统不会让它把预算花完</td></tr>
+    <tr><td>出单逻辑</td><td>CPC 高、对手多、转化差</td><td>搜索词越长 → 搜索量越低 → 购物意图越高 → 对手越少 → 很少点击就能出单</td></tr>
+    <tr><td>成本本质</td><td>一单 CPA 3~10 美金</td><td>词海可以做到 CPA 小于 1 美金——不是总花费变少，是 CPA 更低</td></tr>
+  </table>
+  <div class="tip"><strong>判断词海好坏的唯一标准只有一个：投产（CPA）。</strong>不是 CPC，也不是广告总花费。</div>
+</section>
+
+<section id="s12">
+  <h2>十二、案例集：Rufus / Alexa 实测与场景词打法</h2>
+  <h3>案例 1 · 存钱罐：词频触发决定推荐（实测）</h3>
+  <p><strong>背景：</strong>卖家售价 19.9 美金、类目第 5，竞品 20.8 美金、类目第 6。用口语化问句向 Rufus 反复测试（如 <code>I'm looking for a piggy bank for my 10-year-old boy</code>，故意少打空格模拟输入错误），每轮清空历史重测 10 次。</p>
+  <p><strong>发现：</strong>排名高的产品 10 次里仅 1 次被推荐，竞品 LED 字母款 10 次里被推荐 7 次——<strong>排名高低与 Rufus 推荐没有直接关系，起决定作用的是"关键词触发频率"：产品文案里是否高频出现了买家提问中的场景词</strong>。竞品唯一的优势就是标题和五点的场景化描述。</p>
+  <h3>案例 2 · 家用电器："110V 电压"的意外发现</h3>
+  <p>通过前期询问 Rufus，注意到它多次追问电压需求——"适用于美国电压"这个场景词此前被当成默认信息忽略掉了。于是把 110V 相关表达写进标题、五点，并在广告中少量投放 <code>110V XXXXXX</code>：</p>
+  <ul>
+    <li>类目排名从 35 左右升到 20 左右，<strong>没有增加任何广告预算，甚至降低了总预算</strong></li>
+    <li>额外收获：亚马逊自动赋予"适配美国电压"标签，进一步拉高转化率</li>
+  </ul>
+  <div class="tip"><strong>启示：</strong>关键词 ≠ 场景，但关键词适用于某些场景。把关键词逐个放给 Rufus，让它告诉你细分项（场景/参数/年龄/尺码），选适用的写进五点放大，再用 SP 宽泛投放加速"搜索-点击-标签"的绑定。</div>
+  <h3>案例 3 · 宠物类目：天生适配词海</h3>
+  <p>宠物类目人群画像细（品种、年龄、体型）、使用场景多、痛点密集（咬合、清洁、安全），海量长尾撑起高转化、低广告成本。新链接 CPC 太高一打就亏、老链接单量持续下滑，解法相同：把链接打进 Alexa 对话框——对话框一次只推荐 6~8 条，买家意图极强，一个点击就可能出单；<strong>超长场景词下买家把评论降为次要参考，新品也能出单</strong>。</p>
+  <h3>案例 4 · 搅拌杯：从一句提问拆出三维词表</h3>
+  <p>买家问：<code>想在办公室做奶昔，有没有小一点、用完好清洗的？</code>一句话拆出三个投放维度：</p>
+  <table>
+    <tr><th>维度</th><th>示例词</th><th>检验什么</th></tr>
+    <tr><td>用途</td><td>portable blender for smoothies</td><td>是不是来找这类商品</td></tr>
+    <tr><td>场景</td><td>small blender for office</td><td>办公室使用需求能不能接</td></tr>
+    <tr><td>顾虑</td><td>easy to clean blender</td><td>页面有没有把清洗方法讲明白</td></tr>
+  </table>
+  <p>流程：先改页面（图片和五点展示可拆部件、清洗步骤）→ 再小预算测试（先测"办公室奶昔"一个场景，别十几个场景全铺开）→ 报表回来按结果做动作（加词 / 否词 / 改页面）。</p>
+  <div class="warn"><strong>注意：</strong>客户问句和投放关键词不是一回事——亚马逊关键词投放限制每个词最多 10 个词、80 字符、不允许问号。完整问句用来理解需求，投放时提炼核心表达。</div>
+  <h3>Rufus 对话测词 SOP（可复制执行）</h3>
+  <ol>
+    <li>用买家口吻向 Rufus 提问（口语化、带场景、模拟输错），每轮测完清空历史</li>
+    <li>记录它追问的条件、比较的商品特点、推荐的产品与理由</li>
+    <li>把自己的 ASIN 与被推荐竞品的五点逐条对比，找出对方有而自己缺的<strong>场景词/属性词</strong></li>
+    <li>把缺口词写进标题、五点（AI 主要抓标题和五点），别浪费五点位置写售后承诺和装饰符号</li>
+    <li>用 SP 宽泛匹配投放这些新词，靠搜索点击带来的"标签叠加"加速 Rufus 收录绑定</li>
+    <li>抢不过大词大盘时，专找<strong>对手没抓到的词和场景</strong>切入，靠细小流量累积免费推荐</li>
+  </ol>
+</section>
+
+<section id="s13">
+  <h2>十三、案例：床架 Listing AEO 优化，4 周进入 Alexa Top 推荐</h2>
+  <div class="good"><strong>背景：</strong>家居卖家核心 ASIN 传统搜索排名稳定（第 3-5 位），但 Alexa 完全不推荐（核心词出现频率 0%）。目标：8 周内 Alexa 出现频率达 50%+。</div>
+  <h3>诊断出的 3 个问题</h3>
+  <ol>
+    <li><strong>标题缺场景词</strong>：<code>Queen Metal Platform Bed Frame, Black</code>——无组装时间、无床垫适配、无场景词（apartment）</li>
+    <li><strong>QA 没覆盖 Alexa 追问</strong>：Alexa 高频追问 <code>Does it need a box spring?</code> <code>How long is assembly?</code>，但 QA 区没有直接回答</li>
+    <li><strong>首条五点顺序错误</strong>：自己首条写"重型钢架"，竞品首条写"无需弹簧床垫"——<strong>Alexa 优先读取首条五点</strong></li>
+  </ol>
+  <h3>优化动作（第 1-2 周）与结果</h3>
+  <table>
+    <tr><th>位置</th><th>改前</th><th>改后</th></tr>
+    <tr><td>标题</td><td>Queen Metal Platform Bed Frame, Black</td><td>Queen Metal Platform Bed Frame — No Box Spring Needed, 30-Min Tool-Free Assembly, Apartment Ready</td></tr>
+    <tr><td>首条五点</td><td>Heavy Duty Steel Frame: built to last…</td><td>No Box Spring Required: works with any mattress type directly on slat support…</td></tr>
+    <tr><td>QA 新增 3 条</td><td>（无对应回答）</td><td>直接回答弹簧床垫、组装时长、承重数字</td></tr>
+  </table>
+  <table>
+    <tr><th>时间节点</th><th>Alexa 出现频率（核心词）</th><th>推荐分组</th></tr>
+    <tr><td>第 0 周</td><td>0%</td><td>无</td></tr>
+    <tr><td>第 2 周</td><td>20%</td><td>偶发</td></tr>
+    <tr><td>第 4 周</td><td>80%</td><td>"Best for Apartments" 固定出现</td></tr>
+    <tr><td>第 6 周</td><td>80% 稳定</td><td>双分组 + 传统搜索排名从第 4 升到第 2</td></tr>
+  </table>
+  <div class="tip"><strong>可复用经验：</strong>① QA 回答格式要匹配 Alexa 追问的问句结构——追问是 <code>Does it need a box spring?</code>，最有效的回答开头就是 <code>No.</code>（直接、明确、AI 可直接提取）；② 分析多个关键词的高频追问能发现市场尚无人命名的用户场景（如"单人可搬运、合租友好"），是新品定位的蓝海切口；③ AEO 优化的内容质量提升会同时改善传统搜索排名。</div>
+</section>
+
+<section id="s14">
+  <h2>十四、广告花不出去三步排查（词海视角）</h2>
+  <div class="tip"><strong>核心逻辑：预算 ≠ 花费。</strong>预算 + 出价 + 投词，三者共同决定最终广告花费。广告花不出去，从来不是"省钱了"，是没拿到花钱的资格——预算是门票，不是花费上限。</div>
+  <h3>第 1 步 · 查预算：预算限制曝光</h3>
+  <p>亚马逊算法需要足够曝光样本来评估转化率。10 美金预算 + 2 美金竞价 = 只能点 5 次，系统觉得你在浪费曝光机会——<strong>不是不想花，是不敢放量</strong>。</p>
+  <ul>
+    <li>判定公式：<strong>预算 ÷ 竞价 = 一天可点击次数，低于 15 次基本跑不动</strong></li>
+    <li>解法：预算提到 50~100 美金。关键认知：你给 100 美金，不是它真要花 100，而是你给了 100，它才能花到 10</li>
+  </ul>
+  <h3>第 2 步 · 查竞价位置：只填基础竞价是最常见漏项</h3>
+  <p>花费 = 竞价 + 对应位置的百分比，光给基础竞价 1 美金是不够的：</p>
+  <table>
+    <tr><th>投放方向</th><th>对应位置</th><th>对应打法</th></tr>
+    <tr><td>打搜索位置</td><td>TOS / ROS / PP</td><td>漏斗广告</td></tr>
+    <tr><td>打 Alexa 对话框位置</td><td>受众 / SPV</td><td>词海广告</td></tr>
+  </table>
+  <p>词海广告：保持竞价 + 叠加 Alexa 位置百分比（受众 / SPV），才能打出曝光并占住想要的推荐位。</p>
+  <h3>第 3 步 · 查词层级与匹配：按曝光量倒推预期</h3>
+  <table>
+    <tr><th>档位</th><th>合理日曝光预期</th><th>建议</th></tr>
+    <tr><td>四级 / 五级长尾词</td><td>约 50 个/天（这就是正常水平）</td><td>不要判定为"没跑起来"；词已小就别再选手动精准（双重收窄）</td></tr>
+    <tr><td>二级 / 三级长尾词</td><td>约 100~200 个/天</td><td>觉得 50 太小就往上走一级</td></tr>
+    <tr><td>一级词</td><td>更大</td><td>建议开词组匹配——曝光比精准大，精准度又比广泛高</td></tr>
+  </table>
+  <div class="warn">注意：三个要素相互结合，不是三选一。预算够但竞价没竞争力照样没曝光；竞价够但词本身没搜索量也曝不出来。</div>
+</section>
+
+<section id="s15">
+  <h2>十五、词海的三个不变本质（打法背后的思维）</h2>
+  <p>漏斗、词海、瀑布流、捡漏——名字一年换几轮，但三个本质从来没变：</p>
+  <h3>本质一 · 流量位置会变，消费本质不变</h3>
+  <p>买家永远带着需求、疑问、痛点进来找解决方案。<strong>流量位置只是入口，需求匹配才是成交的原因</strong>。文案、关键词、广告三处对齐：</p>
+  <table>
+    <tr><th>位置</th><th>对齐什么</th><th>常见错误</th></tr>
+    <tr><td>文案</td><td>主图/五点/A+ 正面回答买家核心疑问</td><td>只写参数卖点，不回答他在纠结的问题</td></tr>
+    <tr><td>关键词</td><td>埋真实需求词、场景词、问题词</td><td>只埋大词、只堆流量词</td></tr>
+    <tr><td>广告</td><td>按需求场景分组，每组对应一类诉求</td><td>所有词塞一个活动，靠高价硬抢</td></tr>
+  </table>
+  <p>落地动作（最容易被忽略、也最值钱）：定期翻 Alexa 对话框里的用户提问，逐条抄下来与自己的 Listing 一一对应——对应不上的就是文案缺口，对应得上的直接拿去开广告，因为这是买家自己说出来的需求原话。</p>
+  <h3>本质二 · 后台操作会变，优先成交不变</h3>
+  <p>算法底层激励只有一条：<strong>给你流量，看你能不能转化</strong>。打法再漂亮，不成交都是白扯。按转化目标分层搭建：</p>
+  <table>
+    <tr><th>层级</th><th>放什么</th><th>预算原则</th></tr>
+    <tr><td>第一层 · 稳转化</td><td>已验证的高转化词、高转化 ASIN</td><td>预算优先保满，不让它断</td></tr>
+    <tr><td>第二层 · 扩量</td><td>带明确需求的长尾词、场景词</td><td>按 CPA 达标情况逐步加</td></tr>
+    <tr><td>第三层 · 测试</td><td>新玩法、新广告位、新匹配</td><td>只给小预算试，单独看数据</td></tr>
+  </table>
+  <h3>本质三 · 打法名字会变，投产思维不变</h3>
+  <p>广告是花钱买流量的投资，只看投入产出。<strong>CPA 优先级高于 ACoS、高于 TACoS</strong>——比率好看不代表赚钱，CPA 是绝对值，直接对上利润空间：</p>
+  <table>
+    <tr><th>CPA 表现</th><th>说明</th><th>动作</th></tr>
+    <tr><td>明显低于上限</td><td>还有加量空间</td><td>加大投入，抢更多订单</td></tr>
+    <tr><td>接近上限</td><td>还有得赚，但不多</td><td>小批量测试，边加边看</td></tr>
+    <tr><td>击穿上限</td><td>每单都在亏</td><td>立刻缩预算/关停，不硬烧</td></tr>
+  </table>
+  <div class="summary">任何新玩法上线前，先写两件事再动手：① 测试预算——最多拿多少钱验证；② 止损线——CPA 超过多少、跑几天没起色就关掉。</div>
+</section>
+
+<section id="s16">
+  <h2>十六、四种翻车与避坑总表</h2>
+  <table>
+    <tr><th>翻车操作</th><th>后果</th><th>正确做法</th></tr>
+    <tr><td>一次性开几千词</td><td>花费失控、流量紊乱、管理不动</td><td>分批建活动，每日定量上线</td></tr>
+    <tr><td>不做否词</td><td>无关流量稀释权重，ACoS 越跑越高</td><td>定期下载搜索词报告，批量否定泛大词、无关词、高点击零转化词</td></tr>
+    <tr><td>不分词根层级</td><td>泛词大词混进词海，打成漏斗</td><td>先拆属性再分级，从二级词起投，词根两两组合</td></tr>
+    <tr><td>竞价给太高</td><td>提示词流量本就低竞争，高价纯属浪费</td><td>竞价给低位，靠词量取胜；重心在调位置百分比</td></tr>
+    <tr><td>把 ABA 大词灌进词海</td><td>Alexa 抓不到宽泛词，触发率接近 0</td><td>词库只从 Alexa 对话框内容来</td></tr>
+    <tr><td>多词一活动</td><td>独立竞价/权重失效，沦为高花费捡漏</td><td>一词一活动，独立预算独立竞价</td></tr>
+    <tr><td>Listing 不做前置适配就开广告</td><td>AI 读不懂链接，广告触发但不出单</td><td>先场景化、问答式改写标题/五点/A+/QA，再投放</td></tr>
+  </table>
+  <div class="summary">词海对漏斗的托举关系：先做词海积累投产和利润，再做大词冲排名——推广更顺、单量最大化。两套打法并行，不是二选一。</div>
+</section>
+
+<section id="s17">
+  <h2>十七、补充篇：词源工具箱与词库验证工作流</h2>
+  <h3>工具 1 · Sif 关键词调研表格（给词海词做体检）</h3>
+  <p>Sif 表格的核心字段正好构成一套词的"体检指标"，筛选词海词时可按这套字段打分：</p>
+  <table>
+    <tr><th>字段</th><th>看什么</th></tr>
+    <tr><td>相关性 / 相关性得分</td><td>低于 90 的词先放一边——词海靠量大取胜，但相关性差的白白烧预算</td></tr>
+    <tr><td>周搜索量</td><td>词海词搜索量普遍很低（几十到几百），<strong>低是正常的</strong>，别用大词标准筛掉</td></tr>
+    <tr><td>ABA 排名</td><td>排名越靠后甚至查不到 = 竞争越小，正是词海要的词</td></tr>
+    <tr><td>24h 归因点击转化率</td><td>转化率 20%+ 的词即使搜索量小也值得保留加量</td></tr>
+    <tr><td>建议竞价（低）</td><td>直接当词海活动出价参考的锚点</td></tr>
+  </table>
+  <div class="tip">用法：把 Sif 抓到的词按"相关性得分降序 + 建议竞价升序"排一遍，先投高相关、低竞价的那一批，就是词海里性价比最高的词。</div>
+  <h3>工具 2 · 亚马逊下拉框查询工具（长尾批量扩展）</h3>
+  <p>表格逻辑很简单：在"输入关键词"页一行一个填入产品词根（如 <code>Face Towels</code>），工具自动抓取亚马逊前台搜索框的下拉联想词填到"查询关键词"页——例如 <code>led strip lights</code> 会扩展出 <code>32.8ft</code>、<code>battery power</code>、<code>music sync</code> 等带属性的长尾。</p>
+  <ul>
+    <li>下拉词是买家真实输入的词，天然带属性（规格/供电/功能）——正好对上词海的"产品词根 + 属性词根"结构</li>
+    <li>适合批量跑出二级、三级词，再叠加场景/人群词根组合成四级、五级词和问句</li>
+  </ul>
+  <h3>词库验证闭环：投放前后的四步工作流</h3>
+  <p>词海词没有现成搜索量数据可看，验证只能靠"投出去 → 看回来"的闭环（参考亚马逊官方找词流程的骨架，扩展到词海）：</p>
+  <ol>
+    <li><strong>投前校验</strong>：词根组合是"买家口吻"吗？去 Rufus/Alexa 对话框问一遍，能对上提问的词优先级最高</li>
+    <li><strong>投放验证</strong>：每个词独立活动跑 1~2 周，看搜索词报告里实际匹配到的 query 是否相关</li>
+    <li><strong>数据回填</strong>：把出单词的属性反哺词库——某个场景词出单了，就围绕这个场景再组合一批词</li>
+    <li><strong>定期清理</strong>：长期 0 曝光的换词根、有曝光没转化的做否定，保持词库"新陈代谢"</li>
+  </ol>
+  <h3>词海词库与漏斗词库的联动关系</h3>
+  <table>
+    <tr><th></th><th>漏斗词库（ABA / 反查）</th><th>词海词库（对话框 / 下拉框）</th></tr>
+    <tr><td>收录标准</td><td>有搜索量的历史数据词</td><td>用户真实提问、几乎无搜索量</td></tr>
+    <tr><td>互哺方向 ①</td><td colspan="2">词海跑出的高转化词 → 若 ABA 里也查得到 → 拿去做漏斗精准投放，冲自然排名</td></tr>
+    <tr><td>互哺方向 ②</td><td colspan="2">漏斗搜索词报告里偶发的长问句、词根组合 → 补进词海词库系统化放大</td></tr>
+  </table>
+  <div class="summary">两套词库不是两份独立表格，是一个词库的两层：ABA 层管排名，对话框层管意图覆盖。每周的搜索词报告是两层之间互相搬词的传送带。</div>
+</section>
+
+</div>
+<footer>词海打法学习笔记 · 整理自《词海三万词》《词海排查》《词海新品破冰》《词海漏斗共存》《词海漏斗预算》《词海词根问句》《老链接激活词海打法》《广告花费排查》《三大打法》《找全找准关键词》及网络实战案例（雨果网、闯盟跨境、嘉瑜未来、Pangolinfo 等）</footer>
+</body>
+</html>

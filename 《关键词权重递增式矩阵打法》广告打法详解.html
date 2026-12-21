@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊广告打法详解（90天全周期）</title>
+<style>
+  :root {
+    --primary: #e67e22;
+    --primary-dark: #d35400;
+    --blue: #2980b9;
+    --green: #27ae60;
+    --red: #c0392b;
+    --purple: #8e44ad;
+    --teal: #16a085;
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --border: #e1e4e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, #d35400, #e67e22);
+    color: #fff; border-radius: 14px; padding: 36px 32px; margin-bottom: 28px;
+    box-shadow: 0 4px 16px rgba(230,126,34,.25);
+  }
+  header.hero h1 { font-size: 28px; margin-bottom: 8px; }
+  header.hero p { opacity: .92; font-size: 15px; }
+  nav.toc {
+    background: var(--card); border-radius: 12px; padding: 20px 24px; margin-bottom: 28px;
+    border: 1px solid var(--border);
+  }
+  nav.toc h2 { font-size: 17px; margin-bottom: 10px; color: var(--primary-dark); }
+  nav.toc ol { padding-left: 22px; columns: 2; column-gap: 40px; }
+  nav.toc li { margin: 4px 0; }
+  nav.toc a { color: var(--blue); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section.block {
+    background: var(--card); border-radius: 12px; padding: 26px 28px; margin-bottom: 26px;
+    border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  }
+  section.block > h2 {
+    font-size: 22px; color: var(--primary-dark); padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary); margin-bottom: 18px;
+  }
+  section.block h3 {
+    font-size: 18px; margin: 22px 0 10px; padding-left: 10px;
+    border-left: 4px solid var(--blue); color: #34495e;
+  }
+  section.block h4 { font-size: 15.5px; margin: 14px 0 6px; color: var(--purple); }
+  section.block p, section.block li { font-size: 15px; }
+  section.block ul, section.block ol { padding-left: 24px; margin: 6px 0 12px; }
+  section.block li { margin: 4px 0; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14.5px;
+  }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #fdf2e9; color: var(--primary-dark); white-space: nowrap; }
+  tr:nth-child(even) td { background: #fbfcfd; }
+  .tag {
+    display: inline-block; padding: 2px 10px; border-radius: 20px;
+    font-size: 12.5px; font-weight: bold; color: #fff; margin-right: 6px;
+  }
+  .tag.A { background: var(--blue); } .tag.B { background: var(--green); }
+  .tag.C { background: var(--red); }  .tag.D { background: var(--purple); }
+  .tag.E { background: var(--teal); } .tag.F { background: #2c3e50; }
+  .tag.G { background: #f39c12; }
+  .ad-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
+    margin: 14px 0 22px; background: #fffdfb;
+  }
+  .ad-card h3 { margin-top: 0; }
+  .kv { margin: 8px 0; }
+  .kv b.k { color: var(--primary-dark); }
+  .tip {
+    background: #eaf4fd; border-left: 4px solid var(--blue); padding: 10px 14px;
+    border-radius: 6px; margin: 10px 0; font-size: 14.5px;
+  }
+  .warn {
+    background: #fdeaea; border-left: 4px solid var(--red); padding: 10px 14px;
+    border-radius: 6px; margin: 10px 0; font-size: 14.5px;
+  }
+  .ok {
+    background: #eafbf1; border-left: 4px solid var(--green); padding: 10px 14px;
+    border-radius: 6px; margin: 10px 0; font-size: 14.5px;
+  }
+  .timeline {
+    display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px;
+  }
+  .timeline .stage {
+    background: #fdf2e9; border: 1px solid #f0c9a8; border-radius: 8px;
+    padding: 8px 16px; font-size: 14px; font-weight: bold; color: var(--primary-dark);
+  }
+  .arrow { align-self: center; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+  @media (max-width: 700px) { nav.toc ol { columns: 1; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>亚马逊广告打法详解（90 天全周期）</h1>
+  <p>整理自《广告打法》文档 · 覆盖新品期 → 成长期 → 稳定期的完整广告矩阵：A / B / C1 / C2 / D1 / D2 / D3 / E / F / G</p>
+</header>
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#overview">广告体系总览</a></li>
+    <li><a href="#phase1">第一阶段：前 3 天（跑词 + 收录）</a></li>
+    <li><a href="#phase2">第二阶段：第 4–14 天（优化排名）</a></li>
+    <li><a href="#phase3">第三阶段：第 15–45 天（扩量 + D2）</a></li>
+    <li><a href="#phase4">第四阶段：第 46–90 天（降 ACOS）</a></li>
+    <li><a href="#d2-detail">自动广告 D2 逐步打法详解</a></li>
+    <li><a href="#defgh">手动混合广告 E / F / G</a></li>
+    <li><a href="#metrics">数据量化标准与关键备注</a></li>
+    <li><a href="#supplement">第九章：实操补充与风险控制</a></li>
+    <li><a href="#logic">第十章：广告打法的底层逻辑</a></li>
+  </ol>
+</nav>
+
+<!-- ================= 总览 ================= -->
+<section class="block" id="overview">
+  <h2>一、广告体系总览</h2>
+  <p>整套打法以 <b>90 天为周期</b>，通过多个广告活动（A~G）分工协作：<b>前期跑词、中期做排名、后期降 ACOS</b>。时间线如下：</p>
+  <div class="timeline">
+    <span class="stage">前 3 天：跑词 + 收录</span><span class="arrow">➜</span>
+    <span class="stage">第 4–14 天：优化排名</span><span class="arrow">➜</span>
+    <span class="stage">第 15–45 天：扩量 + D2 扩池</span><span class="arrow">➜</span>
+    <span class="stage">第 46–90 天：降 ACOS</span>
+  </div>
+  <table>
+    <tr><th>广告</th><th>类型</th><th>核心定位</th><th>关键设置</th></tr>
+    <tr><td><span class="tag B">B</span>广告 B</td><td>手动</td><td>跑词，无收打收（广泛匹配铺词）</td><td>广泛 + 升降动态 + 推荐竞价</td></tr>
+    <tr><td><span class="tag A">A</span>广告 A</td><td>手动</td><td>有收推排（有收录推排名）、有排推首</td><td>精准 + 固定竞价 + 顶部广告位 50%</td></tr>
+    <tr><td><span class="tag C">C1</span>广告 C1</td><td>手动</td><td>验证标题大词权重、验证文案功底</td><td>低价打大词，精准 + 固定竞价</td></tr>
+    <tr><td><span class="tag C">C2</span>广告 C2</td><td>手动</td><td>强化大词，提升大词排名</td><td>精准 + 固定竞价 + 顶部广告位 50%</td></tr>
+    <tr><td><span class="tag D">D1</span>自动 D1</td><td>自动</td><td>跑词、加强收录、排除不相关流量</td><td>三段竞价分 3 个活动，分组测试</td></tr>
+    <tr><td><span class="tag D">D2</span>自动 D2</td><td>自动</td><td>上线 30 天左右重建流量池扩容</td><td>（最高+推荐)/2 起步，1.5 倍递增</td></tr>
+    <tr><td><span class="tag D">D3</span>自动 D3</td><td>自动</td><td>跑低频推流词，低成本降 ACOS</td><td>多组低价活动（起步 10 组）</td></tr>
+    <tr><td><span class="tag E">E</span>手动混合 E</td><td>手动</td><td>筛选出单词，竞价匹配择优</td><td>广泛/词组/精准三匹配混合</td></tr>
+    <tr><td><span class="tag F">F</span>广告 F</td><td>ASIN 定位</td><td>锁定同行 ASIN 定向投放</td><td>只降低 + 商品页面 + 推荐价</td></tr>
+    <tr><td><span class="tag G">G</span>广告 G</td><td>综合</td><td>高效出单词加大投放</td><td>精准 + 固定竞价 + 51% 广告位</td></tr>
+  </table>
+</section>
+
+<!-- ================= 前3天 ================= -->
+<section class="block" id="phase1">
+  <h2>二、第一阶段：前 3 天（跑词 + 收录）</h2>
+
+  <div class="ad-card">
+    <h3><span class="tag B">B</span>广告 B：跑词，无收打收</h3>
+    <p class="kv"><b class="k">操作模型：</b></p>
+    <ul>
+      <li>广泛匹配 + <b>升降动态竞价</b> + 推荐竞价</li>
+      <li>预算 <b>5 美金起，按 1.5 倍递增</b></li>
+      <li><b>每 20–50 个词一个活动</b></li>
+      <li>不打错词（亚马逊对大部分错词有自动纠错）和品牌词</li>
+      <li>打递增量：<b>点击量和出单量</b></li>
+    </ul>
+    <p class="kv"><b class="k">优化方向：</b></p>
+    <ul>
+      <li>重点在<b>点击量递增</b></li>
+      <li>曝光少的词 → 加广告位</li>
+      <li>连续 3 天无曝光或曝光少的词 → 重新拿出来创建广告活动 B 继续打</li>
+      <li>盯住出单好的广告活动</li>
+    </ul>
+  </div>
+
+  <div class="ad-card">
+    <h3><span class="tag A">A</span>广告 A：有收推排，有排推首</h3>
+    <p class="kv"><b class="k">操作模型：</b></p>
+    <ul>
+      <li>精准匹配 + <b>固定竞价</b> + 推荐竞价 + <b>顶部广告位 50%</b></li>
+      <li><b>每 20 个词一个活动</b>，按搜索量排序分组</li>
+    </ul>
+    <p class="kv"><b class="k">优化方向：</b></p>
+    <ul>
+      <li>三个维度：<b>点击量、点击率、转化率</b></li>
+      <li>前期点击量和点击率的递增控制在 <b>1% 左右</b></li>
+      <li>排名上升后重点在<b>点击率和转化率</b>（上升且稳定）</li>
+      <li>工具：Dataseller、Wordtree 等</li>
+    </ul>
+  </div>
+
+  <div class="ad-card">
+    <h3><span class="tag C">C1</span>广告 C1：验证标题大词权重，验证文案功底</h3>
+    <p class="kv"><b class="k">操作模型：</b></p>
+    <ul>
+      <li><b>低价打大词</b>：肯定词矩阵第一环词根组成的关键词</li>
+      <li>精准 + 固定竞价 + 推荐竞价的 50%</li>
+      <li>预算 <b>10 美金</b>，仅开一个活动</li>
+    </ul>
+    <p class="kv"><b class="k">优化方向：</b></p>
+    <ul>
+      <li>1–2 周无广告效果可以暂停</li>
+      <li>小部分词有效果可继续保留</li>
+    </ul>
+  </div>
+
+  <div class="ad-card">
+    <h3><span class="tag C">C2</span>广告 C2：强化大词，提升大词排名</h3>
+    <p class="kv"><b class="k">操作模型：</b></p>
+    <ul>
+      <li>精准 + 固定竞价 + 推荐竞价 + <b>顶部广告位 50%</b></li>
+      <li>从肯定词库中寻找<b>包含大词的关键词</b></li>
+      <li>20 个词一个活动（按搜索量排序）</li>
+      <li>预算 <b>20–40 美金</b></li>
+    </ul>
+    <p class="kv"><b class="k">优化方向：</b></p>
+    <ul>
+      <li><b>不投超大词</b></li>
+      <li>重点：<b>点击量、点击率、转化率</b>三个维度</li>
+      <li>大词有收录时重在点击量；排名明显上升后重在点击率和转化率</li>
+    </ul>
+  </div>
+
+  <div class="ad-card">
+    <h3><span class="tag D">D1</span>自动广告 D1：跑词 + 收录 + 排除不相关流量</h3>
+    <p>跑词，加强相关词收录，快速拉出不相关词做流量排除。</p>
+    <p class="kv"><b class="k">操作模型：</b></p>
+    <ul>
+      <li>在<b>最高价 – 最低价之间分三段竞价</b>，做 3 个独立的广告活动</li>
+      <li>固定竞价 + 推荐竞价</li>
+      <li>预算 <b>20–40 美金</b></li>
+    </ul>
+    <p class="kv"><b class="k">优化方向：</b></p>
+    <ul>
+      <li><b>不挤压 A/B/C 等搜索页的排名</b></li>
+      <li>需否定"否定词根"（<b>词组否定</b>）</li>
+      <li>需否定手动广告活动的投放词（<b>精准否定</b>）</li>
+    </ul>
+    <h4>广告分组测试（D1-1 / D1-2 / D1-3）</h4>
+    <ul>
+      <li>三组使用<b>等同的预算和否定词</b>，跑 3 天</li>
+      <li>留下效果最好的一个</li>
+      <li>留<b>最低出价捡漏</b>一个</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 第4-14天 ================= -->
+<section class="block" id="phase2">
+  <h2>三、第二阶段：第 4–14 天（优化排名）</h2>
+  <div class="ad-card">
+    <h3>优化方向</h3>
+    <h4>广告 A</h4>
+    <ul>
+      <li>D1 和 B 跑出来<b>有排名的词投入 A</b></li>
+      <li><b>6–10 次点击排名没有提升的词 → 暂停</b></li>
+      <li>C2 与 A 有重复词 → 保留效果好的</li>
+      <li>每 3 天给无曝光的词重开 A，加竞价或加广告位到首页</li>
+      <li>CTR 低的词 → 降低出价</li>
+    </ul>
+    <h4>广告 B</h4>
+    <ul>
+      <li>每 3 天给无曝光的词重开 B，加竞价或加广告位到首页</li>
+      <li>有收录排名的词挪到 A，且 B 做暂停</li>
+    </ul>
+  </div>
+  <div class="ok"><b>数据量化标准（进入下一阶段的门槛）：</b>
+    <ul>
+      <li>新品期 14 天后，<b>TOTAL 数据超过 BSR 的 30%</b></li>
+      <li>新品期 14 天后，<b>O/T 数据比率达到 70% 以上</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 第15-45天 ================= -->
+<section class="block" id="phase3">
+  <h2>四、第三阶段：第 15–45 天（扩量 + D2）</h2>
+  <div class="ad-card">
+    <h3>各广告活动优化方向</h3>
+    <ul>
+      <li><b>广告 A</b>：效果好的继续保留和新增，不断增加收录词，不断暂停优化</li>
+      <li><b>广告 D1</b>：根据效果降低或增加预算</li>
+      <li><b>广告 B</b>：不断增加打其他环的词，同时暂停部分效果差的广告</li>
+      <li><b>广告 C1 / C2</b>：根据大词自然排名目的是否达到以及广告效果判断是否暂停
+        <ul>
+          <li>自然排名达到但 ACOS 高的 → 暂停</li>
+          <li>效果不好的广告活动 → 暂停</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="ad-card">
+    <h3><span class="tag D">D2</span>自动广告 D2：重建流量池扩容</h3>
+    <ul>
+      <li>时机：<b>listing 上线 30 天左右</b></li>
+      <li>重新创自动广告流量池扩容</li>
+      <li><b>打 D2 就暂停 D1</b></li>
+      <li><b>不做任何否定</b></li>
+    </ul>
+    <div class="tip">详细逐步打法见 <a href="#d2-detail">下方第六节</a>。</div>
+  </div>
+</section>
+
+<!-- ================= 第46-90天 ================= -->
+<section class="block" id="phase4">
+  <h2>五、第四阶段：第 46–90 天（降 ACOS）</h2>
+  <div class="ad-card">
+    <h3>各广告活动优化方向</h3>
+    <ul>
+      <li><b>广告 A</b>：效果好的继续保留和新增，不断增加收录词、不停暂停优化</li>
+      <li><b>广告 D2</b>：根据效果好的广告保留，且不断根据运营状况降低或增加预算</li>
+      <li><b>广告 B</b>：部分继续暂停（留下效果好的广告活动）</li>
+      <li><b>广告 C2</b>：根据大词自然排名目的达到与否及广告效果判断是否暂停
+        <ul>
+          <li>自然排名达到目的但 ACOS 高 → 暂停</li>
+          <li>未达到排名目的且效果不好的广告活动 → 暂停</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="ad-card">
+    <h3><span class="tag D">D3</span>自动广告 D3：低成本降 ACOS</h3>
+    <p>跑低频推流的词，低成本降 ACOS。<b>时机：listing 上线 46 天左右</b>，重新创建多个低价自动广告活动进行降 ACOS，<b>不做任何否定</b>。</p>
+    <p class="kv"><b class="k">操作模型：</b></p>
+    <ul>
+      <li>多组活动，<b>起步 10 组</b>（D3-1、D3-2 …… D3-10）</li>
+      <li>预算 <b>5–10 美金</b></li>
+      <li>推荐竞价 50% + 升降动态 + <b>紧密匹配</b></li>
+    </ul>
+    <p class="kv"><b class="k">优化方向：</b></p>
+    <ul>
+      <li>效果不好马上暂停，再不断新开</li>
+      <li>效果好的保留；bid 涨了再降低出价</li>
+      <li>广告竞价超过设置的 CPC，即降低出价</li>
+      <li>广告表现好但 ACOS 高的广告组 → 降低出价</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= D2 详解 ================= -->
+<section class="block" id="d2-detail">
+  <h2>六、自动广告 D2 逐步打法详解（按天数递增）</h2>
+  <p>核心思路：<b>以历史单次点击量为第一天的目标，以点击量 1.5 倍递增逐步给足预算，销量以 1.3 倍左右递增，预算分阶段设置</b>。</p>
+  <div class="ad-card">
+    <h3>第 1 组：（最高价 + 推荐价）/ 2</h3>
+    <ul>
+      <li>仅开一组。若这一组点击量达到广告暂停目标，根据点击量目标调整预算，加大投放</li>
+      <li>用 <b>coupon 折扣</b>加持订单转化</li>
+      <li>若广告烧太快了 → 降低出价</li>
+      <li>若"商品页面"点击量超过"搜索结果顶部"的 50% 时 → 增加"搜索结果顶部广告位 50%"</li>
+      <li>效果好的话，第二天继续增加预算完成<b>点击量 1.5 倍递增</b>；完成不了点击量，则增加新的第二组（原先点击量效果太差的广告暂停）</li>
+    </ul>
+    <h3>第 2 组：推荐价 + 广告位 100%</h3>
+    <ul>
+      <li>第二天增加此广告。效果好的话第三天继续增加预算完成点击量 1.5 倍递增；完成不了点击量，则增加新的第三组（原先点击量效果太差的广告暂停）</li>
+    </ul>
+    <h3>第 3 组：（最高价 + 推荐价）/ 2 + 广告位 50%</h3>
+    <ul>
+      <li>第三天增加此广告。效果好的话继续增加预算完成点击量 1.5 倍递增；完成不了点击量，则继续增加新的分组（原先点击量效果太差的广告暂停）</li>
+    </ul>
+  </div>
+
+  <h3>打法用途（出现以下情况时连续打）</h3>
+  <table>
+    <tr><th>场景</th><th>打法时长</th></tr>
+    <tr><td>断货后</td><td>连续打 3 天</td></tr>
+    <tr><td>店铺或 listing 被下架后</td><td>连续打 3–7 天</td></tr>
+    <tr><td>盘活老 listing</td><td>连续打 3–5 天</td></tr>
+    <tr><td>连续 7 天销量继续下滑</td><td>连续打 2–3 天</td></tr>
+    <tr><td>广告效果一直不好</td><td>连续打 2 天</td></tr>
+  </table>
+
+  <h3>关键备注</h3>
+  <ul>
+    <li>以<b>历史单次点击量</b>为第一天的目标</li>
+    <li>以<b>点击量 1.5 倍递增</b>来逐步给足预算，销量以 <b>1.3 倍左右递增</b></li>
+    <li><b>预算分阶段设置</b></li>
+    <li>建议<b>北京时间晚上</b>再投放</li>
+    <li>第一天建议其他原来广告都先暂停（销量不行再考虑增加出单广告活动）</li>
+    <li>老品若 H10（Helium 10）的 TOTAL 精准度达不到 90%，建议先优化好文案</li>
+    <li>预算投入能达到条件 1 就打 D2；若达不到条件的 90%，就不打 D2，建议仅以递增量作为广告调整打法</li>
+  </ul>
+
+  <h3>判断开启条件（看 O/T 比率）</h3>
+  <div class="ok"><b>O/T 大于 70%</b>：listing 权重好，关键词排名稳定性强。</div>
+  <div class="warn"><b>O/T 小于 50%</b>：listing 权重不好，关键词收录、排名不稳定。</div>
+</section>
+
+<!-- ================= E/F/G ================= -->
+<section class="block" id="defgh">
+  <h2>七、手动混合广告 E / F / G</h2>
+
+  <div class="ad-card">
+    <h3><span class="tag E">E</span>手动混合广告 E：筛选出单词，竞价匹配择优</h3>
+    <p class="kv"><b class="k">操作模型：</b></p>
+    <ul>
+      <li><b>广泛、词组、精准</b>三种匹配同时开</li>
+      <li><b>所有变体同时加入</b></li>
+      <li>只降低竞价 + 广告位竞价</li>
+    </ul>
+    <p class="kv"><b class="k">选词匹配条件：</b></p>
+    <ul>
+      <li>暂不选择高于临界成本的词</li>
+      <li>同竞价优先选择<b>精准</b>，或再到词组</li>
+      <li>广泛竞价低于词组 0.05 或低于精准 0.1 → 选广泛，否定延伸不精准词</li>
+    </ul>
+    <p class="kv"><b class="k">处理结果：</b></p>
+    <ul>
+      <li>某词在广泛 / 词组 / 精准中选出性价比高的匹配方式留在原匹配中一起混合</li>
+      <li>所有变体在广告运营中<b>淘汰表现差的变体</b></li>
+    </ul>
+  </div>
+
+  <div class="ad-card">
+    <h3><span class="tag F">F</span>手动广告 F：锁定 ASIN 定位投放（锁定目标投放）</h3>
+    <p class="kv"><b class="k">锁定同行 ASIN 的条件：</b></p>
+    <ul>
+      <li>等同属性（颜色 / 尺寸）</li>
+      <li>价格优势</li>
+      <li>review 优势</li>
+    </ul>
+    <p class="kv"><b class="k">竞价设置：</b>只降低 + 商品页面 + 推荐价 + 商品页面广告位 50%</p>
+  </div>
+
+  <div class="ad-card">
+    <h3><span class="tag G">G</span>广告 G：高效出单词加大投放</h3>
+    <p class="kv"><b class="k">操作模型：</b></p>
+    <ul>
+      <li>按搜索量大小分组，<b>10–20 个词一组</b></li>
+      <li>精准 + 固定竞价 + 推荐价 + <b>51% 广告位</b></li>
+    </ul>
+    <p class="kv"><b class="k">注意：</b></p>
+    <ul>
+      <li>增加高效出单词做广告活动</li>
+      <li>自动广告选择投放页面（页面广告位 51%），四个匹配度都开</li>
+      <li>可投放：类目、品牌视频广告、展示广告</li>
+      <li><b>手动广告：14 天内不打大词</b></li>
+      <li>有收录的词拉到 A 去打</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 量化标准 ================= -->
+<section class="block" id="metrics">
+  <h2>八、数据量化标准与关键备注汇总</h2>
+  <table>
+    <tr><th>指标</th><th>标准</th><th>说明</th></tr>
+    <tr><td>TOTAL 数据</td><td>新品期 14 天后超过 BSR 的 30%</td><td>判断 listing 整体数据表现</td></tr>
+    <tr><td>O/T 比率</td><td>新品期 14 天后达到 70% 以上</td><td>≥70% 权重好、排名稳；&lt;50% 权重差、收录排名不稳</td></tr>
+    <tr><td>点击递增</td><td>1.5 倍递增</td><td>预算逐步给足的核心节奏</td></tr>
+    <tr><td>销量递增</td><td>约 1.3 倍递增</td><td>配合 coupon 促转化</td></tr>
+    <tr><td>排名验证</td><td>6–10 次点击</td><td>点击后排名无提升的词暂停</td></tr>
+    <tr><td>点击/转化观察期</td><td>前期递增控制在 1% 左右</td><td>排名上升后重点看点击率与转化率</td></tr>
+  </table>
+  <div class="tip">
+    <b>整体节奏记忆：</b>前 3 天 B + D1 跑词收录 → A 承接有排名的词 → C1/C2 验证并强化大词 → 30 天打 D2 扩池 → 46 天打 D3 降 ACOS → 全程用 E/F/G 做精细化出单词与竞品定向。每一阶段的核心动作都是：<b>保留效果好的、暂停效果差的、递增点击量</b>。
+  </div>
+</section>
+
+<!-- ================= 第九章 实操补充 ================= -->
+<section class="block" id="supplement">
+  <h2>九、实操补充与风险控制（扩展篇）</h2>
+
+  <h3>1. 补齐数据复盘节奏</h3>
+  <ul>
+    <li>每天固定时间看：曝光、点击、CTR、CPC、花费（新品期前 14 天尤其要盯）</li>
+    <li>每 3 天做一次<b>搜索词报告清洗</b>：跑出单词 → 提到精准组；跑出垃圾词 → 加否定</li>
+    <li>定下暂停/加预算的<b>具体数值线</b>（如：CTR &lt; 0.2% 且 20 次点击无转化 → 否定；出单词 ACOS &lt; 毛利率 → 加预算 30%），避免凭感觉操作</li>
+  </ul>
+
+  <h3>2. 系统化的否定词管理</h3>
+  <p>D1 只提到否定词根和手动投放词，实际运营中建议建立一张<b>否定词总表</b>，分三栏管理：</p>
+  <table>
+    <tr><th>否定类型</th><th>用途</th><th>备注栏</th></tr>
+    <tr><td>精准否定</td><td>排除明确无效的搜索词</td><td>记录原因 + 否定日期</td></tr>
+    <tr><td>词组否定</td><td>整段排除否定词根</td><td>记录原因 + 否定日期</td></tr>
+    <tr><td>否定 ASIN</td><td>排除商品页面无效定向</td><td>记录原因 + 否定日期</td></tr>
+  </table>
+  <div class="warn">目的：防止误杀好词后，流量下滑时想不起来是哪里被动过。</div>
+
+  <h3>3. 1.5 倍点击递增的边界条件</h3>
+  <p>递增打法有效的前提是 <b>listing 本身能接住流量</b>（主图、价格、Review 数量和星级、库存深度）。</p>
+  <div class="warn"><b>硬性门槛：</b>Review &lt; 15 条或星级 &lt; 4.0 时，谨慎使用大预算递增——点击递增了转化跟不上，广告权重反而会被拉低（CPC 越推越贵）。</div>
+
+  <h3>4. 容易被忽略的实操细节</h3>
+  <table>
+    <tr><th>补充点</th><th>说明</th></tr>
+    <tr><td>时段/星期投放</td><td>小预算活动前期开标准投放积累数据，第 30 天后根据分时数据考虑启用分时预算，避免半夜烧钱</td></tr>
+    <tr><td>SP/SB/SD 联动</td><td>SB 视频广告对新品 CTR 通常比 SP 高 30%+，第 2–3 周有 10+ Review 后值得单独开一组测试</td></tr>
+    <tr><td>竞价跟随竞品</td><td>C2 打大词时盯 2–3 个主要竞品的广告位占比，竞品断货时是抢首页位的最佳窗口</td></tr>
+    <tr><td>自然排名与广告位挤压</td><td>D1 出价过高会把预算花在已经很贵的首页位上、拉高整体 ACOS，建议 D1 控制在搜索结果其余位置</td></tr>
+    <tr><td>收录期不要频繁动广告</td><td>前 3 天跑词期不要频繁暂停/调整（亚马逊需 24–48h 重新学习），这正是"每 3 天重开"节奏的底层原因</td></tr>
+  </table>
+
+  <h3>5. 两条"风险条款"</h3>
+  <ul>
+    <li><b>断货前预警：</b>D2 用于断货后抢救很好，但更好的做法是<b>断货前 7 天</b>就降广告预算、清库存节奏——断货本身会掉排名，广告救得回来一半就不错了</li>
+    <li><b>ACOS vs TACOS：</b>后期"降 ACOS"建议用 <b>TACOS（总广告销售占比）</b>作为北极星指标——单看广告 ACOS，容易在自然单占比高时误杀盈利的活动</li>
+  </ul>
+</section>
+
+<!-- ================= 第十章 底层逻辑 ================= -->
+<section class="block" id="logic">
+  <h2>十、广告打法的底层逻辑（为什么这样做）</h2>
+  <p>这一章回答一个问题：<b>这套打法每一步"为什么这样做"</b>。每条逻辑给两个版本——<span style="color:#2980b9;font-weight:bold">专业术语版</span>和<span style="color:#27ae60;font-weight:bold">大白话版</span>，内容一致，看哪个顺眼看哪个。</p>
+
+  <div class="ad-card">
+    <h3>1. 为什么前 3 天用广泛匹配和自动广告"跑词"，而不是直接开精准？</h3>
+    <p><span style="color:#2980b9;font-weight:bold">专业版：</span>新品 listing 缺乏历史点击与转化数据，A9/COSMO 算法尚无法判断其关键词相关性分布。广泛匹配 + 自动广告相当于把<b>关键词相关性判定权交给算法</b>，通过真实搜索流量做"相关性探测"，快速生成 Search Term 层面的数据样本；同时广告活动带来的点击与转化会加速关键词<b>收录（Indexing）</b>与自然位爬升。精准匹配此时反而受限——你只能投"你以为对"的词，而真实买家搜索词分布往往与想象偏差很大。</p>
+    <p><span style="color:#27ae60;font-weight:bold">大白话：</span>新品刚上架，亚马逊还不认识你，不知道该把你摆在哪些搜索词下面。所以先撒一张大网（广泛+自动），让系统自己去试——买家实际会搜什么词、哪个词能带来成交，让真实数据来告诉你，而不是你自己猜。猜错词浪费的是钱，跑词是花小钱买情报。</p>
+  </div>
+
+  <div class="ad-card">
+    <h3>2. 为什么点击量要 1.5 倍递增，销量跟着 1.3 倍递增？</h3>
+    <p><span style="color:#2980b9;font-weight:bold">专业版：</span>亚马逊广告权重模型的核心输入是<b>曝光 → 点击 → 转化漏斗的增速（Momentum）</b>。点击量平滑递增可以持续给算法正向反馈信号，推动关键词自然排名进入正循环；一次性拉爆预算则容易造成曝光激增而转化率被稀释，反而拉低活动质量分。<b>1.5 倍</b>是经验上的"安全增速"——足够快地建立动量，又不至于让 CTR/CVR 因流量泛化而失真。销量 1.3 倍略低于点击增速，是为了把 ACOS 控制在递增曲线内。</p>
+    <p><span style="color:#27ae60;font-weight:bold">大白话：</span>亚马逊喜欢"越来越受欢迎"的商品。点击量每天稳步多一点点，就像告诉系统"我这产品热度在涨，多给我点流量"。但如果一下子砸一大笔钱，来的流量杂、转化跟不上，系统反而觉得"你这产品不行"。所以要点小火慢炖：每天多烧 50% 的预算，慢慢把排名养起来。</p>
+  </div>
+
+  <div class="ad-card">
+    <h3>3. 为什么每 20–50 个词一组、一组一个小预算活动？</h3>
+    <p><span style="color:#2980b9;font-weight:bold">专业版：</span>这是对<b>统计显著性</b>与<b>预算稀释效应</b>的平衡。活动内关键词数量过多时，单词分得的曝光与点击样本不足，CTR/CVR 数据噪音大，算法学习慢；数量过少则活动数量爆炸，管理成本高。20–50 词 + 小预算的组合让每组词都能获得足够的<b>样本密度</b>，快速分辨好坏词，同时单组失败的成本被锁定（5–40 美金），试错成本可控。</p>
+    <p><span style="color:#27ae60;font-weight:bold">大白话：</span>一个活动就像一个班，词是学生。一个班塞 500 个学生，老师根本顾不过来，谁好谁差看不清；一个班就 2 个学生，又要开几百个班，累死你。20–50 个词一个班、每人发一点零花钱，谁出成绩一眼就看出来，而且某个班考砸了也就亏几美金。</p>
+  </div>
+
+  <div class="ad-card">
+    <h3>4. 为什么"6–10 次点击没出单/排名没动"就暂停？</h3>
+    <p><span style="color:#2980b9;font-weight:bold">专业版：</span>以行业均值 CVR 10% 为基准，6–10 次点击不出单已构成统计上的低概率事件（0.9^7 ≈ 0.48 的出单期望缺口），继续投放的<b>边际期望收益为负</b>。更关键的是，活动层面的低转化历史会<b>压低 Ad Rank</b>，拖累同组其他词的竞价效率。暂停是止损 + 保护活动权重的双重动作。</p>
+    <p><span style="color:#27ae60;font-weight:bold">大白话：</span>一个词你点了七八次都没人买，大概率它跟你的产品不搭。再砸钱就是往漏水的桶里倒水；而且这个词表现差，还会连累同一个活动里的好词一起被系统打低分。该砍就砍，省下的钱给好词花。</p>
+  </div>
+
+  <div class="ad-card">
+    <h3>5. 为什么大词用 C1 低价验证、C2 再强化？而不一开始就猛打大词？</h3>
+    <p><span style="color:#2980b9;font-weight:bold">专业版：</span>大词（泛词）搜索量大但<b>购买意图模糊、CPC 溢价高、CVVR 波动大</b>。C1 以 50% 推荐竞价低成本进入，本质是一次<b>文案相关性与转化承接力的 A/B 验证</b>：若低价即可获得有效点击与转化，说明 listing 对该大词语义相关；验证通过后 C2 再上顶部广告位 50% 抢占优质曝光位。顺序颠倒 = 用最高成本的数据做验证，一旦文案承接不住，大词活动会形成"高 CPC + 低 CVR"的负资产。</p>
+    <p><span style="color:#27ae60;font-weight:bold">大白话：</span>大词就是"最贵的黄金铺位"。先花小钱租一天试试：进店的人愿不愿意买我的东西？愿意，再花钱把这个铺位长期盘下来；不愿意，说明我的店铺装修（listing）还配不上这个铺位，先回去改。一上来就重金抢黄金铺位，人来了一单不成交，钱哗哗地流。</p>
+  </div>
+
+  <div class="ad-card">
+    <h3>6. 为什么 30 天后打 D2 且"不做任何否定"、打 D2 就停 D1？</h3>
+    <p><span style="color:#2980b9;font-weight:bold">专业版：</span>D1 阶段的否定是为了收紧流量、保护排名活动；但 listing 权重稳定后，D2 的目标是<b>流量池扩容（Traffic Pool Expansion）</b>——此时否定会截断算法的探索路径，阻止系统发现新的长尾相关词。暂停 D1 是因为其探索使命已完成，两者并行会造成同质流量内耗、互相抬高 CPC。</p>
+    <p><span style="color:#27ae60;font-weight:bold">大白话：</span>前期否定垃圾词，是把店门口赶走捣乱的；30 天后生意稳了，要把门重新敞开，让亚马逊尽量多带新客人来——因为你不知道下一个爆款词是什么，全否定等于把没试过的门都锁了。老的探路广告（D1）退休，新探路广告（D2）上岗，别让两个人抢同一批客人。</p>
+  </div>
+
+  <div class="ad-card">
+    <h3>7. 为什么 46 天后用 D3 十组低价活动降 ACOS？</h3>
+    <p><span style="color:#2980b9;font-weight:bold">专业版：</span>成熟期的流量结构以自然单为主，此时广告目标从"获取排名"转为"低成本补量"。D3 采用多组低预算 + 低价 + 紧密匹配，专门捕获<b>低频长尾查询</b>——这些词竞争少、CPC 低，承接的是搜索结果页尾部的捡漏流量。多组并行本质是<b>蒙特卡洛式筛选</b>：让 10 个低成本假设并行跑，留活差的关闭、留活好的低价续命，把整体混合 ACOS 压到传统单活动无法达到的水平。</p>
+    <p><span style="color:#27ae60;font-weight:bold">大白话：</span>到了这个阶段，排名已经有了，广告不再是"打天下"而是"省着花"。D3 就是开 10 个小卖部，每个只卖几块钱，专等人流量少的角落里"捡客"——捡到一个便宜一个。哪家亏本立刻关，哪家赚钱就留着，总的广告费占比自然就降下来了。</p>
+  </div>
+
+  <div class="ad-card">
+    <h3>8. 为什么 O/T 比率 ≥ 70% 才算权重好？</h3>
+    <p><span style="color:#2980b9;font-weight:bold">专业版：</span>O/T（出单词数 / 总投放词数）本质是<b>关键词投放组合的相关性命中率</b>。O/T ≥ 70% 意味着大部分投放词都能产生订单，广告产生的转化信号密度高，算法对该 listing 的相关性画像置信度高，关键词排名因此稳定；O/T &lt; 50% 则说明过半流量是无效曝光，转化信号被稀释，排名波动大，此时加预算是负反馈。</p>
+    <p><span style="color:#27ae60;font-weight:bold">大白话：</span>O/T 就是"开的枪里有多少发命中"。10 个词里 7 个在出单，说明你瞄准得准，系统也认识你了，这时候加大火力值；10 个词里只有 3 个出单，说明大半子弹在放空炮，这时候加预算就是烧钱听个响。先练准头，再谈火力。</p>
+  </div>
+
+  <div class="ad-card">
+    <h3>9. 整体逻辑一句话总结</h3>
+    <div class="ok"><b>专业版：</b>以算法的反馈机制为主线——先低密度探索建立相关性画像（B/D1 跑词）→ 用数据筛选出高转化词集中投放（A 承接）→ 验证并分级强化头部大词（C1→C2）→ 权重稳定后扩容流量池（D2）→ 成熟期转向成本效率优化（D3/E/F/G）。每一步的动作（暂停、递增、否定与否定的解除）都是在对算法的信号输入做<b>整形</b>，让系统始终读到"这个 listing 越来越好"的叙事。</div>
+    <div class="tip"><b>大白话：</b>整套打法就是在跟亚马逊算法谈恋爱：先广泛接触认识（跑词）→ 发现合得来的重点培养（精准打排名）→ 再看高富帅大词值不值得追（低价验证）→ 关系稳了扩大朋友圈（扩流量池）→ 最后过日子讲性价比（降 ACOS）。每一步都是让系统越来越喜欢你、愿意免费把你的自然排名往前推。</div>
+  </div>
+</section>
+
+</div>
+<footer>整理自《广告打法》PDF（源文件：广告打法(1)-33ce2276c94e.pdf）· 仅用于学习参考</footer>
+</body>
+</html>

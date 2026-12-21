@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon COSMO + Alexa for Shopping 卖家学习手册</title>
+<style>
+:root{--ink:#1a2233;--bg:#f2f4f9;--card:#fff;--line:#e3e7f1;--acc:#2f5fe0;--acc2:#0f9d6e;--warn:#c77700;--bad:#d64545;--soft:#eef2fb;--muted:#6a7390}
+*{box-sizing:border-box}
+html{scroll-padding-top:26px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.78 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
+::selection{background:#c9d8ff}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),#86a5ff);z-index:99}
+main{max-width:1680px;margin:0 auto;padding:26px 22px 80px}
+header.cover{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d1733 0%,#1e3a8a 55%,#2f5fe0 100%);color:#fff;border-radius:18px;padding:42px 38px;margin-bottom:24px}
+header.cover::after{content:"";position:absolute;right:-80px;top:-110px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.15),transparent 65%);pointer-events:none}
+header.cover h1{margin:0 0 10px;font-size:29px;line-height:1.45;position:relative;z-index:1}
+header.cover p{margin:6px 0;color:#cdd8ff;font-size:14px;position:relative;z-index:1}
+header.cover .tags span{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:2px 12px;font-size:12px;margin:12px 8px 0 0;position:relative;z-index:1}
+.layout{display:grid;grid-template-columns:296px minmax(0,1fr);gap:24px;align-items:start}
+nav.toc{position:sticky;top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px 16px;max-height:calc(100vh - 28px);overflow-y:auto;box-shadow:0 1px 4px rgba(20,30,60,.06)}
+nav.toc::-webkit-scrollbar{width:5px}
+nav.toc::-webkit-scrollbar-thumb{background:#d5dbeb;border-radius:3px}
+nav.toc b{display:block;font-size:12px;color:var(--acc);letter-spacing:.14em;padding:4px 12px 10px}
+nav.toc ol{margin:0;padding-left:16px}
+nav.toc ol ol{padding-left:12px;margin:0 0 4px}
+nav.toc li{margin:1px 0;break-inside:avoid}
+nav.toc a{display:block;color:#3a4568;text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px;border-left:2px solid transparent;line-height:1.55}
+nav.toc a:hover{color:var(--acc);background:var(--soft)}
+nav.toc a.l1{font-weight:600}
+nav.toc a.l1.active{color:var(--acc);background:var(--soft);border-left-color:var(--acc)}
+nav.toc .toc-sub{display:block}
+nav.toc li.current>.toc-sub{display:block}
+nav.toc a.sub{font-size:12.5px;padding:4px 8px 4px 14px;color:#5a6580}
+nav.toc a.sub.active{color:var(--acc);font-weight:700;background:var(--soft)}
+nav.toc a.sub.active::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:2px}
+nav.toc .toc-tip{font-size:11px;color:var(--muted);line-height:1.7;padding:10px 12px 0;margin-top:8px;border-top:1px dashed var(--line)}
+.content{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 34px;margin:24px 0;box-shadow:0 1px 3px rgba(20,30,60,.04)}
+section:first-child{margin-top:0}
+h2{font-size:22px;margin:0 0 16px;border-left:5px solid var(--acc);padding-left:14px;line-height:1.5}
+h3{font-size:17px;margin:28px 0 10px;color:#22305e;line-height:1.5}
+h3::before{content:"";display:inline-block;width:7px;height:7px;background:var(--acc);opacity:.4;border-radius:2px;margin-right:9px;vertical-align:3px}
+h3:hover::after{content:" #";color:var(--acc);font-weight:400;opacity:.5}
+h4{font-size:14.5px;margin:18px 0 8px}
+[id]{scroll-margin-top:26px}
+p{margin:9px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+th{background:var(--soft);text-align:left;font-size:12.5px;color:#33406b;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top}
+tbody tr:nth-child(even) td{background:#fafbfe}
+tbody tr:hover td{background:#f2f6ff}
+code,.en{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.9em;background:#f0f2f8;padding:1px 5px;border-radius:4px}
+.en{background:none;padding:0;font-family:inherit}
+.ok{color:#0a7d53;font-weight:700}.mid{color:var(--warn);font-weight:700}.no{color:var(--bad);font-weight:700}
+.badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.b-ok{background:var(--acc2)}.b-mid{background:var(--warn)}.b-no{background:var(--bad)}.b-info{background:var(--acc)}.b-gray{background:#8a93a8}
+.note,.info,.good,.warn{padding:12px 16px;border-radius:10px;font-size:13.5px;margin:14px 0;border:1px solid transparent}
+.note{background:#fff8e8;border-color:#f2e2bd;border-left:4px solid var(--warn)}
+.info{background:#eef4ff;border-color:#d4e0fb;border-left:4px solid var(--acc)}
+.good{background:#eefaf3;border-color:#c6ecd8;border-left:4px solid var(--acc2)}
+.warn{background:#fdf0ee;border-color:#f0ccc6;border-left:4px solid var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fcfdff;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,50,110,.08)}
+.card b{display:block;margin-bottom:6px;font-size:14.5px}
+.card p{margin:4px 0;font-size:13px;color:#4a5570}
+pre{background:#0f1729;color:#d8e1ff;padding:16px 18px;border-radius:12px;overflow:auto;font-size:12.5px;line-height:1.65;font-family:ui-monospace,Consolas,monospace}
+ul,ol{margin:9px 0;padding-left:24px}
+li{margin:5px 0}
+.score{font-size:20px;font-weight:800;color:var(--acc)}
+.small{font-size:12.5px;color:var(--muted)}
+.kw{background:#fff3e0;border:1px solid #ffd9a0;border-radius:8px;padding:10px 14px;font-size:13px;margin:10px 0}
+footer{color:#8a93a8;font-size:12.5px;text-align:center;margin-top:34px;line-height:1.9}
+a{color:var(--acc)}
+#toTop{position:fixed;right:26px;bottom:30px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--acc);font-size:17px;cursor:pointer;box-shadow:0 4px 14px rgba(20,30,60,.16);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s;z-index:98}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{background:var(--soft)}
+@media (max-width:1080px){
+.layout{grid-template-columns:1fr}
+nav.toc{position:static;max-height:none}
+nav.toc .toc-sub{display:block}
+}
+@media (max-width:700px){
+main{padding:16px 12px 60px}
+header.cover{padding:30px 22px}
+header.cover h1{font-size:23px}
+section{padding:20px 16px}
+th,td{padding:6px 7px;font-size:12.5px}
+th{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<main>
+
+<header class="cover">
+  <h1>Amazon COSMO + Alexa for Shopping<br>卖家学习手册</h1>
+  <p>从算法原理 → 意图词库 → 真实 ASIN 体检 → 卖家进攻打法 → 教程资源 → 学习路线</p>
+  <p>基于：SIGMOD 2024 论文、Amazon Science / AWS 官方技术博客、Amazon 高管访谈、第三方大样本实测（11,000 次 AI 回答）及 20+ 篇卖家侧深度教程</p>
+  <div class="tags"><span>生成日期：2026-11-30</span><span>适用市场：amazon.com（美站为主）</span><span>视角：品牌 / 卖家</span></div>
+</header>
+
+<div class="layout">
+
+<nav class="toc" id="toc">
+  <b>目录 · 随进度高亮</b>
+  <div id="toc-list">
+    <ol>
+      <li><a href="#p1">一、总览：三层栈</a></li>
+      <li><a href="#p2">二、COSMO 算法深度拆解</a></li>
+      <li><a href="#p3">三、Alexa for Shopping 深度拆解</a></li>
+      <li><a href="#p4">四、15 维意图词库</a></li>
+      <li><a href="#p5">五、实战：五款洗脸巾 ACO 体检</a></li>
+      <li><a href="#p6">六、教程资源库</a></li>
+      <li><a href="#p7">七、4 周学习路线</a></li>
+      <li><a href="#p8">八、卖家 AfS 进攻打法</a></li>
+    </ol>
+  </div>
+</nav>
+
+<div class="content">
+
+<!-- ================= 第一部分 ================= -->
+<section id="p1">
+<h2>一、总览：Amazon AI 购物三层栈</h2>
+<p>理解 Amazon 的 AI 购物体系，先记住这个<b>串联漏斗</b>——三层各司其职，任何一层掉链子，后面的层都看不见你：</p>
+<pre>
+┌────────────────────────────────────────────────────────────┐
+│ ③ 交互/决策层  Alexa for Shopping（前身 Rufus）              │
+│    理解自然语言 → 检索证据 → 对比 → 个性化 → 推荐 top 5~6     │
+│    → 代为执行（100+ agentic 动作、Buy for Me、Auto Buy）     │
+├────────────────────────────────────────────────────────────┤
+│ ② 意图层      COSMO（SIGMOD 2024 论文）                     │
+│    商品 ↔ 用户意图的常识知识图谱（15 种关系，2900 万边）        │
+│    回答"人为什么会买这个"——意图匹配，而非词面匹配              │
+├────────────────────────────────────────────────────────────┤
+│ ① 召回层      A9/A10（传统搜索索引与排序）                   │
+│    关键词索引 + 销售速度/转化率 → 决定"候选池"                │
+└────────────────────────────────────────────────────────────┘
+</pre>
+<table>
+  <thead><tr><th>层</th><th>回答的问题</th><th>评估什么</th><th>改动生效速度（第三方经验值）</th></tr></thead>
+  <tbody>
+    <tr><td><b>A9/A10</b></td><td>能不能被<b>找到</b>（进池子）</td><td>关键词索引、销售速度、转化率</td><td>24~48 小时</td></tr>
+    <tr><td><b>COSMO</b></td><td>为什么买（意图匹配）</td><td>15 种关系覆盖的结构化商品知识</td><td>7~14 天</td></tr>
+    <tr><td><b>Alexa for Shopping</b></td><td>能不能被<b>理解、信任、选中、代买</b></td><td>内容质量、属性完整度、评论证据、价格历史、个性化</td><td>7~14 天；转化影响 14~30 天可测</td></tr>
+  </tbody>
+</table>
+<div class="info"><b>关键认知</b>：传统 SEO（关键词、排名、销量）没有死，它是"进门票"；但竞争的"货架"从 30~60 个结果的搜索页，收缩成了 AI 回答里<b>平均 6 个推荐位</b>。优化目标从"为某个关键词排名"变成"对某个购物任务（mission）够格被选中"。</div>
+
+<h3>时间线（谱系）</h3>
+<table>
+  <thead><tr><th>时间</th><th>事件</th></tr></thead>
+  <tbody>
+    <tr><td>2024-02</td><td><b>Rufus</b> 在美站上线——自研专属购物模型（用 Amazon 全量 catalog + 评论训练）</td></tr>
+    <tr><td>2024-06</td><td><b>COSMO</b> 论文发表于 SIGMOD 2024，官方确认部署于搜索导航</td></tr>
+    <tr><td>2025</td><td>Rufus 服务 3 亿+ 客户；底座迁移到 Amazon Bedrock，加入 agentic 工具调用与账户记忆</td></tr>
+    <tr><td>2026-05-13</td><td>Rufus + Alexa+ 合体，更名 <b>Alexa for Shopping</b>；同日发布 <b>About You</b> 个性化档案页</td></tr>
+    <tr><td>2026-07-27</td><td>标题新规生效：除媒体类外 <b>≤75 字符</b>（不合规会被系统生成替代标题，品牌方 14 天审核期）</td></tr>
+    <tr><td>2026-10-29</td><td>新增 100+ 账户级 agentic 动作（清单/礼品册/Subscribe &amp; Save/账单/配送指令）</td></tr>
+    <tr><td>2026-11-06</td><td>新增<b>短信入口</b>（RCS，全美 50 州）：把 "Alexa Shopping" 联系人当普通短信发即可购物</td></tr>
+    <tr><td>2027-01（计划）</td><td><b>Branded Conversations</b>：广告主可提交 brief 影响 AI 对话内容（美站）</td></tr>
+  </tbody>
+</table>
+<p class="small">覆盖市场：13 国全量（美/英/德/法/意/西/加/日/印/巴西/墨/奥/澳），阿联酋、土耳其 beta。所有登录用户免费，无需 Prime、无需 Echo。</p>
+</section>
+
+<!-- ================= 第二部分 ================= -->
+<section id="p2">
+<h2>二、COSMO 算法深度拆解</h2>
+<p class="small">出处：《COSMO: A Large-Scale E-commerce Common Sense Knowledge Generation and Serving System at Amazon》，SIGMOD 2024 Companion，Changlong Yu, Xin Liu, …, Zheng Li 等。</p>
+
+<h3>2.1 它解决什么问题</h3>
+<p>传统电商知识图谱只记录<b>商品概念和属性</b>（这是夹克、防水、涤纶），缺少"人为什么买"这一层。经典例子：搜 <span class="en">"shoes for pregnant women"</span> 最终买了防滑鞋——旧系统（BM25 词面匹配）在 "slip-resistant" 没出现时可能召回失败；COSMO 图谱里有 <span class="en">&lt;孕妇, require, 防滑&gt;</span> 这条常识边，推理链就通了。</p>
+<div class="info"><b>一句话定位</b>：COSMO 不是排序算法，而是一个<b>意图知识层</b>——把用户行为里隐含的"为什么买"提炼成"实体-关系-实体"三元组图谱，让搜索匹配<b>原因</b>而不是<b>关键词</b>。</div>
+
+<h3>2.2 五阶段技术管线</h3>
+<pre>
+行为数据 → 教师LLM生成假设 → 多阶段过滤(人机协同) → 知识图谱(6.3M节点/29M边/18品类)
+                                              ↓
+                                      指令微调小模型 COSMO-LM (LLaMA 7B/13B)
+                                              ↓
+                                     线上双轨: 静态KG(已知关系) + 实时生成(新组合)
+</pre>
+<table>
+  <thead><tr><th>阶段</th><th>做法</th><th>关键细节</th></tr></thead>
+  <tbody>
+    <tr><td><b>① 行为数据采样</b><br>18 品类，约 500 万对</td><td>search-buy pairs（搜索词→购买，187 万对）+ co-purchase pairs（同会话共购，314 万对）</td><td>选高频 browse node 头部品；共购剔除品类跨度过大/过度共现的噪声；<b>优先采样宽泛模糊 query</b>（语义鸿沟最大、常识增值最高）</td></tr>
+    <tr><td><b>② 教师 LLM 生成</b></td><td>内部署 <b>OPT-175B / OPT-30B</b>（非 GPT-4——客户行为数据有隐私约束，只能跑自家 16×A100）</td><td>行为 pair 格式化为 QA 任务；先给 4 个种子关系（usedFor / capableOf / isA / cause），从 LLM 输出里<b>自下而上挖掘出 15 种细粒度关系</b>，再把 guiding principles 写成 instruction 回灌，递归迭代</td></tr>
+    <tr><td><b>③ 多阶段过滤</b></td><td>规则 → 相似度 → 人工标注 → 分类器，逐级放大</td><td>见下表。原始生成中只有 <b>35%</b> search-buy 解释、<b>9%</b> co-purchase 解释通过"典型性"</td></tr>
+    <tr><td><b>④ 图谱产出</b></td><td>三元组，如 <span class="en">&lt;相机包+屏幕膜共购, capableOf, 保护相机&gt;</span></td><td><b>630 万节点 / 2900 万边 / 18 品类</b>；从 3 万条人工判断放大到 2900 万条边</td></tr>
+    <tr><td><b>⑤ 线上服务 COSMO-LM</b></td><td>用 3 万条标注做 instruction tuning，微调 LLaMA 7B/13B</td><td>5 任务多任务训练（常识生成、plausibility、typicality、搜索相关性、共购预测）——<b>既能生成又能自评质量</b>，把"大模型+分类器"塌缩成一个模型；训练时随机变换输入模板防措辞脆弱</td></tr>
+  </tbody>
+</table>
+
+<h4>③ 过滤管线细节（论文核心贡献）</h4>
+<table>
+  <thead><tr><th>子阶段</th><th>方法</th><th>抓什么失败模式</th></tr></thead>
+  <tbody>
+    <tr><td>规则过滤</td><td>GPT-2 句子质量分；与 query/标题精确或近似重复（编辑距离）丢弃；频率+熵识别泛化表述</td><td>空话："因为顾客喜欢所以一起买"、"used for the same reason"</td></tr>
+    <tr><td>相似度过滤</td><td>电商预训练模型算 embedding，生成内容与原上下文余弦距离过高则丢</td><td>改头换面的同义复述</td></tr>
+    <tr><td>人工标注</td><td>按"频率×商品热度"加权抽 3 万条（1.5 万共购 + 1.5 万搜索-购买）；<b>plausibility（合理）+ typicality（典型）</b>两维度，拆成 5 个 yes/no 问题（完整、相关、有信息量、合理、典型）；双标+第三人仲裁</td><td>合理但不典型：买 Apple Watch 是因为"能看时间"（合理）还是"智能手表"（典型）？</td></tr>
+    <tr><td>分类器泛化</td><td>3 万标注微调 DeBERTa-large 打全量分，plausibility &gt; 0.5 才保留</td><td>把人工判断放大到百万级</td></tr>
+  </tbody>
+</table>
+
+<h3>2.3 15 种关系（卖家视角的核心坐标系）</h3>
+<table>
+  <thead><tr><th>#</th><th>关系</th><th>隐含的问题</th><th>论文例子</th><th>卖家最常漏掉？</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>is_a</code></td><td>它是什么？</td><td>normal suit</td><td>否</td></tr>
+    <tr><td>2</td><td><code>xIs_a</code></td><td><b>买家是谁</b>（身份）？</td><td>pregnant women</td><td class="no">是</td></tr>
+    <tr><td>3</td><td><code>capable_of</code></td><td>它还能做什么？</td><td>hold snacks</td><td>否</td></tr>
+    <tr><td>4</td><td><code>used_for_function</code></td><td>解决什么功能？</td><td>dry face</td><td>否</td></tr>
+    <tr><td>5</td><td><code>used_for_event</code></td><td>用于什么事件/场合？</td><td>walk the dog</td><td>部分</td></tr>
+    <tr><td>6</td><td><code>used_for_audience</code></td><td>为哪类人群设计？</td><td>daycare worker</td><td class="no">是</td></tr>
+    <tr><td>7</td><td><code>used_on</code></td><td>什么时候/什么季节？</td><td>late winter</td><td class="no">是</td></tr>
+    <tr><td>8</td><td><code>used_to</code></td><td>用来完成什么任务？</td><td>build a fence</td><td>否</td></tr>
+    <tr><td>9</td><td><code>used_as</code></td><td>可当作什么用（替代用途）？</td><td>smart watch</td><td>部分</td></tr>
+    <tr><td>10</td><td><code>used_in_location</code></td><td>在哪用？</td><td>bedroom</td><td>否</td></tr>
+    <tr><td>11</td><td><code>used_in_body</code></td><td>对应什么身体部位/状态？</td><td>sensitive skin</td><td>部分</td></tr>
+    <tr><td>12</td><td><code>used_with</code></td><td>和什么搭配使用？</td><td>surface cover</td><td class="no">是（共购信号）</td></tr>
+    <tr><td>13</td><td><code>used_by</code></td><td>被谁/什么工具使用？</td><td>cat owner</td><td class="no">是</td></tr>
+    <tr><td>14</td><td><code>xWant</code></td><td><b>买家想达成什么</b>？</td><td>play tennis</td><td>部分</td></tr>
+    <tr><td>15</td><td><code>xInterested_in</code></td><td>买家关注什么（价值观/兴趣）？</td><td>herbal medicine</td><td>部分</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>结构性缺口</b>：15 种关系里 5 种（xIs_a、used_for_audience、used_by + xWant、xInterested_in）描述的是<b>人</b>，而 Listing 文案天然围绕"产品"写——所以这三类缺口（<b>谁买、何时、和什么一起</b>）几乎普遍存在。命名人群不会排斥其他买家（"Designed for nurses on 12-hour shifts" 并不妨碍老师购买），它只是给图谱一个可以挂靠的"人"。</div>
+
+<h3>2.4 效果与官方边界</h3>
+<ul>
+  <li><b>离线</b>（KDD Cup 2022 Shopping Queries 数据集，cross-encoder）：编码器冻结时接 COSMO 三元组 <b>macro F1 +60%</b>；双方微调后仍 <b>+28% macro / +22% micro</b>。</li>
+  <li><b>线上</b>：官方确认部署于<b>搜索导航</b>（navigation refinement filters）——10% 美国流量 A/B：<b>转化 +0.7%</b>、导航互动率 +8%。</li>
+  <li class="note"><b>诚实边界</b>：论文摘要点名的是搜索导航，<b>Amazon 从未官方确认 COSMO 直接驱动 Alexa for Shopping</b>（多篇第三方指南在无来源情况下断言了这一点）。三层栈图是行业共识，不是 Amazon 官方架构图。卖点不依赖这个细节：把用途、人群、场合用平实语言写进 Listing 永远正确。</li>
+</ul>
+
+<h3>2.5 对卖家的三个推论（从机制直接推出）</h3>
+<div class="grid">
+  <div class="card"><b>① 图谱是行为填的，不是文案填的</b><p>COSMO 从真实购买学常识——文案的作用是"确认"，行为的作用是"教"。</p></div>
+  <div class="card"><b>② Listing 是"标注层"</b><p>文案与行为数据一致 → 置信度叠加；矛盾（Listing 写厨房、成交在户外）→ 置信度下降，反噬。</p></div>
+  <div class="card"><b>③ 写意图，不堆词</b><p>堆砌同一关键词 6 遍 = 给 COSMO 一个事实 6 遍；同样篇幅写人群/场合/搭配 = 给图谱 6 个节点。典型性（typicality）是硬门槛，"for all skin types" 这类泛化表达会被过滤。</p></div>
+</div>
+</section>
+
+<!-- ================= 第三部分 ================= -->
+<section id="p3">
+<h2>三、Alexa for Shopping 深度拆解</h2>
+<p>合体逻辑：Rufus 有<b>商品专业知识</b>（catalog + 评论 + 购物历史），Alexa+ 有<b>个人上下文</b>（家庭成员、宠物、偏好、跨设备对话）。合体后数据<b>双向流动</b>——你在 Echo 上告诉 Alexa 的事塑造 Amazon 购物体验，你在 Amazon 上的浏览购买让 Alexa 在其他场景更懂你。</p>
+
+<h3>3.1 六层技术架构（来自高管访谈 + 官方技术博客）</h3>
+<pre>
+① 多面入口层   搜索栏 / 专属聊天窗 / PDP·SRP 嵌入的 pills / Echo Show(语音+触摸) / 短信RCS / 图片输入
+② 路由层       高频已知问题 → "快路径"(毫秒级)；新颖复杂问题 → "慢路径"(5~6秒深度推理)
+③ 模型混合层   外部 SOTA 基础模型 + 内部专用模型群 (mixture of models)
+④ 检索层(RAG)  catalog / 评论 / 社区Q&A / Stores API(实时库存·价格·订单) / 全网信息
+⑤ 个性化层     About You 档案 = 显式记忆(你告诉它的) + 隐式推断(行为) + 解释与纠错
+⑥ Agentic行动层 100+动作 / Buy for Me / Shop Direct / Scheduled Actions / Auto Buy
+   (非购物请求 → 交还 Alexa+：智能家居、音乐、订位)
+</pre>
+<h4>四个关键设计决策</h4>
+<table>
+  <thead><tr><th>决策</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><b>模型混合体（MoE）</b></td><td>不再押注单一超级模型。"见过一千次的问题"毫秒级回答；"明年去露营要准备什么"这类新问题想 5~6 秒给完整清单。</td></tr>
+    <tr><td><b>专职小 agent</b></td><td>点 PDP 的 "Price History" 调用的是<b>只拿价格数据训练的专用模型+专用 agent</b>——超低延迟、超低成本、超高信息密度。功能拆得越细体验越快。</td></tr>
+    <tr><td><b>RAG 多源证据</b></td><td>回答前先从<b>可靠源</b>取证据：商品目录、客户评论、社区问答、Stores API（实时库存/价格/订单）、全网信息（官方点名 NYT、USA Today、Good Housekeeping、Vogue 等）。产品细节类问题，官方 Seller 帮助页明确"从商品详情页取信息"。</td></tr>
+    <tr><td><b>可解释 + 可纠错</b></td><td>推荐必须给理由（"因为你读过《True Grit》…"），用户可纠正错误推断，纠正写回档案，个性化持续收敛。</td></tr>
+  </tbody>
+</table>
+<p><b>多模态</b>：拍一张冰箱照片 → 推断你为两个人做饭、偏新鲜食材 → 直接生成一周采购清单。图片匹配（"发一张穿搭照片找同款"）同样可用。</p>
+
+<h3>3.2 行为特征：它"不像搜索"的四个证据</h3>
+<p class="small">来源：eStore Brands 大样本实测——英国站咖啡机+防晒霜两类目，50 个问题 × 261 小时连续采样 = <b>11,000 个回答、71,000 个推荐位</b>、1000+ 商品、286 品牌。</p>
+<table>
+  <thead><tr><th>发现</th><th>数据</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><b>抽池子，不是排列表</b></td><td>同一问题连问两次，top 商品可以不同（每次重新解释约束，如预算这次判 &lt;£500、下次 &lt;£400）</td><td>单次测量无意义，要测十次以上看频率</td></tr>
+    <tr><td><b>池子宽但概率极不均</b></td><td>典型问题背后约 94 个候选品，67% 推荐位被其中 50 个拿走；<b>65% 商品一次都没出现</b></td><td>进池子 ≠ 被抽中，头部效应更强</td></tr>
+    <tr><td><b>答案极短</b></td><td>平均一次回答只展示 <b>6 个商品</b>（传统 SERP 30~60 个）；64% 的 AI 推荐不在自然搜索 top 10</td><td>头部 6 席 = 新黄金坑位；老排名 ≠ AI 可见性</td></tr>
+    <tr><td><b>什么信号决定可见性</b></td><td><b>属性完整度 = 最强内容信号</b>：0 属性=从不出现，0→4 陡增，7~9 个完整属性吃掉大部分推荐位；BSR 前 10% 的商品 90% 出现概率；Buy Box 被压制明显掉出</td><td>先填属性，再谈文案</td></tr>
+    <tr><td><b>反直觉项</b></td><td>评论<b>数量</b>与可见性不直接相关（大评论量的品若与问题不匹配也从不出现）；星级影响弱于预期（52 个 &lt;4★ 的品被推荐，最低 2.9）</td><td>评论仍通过"转化→BSR"间接起作用，但不是直接杠杆</td></tr>
+  </tbody>
+</table>
+
+<h3>3.3 官方说了什么 / 没说什么（截至 2026-11）</h3>
+<table>
+  <thead><tr><th>类别</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><b>已公开</b></td><td>信息来源（PDP、评论、Q&A、全网）；价格历史定义（30/90/365 天最低 Featured Offer 价，含卖家加的运费、排除临时价格错误）；Sponsored Prompts 计费（2026-03-25 起）；"兼容性等结构化数据，包括 Rufus 在内的系统都会读取"</td></tr>
+    <tr><td><b>未公开</b></td><td>各来源的权重；推荐排序因子或"优化清单"；<b>ASIN 级退出（opt-out）选项</b>（官方论坛答复：目前不能按 ASIN 退出、也不能针对单品训练）</td></tr>
+    <tr><td><b>纠错通道</b></td><td>回答错误时：先自查详情页，再提 ticket（附 ASIN、问题截图、AI 回答、期望回答、佐证如说明书/官网）</td></tr>
+  </tbody>
+</table>
+
+<h3>3.4 AI 推荐时考量的六类证据（Toucan webinar 框架，与官方表述一致）</h3>
+<div class="grid">
+  <div class="card"><b>① 内容质量</b><p>标题/五点/描述/A+/Q&A 是回答素材。薄或模糊 → AI 只能猜；写清"为谁、不为何"帮助精准匹配。</p></div>
+  <div class="card"><b>② 属性与元数据</b><p>后台结构化数据，页面常不可见，却是<b>第一杠杆</b>。缺失或不一致 = 对过滤式/意图式查询隐形。</p></div>
+  <div class="card"><b>③ 评论与情绪</b><p>AI 挖掘评论主题并<b>交叉核对你的声明</b>：你写 leak-proof，评论说会漏 → 缺口会被直接引用。</p></div>
+  <div class="card"><b>④ 价格与库存</b><p>价格竞争力、<b>一年价格历史</b>、库存状态；缺货或价格跳动的商品推荐更少。</p></div>
+  <div class="card"><b>⑤ 品牌权威</b><p>全网信息一致性；规格/声明跨渠道矛盾 → AI 信任下降。</p></div>
+  <div class="card"><b>⑥ 历史与个性化</b><p>买家历史购买/浏览混入推荐；复购与 Subscribe &amp; Save 行为会复利成未来可见性。</p></div>
+</div>
+</section>
+
+<!-- ================= 第四部分 ================= -->
+<section id="p4">
+<h2>四、15 维意图词库（美妆个护 + 家居）</h2>
+<p>使用方法：每个 ASIN 对照表格逐格填写——填不出的格子就是<b>意图缺口</b>，要么补文案，要么用广告测长尾意图词验证后回填。英文短语可直接用于 Listing。</p>
+
+<h3>4.1 美妆个护（Beauty &amp; Personal Care）</h3>
+<p class="small">类目特点：强身体状态关联（肤质/肌肤问题）、强人群身份（年龄/性别/孕期）、强场景仪式感（早晚 routine、约会、婚礼）。<code>used_in_body</code> 与 <code>used_for_audience</code> 是绝对主战场。</p>
+<table>
+  <thead><tr><th>#</th><th>关系</th><th>意图问题</th><th>典型意图词/短语（Listing 可直接用）</th><th>建议落点</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>is_a</code></td><td>它是什么</td><td>disposable face towels, vitamin C face serum, sulfate-free shampoo, micellar cleansing water</td><td>标题首位、product type 属性</td></tr>
+    <tr><td>2</td><td><code>xIs_a</code></td><td>使用者是谁（身份）</td><td>women over 50, teen girls, men with beards, new moms, brides, nurses who wash hands often</td><td>标题、Bullet 1、后台 ST、target audience 属性</td></tr>
+    <tr><td>3</td><td><code>capable_of</code></td><td>它能做什么</td><td>fades dark spots, reduces fine lines, controls frizz for 72 hours, prevents breakouts, removes waterproof mascara</td><td>Bullet 2、A+</td></tr>
+    <tr><td>4</td><td><code>used_for_function</code></td><td>核心功能</td><td>deep hydration, oil control, gentle daily exfoliation, UV protection, scalp soothing</td><td>标题尾部、Bullet 2</td></tr>
+    <tr><td>5</td><td><code>used_for_event</code></td><td>什么事件/场合</td><td>wedding makeup, date night look, job interview, photo shoot, daily office routine</td><td>Bullet 3、A+ 场景图</td></tr>
+    <tr><td>6</td><td><code>used_on</code></td><td>什么时候用</td><td>morning routine, nighttime skincare, winter dry-skin season, 3-step morning ritual</td><td>Bullet、后台 ST</td></tr>
+    <tr><td>7</td><td><code>used_for_audience</code></td><td>为哪类人群</td><td>for sensitive skin, for pregnant women (prenatal-safe), for mature skin, for curly hair, for oily/acne-prone skin</td><td>标题、Bullet 1（权重最高）</td></tr>
+    <tr><td>8</td><td><code>used_to</code></td><td>用来达成什么</td><td>to remove makeup, to tame flyaways, to prep skin before makeup, to set lipstick for hours</td><td>Bullet、A+</td></tr>
+    <tr><td>9</td><td><code>used_as</code></td><td>可当作什么用</td><td>used as makeup primer, doubles as body lotion, tinted lip balm as blush, multi-use stick</td><td>Bullet 5、A+（多用途是美妆强信号）</td></tr>
+    <tr><td>10</td><td><code>used_in_location</code></td><td>在哪用</td><td>in the shower, at your vanity, travel-friendly for gym bag, TSA-approved for carry-on</td><td>Bullet、A+</td></tr>
+    <tr><td>11</td><td><code>used_in_body</code></td><td>什么部位/状态</td><td>sensitive skin, dry heels, oily T-zone, dandruff-prone scalp, chapped lips, under-eye puffiness, razor burn</td><td>Bullet 5、后台 ST（本类目核心）</td></tr>
+    <tr><td>12</td><td><code>used_with</code></td><td>和什么搭配</td><td>layer under makeup, pair with vitamin C serum, use after cleansing oil, follow with SPF</td><td>Bullet 5、A+（种共购信号）</td></tr>
+    <tr><td>13</td><td><code>used_by</code></td><td>被谁/什么使用</td><td>apply with damp beauty sponge, used by makeup artists, professional use in salons</td><td>A+、Bullet</td></tr>
+    <tr><td>14</td><td><code>xWant</code></td><td>想达成什么状态</td><td>want a no-makeup look, want glass skin, want all-day hold, want even skin tone</td><td>Bullet 2、标题卖点</td></tr>
+    <tr><td>15</td><td><code>xInterested_in</code></td><td>关注/在意什么</td><td>clean beauty, fragrance-free, cruelty-free, vegan formula, dermatologist-tested, refillable packaging</td><td>Bullet、后台 ST、属性（合规词需真实）</td></tr>
+  </tbody>
+</table>
+<div class="good"><b>标题组合示范</b>（一句话叠 3~4 个意图）：<br><span class="en">Hydrating Face Serum <b>for Sensitive Skin</b> [7] – <b>Fades Dark Spots</b> [3] &amp; Delivers All-Day <b>Glass-Skin Glow</b> [14], <b>Layer Under Makeup</b> [12], <b>Fragrance-Free</b> [15]</span></div>
+
+<h3>4.2 家居（Home &amp; Kitchen）</h3>
+<p class="small">类目特点：强空间关联（每个房间都是一个 <code>used_in_location</code> 节点）、强共购链路（床品↔床垫↔枕头）、强场合节律（节日/搬家/换季）。<code>used_in_location</code> 与 <code>used_with</code> 是绝对主战场。</p>
+<table>
+  <thead><tr><th>#</th><th>关系</th><th>意图问题</th><th>典型意图词/短语（Listing 可直接用）</th><th>建议落点</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>is_a</code></td><td>它是什么</td><td>weighted blanket, memory foam pillow, non-slip rug pad, stainless steel soap dispenser, ceramic dinnerware set</td><td>标题首位、product type 属性</td></tr>
+    <tr><td>2</td><td><code>xIs_a</code></td><td>使用者是谁</td><td>first-time homeowners, college dorm students, renters, pet owners, families with toddlers, seniors living alone</td><td>Bullet 1、target audience 属性</td></tr>
+    <tr><td>3</td><td><code>capable_of</code></td><td>它能做什么</td><td>holds 15 lbs of storage, blocks 85% of sunlight, fits under-bed spaces, prevents floor scratches</td><td>Bullet 2、A+</td></tr>
+    <tr><td>4</td><td><code>used_for_function</code></td><td>核心功能</td><td>space saving, blackout &amp; privacy, cordless operation, airtight food storage, anti-fatigue support</td><td>标题尾部、Bullet 2</td></tr>
+    <tr><td>5</td><td><code>used_for_event</code></td><td>什么事件/场合</td><td>holiday dinner table, housewarming gift, Thanksgiving hosting, baby nursery setup, moving-day essentials</td><td>Bullet 3、A+（节日词提前 6~8 周布局）</td></tr>
+    <tr><td>6</td><td><code>used_on</code></td><td>什么时候用</td><td>winter warmth, summer cooling, year-round use, weekly meal prep Sunday, everyday use</td><td>Bullet、后台 ST</td></tr>
+    <tr><td>7</td><td><code>used_for_audience</code></td><td>为哪类人群</td><td>for small apartments, for cat owners, for left-handed users, for allergy sufferers, for RV living</td><td>Bullet 1</td></tr>
+    <tr><td>8</td><td><code>used_to</code></td><td>用来达成什么</td><td>to organize pantry shelves, to protect mattress from spills, to hang heavy curtains without drilling</td><td>Bullet、A+</td></tr>
+    <tr><td>9</td><td><code>used_as</code></td><td>可当作什么用</td><td>doubles as a room divider, works as entryway bench, use as plant stand or side table</td><td>Bullet 5（"一物多用"强信号）</td></tr>
+    <tr><td>10</td><td><code>used_in_location</code></td><td>在哪用</td><td>for small kitchen, in the bathroom, bedroom nightstand, living room, laundry room, patio &amp; balcony, RV/camper</td><td>标题、Bullet 4（本类目核心）</td></tr>
+    <tr><td>11</td><td><code>used_in_body</code></td><td>什么身体状态（人体工学向）</td><td>for back pain relief, for side sleepers, easy on sore knees, reduces standing fatigue, anti-slip for elderly safety</td><td>Bullet 5、后台 ST</td></tr>
+    <tr><td>12</td><td><code>used_with</code></td><td>和什么搭配</td><td>fits standard queen mattress, pair with matching curtain panels, use with our storage bins, works with garment racks</td><td>Bullet 5、A+（种共购/捆绑信号）</td></tr>
+    <tr><td>13</td><td><code>used_by</code></td><td>被谁/什么方式使用</td><td>mount with included hardware, machine washable for busy households, used by professional organizers</td><td>A+、Bullet</td></tr>
+    <tr><td>14</td><td><code>xWant</code></td><td>想达成什么状态</td><td>want a clutter-free kitchen, want hotel-style bedding, want a cozy reading nook</td><td>Bullet 2、标题卖点</td></tr>
+    <tr><td>15</td><td><code>xInterested_in</code></td><td>关注/在意什么</td><td>OEKO-TEX certified, food-grade, easy assembly, renter-friendly no-drill, machine washable, made in USA</td><td>Bullet、后台 ST、属性</td></tr>
+  </tbody>
+</table>
+
+<h3>4.3 两类目的差异化侧重</h3>
+<table>
+  <thead><tr><th>维度</th><th>美妆个护</th><th>家居</th></tr></thead>
+  <tbody>
+    <tr><td>主打关系</td><td>used_in_body / used_for_audience / xIs_a</td><td>used_in_location / used_with / used_for_event</td></tr>
+    <tr><td>共购策略</td><td>同一 routine 内搭（水→精华→乳）</td><td>跨子类捆绑（枕↔床垫↔床单；架↔收纳盒）</td></tr>
+    <tr><td>季节性</td><td>弱（随气候小幅波动）</td><td>强（节日/换季词提前 6~8 周布局）</td></tr>
+    <tr><td>合规红线</td><td>功效宣称受 FDA/平台限制，capable_of 不能写成疗效</td><td>材质/认证词（OEKO-TEX、食品级）必须真实</td></tr>
+    <tr><td>后台 ST 补什么</td><td>身体状态词 + 人群词</td><td>房间词 + 场合词 + 尺寸适配词</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ================= 第五部分 ================= -->
+<section id="p5">
+<h2>五、实战：五款一次性洗脸巾 ACO 体检 + 证据库</h2>
+<p class="small">ASIN-1（Allunid B0H8MYTXH6）数据抓取于 2026-11-30；ASIN-2（Feel Cosy B0HML2T1W5）数据抓取于 2026-12-01，均来自 amazon.com 实时页面。ACO = ASIN Answerability Engineering（"可答性"工程）：让 Listing 能回答 AI 会问的每个问题。<b>5.1~5.11 为 ASIN-1（Allunid B0H8MYTXH6），5.12~5.14 为 ASIN-2（Feel Cosy B0HML2T1W5），5.15~5.17 为双 ASIN 对照、类目价格地图与证据库，5.18~5.20 为 ASIN-3/4/5（Fygrip B0D3VNT24P / Ditoi B0CDGH174C / Clean Skin Club B07PBXXNCY）体检，5.21 为五 ASIN 总对照与新增洞察。</b></p>
+
+<h3>5.1 产品卡</h3>
+<table>
+  <thead><tr><th>项</th><th>值</th></tr></thead>
+  <tbody>
+    <tr><td>产品</td><td>Allunid 一次性洗脸巾 XL，10"×12"，85 GSM，干湿两用，200 抽（4 盒装）</td></tr>
+    <tr><td>类目</td><td>Beauty &amp; Personal Care › Skin Care › Face › Cleansers › Cloths &amp; Towelettes</td></tr>
+    <tr><td>价格</td><td>常规 $32.99（$0.16/count）/ <b>Prime 专享 $25.99</b>（$0.13/count），标 "21% savings"，List $32.99</td></tr>
+    <tr><td>评分</td><td>4.6★ / <b>仅 65 条评论</b></td></tr>
+    <tr><td>销量</td><td>1K+ bought in past month</td></tr>
+    <tr><td>BSR</td><td>#28,718 Beauty &amp; Personal Care；<b>#175</b> Facial Cleansing Cloths &amp; Towelettes</td></tr>
+    <tr><td>变体</td><td>200 Count (Pack of 4) / 800 Count (Pack of 16, B0H8N32QN4)；Color: Assorted Box Colors</td></tr>
+    <tr><td>认证</td><td>OEKO-TEX STANDARD 100（证书号 26.HCN.81131）+ USDA Certified Biobased</td></tr>
+    <tr><td>页面竞品</td><td>Amazon Essentials（Amazon's Choice，$0.14/count，4.5★/192）、Clean Skin Club（Amazon's Choice，$0.34/count，4.7★/411）</td></tr>
+  </tbody>
+</table>
+<div class="info"><b>基本盘判断</b>：销量与细分类排名健康（#175），单抽价 $0.13 三者最低——<b>价格竞争力是护城河</b>。但证据层（65 条评论 vs 月销 1K+）与意图覆盖存在缺口：AI 表面正在把流量从"排名高"转向"证据全、意图清"。</div>
+
+<h3>5.2 体检总分</h3>
+<table>
+  <thead><tr><th>维度</th><th>得分</th><th>一句话诊断</th></tr></thead>
+  <tbody>
+    <tr><td>属性完整度</td><td class="score">5/10</td><td>14 字段已填，但 4 个关键字段单值化/错位；按实测研究卡在"部分属性"区间（7~9 个才吃到大部分推荐位）</td></tr>
+    <tr><td>15 维意图覆盖</td><td class="score">6/10</td><td>功能/环保/地点强；人群身份、搭配、时间轴全缺</td></tr>
+    <tr><td>Title</td><td class="score">5/10</td><td>规格词堆叠；"for All Skin Types" 是低典型性泛化表达；"Dry…Wet &amp; Dry" 自相矛盾</td></tr>
+    <tr><td>Bullets</td><td class="score">6.5/10</td><td>3 条扎实（尺寸/双面/认证），缺"单次卫生"核心动机与 best-for 边界</td></tr>
+    <tr><td>A+</td><td class="score">3/10</td><td>5 张编号功能图，纯宣传体，无对比表/场景/规格图——可抽取性最差的一层</td></tr>
+    <tr><td>证据层（评论/Q&amp;A）</td><td class="score">4/10</td><td>65 条撑不起 1K+/月；Q&amp;A 空</td></tr>
+    <tr><td>价格</td><td class="score">7/10</td><td>单抽价全场最低；但 Prime 价差 21% + 假日后回涨将在价格历史里暴露</td></tr>
+    <tr><td><b>综合</b></td><td class="score">5.2/10</td><td>传统搜索能进池子；AI 决策层大概率输给证据更全的竞品</td></tr>
+  </tbody>
+</table>
+
+<h3>5.3 属性完整度检查</h3>
+<p><b>已填字段</b>：Skin Type=All、Product Benefits=Makeup Removal、Target Use Body Part=Whole Body、Package Type=Box、Brand=Allunid、Age Range=Adult、Item Highlight（标题复读）、Color、UPC、Model、Material Features（5 值）、Material Type=Viscose、Unit Count、Number of Items、Recommended Uses=Facial Cleansing。</p>
+<h4>三个问题字段</h4>
+<table>
+  <thead><tr><th>字段</th><th>现值</th><th>问题</th><th>建议</th></tr></thead>
+  <tbody>
+    <tr><td><code>Recommended Uses For Product</code></td><td>仅 Facial Cleansing</td><td>单值。Bullets 明确写了 makeup removal / drying / exfoliation / mask removal / compress——属性层全部丢失</td><td>多值全填：Facial Cleansing, Makeup Removal, Face Drying, Exfoliation, Mask Removal, Warm Compress</td></tr>
+    <tr><td><code>Product Benefits</code></td><td>仅 Makeup Removal</td><td>同上，单值</td><td>补 Cleansing、Lint Free、Gentle（按真实值，不可乱写）</td></tr>
+    <tr><td><code>Target Use Body Part</code></td><td>Whole Body</td><td>产品是 <b>face</b> towel，bullets 全是面部场景；"Whole Body" 稀释面部意图 fit</td><td>若有身体使用证据则保留；否则改 Face，让行为与文本一致</td></tr>
+  </tbody>
+</table>
+<h4>缺失字段（空白 = 沉默）</h4>
+<table>
+  <thead><tr><th>缺失字段</th><th>为什么重要</th></tr></thead>
+  <tbody>
+    <tr><td><b>Scent: Unscented</b></td><td>"unscented face towels" 是敏感肌人群高频意图词，现在只能靠 bullets 的 "fragrance-free" 硬撑</td></tr>
+    <tr><td>Other Special Features 缺 <b>Lint Free</b></td><td>核心卖点只存在于 bullets，没进结构化层</td></tr>
+    <tr><td>Age Range 缺 <b>Teen</b></td><td>痘痘肌青少年人群整个漏掉（若产品确适用）</td></tr>
+    <tr><td>Item Highlight</td><td>目前只是标题复读——浪费字段，应写差异化证据（85 GSM + OEKO-TEX + dual-textured）</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>判定</b>：当前有效完整属性约 5~6 个。按第三方实测（0 属性=从不出现，0→4 陡增，7~9 个吃掉大部分推荐位），<b>补到 9 个以上是最便宜的可见性杠杆</b>——单条 Listing 填属性 &lt;5 分钟。</div>
+
+<h3>5.4 15 维意图格检查</h3>
+<table>
+  <thead><tr><th>#</th><th>关系</th><th>状态</th><th>现有证据 / 缺口</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>is_a</td><td class="ok">✅</td><td>标题：face towels / washcloths</td></tr>
+    <tr><td>2</td><td>xIs_a（身份）</td><td class="no">❌</td><td>全篇无身份词（gym-goer / new mom / acne-prone teen）；"post-workout" 暗示了但没说人</td></tr>
+    <tr><td>3</td><td>capable_of</td><td class="ok">✅</td><td>吸水、擦干、卸妆、温和去角质</td></tr>
+    <tr><td>4</td><td>used_for_function</td><td class="ok">✅</td><td>功能清单最全的一条（Bullet 5）</td></tr>
+    <tr><td>5</td><td>used_for_event</td><td class="mid">△</td><td>mask removal、warm compress、post-workout refresh——有事件感但没仪式化（晨间/旅行前/约会前）</td></tr>
+    <tr><td>6</td><td>used_on（时间）</td><td class="no">❌</td><td>无 morning/night 区分——洗脸巾是典型早晚 routine 品，白白丢两条意图边</td></tr>
+    <tr><td>7</td><td>used_for_audience</td><td class="mid">△</td><td>"All Skin Types"（泛化，低典型性）+ 敏感肌在列表里；无身份人群</td></tr>
+    <tr><td>8</td><td>used_to</td><td class="ok">✅</td><td>to cleanse / dry / remove makeup</td></tr>
+    <tr><td>9</td><td>used_as</td><td class="mid">△</td><td>双面设计是差异化事实，但无跨用途声明（也可当身体巾/婴儿巾/剃须后巾）</td></tr>
+    <tr><td>10</td><td>used_in_location</td><td class="ok">✅</td><td>home / gym / travel（Bullet 5，全 Listing 唯一场景词）</td></tr>
+    <tr><td>11</td><td>used_in_body</td><td class="mid">△</td><td>"delicate facial areas"；缺 acne / eczema 等具体皮肤状态</td></tr>
+    <tr><td>12</td><td>used_with</td><td class="no">❌</td><td><b>全篇零搭配</b>——不与卸妆水/爽肤水/面膜/化妆棉并提，共购信号零播种</td></tr>
+    <tr><td>13</td><td>used_by</td><td class="no">❌</td><td>无 esthetician/专业角度</td></tr>
+    <tr><td>14</td><td>xWant</td><td class="mid">△</td><td>"with just one towel"（效率）；<b>一次性最核心动机——"不用共享毛巾=无细菌"完全没写</b></td></tr>
+    <tr><td>15</td><td>xInterested_in</td><td class="ok">✅ 最强项</td><td>OEKO-TEX + USDA Biobased + plant-derived + alcohol-free + fragrance-free，认证有证书号，可被 AI 直接引用</td></tr>
+  </tbody>
+</table>
+<div class="info"><b>结论</b>：这个 Listing 回答了"它能干什么"，没回答"<b>谁</b>在<b>什么时候</b>为什么<b>要</b>用一次性的"——后三者正是 AI 生成答案时最爱引用的维度。</div>
+
+<h3>5.5 Title 审计 + 改写</h3>
+<p><b>现标题</b>：<span class="en">200 Count XL Disposable Face Towels, 10" x 12", Thick &amp; Soft, Wet &amp; Dry Use | Ultra-Absorbent &amp; Lint-Free Dry Facial Towels for All Skin Types, Disposable Washcloths for Facial Cleansing &amp; Makeup Removal</span></p>
+<ul>
+  <li>210 字符几乎全是规格/形容词堆叠，意图锚点只有 "All Skin Types"（还是泛化表达）；</li>
+  <li>"Lint-Free <b>Dry</b> Facial Towels" 与 "Wet &amp; <b>Dry</b> Use" 打架——"dry" 一词歧义（干巾 vs 干用），AI 抽取时可能产生矛盾证据；</li>
+  <li>最锋利的两个差异化（85 GSM 加厚、OEKO-TEX/USDA 双认证）一个没进标题、一个被埋。</li>
+</ul>
+<div class="good"><b>改写草稿</b>（保留规格核心词，注入 2 个意图锚点，前置可引用证据）：<br>
+<span class="en">Allunid Disposable Face Towels <b>for Sensitive Skin</b>, 200 Count XL 10" x 12" – Thick 85 GSM, Lint-Free &amp; Ultra-Soft, <b>Wet or Dry for Cleansing, Makeup Removal &amp; Drying</b> – <b>OEKO-TEX Certified, Biodegradable</b></span><br>
+信号清点：used_for_audience（Sensitive Skin 替换 All Skin Types，典型性更高）+ used_for_function + is_a + xInterested_in，规格核心词全保留。</div>
+<div class="note"><b>注意</b>：2026-07-27 起标题新规 ≤75 字符（美站，媒体类除外）。上面草稿是"意图完整版"供理解结构；实际提交时按 75 字符压缩——把最具体的用途/人群放前面，其余移到 bullets 与 Item Highlights（独立 125 字符预算，与标题同等被索引）。</div>
+
+<h3>5.6 Bullets 审计 + 改写</h3>
+<table>
+  <thead><tr><th>原 Bullet</th><th>判定</th><th>问题/亮点</th></tr></thead>
+  <tbody>
+    <tr><td>B1 尺寸/吸水（85 GSM, 10x12）</td><td class="ok">✅ 保留骨架</td><td>具体可验证，"with just one towel" 是好收益句</td></tr>
+    <tr><td>B2 All Skin Types</td><td class="mid">⚠️ 重写</td><td>开头就是低典型性泛化句——COSMO 的 typicality 过滤最讨厌 "for all skin types"；应改为最典型人群 + best-for 边界</td></tr>
+    <tr><td>B3 双面设计</td><td class="ok">✅ 保留</td><td>差异化事实</td></tr>
+    <tr><td>B4 认证（OEKO-TEX + USDA）</td><td class="ok">✅ 保留</td><td>最强证据，有证书号，可被 AI 直接引用</td></tr>
+    <tr><td>B5 多用途罗列</td><td class="mid">⚠️ 重写</td><td>罗列体、可抽取性差；卫生动机/搭配/时间轴全缺</td></tr>
+  </tbody>
+</table>
+<h4>改写全稿</h4>
+<pre>
+1. XL Size, Thick &amp; Absorbent: Each 10" x 12" towel is woven at 85 GSM — thick enough to absorb a full
+   face of water, gel cleanser, or toner in one pass. One towel per use, no re-wetting, no second sheet.
+
+2. Gentle Enough for Sensitive Skin: Made without fragrance, alcohol, or dye. The ultra-soft viscose
+   surface is gentle on acne-prone, eczema-prone, and reactive skin. Best for daily facial cleansing
+   and post-skincare drying; not ideal for heavy waterproof makeup — pair it with your usual
+   makeup remover first.
+
+3. Dual-Textured Design: The waffle-textured side lifts away residue and gently exfoliates; the smooth
+   side pats skin dry around the eyes and other delicate areas without rubbing. Two functions, one towel.
+
+4. A Fresh Towel Every Time — No Shared-Towel Bacteria: Unlike a washcloth that harbors bacteria
+   between uses, each sheet is single-use. One fresh towel for your morning routine, one for after
+   your workout, one for your skincare ritual at night.
+
+5. Certified Safe &amp; Sustainable: 100% plant-derived viscose, OEKO-TEX STANDARD 100 certified (tested
+   against 1,000+ regulated substances) and USDA Certified Biobased. Works with your toner, face mask,
+   or makeup remover; travel-size friendly for gym bags and carry-ons.
+</pre>
+<p class="small">新增信号：xWant（卫生动机，B4）、used_on（morning/workout/night 时间轴，B4）、xIs_a（acne-prone/eczema-prone，B2）、best for / not ideal for 边界（B2）、used_with（toner/mask/makeup remover/gym bag/carry-on，B5）、used_in_location（gym/carry-on，B5）。</p>
+
+<h3>5.7 A+ 审计（最大短板 3/10）</h3>
+<p>现状：5 张编号图（1 LARGER SIZE / 2 ULTRA-SOFT / 3 LINT-FREE / 4 HIGHLY ABSORBENT / 5 THICKER）——纯功能宣传体，AI 几乎抽不到结构化证据。纯图片模块 = 零抽取。</p>
+<p><b>应补模块</b>（按可抽取性排序）：</p>
+<ol>
+  <li><b>对比表</b>：本品 200-pack vs 800-pack（自家变体交叉引流）+ "Disposable vs 传统毛巾"（细菌/卫生维度，把 xWant 做成表格）；</li>
+  <li><b>规格图</b>：85 GSM / 10×12" / 双面纹理 / 200×4，一张图讲清全部可验证参数（图上文字要可读，并在 A+ 文本里复述——Amazon 未确认读图中文字）；</li>
+  <li><b>认证模块</b>：OEKO-TEX 证书号 + USDA 标志 + "fragrance-free, alcohol-free, dye-free" 清单；</li>
+  <li><b>场景图 ×3</b>：晨间梳妆台 / 健身房包 / 差旅洗漱包——视觉化时间轴和地点意图；</li>
+  <li><b>How to use wet/dry 图</b>：湿用卸妆 / 干用擦干的二分法，直接回应最高频疑问；</li>
+  <li><b>FAQ 模块</b>（Premium A+ 可用 Q&amp;A 模块）：6~8 个买家真实问题，陈述句作答。</li>
+</ol>
+
+<h3>5.8 证据层（评论 / Q&amp;A）</h3>
+<ul>
+  <li><b>65 条评论 vs 1K+/月销量 = 证据欠账</b>。AI 生成 category overview 和回答 "Is this good for sensitive skin?" 时要引评论，65 条覆盖面撑不住；Clean Skin Club（411 条、4.7★）在引证深度上天然占优；</li>
+  <li><b>包装卡引导语</b>：从"满意请 5 星"改成场景化提问——"How do you use it — morning cleansing, makeup removal, or after the gym? What's your skin type?"——引导出带身份+场景的评价语言；6 个月目标 300+；</li>
+  <li><b>Q&amp;A 播种</b>（注意合规：Amazon 禁止利益相关方自问自答；可用买家消息里真实出现的高频问题，由卖家身份回答）：Can it be used wet or dry? Safe for sensitive/acne-prone skin? Really lint-free? How thick vs regular towels? Are the boxes recyclable? How many per box? 每个回答都是给 AI 的可引用证据；</li>
+  <li><b>评论交叉核对</b>：若多条评论抱怨某点（如偏小/偏薄），AI 会照搬——要么在产品/包装端修，要么在 Listing 里诚实写明（size chart、"order one size up"）。</li>
+</ul>
+
+<h3>5.9 价格 ACO</h3>
+<table>
+  <thead><tr><th>检查项</th><th>现状</th><th>判定</th></tr></thead>
+  <tbody>
+    <tr><td>单抽价竞争力</td><td>$0.13（Prime）vs Amazon Essentials $0.14 / Clean Skin Club $0.34</td><td class="ok">✅ 全场最低，AI 做 "best value" 类回答时的硬证据</td></tr>
+    <tr><td>List price 诚信</td><td>List $32.99 = 当前常规价，"21% savings" 实际由 Prime 价差构成</td><td class="mid">⚠️ 合规但经不起价格历史放大：1 年曲线里 Prime 价 $25.99 就是新锚点，假日后回涨 $32.99 会被 Auto Buy 用户看见</td></tr>
+    <tr><td>Auto Buy 风险</td><td>设 $25.99 地板的用户自动成交；coupon 不触发 Auto Buy（按规则推断，需实测）</td><td class="mid">⚠️ coupon 促销会让 Auto Buy 用户按原价触发漏单；建议真降价而非 coupon</td></tr>
+    <tr><td>Prime 价差 21%</td><td>非 Prime 用户看到的价格贵 21%</td><td>可接受（促 Prime 转化），但 AI 读到的可能是常规价 $32.99——"per count" 话术别只报 Prime 价</td></tr>
+  </tbody>
+</table>
+<p class="small">官方对价格历史的定义：30/90/365 天内的<b>最低 Featured Offer 价</b>（含卖家加的运费、排除临时价格错误）。</p>
+
+<h3>5.10 Query Plan 命中检查（AI prompt 分支预估）</h3>
+<table>
+  <thead><tr><th>可能的 AfS prompt</th><th>命中</th><th>依据</th></tr></thead>
+  <tbody>
+    <tr><td>"Best disposable face towels for <b>sensitive skin</b>"</td><td class="ok">✅ 中高</td><td>bullets 覆盖敏感肌 + 无香/无酒精；标题改写后更强</td></tr>
+    <tr><td>"<b>Lint-free</b> face towels for makeup removal"</td><td class="ok">✅ 高</td><td>核心词全在</td></tr>
+    <tr><td>"<b>Eco-friendly / biodegradable</b> face towels"</td><td class="ok">✅ 高</td><td>双认证 + 证书号，引用价值最高</td></tr>
+    <tr><td>"Large face towels for <b>dry/acne-prone</b> skin"</td><td class="mid">△</td><td>XL ✓、dry skin ✓（列表内）、acne ✗（改写后 ✓）</td></tr>
+    <tr><td>"Face towels for <b>gym / travel</b>"</td><td class="mid">△</td><td>仅 Bullet 5 一句（改写后升级为主意图）</td></tr>
+    <tr><td>"<b>Post-workout</b> face freshener"</td><td class="mid">△</td><td>有 post-workout refresh（改写后强化）</td></tr>
+    <tr><td>"Disposable face towels <b>vs washcloths</b>"</td><td class="no">❌</td><td>无对比表——AI 回答 "vs" 类问题时无结构化证据可引</td></tr>
+    <tr><td>"Face towels for a <b>morning skincare routine</b>"</td><td class="no">❌</td><td>时间轴缺失（改写后补）</td></tr>
+    <tr><td>"Value pack face towels <b>800 count</b>"</td><td class="ok">✅</td><td>变体存在</td></tr>
+  </tbody>
+</table>
+
+<h3>5.11 优先级行动清单</h3>
+<table>
+  <thead><tr><th>优先级</th><th>动作</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge b-no">P0</span><br>本周</td><td>属性全量补填</td><td>Recommended Uses 多值、Product Benefits 补值、Scent=Unscented、Lint Free 进 Special Features、Item Highlight 改写为差异化证据、定 Target Use Body Part（建议 Face）；决定 Age Range 是否加 Teen</td></tr>
+    <tr><td><span class="badge b-no">P0</span></td><td>标题 + 五点替换</td><td>按 5.5/5.6 草稿（注意 75 字符新规，长版拆到 Item Highlights 125 字符）；<b>一次只动这个变量组</b></td></tr>
+    <tr><td><span class="badge b-no">P0</span></td><td>Q&amp;A 播种 5~8 问</td><td>合规前提下，用真实买家问题，卖家身份作答</td></tr>
+    <tr><td><span class="badge b-mid">P1</span><br>两周内</td><td>A+ 重做</td><td>对比表 + 规格图 + 认证模块 + 3 场景图 + wet/dry 用法图 + FAQ 模块</td></tr>
+    <tr><td><span class="badge b-mid">P1</span></td><td>评论加速</td><td>包装卡改场景化引导语；6 个月 300+ 条</td></tr>
+    <tr><td><span class="badge b-mid">P1</span></td><td>价格策略</td><td>确定可持续 Prime 锚定价；大促用真降价不用 coupon；先单 ASIN 实测 coupon 与 Auto Buy 交互</td></tr>
+    <tr><td><span class="badge b-info">P2</span><br>持续</td><td>多账号"审讯" AfS</td><td>10 个上表 prompt 每 2 周跑一轮（登录态+未登录态、App+桌面），记录是否被引用/进 top 6（单次测量无意义，看频率）</td></tr>
+    <tr><td><span class="badge b-info">P2</span></td><td>Sponsored Prompts 报告</td><td>按周看（Ads Console → Reports → Sponsored Products → Prompts）：本品在哪些 prompt 缺席，与 Amazon Essentials / Clean Skin Club 对比找缺口；归因陷阱：SP 点击后 prompt 成交可能只记在 Prompts 报告——前 60 天别只看 ACoS 砍活动</td></tr>
+    <tr><td><span class="badge b-info">P2</span></td><td>盯 new-to-brand 率</td><td>AI 破圈的前瞻指标；PPC 指标给 30~60 天稳定期再下结论</td></tr>
+  </tbody>
+</table>
+<div class="good"><b>一句话结论</b>：这个 ASIN 的传统搜索基本盘是好的（细分类 #175、单抽价最低、BSR 稳定），但按 ACO 标准它是"答案不完整"的 Listing——AI 回答敏感肌、卫生动机、早晚场景、对比类问题时缺可引用证据，而它最强的两个资产（85 GSM 加厚、双认证）没被放在 AI 最优先读取的位置。P0 做完后，预期 2~4 周内 AI 表面引用率可测出变化。</div>
+
+<h3>5.12 ASIN-2 产品卡与总分：B0HML2T1W5（Feel Cosy，数据 2026-12-01）</h3>
+<table>
+  <thead><tr><th>项</th><th>值</th></tr></thead>
+  <tbody>
+    <tr><td>产品</td><td>Feel Cosy 一次性洗脸巾 XL，12"×10"，100 抽（2×50 翻盖盒装）</td></tr>
+    <tr><td>类目</td><td>与 ASIN-1 同一细分类（Cleansers › Cloths &amp; Towelettes）</td></tr>
+    <tr><td>价格</td><td>$16.97（List $17.99，-6%），<b>$0.17/count</b>；另有 10% coupon（≈$15.27，$0.15/count）</td></tr>
+    <tr><td>评分</td><td>4.8★ / <b>仅 9 条评论</b>；<b>无 "bought in past month" 徽章</b></td></tr>
+    <tr><td>BSR</td><td>#247,682 Beauty；<b>#960</b> 细分类（ASIN-1 为 #175）</td></tr>
+    <tr><td>变体</td><td>50 Count (Pack of 2) / 50 Count (Pack of 4, B0HLL5RVGS)</td></tr>
+    <tr><td>材质/认证</td><td>100% Plant-Based Fibers；<b>FSC 森林认证</b>（包装方向，无 OEKO-TEX/USDA 产品认证）</td></tr>
+    <tr><td>履约</td><td>FBA（卖家 FeelCosy Home）；退货窗口至 2027-01-31（假日政策）</td></tr>
+    <tr><td>页面竞品</td><td>Amazon Essentials $7.19/50ct（4.5★/192）· SDIW 敏感肌款 $9.99/50ct（4.6★/498）· XXL 磁吸 4 盒 $16.99（5.0★/10，$0.08/count）· 植物纤维款 $7.99/50ct（4.7★/460）</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>维度</th><th>得分</th><th>一句话诊断</th></tr></thead>
+  <tbody>
+    <tr><td>属性完整度</td><td class="score">7/10</td><td><b>Recommended Uses 填了 11 个场景值（全场最佳）</b>、Body Part=Face 正确；但 Product Benefits 写成自由句、无认证属性、Scent 空</td></tr>
+    <tr><td>15 维意图覆盖</td><td class="score">8/10</td><td>事件/地点/时间轴最强（camping、beach、morning &amp; evening 全在属性里）；身份与专业角度仍缺</td></tr>
+    <tr><td>Title</td><td class="score">4/10</td><td>185 字符纯规格：无品牌、无人群、无场景——意图全押在属性层，高权重标题层空置</td></tr>
+    <tr><td>Bullets</td><td class="score">6/10</td><td>B5 有卫生动机（xWant）；但双面未分配功能、"Low-Lint" 声明弱、【】括号本地化问题</td></tr>
+    <tr><td>A+/描述</td><td class="score">5.5/10</td><td><b>描述区 5 条自写 Q&amp;A 是亮点</b>（标准 FAQ 模式）；无对比表/规格图/认证模块</td></tr>
+    <tr><td>证据层</td><td class="score">2/10</td><td>9 条评论 + 无销量徽章 + BSR #960——按实测逻辑（BSR 前 10% 才有 90% 出现率）大概率进不了 AI 抽池</td></tr>
+    <tr><td>价格</td><td class="score">6/10</td><td>6% 小额折扣可信；单抽价 $0.17 处类目中游；10% coupon 不触发 Auto Buy（推断）</td></tr>
+    <tr><td><b>综合</b></td><td class="score">5.5/10</td><td>略高于 ASIN-1 的 5.2——胜在结构化意图，败在证据与销量</td></tr>
+  </tbody>
+</table>
+
+<h3>5.13 ASIN-2 属性检查 + 15 维意图格</h3>
+<div class="good"><b>⭐ 教科书级发现：Recommended Uses For Product = 11 个场景值</b><br>
+<span class="en">Beach and Poolside Face Drying · Camping and Hiking Face Care · Face Drying After Cleansing · Facial Cleansing · Makeup Removal with Remover · Morning and Evening Skincare · Picnic and BBQ Freshening Up · Post-Workout Face Drying · Travel and Hotel Face Care · Vanity and Makeup Tool Cleanup · Yoga and Fitness Freshening Up</span><br>
+这就是 COSMO 时代的"结构化意图"标准写法——ASIN-1 该字段只有 1 个值（Facial Cleansing）。11 个值直接等于 11 条可被 AI 引用的意图边（used_for_event × 多个 + used_in_location × 多个 + used_on + used_to）。</div>
+<table>
+  <thead><tr><th>字段</th><th>现值</th><th>判定</th></tr></thead>
+  <tbody>
+    <tr><td><code>Recommended Uses For Product</code></td><td>11 个场景值（见上）</td><td class="ok">✅ 全场最佳，COSMO 时代标准写法</td></tr>
+    <tr><td><code>Target Use Body Part</code></td><td>Face</td><td class="ok">✅ 正确（ASIN-1 为 Whole Body，错位）</td></tr>
+    <tr><td><code>Skin Type</code></td><td>All</td><td class="mid">△ 泛化（与 ASIN-1 同样问题）</td></tr>
+    <tr><td><code>Product Benefits</code></td><td>自由句："soft plant based fibers provide a gentle feel for everyday facial cleansing and drying"</td><td class="mid">⚠️ 该字段通常期望标准值（如 Cleansing）——自由句 AI 可读，但结构化匹配/筛选可能不索引，建议两者都放</td></tr>
+    <tr><td><code>Other Special Features</code></td><td>Soft &amp; Absorbent, Dual-Sided Texture, XL 12x10 Sheets, Fresh Single-Use Towels, Flip-Top Box（5 值，均为文案句）</td><td class="mid">△ 内容是文案而非标准词汇；Lint/Low-Lint 未进结构化层</td></tr>
+    <tr><td><code>Material Features / Type</code></td><td>Fragrance Free / 100% Plant-Based Fibers</td><td class="mid">△ 无棉含量、无 GSM（对比 ASIN-1 的 85 GSM 可验证参数）</td></tr>
+    <tr><td><b>缺失</b></td><td>Scent（仅 Material Features 有 Fragrance Free）、认证属性（无 OEKO-TEX/USDA）、GSM/厚度参数</td><td class="no">❌ 认证与硬参数是类目里最可引用的证据，这里全空</td></tr>
+    <tr><td><code>Item Highlight</code></td><td>标题复读</td><td class="no">❌ 浪费字段（与 ASIN-1 同病）</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>#</th><th>关系</th><th>状态</th><th>证据位置</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>is_a</td><td class="ok">✅</td><td>标题：disposable face towels / face cloth</td></tr>
+    <tr><td>2</td><td>xIs_a（身份）</td><td class="no">❌</td><td>全篇无身份词（gym-goer/traveler 只出现在属性场景里，没落到"人"）</td></tr>
+    <tr><td>3</td><td>capable_of</td><td class="ok">✅</td><td>absorb water、minimize loose fibers、pat dry</td></tr>
+    <tr><td>4</td><td>used_for_function</td><td class="ok">✅</td><td>cleansing、drying、makeup removal（with remover）</td></tr>
+    <tr><td>5</td><td>used_for_event</td><td class="ok">✅ 强</td><td>Camping and Hiking、Picnic and BBQ、Post-Workout、Yoga and Fitness（属性层）</td></tr>
+    <tr><td>6</td><td>used_on（时间）</td><td class="ok">✅</td><td>Morning and Evening Skincare（属性）+ FAQ "morning and evening routines"</td></tr>
+    <tr><td>7</td><td>used_for_audience</td><td class="mid">△</td><td>Skin Type=All（泛化）；FAQ 条件式提及 "if you have sensitive skin, use light pressure"</td></tr>
+    <tr><td>8</td><td>used_to</td><td class="ok">✅</td><td>to wash and dry your face</td></tr>
+    <tr><td>9</td><td>used_as</td><td class="mid">△</td><td>"Vanity and Makeup Tool Cleanup"（跨用途：清洁化妆工具——独特且具体）</td></tr>
+    <tr><td>10</td><td>used_in_location</td><td class="ok">✅ 强</td><td>Beach and Poolside、Camping、Travel and Hotel、sink、vanity（属性+B5）</td></tr>
+    <tr><td>11</td><td>used_in_body</td><td class="mid">△</td><td>sensitive skin（条件式）；无 acne/eczema</td></tr>
+    <tr><td>12</td><td>used_with</td><td class="mid">△</td><td>"with your favorite makeup remover"、"add water and your facial cleanser"（FAQ）</td></tr>
+    <tr><td>13</td><td>used_by</td><td class="no">❌</td><td>无专业角度</td></tr>
+    <tr><td>14</td><td>xWant</td><td class="ok">✅</td><td>B5："without washing and reusing cloths"（卫生动机，比 ASIN-1 的"完全没有"强）</td></tr>
+    <tr><td>15</td><td>xInterested_in</td><td class="mid">△</td><td>100% plant-based（环保邻近）+ FSC 徽章；无产品级认证</td></tr>
+  </tbody>
+</table>
+<p class="small">覆盖统计：<b>8 ✅ / 5 △ / 2 ❌</b>（ASIN-1 为 5 ✅ / 5 △ / 5 ❌）。结构意图全面占优，但"人"的两格（xIs_a、used_by）依然全黑——这是文案写作的结构性盲区，两个 ASIN 一致，验证了 Cosmy 教程"人群维度普遍缺失"的判断。</p>
+
+<h3>5.14 ASIN-2 Title / Bullets / A+ / 证据 / 价格</h3>
+<h4>Title 审计</h4>
+<p><b>现标题</b>：<span class="en">Disposable Face Towels XL, 12 x 10 in, 100 Count, 2 Pack | XL Face Towels, Disposable for Daily Facial Care, 100% Plant-Based Fibers, Soft &amp; Absorbent, Low-Lint, Dual-Sided Texture</span>（约 185 字符）</p>
+<ul>
+  <li>纯规格结构：尺寸/数量/材质/纹理全在，<b>零意图锚点</b>（无人群、无场景、无动机），唯一模糊锚点是 "Daily Facial Care"；</li>
+  <li>无品牌名（Feel Cosy 只在店铺入口和 Item Highlight）；"XL Face Towels" 重复出现两次浪费字符；</li>
+  <li>与 ASIN-1 的对照很有意思：ASIN-1 标题意图弱但有（for All Skin Types / Facial Cleansing &amp; Makeup Removal），Feel Cosy 把意图<b>整体挪进了属性层</b>——结构补偿成立，但标题是高权重字段，整层空置是浪费；</li>
+  <li>改写方向（≤75 字符版）：<span class="en">Feel Cosy Disposable Face Towels for Sensitive Skin, XL 12x10 – Soft Plant-Based, Low-Lint, 100 Count (2 Pack)</span>（品牌+人群锚点+规格核心，完整意图放 bullets/属性）。</li>
+</ul>
+<h4>Bullets 审计</h4>
+<table>
+  <thead><tr><th>Bullet</th><th>判定</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>B1【100% Plant-Based Fibers】</td><td class="ok">✅</td><td>材质→"soft against skin"→"fresh, clean single-use towel to pat your face dry"——有 benefit 链</td></tr>
+    <tr><td>B2【XL 12 x 10 in Coverage】</td><td class="ok">✅</td><td>"easy-to-fold XL size" 是独特细节（可引用事实）</td></tr>
+    <tr><td>B3【Smooth &amp; Textured Sides】</td><td class="mid">⚠️</td><td><b>双面没分配功能</b>："Choose the side that feels right for you" 是空话——对照 ASIN-1 B3（textured=去角质/卸妆，smooth=眼部轻拍），AI 在"哪面干什么"问题上只能引用 ASIN-1</td></tr>
+    <tr><td>B4【Absorbent &amp; Low-Lint】</td><td class="mid">⚠️</td><td>"<b>Low-Lint</b>"（少屑）比 ASIN-1 的 "Lint-Free"（无屑）弱一档——lint 类问题的引用对比直接输；"helping minimize loose fibers" 还有 hedging</td></tr>
+    <tr><td>B5【2 Flip-Top Boxes】</td><td class="ok">✅</td><td><b>全页唯一卫生动机句</b>："without washing and reusing cloths"（xWant）+ sink/vanity 双点位（location）</td></tr>
+    <tr><td>整体</td><td class="mid">⚠️</td><td>【】全角括号本地化问题（中式卖家常见，对 native 买家不够专业，也增加 AI 抽取噪声）；敏感肌只出现在描述 FAQ，bullets 全篇未提</td></tr>
+  </tbody>
+</table>
+<h4>A+ / 描述 / 视频</h4>
+<ul>
+  <li><b>描述区 5 条自写 Q&amp;A（本页最 ACO 合规的内容）</b>：① 干什么用（cleansing/drying/makeup removal）② 湿巾还是干巾（干巾，可加水+洗面奶）③ 软不软（plant-based 柔软）④ 日常用/敏感肌（"if you have sensitive skin, use light pressure…"）⑤ 早晚各一次吗（建议早晚各用一片新的）。——这正是 SellerVine 教程推荐的 FAQ 模式，放在描述区也能被 AI 读到；</li>
+  <li>Brand Story 模块（"A Little Comfort, Every Day."）：生活方式叙事，事实密度低；</li>
+  <li>缺：对比表、规格图（无 GSM/厚度参数）、认证模块（FSC 只有徽章没展开）；</li>
+  <li>3+ 客户视频，含一条标注 "Earns commissions" 的联盟视频（Shop page 生态，属合规的第三方内容）。</li>
+</ul>
+<h4>证据层与价格</h4>
+<ul>
+  <li><b>证据欠账比 ASIN-1 更重</b>：9 条评论（4.8★）、无 "bought in past month" 徽章、BSR #960（ASIN-1 是 #175 + 1K+/月）。按 eStore 实测逻辑：细分类 BSR 前 10% 才有 ~90% 出现率，#960 远在池外——<b>属性写得再好，抽池概率先被 BSR 卡住</b>；</li>
+  <li>价格：$16.97（-6%）小额折扣，曲线可信（对照 ASIN-1 的 21% Prime 价差）；$0.17/count 处类目中游（见 5.16 价格地图）；</li>
+  <li>10% coupon 生效中——按 Auto Buy 规则推断 coupon 不触发自动购买，促销期间可能漏掉 Auto Buy 订单（需实测）；</li>
+  <li><b>新证据（PDP 官方提示原文）</b>：List Price 展示规则——"产品在过去 90 天内曾以不低于 List Price 的价格被购买或报价，才会显示 List Price"。这是 List 价诚信的官方口径，虚高 List 价会在 90 天后自动失效。</li>
+</ul>
+
+<h3>5.15 双 ASIN 对照表 + 五条实战洞察</h3>
+<table>
+  <thead><tr><th>维度</th><th>ASIN-1 Allunid<br>B0H8MYTXH6</th><th>ASIN-2 Feel Cosy<br>B0HML2T1W5</th><th>优势方</th></tr></thead>
+  <tbody>
+    <tr><td>销量 / BSR</td><td>1K+/月，细分类 <b>#175</b></td><td>无销量徽章，细分类 #960</td><td class="ok">ASIN-1</td></tr>
+    <tr><td>单抽价</td><td>$0.13（Prime）</td><td>$0.17</td><td class="ok">ASIN-1</td></tr>
+    <tr><td>产品级认证</td><td>OEKO-TEX（证书号）+ USDA Biobased</td><td>仅 FSC（包装方向）</td><td class="ok">ASIN-1</td></tr>
+    <tr><td>掉屑声明强度</td><td><b>Lint-Free</b></td><td>Low-Lint</td><td class="ok">ASIN-1</td></tr>
+    <tr><td>厚度参数</td><td><b>85 GSM</b>（可验证）</td><td>无（仅 "thick"）</td><td class="ok">ASIN-1</td></tr>
+    <tr><td>Recommended Uses 属性</td><td>1 个值</td><td><b>11 个场景值</b></td><td class="ok">ASIN-2 ⭐</td></tr>
+    <tr><td>Target Use Body Part</td><td>Whole Body（错位）</td><td>Face（正确）</td><td class="ok">ASIN-2</td></tr>
+    <tr><td>时间轴（早晚 routine）</td><td>❌ 缺失</td><td>✅ Morning and Evening（属性+FAQ）</td><td class="ok">ASIN-2</td></tr>
+    <tr><td>卫生动机（xWant）</td><td>❌ 缺失</td><td>✅ "without washing and reusing cloths"</td><td class="ok">ASIN-2</td></tr>
+    <tr><td>双面功能分配</td><td>✅ 有（textured=去角质，smooth=眼部）</td><td>❌ "Choose the side that feels right"</td><td class="ok">ASIN-1</td></tr>
+    <tr><td>自写 FAQ</td><td>无</td><td>✅ 描述区 5 条 Q&amp;A</td><td class="ok">ASIN-2</td></tr>
+    <tr><td>评论证据</td><td>65 条 @ 4.6★</td><td>9 条 @ 4.8★</td><td class="ok">ASIN-1</td></tr>
+    <tr><td>15 维覆盖</td><td>5 ✅ / 5 △ / 5 ❌</td><td><b>8 ✅ / 5 △ / 2 ❌</b></td><td class="ok">ASIN-2</td></tr>
+    <tr><td>综合 ACO 分</td><td>5.2/10</td><td>5.5/10</td><td class="mid">ASIN-2 险胜</td></tr>
+  </tbody>
+</table>
+<div class="info"><b>五条实战洞察（来自这次对照，而非教程转述）</b>
+<ol>
+  <li><b>属性纪律 &gt; 文案篇幅</b>：Feel Cosy 用 11 个 Recommended Uses 值拿到了 ASIN-1 五条 bullet 都没写全的事件/地点/时间意图——"属性层是第一杠杆"在真实页面上得到了直接验证；</li>
+  <li><b>证据深度决定抽池</b>：ASIN-2 结构意图占优但 BSR #960 + 9 条评论——按实测逻辑大概率进不了 AI 抽池；ASIN-1 意图有缺口但 #175 + 65 条 + 1K+/月。<b>理想形态 = Feel Cosy 的属性纪律 + Allunid 的证据资产</b>，两个都不完整；</li>
+  <li><b>声明强度是引用级对比</b>：Lint-Free vs Low-Lint、"85 GSM" vs "thick"——AI 回答对比类问题时会直接引用这些措辞，声明差一档 = 引证输一档。声明必须真实可验证，但同真前提下要写满强度；</li>
+  <li><b>自写 FAQ 是被低估的位</b>：Feel Cosy 描述区的 5 条 Q&amp;A 是它全页最 ACO 合规的内容（每个回答都可被 AI 原样引用），而 ASIN-1 该位置是空的；</li>
+  <li><b>本地化细节影响专业度与抽取</b>：【】全角括号、Product Benefits 自由句、标题无品牌——中式卖家三大常见扣分项，都会增加 AI 抽取噪声或降低 native 买家信任。</li>
+</ol></div>
+
+<h3>5.16 类目单抽价地图（2026-12-01 实时，Facial Cleansing Cloths &amp; Towelettes）</h3>
+<table>
+  <thead><tr><th>产品（ASIN）</th><th>数量</th><th>到手价</th><th>单抽价</th><th>评分/评论</th><th>备注</th></tr></thead>
+  <tbody>
+    <tr><td>XXL 磁吸翻盖 4 盒（B0GY6WVYQM）</td><td>200</td><td>$16.99（-15%，Typical $19.99）</td><td><b>$0.08</b></td><td>5.0★ / 10</td><td>新入局者低价卡位，评论极薄</td></tr>
+    <tr><td>ASIN-1 Allunid（B0H8MYTXH6）</td><td>200</td><td>$25.99（Prime）</td><td><b>$0.13</b></td><td>4.6★ / 65</td><td>1K+/月，双认证</td></tr>
+    <tr><td>Amazon Essentials（B0FG7LH87D）</td><td>50</td><td>$7.19（$7.19–28.77 区间）</td><td><b>$0.14</b></td><td>4.5★ / 192</td><td>Amazon's Choice，Dermatologically Tested</td></tr>
+    <tr><td>ASIN-2 Feel Cosy（B0HML2T1W5）</td><td>100</td><td>$16.97（-6%）+10% coupon</td><td><b>$0.17</b>（coupon 后 $0.15）</td><td>4.8★ / 9</td><td>FSC 包装认证</td></tr>
+    <tr><td>SDIW 敏感肌款（B0GJ5VCY21）</td><td>50</td><td>$9.99</td><td><b>$0.20</b></td><td>4.6★ / 498</td><td>标题直接打 "for Sensitive Skin"</td></tr>
+    <tr><td>Clean Skin Club（页面竞品，40 抽小盒）</td><td>40</td><td>$13.56</td><td><b>$0.34</b></td><td>4.7★ / 411</td><td>高端定位</td></tr>
+    <tr><td>Fygrip B0D3VNT24P（10×12" 200 抽）</td><td>100</td><td>$15.99（Prime，-20%）</td><td>$0.16</td><td>4.7★ / 2,908</td><td>10K+/月，细分类 #16</td></tr>
+    <tr><td>Ditoi B0CDGH174C（10×12" 50 抽）</td><td>50</td><td>$9.49（Prime，-27%）</td><td>$0.19</td><td>4.8★ / 5,130</td><td>AC，10K+/月，细分类 #7</td></tr>
+    <tr><td>Clean Skin Club B07PBXXNCY（XL 50 抽）</td><td>50</td><td>$12.59（-30%）</td><td>$0.25</td><td>4.8★ / 48,929</td><td>AC，100K+/月，细分类 #2 / 美容大类 #23</td></tr>
+  </tbody>
+</table>
+<p class="small">解读：9 个产品单抽价分布 $0.08~$0.34。低价端（$0.08~0.14）是主战场且竞争最激烈；主流 10×12" 单包集中在 <b>$0.14~$0.25</b>。BSR 与单抽价大体负相关，但 <b>CSC 最贵（$0.25）仍坐细分类 #2</b>——信任资产（USDA Biobased + Eczema Association Accepted + 48,929 评论）撑出了"品牌溢价逃逸区"：中腰部品牌可以抄它的价格，抄不了它的信任。另外注意页面上的 <b>"Typical price" / List Price 标签</b>（$4.90→$3.81、$19.99→$16.99、List $12.99/$17.95）——这就是价格历史功能的公开呈现，AI 与买家都能看到"平时卖多少"。</p>
+
+<h3>5.17 证据库：全部量化证据汇总（按来源分层）</h3>
+<p class="small">学习/实操时引用数字前，先对照本表确认来源层级：A/B 层可放心引用，C 层打折看待，D 层政策随时间失效需复核，E 层为本次实战的一手观察（样本=2 个 ASIN，方向性参考）。</p>
+<h4>A. COSMO 机制层（论文直接数据，高置信）</h4>
+<table>
+  <thead><tr><th>证据</th><th>数值</th><th>来源</th></tr></thead>
+  <tbody>
+    <tr><td>行为数据规模</td><td>18 品类，约 500 万对（187 万 search-buy + 314 万 co-purchase）</td><td>SIGMOD 2024</td></tr>
+    <tr><td>图谱规模</td><td>630 万节点 / 2900 万边 / 15 种关系</td><td>SIGMOD 2024</td></tr>
+    <tr><td>LLM 生成质量</td><td>典型性通过率：search-buy 仅 35%，co-purchase 仅 9%</td><td>SIGMOD 2024</td></tr>
+    <tr><td>人工标注</td><td>3 万条（1.5 万+1.5 万），合理性+典型性各拆 5 个 yes/no，双标+仲裁</td><td>SIGMOD 2024</td></tr>
+    <tr><td>离线效果</td><td>ESCI 基准：冻结编码器 macro F1 +60%；双方微调后 +28% macro / +22% micro</td><td>SIGMOD 2024</td></tr>
+    <tr><td>线上效果</td><td>搜索导航（US 10% 流量 A/B）：转化 +0.7%、导航互动 +8%</td><td>论文 + Amazon Science</td></tr>
+    <tr><td>部署边界</td><td>官方确认仅"搜索导航"；COSMO 直接驱动 AfS <b>未获官方确认</b></td><td>论文 + OptimalCentral 边界说明</td></tr>
+  </tbody>
+</table>
+<h4>B. AfS 行为层（第三方大样本实测，中高置信）</h4>
+<table>
+  <thead><tr><th>证据</th><th>数值</th><th>来源</th></tr></thead>
+  <tbody>
+    <tr><td>实验规模</td><td>2 类目 × 50 问题 × 261 小时 = 11,000 回答 / 71,000 推荐位 / 1000+ 商品 / 286 品牌</td><td>eStore Brands 2026-09</td></tr>
+    <tr><td>答案长度</td><td>平均 6 个商品（传统 SERP 30~60 个）</td><td>eStore Brands</td></tr>
+    <tr><td>覆盖率</td><td>65% 商品一次都没出现；典型问题候选池约 94 个，67% 推荐位被其中 50 个拿走</td><td>eStore Brands</td></tr>
+    <tr><td>与 organic 脱钩</td><td>64% 的 AI 推荐不在自然搜索 top 10</td><td>eStore Brands</td></tr>
+    <tr><td>属性拐点</td><td>0 属性=从不出现；0→4 陡增；7~9 个完整属性占大部分推荐位</td><td>eStore Brands</td></tr>
+    <tr><td>BSR/Buy Box</td><td>BSR 前 10% → 90% 出现概率；Buy Box 被压制明显掉出；一方/三方无差异</td><td>eStore Brands</td></tr>
+    <tr><td>反直觉项</td><td>52 个 &lt;4★ 商品被推荐（最低 2.9）；评论数量与可见性不直接相关（经"转化→BSR"间接起作用）</td><td>eStore Brands</td></tr>
+  </tbody>
+</table>
+<h4>C. 采用与商业层（媒体/财报转述，需打折）</h4>
+<table>
+  <thead><tr><th>证据</th><th>数值</th><th>来源</th></tr></thead>
+  <tbody>
+    <tr><td>用户规模</td><td>2025 年 3 亿+ 客户使用过 Amazon AI 助手</td><td>官方口径，Toucan 转述</td></tr>
+    <tr><td>采用率</td><td>4,000 人调查：39% 已用 AI 购物，其中 79% 购买信心提升</td><td>第三方调查，Toucan 转述</td></tr>
+    <tr><td>转化率</td><td>Rufus 用户转化 36%</td><td>AVASK 播客引用</td></tr>
+    <tr><td>广告效果</td><td>点击 sponsored prompt 买家：转化 +48%、客单 +21%（测量方法未公布）</td><td>Jassy Q2 财报会</td></tr>
+    <tr><td>Prompts 计费</td><td>2026-03-25 起自动加入、按父活动 CPC 计费、问题不可手写</td><td>SellerApp 2026-10</td></tr>
+    <tr><td>Branded Conversations</td><td>2027-01 美站上线（计划）</td><td>媒体转述</td></tr>
+  </tbody>
+</table>
+<h4>D. 政策层（官方/官方论坛，注意时效）</h4>
+<table>
+  <thead><tr><th>证据</th><th>内容</th><th>来源/时效</th></tr></thead>
+  <tbody>
+    <tr><td>标题新规</td><td>≤75 字符（2026-07-27 起，媒体类除外）；不合规系统自动生成替代标题，品牌方 14 天审核期</td><td>卖家论坛公告（Canlah/OptimalCentral 转述）</td></tr>
+    <tr><td>List Price 90 天规则</td><td>过去 90 天内以不低于 List 价成交/报价才会展示 List Price</td><td><b>PDP 官方提示原文（2026-12-01 本次抓取）</b></td></tr>
+    <tr><td>价格历史定义</td><td>30/90/365 天最低 Featured Offer 价（含卖家加运费、排除临时价格错误）</td><td>Amazon Seller 帮助页</td></tr>
+    <tr><td>opt-out</td><td>无 ASIN 级退出；不能针对单品训练助手</td><td>官方论坛（2026-03，非政策页）</td></tr>
+    <tr><td>信息源</td><td>产品细节问题"从商品详情页取信息"；结构化数据"包括 Rufus 在内的系统都会读取"</td><td>官方帮助页/论坛</td></tr>
+    <tr><td>Auto Buy × coupon</td><td>coupon 不触发自动购买</td><td>按规则推断，<b>需单 ASIN 实测</b></td></tr>
+    <tr><td>4.0★ 阈值</td><td>"低于 4.0 掉出推荐"</td><td>Canlah（第三方，待验证）</td></tr>
+  </tbody>
+</table>
+<h4>E. 本次实战一手观察（2 个 ASIN 的 PDP 实时抓取，方向性参考）</h4>
+<table>
+  <thead><tr><th>观察</th><th>内容</th><th>对卖家的含义</th></tr></thead>
+  <tbody>
+    <tr><td>Recommended Uses 容量</td><td>同一字段实际承载 <b>11 个场景值</b>（Feel Cosy）</td><td>该字段是"结构化意图"的主通道，值得填满</td></tr>
+    <tr><td>Product Benefits 形态</td><td>接受自由句（Feel Cosy 写了一整句描述）</td><td>AI 可读，但标准值匹配可能漏——标准值+自然句双写更稳</td></tr>
+    <tr><td>描述区自写 Q&amp;A</td><td>5 条 Q&amp;A 以"Product description"形式存在并被正常展示</td><td>没有 Premium A+ FAQ 模块时的替代位，真实在用</td></tr>
+    <tr><td>类目价格带</td><td>单抽价 $0.08~$0.34（6 个在售品）</td><td>"value" 类 prompt 打价格，"gentle/sensitive/eco" 类 prompt 打证据</td></tr>
+    <tr><td>Typical price 标签</td><td>coupon 商品页直接展示 "Typical: $X"（价格历史的公开呈现）</td><td>促销节奏会永久留在价格曲线上</td></tr>
+    <tr><td>联盟视频</td><td>PDP 视频区出现标注 "Earns commissions" 的 Shop 联盟视频</td><td>合规的第三方内容生态，可纳入视频证据策略</td></tr>
+    <tr><td>FSC 徽章</td><td>无产品认证时，FSC（包装森林认证）也能挂上可持续性徽章</td><td>低配版环保信号（强度低于 OEKO-TEX/USDA）</td></tr>
+    <tr><td>声明强度对比</td><td>Lint-Free vs Low-Lint；85 GSM vs "thick"</td><td>AI 引用级对比：同真前提下，可验证的具体声明 &gt; 模糊形容</td></tr>
+  </tbody>
+</table>
+<h4>E2. 扩充一手观察（2026-12-01，Fygrip / Ditoi / Clean Skin Club 三个头部 ASIN）</h4>
+<table>
+  <thead><tr><th>观察</th><th>内容</th><th>对卖家的含义</th></tr></thead>
+  <tbody>
+    <tr><td>声明等级梯度</td><td>Low-Lint（FeelCosy）→ Lint-Free（Allunid/Ditoi）→ "30% thicker"（Fygrip，不可验证）→ "reduce redness"（Fygrip，准健康宣称）→ "Clinically shown clearer skin"（CSC，最高级）</td><td>声明越硬越占 AI 引用优势，但 FDA/合规风险递增——按"可验证上限"写满</td></tr>
+    <tr><td>细分类 #2 属性稀疏</td><td>CSC 的 Features &amp; Specs 仅 3 个 Special Features 值；Skin Type / Product Benefits / Recommended Uses / Scent 均未展示</td><td>属性是入场券不是天花板：FeelCosy 属性全但 #960，CSC 属性稀但 #2——头部拼证据层</td></tr>
+    <tr><td>捆绑矩阵</td><td>Ditoi：6 个虚拟捆绑（含跨品类组合）+ 6 个数量变体（45ct~50ct×6）</td><td>used_with 共购信号的系统性播种——捆绑本身就是给图谱喂边</td></tr>
+    <tr><td>迭代信号</td><td>Ditoi 页面出现 "newer version" 模块：植物纤维款 → 100% 纯棉款（B0HC6JB92D）</td><td>类目迭代方向是"棉化"；老 ASIN 流量会部分迁移给新款</td></tr>
+    <tr><td>S&amp;S 标配</td><td>5 个 ASIN 中 3 个开 Subscribe &amp; Save；Ditoi 额外挂首单 $3 coupon；CSC 订阅最高 -37%</td><td>复购通道是类目标配——对接 AfS 的复购/定期购生态</td></tr>
+    <tr><td>视频数量分层</td><td>Allunid 1 个 / FeelCosy 3+ / Fygrip 3+ / CSC 17 / Ditoi 19</td><td>客户视频数与 BSR 层级强正相关；视频是低成本证据层</td></tr>
+    <tr><td>文案质量</td><td>Fygrip 五点有 3 处拼写错误（deap / Multi-fuctional / eldly）</td><td>AI 会原样引用 listing 文案——typo 会被 AI 答案放大，专业度硬伤</td></tr>
+    <tr><td>多值属性实证</td><td>Ditoi 同时做到：Skin Type 5 值 / Product Benefits 5 标准值 / Body Part 5 值 / Material Features 5 值 / Recommended Uses 10 值</td><td>多值填写不止 Recommended Uses 一个字段——所有下拉字段都值得多值化</td></tr>
+    <tr><td>Amazon's Choice 分布</td><td>AC 徽章只出现在月销 10K+ 层（Ditoi、CSC）</td><td>AC 与销量门槛强相关；冲 10K+/月 是拿 AC 的入场券</td></tr>
+    <tr><td>性别化定位</td><td>仅 Fygrip 标题写 "for Women"，其余 4 款全部走 All</td><td>该类目全人群是默认选项；性别化 targeting 只在有明确性别卖点时用</td></tr>
+  </tbody>
+</table>
+
+<h3>5.18 ASIN-3 体检：Fygrip 2 Pack 50ct XL（B0D3VNT24P，细分类 #16，10K+/月）</h3>
+<p class="small">定位判断：<b>人群面最宽的"中腰部放量款"</b>——销量进前 2%，但意图覆盖是五款里最窄的之一。</p>
+<table>
+  <thead><tr><th>项</th><th>页面事实（2026-12-01 抓取）</th></tr></thead>
+  <tbody>
+    <tr><td>产品</td><td>Fygrip 一次性洗脸巾 XL 10"×12"，100 抽（2×50），100% 粘胶纤维（viscose）</td></tr>
+    <tr><td>价格</td><td>Prime 专享 <b>$15.99（-20%，List $19.99）</b> $0.16/count；常规价 $21.99（$0.22/count，全场次高）；S&amp;S -5% / -10%</td></tr>
+    <tr><td>评分</td><td>4.7★ / <b>2,908</b> 条评论；<b>10K+ bought in past month</b></td></tr>
+    <tr><td>BSR</td><td>#2,338 Beauty；<b>#16</b> 细分类（进前 10% 边缘，够到 eStore 实测的"90% 出现概率"线）</td></tr>
+    <tr><td>变体</td><td>50ct × Pack of 1 / 2 / 4（三个数量变体）</td></tr>
+    <tr><td>认证</td><td>ClimeCo Certified（碳影响，Climate Pledge Friendly 徽章）</td></tr>
+    <tr><td>履约</td><td>FBA（Fygrip 自营店）</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>维度</th><th>得分</th><th>依据</th></tr></thead>
+  <tbody>
+    <tr><td>属性完整度</td><td>6.5/10</td><td>Scent Name=Unscented ✅、Target Use Body Part=Face ✅（两个关键位正确），但 Recommended Uses 仅 1 值（Facial Cleansing）、Skin Type=All 泛化</td></tr>
+    <tr><td>15 维意图覆盖</td><td>6/10（8✅ 1△ 6❌）</td><td>人群面强（women/baby/elderly/sensitive），但 event/on/location 全黑</td></tr>
+    <tr><td>Title</td><td>5/10</td><td>"Fygrip 2 Pack of 50 count XL..." 规格开头；"for Women Cleansing" 是唯一个人锚点</td></tr>
+    <tr><td>Bullets</td><td>6/10</td><td>B2 卫生动机链强（bacteria→hygiene→reduce redness）；B4 双面有功能分配；但 3 处 typo + "30% thicker" 不可验证声明</td></tr>
+    <tr><td>视频/A+</td><td>6/10</td><td>3+ 客户视频（头部里最低），有 Store 品牌页</td></tr>
+    <tr><td>证据层</td><td>8/10</td><td>2,908 评论 + 10K+/月 + #16：证据资产已够"入场券"级别</td></tr>
+    <tr><td>价格</td><td>6.5/10</td><td>Prime $0.16 有竞争力；Prime 专享价差 27%（$15.99 vs $21.99）——价格曲线双轨，Auto Buy 地板大概率锚在 $15.99</td></tr>
+    <tr><td><b>综合 ACO 分</b></td><td colspan="2"><b>≈ 6.5/10</b>——证据够、意图窄：典型"销量大但意图覆盖不足"的中腰部样本</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>关系</th><th>状态</th><th>页面证据</th></tr></thead>
+  <tbody>
+    <tr><td>is_a</td><td>✅</td><td>Disposable Face Towels / Face Towelettes / Facial Tissue Wipes</td></tr>
+    <tr><td>xIs_a</td><td>✅</td><td>标题 "for Women"；bullets 提 baby care / elderly care</td></tr>
+    <tr><td>capable_of</td><td>✅</td><td>supper(拼写应为super) absorbency、tear resistance、reduce redness</td></tr>
+    <tr><td>func</td><td>✅</td><td>Cleansing / makeup remove / baby care / elderly care</td></tr>
+    <tr><td>event</td><td>❌</td><td>无场景事件词</td></tr>
+    <tr><td>on</td><td>❌</td><td>无时间轴词</td></tr>
+    <tr><td>audience</td><td>✅</td><td>sensitive skin、baby、elderly、women——五款里人群面最宽</td></tr>
+    <tr><td>used_to</td><td>✅</td><td>face care / cleansing</td></tr>
+    <tr><td>used_as</td><td>✅</td><td>baby care、eldly(拼写错误) care 跨用途</td></tr>
+    <tr><td>location</td><td>❌</td><td>无地点词</td></tr>
+    <tr><td>body</td><td>✅</td><td>sensitive skin、irritation and redness</td></tr>
+    <tr><td>with</td><td>❌</td><td>无搭配品</td></tr>
+    <tr><td>by</td><td>❌</td><td>无</td></tr>
+    <tr><td>xWant</td><td>✅</td><td>B2："traditional towels breed bacteria…maintain hygiene" 卫生动机链</td></tr>
+    <tr><td>interested</td><td>△</td><td>chemical free + ClimeCo 碳认证（弱）</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>关键发现（Fygrip）</b>
+<ol>
+  <li><b>typo 三连是硬伤</b>：deap / Multi-fuctional / eldly——AI 会原样引用 listing 文案，这些错误会跟着进入 AI 答案；</li>
+  <li><b>"30% thicker than others" 是全场最危险的声明</b>：不可验证的相对声明，在对比类 prompt 下会被要求举证；"effectively reduce redness" 已触碰准健康宣称边界；</li>
+  <li><b>价格双轨</b>：Prime 专享 $15.99 vs 常规 $21.99（$0.22/count 全场次高）——非 Prime 买家看到的单抽价比 Prime 贵 38%，价格曲线分层明显；</li>
+  <li><b>人群宽 ≠ 意图全</b>：baby/elderly/women 都写了，但 event/on/location 全黑——"谁用"答得好，"什么时候/在哪里用"完全答不了。</li>
+</ol></div>
+
+<h3>5.19 ASIN-4 体检：Ditoi Face Towels XL（B0CDGH174C，细分类 #7，10K+/月）</h3>
+<p class="small">定位判断：<b>"属性纪律型"标杆</b>——五个 ASIN 里唯一把 15 维意图几乎全覆盖的，也是最值得中腰部品牌抄作业的 Listing。</p>
+<table>
+  <thead><tr><th>项</th><th>页面事实（2026-12-01 抓取）</th></tr></thead>
+  <tbody>
+    <tr><td>产品</td><td>Ditoi 洗脸巾 XL 10"×12"，50 抽，植物纤维，双面（smooth + EF 纹理），无香</td></tr>
+    <tr><td>价格</td><td>Prime 专享 <b>$9.49（-27%，List $12.99）</b> $0.19/count；常规价 $12.99；S&amp;S -5% + <b>首单 $3 coupon</b></td></tr>
+    <tr><td>评分</td><td>4.8★ / <b>5,130</b> 条评论；<b>10K+ bought in past month</b>；<b>Amazon's Choice</b>；"Customers usually keep this item"（低退货徽章）</td></tr>
+    <tr><td>BSR</td><td>#1,259 Beauty；<b>#7</b> 细分类</td></tr>
+    <tr><td>变体</td><td>45ct + 50ct × Pack of 1~6（6 个数量变体）+ <b>6 个虚拟捆绑</b>（含"洗脸巾+纯棉巾""50ct+旅行装"跨品类组合）</td></tr>
+    <tr><td>迭代</td><td>页面有 "newer version" 模块 → 100% 纯棉款（B0HC6JB92D，$9.99）——类目"棉化"迭代的直接证据</td></tr>
+    <tr><td>视频</td><td><b>19 个客户视频</b>（五款里最多）</td></tr>
+    <tr><td>履约</td><td>FBA（Ditoi / XiShiBao 双卖家）；制造商 WUJI</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>维度</th><th>得分</th><th>依据</th></tr></thead>
+  <tbody>
+    <tr><td>属性完整度</td><td><b>9/10</b></td><td>本次样本最完整：Skin Type <b>5 值</b>、Product Benefits <b>5 个标准值</b>（Exfoliating/Makeup Removal/Oil Control/Redness Reducing/Smoothing）、Body Part <b>5 值</b>（Body/Face/Hands/Lip/Skin）、Material Features <b>5 值</b>（Biodegradable/Cruelty Free/Disposable/Fragrance Free/Plant Based）、Recommended Uses <b>10 值</b></td></tr>
+    <tr><td>15 维意图覆盖</td><td><b>8.5/10</b>（12✅ 2△ 1❌）</td><td>五款里唯一全维度覆盖：event（travel/daily）、on（every routine）、location（trips/gym/outdoor/bathroom）、with（sheet masks/makeup tools）全亮</td></tr>
+    <tr><td>Title</td><td>6/10</td><td>"…for All Skin Types, Lint-free Dry Wipes for Skincare, Makeup Removal and Cleansing, 50 Count"——意图锚点明确，185 字符（超 75 新规）</td></tr>
+    <tr><td>Bullets</td><td><b>8/10</b></td><td>B5 MULTI-PURPOSE 是全场最强一条（sheet masks/makeup tools/trips/gym/outdoor/bathroom/"Wet one, use it, toss it: a fresh towel for every routine"）；B4 卫生动机链完整；<b>无 typo</b></td></tr>
+    <tr><td>视频/A+</td><td>8/10</td><td>19 个客户视频 + 低退货徽章 + 完整 Store 页 + 捆绑矩阵</td></tr>
+    <tr><td>证据层</td><td>8/10</td><td>5,130 评论 + 10K+/月 + #7 + AC 徽章</td></tr>
+    <tr><td>价格</td><td>6.5/10</td><td>$0.19 中游；-27% 折扣幅是五款最大（List 锚定空间大）+ 首单 coupon</td></tr>
+    <tr><td><b>综合 ACO 分</b></td><td colspan="2"><b>≈ 7.5/10</b>——"属性纪律型"标杆：意图覆盖满分附近，弱在信任层（无机构认证、无临床声明）</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>关系</th><th>状态</th><th>页面证据</th></tr></thead>
+  <tbody>
+    <tr><td>is_a</td><td>✅</td><td>Disposable Facial Towels / Face Cloths / Dry Wipes / Spa Towels</td></tr>
+    <tr><td>xIs_a</td><td>△</td><td>无明确身份命名，但 Recommended Uses 含 baby care（间接覆盖）</td></tr>
+    <tr><td>capable_of</td><td>✅</td><td>great absorbency、deep cleansing、one-step cleaning、better coverage</td></tr>
+    <tr><td>func</td><td>✅</td><td>Skincare / Makeup Removal / Cleansing / Exfoliating / Oil Control</td></tr>
+    <tr><td>event</td><td>✅</td><td>travel、daily use、gym、outdoor use、trips</td></tr>
+    <tr><td>on</td><td>✅</td><td>"a fresh towel for every routine"（时间轴罕见地写在 bullet 里）</td></tr>
+    <tr><td>audience</td><td>✅</td><td>All, Combination, Dry, Normal, Sensitive（5 值）+ delicate skin</td></tr>
+    <tr><td>used_to</td><td>✅</td><td>dry face &amp; body、skincare、cleansing</td></tr>
+    <tr><td>used_as</td><td>✅</td><td>travel face wipes、wash cloths、hand towels</td></tr>
+    <tr><td>location</td><td>✅</td><td>trips、gym、outdoor、bathroom</td></tr>
+    <tr><td>body</td><td>△</td><td>delicate skin / sensitive skin 有，但无 acne/eczema 等具体皮肤状态</td></tr>
+    <tr><td>with</td><td>✅</td><td>sheet masks、makeup tools + 6 个虚拟捆绑（系统性 used_with 播种）</td></tr>
+    <tr><td>by</td><td>❌</td><td>无（五款共同缺口）</td></tr>
+    <tr><td>xWant</td><td>✅</td><td>B4："SAY BYE TO TRADITIONAL TOWELS…irritants can harbor…reduce the possibility of breeding harmful substances"</td></tr>
+    <tr><td>interested</td><td>✅</td><td>plant fiber、biodegradable、cruelty free、fragrance free、synthetic free——环保/成分面覆盖最全</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>关键发现（Ditoi）</b>
+<ol>
+  <li><b>全字段多值 = COSMO 时代的完整答卷</b>：Recommended Uses 10 值甚至跨出美妆类目到 pet care / car cleaning / household cleaning——"洗脸巾能干嘛"这个问题的回答面比任何竞品都宽；</li>
+  <li><b>捆绑矩阵是结构化意图的延伸</b>：6 个虚拟捆绑（含跨品类）+ 6 个数量变体，等于给图谱持续喂 used_with 边；</li>
+  <li><b>"newer version" 模块 = 类目迭代方向</b>：植物纤维 → 100% 纯棉——"棉化"是下一个卖点窗口，老 ASIN 流量会部分迁移；</li>
+  <li><b>弱项在信任层</b>：Biodegradable / Cruelty Free 都无认证机构名、无临床/皮肤科声明——它停在 #7 而不是 #2，差的正是这一层。</li>
+</ol></div>
+
+<h3>5.20 ASIN-5 体检：Clean Skin Club Clean Towels XL（B07PBXXNCY，细分类 #2，100K+/月）</h3>
+<p class="small">定位判断：<b>"证据信任型"标杆 / 类目王</b>——属性反而是五款里最稀的，却凭信任资产和评论飞轮坐在 #2，$0.25 单抽价最贵仍然赢。</p>
+<table>
+  <thead><tr><th>项</th><th>页面事实（2026-12-01 抓取）</th></tr></thead>
+  <tbody>
+    <tr><td>产品</td><td>CSC Clean Towels XL®，50 抽，竹/纸（cellulose 纤维），100% USDA Biobased</td></tr>
+    <tr><td>价格</td><td><b>$12.59（-30%，List $17.95）</b> $0.25/count（全场最贵）；S&amp;S -33% / -37%（$11.96 / $11.33）</td></tr>
+    <tr><td>评分</td><td>4.8★ / <b>48,929</b> 条评论；<b>100K+ bought in past month</b>；<b>Amazon's Choice</b></td></tr>
+    <tr><td>BSR</td><td><b>#23 美容大类</b>（头部大品类排第 23）；<b>#2</b> 细分类</td></tr>
+    <tr><td>变体</td><td>4 色（Original + 3 色）× 5 规格（50ct~300ct）全矩阵</td></tr>
+    <tr><td>信任锚</td><td><b>USDA Biobased（政府背书）+ Eczema Association Accepted（第三方协会）+ Dermatologist tested &amp; approved + "Clinically shown"（临床声明）</b>——四锚叠加，全类目最高声明等级</td></tr>
+    <tr><td>视频</td><td>17 个客户视频</td></tr>
+    <tr><td>共购</td><td>Frequently Bought Together：medicube toner pad + 自家 Clean² Pads——与自家产品互捆，全流量矩阵</td></tr>
+    <tr><td>履约</td><td>FBA（CLEAN SKIN CLUB 自营）</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>维度</th><th>得分</th><th>依据</th></tr></thead>
+  <tbody>
+    <tr><td>属性完整度</td><td>4/10</td><td><b>稀疏</b>：Features &amp; Specs 仅 3 个 Special Features 值（100% Biobased / Dermatologist Tested / Maintains Healthy Skin Barrier）；Skin Type / Product Benefits / Recommended Uses / Scent 均未展示——细分类 #2 靠证据不靠属性赢</td></tr>
+    <tr><td>15 维意图覆盖</td><td>7/10（8✅ 2△ 5❌）</td><td>信任/身体状态极强（eczema!），场景/地点/时间轴全黑</td></tr>
+    <tr><td>Title</td><td><b>7/10</b></td><td>"100% USDA Biobased" + "Eczema Association Accepted" 两个信任锚直接进标题——五款里最聪明的标题（把最硬的证据放最显眼的位置）</td></tr>
+    <tr><td>Bullets</td><td>7/10</td><td>全类目最高声明等级："dermatologist tested and approved" + "Clinically shown to help…visibly clearer skin, less irritation, reduce the appearance of redness" + "skin barrier function"；但结构偏平（无场景/无人群细分）</td></tr>
+    <tr><td>视频/A+</td><td>8/10</td><td>17 个客户视频 + 品牌 Store + 变体矩阵 + 自家产品 FBT 互捆</td></tr>
+    <tr><td>证据层</td><td><b>10/10</b></td><td>48,929 评论 + 100K+/月 + #2 + AC + FBT 共购生态——行为数据飞轮绝对优势，COSMO 图谱节点密度无人能及</td></tr>
+    <tr><td>价格</td><td>5.5/10</td><td>$0.25 最贵仍 #2 = 品牌溢价成立；-30% 大折扣 + S&amp;S 最高 37% 锁复购</td></tr>
+    <tr><td><b>综合 ACO 分</b></td><td colspan="2"><b>≈ 8.0/10</b>——"证据信任型"标杆：意图覆盖中等，但信任+证据层把总分拉到五款最高</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>关系</th><th>状态</th><th>页面证据</th></tr></thead>
+  <tbody>
+    <tr><td>is_a</td><td>✅</td><td>Face Towel / Disposable Face Towelette / Makeup Remover Dry Wipes</td></tr>
+    <tr><td>xIs_a</td><td>❌</td><td>无身份命名</td></tr>
+    <tr><td>capable_of</td><td>✅</td><td>visibly clearer skin、less irritation、reduce redness、support skin barrier（声明等级全类目最高）</td></tr>
+    <tr><td>func</td><td>✅</td><td>Makeup Remover / Dry / Ultra Soft</td></tr>
+    <tr><td>event</td><td>❌</td><td>无场景词</td></tr>
+    <tr><td>on</td><td>❌</td><td>无时间轴词</td></tr>
+    <tr><td>audience</td><td>✅</td><td><b>Eczema Association Accepted = 最强受众信号（eczema 人群直接写进标题）</b>；Age Range=Teen</td></tr>
+    <tr><td>used_to</td><td>✅</td><td>dry your face / makeup removal</td></tr>
+    <tr><td>used_as</td><td>△</td><td>dry wipes（用途泛化）</td></tr>
+    <tr><td>location</td><td>❌</td><td>无地点词</td></tr>
+    <tr><td>body</td><td>✅</td><td>eczema、redness、irritation、skin barrier——具体皮肤状态覆盖最全</td></tr>
+    <tr><td>with</td><td>△</td><td>FBT 模块出现 medicube toner pad / 自家 Clean² Pads（系统级共购信号，非文案）</td></tr>
+    <tr><td>by</td><td>❌</td><td>无</td></tr>
+    <tr><td>xWant</td><td>✅</td><td>"Always have a clean, single use towel to dry your face"（卫生动机句）</td></tr>
+    <tr><td>interested</td><td>✅</td><td>USDA Biobased、100% vegan &amp; cruelty free、dermatologist——成分/伦理面</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>关键发现（Clean Skin Club）</b>
+<ol>
+  <li><b>类目王的路径 = 信任资产</b>：USDA Biobased（政府）+ Eczema Association Accepted（第三方协会）+ Dermatologist tested（专业人士）+ Clinically shown（临床）——四个信任锚叠加，是"为什么选它"问题的终极答案；</li>
+  <li><b>属性稀疏仍 #2 = 直接证伪"属性决定论"</b>：FeelCosy 属性全但 #960，CSC 属性稀但 #2——属性是入场券（0→4 陡增那段），证据层才是天花板（前 10% BSR 之后拼什么）；</li>
+  <li><b>行为数据飞轮</b>：100K+/月 + 48,929 评论 → 转化高 → BSR 高 → 流量多 → 评论更多。新 ASIN 进不了这个飞轮，只能靠差异化意图（场景/人群/搭配）切它的空白面；</li>
+  <li><b>品牌溢价逃逸区</b>：$0.25/count 全场最贵仍 #2——中腰部品牌抄它的价格策略（-30% 锚定 + S&amp;S 37% 锁价）没问题，抄不了信任；</li>
+  <li><b>它的空白面就是你的机会</b>：event / location / on / with 全黑——"camping face towel""face towels for travel""face towels for toner pads"这类 prompt，CSC 答不了，Ditoi/FeelCosy 答得了。</li>
+</ol></div>
+
+<h3>5.21 五 ASIN 总对照表（2026-12-01 实时）</h3>
+<table>
+  <thead><tr><th>维度</th><th>ASIN-1<br>Allunid<br>B0H8MYTXH6</th><th>ASIN-2<br>Feel Cosy<br>B0HML2T1W5</th><th>ASIN-3<br>Fygrip<br>B0D3VNT24P</th><th>ASIN-4<br>Ditoi<br>B0CDGH174C</th><th>ASIN-5<br>Clean Skin Club<br>B07PBXXNCY</th></tr></thead>
+  <tbody>
+    <tr><td>细分类 BSR</td><td>#175</td><td>#960</td><td>#16</td><td>#7</td><td><b>#2</b>（美容大类 #23）</td></tr>
+    <tr><td>月销</td><td>1K+</td><td>—（未展示）</td><td>10K+</td><td>10K+</td><td><b>100K+</b></td></tr>
+    <tr><td>评分 / 评论</td><td>4.6★ / 65</td><td>4.8★ / 9</td><td>4.7★ / 2,908</td><td>4.8★ / 5,130</td><td>4.8★ / <b>48,929</b></td></tr>
+    <tr><td>Prime 单抽价</td><td><b>$0.13</b></td><td>$0.17（券后 $0.15）</td><td>$0.16</td><td>$0.19</td><td>$0.25（最贵仍 #2）</td></tr>
+    <tr><td>Amazon's Choice</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
+    <tr><td>属性完整度</td><td>5/10</td><td>8/10</td><td>6.5/10</td><td><b>9/10</b></td><td>4/10</td></tr>
+    <tr><td>Recommended Uses</td><td>1 值</td><td><b>11 值</b></td><td>1 值</td><td>10 值</td><td>未展示</td></tr>
+    <tr><td>Skin Type</td><td>All</td><td>All</td><td>All</td><td><b>5 值</b></td><td>未展示</td></tr>
+    <tr><td>信任 / 认证</td><td>OEKO-TEX + USDA（双认证）</td><td>FSC（包装）</td><td>ClimeCo（碳）</td><td>无机构名</td><td><b>USDA + Eczema Assoc + Dermatologist</b></td></tr>
+    <tr><td>最高声明等级</td><td>Lint-Free / 85 GSM</td><td>Low-Lint</td><td>"30% thicker"（不可验证）/ reduce redness</td><td>reduce harmful substances</td><td><b>Clinically shown clearer skin</b></td></tr>
+    <tr><td>15 维覆盖</td><td>5✅ 5△ 5❌</td><td>8✅ 5△ 2❌</td><td>8✅ 1△ 6❌</td><td><b>12✅ 2△ 1❌</b></td><td>8✅ 2△ 5❌</td></tr>
+    <tr><td>客户视频</td><td>1</td><td>3+</td><td>3+</td><td><b>19</b></td><td>17</td></tr>
+    <tr><td>S&amp;S / 复购</td><td>—</td><td>—</td><td>✅</td><td>✅ + 首单 $3 券</td><td>✅（最高 -37%）</td></tr>
+    <tr><td>变体 / 捆绑</td><td>2 数量变体</td><td>2 数量变体</td><td>3 数量变体</td><td><b>6 变体 + 6 虚拟捆绑</b></td><td>4 色 × 5 规格 + 自家 FBT 互捆</td></tr>
+    <tr><td><b>ACO 综合分</b></td><td><b>5.2</b></td><td><b>5.5</b></td><td><b>6.5</b></td><td><b>7.5</b></td><td><b>8.0</b></td></tr>
+  </tbody>
+</table>
+<div class="info"><b>五条新洞察（从双 ASIN 升级为五 ASIN 样本后新增/修正）</b>
+<ol>
+  <li><b>两条登顶路径被验证</b>：Ditoi = 属性纪律型（全字段多值 + 捆绑矩阵），CSC = 证据信任型（四信任锚 + 评论飞轮）。中腰部短期学 Ditoi（属性/意图补课见效快），长期必须建信任资产（认证/临床/评论量）——两条路径都通 #7 以上，只有后者能到 #2；</li>
+  <li><b>声明等级梯度与合规风险</b>：Low-Lint → Lint-Free → "30% thicker"（不可验证）→ "reduce redness"（准健康）→ "Clinically shown"（最高级）。规律：声明每升一级引用优势明显，但每升一级合规风险明显——<b>写满"可验证上限"</b>是原则；</li>
+  <li><b>BSR 与单抽价负相关有逃逸区</b>：$0.13→$0.25 单抽价上升，BSR 大体下降，但 CSC 最贵仍 #2——品牌溢价逃逸区的入场券是信任资产，不是属性；</li>
+  <li><b>类目"标配清单"</b>（5 ASIN 归纳）：植物基/无香（5/5）、客户视频（5/5，3~19 个）、双面设计（3/5 提及）、卫生动机文案（3/5）、S&amp;S（3/5）、Prime 专享价（3/5）——新 ASIN 上线前逐项打勾；</li>
+  <li><b>迭代方向信号</b>：植物纤维→纯棉（Ditoi "newer version" 模块）、磁吸收纳（XXL 磁吸款低价卡位）、包装形态（翻盖盒 vs 抽屉盒）——下一波差异化窗口在材质升级（棉化）和收纳创新。</li>
+</ol></div>
+</section>
+
+<!-- ================= 第六部分 ================= -->
+<section id="p6">
+<h2>六、教程资源库（按学习顺序整理）</h2>
+
+<h3>6.1 官方源头（先读，建立"事实地基"）</h3>
+<table>
+  <thead><tr><th>资源</th><th>链接</th><th>价值</th></tr></thead>
+  <tbody>
+    <tr><td><b>COSMO 论文</b>（SIGMOD 2024）</td><td><a href="https://dl.acm.org/doi/10.1145/3626246.3653398">dl.acm.org/doi/10.1145/3626246.3653398</a></td><td>全文管线：15 关系定义（Table 2）、过滤阈值、COSMO-LM、效果数据——一切第三方解读的源头</td></tr>
+    <tr><td>Amazon Science：Commonsense KG 博客</td><td><a href="https://www.amazon.science/blog/building-commonsense-knowledge-graphs-to-aid-product-recommendation">amazon.science/blog</a>（Changlong Yu, Zheng Li）</td><td>论文的可读版，含 60% macro F1 等关键数字</td></tr>
+    <tr><td>Amazon Science：Rufus 技术博客</td><td><a href="https://www.amazon.science/blog/the-technology-behind-amazons-genai-powered-shopping-assistant-rufus">amazon.science/blog（Rufus technology）</a></td><td>RAG 多源检索架构（评论/目录/Q&amp;A/API）</td></tr>
+    <tr><td>AWS：Rufus on Bedrock</td><td><a href="https://aws.amazon.com/blogs/machine-learning/how-rufus-scales-conversational-shopping-experiences-to-millions-of-amazon-customers-with-amazon-bedrock/">aws.amazon.com/blogs（Rufus on Bedrock）</a></td><td>agentic 工具调用（实时查库存/价格/订单）、账户记忆</td></tr>
+    <tr><td>About Amazon：Alexa for Shopping 官方页</td><td><a href="https://www.aboutamazon.com/news/retail/alexa-for-shopping-ai-assistant">aboutamazon.com（2026-05-13，更新至 11-13）</a></td><td>功能全集、13 国覆盖、双向个性化、About You</td></tr>
+    <tr><td>About Amazon：高管访谈（Learn and be curious）</td><td><a href="https://www.aboutamazon.com/news/retail/alexa-for-shopping-learn-and-be-curious-podcast">aboutamazon.com（podcast）</a></td><td>Rajiv Mehta / Doug Herrington 亲述：自研模型 → MoE、专职 price-history agent、可解释推荐</td></tr>
+    <tr><td>About Amazon：100+ 动作（2026-10-29）/ 短信购物（2026-11-06）</td><td><a href="https://www.aboutamazon.com/news/retail/alexa-for-shopping-new-capabilities">new capabilities</a> · <a href="https://www.aboutamazon.com/news/retail/alexa-for-shopping-text-to-shop">text to shop</a></td><td>agentic 边界（清单/礼品册/S&amp;S/账单）与 RCS 入口</td></tr>
+    <tr><td>Seller Central 官方帮助页</td><td>Seller Central → Help（"Alexa for Shopping"）</td><td>产品问题"从详情页取信息"；价格历史官方定义；结构化数据"包括 Rufus 在内的系统都会读取"</td></tr>
+  </tbody>
+</table>
+
+<h3>6.2 深度图文教程（英文，按推荐学习顺序）</h3>
+<table>
+  <thead><tr><th>顺序</th><th>教程</th><th>链接</th><th>核心价值</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><b>OptimalCentral</b>：Amazon COSMO Algorithm（2026-10）</td><td><a href="https://www.optimalcentral.com/blog/amazon-cosmo-algorithm">optimalcentral.com</a></td><td>最严谨：严格区分"官方说了什么 / 没说什么"（COSMO→AfS 连接未确认）；"六件事要写"；75 字符规则；可执行 checklist</td></tr>
+    <tr><td>2</td><td><b>Seller Stacked</b>：AfS + COSMO 优化（2026-09）</td><td><a href="https://www.sellerstacked.co/blog/optimise-amazon-listings-rufus-ai">sellerstacked.co</a></td><td>A10/COSMO/AfS 三层表 + 生效时间线；15 关系带例子；5-bullet 意图框架；后台字段新旧对照表</td></tr>
+    <tr><td>3</td><td><b>Cosmy</b>：CoSMo Explained for Sellers（2026-11）</td><td><a href="https://cosmy.ai/blog/amazon-cosmo-algorithm-explained-seller-guide/">cosmy.ai</a></td><td>最"教程"化：15 关系表 + Stanley 水杯真实 Listing 逐关系示范 + 三大结构性缺口 + 8 种优化法 + 4 周 checklist + 常见错误</td></tr>
+    <tr><td>4</td><td><b>Cosmy</b>：AfS Optimization Guide（2026-09）</td><td><a href="https://cosmy.ai/blog/alexa-for-shopping-optimization-guide/">cosmy.ai</a></td><td>"10 问测试法"：改动前/后各问 10 个买家问题，对比 AI 回答的变化（免费的可见性测量）</td></tr>
+    <tr><td>5</td><td><b>SellerVine</b>：9 步计划 + 5 步 AIO playbook</td><td><a href="https://sellervine.com/blog/amazon-alexa-for-shopping-rufus-sellers-guide/">guide</a> · <a href="https://sellervine.com/how-to/optimize-for-amazon-rufus-ai/">AIO playbook</a></td><td>VoC/CX Health 审计 → 100% 属性 → FAQ 模块（Premium A+）→ prompt 审计对照竞品；"评分低于 4.0 会掉出推荐"（第三方说法）</td></tr>
+    <tr><td>6</td><td><b>BidVentor</b>：AfS Listing Optimization（2026-10）</td><td><a href="https://bidventor.com/blog/posts/alexa-for-shopping-cosmo-listing-optimization">bidventor.com</a></td><td>9 步 SOP（首 ASIN 预算 1~2 小时）：买家问题收集 → 自己问 AI → 单页事实卡 → bullets 重建 → 4~8 周测量</td></tr>
+    <tr><td>7</td><td><b>SellerOnar</b>：AfS Seller Guide（2026-11）</td><td><a href="https://sellersonar.com/blog/amazon-rufus-alexa-for-shopping/">sellersonar.com</a></td><td>官方信息源清单 + "Amazon 尚未公布什么" + 无 opt-out 的官方论坛答复 + 回答错误的 ticket 提交格式</td></tr>
+    <tr><td>8</td><td><b>RetailPlaybook</b>：ACO 新打法（2026-06）</td><td><a href="https://www.retailplaybook.ai/p/alexa-for-shopping-the-new-playbook">retailplaybook.ai</a></td><td>提出 ACO（Answerability）与 QPO（Query Plan Optimization）：优化单元从关键词变成"查询计划分支"；语义桥接/推断优化</td></tr>
+    <tr><td>9</td><td><b>Tinuiti</b>：AfS 优化（2026-03）</td><td><a href="https://tinuiti.com/blog/amazon/alexa-for-shopping/">tinuiti.com</a></td><td>三支柱：PDP 语义对齐、Sponsored Prompts 报告解读、多账号"审讯" AfS；"best for / not ideal for"写法</td></tr>
+    <tr><td>10</td><td><b>SellerApp</b>：AI 助手卖家必须改什么（2026-10）</td><td><a href="https://www.sellerapp.com/blog/amazon-ai-shopping-assistant/">sellerapp.com</a></td><td>广告侧最全：Prompts 计费细节、归因陷阱与 holdout 对照法、价格历史=广告、coupon 与 Auto Buy</td></tr>
+    <tr><td>11</td><td><b>eStore Brands</b>：AfS（Rufus）实测（2026-09）</td><td><a href="https://estorebrands.com/ignite/webinar-alexa-for-shopping-rufus">estorebrands.com</a></td><td>11,000 个回答的统计证据：抽池机制、属性 0→4→7-9 拐点、BSR/Buy Box 权重、评论数量反直觉</td></tr>
+    <tr><td>12</td><td><b>ZonGuru</b>：COSMO 完全指南 + 语义关系类型（2026-03/04）</td><td><a href="https://www.zonguru.com/blog/amazon-cosmo-guide">guide</a> · <a href="https://www.zonguru.com/blog/cosmo-semantic-relationship-types">relations</a></td><td>15 分钟"意图审计"方法；每关系带 worked examples；15 关系覆盖度 ≥ 半数才算及格</td></tr>
+    <tr><td>13</td><td><b>Canlah</b>：Rufus 优化 7 步（2026-09）</td><td><a href="https://canlah.ai/blog/how-to-optimize-amazon-rufus/">canlah.ai</a></td><td>2026-07-27 标题 75 字符新规 + Item Highlights 125 字符预算 + "冻结问题面板"复测纪律</td></tr>
+    <tr><td>14</td><td>其他延伸阅读</td><td><a href="https://www.smartscout.com/blog/amazon-cosmo-explained">SmartScout 15 问</a> · <a href="https://www.sellerlabs.com/knowledge-base/how-amazons-cosmo-search-changes-seo-for-sellers/">Seller Labs</a> · <a href="https://melioramarketing.com/amazon-cosmo-algorithm-explained-complete-seller-guide/">Meliora</a> · <a href="https://canopymanagement.com/amazon-alexa-for-shopping-sellers-guide/">Canopy</a> · <a href="https://amazonseoranking.com/blog/amazon-ai-cosmo-rufus-ranking">AmazonSEORanking</a></td><td>交叉验证用；观点与上面重叠但角度各异</td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 视频课程与 Webinar（系统学习）</h3>
+<table>
+  <thead><tr><th>资源</th><th>链接</th><th>核心价值</th></tr></thead>
+  <tbody>
+    <tr><td><b>PPC Spider Academy</b>：Listing SEO and Rufus 课程（付费，20 课/3 小时/证书）</td><td><a href="https://ppcspider.com/amazon-courses/amazon-seo-course/">ppcspider.com</a></td><td>目前最系统的成体系课程：关键词地图 → 逐词索引检查 → 标题/五点/后台 → "Rufus 怎么读 Listing"专章 → MYE 实验。适合想把 ACO 落成 SOP 的团队</td></tr>
+    <tr><td><b>AMZSummits</b>：Rufus the Blueprint Part 2（2026-01，Andrew Bell）</td><td><a href="https://amzsummits.com/sessions/session-by-andrew-bell-billion-dollar-seller-summit-online-2026/">amzsummits.com</a></td><td>ACO 框架作者（RetailPlaybook 同一人）现场版；agentic commerce 的"真相"</td></tr>
+    <tr><td><b>AMZSummits</b>：The AI Discovery Playbook（2026-03，Joanna Lambadjieva）</td><td><a href="https://amzsummits.com/sessions/the-ai-discovery-playbook-dominating-rufus-external-ai-search-in-2026/">amzsummits.com</a></td><td>双轨框架：Amazon 内部 AI + 外部 AI 搜索（ChatGPT/Perplexity）；schema markup 与权威信号</td></tr>
+    <tr><td><b>AMZSummits</b>：Optimizing For Rufus Bootcamp（2025-03）</td><td><a href="https://amzsummits.com/sessions/optimizing-for-rufus-the-essentials-bootcamp/">amzsummits.com</a></td><td>早期系统 workshop，AI 工具 + 数据点落地</td></tr>
+    <tr><td><b>YouTube</b>：Ranking on Amazon Isn't Magic（Billion Dollar Sellers，90 分钟，2025-07）</td><td><a href="https://www.youtube.com/watch?v=1P41O2McRT4">youtube.com/watch?v=1P41O2McRT4</a></td><td>COSMO 论文合著者（Oana Padurariu）亲述 COSMO/Rufus 分工 + 优化 SOP</td></tr>
+    <tr><td><b>Teikametrics</b> Webinar（2026-09-23 录播）</td><td><a href="https://www.teikametrics.com/webinar/alexa-for-shopping-optimize-for-ai-discovery-or-get-left-behind/">teikametrics.com</a></td><td>"让 agent 读你的 Listing"——从广告数据侧看 AI 发现</td></tr>
+    <tr><td><b>Toucan</b>：Winning in Amazon's AI Era（全文可见）</td><td><a href="https://toucanecommerce.com/webinars/winning-in-amazons-ai-era">toucanecommerce.com</a></td><td>六类证据框架 + 本季度六动作 + 采用率数据（39% 已用 AI 购物；3 亿+ 客户用过助手）</td></tr>
+    <tr><td><b>Tinuiti</b> 2026 Amazon &amp; Retail Media Summit（Day 2）</td><td><a href="https://tinuiti.com/research-insights/webinars/amazon-retail-media-summit/">tinuiti.com</a></td><td>Rufus 如何影响站外 LLM/搜索引擎的产品可见性</td></tr>
+    <tr><td><b>AVASK 播客</b> S3E5（2026-04，1h10m）</td><td><a href="https://www.buzzsprout.com/2244411/episodes/19013666-s3-e5-optimising-ecommerce-brands-for-ai-and-amazon-rufus">buzzsprout.com</a></td><td>三大杠杆模型：Cosmo（知识层）/ Rufus（对话层）/ Citations（信任层）；"Rufus 用户转化 36%"</td></tr>
+    <tr><td><b>YouTube</b>：Agentic Commerce Optimization（Azoma，Max Sinclair）</td><td><a href="https://www.youtube.com/watch?v=e30pHaPVXd0">youtube.com/watch?v=e30pHaPVXd0</a></td><td>跨渠道视角：产品理解在评论/官网/社区里形成，要"全渠道持续供数据"</td></tr>
+  </tbody>
+</table>
+
+<h3>6.4 中文资源</h3>
+<table>
+  <thead><tr><th>资源</th><th>链接</th><th>核心价值</th></tr></thead>
+  <tbody>
+    <tr><td>大数跨境：深度解读亚马逊 COSMO 算法底层逻辑（含优化实操，2025-09）</td><td><a href="https://www.10100.com/article/13865568">10100.com/article/13865568</a></td><td>中文最完整的 COSMO 解读：属性字段依赖、自然语言融入意图、避免机械堆词</td></tr>
+    <tr><td>大数跨境：亚马逊产品页面的协同作战系统（2026-01）</td><td><a href="https://www.10100.com/article/65999638">10100.com/article/65999638</a></td><td>标题/五点/图片/A+ 的协同逻辑（反对单点突破）——与 COSMO 时代"整体证据"思路一致</td></tr>
+    <tr><td>AAAI 中国大湾区分会知识库：Listing 与内容创作</td><td><a href="https://www.aaaec.org/docs/industries/cross-border/operations/listing-optimization">aaaec.org</a></td><td>30 分钟诊断 SOP（Listing Quality Dashboard + 关键词差距 + 文案优化），可与 ACO 体检串联</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>资源使用建议</b>：中文资源适合入门建立框架；英文资源里有大量 2026 年后的新规细节（75 字符标题、Prompts 计费、Branded Conversations），做实操前务必以 6.2 的 OptimalCentral / SellerOnar 为准交叉核对——这个领域政策变动很快，旧教程的"做法"可能已过期。</div>
+</section>
+
+<!-- ================= 第七部分 ================= -->
+<section id="p7">
+<h2>七、4 周学习路线 + 速查清单 + 关键事实附录</h2>
+
+<h3>7.1 四周学习路线（每周 3~4 小时）</h3>
+<table>
+  <thead><tr><th>周</th><th>主题</th><th>材料</th><th>产出</th></tr></thead>
+  <tbody>
+    <tr><td><b>W1 原理</b></td><td>理解三层栈与边界</td><td>COSMO 论文摘要 + OptimalCentral + Amazon Science Rufus 博客 + 官方高管访谈</td><td>能画出 A9→COSMO→AfS 三层图；能说出"官方确认了什么 / 没确认什么"</td></tr>
+    <tr><td><b>W2 方法</b></td><td>掌握 ACO 方法论</td><td>Seller Stacked + Cosmy 8 法 + SellerVine 9 步 + 本手册第四部分词库</td><td>给自己 1~3 个 top ASIN 各做一份 15 维意图格审计（✅/△/❌ 标注）</td></tr>
+    <tr><td><b>W3 实操</b></td><td>执行 P0 动作</td><td>本手册第五部分（洗脸巾案例当模板）</td><td>3 个 ASIN 完成属性补填 + 标题/五点重写（注意 75 字符新规）+ Q&amp;A 播种；建好<b>冻结问题面板</b>（20~40 个买家会问的口语化问题）</td></tr>
+    <tr><td><b>W4 测量</b></td><td>建立基线</td><td>Cosmy 10 问测试法 + BidVentor 9 步 Step 9</td><td>跑第一轮 AfS 审讯（登录+未登录、App+桌面），记录引用情况；查 Sponsored Prompts 报告；设定 14 天后的复测日</td></tr>
+    <tr><td><b>持续</b></td><td>深化与跟踪</td><td>PPC Spider 课程 / AMZSummits 视频；跟踪 Branded Conversations（2027-01）等新动态</td><td>每 2 周复跑冻结面板（一次只改一个变量）；盯 new-to-brand 率与 Prompts 报告</td></tr>
+  </tbody>
+</table>
+
+<h3>7.2 速查清单（贴在工位上的 10 条）</h3>
+<ol>
+  <li>属性 100% 填了吗？（Scent / Target Audience / Intended Use / Recommended Uses 多值 / Lint Free 类特征）<b>空白 = 沉默</b></li>
+  <li>标题 ≤75 字符，含最具体的<b>用途/人群</b>锚点吗？（2026-07-27 起新规）</li>
+  <li>Item Highlights（125 字符）写的是差异化证据，还是标题复读？</li>
+  <li>每条 bullet = 可验证事实 + 它解决的场景，没有形容词堆砌吗？</li>
+  <li>写了吗：<b>best for / not ideal for</b> 边界？</li>
+  <li>A+ 有对比表 + 规格图 + 认证模块 + FAQ 吗？（纯图模块 = 零抽取）</li>
+  <li>评论有"场景+身份"语言吗？与 Listing 声明一致吗？（矛盾会被 AI 直接引用）</li>
+  <li>价格历史干净吗？（无虚高原价、假日后不尖刺；Auto Buy 认真降价不认 coupon）</li>
+  <li>共购信号种了吗？（捆绑 + 文案点名搭配品，如 "works with your toner"）</li>
+  <li>冻结问题面板每 2 周复跑了吗？<b>一次只改一个变量</b>，等 7~14 天看图谱层、14~30 天看转化</li>
+</ol>
+
+<h3>7.3 关键事实附录（截至 2026-11-30）</h3>
+<table>
+  <thead><tr><th>事实</th><th>来源/置信度</th></tr></thead>
+  <tbody>
+    <tr><td>标题 ≤75 字符（2026-07-27 起，媒体类除外）；不合规系统自动生成替代标题，品牌方 14 天审核</td><td>卖家论坛公告（Canlah/OptimalCentral 转述）</td></tr>
+    <tr><td>Item Highlights 独立 125 字符预算，与标题同等被搜索索引</td><td>Canlah（2026-09）</td></tr>
+    <tr><td>生效时间线：A10 24~48h；COSMO/AfS 层 7~14 天；转化影响 14~30 天可测；全效 30~60 天</td><td>Seller Stacked 经验值</td></tr>
+    <tr><td>Sponsored Prompts 2026-03-25 起计费；自动加入；按父活动 CPC 计费；问题由 Amazon 从 listing 生成、卖家不能写</td><td>SellerApp（2026-10）</td></tr>
+    <tr><td>Branded Conversations（广告主提交 brief 影响对话）2027-01 美站上线（计划）</td><td>SellerApp / Canopy（媒体转述）</td></tr>
+    <tr><td>价格历史官方定义：30/90/365 天最低 Featured Offer 价（含卖家加运费、排除临时价格错误）</td><td>Amazon Seller 帮助页（SellerOnar 引）</td></tr>
+    <tr><td>coupon 不触发 Auto Buy（促销漏单风险）</td><td>按 Amazon 规则推断，<b>需单 ASIN 实测</b></td></tr>
+    <tr><td>无 ASIN 级 opt-out，不能针对单品训练</td><td>Amazon 官方论坛答复（2026-03，非政策页）</td></tr>
+    <tr><td>COSMO 官方确认部署于搜索导航（10% 美流量 A/B：+0.7% 转化、+8% 导航互动）；<b>COSMO 直接驱动 AfS 未获官方确认</b></td><td>SIGMOD 2024 论文 + OptimalCentral 边界说明</td></tr>
+    <tr><td>实测：AI 回答平均 6 个商品；65% 商品从不出现；属性 0→4 陡增、7~9 个占大部分推荐位；BSR 前 10% 商品 90% 出现概率</td><td>eStore Brands（11,000 个回答）</td></tr>
+    <tr><td>"评分低于 4.0 掉出推荐"</td><td>Canlah（第三方说法，<b>待验证</b>）</td></tr>
+    <tr><td>点击 sponsored prompt 的买家转化 +48%、客单 +21%</td><td>Jassy Q2 财报会（测量方法未公布，打折看待）</td></tr>
+    <tr><td>采用率：4000 人调查 39% 已用 AI 购物；2025 年 3 亿+ 客户用过 Amazon 助手；Rufus 用户转化 36%</td><td>Toucan / AVASK 引用的调查数据</td></tr>
+  </tbody>
+</table>
+<div class="info"><b>最后提醒</b>：这套体系的"官方答案"大部分藏在论文、帮助页和高管访谈里，而"怎么操作"靠第三方实测与经验值。本手册已尽量标注每条结论的来源与置信度——实操时按"<b>官方事实（放心做）→ 强证据经验（先小流量验证）→ 推断（单 ASIN 实测再推广</b>）"三档执行。</div>
+</section>
+
+<!-- ================= 第八部分 ================= -->
+<section id="p8">
+<h2>八、卖家 AfS 进攻打法：打法、案例与红线</h2>
+<p class="small">前五部分回答"怎么被读到"，这一部分回答"怎么主动赢"——卖家针对 Alexa for Shopping 会做哪些文章、哪些打法有数据背书、红线在哪。所有第三方案例均标注来源与置信度（A=官方 / B=独立研究 / C=第三方自述 / D=推断，沿用 5.17 分层）。</p>
+
+<h3>8.1 机制攻击点速览：为什么"词海"必须演化</h3>
+<p>检索链（见第二、三部分）决定了三个攻击点：<b>用户问题 → 混合检索</b>（从 listing / Q&amp;A / 评论 / 图片抓片段）<b>→ 意图图谱</b>（COSMO，边由真实 search-buy 与 co-purchase 行为喂成）<b>→ LLM 生成</b>（只引用抓到的片段）。"词海"只是第一层，而且是退化版：</p>
+<table>
+  <thead><tr><th>攻击点</th><th>决定什么</th><th>你能操控的</th><th>你操控不了的</th></tr></thead>
+  <tbody>
+    <tr><td><b>文本层</b>（混合检索）</td><td>你是否被抓取、片段是否可引用</td><td>75 字符标题 / 125 字符 Item Highlights / 句化五点 / 属性多值 / ST 249 字节 / A+ 文字 / Q&amp;A 答案</td><td>检索是否优先你（由行为层决定）</td></tr>
+    <tr><td><b>行为层</b>（意图图谱）</td><td>"问题→你"这条边是否存在、有多强</td><td>真实 search-buy 对（PPC 场景词投放可加速）、共购（捆绑）、转化与复购</td><td>直接写边——图谱只从行为学习，<b>listing 文本喂不进图谱</b></td></tr>
+    <tr><td><b>证据层</b>（答案生成）</td><td>LLM 手里有没有"可引用的素材"</td><td>可引用完整句（五点/Q&amp;A/A+）、评论语言、视频、认证、价格历史曲线</td><td>LLM 引用偏好（只能观测不能配置）</td></tr>
+  </tbody>
+</table>
+<h4>词海三代：从"堆词"到"写答案"</h4>
+<table>
+  <thead><tr><th>代际</th><th>逻辑</th><th>代表打法</th><th>现状（2026-12）</th></tr></thead>
+  <tbody>
+    <tr><td><b>1.0 词海（A9 时代）</b></td><td>词 → ASIN 词法匹配，堆词 = 扩大匹配面</td><td>标题塞满大词、五点复读、ST 塞同义词</td><td><b>被规则本身绞杀</b>：同一词 ≤2 次（2025-01-21 起，变形词也算）、标题压到 ≤75 字符（2026-07-27）、ST 超限整条拒收——堆词空间被物理压缩</td></tr>
+    <tr><td><b>2.0 句海（Rufus 时代）</b></td><td>LLM 需要可引用的完整句；管道符关键词串零可引用性</td><td>"一问一点"：每条五点 = 回答一个购前问题的可引用回答句</td><td><b>当前主流最佳实践</b>。全大写管道符五点被实测在 8 个 Rufus 因子中同时挂掉 4 个（ListPilot 2026-05 审计）；且 Amazon 现在从详情页自动生成 Sponsored 广告文案——模糊五点 = 你花钱付的模糊 pitch</td></tr>
+    <tr><td><b>3.0 意图海（COSMO 时代）</b></td><td>图谱存 (问题, ASIN, 关系) 三元组，关键是"场景+人群+痛点"短语是否与你关联</td><td>ST 填意图短语而非产品词、属性字段全多值、投自然语言长尾买 search-buy 对</td><td><b>方向已确认</b>。官方立场"关键词出现一次即可，重复不增加价值"；中文圈从"堆大词"转向"场景化口喷文案"已成共识（雨果网/FlyFus 2026）</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>三个官方事实 = 所有打法的边界（高置信）</b>
+<ol>
+  <li>Seller Central 帮助页：产品细节问题"从商品详情页取信息"；结构化数据"包括 Rufus 在内的系统都会读取"——<b>详情页 + 属性 = 官方确认的信息源</b>（本手册 5.17-D 已有）；</li>
+  <li>社区准则（官方原文）：与品牌有财务/人身关系者<b>不得为自己产品提问</b>，但<b>可以回答</b>（答案自动带卖家标签，或主动披露"I represent the brand"）——Q&amp;A 的"提问"通道对卖家官方关闭；</li>
+  <li>标题政策（2025-01-21 + 2026-07-27）：同词 ≤2 次、≤75 字符、不合规系统自动改写 + 14 天审核。Amazon 没有公布专门的 stuffing 罚则——真正的执行机制是三个硬上限（groweventure 2026-08 梳理）：<b>重复规则、字符上限、ST 超限整条拒收</b>。你不是在赌一个神秘降权，你是在"没有空间"。</li>
+</ol></div>
+
+<h3>8.2 十大打法矩阵（按优先级排序）</h3>
+<p class="small">优先级依据：证据强度（B/C 层有多少独立来源支持）× 操作成本 × 踩线风险。P0 = 先做，P1 = 同步做，P2 = 有余力再做。</p>
+<table>
+  <thead><tr><th>#</th><th>打法</th><th>攻击层</th><th>怎么做（一句话）</th><th>成本</th><th>风险</th><th>优先级</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><b>句化五点（一问一点）</b></td><td>文本+证据</td><td>每条五点 = 一个购前问题的可引用完整回答句；先列出买家真问的 5 个问题再写</td><td>低</td><td>低（声明真实即可）</td><td><b>P0</b></td></tr>
+    <tr><td>2</td><td><b>属性字段全多值</b></td><td>文本（结构化）</td><td>Recommended Uses / Target Audience / Intended Use / Subject Matter / Special Features 每个下拉都填多值（Ditoi 是现成范本，见 5.19）</td><td>低</td><td>低</td><td><b>P0</b></td></tr>
+    <tr><td>3</td><td><b>Item Highlights 差异化证据</b></td><td>文本</td><td>125 字符独立预算：标题砍下的规格/认证/场景放这里，不写标题复读</td><td>低</td><td>低</td><td><b>P0</b></td></tr>
+    <tr><td>4</td><td><b>Q&amp;A 阵地管理</b></td><td>证据</td><td>审计存量（/ask/questions/ASIN/），通过仍可用的回答入口补齐真实问题的答案，每 ASIN 8~12 条封顶（8.3 有完整 SOP）</td><td>中</td><td><b>中</b>（提问通道官方关闭，越线=账号风险）</td><td><b>P0</b></td></tr>
+    <tr><td>5</td><td><b>冻结问题面板 + 手动监控</b></td><td>测量（前提）</td><td>30~50 个口语化问题 × 每周固定时段，新账号手机+桌面各跑一遍，记录 top-3 与产品卡；改动归因只认这个信号</td><td>中（时间）</td><td>低</td><td><b>P0</b></td></tr>
+    <tr><td>6</td><td><b>场景词投放（买图谱边）</b></td><td>行为</td><td>广告单独建"意图组"：投自然语言长尾（"face towels for travel camping"），溢价 10~20%——A9 买曝光，COSMO 时代顺便买 search-buy 边（FlyFus 2026 叫"意图出价"）</td><td>中（广告费）</td><td>低（正常广告行为）</td><td><b>P1</b></td></tr>
+    <tr><td>7</td><td><b>评论语言工程（合规版）</b></td><td>证据</td><td>Vine 筛选 + 合规 insert 引导描述使用场景（不诱导正面、不给激励）；负面集群 = 产品/服务问题，改产品不是改文案</td><td>中</td><td><b>高（越线即高）</b></td><td><b>P1</b></td></tr>
+    <tr><td>8</td><td><b>共购捆绑（used_with 播种）</b></td><td>行为</td><td>虚拟捆绑 + 跨品类组合（Ditoi 6 捆绑模型）+ 文案点名搭配品（"works with your toner"）</td><td>低</td><td>低</td><td><b>P1</b></td></tr>
+    <tr><td>9</td><td><b>价格纪律</b></td><td>行为+文本</td><td>不尖刺定价（价格历史 365 天最低 Featured Offer 价是买家一键可见的）；coupon ≠ 实际降价（Auto Buy 不认 coupon）；S&amp;S 锁复购</td><td>—（让利）</td><td>中（毛利）</td><td><b>P1</b></td></tr>
+    <tr><td>10</td><td><b>A+ 文字模块 + Brand Story</b></td><td>文本（未证实被索引）</td><td>对比表/规格文字/FAQ 模块写"可引用程度"；<b>不要赌"A+ 正文被索引"</b>——第三方测试结论是不影响关键词排名，它的真实价值是促成成交→成交再喂图谱（SellerForge 2026-11 读/看/学三层）</td><td>中</td><td>低</td><td><b>P2</b></td></tr>
+  </tbody>
+</table>
+<div class="info"><b>矩阵背后的两个判断</b>
+<ol>
+  <li><b>文本层动作便宜且无风险，所以全是 P0</b>——但它们只决定"被抓到之后能不能被引用"，不决定"会不会被抓到"；</li>
+  <li><b>行为层动作贵且慢，但决定上限</b>——COSMO 的边只能从真实行为长出来，任何"给图谱喂文本"的捷径在机制上都不存在。这是"做文章"的天花板，也是和刷单的本质区别：你可以合法地<b>加速</b>行为（广告、捆绑、复购），不能<b>伪造</b>行为。</li>
+</ol></div>
+
+<h3>8.3 Q&amp;A 阵地：2026 年最大变量 + 合规 SOP</h3>
+<div class="warn"><b>先看结构性变化（中置信：Seller Stacked 2026-11 更新 / Traject Data 2026-06 / 雨果网系 2026-01 / 买家实测帖 2026-05，四方互证，但 Amazon 无正式公告）</b>
+<p><b>Q&amp;A 已经离开 PDP 展示层，但数据还在、AfS 还在读它。</b>时间线：2025 年卖家论坛注意到 PDP 的 Q&amp;A 区块陆续消失、Seller Central 的"未回答问题"视图同步移除 → 2026-05 AfS 整合 Rufus → 2026-06 第三方数据商 Rainforest 弃用 Questions 端点（"内容现在住在 AI 助手里，需要登录才能访问"）→ 2026-07-01 该端点停止接收新请求。现状：<b>存量 Q&amp;A 仍是 AfS 的检索源</b>（官方口径未变，Seller Sonar 2026-11 核对），完整问题列表仍可通过 <code>amazon.com/ask/questions/ASIN/</code> 打开；但新提问入口收窄——问题现在主要走买家消息（Buyer Messages），<b>在买家消息里回复 ≠ 公开 Q&amp;A</b>，不会被 AfS 当作 Q&amp;A 抓取；部分链接的公开回答入口仍可用（不一致，原因不明）。净效果：Q&amp;A 从"展示给买家"变成"喂给机器"，而且<b>新增播种通道被大幅压缩</b>——权重向评论语言与属性字段转移。</p></div>
+<h4>Q&amp;A 为什么仍是"最被低估的杠杆"（在通道收窄之前，证据一致）</h4>
+<ul>
+  <li><b>权重最高</b>：TruCommerce 2026-07 研究（2,412 查询 × 85 品牌 × ~2,800 SKU × 8 个月，方法公开）：9 个信号中 Q&amp;A 权重 ~3.2× 居首——"每条都是真实购物者的问题+真实答案，且稀缺（多数卖家 3~8 条，头部 30+）"；</li>
+  <li><b>被原样引用</b>：从业者普遍观察到 AfS 回答出现 "According to customer answers…" / "Customers report that…" 句式（Zonguru 2026-02、Brevlin 2026-09 等）；</li>
+  <li><b>有天花板</b>：仅靠 Q&amp;A 深度，Rufus 可见性增益约 30~40% 封顶（TruCommerce）——它是最大单杠杆，不是全部。</li>
+</ul>
+<h4>合规 SOP（按 2026-12 现状改写）</h4>
+<table>
+  <thead><tr><th>步骤</th><th>动作</th><th>依据/参数</th></tr></thead>
+  <tbody>
+    <tr><td>1. 审计</td><td>对 top 20 ASIN + 3 个竞品跑 <code>amazon.com/ask/questions/ASIN/</code>；三个打分：问题数 / 答案详细度（Yes-No vs 完整句）/ 每个目标用途是否 ≥3 条问题覆盖</td><td>Q&amp;A 深度是少数"离开详情页后仍然完全公开"的竞品信号（Canopy 2026-08）</td></tr>
+    <tr><td>2. 挖真问题</td><td>90 天客服工单 top 25 + 竞品 Q&amp;A + Reddit 类目帖；问题必须用买家原话（CSB Concepts 2026-04 方法论）</td><td>"客服工单里的原话"= 真实意图，比自造问题安全得多</td></tr>
+    <tr><td>3. 答案标准</td><td>直接事实答案 + 背景依据，完整句。"Yes — 专用无麸质产线 + 第三方检测认证" 远胜 "Yes"（可引用性差距）</td><td>CSB：答案质量直接决定 Rufus 检索命中；Seller Answer Guidelines 禁止模板化/营销话术</td></tr>
+    <tr><td>4. 量控</td><td>每 ASIN 8~12 条封顶（CSB："超过这个量 listing 开始显得 engineered，真实性系统可能标记"）；技术类目标可放宽到 15~25（TruCommerce，top SKU）</td><td>两个来源标准不一，<b>取保守值</b>，一次只改一个 ASIN 观察反应</td></tr>
+    <tr><td>5. 来源纪律</td><td><b>只答不问</b>：问题必须来自真实买家（通过仍可用的提问入口/Vine 期真实使用产生）；品牌方回答会带自动卖家标签——这是官方预期行为，不是违规</td><td>社区准则原文：财务相关者不得提问、可以回答；自问自答 = 内容删除起步，封号封顶</td></tr>
+    <tr><td>6. 通道失效时</td><td>若你的链接已无公开回答入口：把同样的答案搬进五点/A+ FAQ 文字/描述区自写 Q&amp;A（见 5.14），Q&amp;A 退化为纯存量资产</td><td>Seller Stacked 2026-11："曾经 Q&amp;A 答案里的东西，现在属于你的品牌内容"</td></tr>
+  </tbody>
+</table>
+
+<h3>8.4 真实案例与数据（按证据层级排序）</h3>
+<table>
+  <thead><tr><th>案例</th><th>关键数据</th><th>来源 / 置信度</th><th>怎么读（注意什么）</th></tr></thead>
+  <tbody>
+    <tr><td><b>Jassy Q3 财报会（2026-10-29）</b></td><td>12 个月 4 亿+ 客户使用 AfS；交互量 +570% YoY；美国 AfS 用户每单消费 +50%（7 月口径为 40%+）；Rufus 2025 年增量年化销售近 $12B</td><td>官方财报（A）；用户数口径：2.5 亿（2025-10）→ 3 亿（2026-02）→ 3.5 亿（2026-07）→ 4 亿（2026-10），口径为滚动 12 个月至少用一次</td><td>"每单 +50%" 是对照组比较，<b>不证明因果</b>（本来就会大单的买家更可能用 AI）；Amazon 从未公布方法论</td></tr>
+    <tr><td><b>UK 健康品牌 Listing 重写（Lmo7，2026-08~10）</b></td><td>重写 6 个 listing（文案+属性+A+ FAQ），50 个无品牌问题、干净账号、前后各 4 周：产品卡份额 53%→61%、58%→66%；<b>特定需求类问题品牌提及 +20~28pt</b>（年龄段/剂型/健康需求/性别/口味）；6 个 listing PDP 浏览 +9%（其余目录 -12%）；glance 转化 +17%~+28%（2 个最干净的 listing）；UK 销量 +21%（同品 EU 未改动 -23%）</td><td>Lmo7 案例页 + 自家 tracker（Lexym Rufus Visibility Tracker）（C，方法透明）</td><td>同期价格/促销/广告也在变，作者自己标注"强方向，非证明"；<b>但 UK +21% vs EU -23% 的自然对照是最有说服力的一笔</b></td></tr>
+    <tr><td><b>平台级变化（同案例观测）</b></td><td>how-to 类答案中"不点名任何品牌"的比例 20%→71%（2026-08 → 09~10），答案平均缩短 ~14%</td><td>同上（C）</td><td>平台在收缩 how-to 场景的品牌露出 → <b>产品卡位更稀缺，"特定需求"类问题成为主战场</b></td></tr>
+    <tr><td><b>TruCommerce 独立研究（2026-07）</b></td><td>2,412 查询 × 85 品牌 × ~2,800 SKU × 8 个月；9 信号权重排序中 Q&amp;A ~3.2× 居首；top SKU 目标 15~25 条 Q&amp;A；仅 Q&amp;A 单杠杆增益 30~40% 封顶</td><td>独立研究，方法与数据集公开（B/C 之间）</td><td>权重为回归估计，"精度中等、排序高置信"（作者自评）；样本含 6 类目</td></tr>
+    <tr><td><b>Touch of Class（Helium 10 播客 #749，2026-05）</b></td><td>家居装饰 niche 品牌 $100K/年 → $7M/年（约 10 倍，一年内）；1000+ SKU 上线，关键词优化款"自然排名弹了 10 倍"；操盘手另服务"几个十亿美元级品牌"，Rufus 带来 PDP 销售增长；另有"转化率整体上升 60%"的说法</td><td>播客自述（C，低）</td><td>增长归因混杂（SKU 扩张 + 关键词优化 + 类目红利），不能当"Rufus 优化效果"读；<b>但有一句关键判断</b>："Rufus 上增长大的，往往是 listing 原来只堆了关键词、没写人话的品牌"——即欠账越深，补课收益越大</td></tr>
+    <tr><td><b>Veloforte（Lmo7，2026-09，UK 运动营养）</b></td><td>Vendor→Seller 收回自营；全目录按"Rufus 可召回"标准重建（属性修正 + 变体归一 + 五点双读者改写 + Q&amp;A 播种类目高频问题）；ROAS 6.3 / ACOS 15.9%；自然销售占比 62%；Buy Box 94%</td><td>服务商案例（C，方法透明）</td><td>这是"重建账号"案例，不是"单变量优化"案例；价值在于完整展示了目录级操作清单</td></tr>
+    <tr><td><b>ALFI 情报报告（2026-03）</b></td><td>COSMO 对齐 listing 工作的一个已报告结果：自然搜索曝光份额 +12%、PDP 转化 +7%</td><td>媒体/咨询报告（C，无原始数据）</td><td>"非保证，与架构预测一致"——作者自己定的框</td></tr>
+    <tr><td><b>CommerceKind 仪表盘（2024-12~2025-03）</b></td><td>"vitamin d drops for infants" Rufus 可见性 16→161；"infant vitamin d drops" 1→35；点击份额 0.85%→1.85%、ASIN 点击 34→70、曝光份额 2.53%→4.08%</td><td>代运营服务商仪表盘截图（C，低）</td><td>截图无法核验；但"问题式长尾词的可见性弹性远大于大词"这个方向与 eStore 的 65% 集中度数据一致</td></tr>
+    <tr><td><b>中文圈词海转型（雨果网 / 章鱼站外 / FlyFus，2026-01~05）</b></td><td>反例数据：pet feeder 大词 CPC $3.2 / ACOS 67%；共识：从"堆大词"转向"场景+人群+痛点短句"；FlyFus 提出"意图出价"（自然语言长尾单独建组、溢价 10~20%）与冷/暖/热意图分层</td><td>中文社区（C，无系统数据）</td><td>与英文圈证据方向一致（3.0 意图海）；个别建议（如"自问自答预埋问题"）与官方政策冲突，见 8.5</td></tr>
+  </tbody>
+</table>
+<div class="info"><b>跨案例规律（比单案例数据更值得记住）</b>
+<ol>
+  <li><b>"特定需求"是主战场</b>：Lmo7 案例增益最大的是"for a specific age group / format / health need / gender"类问题——与 5.21 的 15 维结论互相印证（人群/形态/功能维度亮 = 增益大）；</li>
+  <li><b>欠账越深，补课收益越大</b>：Touch of Class（10x）和 ALFI（+12%/+7%）都是"从堆词 listing 改到回答问题"的补课，不是头部对头部的微调；</li>
+  <li><b>所有案例都不干净</b>：每个服务商都主动标注"同期有其他变量"——所以本手册坚持用"冻结问题面板"做单 ASIN 归因（7.2 第 10 条），而不是相信案例外推；</li>
+  <li><b>平台在收紧露出</b>：how-to 无品牌率 20%→71% + 答案变短——<b>窗口期逻辑</b>：现在抢"特定需求"产品卡位的人少，等教程普及后会变贵。</li>
+</ol></div>
+
+<h3>8.5 合规红线与灰区判断</h3>
+<p><b>一句话判据：内容优化合法，行为模拟违规。</b>为 AI 写作（标题/五点/Q&amp;A 答案/属性）只是更好的文案；假装成用户（提问、评论、投票、刷行为）才是账号级风险。Amazon 社区准则原文是这条线的法律依据。</p>
+<table>
+  <thead><tr><th>红线</th><th>官方依据</th><th>后果阶梯</th><th>安全替代</th></tr></thead>
+  <tbody>
+    <tr><td><b>自问自答 / 伪买家提问</b></td><td>社区准则原文：与品牌有财务/人身关系者不得为自己（及亲友/雇主/合作方/竞品）产品提问</td><td>内容删除 → 社区功能限制 → 账号停用 → 扣留回款</td><td>只答不问；问题来源 = 真实买家（客服工单里的原话、Vine 期真实使用、仍可用的提问入口）</td></tr>
+    <tr><td><b>付费/激励评论、诱导特定措辞</b></td><td>社区准则：任何形式的补偿换评论（付款/退款/折扣/赠品/礼品卡）违规；含"要求只留好评"</td><td>评论删除、账号风险（FTC 法下另有法律风险）</td><td>Request a Review 按钮、Vine、合规 insert（可邀评，不可要求正面/不可给激励/不可分流差评去站外）</td></tr>
+    <tr><td><b>标题关键词堆砌</b></td><td>2025-01-21：同词 ≤2 次（变形词/复数也算）；2026-07-27：≤75 字符；不合规系统自动改写，品牌方 14 天审核</td><td>标题被系统重写（品牌方有 14 天窗口，未备案卖家没有）</td><td>一词一位：标题放核心品类+一个差异点，其余进 Item Highlights/五点/ST</td></tr>
+    <tr><td><b>ST 超限 / 滥用</b><span class="small">（=后台词海）</span></td><td>&lt;250 字节（全部 generic keyword 字段合计，5 字段不是 5 份额度）；超限<b>整条拒收</b>；与标题/品牌重复的词浪费字节</td><td>整条后端词失效 = 一次编辑损失全部覆盖</td><td>ST 填标题没有的意图短语/同义词/拼法变体；小写、空格分隔、无标点</td></tr>
+    <tr><td><b>后端词触发合规审查</b></td><td>Search Engine Land（2025-07，跨品牌审查近 3,000 个高危词）：后端词同样被合规扫描——儿童品类词/农药类词（anti-microbial 等）可触发 CPSC/EPA 文件要求，删词有时不够</td><td>listing 抑制、文件要求、严重至停用</td><td>后端词只写产品真实覆盖的场景；敏感词（儿童/杀菌/医疗）无文件不上</td></tr>
+    <tr><td><b>Q&amp;A 答案营销化</b></td><td>Seller Answer Guidelines：禁营销/促销/模板复读/无关链接；每次回答都会被审</td><td>答案删除；反复违规 → 停止接收问题</td><td>答案 = 直接事实 + 背景依据（8.3 步骤 3）</td></tr>
+    <tr><td><b>不可验证声明</b></td><td>类目风格指南 + 高危词体系（5.20 CSC 的声明梯度是正例，Fygrip "30% thicker" 是反例）</td><td>抑制/文件要求（临床声明需研究支撑）</td><td>写满"可验证上限"：有证书才写认证，有数据才写百分比</td></tr>
+  </tbody>
+</table>
+<h4>灰区速判（常见动作逐一定性）</h4>
+<table>
+  <thead><tr><th>动作</th><th>定性</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>品牌注册账号回答买家问题</td><td>✅ 官方预期</td><td>自动带卖家标签；Amazon 明确"期望卖家回答"</td></tr>
+    <tr><td>鼓励真实客户问他们真正想问的</td><td>⚠️ 灰</td><td>"引导客户表达真实需求"可以；"递上你写好的问题清单让他们照着问"= 操纵，接近违规</td></tr>
+    <tr><td>让熟人账号提问/投票/评论</td><td>❌ 违规</td><td>社区准则明确覆盖"亲友/雇主/合作方"；TruCommerce 亦警告"Amazon detects and penalizes"</td></tr>
+    <tr><td>review insert 里问"你用在了什么场景？"</td><td>✅ 合规（措辞中性时）</td><td>引导场景描述 = 收集反馈；要求正面/给激励 = 违规。线在措辞</td></tr>
+    <tr><td>PPC 投场景长尾词（意图出价）</td><td>✅ 正常广告</td><td>买的是广告位+顺便积累真实 search-buy 对；机制上干净</td></tr>
+    <tr><td>"Manufacturer answered" 批量播种 Q&amp;A</td><td>⚠️ 灰偏险</td><td>CSB 视其为品牌注册回答的标准做法；TruCommerce 警告"如果 Amazon 标记 manufacturer-seeded Q&amp;A，这条路失败"。<b>保守执行：只答存量真实问题，不主动制造新问题</b></td></tr>
+    <tr><td>在 A+/描述里自写 Q&amp;A 文本</td><td>✅ 合规</td><td>本质是文案；5.14 Feel Cosy 实证该位置正常展示</td></tr>
+  </tbody>
+</table>
+
+<h3>8.6 30 天执行日历（与第七部分学习路线配套）</h3>
+<p class="small">前提纪律（来自 7.3 生效时间线）：COSMO/AfS 层改动 7~14 天才反映，转化影响 14~30 天才可测——<b>一次改完一层，改完两周不动</b>，否则归因全毁。</p>
+<table>
+  <thead><tr><th>周</th><th>动作</th><th>产出物</th><th>对应打法</th></tr></thead>
+  <tbody>
+    <tr><td><b>W1（D1~7）基线与问题面板</b></td><td>① 用第四部分 15 维词库 + 客服工单挖 30~50 个口语化问题（冻结面板 v1）；② 跑基线监控（新账号、手机+桌面、固定时段，记录 top-3 与产品卡）；③ 审计自己 + 3 竞品 Q&amp;A（/ask/questions/ASIN/）；④ 属性完整度快照（对照 5.19 Ditoi 模板逐字段）</td><td>冻结问题面板 v1、基线记录表、Q&amp;A 审计表、属性缺口清单</td><td>#5、#4、#2</td></tr>
+    <tr><td><b>W2（D8~14）文本层 P0（一次改完）</b></td><td>① 五点句化重写（一问一点，5 个问题对 5 条）；② Item Highlights 差异化证据；③ ST 换意图短语（249 字节内，不重复标题）；④ 属性全多值补填。<b>改完即冻结，两周不动</b></td><td>重写后的 listing 草稿（改动清单留档，供 W4 归因）</td><td>#1、#2、#3</td></tr>
+    <tr><td><b>W3（D15~21）证据 + 行为层</b></td><td>① Q&amp;A 补答 8~12 条（只答真实问题，8.3 SOP）；② 评论语言工程：Vine 报名/合规 insert 上线；③ 捆绑矩阵（虚拟捆绑 + 文案点名搭配品）；④ 广告意图组开跑（自然语言长尾，溢价 10~20%）；⑤ 检查价格历史曲线，清尖刺</td><td>Q&amp;A 答案集、Vine/insert 素材、捆绑变体、意图广告组</td><td>#4、#6、#7、#8、#9</td></tr>
+    <tr><td><b>W4（D22~30）首测与修正</b></td><td>① 复跑冻结面板（与基线同条件）；② 对比：top-3 出现率、产品卡份额、特定需求类问题表现（参考 Lmo7 的 +20~28pt 区间做预期）；③ 归因：只归因 W2 文本层（W3 行为层 D22 后未满 7 天，<b>本轮不算它的账</b>）；④ 定下一周期假设（一次只改一个变量）</td><td>首测报告 + 下周期假设</td><td>#5 + 全链路</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>预期管理</b>：30 天能验证的是"文本层改动是否提高了被引用率"（W2→W4，正好跨过 7~14 天图谱延迟）；行为层（场景词投放、捆绑、评论）的图谱效应要 60~90 天才看得清——那对应 7.1 路线里"持续"阶段的每 2 周复跑。<b>不要把 30 天当终点，把它当测量系统的上线日。</b></div>
+</section>
+
+<footer>
+  Amazon COSMO + Alexa for Shopping 卖家学习手册 · 生成于 2026-11-30 · 2026-12-01 二次更新（ASIN-3/4/5 体检、五 ASIN 总对照 5.21、证据库 E2）· <b>2026-12-02 三次更新</b>（新增第八部分：卖家 AfS 进攻打法——攻击点/词海三代、十大打法矩阵、Q&amp;A 阵地 SOP 与 2026 结构性变化、9 组真实案例、合规红线与灰区、30 天执行日历）<br>
+  资料来源：SIGMOD 2024 论文 · Amazon Science / AWS 官方博客 · About Amazon 官方页与高管访谈 · eStore Brands 等第三方实测 · 5 个真实 ASIN 的 PDP 实时抓取（2026-11-30 / 12-01）· 20+ 篇卖家教程（见第六部分链接）· 第八部分新增：Lmo7 / TruCommerce / Helium 10 / 雨果网 / FlyFus / Amazon 官方政策页（2026-12-02 检索）<br>
+  本文档为学习整理用途，第三方观点与政策细节请以 Amazon 官方最新发布为准
+</footer>
+
+</div><!-- /content -->
+</div><!-- /layout -->
+</main>
+<button id="toTop" title="返回顶部">↑</button>
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var tocBox = document.getElementById('toc-list');
+  if(!tocBox || !sections.length) return;
+
+  function shortLabel(t){
+    t = t.replace(/\s+/g,' ').trim();
+    var i = t.indexOf('（');
+    if(i > 6) t = t.slice(0, i);
+    if(t.length > 18){
+      i = t.indexOf('：');
+      if(i > 3 && i < 30) t = t.slice(0, i);
+      else t = t.slice(0, 18) + '…';
+    }
+    return t;
+  }
+
+  /* 生成两级目录（顶级 + 小节），替换静态目录 */
+  var html = '<ol>';
+  sections.forEach(function(sec){
+    var h2 = sec.querySelector('h2');
+    html += '<li data-sec="' + sec.id + '"><a class="l1" href="#' + sec.id + '">' + shortLabel(h2 ? h2.textContent : sec.id) + '</a>';
+    var h3s = sec.querySelectorAll(':scope > h3');
+    if(h3s.length){
+      html += '<ol class="toc-sub">';
+      Array.prototype.forEach.call(h3s, function(h, i){
+        h.id = sec.id + '-s' + (i + 1);
+        html += '<li><a class="sub" href="#' + h.id + '">' + shortLabel(h.textContent) + '</a></li>';
+      });
+      html += '</ol></li>';
+    } else {
+      html += '</li>';
+    }
+  });
+  html += '</ol><div class="toc-tip">目录随阅读进度自动高亮，点击可跳转</div>';
+  tocBox.innerHTML = html;
+
+  var l1links = tocBox.querySelectorAll('a.l1');
+  var subLinks = tocBox.querySelectorAll('a.sub');
+  var secLis = tocBox.querySelectorAll('li[data-sec]');
+  var h3BySec = {};
+  sections.forEach(function(sec){
+    h3BySec[sec.id] = Array.prototype.slice.call(sec.querySelectorAll(':scope > h3[id]'));
+  });
+
+  function setActive(secId, h3Id){
+    secLis.forEach(function(li){ li.classList.toggle('current', li.getAttribute('data-sec') === secId); });
+    l1links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + secId); });
+    subLinks.forEach(function(a){ a.classList.toggle('active', h3Id !== null && a.getAttribute('href') === '#' + h3Id); });
+    var a = h3Id ? tocBox.querySelector('a.sub.active') : null;
+    if(a){
+      var toc = document.getElementById('toc');
+      var r = a.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      if(r.top < tr.top + 50 || r.bottom > tr.bottom - 50){
+        toc.scrollTop += (r.top - tr.top) - toc.clientHeight / 2;
+      }
+    }
+  }
+
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var y = window.scrollY + 150;
+      var cur = sections[0];
+      sections.forEach(function(s){ if(s.offsetTop <= y) cur = s; });
+      if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) cur = sections[sections.length - 1];
+      var h3Id = null;
+      var list = h3BySec[cur.id] || [];
+      for(var i = 0; i < list.length; i++){ if(list[i].offsetTop <= y) h3Id = list[i].id; }
+      setActive(cur.id, h3Id);
+      if(progress){
+        var h = document.body.offsetHeight - window.innerHeight;
+        progress.style.width = (h > 0 ? window.scrollY / h * 100 : 0) + '%';
+      }
+      if(toTop) toTop.classList.toggle('show', window.scrollY > 600);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  if(toTop) toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  onScroll();
+})();
+</script>
+</body>
+</html>

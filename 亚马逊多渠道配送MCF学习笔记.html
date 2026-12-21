@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊 MCF 学习笔记</title>
+<style>
+  body{font-family:"Microsoft YaHei",sans-serif;max-width:900px;margin:0 auto;padding:20px;line-height:1.7;color:#2c3e50;background:#f7f9fb}
+  h1{color:#232f3e;border-bottom:3px solid #ff9900;padding-bottom:8px}
+  h2{color:#232f3e;border-left:5px solid #ff9900;padding-left:10px;margin-top:36px}
+  h3{color:#c45500;margin-top:24px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+  th,td{border:1px solid #d5dbdb;padding:8px 10px;text-align:center;font-size:14px}
+  th{background:#232f3e;color:#fff;font-weight:600}
+  tr:nth-child(even){background:#f2f6f8}
+  .tip{background:#fff8e6;border-left:4px solid #ff9900;padding:10px 14px;margin:14px 0;border-radius:4px}
+  .warn{background:#fdeeee;border-left:4px solid #d13212;padding:10px 14px;margin:14px 0;border-radius:4px}
+  .ok{background:#e9f7ef;border-left:4px solid #1e8e3e;padding:10px 14px;margin:14px 0;border-radius:4px}
+  code{background:#eef1f4;padding:2px 6px;border-radius:3px;font-size:13px}
+  ul{padding-left:22px}
+  .small{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+
+<h1>📦 亚马逊 MCF（多渠道配送）学习笔记</h1>
+<p class="small">整理日期：2026-11-30 ｜ 适用站点：美国站 ｜ 数据来源：Amazon Supply Chain 官方费率卡（2026-10-15 ~ 2027-01-14 旺季）</p>
+
+<h2>一、MCF 是什么</h2>
+<p>MCF（Multi-Channel Fulfillment，多渠道配送）是 FBA 的增值服务：货物放在亚马逊运营中心，除了履约亚马逊站内订单（FBA），还能发<strong>亚马逊以外的订单</strong>——Shopify 独立站、eBay、TikTok Shop、Walmart、线下批发等。</p>
+<div class="tip">💰 MCF 订单不收亚马逊佣金（15% Referral），佣金由订单来源平台收取。MCF 只收配送费 + 可选服务费。</div>
+
+<h2>二、配送费计算逻辑</h2>
+<p><code>单件配送费 = f（尺寸级别 × 计费重量 × 配送速度 × 每单件数 UPO）</code></p>
+<h3>1. 尺寸级别（2026 版）</h3>
+<table>
+<tr><th>级别</th><th>最长边</th><th>中边</th><th>最短边</th><th>长+围度</th><th>最大重量</th></tr>
+<tr><td>小标准 Small Standard</td><td>≤15 in</td><td>≤12 in</td><td>≤0.75 in</td><td>—</td><td>16 oz</td></tr>
+<tr><td>大标准 Large Standard</td><td>≤18 in</td><td>≤14 in</td><td>≤8 in</td><td>—</td><td>20 lb</td></tr>
+<tr><td>小超规 Small Bulky</td><td>≤37 in</td><td>≤28 in</td><td>≤20 in</td><td>≤130 in</td><td>50 lb</td></tr>
+<tr><td>大超规 Large Bulky</td><td>≤59 in</td><td>≤33 in</td><td>≤33 in</td><td>≤130 in</td><td>50 lb</td></tr>
+<tr><td>超大 Extra-Large</td><td colspan="5">超过以上任一限制，按重量分四档计费</td></tr>
+</table>
+
+<h3>2. 计费重量（关键！）</h3>
+<div class="warn">计费重量 = max（实重，体积重量）。体积重 = 长×宽×高（英寸）÷ <strong>139</strong>。小标准件只按实重。<br>→ 箱子里的"空气"是要付钱的，压缩包装是最大的省钱杠杆。</div>
+
+<h3>3. UPO（Units Per Order，每单件数）</h3>
+<p>一个订单含多件商品并装进同一个包裹发货时，单件费率下降，最多便宜约 50%。一个订单里不同商品<strong>各按自己的尺寸级别 + 该订单的 UPO 档位</strong>计费。</p>
+
+<h3>4. 旺季费率表（2026-10-15 ~ 2027-01-14，标准 3 日达，$/件）</h3>
+<table>
+<tr><th>尺寸/重量</th><th>1 件单</th><th>2 件单</th><th>3 件单</th><th>4+ 件单</th></tr>
+<tr><td>小标准 ≤4 oz</td><td>7.53</td><td>5.17</td><td>4.29</td><td>3.83</td></tr>
+<tr><td>小标准 4–8 oz</td><td>7.71</td><td>5.29</td><td>4.39</td><td>3.92</td></tr>
+<tr><td>小标准 8–12 oz</td><td>8.38</td><td>5.89</td><td>4.93</td><td>4.44</td></tr>
+<tr><td>小标准 12–16 oz</td><td>8.88</td><td>6.12</td><td>5.10</td><td>4.60</td></tr>
+<tr><td>大标准 ≤4 oz</td><td>7.80</td><td>5.36</td><td>4.64</td><td>4.24</td></tr>
+<tr><td>大标准 4–8 oz</td><td>7.98</td><td>5.49</td><td>4.75</td><td>4.34</td></tr>
+<tr><td>大标准 8–12 oz</td><td>8.89</td><td>6.28</td><td>5.18</td><td>4.78</td></tr>
+<tr><td>大标准 12–16 oz</td><td>9.22</td><td>6.55</td><td>5.44</td><td>4.99</td></tr>
+<tr><td>大标准 1–2 lbs</td><td>10.97</td><td>7.52</td><td>6.23</td><td>5.58</td></tr>
+<tr><td>大标准 2–3 lbs</td><td>12.16</td><td>8.54</td><td>7.20</td><td>6.36</td></tr>
+<tr><td>大标准 3–20 lbs</td><td>12.29+0.70/lb</td><td>8.67+0.65/lb</td><td>7.33+0.63/lb</td><td>6.49+0.63/lb</td></tr>
+</table>
+<p class="small">加急 2 日达约贵 30–45%（如小标准 ≤4oz 单件 $10.89）。非旺季（1/15–10/14）费率略低（约 −7~8%）。</p>
+
+<h2>三、附加费与退货费</h2>
+<table>
+<tr><th>项目</th><th>金额</th></tr>
+<tr><td>燃油物流附加费（美国站）</td><td>配送费基础上 <strong>+3.5%</strong>（2026-05-02 起）</td></tr>
+<tr><td>锂电池商品</td><td>+$0.11/件</td></tr>
+<tr><td>偏远地区（AK/HI/GU/PR/VI）</td><td>标准尺寸 <strong>+100%</strong>，超规/超大 <strong>+200%</strong></td></tr>
+<tr><td>屏蔽 Amazon Logistics</td><td>原 5%，免除至 2027-01-14</td></tr>
+<tr><td>原厂包装发货（SIPP）</td><td>折扣：小标准 −$0.04~0.07；大标准 −$0.04~0.23；超规 −$1.32</td></tr>
+<tr><td>退货处理费（大标准 3+ lb）</td><td>$5.60 + $0.40/lb（超 3 lb 部分）</td></tr>
+</table>
+<p class="small">仓储费与 FBA 完全相同：标准尺寸 1–9 月 $0.78/立方英尺，10–12 月旺季 $2.40。入库、移除、贴标费同 FBA。</p>
+
+<h2>四、FBA 与 MCF 实例对照（一次性洗脸巾 4 Pack）</h2>
+<p class="small">尺寸 11.69×10.63×6.73 in，实重 3.53 lb → 体积重 6.02 lb → 计费 6.02 lb，大标准件 3+ lb 段，售价 $27.17（$10–50 价格带）</p>
+<table>
+<tr><th></th><th>FBA（旺季）</th><th>MCF（旺季，1件单）</th></tr>
+<tr><td>卡面费</td><td>7.51 + 13×0.08 = $8.55</td><td>12.29 + 3.02×0.70 ≈ $14.40</td></tr>
+<tr><td>+3.5% 燃油费后</td><td><strong>≈ $8.85</strong></td><td><strong>≈ $14.91</strong></td></tr>
+</table>
+<div class="ok">2 Pack（11.85×6.65×5.39 in，1.98 lb，计费 3.05 lb）：FBA ≈ $7.86 / MCF ≈ $12.76（1件单）。4 Pack 摊到每片商品的履约成本只有 2 Pack 的约 56–58%。</div>
+
+<h2>五、Shopify 对接与应用案例</h2>
+<h3>接入方式</h3>
+<ul>
+<li><strong>官方免费应用</strong> "Amazon Multichannel Fulfillment"：连接 Seller Central → SKU 自动映射 → 设置配送速度，订单自动流转。支持美/英/德/法/意/西/日/加/印，无需在亚马逊卖货也能用。</li>
+<li>第三方编排器：ByteStand、WebBee、M2E、Pipe17（多店铺、多平台、虚拟捆绑等高级功能）。</li>
+</ul>
+<h3>代表案例</h3>
+<table>
+<tr><th>品牌</th><th>做法</th><th>成果</th></tr>
+<tr><td>Fishers Finery（服装）</td><td>2014 年起 Shopify 订单全走 MCF，配 WebBee + AWD</td><td>站外收入占比 2%→26%，CAGR +988%，准时率 98%，履约省 40%</td></tr>
+<tr><td>Very Special Games（桌游）</td><td>ByteStand 对接 + 虚拟捆绑</td><td>月发 7K 件，履约省 40%（约 $1M/年），营收 $10M</td></tr>
+<tr><td>FluffCo（家居）</td><td>Pipe17 串起 TikTok Shop + Shopify + MCF</td><td>DTC 增长 10 倍，每周省 10–20 小时人工</td></tr>
+<tr><td>Vitamin Bounty / BellaVita（保健/美妆）</td><td>WebBee 应用自动路由订单</td><td>订单处理时间 −25%；跨境履约自动化</td></tr>
+</table>
+
+<h2>六、独立站订单成本模型（核心结论）</h2>
+<p>以洗脸巾为例（含 MCF 配送、收款 2.9%+$0.30、6% 退货拨备、仓储与入库摊销，未含商品成本与广告）：</p>
+<table>
+<tr><th></th><th>2 Pack（$15.99）</th><th>4 Pack（$27.17）</th></tr>
+<tr><td>毛贡献</td><td>≈ $1.01（6.3%）</td><td>≈ $9.00（33.1%）</td></tr>
+</table>
+<ul>
+<li><strong>低客单价 + 单件订单养不起 MCF</strong>，4 Pack 是利润主体。</li>
+<li><strong>多件合单很值钱</strong>：2×2 Pack 合一单贡献 $7.75，拆两单只有 $2.02（差 $5.7）。用满减/运费规则引导合单。</li>
+<li><strong>压缩体积重</strong>是最大杠杆：4 Pack 包装压到体积重 ≤3.5 lb，每件省 $1.5+。</li>
+</ul>
+
+<h2>七、可薅的折扣</h2>
+<ul>
+<li>MCF 新卖家激励：前 100 件 75 折</li>
+<li>TikTok Shop 订单（美国站）：标准/加急 65 折，12 个月，自动生效</li>
+<li>Preferred Pricing：配送费最高省 15%（2027 年起可到 25%）+ 每件返最多 $1 FBA 抵扣</li>
+<li>多件订单天然折扣（最高约 50%）+ SIPP 原厂包装折扣</li>
+</ul>
+
+<div class="warn">⏰ 2027-01-15 起：MCF 标准时效费用平均再涨 3.5%，尺寸分级与 FBA 对齐，盒装退货加收附加费。做长期成本核算时注意。</div>
+
+<p class="small">📌 配套工具：<a href="FBA费用计算器.html">FBA/MCF 配送费计算器.html</a>（同目录，输入尺寸重量即自动计算）</p>
+
+</body>
+</html>

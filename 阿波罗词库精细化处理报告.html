@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿波罗词库的精细化处理 · 学习报告</title>
+<style>
+  :root{--ink:#1f2933;--muted:#6b7688;--line:#e4e8ef;--bg:#f5f7fa;--card:#fff;
+    --accent:#0f766e;--accent-soft:#ecfdf5;--warn-bg:#fff7ed;--warn:#ea580c;--case-bg:#f0fdf4;--green:#067a55;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px;}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 24px 80px;}
+  header.hero{background:linear-gradient(135deg,#134e4a,#0f766e 60%,#0d9488);
+    color:#fff;border-radius:16px;padding:36px 40px;margin-bottom:26px;}
+  header.hero h1{margin:0 0 10px;font-size:28px;}
+  header.hero p{margin:4px 0;opacity:.92;font-size:14.5px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:28px 32px;margin-bottom:24px;}
+  h2{font-size:21px;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);color:#115e59;}
+  h3{font-size:16.5px;margin:22px 0 10px;color:#0f766e;
+    padding:7px 14px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+  th{background:#f0fdfa;color:#115e59;text-align:left;}
+  th,td{border:1px solid var(--line);padding:8px 12px;vertical-align:top;}
+  tr:nth-child(even) td{background:#fbfdfc;}
+  .note{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:12px 16px;margin:10px 0;}
+  .warn{background:var(--warn-bg);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;
+    padding:10px 16px;margin:10px 0;font-size:14.5px;}
+  .warn::before{content:"要点";display:inline-block;font-size:12px;color:#fff;background:var(--warn);
+    border-radius:4px;padding:1px 8px;margin-right:8px;vertical-align:middle;}
+  .kv{display:inline-block;background:#eef2f7;color:#475569;border-radius:4px;padding:0 8px;font-size:13px;}
+  code{background:#eef2f7;border-radius:4px;padding:1px 6px;font-size:13.5px;}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>🗂️ 阿波罗词库的精细化处理 · 学习报告</h1>
+  <p>来源：《阿波罗词库的精细化处理.pdf》（XMind 思维导图，单页）· 整理日期 2026-12-01</p>
+  <p>主题：按「新品/老品 × 标品/非标品 × 预算 &lt;$50 / &gt;$50」六种场景，给出词库储备量、否词量、关键词/ASIN/自动的预算配比与活动搭建结构</p>
+</header>
+
+<section id="s1">
+  <h2>一、关键词与 ASIN 的分类体系</h2>
+  <h3>1. 关键词分类</h3>
+  <table>
+    <tr><th>类别</th><th>定义</th><th>备注</th></tr>
+    <tr><td>核心词（种子词）</td><td>产品的核心大词，一般作为种子词使用</td><td>词库扩展的起点</td></tr>
+    <tr><td>高流量词 High Traffic</td><td>代表高流量的关键词</td><td>竞争激烈</td></tr>
+    <tr><td>低流量词 Low Traffic</td><td>代表低流量的关键词</td><td>捡漏/低价为主的流量</td></tr>
+    <tr><td>流量词 vs 转化词</td><td>按带来曝光还是带来订单划分</td><td>两类要分开管理</td></tr>
+    <tr><td>品牌词 / 自有品牌词</td><td>品牌名相关搜索词</td><td>用于品牌防御</td></tr>
+    <tr><td>长尾词</td><td>长尾词组或短语，流量小但相关性极强</td><td>来源：第三方软件收集、广告出单词</td></tr>
+  </table>
+  <h3>2. ASIN 分类（商品定向用）</h3>
+  <table>
+    <tr><th>类别</th><th>定义</th></tr>
+    <tr><td><strong>TP</strong>（Top Performance ASIN）</td><td>小类排名<strong>高于</strong>自己产品的 ASIN（强势竞品）</td></tr>
+    <tr><td><strong>LR</strong>（Low Rating ASIN）</td><td>小类排名<strong>低于</strong>自己产品的 ASIN（弱势竞品，可捡漏）</td></tr>
+  </table>
+  <div class="warn">TP 和 LR 是阿波罗体系的 ASIN 分层核心：TP 用于对标强竞品卡位，LR 是低价捡漏的优先对象——与前面捡漏笔记中"弱竞品优先"逻辑一致。</div>
+</section>
+
+<section id="s2">
+  <h2>二、六种场景的关键词框架（核心）</h2>
+  <p>阿波罗把广告框架按 <span class="kv">新品/老品</span> × <span class="kv">标品/非标品</span> × <span class="kv">预算 &lt;$50 / &gt;$50</span> 划分为六种场景，每种场景给出三组数字：<strong>词研准备量</strong>（储备关键词、TP/LR 参考 ASIN 数、否词量）和 <strong>第一波投放结构</strong>（关键词/ASIN/自动的预算配比、活动数量）。</p>
+
+  <h3>场景 1：新品 · 标品 · 预算 &lt;$50（适合中低客单价产品）</h3>
+  <div class="note">📝 词研准备：10–30 个储备关键词（精准大词）；TP – 10 个、LR – 10 个参考（New Release 榜单）；否词（词组否定）– 30 个</div>
+  <table>
+    <tr><th>预算规划</th><th>投放内容</th><th>活动结构</th></tr>
+    <tr><td>关键词 vs ASIN = <strong>7:3</strong></td><td>关键词投放数量：3–5 个<br>ASIN 需要的数量：5–10 个</td><td>Exact – 1 个活动<br>SP-ASIN – 1 个活动</td></tr>
+  </table>
+  <p>📡 目标：调研大词的平均转化率（新品期以测词为主）</p>
+
+  <h3>场景 2：新品 · 标品 · 预算 &gt;$50（适合各种产品）</h3>
+  <div class="note">📝 词研准备：30–50 个储备关键词（精准大词）；TP – 15 个、LR – 15 个参考（New Release）；否词（词组否定）– 30 个</div>
+  <table>
+    <tr><th>预算规划</th><th>投放内容</th><th>活动结构</th></tr>
+    <tr><td>关键词 vs ASIN = <strong>7:3</strong></td><td>关键词投放数量：5–10 个<br>ASIN 需要的数量：10–15 个</td><td>Exact – 1 个活动 + 1–2 个大词 SKAG<br>SP-ASIN – 1 个活动</td></tr>
+  </table>
+
+  <h3>场景 3：新品 · 非标品 · 预算 &lt;$50（适合中低客单价产品）</h3>
+  <div class="warn">非标品产品定位不准确、转化率不高，不应该固守关键词，前期需要注重<strong>关联流量</strong>（所以自动广告占比提到 3 成）。</div>
+  <div class="note">📝 词研准备：5–10 个储备关键词（精准大词）；TP – 10 个、LR – 10 个参考（New Release）；否词（词组否定）– 50 个</div>
+  <table>
+    <tr><th>预算规划</th><th>投放内容</th><th>活动结构</th></tr>
+    <tr><td>关键词 vs ASIN vs 自动 = <strong>4:3:3</strong></td><td>关键词投放数量：3–5 个<br>ASIN 需要的数量：10–15 个</td><td>Exact – 1 个活动 + Phrase + 1 个活动<br>SP-ASIN – 1 个活动</td></tr>
+  </table>
+
+  <h3>场景 4：新品 · 非标品 · 预算 &gt;$50（适合各种产品）</h3>
+  <div class="note">📝 词研准备：10–15 个储备关键词（精准大词）；TP – 20 个、LR – 20 个参考（New Release）；否词（词组否定）– 50 个</div>
+  <table>
+    <tr><th>预算规划</th><th>投放内容</th><th>活动结构</th></tr>
+    <tr><td>关键词 vs ASIN vs 自动 = <strong>3:3:4</strong></td><td>关键词投放数量：5–10 个<br>ASIN 需要的数量：15–20 个</td><td>Exact – 1 个活动 + Phrase + 1 个活动<br>SP-ASIN – 1 个活动</td></tr>
+  </table>
+
+  <h3>场景 5：老品 · 标品 · 预算 &lt;$50</h3>
+  <div class="note">📝 词研准备：5–10 个储备关键词（精准大词）；TP – 10 个、LR – 20–30 个参考（New Release）；否词（词组否定）– 30 个；<strong>40–60 个长尾词</strong>（老品开始铺长尾）</div>
+  <table>
+    <tr><th>预算规划</th><th>投放内容</th><th>活动结构</th></tr>
+    <tr><td>关键词(大词) vs 长尾词 vs ASIN = <strong>2:4:4</strong></td><td>关键词投放（大词）：3–5 个<br>关键词投放（长尾词）：20–30 个<br>ASIN 需要的数量：5–10 个</td><td>Broad – 1 个活动（大词）<br>Broad – 1 个活动（长尾词）<br>SP-ASIN – 1 个活动</td></tr>
+  </table>
+
+  <h3>场景 6：老品 · 标品 · 预算 &gt;$50（适合各种产品）</h3>
+  <div class="note">📝 词研准备：30–50 个储备关键词（精准大词）；TP – 15 个、LR – 15 个参考（New Release）；否词（词组否定）– 30 个；<strong>40–60 个长尾词</strong></div>
+  <table>
+    <tr><th>预算规划</th><th>投放内容</th><th>活动结构</th></tr>
+    <tr><td>关键词(大词) vs 长尾词 vs ASIN = <strong>3:5:2</strong></td><td>关键词投放（大词）：5–10 个<br>关键词投放（长尾词）：30–50 个<br>ASIN 需要的数量：5–10 个</td><td>Broad – 1 个活动（大词）<br>Broad – 1 个活动（长尾词）<br>SP-ASIN – 1 个活动</td></tr>
+  </table>
+
+  <h3>场景 7：老品 · 非标品 · 预算 &lt;$50</h3>
+  <div class="note">📝 词研准备：10–30 个储备关键词（精准大词）；TP – 10 个、LR – 30–50 个参考（New Release）；否词（词组否定）– 50 个；<strong>80–100 个长尾词</strong></div>
+  <table>
+    <tr><th>预算规划</th><th>投放内容</th><th>活动结构</th></tr>
+    <tr><td>关键词(大词) vs 长尾词 vs ASIN = <strong>2:3:5</strong></td><td>关键词投放（大词）：3–5 个（带高转化限制的大词）<br>关键词投放（长尾词）：30–50 个<br>ASIN 需要的数量：5–10 个</td><td>Broad/Phrase*（相对安全）– 1 个活动（大词）<br>Broad/Phrase*（相对安全）– 1 个活动（长尾词）<br>SP-ASIN – 1 个活动</td></tr>
+  </table>
+
+  <h3>场景 8：老品 · 非标品 · 预算 &gt;$50（适合各种产品）</h3>
+  <div class="note">📝 词研准备：10–30 个储备关键词（精准大词）；TP – 30 个、LR – 200 个参考（New Release）；否词（词组否定）– 30 个；<strong>150–200 个长尾词</strong>（六场景中长尾储备最多）</div>
+  <table>
+    <tr><th>预算规划</th><th>投放内容</th><th>活动结构</th></tr>
+    <tr><td>关键词(大词) vs 长尾词 vs ASIN = <strong>2:3:5</strong></td><td>关键词投放（大词）：5–10 个<br>关键词投放（长尾词）：30–50 个<br>ASIN 需要的数量：5–10 个</td><td>Broad/Phrase*（相对安全）– 1 个活动（大词）<br>Broad/Phrase*（相对安全）– 1 个活动（长尾词）<br>SP-ASIN – 1 个活动</td></tr>
+  </table>
+  <p><span class="kv">注</span> 原图用词为 "Board"，按上下文应为 Broad（广泛匹配）；"*" 为原图标注，指非标品用 Broad/Phrase 相对安全的组合方式。</p>
+</section>
+
+<section id="s3">
+  <h2>三、规律总结（阿波罗框架的底层逻辑）</h2>
+  <p style="margin:-8px 0 14px;"><a href="#s4" style="color:#0f766e;font-size:14px;">↓ 跳转到：四、补充收集（SKAG · 词库维护 · 否定词库 · 竞品库）</a></p>
+  <table>
+    <tr><th>维度</th><th>规律</th></tr>
+    <tr><td>预算规划占比</td><td>新品以「关键词 : ASIN = 7:3」起步（大词测转化）；非标品加入自动广告（4:3:3 / 3:3:4），越缺定位越靠自动；老品长尾词占比大幅上升（2:4:4 / 3:5:2 / 2:3:5），ASIN 定向在老品非标品中最高（占 5 成）</td></tr>
+    <tr><td>标品 vs 非标品</td><td>标品靠精准大词（Exact/SKAG），非标品靠关联流量（Phrase + 自动 + 更多 ASIN 定向 + 更多否词）</td></tr>
+    <tr><td>预算加大的变化</td><td>预算从 &lt;$50 到 &gt;$50：储备词量翻倍以上、TP/LR 参考量加大、大词开启 SKAG 单独控价、活动粒度变细</td></tr>
+    <tr><td>新品 vs 老品</td><td>新品重在调研（测大词平均转化率）；老品重在收割（长尾词规模化铺 Broad/Phrase，配比向长尾和 ASIN 倾斜）</td></tr>
+    <tr><td>否词纪律</td><td>每个场景都预设 30–50 个词组否定——词库精细化的一半工作量在"关"不在"开"</td></tr>
+    <tr><td>LR 的作用</td><td>LR（排名低于自己的 ASIN）参考量在老品非标品场景中高达 30–200 个——这正是低价捡漏 ASIN 池的来源，与捡漏广告笔记的"弱竞品 ASIN 捡漏"完全打通</td></tr>
+  </table>
+  <div class="warn">与捡漏广告体系的关系：阿波罗框架里的 LR ASIN 池（Low Rating）+ 长尾词 Broad 低价投放，正是捡漏打法的正式化落地。两份文档可以配套使用——阿波罗负责"结构和配比"，捡漏笔记负责"出价数字和控损节奏"。</div>
+</section>
+
+<section id="s4">
+  <h2>四、补充收集（Web Search 延伸学习）</h2>
+
+  <h3>补充 1：SKAG 的价值、边界与预算测算</h3>
+  <p><strong>SKAG</strong>（Single Keyword Ad Group，单词单组单活动）是阿波罗体系的核心组件——报告中预算 &gt;$50 的大词场景会配 1–2 个 SKAG。网上补充了它的完整用法：</p>
+  <ul>
+    <li><strong>目的</strong>：①快速测词；②快速累积流量爆发；③单组单预算精细调控竞价和广告位</li>
+    <li><strong>预算测算公式</strong>（阿波罗逻辑）：客单价 $30、转化率按 5% 估算 → 20 个点击出一单；大词竞价 $0.75 → 单 campaign 至少 $15，新品测试期给 $30/天；第一天可开 3 个 $30 的 campaign，按 Day 维度推进</li>
+    <li><strong>调整节奏</strong>：跑 3 天数据后，把高 ACOS 的 campaign 预算挪给低 ACOS 的，再补 1–2 个新 SKAG 迭代</li>
+    <li><strong>边界</strong>：SKAG 适合大词快速积累流量，<strong>长尾词不适用</strong>；词一多活动就多，预算难分配、测试成本高——所以报告里只有预算 &gt;$50 场景才配 SKAG</li>
+    <li><strong>竞价策略搭配</strong>：新品期用固定竞价或"仅降低"；能稳定日出 5 单以上的成熟活动才可尝试 Up&amp;Down 放大</li>
+  </ul>
+
+  <h3>补充 2：词库的持续维护节奏（报告缺失的一环）</h3>
+  <p>阿波罗报告只给了"建库时的静态数字"，网上的词库 SOP 补上了<strong>动态维护</strong>：</p>
+  <table>
+    <tr><th>周期</th><th>动作</th></tr>
+    <tr><td>每周</td><td>下载搜索词报告，跑出单的 search term 回灌词库（新词新增、旧词更新"最近验证"日期）；高曝光零转化的词记入否定候选</td></tr>
+    <tr><td>每 2 周–1 月</td><td>反查竞品 ASIN 抓新趋势词；刷新关键词流量数据与流量层级（节日词搜索量会起飞，层级不刷新打法就脱节）</td></tr>
+    <tr><td>每季度</td><td>检测 Listing 页面元素（主图/标题/A+）；竞品库每月审视更新——移除衰退的、加入新兴的</td></tr>
+  </table>
+  <div class="warn">词库管理原则：<strong>只增不删，用状态标记</strong>——竞品品牌词标"竞品品牌"留作截流组，明显不相关的词标"待定"留着做否定词库；全部变更记入变更记录表（相当于词库的 Git log）。</div>
+
+  <h3>补充 3：四大词库分级（与阿波罗词数互相印证）</h3>
+  <table>
+    <tr><th>词库层级</th><th>数量</th><th>用途</th></tr>
+    <tr><td>P0 核心流量词</td><td>10–25 个</td><td>Listing 标题前置；手动精准重点投放；长期监控自然排名</td></tr>
+    <tr><td>P1 精准长尾词</td><td>50–120 个</td><td>五点描述、A+、后台 Search Terms、词组匹配广告</td></tr>
+    <tr><td>P2 潜力长尾词</td><td>持续扩充</td><td>自动广告持续拓词；新品冷启动捡流量</td></tr>
+    <tr><td>否定词库</td><td>动态更新</td><td>无关品类词、配件词、高点击零转化词，定期导入广告否定列表</td></tr>
+  </table>
+  <p>对照阿波罗数字：新品标品 10–30 个储备词 ≈ P0；老品非标品 150–200 个长尾词 ≈ P1+P2 合计——量级互相印证，说明这套框架在不同流派间是通用的。</p>
+
+  <h3>补充 4：TP/LR ASIN 的采集方法（报告只给数量、没给来源）</h3>
+  <p>阿波罗报告定义了 TP/LR 并给出数量，采集方法补充如下：</p>
+  <ul>
+    <li><strong>竞品库标准（"5 个黄金标准"）</strong>：类目节点一致、外观高度相似、功能高度相似、价格 ±15% 以内、买了它就不会买你</li>
+    <li><strong>数量</strong>：20–48 个 ASIN 最理想（约等于 PC 端一页自然搜索结果；SIF 体系甚至要求最少 48 个才准）</li>
+    <li><strong>渠道</strong>：前台关键词搜索前 3 页、BSR 榜单交叉分析、<strong>New Releases 新品榜</strong>（与阿波罗报告 TP/LR 参考 New Release 一致）、关联流量（Customers also bought）、第三方工具反查</li>
+    <li><strong>LR 的选择技巧</strong>：选"踮脚够得到"的——BSR 略好于自己当前阶段的（如目标小类前 100，就选 50–200 名之间的），而不是直接对标头部大神</li>
+    <li><strong>动态维护</strong>：每月更新，移除衰退 ASIN、加入新兴 ASIN</li>
+  </ul>
+
+  <h3>补充 5：三种匹配方式的进阶理解（决定预算配比怎么用）</h3>
+  <ul>
+    <li><strong>覆盖范围排序</strong>：自动 &gt; SB广泛 &gt; SP广泛 &gt; SB词组 &gt; SP词组 &gt; SB精准 &gt; SP精准——非标品多用自动和词组（对应报告 4:3:3 配比），标品 90% 用精准</li>
+    <li><strong>同词三匹配的合法性</strong>：同一活动里同词开 Broad $0.6 + Phrase $1 + Exact $1.4 是成立的——逻辑是"越接近词本身的流量出价越高"，用流量成本分层控制，不影响核心词高价卡位</li>
+    <li><strong>广泛组精准否定的标准动作</strong>：在词的广泛组里对词本身做精准否定——让精准流量走精准组，广泛组只负责筛长尾属性词（"广泛挖词、精准卡位"的漏斗分工）</li>
+    <li><strong>SB 广泛匹配的加号技巧</strong>：SB 广泛可在词前加"+"（+toddler +toys），强制该词必须出现，弥补 SB 广泛"乱匹配"的问题</li>
+    <li><strong>卡位临界价实测法</strong>：从建议竞价 ×1.2 起手动加价（2.6→2.8→3.0），前台搜索验证位置；注意"从低往高加不展示、从高往低降能展示"的粘滞效应，找到临界价后固定竞价 + 首页溢价 20%</li>
+  </ul>
+
+  <h3>补充 6：拓词渠道清单（词库原料从哪来）</h3>
+  <table>
+    <tr><th>渠道</th><th>用途</th><th>备注</th></tr>
+    <tr><td>竞品标题高频词</td><td>找词根（BSR TOP100 标题做词频统计）</td><td>词库骨架；关键词本质是词根的组合变化</td></tr>
+    <tr><td>前台搜索下拉框</td><td>抓长尾和时效词</td><td>查漏渠道，主力交给反查和以词找词</td></tr>
+    <tr><td>第三方插件反查（卖家精灵等）</td><td>竞品流量词、ASIN 流量占比</td><td>头部卖家 + 新品榜前几名的表都下载</td></tr>
+    <tr><td>后台 ABA 品牌分析</td><td>最权威免费；查竞品 ASIN"前三名流量份额"的词</td><td>相当于把竞品流量结构整个扒下来</td></tr>
+    <tr><td>Google Keywords Planner</td><td>站外需求参照、季节性验证</td><td>只做参照系，不做主数据源</td></tr>
+  </table>
+  <div class="warn">词量目标参考：多竞品拓词原始词库 500–2000 词 → 共性筛选后核心词库 100–300 词 → 最终投放词库 50–150 词。另有标准提醒：不要跨软件聚合数值（不同工具拟合算法不同，选定一个主力数据源）。</div>
+</section>
+
+<footer>来源：《阿波罗词库的精细化处理.pdf》（阿波罗 号逗留 AMA 学习资料，XMind 思维导图）· 本报告由 AtomCode 整理 · 2026-12-01</footer>
+</div>
+</body>
+</html>

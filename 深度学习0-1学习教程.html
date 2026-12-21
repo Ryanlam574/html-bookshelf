@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深度学习 0→1 学习教程</title>
+<style>
+:root{--bg:#eef1f5;--paper:#ffffff;--ink:#2b3038;--muted:#6a7480;--acc:#1a5276;--acc2:#2e86c1;--line:#dbe3ec;
+--def:#eef5ff;--defb:#b9d5f2;--thm:#f4f0fb;--thmb:#d0c0e8;--ex:#edf9f0;--exb:#a9d8bc;--tip:#fff9e8;--tipb:#e8d394;--sum:#fdeeed;--sumb:#eec0bb;--fml:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+#layout{display:flex;align-items:flex-start}
+#toc{position:sticky;top:0;width:330px;flex:0 0 330px;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1f3a52,#18324a);color:#dbe7f3;padding:20px 16px 36px;font-size:14px;scrollbar-width:thin;scrollbar-color:#3d5a78 transparent}
+#toc .tt{color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px;letter-spacing:1px}
+#toc .ch{color:#fff;font-weight:700;margin:13px 0 3px;padding:3px 9px;background:rgba(255,255,255,.09);border-radius:6px}
+#toc a{color:#cfe2f0;text-decoration:none;display:block;padding:2.5px 10px;border-radius:5px;transition:background .15s}
+#toc a:hover{background:rgba(255,255,255,.15);color:#fff}
+#toc a.act{background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+#toc .ch{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#toc .ch:hover{background:rgba(255,255,255,.16)}
+#toc .ch a{flex:1}
+#toc .ch .cnt{flex:none;font-size:11px;font-weight:400;opacity:.55;background:rgba(255,255,255,.10);border-radius:10px;padding:0 7px;line-height:1.7}
+#toc .grp{display:none}
+#toc .grp.open{display:block;border-left:2px solid rgba(255,255,255,.14);margin-left:9px;padding-left:4px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,#2e86c1,#7d5ba6);transition:width .12s linear}
+main{flex:1;min-width:0;max-width:none;margin:18px 18px 26px;padding:38px 72px 90px;background:var(--paper);border:1px solid #c9d6e2;border-radius:16px;box-shadow:0 4px 24px rgba(31,58,82,.13)}
+.banner{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:10px}
+.banner h1{margin:0 0 8px;font-size:30px;letter-spacing:2px}
+.banner .sub{margin:0 0 14px;font-size:16px;opacity:.95}
+.banner .use{margin:0;font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px}
+h2.chapter{background:linear-gradient(135deg,#21486b,#337ab7);color:#fff;padding:14px 22px;border-radius:12px;margin:58px 0 16px;font-size:23.5px;scroll-margin-top:24px;letter-spacing:.5px}
+h2.chapter small{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px;letter-spacing:0}
+h3{color:var(--acc);border-left:5px solid var(--acc2);padding-left:12px;margin:38px 0 12px;font-size:19.5px;scroll-margin-top:24px}
+h4{color:var(--acc);margin:24px 0 8px;font-size:16.5px;font-weight:700}
+p{margin:12px 0}
+.def,.thm,.ex,.tip,.sum{border-radius:10px;padding:14px 22px;margin:20px 0}
+.def{background:var(--def);border:1px solid var(--defb)}
+.thm{background:var(--thm);border:1px solid var(--thmb)}
+.ex{background:var(--ex);border:1px solid var(--exb)}
+.tip{background:var(--tip);border:1px solid var(--tipb)}
+.sum{background:var(--sum);border:1px solid var(--sumb)}
+.def,.thm,.ex,.tip,.sum{border-left-width:4px}
+.lb{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:1px 11px;margin-right:8px;vertical-align:2px;letter-spacing:1px}
+.def .lb{background:#2e86c1}.thm .lb{background:#7d5ba6}.ex .lb{background:#2e9e5b}.tip .lb{background:#c99a2e}.sum .lb{background:#d0655f}
+/* 图标语言：📘定义 👉大白话/要点 🧪例题 💡提示 */
+.def .lb::before{content:"📘 "}
+.ex .lb::before{content:"例 "}
+.tip .lb::before{content:"💡 "}
+.f::before{content:"式  ";float:left;color:var(--acc2);font-weight:800;font-size:.8em;line-height:2.4;margin-right:4px;opacity:.75}
+/* 彩色框卡片化 */
+.def,.thm,.ex,.tip,.sum{box-shadow:0 1px 4px rgba(31,58,82,.06);transition:transform .15s,box-shadow .15s}
+.def:hover,.thm:hover,.ex:hover,.tip:hover,.sum:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(31,58,82,.13)}
+::selection{background:#bfe0f5}
+.f{display:block;background:var(--fml);border:1px solid var(--line);border-radius:8px;padding:10px 20px;margin:14px 0;font-family:"Cambria Math","STIX Two Math","Times New Roman","Microsoft YaHei",serif;font-size:1.08em;line-height:2;overflow-x:auto}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--fml);font-weight:700}
+table tr:nth-child(even) td{background:#f8fafc}
+.t-txt td{text-align:left}
+#top{position:fixed;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;background:var(--acc2);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#top.show{opacity:.92;pointer-events:auto}
+.foot{margin-top:60px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:960px){
+#layout{flex-direction:column}
+#toc{position:fixed;top:0;left:0;right:0;z-index:100;width:auto;flex:none;height:auto;max-height:52px;overflow:hidden;padding:0;box-shadow:0 2px 10px rgba(15,35,52,.35)}
+#toc.open{max-height:100vh}
+#toc .tt{margin:0;padding:14px 18px;font-size:15.5px;cursor:pointer;user-select:none}
+#toc .tt::after{content:"▸";float:right;opacity:.75}
+#toc.open .tt::after{content:"▾"}
+#toc .toc-body{display:none;max-height:calc(100vh - 52px);overflow-y:auto;padding:0 12px 16px}
+#toc.open .toc-body{display:block}
+main{max-width:none;margin:0;padding:64px 14px 70px;box-shadow:none;border:0;border-radius:0}
+.banner{padding:22px 20px;margin-bottom:8px}
+.banner h1{font-size:23px}
+.banner .sub{font-size:14.5px}
+.banner .use{font-size:13px}
+h2.chapter{margin:40px 0 12px;padding:12px 16px;font-size:20px}
+h2.chapter small{font-size:13px}
+h3{font-size:18px;margin:30px 0 10px}
+h4{font-size:15.5px}
+.def,.thm,.ex,.tip,.sum{padding:12px 14px;margin:14px 0}
+.f{padding:9px 12px;font-size:1em;line-height:1.9}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+td,th{padding:6px 10px}
+#top{right:14px;bottom:18px;width:42px;height:42px}
+}
+@media print{#toc,#top,.banner{display:none!important}#layout{display:block}body{background:#fff;font-size:12.5px;line-height:1.7}main{max-width:none;margin:0;padding:0;box-shadow:none}.def,.thm,.ex,.tip,.sum,.f{break-inside:avoid}h2.chapter{break-after:avoid}h3,h4{break-after:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="layout">
+<div id="toc"><div class="toc-body"><div class="tt">📑 深度学习 0→1 学习教程</div></div></div>
+<main>
+<div class="banner">
+<h1>深度学习 0→1 学习教程</h1>
+<p class="sub">从零基础到看懂 Transformer 与大模型 · 与《宏观/微观经济学教程》同一套自学体系</p>
+<p class="use">📖 使用方法：① 每章按顺序学，蓝色📘是定义、黄色💡是提示、绿色例是可上手的小例子；② 遇到公式先看"大白话"解释，不必死抠推导；③ 学完一章盖一章，别跳章。</p>
+</div>
+
+<section>
+<h2 class="chapter" id="ch0">第0课 傻瓜式入门：三分钟搞懂深度学习在干嘛
+<small>不涉及任何公式，先建立直觉</small>
+</h2>
+<h3>0.1 一个比喻先入门</h3>
+<p>想象你在教一个小孩认猫：你不会给他讲"猫的骨骼结构"，而是给他看几百张猫的照片，他看多了自然就会认了。<strong>深度学习就是让计算机用同样的方式学习</strong>——不靠人写规则，靠大量例子自己"悟"出规律。</p>
+<div class="def"><span class="lb">定义</span><strong>深度学习（Deep Learning）</strong>：机器学习的一个分支，用多层的"人工神经网络"自动从数据中学习特征和规律。"深度"指网络层数多（几十层到上百层）。</div>
+<div class="ex"><span class="lb">例</span>传统方法识别垃圾邮件：人写规则"包含'中奖'='免费'就是垃圾邮件"。深度学习方法：给它 1 万封标注好的邮件，它自己学会哪些词、哪种组合是垃圾邮件的特征，而且往往比你写的规则更准。</div>
+<h3>0.2 深度学习能做什么（2026 年视角）</h3>
+<table class="t-txt">
+<tr><th>领域</th><th>典型应用</th><th>代表模型</th></tr>
+<tr><td>计算机视觉</td><td>人脸识别、医疗影像、自动驾驶</td><td>CNN、ViT</td></tr>
+<tr><td>自然语言</td><td>聊天机器人、翻译、写作</td><td>GPT、BERT</td></tr>
+<tr><td>语音</td><td>语音助手、实时翻译</td><td>Whisper</td></tr>
+<tr><td>生成内容</td><td>文生图、文生视频</td><td>扩散模型、GAN</td></tr>
+<tr><td>科学</td><td>蛋白质结构预测</td><td>AlphaFold</td></tr>
+</table>
+<div class="tip"><span class="lb">提示</span>本教程的"毕业考"：学完后你要能向朋友讲清楚——ChatGPT 输入一句话后，内部到底发生了什么，它是怎么被训练出来的。学完第 12 章你就能做到。</div>
+
+<h2 class="chapter" id="ch1">第 1 章 导论：什么是深度学习
+<small>机器学习 → 表示学习 → 深度学习的关系地图</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>本章一句话：深度学习就是"不写规则，喂例子"——电脑看多了自己悟，跟小孩认猫一个道理。看完本章你只需记住三个包含关系：AI ⊃ 机器学习 ⊃ 深度学习。</div>
+<h3>1.1 人工智能、机器学习与深度学习</h3>
+<p>三者是包含关系：<strong>人工智能 ⊃ 机器学习 ⊃ 深度学习</strong>。</p>
+<table class="t-txt">
+<tr><th>概念</th><th>一句话解释</th><th>例子</th></tr>
+<tr><td>人工智能（AI）</td><td>让机器表现出智能的一切方法</td><td>早期下棋程序（搜索规则）</td></tr>
+<tr><td>机器学习（ML）</td><td>从数据中自动学习规律的方法</td><td>决策树、逻辑回归</td></tr>
+<tr><td>深度学习（DL）</td><td>用多层神经网络自动学习特征</td><td>CNN、Transformer</td></tr>
+</table>
+<h3>1.2 为什么"特征学习"是革命</h3>
+<div class="def"><span class="lb">定义</span><strong>特征工程</strong>：传统机器学习中，由人手工设计"输入的哪些方面重要"（如判断房价：面积、地段、房龄）。</div>
+<p>传统机器学习流程：原始数据 → <strong>人设计特征</strong> → 简单模型 → 结果。深度学习流程：原始数据 → <strong>网络自动学特征</strong>（前几层学简单特征，后几层组合成抽象特征）→ 结果。这就是 2012 年以来深度学习爆发的根本原因：图片、语音、文字这类原始数据，人根本没法手工设计出好特征。</p>
+<h3>1.3 三种学习范式</h3>
+<table class="t-txt">
+<tr><th>范式</th><th>数据形态</th><th>典型任务</th></tr>
+<tr><td>监督学习</td><td>有输入 x 和标准答案标签 y</td><td>分类、回归</td></tr>
+<tr><td>无监督/自监督学习</td><td>只有数据本身，无标签</td><td>聚类、预训练（大模型主流方式）</td></tr>
+<tr><td>强化学习</td><td>智能体与环境交互、试错获得奖励</td><td>AlphaGo、RLHF 对齐</td></tr>
+</table>
+<div class="thm"><span class="lb">要点</span>深度学习三要素：<strong>数据、模型（网络结构）、优化（怎么调参数）</strong>。一切深度学习工作都围绕"用什么数据、搭什么网络、怎么把它练好"展开。</div>
+<h3>1.4 深度学习简史：三次浪潮</h3>
+<p>1943 感知机雏形 → 1958 感知机 → 1986 反向传播算法（真正能训练多层网络）→ 1998 LeNet（首个实用 CNN）→ <strong>2012 AlexNet 赢下 ImageNet 竞赛（引爆点）</strong> → 2017 Transformer → 2022 ChatGPT 引爆大模型时代。推动三次浪潮的共同原因是：<strong>大数据 + GPU 算力 + 更好的算法</strong>。</p>
+</section>
+<section>
+<h2 class="chapter" id="ch2">第 2 章 数学基础速成
+<small>只需要三样工具：矩阵、导数、概率</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>本章只需带三个工具离开：①<strong>矩阵</strong>=装数据的大表格；②<strong>导数/梯度</strong>=告诉你"往哪调、调多少"的指南针；③<strong>概率</strong>=用数字说"我有多确定"。公式看不懂没关系，看每个公式下面的大白话解释就能继续往下学。</div>
+<div class="tip"><span class="lb">提示</span>本章目标不是成为数学家，而是看懂后面章节的公式。每个概念都配"大白话"，第一遍只需理解含义，不用会推导。</div>
+<h3>2.1 线性代数：深度学习的语言</h3>
+<div class="def"><span class="lb">定义</span><strong>向量</strong>是一排数（如某张图片的所有像素值）；<strong>矩阵</strong>是一张二维数表；<strong>张量（Tensor）</strong>是向量/矩阵的推广，可以有任意多维（如一批彩色图片是 4 维张量：批大小×高×宽×通道）。PyTorch 的核心数据结构就叫 Tensor。</div>
+<div class="f">y = Wx + b</div>
+<p>这行公式是整个深度学习最重要的积木，读作："把输入向量 x 做加权求和（权重是矩阵 W），再加偏置 b，得到输出 y"。大白话：<strong>每个输入对结果的影响 = 它的值 × 它的重要程度，全部加起来</strong>。</p>
+<div class="ex"><span class="lb">例</span>判断是否买一台手机：分数 = 0.5×拍照 + 0.3×续航 + 0.2×价格。这里 [0.5, 0.3, 0.2] 就是权重向量 W，[拍照,续航,价格] 是输入 x。深度学习就是让机器自己学出这些权重。</div>
+<h3>2.2 微积分：导数告诉你"往哪调"</h3>
+<div class="def"><span class="lb">定义</span><strong>导数</strong>衡量"输入微调一点，输出变多少"。深度学习只用到这一个核心思想：<strong>梯度</strong>就是多维情况下的导数，指向"输出上升最快的方向"——反过来调（负梯度方向）就能让误差下降最快。</div>
+<div class="f">f'(x) = lim(h→0) [f(x+h) − f(x)] / h</div>
+<p>必须记住的三条求导法则：<strong>①常数法则</strong>：常数导数为 0；<strong>②幂函数</strong>：xⁿ 的导数是 n·xⁿ⁻¹；<strong>③链式法则</strong>：复合函数 (f∘g)'(x) = f'(g(x))·g'(x)。链式法则是第 5 章反向传播的全部数学基础——它告诉你"误差怎样沿着网络一层层往回传"。</p>
+<h3>2.3 概率：量化"不确定性"</h3>
+<div class="def"><span class="lb">定义</span><strong>概率分布</strong>描述各种结果出现的可能性；<strong>期望</strong>是加权平均值。分类模型输出的就是"各类别的概率分布"，如 [0.85 猫, 0.15 狗]。</div>
+<div class="f">P(x) ≥ 0，且 Σ P(x) = 1</div>
+<div class="thm"><span class="lb">要点</span>第 7 章会用到的核心概念：<strong>交叉熵损失</strong>衡量"模型给出的概率分布"与"真实答案"差多远——模型给真实类别赋予的概率越低，罚得越重。</div>
+<h3>2.4 一张表总结：后续章节公式速查</h3>
+<table class="t-txt">
+<tr><th>符号</th><th>含义</th><th>首次出现在</th></tr>
+<tr><td>x, y</td><td>输入样本、标签/输出</td><td>第 3 章</td></tr>
+<tr><td>W, b</td><td>权重（参数）、偏置</td><td>第 4 章</td></tr>
+<tr><td>σ(·)</td><td>激活函数</td><td>第 4 章</td></tr>
+<tr><td>L 或 J</td><td>损失（误差）函数</td><td>第 5 章</td></tr>
+<tr><td>∇ 或 ∂L/∂w</td><td>梯度</td><td>第 5 章</td></tr>
+<tr><td>η 或 lr</td><td>学习率（步长）</td><td>第 5 章</td></tr>
+</table>
+</section>
+
+<section>
+<h2 class="chapter" id="ch3">第 3 章 机器学习基础回顾
+<small>深度学习的前置常识：任务、损失与泛化</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>本章比喻：训练模型像培养一个学生——<strong>训练集</strong>是平时作业，<strong>验证集</strong>是模拟考，<strong>测试集</strong>是高考。死记硬背的学生（过拟合）模拟考再高也没用，我们要的是考场上会举一反三的学生。</div>
+<h3>3.1 任务的两大家族：分类与回归</h3>
+<div class="def"><span class="lb">定义</span><strong>分类</strong>预测离散类别（猫/狗/鸟）；<strong>回归</strong>预测连续数值（明天的气温、房价）。除此之外还有聚类、降维等无监督任务。</div>
+<h3>3.2 训练集、验证集、测试集</h3>
+<div class="ex"><span class="lb">例</span>把 10000 张图片分成三份：<strong>训练集 70%</strong>（相当于平时作业，用来学）、<strong>验证集 15%</strong>（模拟考，用来调超参数）、<strong>测试集 15%</strong>（高考，最后只考一次）。绝不能用测试集调参——那相当于偷看考卷。</div>
+<div class="def"><span class="lb">定义</span><strong>过拟合</strong>：模型把训练集"背"下来了，训练集准确率极高，但没见过的新数据表现差，像死记硬背的学生。<strong>欠拟合</strong>：模型太简单，连训练数据都没学明白。</div>
+<table class="t-txt">
+<tr><th>现象</th><th>训练误差</th><th>测试误差</th><th>药方</th></tr>
+<tr><td>欠拟合</td><td>高</td><td>高</td><td>加大模型、训练更久、加特征</td></tr>
+<tr><td>过拟合</td><td>低</td><td>高</td><td>更多数据、正则化、Dropout、数据增强</td></tr>
+</table>
+<h3>3.3 偏差-方差权衡</h3>
+<p>大白话：<strong>偏差</strong>是"瞄得太歪"（模型假设太简单，系统性偏了）；<strong>方差</strong>是"手太抖"（对训练数据太敏感，换一批数据结果差很多）。模型容量小→偏差大方差小；容量太大→偏差小方差大。深度学习的常用做法是"先上足够大的模型，再用正则化压住方差"。</p>
+<h3>3.4 评价指标</h3>
+<div class="f">准确率 = 预测对的数量 / 总数；精确率 = TP/(TP+FP)；召回率 = TP/(TP+FN)；F1 = 2·精确率·召回率/(精确率+召回率)</div>
+<div class="tip"><span class="lb">提示</span>类别不平衡时准确率会骗人：99% 的人没病，模型无脑输出"没病"也有 99% 准确率。这时要看精确率/召回率（如疾病筛查重召回率、垃圾邮件过滤重精确率）。</div>
+</section>
+<section>
+<h2 class="chapter" id="ch4">第 4 章 神经网络：从感知机到多层网络
+<small>最小的人工"神经元"，到能解决一切问题的万能逼近</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>一个神经元=一台"打分机器"：给每项输入乘上重要程度再加总，超过标准就"喊一嗓子"（激活）。把成千上万台打分机器排成队伍一层层传话，就是神经网络。</div>
+<h3>4.1 感知机：一个人工神经元</h3>
+<div class="def"><span class="lb">定义</span><strong>感知机</strong>模拟一个神经元：接收多个输入，加权求和后超过阈值就"激活"输出 1，否则输出 0。</div>
+<div class="f">output = step(w₁x₁ + w₂x₂ + … + wₙxₙ + b)</div>
+<div class="ex"><span class="lb">例</span>用感知机实现"与门"：两个输入 x₁、x₂ ∈ {0,1}，取 w₁=w₂=1、b=−1.5，则只有 (1,1) 时加权和 2−1.5=0.5>0 输出 1，其余输出 0——这就是逻辑"且"。</div>
+<h3>4.2 激活函数：神经网络的"灵魂"</h3>
+<div class="thm"><span class="lb">要点</span>为什么必须激活函数？如果多层网络不用非线性激活，叠 100 层线性变换仍然等价于一层——网络没有任何"深度"的意义。激活函数引入<strong>非线性</strong>，网络才有了强大的表达能力。</div>
+<table class="t-txt">
+<tr><th>激活函数</th><th>公式</th><th>特点与用途</th></tr>
+<tr><td>Sigmoid</td><td>1/(1+e⁻ˣ)</td><td>输出(0,1)，老式，深层易梯度消失，今多用于输出层二分类</td></tr>
+<tr><td>Tanh</td><td>(eˣ−e⁻ˣ)/(eˣ+e⁻ˣ)</td><td>输出(−1,1)，零中心，仍易梯度消失</td></tr>
+<tr><td>ReLU</td><td>max(0, x)</td><td><strong>默认首选</strong>：计算极快、正区间不梯度消失</td></tr>
+<tr><td>GELU/SiLU</td><td>x·Φ(x)</td><td>平滑版 ReLU，Transformer/大模型标配</td></tr>
+<tr><td>Softmax</td><td>exp(x_i) / Σ exp(x_j)</td><td>多分类输出层：把分数变成概率分布</td></tr>
+</table>
+<h3>4.3 多层感知机（MLP）：全连接网络</h3>
+<p>把神经元排成层：<strong>输入层 → 隐藏层（可多层）→ 输出层</strong>，每层每个神经元都连接上一层的所有神经元，故称"全连接"。每层的计算都是：</p>
+<div class="f">h⁽˽⁾ = σ(W⁽˽⁾ h⁽˽⁻¹⁾ + b⁽˽⁾)</div>
+<p>大白话：每层先把上一层的信号"重新加权组合"一次，再过一次非线性"滤镜"。层数越深，学到的特征越抽象：识别人脸时，浅层学边缘 → 中层学眼睛鼻子 → 深层学整张脸。</p>
+<div class="thm"><span class="lb">要点</span><strong>万能逼近定理</strong>：只要有足够多的隐藏神经元，一个隐藏层的网络就能以任意精度逼近任意连续函数。深度学习的意义不是"算力浪费"，而是深层结构<strong>效率更高、更容易训练、泛化更好</strong>。</div>
+<div class="ex"><span class="lb">例</span>手写数字识别（输入 28×28=784 像素，输出 10 类）：MLP 结构可写为 784 → 128 → 64 → 10，前两层用 ReLU，输出层用 Softmax。全书第 6 章会用 PyTorch 亲手实现它。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch5">第 5 章 反向传播与梯度下降：网络是怎么学会的
+<small>深度学习的发动机，一次讲透</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>训练=蒙眼下山：损失是海拔，梯度是脚下最陡的下坡方向，学习率是步长。反向传播则是"算总账"——出错的锅按链式法则一层层分回每个参数头上，谁的锅大谁多改。</div>
+<h3>5.1 训练的循环：四步曲</h3>
+<div class="def"><span class="lb">定义</span><strong>损失函数 L</strong>：衡量"模型预测"与"真实答案"差距的数字，越大越差。训练的本质：<strong>找到使损失最小的那组参数 W、b</strong>。</div>
+<p>每一轮迭代的完整循环：① <strong>前向传播</strong>：输入走过网络得到预测；② <strong>算损失</strong>：预测和答案比差多少；③ <strong>反向传播</strong>：算出每个参数对损失的"责任"（梯度）；④ <strong>参数更新</strong>：朝减小损失的方向挪一小步。循环几十万次，网络就学会了。</p>
+<h3>5.2 梯度下降：下山算法</h3>
+<div class="f">w ← w − η · ∂L/∂w</div>
+<p>大白话：把损失想象成一片山地，你站在山坡上（当前参数），蒙着眼想走到最低谷。梯度就是"脚下最陡的下坡方向"，学习率 η 是你的<strong>步长</strong>。η 太大→来回跳过谷底甚至越跳越高（发散）；η 太小→走得极慢。</p>
+<div class="tip"><span class="lb">提示</span>三种批量方式：<strong>批量梯度下降</strong>（全数据算一次，稳但慢）、<strong>随机 SGD</strong>（每次 1 个样本，抖但快）、<strong>小批量 mini-batch</strong>（每次几十几百个，工业标准，PyTorch 里说的 batch_size 就是它）。</div>
+<h3>5.3 反向传播：链式法则的工程化</h3>
+<div class="def"><span class="lb">定义</span><strong>反向传播（Backpropagation）</strong>：利用微积分链式法则，从输出层的损失出发，逐层向后计算每个参数的梯度，且中间结果复用，一次算完所有梯度。</div>
+<div class="ex"><span class="lb">例</span>两层网络 y = w₂·σ(w₁x)：设 L=(y−t)²。链式法则给出 ∂L/∂w₁ = (∂L/∂y)·(∂y/∂σ)·(∂σ/∂w₁x)·x——误差信号 ∂L/∂y 像"回声"一样从输出端一路传回输入端，途中每经过一层就乘上该层的局部导数。</div>
+<div class="thm"><span class="lb">要点</span>两大经典问题：<strong>梯度消失</strong>——连乘多个小于 1 的数（如 sigmoid 导数 ≤0.25），传到浅层梯度趋近 0，网络前层学不动（RNN 尤其严重，催生 LSTM 和 ReLU）；<strong>梯度爆炸</strong>——连乘大于 1 的数，训练崩掉（常用梯度裁剪治它）。残差连接（第 9 章）是深层网络的终极解药。</div>
+<h3>5.4 更现代的优化器：Adam</h3>
+<p>朴素 SGD 只有"方向"没有"记忆"。动量（Momentum）让更新带上历史惯性，像小球滚动冲过小坑；Adam 在此之上再为每个参数自适应调步长，<strong>是如今默认首选</strong>。经验：Adam 用 1e-3 起步，SGD+动量配学习率衰减在大模型/大规模 CNN 上依然很强。</p>
+</section>
+
+<section>
+<h2 class="chapter" id="ch6">第 6 章 PyTorch 框架入门
+<small>亲手写出你的第一个神经网络</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>PyTorch 就是乐高：Linear、ReLU 这些是现成积木块，你负责拼装；训练只要背下三板斧——<strong>loss.backward() 算账、opt.zero_grad() 擦黑板、opt.step() 迈一步</strong>。记住这三行，你就入门了。</div>
+<h3>6.1 为什么选 PyTorch</h3>
+<p>科研与工业界主流、代码即直觉、调试方便。TensorFlow/JAX 同样优秀，概念完全互通，学会一个另一个半天上手。</p>
+<h3>6.2 五分钟看懂 PyTorch 核心</h3>
+<div class="ex"><span class="lb">例</span>张量就是能跑 GPU 的多维数组，且自动求导：<br><br>import torch<br>x = torch.randn(3, requires_grad=True)&nbsp;&nbsp;# 打开梯度记录<br>y = x.sum()<br>y.backward()&nbsp;&nbsp;# 反向传播，一行搞定<br>print(x.grad)&nbsp;&nbsp;# 每个元素的梯度</div>
+<h3>6.3 完整实战：训练 MLP 识别手写数字</h3>
+<div class="ex"><span class="lb">例</span>下面是可运行的完整流程（MNIST， Accuracy 约 98%）：<br><br><strong>① 模型定义</strong><br>import torch.nn as nn<br>model = nn.Sequential(<br>&nbsp;&nbsp;nn.Linear(784, 128), nn.ReLU(),<br>&nbsp;&nbsp;nn.Linear(128, 64),&nbsp;&nbsp;nn.ReLU(),<br>&nbsp;&nbsp;nn.Linear(64, 10))<br><br><strong>② 损失与优化器</strong><br>loss_fn = nn.CrossEntropyLoss()<br>opt = torch.optim.Adam(model.parameters(), lr=1e-3)<br><br><strong>③ 训练循环</strong><br>for xb, yb in train_loader:<br>&nbsp;&nbsp;pred = model(xb.view(xb.size(0), -1))<br>&nbsp;&nbsp;loss = loss_fn(pred, yb)<br>&nbsp;&nbsp;opt.zero_grad()&nbsp;&nbsp;# 清掉上一轮梯度<br>&nbsp;&nbsp;loss.backward()&nbsp;&nbsp;# 反向传播<br>&nbsp;&nbsp;opt.step()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 更新参数</div>
+<div class="tip"><span class="lb">提示</span>新手最常忘的三件事：忘了 <strong>opt.zero_grad()</strong>（梯度会累加，越训越乱）、忘了切 <strong>model.train()/eval()</strong>（影响 Dropout）、忘了 <strong>torch.no_grad()</strong> 包住验证代码（白白浪费内存还可能污染梯度）。</div>
+<h3>6.4 神经网络的"模型动物园"</h3>
+<p>nn 里常用积木：Linear（全连接）、Conv2d（卷积）、MaxPool2d（池化）、Dropout（随机失活）、BatchNorm2d（批归一化）、Embedding（词嵌入）、LSTM、Transformer……后面的章节就是把这些积木按不同思路拼装。</p>
+</section>
+
+<section>
+<h2 class="chapter" id="ch7">第 7 章 训练实战：把网络练好的所有套路
+<small>损失、正则化、调参，工程成败在此</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>把网络当运动员：练太少（欠拟合）没肌肉，死练同一套题（过拟合）一上场就露馅。正则化就是训练纪律——Dropout 随机让人请假逼团队多能、L2 不许一块肌肉疯长、数据增强是多换对手打。</div>
+<h3>7.1 损失函数怎么选</h3>
+<table class="t-txt">
+<tr><th>任务</th><th>损失函数</th><th>说明</th></tr>
+<tr><td>回归</td><td>MSE 均方误差</td><td>(预测−真实)²，对离群点敏感</td></tr>
+<tr><td>回归（有离群点）</td><td>MAE / Huber</td><td>绝对误差或折中，更稳健</td></tr>
+<tr><td>二分类</td><td>二元交叉熵</td><td>配合 Sigmoid 输出</td></tr>
+<tr><td>多分类</td><td>交叉熵 CrossEntropy</td><td>PyTorch 版已内置 Softmax，输入是原始分数</td></tr>
+</table>
+<h3>7.2 对付过拟合的正则化全家桶</h3>
+<table class="t-txt">
+<tr><th>手段</th><th>原理</th><th>大白话</th></tr>
+<tr><td>L2 正则（权重衰减）</td><td>损失加上 λ‖W‖²</td><td>不许任何权重一家独大，模型更平滑</td></tr>
+<tr><td>Dropout</td><td>训练时随机让一部分神经元"下班"</td><td>不能依赖某条通路，逼出冗余表征</td></tr>
+<tr><td>批归一化 BatchNorm</td><td>把每层输入拉回稳定分布</td><td>训练更稳更快，还带轻微正则化</td></tr>
+<tr><td>数据增强</td><td>翻转/裁剪/加噪扩充数据</td><td>免费造数据，视觉任务必备</td></tr>
+<tr><td>早停 Early Stopping</td><td>验证损失不再下降就停</td><td>别背书背过头</td></tr>
+</table>
+<h3>7.3 学习率调度与调参心法</h3>
+<p>学习率是最重要的超参数。常用调度：<strong>StepLR</strong>（每 N 轮乘 0.1）、<strong>余弦退火</strong>（从大到小平滑下降，最常用）、<strong>Warmup</strong>（前几百步从 0 缓升，Transformer 必备，防止初期梯度乱跑）。调参优先级：学习率 > 模型容量 > 正则强度 > 其他。</p>
+<h3>7.4 训练诊断：看懂 loss 曲线</h3>
+<div class="tip"><span class="lb">提示</span>四种典型曲线：<strong>①训练/验证都在降</strong>→正常，继续训；<strong>②训练降、验证升</strong>→过拟合，上正则化/数据增强；<strong>③两者都高且不降</strong>→欠拟合或学习率不对，先试着改学习率；<strong>④loss 震荡剧烈</strong>→学习率太大或 batch 太小。第一眼永远先看曲线。</div>
+<div class="thm"><span class="lb">要点</span>迁移学习是现代默认操作：别从零训练！拿别人在超大数据上预训练好的模型（如 ResNet、BERT），换掉最后的输出层，用你的小数据微调即可，效果又快又好。第 12 章的大模型时代正是把这条路走到了极致。</div>
+</section>
+<section>
+<h2 class="chapter" id="ch8">第 8 章 卷积神经网络 CNN：让机器看懂图像
+<small>深度学习的左半壁江山</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>卷积=拿一张小模板（比如"找边缘"）在图片上从左到右、从上到下扫一遍，每扫一格打个分。全图共用同一张模板，所以参数少、还天生认识"平移后的同一样东西"。CNN 就是几十上百张模板轮流扫。</div>
+<h3>8.1 为什么不用 MLP 处理图片</h3>
+<p>一张 1000×1000 的彩色图有 300 万个输入，若第一个全连接层有 1000 个神经元，仅第一层就要 <strong>30 亿个参数</strong>——根本训不动。而且 MLP 逐像素独立看，图片稍微平移两像素，学到的规律就失效。CNN 用两个天才想法解决：<strong>局部感受野 + 权重共享</strong>。</p>
+<h3>8.2 卷积：拿小模板扫全图</h3>
+<div class="def"><span class="lb">定义</span><strong>卷积核（滤波器）</strong>是一个小矩阵（如 3×3），在图上从左到右、从上到下滑动，每滑一步就与覆盖区域做对应相乘求和，得到输出的一个值。<strong>同一套权重扫全图</strong>=权重共享，参数量从 30 亿骤降到几十个。</div>
+<div class="ex"><span class="lb">例</span>一个 3×3 卷积核 [[-1,-1,-1],[-1,8,-1],[-1,-1,-1]] 能把图像中亮度突变的地方点亮——即"找边缘"模板。深度学习不需要人设计这个模板：<strong>卷积核的数值就是训练出来的参数</strong>，浅层自动学出边缘/颜色块，深层组合成纹理、眼睛、汽车。</div>
+<h3>8.3 三件配套工具</h3>
+<table class="t-txt">
+<tr><th>操作</th><th>作用</th><th>典型设置</th></tr>
+<tr><td>Padding 填充</td><td>边缘补 0，控制输出尺寸</td><td>Same 填充：输出与输入同大</td></tr>
+<tr><td>Stride 步幅</td><td>滑动步长大于 1，缩小输出</td><td>stride=2 输出长宽减半</td></tr>
+<tr><td>池化 Pooling</td><td>2×2 区域取最大值，降维并保留显著特征</td><td>MaxPool2d(2) 长宽减半、参数为 0</td></tr>
+</table>
+<p>输出尺寸公式（宽同理）：</p>
+<div class="f">out = (in − kernel + 2·padding) / stride + 1</div>
+<h3>8.4 通道与特征图</h3>
+<p>彩色图有 R、G、B 三个通道；一层卷积的输出叫<strong>特征图</strong>。一个卷积层通常同时用几十上百个不同卷积核，输出同样数量的特征图——每个核"专职"找一种模式。典型 CNN 结构就是不断重复：<strong>卷积→ReLU→池化</strong>，空间越缩越小、通道越变越多，最后展平接全连接层分类。</p>
+<div class="ex"><span class="lb">例</span>PyTorch 一段典型 CNN：<br>nn.Conv2d(3, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),<br>nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),<br>nn.Flatten(), nn.Linear(64*7*7, 10)</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch9">第 9 章 经典 CNN 架构演进与图像实战
+<small>从 LeNet 到 ResNet，深度网络是如何越搭越深的</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>网络越深越容易"信号传丢"（梯度消失）。ResNet 的办法很朴素：每层只学"这层多改了什么"，学不出来就原样照抄（y = x + F(x)）——像给信息修了条高速公路，100 层也不堵车。</div>
+<h3>9.1 演进主线：越来越深</h3>
+<table class="t-txt">
+<tr><th>年份</th><th>模型</th><th>关键贡献</th></tr>
+<tr><td>1998</td><td>LeNet-5</td><td>CNN 鼻祖，识别银行手写支票</td></tr>
+<tr><td>2012</td><td>AlexNet</td><td><strong>引爆深度学习</strong>：ReLU+GPU+Dropout，ImageNet 夺冠</td></tr>
+<tr><td>2014</td><td>VGG</td><td>极简哲学：全用 3×3 小卷积堆深度</td></tr>
+<tr><td>2015</td><td><strong>ResNet</strong></td><td>残差连接，破百层可训练，影响深远到 Transformer</td></tr>
+</table>
+<h3>9.2 ResNet 残差连接：本章最重要的一页</h3>
+<div class="def"><span class="lb">定义</span><strong>残差连接（跳跃连接）</strong>：让这一层的输出 = F(x) + x。网络不再学"完整变换"，只学"相对输入的增量"（残差）。</div>
+<div class="f">y = x + F(x)&nbsp;&nbsp;（F 是两三层卷积）</div>
+<p>大白话：信息有一条"高速公路"直通后层，梯度也可以原路回传——网络再深也不怕梯度消失。实践结论：<strong>层数不是越深越好</strong>，无残差的 56 层网络反而不如 20 层，ResNet 证明有了残差，深才是真正的好。</p>
+<h3>9.3 归一化的两个流派</h3>
+<p><strong>BatchNorm</strong>：对"一个 batch 内同一通道"归一化，视觉 CNN 标配；<strong>LayerNorm</strong>：对"单个样本的所有特征"归一化，不依赖 batch 大小，NLP 与 Transformer 标配。</p>
+<h3>9.4 图像实战 checklist</h3>
+<div class="tip"><span class="lb">提示</span>拿到视觉任务的标准动作：① 用 torchvision.models 下载 ImageNet 预训练 ResNet/ViT；② 替换最后的全连接层为你的类别数；③ 冻结主干先训新分类头几个 epoch；④ 解冻全部用小学习率（1e-4 以下）微调；⑤ 数据增强上翻转、随机裁剪、颜色抖动。90% 的图像任务到这一步已经够用。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch10">第 10 章 序列模型：RNN、LSTM 与 GRU
+<small>处理文本、语音、时间序列的早期主力</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>RNN 是"带记忆的读者"：读一个词，脑子里更新一次摘要。坏处是读到 500 字就忘了开头，于是 LSTM 装了三个闸门（记多少新的、忘多少旧的、说出多少）来管住记忆。</div>
+<h3>10.1 RNN：带记忆的网络</h3>
+<div class="def"><span class="lb">定义</span><strong>循环神经网络（RNN）</strong>按顺序读入序列，每一步的输出依赖当前输入和上一步的隐藏状态 h——一个不断更新的"记忆"。</div>
+<div class="f">hₜ = tanh(Wxₜ + U hₜ₋₁ + b)&nbsp;&nbsp;&nbsp;&nbsp;yₜ = V hₜ</div>
+<p>大白话：像人读句子，读到一个词时脑中保留着前面读过的内容。参数 W、U、V 在所有时间步<strong>共享</strong>。</p>
+<h3>10.2 长期依赖难题与 LSTM/GRU</h3>
+<div class="thm"><span class="lb">要点</span>朴素 RNN 把长序列的梯度连乘起来，极易梯度消失——读到句尾就忘了句首（"长程依赖问题"）。解法是给网络装上<strong>门控</strong>。</div>
+<div class="def"><span class="lb">定义</span><strong>LSTM</strong>增加一条独立的细胞状态（长期记忆）和三个门：<strong>遗忘门</strong>（旧记忆保留多少）、<strong>输入门</strong>（新信息写入多少）、<strong>输出门</strong>（当前输出多少）。<strong>GRU</strong> 是简化版：两个门（更新门、重置门），参数更少效果相当。</div>
+<h3>10.3 seq2seq：编码器-解码器</h3>
+<p>翻译类任务用两个 RNN：<strong>编码器</strong>把源句压缩成一个向量，<strong>解码器</strong>根据这个向量逐词生成目标句。缺陷：整句信息压进一个固定长度的向量，句子一长就装不下——这正是引出注意力机制的动机（下一章）。</p>
+<h3>10.4 与 CNN 的分工</h3>
+<div class="tip"><span class="lb">提示</span>今天的新项目里裸 RNN 已很少用：短序列建模可用 1D 卷积，长文本被 Transformer 垄断。但 LSTM/GRU 在小数据、流式、时序预测场景依然好用，且"门控记忆"的思想贯穿后续所有模型。学它主要是为了读懂注意力机制的由来。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch11">第 11 章 注意力机制与 Transformer
+<small>当代大模型的地基，全书最重要一章</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>自注意力=开会时每个词都举手问："在座的谁跟我有关？"相关程度高就多听谁的（加权平均）。两大好处：任何两个词一步直达（不分远近）；所有人同时发言（并行计算）——这就是它取代 RNN 的原因。</div>
+<h3>11.1 注意力：查字典式地"聚焦"</h3>
+<div class="def"><span class="lb">定义</span><strong>注意力机制</strong>：输出不是"一个向量全要"，而是按相关性对信息<strong>加权取用</strong>。翻译"bank account"时，生成"账户"一词的注意力会集中在源句的"account"上，而不是平均看整句。</div>
+<h3>11.2 自注意力与三个角色</h3>
+<p>每个词向量经三个矩阵变换出三种角色：<strong>Query（我在找什么）</strong>、<strong>Key（我有什么标签）</strong>、<strong>Value（我的实际内容）</strong>。每个词拿自己的 Q 与句中所有词的 K 算相似度，softmax 成权重后加权求和所有 V：</p>
+<div class="f">Attention(Q, K, V) = softmax(QKᵀ / √dₖ) V</div>
+<p>大白话：√dₖ 是防止点积过大导致 softmax 饱和的"温度调节"。关键洞察：<strong>任意两个词直接一步互连</strong>——距离为 1，彻底解决 RNN 的长程依赖；而且全部可并行，训练速度碾压 RNN。</p>
+<h3>11.3 多头注意力与 Transformer 全貌</h3>
+<p><strong>多头</strong>=并行跑 8~16 套自注意力，每套头关注不同关系（一个盯语法、一个盯指代……），结果拼接。完整 Transformer 块 = 多头自注意力 → 残差+LayerNorm → 前馈网络 FFN → 残差+LayerNorm，再叠加位置编码（因为自注意力本身"不认顺序"，要把位置信息注入词向量）。堆几十上百层，就是 GPT 的本体。</p>
+<div class="thm"><span class="lb">要点</span>三大变体：<strong>Encoder-only</strong>（BERT：双向理解，适合分类/检索）；<strong>Decoder-only</strong>（GPT：单向生成，预测下一个词，大模型主流）；<strong>Encoder-Decoder</strong>（T5、翻译）。算力复杂度 O(n²)（n 为序列长度）是 Transformer 的阿喀琉斯之踵，催生了长上下文的各种优化。</div>
+<div class="ex"><span class="lb">例</span>用 PyTorch 三行造一个 Transformer 编码层：<br>layer = nn.TransformerEncoderLayer(d_model=512, nhead=8)<br>x = torch.randn(10, 32, 512)&nbsp;&nbsp;# 序列长10、批32、维度512<br>out = layer(x)&nbsp;&nbsp;# 输出形状相同</div>
+</section>
+<section>
+<h2 class="chapter" id="ch12">第 12 章 预训练与大模型时代
+<small>BERT、GPT、多模态与"涌现"能力</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>大模型两步走：先让它在整个互联网上玩"猜下一个词"的游戏几万亿次，练出语言功底（预训练）；再请人类当老师，教它"什么是有用、礼貌的回答"（对齐）。你用的每个聊天 AI 都是这两步的产物。</div>
+<h3>12.1 范式革命：先预训练，再微调</h3>
+<div class="def"><span class="lb">定义</span><strong>预训练</strong>：在海量无标注文本上，用自监督任务（如"预测下一个词"或"遮住一个词猜它"）训练模型，让它学到语言的通用规律；<strong>微调</strong>：拿预训练好的模型在具体任务的小标注数据上继续训练。这就是"基础模型（Foundation Model）"模式：一次预训练，处处可用。</div>
+<h3>12.2 GPT 与 BERT：两条路线</h3>
+<table class="t-txt">
+<tr><th>模型</th><th>结构</th><th>预训练任务</th><th>擅长</th></tr>
+<tr><td>GPT 系列</td><td>Decoder-only</td><td>预测下一个词（自回归）</td><td>生成、对话、写作</td></tr>
+<tr><td>BERT</td><td>Encoder-only</td><td>遮词还原（MLM）+ 下一句判断</td><td>理解、分类、检索</td></tr>
+<tr><td>T5/翻译系</td><td>Encoder-Decoder</td><td>文本到文本</td><td>翻译、摘要</td></tr>
+</table>
+<h3>12.3 缩放定律与"涌现"</h3>
+<div class="thm"><span class="lb">要点</span><strong>缩放定律（Scaling Law）</strong>：模型性能随参数量、数据量、算力的增加按幂律平滑提升。"注意力机制 + Transformer + 海量数据 + 大算力"叠加后，出现<strong>涌现能力</strong>：小模型没有的能力（多步推理、代码、上下文学习 In-context Learning）在规模跨过阈值后突然出现。ChatGPT（2022）= GPT 架构 + 指令微调 + <strong>RLHF</strong>（用人类反馈的强化学习对齐），从此大模型进入大众视野。</div>
+<h3>12.4 让大模型听话的现代技术</h3>
+<div class="tip"><span class="lb">提示</span>① <strong>SFT 指令微调</strong>：用"指令-回答"数据教模型听懂人话；② <strong>LoRA 微调</strong>：只训注入的低秩小矩阵，8G 显存也能微调大模型；③ <strong>思维链（CoT）</strong>：提示里给出推理步骤，提升复杂问题表现；④ <strong>RAG 检索增强</strong>：先检索资料再回答，治幻觉、接私有知识。这四件套是 2026 年落地大模型的标准动作。</div>
+<h3>12.5 多模态</h3>
+<p>把图像、音频各自"编码成 token"与文字 token 拼接后进入同一个 Transformer（如文生图的扩散模型 + 文本编码器、GPT-4V 类视觉问答）。大白话：<strong>万物皆可 token 化</strong>，Transformer 是通用处理器。</p>
+</section>
+
+<section>
+<h2 class="chapter" id="ch13">第 13 章 生成模型：自编码器、GAN 与扩散模型
+<small>AI 绘画和文生视频背后的原理</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>三种生成器记忆法：VAE=把图压成密码再解压（快但模糊）；GAN=造假者跟验钞员互相升级（利落但难训）；扩散=从一堆雪花噪点里一层层"擦"出画（慢但最强）。Midjourney 就是第三种。</div>
+<h3>13.1 自编码器：学会压缩</h3>
+<div class="def"><span class="lb">定义</span><strong>自编码器（AE）</strong>：编码器把输入压成低维潜向量 z，解码器再还原。训练目标仅为"还原得像"，从而逼中间的 z 学到数据的压缩表示。<strong>变分自编码器（VAE）</strong>进一步让 z 服从高斯分布，从而能从分布采样生成新样本。</div>
+<h3>13.2 GAN：造假者与警察的博弈</h3>
+<div class="def"><span class="lb">定义</span><strong>生成对抗网络（GAN）</strong>：生成器 G 造假样本，判别器 D 学分辨真假，二者对抗训练直到 D 分不出真假。</div>
+<p>大白话：造假币的（G）和验钞的（D）互相升级，最后假币以假乱真。优点：生成锐利；缺点：训练不稳定、易"模式崩塌"（只出同一类图）。曾统治图像生成十年。</p>
+<h3>13.3 扩散模型：当代文生图之王</h3>
+<div class="thm"><span class="lb">要点</span><strong>扩散模型</strong>分两步：<strong>前向</strong>——给真实图片逐步加高斯噪声直到变成纯噪声；<strong>反向</strong>——训练网络学会"去噪"，从纯噪声一步步还原出图像。Stable Diffusion、Midjourney、文生视频皆基于此。文本条件靠 <strong>CLIP</strong> 类文本编码器把提示词注入去噪过程。</div>
+<div class="f">训练目标：L = E[‖ε − ε_θ(xₜ, t, c)‖²]&nbsp;&nbsp;（让网络预测出加入的噪声 ε）</div>
+<div class="tip"><span class="lb">提示</span>三种生成器一句话记忆：VAE="压缩再解压"（快但糊）、GAN="互相博弈"（利但难训）、Diffusion="反复去噪"（慢但最强）。读懂这三个，你就看懂了 AI 绘画的全部主流。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch14">第 14 章 模型评估、部署与实战流程
+<small>从 Jupyter 到上线的最后一公里</small>
+</h2>
+<div class="tip"><span class="lb">🗣 大白话</span>部署=送毕业生上岗：模型在实验室（Jupyter）里练成后，要打包成服务上岗干活，还要绩效考核（监控效果漂移）。记住一句行话：<strong>模型上线只是起点，不是终点</strong>。</div>
+<h3>14.1 完整项目流程八步</h3>
+<div class="ex"><span class="lb">例</span>①明确指标 → ②收集/清洗数据并切分 → ③搭基线模型（越简单越好）→ ④迭代网络结构与增强 → ⑤用验证集调超参 → ⑥错误分析（看模型错在哪）→ ⑦测试集最终评估 → ⑧部署与监控。<strong>90% 的效果提升来自数据和错误分析，而非换更强的模型。</strong></div>
+<h3>14.2 部署形态</h3>
+<table class="t-txt">
+<tr><th>场景</th><th>方案</th><th>要点</th></tr>
+<tr><td>服务端</td><td>FastAPI + PyTorch 导出、Triton</td><td>模型存 **.pt/.onnx**，批处理提吞吐</td></tr>
+<tr><td>浏览器</td><td>ONNX Runtime Web、WebGPU</td><td>先转 ONNX</td></tr>
+<tr><td>手机/边缘</td><td>TFLite、量化（int8）、剪枝</td><td>量化可把体积和延迟降 2~4 倍</td></tr>
+<tr><td>大模型</td><td>vLLM、GGUF 量化（llama.cpp）</td><td>KV 缓存与量化是显存救星</td></tr>
+</table>
+<h3>14.3 上线后别忘的三件事</h3>
+<div class="tip"><span class="lb">提示</span>① <strong>数据漂移监控</strong>：线上数据分布会变，效果会悄悄滑坡；② <strong>延迟与成本</strong>：大模型按 token 计费/显存计费，测 P95 延迟；③ <strong>安全与合规</strong>：过滤有害输出，防提示注入。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch15">第 15 章 学习路径建议
+<small>怎么把这本教程变成你自己的体系</small>
+</h2>
+<h3>15.1 四阶段路线（约 16 周）</h3>
+<table class="t-txt">
+<tr><th>阶段</th><th>内容</th><th>产出</th></tr>
+<tr><td>第 1~2 周</td><td>第 0~3 章 + Python/NumPy �课</td><td>能解释什么是梯度</td></tr>
+<tr><td>第 3~6 周</td><td>第 4~7 章，跑通 MNIST</td><td>从零写出 MLP 训练循环</td></tr>
+<tr><td>第 7~11 周</td><td>第 8~11 章，学 PyTorch 官方教程</td><td>CIFAR-10 上 ResNet 达 95%；手写注意力</td></tr>
+<tr><td>第 12~16 周</td><td>第 12~14 章两个实战</td><td>微调一个小模型 + 部署成 API</td></tr>
+</table>
+<h3>15.2 三条铁律</h3>
+<div class="tip"><span class="lb">提示</span>① <strong>代码优先于推导</strong>：每个概念先跑一遍再回来看公式；② <strong>复现优于创新</strong>：把经典论文的代码看懂重写一遍，胜过读十篇新论文；③ <strong>向别人讲清楚</strong>：每章学完，用大白话给朋友讲一遍——讲不出来说明没懂（费曼学习法）。</div>
+<div class="thm"><span class="lb">要点</span>学完本教程不是终点而是地图：视觉方向→目标检测/分割；NLP→精读 Transformer 论文与 HF 库；理论→《深度学习》花书对应章节。带着问题回第 2 章补数学，永远不晚。</div>
+</section>
+
+<section>
+<h2 class="chapter" id="ch16">第 16 章 学习资源大全
+<small>免费为主：课程、书籍、工具、社区与论文阅读路线</small>
+</h2>
+<h3>16.1 视频课程</h3>
+<table class="t-txt">
+<tr><th>资源</th><th>特点</th><th>适合</th></tr>
+<tr><td>3Blue1Brown《神经网络》系列</td><td>动画直觉，神作</td><td>绝对零基础第一站</td></tr>
+<tr><td>吴恩达《Machine Learning / Deep Learning Specialization》</td><td>经典温和</td><td>入门第一门系统课</td></tr>
+<tr><td>李沐《动手学深度学习》(d2l.ai)</td><td>中文，代码+理论并重，B 站免费</td><td><strong>本教程的最佳搭档</strong></td></tr>
+<tr><td>Stanford CS231N（视觉）/ CS224N（NLP）</td><td>顶校课程，讲义全部公开</td><td>进阶</td></tr>
+<tr><td>Andrej Karpathy《Neural Networks: Zero to Hero》</td><td>从零手写 GPT，全程代码</td><td>想彻底吃透原理的人</td></tr>
+<tr><td>Fast.ai《Practical Deep Learning》</td><td>自上而下，先跑通再讲原理</td><td>实战派</td></tr>
+<tr><td>李宏毅机器学习（台大）</td><td>中文授课，紧跟大模型前沿，B 站有搬运</td><td>中文学习者</td></tr>
+</table>
+<h3>16.2 书籍</h3>
+<div class="ex"><span class="lb">例</span><strong>入门三本</strong>：《动手学深度学习》李沐（中文，代码多，首选）；《深度学习入门：基于 Python 的理论与实现》斋藤康毅（手写反向传播，理解最透）；《Python 深度学习》Chollet（Keras 作者，重直觉）。<strong>进阶两本</strong>：《Deep Learning》Goodfellow（花书，查阅用）；《Dive into Deep Learning》英文版对照阅读。<strong>按方向</strong>：《Speech and Language Processing》（NLP 圣经，免费在线更新）、《Reinforcement Learning: An Introduction》（强化学习圣经）Sutton。</div>
+<h3>16.3 论文阅读路线：从入门到进阶</h3>
+<div class="def"><span class="lb">定义</span>读论文心法：<strong>先读摘要和图 → 再读结论 → 最后补细节</strong>；一篇论文读三遍胜过十篇读一遍。以下按"打怪升级"顺序排列，★ 为必读。</div>
+<h4>第一阶段：地基（配合第 4~5 章）</h4>
+<table class="t-txt">
+<tr><th>论文</th><th>年份</th><th>一句话价值</th></tr>
+<tr><td>★ Rumelhart 等《Learning representations by back-propagating errors》</td><td>1986</td><td>反向传播的开山之作</td></tr>
+<tr><td>★ LeCun 等《Gradient-Based Learning Applied to Document Recognition》(LeNet)</td><td>1998</td><td>CNN 鼻祖，看完懂卷积</td></tr>
+<tr><td>★ Krizhevsky 等《ImageNet Classification with Deep CNNs》(AlexNet)</td><td>2012</td><td>引爆深度学习时代的论文</td></tr>
+<tr><td>★ Kingma &amp; Ba《Adam: A Method for Stochastic Optimization》</td><td>2014</td><td>你最常用优化器的出处</td></tr>
+<tr><td>Srivastava 等《Dropout》</td><td>2014</td><td>最常用正则化手段</td></tr>
+<tr><td>★ He 等《Deep Residual Learning…》(ResNet)</td><td>2015</td><td>残差连接，必读神作</td></tr>
+<tr><td>Ioffe &amp; Szegedy《Batch Normalization》</td><td>2015</td><td>训练稳定化的里程碑</td></tr>
+</table>
+<h4>第二阶段：序列与注意力（配合第 10~11 章）</h4>
+<table class="t-txt">
+<tr><th>论文</th><th>年份</th><th>一句话价值</th></tr>
+<tr><td>Mikolov 等《Word2Vec》</td><td>2013</td><td>词向量的起点</td></tr>
+<tr><td>★ Bahdanau 等《Neural Machine Translation by Jointly Learning to Align and Translate》</td><td>2014</td><td>注意力机制的诞生</td></tr>
+<tr><td>Sutskever 等《Seq2Seq》</td><td>2014</td><td>编码器-解码器范式</td></tr>
+<tr><td>★ Vaswani 等《Attention Is All You Need》(Transformer)</td><td>2017</td><td><strong>当代 AI 最重要一篇，反复读</strong></td></tr>
+<tr><td>Devlin 等《BERT》</td><td>2018</td><td>预训练+微调范式确立</td></tr>
+<tr><td>★ Radford 等《GPT-2/GPT-3》(Language Models are Unsupervised…)</td><td>2018/20</td><td>大力出奇迹的自回归路线</td></tr>
+<tr><td>Dosovitskiy 等《An Image is Worth 16x16 Words》(ViT)</td><td>2020</td><td>Transformer 统一视觉</td></tr>
+</table>
+<h4>第三阶段：大模型与生成模型（配合第 12~13 章）</h4>
+<table class="t-txt">
+<tr><th>论文</th><th>年份</th><th>一句话价值</th></tr>
+<tr><td>Goodfellow 等《GAN》</td><td>2014</td><td>对抗生成思想的开端</td></tr>
+<tr><td>Kingma &amp; Welling《VAE》</td><td>2013</td><td>变分推断+生成</td></tr>
+<tr><td>Ho 等《Denoising Diffusion Probabilistic Models》(DDPM)</td><td>2020</td><td>扩散模型基石，Stable Diffusion 的根</td></tr>
+<tr><td>★ Radford 等《CLIP》</td><td>2021</td><td>图文对齐，文生图的"耳朵"</td></tr>
+<tr><td>★ Kaplan 等《Scaling Laws》/ Hoffmann《Chinchilla》</td><td>2020/22</td><td>回答"模型该练多大"</td></tr>
+<tr><td>★ Ouyang 等《InstructGPT》(RLHF)</td><td>2022</td><td>ChatGPT 的直接前身</td></tr>
+<tr><td>Wei 等《Chain-of-Thought Prompting》</td><td>2022</td><td>思维链提示</td></tr>
+<tr><td>Hu 等《LoRA》</td><td>2021</td><td>低算力微调大模型</td></tr>
+<tr><td>Lewis 等《RAG》(Retrieval-Augmented Generation)</td><td>2020</td><td>检索增强，治幻觉</td></tr>
+<tr><td>Rafailov 等《DPO》</td><td>2023</td><td>比 RLHF 更简单的对齐方法</td></tr>
+<tr><td>Lewis…《Llama / Llama 2》</td><td>2023</td><td>开源大模型标配起点</td></tr>
+</table>
+<div class="tip"><span class="lb">提示</span>找论文的姿势：arxiv.org 搜原文 → paperswithcode.com 看效果排名与源码 → 《论文精读》系列（李沐，B 站）听讲解。入门阶段先读 ★ 的 8 篇，配合视频精读，收获最大。</div>
+<h3>16.4 代码、算力与社区</h3>
+<table class="t-txt">
+<tr><th>类别</th><th>推荐</th></tr>
+<tr><td>免费算力</td><td>Google Colab、Kaggle Notebooks（每周 30h GPU）、阿里天池</td></tr>
+<tr><td>代码宝库</td><td>Hugging Face（模型/数据集/课程）、GitHub：karpathy/micrograd（百行代码看懂反向传播）、minGPT、pytorch/examples</td></tr>
+<tr><td>实验管理</td><td>Weights &amp; Biases、TensorBoard（免费记录 loss 曲线）</td></tr>
+<tr><td>中文社区</td><td>知乎"深度学习"话题、机器之心、量子位、Datawhale 开源组队学习</td></tr>
+<tr><td>国际社区</td><td>Reddit r/MachineLearning、Hugging Face 博客、GitHub Trending</td></tr>
+<tr><td>追踪前沿</td><td>arXiv 每日新论文、The Batch（吴恩达周报）、各顶会（NeurIPS/CVPR/ACL）官网</td></tr>
+</table>
+<h3>16.5 保持前沿</h3>
+<p>基础模型领域变化快，但<strong>第 4~11 章的原理至少十年不变</strong>——把地基打牢，追新只需一天。建议节奏：每周读一篇论文精读视频 + 每月复现一个小项目，半年后你会超过绝大多数"只会调 API"的使用者。</p>
+<div class="sum"><span class="lb">总结</span>毕业考答案剧透：ChatGPT 内部 = 你的输入被切成 token → 词嵌入 + 位置编码 → 几十层 Transformer（自注意力逐层提炼语义）→ 输出下一个词的概率分布 → 采样生成，循环往复。它的训练 = 在互联网规模文本上"预测下一个词"（预训练）+ 指令微调 + 人类反馈强化学习对齐。恭喜，你已经具备向任何人讲清这件事的能力。🎓</div>
+</section>
+<section>
+<h2 class="chapter" id="ch17">第 17 章 经典案例与 GitHub 实战项目
+<small>每个方向都从"跑通第一个例子"开始</small>
+</h2>
+<h3>17.1 按方向的入门案例清单</h3>
+<p>学完前 14 章后，挑一个你感兴趣的<strong>方向</strong>，完成对应的"第一个案例"，你就有真正的项目经验了：</p>
+<table class="t-txt">
+<tr><th>方向</th><th>第一个案例（新手）</th><th>进阶案例</th><th>对应章节</th></tr>
+<tr><td>视觉-分类</td><td>MNIST 手写数字识别</td><td>CIFAR-10 上 ResNet 达 95%</td><td>第 6、9 章</td></tr>
+<tr><td>视觉-检测</td><td>用 YOLO 检测图片中的行人车辆</td><td>训练自己的自定义数据集（口罩/车牌）</td><td>第 8~9 章</td></tr>
+<tr><td>视觉-分割</td><td>用 Segment Anything 一键抠图</td><td>医学影像/遥感图像分割</td><td>第 9 章</td></tr>
+<tr><td>NLP-分类</td><td>电商评论情感分析（BERT 微调）</td><td>多标签垃圾邮件过滤</td><td>第 11~12 章</td></tr>
+<tr><td>NLP-生成</td><td>用 GPT-2 写古诗/续写小说</td><td>LoRA 微调小模型当领域客服</td><td>第 12 章</td></tr>
+<tr><td>语音</td><td>Whisper 语音转文字 + 字幕生成</td><td>声音克隆/TTS 数字人</td><td>第 10 章</td></tr>
+<tr><td>生成图像</td><td>Stable Diffusion 文生图 + ControlNet 控图</td><td>LoRA 训练专属画风</td><td>第 13 章</td></tr>
+<tr><td>推荐/表格</td><td>房价预测（结构化数据 MLP）</td><td>电商商品推荐排序</td><td>第 7 章</td></tr>
+<tr><td>大模型应用</td><td>RAG 知识库问答（喂你自己的 PDF）</td><td>多模态数字人/Agent 工具调用</td><td>第 12 章</td></tr>
+</table>
+<div class="tip"><span class="lb">🗣 大白话</span>案例的正确打开方式：先跑通官方 demo → 改一改输入看会怎样 → 换成你自己的数据 → 最后闭着眼重写一遍。四步走完，这个案例才是你的。</div>
+<h3>17.2 GitHub 必看项目：由易到难</h3>
+<h4>🎯 理解原理类（配合第 5~11 章精读源码）</h4>
+<table class="t-txt">
+<tr><th>项目</th><th>Stars 量级</th><th>看点</th></tr>
+<tr><td><strong>karpathy/micrograd</strong></td><td>10k+</td><td>百行纯 Python 实现自动求导+训练，看懂它=看懂反向传播</td></tr>
+<tr><td><strong>karpathy/nanoGPT</strong></td><td>40k+</td><td>几百行代码训练一个迷你 GPT，大模型时代的"解剖标本"</td></tr>
+<tr><td>karpathy/minGPT</td><td>20k+</td><td>nanoGPT 前身，注释更详细</td></tr>
+<tr><td><strong>d2l-ai/d2l-zh</strong></td><td>60k+</td><td>《动手学深度学习》全书代码，每章可运行</td></tr>
+<tr><td>labmlai/annotated_deep_learning_paper_implementations</td><td>50k+</td><td>50+ 篇经典论文的带注释实现（Transformer/DDiffusion/LoRA…）</td></tr>
+</table>
+<h4>🛠️ 直接拿来用类（框架与全家桶）</h4>
+<table class="t-txt">
+<tr><th>项目</th><th>用途</th><th>一句话</th></tr>
+<tr><td><strong>pytorch/pytorch</strong></td><td>深度学习框架</td><td>本教程主角，examples 目录有官方案例</td></tr>
+<tr><td><strong>ultralytics</strong> (YOLOv8/v11)</td><td>目标检测/分割/姿态</td><td>五行代码检测任意图片，工业界最常用</td></tr>
+<tr><td><strong>huggingface/transformers</strong></td><td>预训练模型库</td><td>pipeline("sentiment-analysis") 一行用 BERT</td></tr>
+<tr><td>Stability-AI / CompVis stable-diffusion + AUTOMATIC1111 webui</td><td>文生图</td><td>AI 绘画事实标准，插件生态庞大</td></tr>
+<tr><td>openai/whisper</td><td>语音识别</td><td>多语言转文字，做字幕神器</td></tr>
+<tr><td>langchain / llamaindex</td><td>大模型应用框架</td><td>快速搭 RAG 知识库问答、Agent</td></tr>
+<tr><td>ollama/ollama</td><td>本地跑大模型</td><td>一条命令在自己电脑上跑 Llama/Qwen</td></tr>
+<tr><td>fastapi/fastapi</td><td>模型部署</td><td>把模型包成 API 服务的首选（第 14 章）</td></tr>
+<tr><td>gradio-app/gradio</td><td>快速做 Demo 界面</td><td>三行代码给模型装个网页界面，展示项目必备</td></tr>
+</table>
+<h4>📦 精选数据集仓库</h4>
+<div class="ex"><span class="lb">例</span>Kaggle Datasets（竞赛级干净数据）、Hugging Face Datasets（一行 `load_dataset` 加载）、torchvision 自带（MNIST/CIFAR/ImageNet 子集）、天池数据集（中文业务场景）。</div>
+<h3>17.3 三个"周末项目"实战提案</h3>
+<div class="ex"><span class="lb">例</span><strong>项目一：宠物识别小程序</strong>（第 6~9 章所学）。Colab 上用 torchvision 预训练 ResNet 微调猫狗分类 → Gradio 包成网页 → 手机拍照上传测试。成就感最快的一个。</div>
+<div class="ex"><span class="lb">例</span><strong>项目二：个人知识库问答</strong>（第 12 章所学）。LangChain + 向量数据库 + 你自己的笔记 PDF → RAG 问答 → 用 Ollama 本地模型替代 API，数据不出电脑。</div>
+<div class="ex"><span class="lb">例</span><strong>项目三：一句话生成短视频字幕</strong>（第 10、12 章所学）。Whisper 转写 → 逐句时间轴 → 生成 SRT 字幕文件 → 可加 LLM 润色标题。发布到 GitHub 就是你的第一个 AI 作品集。</div>
+<div class="sum"><span class="lb">总结</span>项目经验的公式：<strong>跑通 1 个官方 demo + 改造 1 个真实场景 + 开源 1 个仓库</strong>。别贪多，把第 17.3 节三个项目中的任意一个做完并写成 README，你的 GitHub 主页就有了第一块真正意义上的深度学习作品。</div>
+</section>
+<button id="top">↑</button>
+<script>
+const b=document.getElementById('top');
+addEventListener('scroll',()=>b.classList.toggle('show',scrollY>600));
+b.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// 自动构建分组目录：h2.chapter 为章，其后 h3 为小节
+const tocBody=document.querySelector('#toc .toc-body');
+let curGrp=null,sec=0;
+document.querySelectorAll('main h2.chapter, main h3').forEach(el=>{
+  if(el.tagName==='H2'){
+    if(!el.id)el.id='grp'+(document.querySelectorAll('#toc .ch').length+1);
+    const d=document.createElement('div');d.className='ch';
+    const a=document.createElement("a");a.href="#"+el.id;a.textContent=el.firstChild.textContent;
+    d.appendChild(a);tocBody.appendChild(d);
+    curGrp=document.createElement('div');curGrp.className='grp open';tocBody.appendChild(curGrp);
+    sec=0;
+  }else if(curGrp){
+    if(!el.id)el.id='sec'+(++sec)+'_'+document.querySelectorAll('#toc .ch').length;
+    const a=document.createElement("a");a.href="#"+el.id;a.textContent=el.firstChild.textContent;
+    curGrp.appendChild(a);
+  }
+});
+// 分组折叠：点击章标题栏展开/收起小节（章标题内链接仍可正常跳转）
+document.querySelectorAll('#toc .ch').forEach(function(ch){
+  const grp=ch.nextElementSibling;
+  const cnt=document.createElement('span');cnt.className='cnt';
+  cnt.textContent=(grp?grp.children.length:0)+' 节';ch.appendChild(cnt);
+  ch.addEventListener('click',function(e){ if(e.target.closest('a'))return;
+    if(grp&&grp.classList.contains('grp'))grp.classList.toggle('open'); });
+});
+// 移动端：目录为顶部细条，点按标题展开/收起
+const tocEl=document.getElementById('toc');
+document.querySelector('#toc .tt').addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.toggle('open');});
+// 顶部阅读进度条
+const pb=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 目录点击后自动收起 + 滚动高亮
+const tocLinks=[...document.querySelectorAll('#toc a')];
+tocLinks.forEach(a=>a.addEventListener('click',()=>{
+  if(matchMedia('(max-width:960px)').matches)tocEl.classList.remove('open');}));
+let lastAct=null;
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(!e.isIntersecting)return;
+    const actA=tocLinks.find(a=>a.hash==='#'+e.target.id);
+    if(!actA||actA===lastAct)return;
+    lastAct=actA;
+    tocLinks.forEach(a=>a.classList.toggle('act',a===actA));
+    const r=actA.getBoundingClientRect(),t=tocEl.getBoundingClientRect();
+    if(r.top<t.top||r.bottom>t.bottom)actA.scrollIntoView({block:'nearest'});});
+},{rootMargin:'-12% 0px -78% 0px'});
+tocLinks.forEach(a=>{const t=document.querySelector(a.hash);if(t)obs.observe(t);});
+</script>
+</body>
+</html>
