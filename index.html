@@ -189,6 +189,18 @@
   .resume-p{margin-top:12px;display:flex;align-items:center;gap:8px}
   .resume-p .pbar{flex:1}
   .resume-p .pct{font-size:.7rem;color:var(--sub);font-family:ui-monospace,monospace;flex:none}
+  /* 分类学习进度 */
+  .catbar{display:block;text-decoration:none;color:inherit;margin-bottom:13px;transition:transform .15s}
+  .catbar:hover{transform:translateX(2px)}
+  .catbar:last-child{margin-bottom:2px}
+  .catbar-row{display:flex;align-items:baseline;gap:8px;font-size:.78rem;color:var(--sub);margin-bottom:5px}
+  .catbar-row .dot{width:9px;height:9px;border-radius:3px;flex:none;align-self:center}
+  .catbar-row .nm{color:var(--ink);font-weight:500;flex:1;white-space:nowrap}
+  .catbar:hover .nm{color:var(--accent)}
+  .catbar-row .st{font-size:.72rem}
+  .catbar-row .pc{font-size:.72rem;font-family:ui-monospace,monospace;color:var(--sub);flex:none}
+  .catbar .pbar{height:6px;border-radius:4px}
+  .catbar .pbar>div{border-radius:4px;transition:width .4s ease}
 
   /* ═══════════ Bookshelf 统一封面网格 ═══════════ */
   .shelf-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
@@ -840,12 +852,16 @@ function viewHome() {
   const resume = (resumeAll.filter(b => !isRead(b.file)).slice(0, 8).length ? resumeAll.filter(b => !isRead(b.file)) : resumeAll).slice(0, 8);
   const when = f => { const ts = histMap[f]; if (!ts) return ""; const d = Math.floor((Date.now() - ts) / 864e5); return d <= 0 ? "今天" : d === 1 ? "昨天" : d < 30 ? `${d} 天前` : new Date(ts).toLocaleDateString("zh-CN", {month:"short", day:"numeric"}); };
   const catBars = CATS.map(c => {
-    const books = BOOKS.filter(b => b.cat === c.id);
-    const rn = books.filter(b => isRead(b.file)).length;
-    return `<div style="margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--sub);margin-bottom:4px"><span>${c.name}</span><span>${rn}/${books.length}</span></div>
-      <div class="pbar"><div style="width:${books.length ? Math.round(rn / books.length * 100) : 0}%;background:${c.color}"></div></div>
-    </div>`;
+    const books = BOOKS.filter(b => b.cat === c.id && !hiddenSet[b.file]);
+    if (!books.length) return "";
+    const done = books.filter(b => isRead(b.file)).length;
+    const reading = books.filter(b => !isRead(b.file) && prog(b.file) > 0).length;
+    const pct = Math.round(books.reduce((s, b) => s + prog(b.file), 0) / books.length);
+    const st = [reading ? `在读 ${reading}` : "", done ? `读完 ${done}` : ""].filter(Boolean).join(" · ") || "未开始";
+    return `<a class="catbar" href="#/shelf/${c.id}">
+      <div class="catbar-row"><i class="dot" style="background:${c.color}"></i><span class="nm">${esc(c.name)}</span><span class="st">${st} / ${books.length} 本</span><span class="pc">${pct}%</span></div>
+      <div class="pbar"><div style="width:${pct}%;background:linear-gradient(90deg,color-mix(in srgb,${c.color} 55%,#fff),${c.color})"></div></div>
+    </a>`;
   }).join("");
   return `<div class="page">
     <div class="page-head"><h1>下午好 👋</h1><span class="en">Dashboard · ${new Date().toLocaleDateString("zh-CN")}</span></div>
