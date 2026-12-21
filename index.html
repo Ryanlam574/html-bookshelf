@@ -379,7 +379,8 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* ═══════════ 阅读活动热力图 ═══════════ */
-  .heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;max-width:420px}
+  .heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;max-width:520px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
   .heat i{aspect-ratio:1;border-radius:3px;background:var(--line);display:block}
   .heat i.l1{background:color-mix(in srgb,var(--accent) 25%,var(--line))}
   .heat i.l2{background:color-mix(in srgb,var(--accent) 50%,var(--line))}
@@ -851,6 +852,8 @@ function viewHome() {
   const resumeAll = Object.entries(histMap).sort((a, b) => b[1] - a[1]).map(x => bookOf(x[0])).filter(Boolean);
   const resume = (resumeAll.filter(b => !isRead(b.file)).slice(0, 8).length ? resumeAll.filter(b => !isRead(b.file)) : resumeAll).slice(0, 8);
   const when = f => { const ts = histMap[f]; if (!ts) return ""; const d = Math.floor((Date.now() - ts) / 864e5); return d <= 0 ? "今天" : d === 1 ? "昨天" : d < 30 ? `${d} 天前` : new Date(ts).toLocaleDateString("zh-CN", {month:"short", day:"numeric"}); };
+  const h = new Date().getHours();
+  const greet = h < 6 ? "🌙 深夜好" : h < 9 ? "🌅 早上好" : h < 12 ? "😌 上午好" : h < 14 ? "🕐 中午好" : h < 18 ? "🌇 下午好" : "🌆 晚上好";
   const catBars = CATS.map(c => {
     const books = BOOKS.filter(b => b.cat === c.id && !hiddenSet[b.file]);
     if (!books.length) return "";
@@ -864,7 +867,7 @@ function viewHome() {
     </a>`;
   }).join("");
   return `<div class="page">
-    <div class="page-head"><h1>下午好 👋</h1><span class="en">Dashboard · ${new Date().toLocaleDateString("zh-CN")}</span></div>
+    <div class="page-head"><h1>${greet} 👋</h1><span class="en">Dashboard · ${new Date().toLocaleDateString("zh-CN")}</span></div>
     <div class="stat-grid">
       <div class="stat-card hl"><div class="v">${total}<small> 本</small></div><div class="k">📚 藏书总量</div></div>
       <div class="stat-card"><div class="v">${CATS.length}<small> 类</small></div><div class="k">🗂️ 分类专题</div></div>
@@ -882,9 +885,9 @@ function viewHome() {
       </a>`;
     }).join("") || '<div style="color:var(--sub);font-size:.88rem">还没有阅读记录，去书架挑一本书吧 →</div>'}</div>
     <div class="sec-title"><h2>🗂️ 分类学习进度</h2><div class="rule"></div></div>
-    <div class="stat-card">${catBars}</div>
-    <div class="sec-title"><h2>🔥 阅读活动</h2><div class="rule"></div><span class="en">近 12 周 · 每格一天</span></div>
-    <div class="stat-card"><div class="heat">${heat.join("")}</div><div class="set-note" style="margin-top:10px">格色越深当日阅读越久 · 数据来自真实阅读行为(仅页面可见时计时)</div></div>
+    <div class="panel">${catBars}</div>
+    <div class="sec-title"><h2>🏮 阅读活动</h2><div class="rule"></div><span class="en">近 12 周 · 每格一天</span></div>
+    <div class="panel"><div class="heat">${heat.join("")}</div><div class="set-note" style="margin-top:10px">格色越深当日阅读越久 · 数据来自真实阅读行为(仅页面可见时计时)</div></div>
     <div class="sec-title"><h2>🏆 阅读排行榜</h2><div class="rule"></div></div>
     <div class="rank-tabs">
       <button class="fchip tags${rankTab === "opens" ? " on" : ""}" data-rank="opens">📖 最常打开</button>
