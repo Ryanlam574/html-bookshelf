@@ -438,7 +438,10 @@
   .proj-doc-x:hover{border-color:#c0392b;color:#c0392b}
   .proj-card h3{margin:0 0 6px;font-size:1rem}
   .proj-card p{font-size:.78rem;color:var(--sub);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .proj-card .m{display:flex;justify-content:space-between;font-size:.72rem;color:var(--sub);margin-top:10px}
+  .proj-card .pm{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+  .proj-card .pm .pbar{flex:1}
+  .proj-card .pp{font-size:.72rem;font-family:ui-monospace,monospace;color:var(--accent);font-weight:600;flex:none}
+  .proj-card .m{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;color:var(--sub);margin-top:10px}
   .task-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
   .task{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.86rem;cursor:pointer;transition:border-color .15s,background .15s}
   .task:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
@@ -1030,13 +1033,13 @@ function viewResearch() {
   </div>`;
   return `<div class="page">
     <div class="page-head"><h1>研究空间</h1><span class="en">Projects · ${projects.length}</span></div>
-    <div class="shelf-bar"><input class="cm-input" id="projNew" placeholder="新研究项目名称,回车创建" style="max-width:320px"></div>
+    <div class="shelf-bar"><input class="cm-input" id="projNew" placeholder="新研究项目名称,回车创建" style="max-width:320px"><span class="set-note">回车创建 · 项目内可编辑描述、管理任务与文档</span></div>
     ${projects.length ? `<div class="proj-grid">${[...projects].sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0)).map(p => `
       <a class="proj-card" href="#/project/${p.id}">
         <h3>${esc(p.name)}</h3>
-        <p>${esc(p.desc || "")}</p>
-        <div class="pbar" style="height:7px"><div style="width:${projProgress(p)}%"></div></div>
-        <div class="m"><span>📄 ${p.docs.length} 文档</span><span>🗒️ ${p.tasks.filter(t => t.done).length}/${p.tasks.length} 任务</span><span>🗓️ ${new Date(p.created).toLocaleDateString("zh-CN")}</span><span>${projProgress(p)}%</span></div>
+        <p>${esc(p.desc || "暂无描述")}</p>
+        <div class="pm"><div class="pbar"><div style="width:${projProgress(p)}%"></div></div><span class="pp">${projProgress(p)}%</span></div>
+        <div class="m"><span>📄 ${p.docs.length} 文档</span><span>🗒️ ${p.tasks.filter(t => t.done).length}/${p.tasks.length} 任务</span><span>🗓️ ${new Date(p.created).toLocaleDateString("zh-CN")}</span></div>
       </a>`).join("")}</div>` : '<div class="empty" style="display:block"><div class="big">🗂️</div>创建第一个研究项目,追踪文档、任务与进度</div>'}
   </div>`;
 }
