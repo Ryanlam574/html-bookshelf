@@ -425,18 +425,7 @@
   .cp-hint{padding:8px 14px;font-size:.68rem;color:var(--sub);border-top:1px solid var(--line)}
 
   /* ═══════════ 笔记/研究/图谱 ═══════════ */
-  .note-list{display:flex;flex-direction:column;gap:12px}
-  .note-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-  .note-card .nh{display:flex;align-items:center;gap:8px;font-size:.8rem;margin-bottom:6px}
-  .note-card .nh a{color:var(--ink);font-weight:600;text-decoration:none}
-  .note-card .nd{color:var(--sub);font-size:.72rem;margin-left:auto}
-  .note-card .ndel{border:none;background:transparent;cursor:pointer;opacity:.6}
-  .note-card blockquote{margin:6px 0;border-left:3px solid var(--accent);padding:4px 10px;color:var(--ink);font-size:.86rem}
-  .note-card .nn{font-size:.82rem;color:var(--sub);margin:4px 0}
-  .rn blockquote{margin:4px 0;border-left:3px solid var(--accent);padding:3px 8px;font-size:.8rem}
-  .rn p{font-size:.76rem;color:var(--sub);margin:2px 0}
-  .rn-acts{display:flex;gap:6px;margin-top:4px}
-  .rn-acts button{border:1px solid var(--line);background:transparent;border-radius:7px;font-size:.7rem;padding:3px 8px;cursor:pointer;color:var(--sub)}
+  /* ═══════════ 项目研究 ═══════════ */
   .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
   .proj-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:all .15s;display:block}
   .proj-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
@@ -673,12 +662,11 @@ let scrollMap  = store("bs-scroll", {});   // 阅读位置 {file:scrollTop}
 let trashMap   = store("bs-trash", {});    // 回收站 {file:{title,date}}
 let readTime   = store("bs-readtime", {}); // 每日阅读秒数 {"YYYY-MM-DD":s}
 let settings   = store("bs-settings", {readFont:"serif", readSize:"m", readWidth:"std", readLine:"loose", followSystem:false, accent:""});
-let notesArr   = store("bs-notes", []);    // 阅读摘录 [{id,file,text,note,date}]
 let projects   = store("bs-projects", []); // 研究项目 [{id,name,desc,docs:[],tasks:[{t,done}],created}]
 let curProj = null, renderLimit = 60;
 const tagsOf = b => tagOverrides[b.file] || b.tags;
 let showHidden = false;
-const persist = () => { save("bs-read", readMap); save("bs-hist", histMap); save("bs-progress", progMap); save("bs-collections", cols); save("bs-counts", countsMap); save("bs-meta", metaMap); save("bs-hidden", hiddenSet); save("bs-booktags", tagOverrides); save("bs-scroll", scrollMap); save("bs-trash", trashMap); save("bs-readtime", readTime); save("bs-settings", settings); save("bs-notes", notesArr); save("bs-projects", projects); };
+const persist = () => { save("bs-read", readMap); save("bs-hist", histMap); save("bs-progress", progMap); save("bs-collections", cols); save("bs-counts", countsMap); save("bs-meta", metaMap); save("bs-hidden", hiddenSet); save("bs-booktags", tagOverrides); save("bs-scroll", scrollMap); save("bs-trash", trashMap); save("bs-readtime", readTime); save("bs-settings", settings); save("bs-projects", projects); };
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const hl = (t, q) => { const e = esc(t); return q ? e.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), m=>`<mark>${m}</mark>`) : e; };
 const prog = f => progMap[f] || 0;
@@ -1004,40 +992,6 @@ function viewShelf() {
   </div>`;
 }
 
-/* ── 笔记摘录视图 ── */
-function viewNotes() {
-  const qs = (window.__noteQ || "").toLowerCase();
-  const list = notesArr.filter(n => !qs || (n.text + n.note).toLowerCase().includes(qs)).sort((a, b) => b.date - a.date);
-  return `<div class="page">
-    <div class="page-head"><h1>🖍️ 笔记摘录</h1><span class="en">Notes · ${notesArr.length} 条</span></div>
-    <div class="shelf-bar"><input id="noteQ" class="cm-input" style="max-width:320px" placeholder="搜索笔记与摘录…" value="${esc(window.__noteQ || "")}">
-      <span class="set-note" style="margin-left:12px">在阅读器中划选正文文字即可创建摘录或笔记</span></div>
-    ${list.length ? `<div class="note-list">${list.map(n => {
-      const b = bookOf(n.file);
-      return `<div class="note-card">
-        <div class="nh"><span class="rc" style="background:${(catOf(b?.cat) || CATS[0]).color}"></span><a href="#/reader/${n.file}">${esc(b ? b.title : n.file)}</a><span class="nd">${new Date(n.date).toLocaleDateString("zh-CN")}</span><button class="ndel" data-ndel="${n.id}" title="删除">🗑️</button></div>
-        <blockquote class="nq">${esc(n.text)}</blockquote>
-        ${n.note ? `<p class="nn">💬 ${esc(n.note)}</p>` : ""}
-      </div>`;
-    }).join("")}</div>` : `<div class="empty" style="display:block"><div class="big">🖍️</div>还没有笔记。打开任意文档划选文字即可创建摘录</div>`}
-  </div>`;
-}
-function bindNoteQ() {
-  const i = document.getElementById("noteQ");
-  if (i) i.addEventListener("input", () => {
-    window.__noteQ = i.value;
-    const pos = i.selectionStart;
-    renderView();
-    const n = document.getElementById("noteQ");
-    n.focus(); n.setSelectionRange(pos, pos);
-  });
-  viewEl.querySelectorAll("[data-ndel]").forEach(b => b.addEventListener("click", e => {
-    e.preventDefault();
-    const idx = notesArr.findIndex(n => n.id === b.dataset.ndel);
-    if (idx >= 0) { notesArr.splice(idx, 1); persist(); renderView(); toast("🗑️ 笔记已删除"); }
-  }));
-}
-
 /* ── 研究空间视图 ── */
 function projProgress(p) {
   if (p.tasks.length) return Math.round(p.tasks.filter(t => t.done).length / p.tasks.length * 100);
@@ -1210,7 +1164,6 @@ function renderView() {
   renderHeader();
   if (curView === "shelf") { viewEl.innerHTML = viewShelf(); bindCardActs(viewEl); }
   else if (curView === "collections") { viewEl.innerHTML = viewCollections(); bindColActs(); }
-  else if (curView === "notes") { viewEl.innerHTML = viewNotes(); bindNoteQ(); }
   else if (curView === "research") { viewEl.innerHTML = viewResearch(); bindResearch(); bindCardActs(viewEl); }
   else if (curView === "graph") { viewEl.innerHTML = viewGraph(); drawGraph(); }
   else { viewEl.innerHTML = viewHome(); bindCardActs(viewEl); }
@@ -1280,7 +1233,7 @@ function route() {
   else if (v === "project" && projects.some(p => p.id === a)) { curProj = a; curView = "research"; }
   else {
     smartShelf = null; curProj = null;
-    curView = ["shelf", "collections", "notes", "research", "graph"].includes(v) ? v : "home";
+    curView = ["shelf", "collections", "research", "graph"].includes(v) ? v : "home";
     if (v === "shelf" && a) filter.cat = a;
   }
   renderView();
@@ -1309,7 +1262,6 @@ function renderSidebar() {
       ${item("#/home", "🏠", "首页仪表盘", curView === "home")}
       ${item("#/shelf", "📚", "书架", curView === "shelf", total)}
       ${item("#/collections", "🗃️", "专题收藏夹", curView === "collections", cols.length)}
-      ${item("#/notes", "🖍️", "笔记摘录", curView === "notes", notesArr.length)}
       ${item("#/research", "🧪", "研究空间", curView === "research", projects.length)}
       ${item("#/graph", "🕸️", "知识图谱", curView === "graph")}
       <div class="sb-group">分类</div>
