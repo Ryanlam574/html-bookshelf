@@ -429,6 +429,9 @@
   .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
   .proj-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:all .15s;display:block}
   .proj-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+  .proj-doc{position:relative}
+  .proj-doc-x{position:absolute;top:6px;right:6px;z-index:3;width:22px;height:22px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:7px;cursor:pointer;font-size:.7rem;line-height:1;display:grid;place-items:center;transition:all .13s}
+  .proj-doc-x:hover{border-color:#c0392b;color:#c0392b}
   .proj-card h3{margin:0 0 6px;font-size:1rem}
   .proj-card p{font-size:.78rem;color:var(--sub);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .proj-card .m{display:flex;justify-content:space-between;font-size:.72rem;color:var(--sub);margin-top:10px}
@@ -1002,20 +1005,20 @@ function viewResearch() {
   const detail = projects.find(p => p.id === curProj);
   if (detail) return `<div class="page">
     <div class="page-head"><h1>研究空间 · ${esc(detail.name)}</h1><span class="en">Research · ${projProgress(detail)}%</span></div>
-    <div class="shelf-bar"><button class="fchip" data-ract="back">⬅ 返回列表</button><button class="fchip" data-ract="editdesc">📝 编辑描述</button><button class="fchip" data-ract="delproj">🗑️ 删除项目</button></div>
+    <div class="shelf-bar"><button class="fchip" data-ract="back">⬅ 返回列表</button><button class="fchip" data-ract="rename">🖉 重命名</button><button class="fchip" data-ract="editdesc">📝 编辑描述</button><button class="fchip" data-ract="delproj">🗑️ 删除项目</button></div>
     <div class="stat-card">
       <p style="margin:0 0 10px">${esc(detail.desc || "暂无描述 · 点上方「📝 编辑描述」补充研究目标")}</p>
       <div class="pbar" style="height:8px"><div style="width:${projProgress(detail)}%"></div></div>
     </div>
     <div class="sec-title"><h2>🗒️ 研究任务</h2><div class="rule"></div></div>
     <div class="task-list">
-      ${detail.tasks.map((t, i) => `<label class="task${t.done ? " done" : ""}"><input type="checkbox" data-task="${i}" ${t.done ? "checked" : ""}><span>${esc(t.t)}</span><button class="ndel" data-tdel="${i}">🗑️</button></label>`).join("")}
+      ${detail.tasks.map((t, i) => ({t, i})).sort((a, b) => (a.t.done - b.t.done) || (a.i - b.i)).map(({t, i}) => `<label class="task${t.done ? " done" : ""}"><input type="checkbox" data-task="${i}" ${t.done ? "checked" : ""}><span>${esc(t.t)}</span><button class="ndel" data-tdel="${i}">🗑️</button></label>`).join("")}
       <div class="set-row"><input class="cm-input" id="taskNew" placeholder="新任务,回车添加" style="max-width:320px"><button class="fchip" data-ract="addtask">➕ 添加</button></div>
     </div>
     <div class="sec-title"><h2>📄 研究文档(${detail.docs.length})</h2><div class="rule"></div></div>
     <div class="shelf-bar">${(() => { const cands = BOOKS.filter(b => !detail.docs.includes(b.file)); return cands.length ? `<select class="cm-input" id="docAdd" style="max-width:320px"><option value="">📄 选择文档加入本项目…</option>${cands.map(b => `<option value="${esc(b.file)}">${esc(b.title)}</option>`).join("")}</select>` : ""; })()}</div>
-    ${detail.docs.length ? `<div class="shelf-grid">${detail.docs.map(f => bookOf(f) ? bookCard(bookOf(f), true) : "").join("")}</div>`
-      : '<div class="set-note">在书架右键任意文档 → 「加入研究」,即可关联到这里。项目进度 = 任务完成率,无任务时 = 文档已读率。</div>'}
+    ${detail.docs.length ? `<div class="shelf-grid">${detail.docs.map(f => { const b = bookOf(f); return b ? `<div class="proj-doc">${bookCard(b, true)}<button class="proj-doc-x" data-rmdel="${esc(f)}" title="移出项目">✕</button></div>` : ""; }).join("")}</div>`
+      : '<div class="set-note">通过上方下拉选择器添加文档,或在书架右键任意文档 → 「加入研究」。项目进度 = 任务完成率,无任务时 = 文档已读率。</div>'}
   </div>`;
   return `<div class="page">
     <div class="page-head"><h1>研究空间</h1><span class="en">Projects · ${projects.length}</span></div>
@@ -1052,6 +1055,12 @@ function bindResearch() {
       detail.desc = d.trim();
       detail.updated = Date.now();
       persist(); renderView();
+    } else if (act === "rename") {
+      const n = prompt("新的项目名称:", detail.name);
+      if (n === null || !n.trim()) return;
+      detail.name = n.trim();
+      detail.updated = Date.now();
+      persist(); renderView();
     }
   }));
   const da = document.getElementById("docAdd");
@@ -1062,6 +1071,14 @@ function bindResearch() {
     persist(); renderView();
     toast("📄 已加入项目");
   });
+  viewEl.querySelectorAll("[data-rmdel]").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault();
+    const i = detail.docs.indexOf(b.dataset.rmdel);
+    if (i >= 0) detail.docs.splice(i, 1);
+    detail.updated = Date.now();
+    persist(); renderView();
+    toast("📄 已移出项目");
+  }));
   viewEl.querySelectorAll(".task input[data-task]").forEach(cb => cb.addEventListener("change", () => {
     detail.tasks[+cb.dataset.task].done = cb.checked;
     detail.updated = Date.now();
@@ -1079,6 +1096,7 @@ function bindResearch() {
     const t = tn.value.trim();
     if (!t) return;
     detail.tasks.push({t, done: false});
+    detail.updated = Date.now();
     persist(); renderView();
   });
   const pn = document.getElementById("projNew");
