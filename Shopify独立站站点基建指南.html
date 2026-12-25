@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify 独立站站点基建指南</title>
+<style>
+  :root {
+    --primary: #5e8e3e;
+    --primary-dark: #47702c;
+    --bg: #f8faf7;
+    --card: #ffffff;
+    --text: #2d3436;
+    --muted: #6b7280;
+    --border: #e2e8e0;
+    --accent-bg: #eef5ea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    margin: 0;
+    padding: 0;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.hero {
+    background: linear-gradient(135deg, #95bf47 0%, #5e8e3e 100%);
+    color: #fff; border-radius: 16px; padding: 48px 40px; margin-bottom: 32px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 2rem; }
+  header.hero p { margin: 0; opacity: .92; font-size: 1.05rem; }
+  .meta { font-size: .85rem; opacity: .8; margin-top: 10px; }
+  nav.toc {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 28px; margin-bottom: 32px;
+  }
+  nav.toc h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--primary-dark); }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 40px; }
+  nav.toc li { margin: 4px 0; break-inside: avoid; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--primary-dark); text-decoration: underline; }
+  section.card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 28px 32px; margin-bottom: 28px;
+  }
+  section.card > h2 {
+    margin: -28px -32px 20px; padding: 14px 32px;
+    background: var(--accent-bg); border-bottom: 1px solid var(--border);
+    border-radius: 12px 12px 0 0; font-size: 1.35rem; color: var(--primary-dark);
+  }
+  h3 { color: var(--primary-dark); margin: 24px 0 10px; font-size: 1.1rem; }
+  h4 { margin: 18px 0 8px; font-size: 1rem; }
+  p, li { font-size: .97rem; }
+  ul, ol { padding-left: 24px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .92rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-bg); color: var(--primary-dark); }
+  tr:nth-child(even) td { background: #fbfcfa; }
+  code, .path {
+    background: #f0f2ef; border-radius: 4px; padding: 1px 6px;
+    font-family: Consolas, "Courier New", monospace; font-size: .88em; color: #444;
+  }
+  .tip, .warn {
+    border-left: 4px solid var(--primary); background: var(--accent-bg);
+    padding: 10px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: .93rem;
+  }
+  .warn { border-left-color: #d97706; background: #fdf6ec; }
+  .tip strong, .warn strong { color: var(--primary-dark); }
+  .warn strong { color: #b45309; }
+  footer.src {
+    font-size: .85rem; color: var(--muted); border-top: 1px solid var(--border);
+    padding-top: 16px; margin-top: 8px;
+  }
+  footer.src a { color: var(--primary-dark); word-break: break-all; }
+  @media (max-width: 640px) {
+    nav.toc ol { columns: 1; }
+    section.card { padding: 20px 18px; }
+    section.card > h2 { margin: -20px -18px 16px; padding: 12px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>Shopify 独立站站点基建指南</h1>
+  <p>从"能开"做到"能跑、能收钱、能被追踪、能被搜到"的完整基础工程</p>
+  <div class="meta">整理日期：2026-12-25 · 综合 Shopify 官方文档与多家跨境建站教程整理</div>
+</header>
+
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#s1">总览：基建的七个层次</a></li>
+    <li><a href="#s2">账户与域名层</a></li>
+    <li><a href="#s3">收款与结账层（最核心）</a></li>
+    <li><a href="#s4">主题与页面层</a></li>
+    <li><a href="#s5">数据追踪层（投广告前必须完成）</a></li>
+    <li><a href="#s6">SEO 基建层</a></li>
+    <li><a href="#s7">应用生态层</a></li>
+    <li><a href="#s8">性能与安全层</a></li>
+    <li><a href="#s9">建站前的准备清单</a></li>
+    <li><a href="#s10">从 0 到 1 的实施顺序</a></li>
+    <li><a href="#s11">上线前检查清单</a></li>
+    <li><a href="#s12">新手常见误区与坑</a></li>
+    <li><a href="#s13">参考资料</a></li>
+    <li><a href="#s14">细节补充：易遗漏项清单</a></li>
+    <li><a href="#s15">收尾补充：预算、履约与日常运营界面</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s1">
+  <h2>一、总览：基建的七个层次</h2>
+  <p>Shopify 独立站的"基建"，可以理解为把一个店铺从"能开"做到"能跑、能收钱、能被追踪、能被搜到"的一整套基础工程。按重要程度分为七层：</p>
+  <table>
+    <tr><th>层次</th><th>核心内容</th><th>一句话要点</th></tr>
+    <tr><td>1. 账户与域名</td><td>套餐、自定义域名、企业邮箱</td><td>域名决定品牌与 SEO 起点，上线后别再换</td></tr>
+    <tr><td>2. 收款与结账</td><td>支付网关、结账页、运费税费</td><td>最核心、最难补救，优先于装修</td></tr>
+    <tr><td>3. 主题与页面</td><td>主题、核心页面、政策四件套</td><td>合规页面是广告开户审查的前提</td></tr>
+    <tr><td>4. 数据追踪</td><td>GA4、Pixel、GTM、GSC、GMC</td><td>投广告前必须配好，否则数据全瞎</td></tr>
+    <tr><td>5. SEO 基建</td><td>TDK、sitemap、结构化数据、博客</td><td>架构留好，内容按节奏补</td></tr>
+    <tr><td>6. 应用生态</td><td>评论、邮件、客服、Upsell 等</td><td>按需安装，每个 App 都可能拖慢页面</td></tr>
+    <tr><td>7. 性能与安全</td><td>CDN、SSL、图片、脚本控制</td><td>平台自带的省心，自己控制脚本数量</td></tr>
+  </table>
+  <div class="tip"><strong>核心原则：</strong>主题最容易改，收款和税务最难补救——先做难的。最常见的顺序错误就是先花两周挑主题调配色，产品和收款一直拖着。</div>
+</section>
+
+<section class="card" id="s2">
+  <h2>二、账户与域名层</h2>
+  <h3>2.1 套餐选择</h3>
+  <ul>
+    <li>套餐梯度：<strong>Basic（起步）→ Grow → Advanced → Plus</strong>。年付 Basic 约 $29/月，新账号常有试用与首月优惠（如试用 3 天后前 3 个月 $1/月，以官网当前政策为准）。</li>
+    <li>注意 Shopify Payments 在部分地区不可用——<strong>中国大陆主体目前不能直接使用 Shopify Payments</strong>，需要用香港/美国主体，或用 PayPal 起步。</li>
+    <li>员工账户数量受套餐限制：Basic 不允许添加员工，Grow 5 名，Advanced 15 名。</li>
+  </ul>
+  <h3>2.2 基础信息设置（注册后立即做）</h3>
+  <ul>
+    <li><strong>店铺名称与法定名称</strong>：注意 <code>myshopify.com</code> 默认域名<strong>只能更改一次</strong>，初始设置时务必谨慎。</li>
+    <li><strong>营业地址</strong>：务必填写真实地址。Shopify 风控对商户资质审核严苛，不实地址（尤其绑定 Shopify Payments 的店铺）可能导致封店。</li>
+    <li><strong>商店货币</strong>：注册时选对目标市场货币。生成首笔订单后再改货币需联系客服。</li>
+    <li><strong>时区</strong>：与广告账户时区保持一致（如 Facebook 广告账户是太平洋时区，店铺也设为太平洋时区），确保活动时间和报告同步。</li>
+    <li><strong>发件邮箱与身份验证</strong>：Gmail、Yahoo 等主流邮箱要求 SPF 和 DKIM 记验证，否则订单通知邮件可能进垃圾箱。</li>
+    <li><strong>安全</strong>：店主账号开启两步验证。</li>
+  </ul>
+  <h3>2.3 自定义域名</h3>
+  <ul>
+    <li>选择要点：简短易记、契合品牌、优先 <code>.com</code> 顶级域名；被占用可考虑加后缀（storenameonline.com）或换扩展名（.shop / .store）。</li>
+    <li>注册商选择（跨境业务优先海外注册商如 Namecheap、NameSilo）：看<strong>续费价格、WHOIS 隐私保护、DNS 管理便利性、两步验证与域名锁定、转移流程</strong>。</li>
+    <li>绑定路径：Shopify 后台 <span class="path">设置 → 域名 → 连接现有域名</span>，按提示在注册商处添加 A 记录和 CNAME 记录；SSL 证书 Shopify 自动配置，同时把 <code>www</code> 301 到主域。</li>
+    <li><strong>网站上线后更换域名会带来 SEO 麻烦</strong>，选择时务必慎重。</li>
+  </ul>
+  <h3>2.4 企业邮箱</h3>
+  <p>用品牌域名邮箱（如 support@brand.com）。后续邮件营销的送达率依赖 SPF/DKIM/DMARC 配置，一开始就配好。</p>
+
+  <h3>2.5 具体操作步骤（照做即可）</h3>
+  <ol>
+    <li><strong>注册店铺</strong>：打开 shopify.com → 输入邮箱 → 回答业务问卷（可点"I don't want help setting up"跳过）→ 选"Skip, I'll decide later"先进 3 天试用。</li>
+    <li><strong>改 myshopify 子域</strong>：<span class="path">设置 → 域名</span>，把默认子域改成与品牌一致——<strong>只能改一次</strong>。</li>
+    <li><strong>填基础信息</strong>：<span class="path">设置 → 通用</span>，填店铺名称、法定名称、真实营业地址；"商店默认值"里把<strong>货币、时区、重量单位</strong>一次改对（货币和时区参见 2.2 的坑）。</li>
+    <li><strong>后台语言</strong>（可选中文）：<span class="path">设置 → 语言 → manage account → Preferred language</span> 改为简体中文，不影响前端展示。</li>
+    <li><strong>绑域名</strong>：<span class="path">设置 → 域名 → 连接现有域名</span> → 输入域名 → Shopify 显示需要的 A 记录（<code>@</code> 指向 <code>23.227.38.65</code>）和 CNAME 记录（<code>www</code> 指向 <code>shops.myshopify.com</code>，以页面实时显示为准）→ 到注册商 DNS 后台逐条添加 → 回 Shopify 等验证通过。</li>
+    <li><strong>配邮箱验证</strong>：在域名 DNS 中按邮箱服务商要求添加 SPF（TXT）、DKIM（CNAME/TXT）、DMARC（TXT）记录，配完发测试邮件验证送达。</li>
+    <li><strong>开两步验证</strong>：右上角头像 → 账户安全 → 开启 2FA。</li>
+    <li><strong>选套餐</strong>：试用期结束前在 <span class="path">设置 → 套餐</span> 选择 Basic 并付费（选年付有折扣），否则试用结束后店铺被暂停。</li>
+  </ol>
+</section>
+
+<section class="card" id="s3">
+  <h2>三、收款与结账层（最核心）</h2>
+  <h3>3.1 支付网关</h3>
+  <ul>
+    <li><strong>Shopify Payments</strong>：费率最低（约 2.9% + $0.30，以官网为准），使用它时通过 Shopify Payments、Shop Pay 处理的支付免交易手续费。订阅类产品必须以它为主要支付服务商。</li>
+    <li><strong>PayPal</strong>：海外市场必备，很多买家只认 PayPal。中国大陆商家需要用个体户或企业营业执照注册 PayPal 企业账户后绑定。</li>
+    <li><strong>本地支付</strong>：按目标市场补充——欧洲的 Klarna、iDEAL，以及 Apple Pay / Google Pay 等钱包；面向海外华人的店铺可接入微信支付和支付宝。</li>
+    <li>能用哪些渠道取决于<strong>企业主体所在地和目标市场</strong>，可在后台 <span class="path">设置 → 收款</span> 查看可用选项。</li>
+  </ul>
+  <h3>3.2 结账页（Checkout）配置</h3>
+  <ul>
+    <li>顾客选好商品后进入 Shopify Checkout 填写地址、选配送、付款。建议先上架至少一个测试产品，从前台实际进入结账页，边看效果边配置。</li>
+    <li>信任元素：安全徽章、运费透明、<strong>Express Checkout 按钮</strong>（Shop Pay / PayPal / Apple Pay / G Pay）。</li>
+    <li>配置客户账户模式（登录后购买 vs 游客结账——新手建议允许游客结账，减少流失）。</li>
+    <li>注意：Shopify 已推进 <strong>Checkout Extensibility</strong>，旧的 checkout.liquid 和结账页 Additional Scripts 方式已废弃，自定义需走官方扩展机制。</li>
+  </ul>
+  <h3>3.3 运费模板</h3>
+  <ul>
+    <li>路径：<span class="path">设置 → 发货和配送</span>。按目标市场配置配送区域与运费策略，免邮门槛是常用的转化手段（可把运费打进产品价格后设 0 元运费）。</li>
+    <li><strong>关键坑</strong>：如果某个目标市场没有配置可用的配送方式，客户填完地址后看不到配送方案，<strong>无法下单</strong>。上线前用主要目标市场的地址实际测试一次结账。</li>
+    <li>从中国发货可对接顺丰国际、中国邮政EMS、各类专线/小包；也可直接在 Shopify 后台购买并打印 USPS、UPS、DHL Express 的折扣运单。</li>
+  </ul>
+  <h3>3.4 税费与关税</h3>
+  <ul>
+    <li>路径：<span class="path">设置 → 税费和关税</span>。涉及销售税（美国 Sales Tax、欧盟 VAT、加拿大 GST/HST 等）与跨境关税/进口税。</li>
+    <li>Shopify 只负责<strong>计算</strong>税款，<strong>申报与汇付</strong>是商家自己的合规责任（除非使用 Shopify Tax 自动申报）。</li>
+    <li>卖实体商品可给产品填写 HS Code（海关编码）和 Country of Origin（原产国），后续计算关税会用到。要不要收税取决于卖到哪、货从哪发。</li>
+  </ul>
+  <h3>3.5 店铺政策（合规四件套）</h3>
+  <p>正式收款前必须补齐：<strong>Refund/Return Policy、Shipping Policy、Privacy Policy、Terms of Service</strong>，外加 Contact Information。</p>
+  <ul>
+    <li>路径：<span class="path">设置 → 政策</span>，点击"插入模板"生成基础内容。</li>
+    <li>模板生成后<strong>不要直接发布</strong>，要按自己的配送方式、退换货规则和实际业务修改。</li>
+    <li>政策模板只有英文（部分有法/意/西语版），其他语言需自己草拟。</li>
+    <li>这些页面一方面让客户提前了解规则，减少纠纷；另一方面是 <strong>Meta/Google 广告开户审查</strong>的硬性要求。</li>
+  </ul>
+
+  <h3>3.6 具体操作步骤（照做即可）</h3>
+
+  <h4>① 绑定 PayPal 收款（大陆商家起步方案）</h4>
+  <ol>
+    <li>先在 PayPal 官网用个体户/企业营业执照注册<strong>企业账户</strong>，完成邮箱验证和银行账户绑定。</li>
+    <li>Shopify 后台：<span class="path">设置 → 收款</span>，找到"其他收款方式"区域的 <strong>PayPal</strong>，点击"激活"。</li>
+    <li>点击页面顶部的"激活"按钮，跳转 PayPal 页面，输入 PayPal 账户邮箱和国家。</li>
+    <li>在 PayPal 页面登录并点击"同意并连接"，完成授权。看到绑定成功提示即完成。</li>
+    <li>回到收款页面确认 PayPal 显示为已激活状态。</li>
+  </ol>
+
+  <h4>② 激活 Shopify Payments（需海外主体）</h4>
+  <ol>
+    <li><span class="path">设置 → 收款 → Shopify Payments</span>，点击"激活"。</li>
+    <li>填写业务类型（个人/公司）、注册地址、主体证件信息（美国主体填 EIN）。</li>
+    <li>绑定收款银行账户（可用 Payoneer/Wise 等虚拟账户接收）。</li>
+    <li>提交后等待审核（通常 1–3 个工作日），期间保持信息真实一致。</li>
+    <li>激活后到"支付"设置里开启 <strong>Shop Pay</strong>，并在结账页确认 Express Checkout 按钮出现。</li>
+  </ol>
+
+  <h4>③ 配置结账页</h4>
+  <ol>
+    <li>先上架一个测试产品（哪怕 $0.01 的占位产品），从前台加购进入结账页——边看前台边配后台。</li>
+    <li><span class="path">设置 → 结账</span>：客户账户模式选 <strong>"账户可选（可选登录）"</strong>，允许游客结账减少流失。</li>
+    <li>确认结账语言与目标市场一致；检查 Express Checkout（Shop Pay / PayPal / Apple Pay / G Pay）开关已打开。</li>
+    <li>填写"支持联系信息"（客服邮箱），客户在结账页能看到。</li>
+  </ol>
+
+  <h4>④ 配置运费（关键：配错直接无法下单）</h4>
+  <ol>
+    <li><span class="path">设置 → 发货和配送</span>，先在"发货"处确认<strong>发货地点</strong>（从哪发货）。</li>
+    <li>在"配送"区域，点每个配送区域（如"美国"）→ 添加费率：可按<strong>固定金额</strong>、<strong>按重量</strong>或<strong>按价格区间</strong>。</li>
+    <li>设置免邮门槛：新建一个"按价格"费率 → 添加"基于购买金额的条件"→ 金额设 $0（无门槛）或设最低消费金额（如满 $59 免邮）。</li>
+    <li>每个目标市场<strong>至少配一种可用配送方式</strong>——某市场没有可用费率，客户填完地址会看不到配送方案、无法下单。</li>
+    <li>在"包裹"设置中添加包裹尺寸重量，支持实时承运商报价时才会准确。</li>
+    <li>配置完用主要市场的真实地址在前台走一遍结账，确认运费正常显示。</li>
+  </ol>
+
+  <h4>⑤ 配置税费</h4>
+  <ol>
+    <li><span class="path">设置 → 税费和关税</span> → 选择目标国家/地区 → 勾选"收取税费"并填入税率（Shopify 可自动识别部分地区的税率）。</li>
+    <li>决定价格是否<strong>含税</strong>显示（欧洲习惯含税价，美国习惯税上加价），在"税费计算"里统一设定。</li>
+    <li>给产品批量填 <strong>HS Code</strong> 和原产国：产品编辑页 → "海关信息"，或用 CSV 批量导入。</li>
+    <li>提醒：Shopify 只算税，<strong>申报和汇付是商家自己的责任</strong>。</li>
+  </ol>
+
+  <h4>⑥ 生成政策页面</h4>
+  <ol>
+    <li><span class="path">设置 → 政策</span>，依次在退货政策、物流政策、隐私政策、服务条款四栏点"插入模板"。</li>
+    <li>逐份修改：填入自己的退换货时限、运费承担方、发货时效承诺——<strong>不要用模板默认文案直接发布</strong>。</li>
+    <li>点击保存后，这些政策会自动出现在结账页和页脚链接，无需手动建页面。</li>
+    <li>非英语市场额外自建翻译版政策页（后台模板仅英文）。</li>
+  </ol>
+
+  <h4>⑦ 测试一整笔订单</h4>
+  <ol>
+    <li>用 Shopify Payments：收款设置里开启<strong>测试模式</strong>，用测试卡号（如 <code>4242 4242 4242 4242</code>，任意未来有效期 + 任意 CVC）下单。</li>
+    <li>用第三方支付：使用其沙盒（Sandbox）环境，或下真实小额订单后立即退款。</li>
+    <li>检查清单：价格/变体正确 → 折扣码可用 → 运费税费计算正确 → 订单出现在后台 → 客户收到通知邮件 → 退款流程可走通。</li>
+    <li>换手机、换地址多测几单；测完<strong>关闭测试模式</strong>。</li>
+  </ol>
+</section>
+
+<section class="card" id="s4">
+  <h2>四、主题与页面层</h2>
+  <h3>4.1 主题选择</h3>
+  <ul>
+    <li>官方免费主题（Dawn、Refresh）起步足够，OS 2.0 架构支持 Section Everywhere，可视化拖拽搭建。</li>
+    <li>官方付费主题（Prestige、Impulse 等）适合对品牌展示要求更高的店铺；第三方主题（ThemeForest）选择多，但注意更新频率、兼容性和售后。</li>
+    <li>选主题的思路：先看同类网站的首页/产品页/导航结构，再到 Theme Store 找匹配的，而不是只看哪个最热门。</li>
+    <li>建议<strong>先添加产品再自定义页面</strong>——围绕真实产品设计展示效果更好。</li>
+  </ul>
+  <h3>4.2 首页装修</h3>
+  <p>常见首页结构（不必全放，按产品和品牌调整）：</p>
+  <p><code>Header（Logo/菜单/搜索/购物车）→ Banner → 主推 Collection → 主推产品 → 品牌卖点 → Reviews → FAQ → Newsletter → Footer</code></p>
+  <p>字体、颜色、按钮样式在主题编辑器的"模板设置"里统一调整。</p>
+  <h3>4.3 必备页面</h3>
+  <table>
+    <tr><th>页面</th><th>作用</th></tr>
+    <tr><td>首页</td><td>门面，引导访客了解核心产品与促销</td></tr>
+    <tr><td>集合页（Collection）</td><td>按类别整理商品，分手动与智能（条件自动归集）两种</td></tr>
+    <tr><td>产品页（PDP）</td><td>转化主战场：标题含关键词、描述写卖点/材质/场景、图片+Alt、变体齐全</td></tr>
+    <tr><td>About Us</td><td>品牌故事，建立信任</td></tr>
+    <tr><td>Contact</td><td>模板选 contact；客服入口</td></tr>
+    <tr><td>FAQ</td><td>解决常见疑问，减少售前咨询</td></tr>
+    <tr><td>政策四件套</td><td>见第三章 3.5</td></tr>
+  </table>
+  <h3>4.4 导航菜单</h3>
+  <ul>
+    <li>路径：<span class="path">内容 → 菜单</span>。主菜单放产品分类和主要入口（如 <code>Shop | New Arrivals | Best Sellers | About | Contact</code>），页脚菜单放政策页、FAQ、联系方式。</li>
+    <li>一级菜单不用放太多，重点是让顾客快速找到主要产品；分类多可用下拉菜单。</li>
+  </ul>
+  <h3>4.5 博客</h3>
+  <p>如果准备做 Google SEO 或内容营销，把博客架构留好。围绕客户会搜索的问题写：选型对比、使用教程、尺码指南、常见问题等，再把读者引导到对应产品页或 Collection。</p>
+
+  <h3>4.6 具体操作步骤（照做即可）</h3>
+  <ol>
+    <li><strong>上架产品</strong>：<span class="path">产品 → 添加产品</span>，逐项填：标题（含关键词）→ 描述 → 上传图片（产品图/细节图/场景图，每张填 Alt 文本）→ 价格与对比价 → 库存/SKU/重量 → 变体（颜色/尺码）→ 底部"搜索引擎列表"检查 TDK → 保存。产品多时用 CSV 批量导入。</li>
+    <li><strong>建系列</strong>：<span class="path">产品 → 产品系列 → 创建产品系列</span>；产品多选"智能"类型（按条件自动归集，如标题含"日记本"自动进系列）。</li>
+    <li><strong>装主题</strong>：<span class="path">在线商店 → 模板 → 模板库 → 访问模板商店</span> → 试用 Dawn/Refresh → 添加 → "发布"。</li>
+    <li><strong>装修首页</strong>：模板页点"自定义"进编辑器 → 左侧是页面模块列表（可加/删/拖动排序）→ 顶部页面下拉可切换编辑首页/产品页/集合页 → 右侧实时预览。替换 Banner 图、主推系列、卖点模块；字体颜色在"模板设置"统一改。</li>
+    <li><strong>建关键页面</strong>：<span class="path">在线商店 → 页面 → 添加页面</span>，创建 About Us、Contact（模板选 contact）、FAQ，填写标题/内容/SEO 信息后发布。</li>
+    <li><strong>配菜单</strong>：<span class="path">内容 → 菜单</span> → 主菜单按 <code>Shop | New Arrivals | Best Sellers | About | Contact</code> 结构添加菜单项，可用拖拽建下拉；页脚菜单加政策页、FAQ、联系方式。</li>
+    <li><strong>开博客</strong>：<span class="path">内容 → 博客文章 → 创建博客文章</span>，先建好博客框架，文章按搜索意图逐步补。</li>
+    <li><strong>装评论 App</strong>：App Store 搜 Judge.me → 安装 → 导入/开启评价邀请 → 确认产品页出现评论区块。</li>
+  </ol>
+</section>
+
+<section class="card" id="s5">
+  <h2>五、数据追踪层（投广告前必须完成）</h2>
+  <div class="warn"><strong>2025 年 2 月重要变化：</strong>Shopify 已从后台"偏好设置"页面移除未经 App 设置的 Meta 像素和 Google Universal Analytics 标签（为符合 PCI DSS v4 安全标准）。旧的像素已被自动转换为 Customer Events 下的自定义像素，但<strong>测量性能和功能可能下降</strong>。官方推荐路径是：Meta 像素迁到 Facebook &amp; Instagram 销售渠道 App，GA4 迁到 Google &amp; YouTube 渠道 App。</div>
+  <h3>5.1 推荐架构</h3>
+  <ul>
+    <li><strong>GA4</strong>：优先通过 Google &amp; YouTube 销售渠道 App 或 Customer Events 自定义像素接入。</li>
+    <li><strong>Meta Pixel + Conversions API</strong>：通过 Facebook &amp; Instagram 渠道 App 配置；在 Meta 事件管理器里验证 Purchase 事件同时显示 Browser 和 Server 两种信号。</li>
+    <li><strong>TikTok Pixel</strong>：按投放渠道对应接入。</li>
+    <li><strong>Google Tag Manager</strong>：如需更灵活的标签管理，可通过自定义像素 + 主题 snippet 的方式安装；也可以不用 GTM，直接用各渠道 App，减少复杂度。</li>
+  </ul>
+  <h3>5.2 通过 Custom Pixel（自定义像素）配置 GA4 的步骤</h3>
+  <ol>
+    <li>后台 <span class="path">设置 → 客户事件（Customer Events）→ 添加自定义像素</span>，命名如 "Google Analytics 4"。</li>
+    <li>粘贴 GA4 配置代码，替换为自己的衡量 ID（<code>G-XXXXXXXXXX</code>）。</li>
+    <li>订阅 Shopify 标准客户事件并映射为 GA4 电商事件（见下表）。</li>
+    <li>权限设置：Permission 选 "Not required"（或按同意管理需要配置）；Data sale 选 "Data collected does not qualify as data sale"。</li>
+    <li>保存并<strong>连接</strong>像素；访问前台做浏览、加购等动作，在 GA4 实时报告中确认事件送达。</li>
+  </ol>
+  <h3>5.3 标准电商事件映射</h3>
+  <table>
+    <tr><th>Shopify 客户事件</th><th>GA4 事件</th></tr>
+    <tr><td>collection_viewed</td><td>view_item_list</td></tr>
+    <tr><td>product_viewed</td><td>view_item</td></tr>
+    <tr><td>product_added_to_cart</td><td>add_to_cart</td></tr>
+    <tr><td>cart_viewed</td><td>view_cart</td></tr>
+    <tr><td>product_removed_from_cart</td><td>remove_from_cart</td></tr>
+    <tr><td>checkout_started</td><td>begin_checkout</td></tr>
+    <tr><td>checkout_shipping_info_submitted</td><td>add_shipping_info</td></tr>
+    <tr><td>payment_info_submitted</td><td>add_payment_info</td></tr>
+    <tr><td>checkout_completed</td><td>purchase（最重要）</td></tr>
+  </table>
+  <h3>5.4 沙盒限制须知（Custom Pixel / Customer Events）</h3>
+  <ul>
+    <li>自定义像素运行在<strong>沙盒 iframe</strong> 中：DOM 操作、元素可见性/点击/滚动等大多数 GTM 触发器不可用；GTM 预览模式失效，需用浏览器开发者工具测试。</li>
+    <li>跨域跟踪在沙盒内不可用（官网与结账同域名，不影响结账跟踪）。</li>
+    <li>user_engagement 事件采集不完整，平均互动时长等指标可能显示为 0，不要依赖。</li>
+    <li><strong>防重复计数</strong>：同一事件可能在主题代码、App、Customer Events 多处同时发送。安装后关闭其他 GA4 上报路径（如 Google &amp; YouTube 渠道里的转化跟踪、结账页 Additional Scripts 里的旧代码），并用开发者工具检查同一页面加载是否对同一分析端点发起多次请求。</li>
+    <li>迁移后事件量出现<strong>个位数百分比下降属正常</strong>（部分机器人流量不再触发沙盒）；不要跨不同分析服务直接对比事件数。</li>
+    <li>Web Pixel 始终遵循店铺隐私设置；同意横幅需与 <strong>Customer Privacy API</strong> 集成，更新像素后审计一次横幅功能。</li>
+  </ul>
+  <h3>5.5 Google 生态验证</h3>
+  <ul>
+    <li><strong>Google Search Console</strong>：验证站点并提交 <code>https://你的域名.com/sitemap.xml</code>（Shopify 自动生成，无需插件）。索引不是即时的，新页面通常需 48–72 小时。</li>
+    <li><strong>Google Merchant Center</strong>：跑 Shopping 广告和免费商品列表的前提，需先完成网站验证与商品 feed。</li>
+    <li>需要 Bing 流量的话同时配置 Bing Webmaster Tools。</li>
+  </ul>
+  <h3>5.6 具体操作步骤（照做即可）</h3>
+  <h4>① GA4：优先走 Google &amp; YouTube 销售渠道</h4>
+  <ol>
+    <li>后台左侧"销售渠道"→ 添加渠道 → <strong>Google &amp; YouTube</strong> → 安装。</li>
+    <li>点击"连接 Google 账户"→ 用 Google 账号登录授权。</li>
+    <li>在渠道设置里开启 <strong>Google Analytics 4</strong>，选择/新建 GA4 媒体资源 → 保存。标准电商事件（view_item、add_to_cart、purchase 等）由渠道自动上报。</li>
+    <li>打开 GA4 → 报告 → 实时，访问自己的店铺，确认 page_view 等事件出现。</li>
+    <li>若渠道 App 无法满足需求，再用 <span class="path">设置 → 客户事件 → 添加自定义像素</span> 手写 GA4 配置（贴衡量 ID <code>G-XXXXXXXXXX</code>，权限选 "Not required"，Data sale 选 "does not qualify"，保存并连接）。</li>
+  </ol>
+  <h4>② Meta Pixel + Conversions API</h4>
+  <ol>
+    <li>先在 business.facebook.com 完成 <strong>Business Manager 创建与企业验证、域名验证</strong>。</li>
+    <li>后台"销售渠道"→ 添加 <strong>Facebook &amp; Instagram</strong> 渠道 → 连接 BM 与产品目录。</li>
+    <li>在渠道的"设置 → 数据共享"里选择像素并开启 <strong>最大数据共享</strong>（即浏览器 + 服务器 CAPI 双通道）。</li>
+    <li>到 Meta 事件管理器 → 该像素 → "测试事件"，在店铺浏览/加购/下单，确认 ViewContent、AddToCart、Purchase 事件收到，且 Purchase 显示 <strong>Browser 和 Server 双信号</strong>。</li>
+  </ol>
+  <h4>③ Google Search Console</h4>
+  <ol>
+    <li>search.google.com/search-console 添加资源，选"网址前缀"方式，输入店铺主域。</li>
+    <li>验证：推荐用 DNS TXT 记录（在域名注册商处添加 Google 给的记录值），或通过 Google &amp; YouTube 渠道自动验证。</li>
+    <li>验证通过后：<span class="path">站点地图</span> → 提交 <code>https://你的域名.com/sitemap.xml</code> → 等待 48–72 小时索引。</li>
+  </ol>
+  <h4>④ Google Merchant Center</h4>
+  <ol>
+    <li>注册 GMC → 验证并声明网站所有权（可与 GSC 用同一验证）。</li>
+    <li>通过 Google &amp; YouTube 渠道把 Shopify 商品同步为产品 feed（自动生成）。</li>
+    <li>补齐退换货政策、税务信息后提交商品审核，通过后可跑 Shopping 广告并进入免费列表。</li>
+  </ol>
+  <h4>⑤ 防重复检查（配置完必做）</h4>
+  <ol>
+    <li><span class="path">设置 → 结账</span> → 检查"订单状态页自定义脚本"里没有旧的 Pixel/GA 代码。</li>
+    <li>检查主题 liquid 文件里没有手写的旧跟踪代码（<span class="path">在线商店 → 模板 → 编辑代码</span> 搜 <code>gtag</code> / <code>fbq</code>）。</li>
+    <li>打开浏览器开发者工具 Network 面板，浏览一页，确认同一分析端点（如 google-analytics.com）在一次页面加载中只收到一次请求。</li>
+  </ol>
+</section>
+
+<section class="card" id="s6">
+  <h2>六、SEO 基建层</h2>
+  <ul>
+    <li><strong>TDK</strong>：在 <span class="path">在线商店 → 偏好设置</span> 设置首页标题和元描述；产品/集合页逐个检查 SEO 标题与描述——标题保持简洁，重要关键词放开头（过长的标题会在搜索结果里被截断）。</li>
+    <li><strong>URL</strong>：规划集合/产品层级；<strong>避免频繁更改产品 URL handle</strong>，会影响搜索排名。</li>
+    <li><strong>图片</strong>：文件名清晰、补充 Alt 文本。</li>
+    <li><strong>结构化数据</strong>：官方主题一般自带 Product schema，无需额外安装。</li>
+    <li><strong>Sitemap / robots</strong>：<code>/sitemap.xml</code> 自动生成，提交到 GSC。</li>
+    <li><strong>内链与内容</strong>：博客围绕搜索意图规划；不需要一开始把所有 SEO 做完，长期再按关键词扩展 Collection 和文章。</li>
+    <li><strong>GEO/AI 搜索</strong>：确保重要页面有唯一主关键词、可抓取的 HTML、描述性链接和图片 alt——这也是让 AI 搜索引擎正确引用站点的基础。</li>
+  </ul>
+  <h3>6.1 具体操作步骤（照做即可）</h3>
+  <ol>
+    <li><strong>首页 TDK</strong>：<span class="path">在线商店 → 偏好设置</span> → 填首页标题（品牌名 + 核心品类词）和元描述，同时上传社交分享图。</li>
+    <li><strong>产品/集合页 TDK</strong>：打开每个产品编辑页 → 底部"搜索引擎列表"→ 手动编辑标题和描述（不填则默认抓产品名+描述，容易超长被截断）。</li>
+    <li><strong>URL handle</strong>：产品页"搜索引擎列表"里检查 URL 后缀，用短英文关键词（如 <code>/products/women-linen-dress</code>）；<strong>上线后不要再改</strong>。</li>
+    <li><strong>图片 Alt</strong>：产品图片编辑处逐张填写描述性 Alt 文本；图片文件名在上传前就用关键词命名（如 <code>linen-dress-red.jpg</code> 而非 <code>IMG_1234.jpg</code>）。</li>
+    <li><strong>内链</strong>：产品描述和博客文章里链接到相关 Collection 和其他产品页；博客每篇至少链 2–3 个产品/集合页。</li>
+    <li><strong>提交搜索引擎</strong>：GSC 提交 sitemap（见 5.6-③）；需要 Bing 流量则把 GSC 导入 Bing Webmaster Tools。</li>
+    <li><strong>速度自查</strong>：用 PageSpeed Insights 测首页和产品页，重点看移动端 LCP；掉分先查最近装的 App 注入的脚本。</li>
+  </ol>
+</section>
+
+<section class="card" id="s7">
+  <h2>七、应用生态层（按需安装，别贪多）</h2>
+  <table>
+    <tr><th>功能</th><th>常见选择</th><th>说明</th></tr>
+    <tr><td>产品评论</td><td>Judge.me、Loox</td><td>转化率刚需，优先装。Judge.me 免费方案支持文字/图片/视频评论、评价邀请和导入</td></tr>
+    <tr><td>邮件营销</td><td>Klaviyo、Shopify Email</td><td>弃购挽回、欢迎序列；先自定义弃单邮件模板</td></tr>
+    <tr><td>客服</td><td>Shopify Inbox、Tidio</td><td>Shopify Inbox 免费，Basic 及以上套餐可用</td></tr>
+    <tr><td>Upsell / 追加销售</td><td>Reconvert 等</td><td>后期有单量再加</td></tr>
+    <tr><td>多语言 / 多币种</td><td>Shopify Markets</td><td>出多国市场必配；可创建的市场数受套餐限制</td></tr>
+    <tr><td>代发货 / 采购</td><td>Shopify Collective、DSers 等</td><td>无货源测试产品的低风险方式</td></tr>
+  </table>
+  <div class="tip"><strong>原则：</strong>Shopify App Store 有近万个 App，<strong>每装一个都可能注入 JS 拖慢页面</strong>。速度评分掉了先查第三方脚本；停用商店时官方 App 会自动卸载，但在 Shopify 账单体系外收费的 App 费用可能继续产生——不用的 App 要在服务商处一并取消。</div>
+  <p>另外建议安装手机版 Shopify App，实时接收订单推送、处理客户消息、查看订单状态。</p>
+
+  <h3>7.1 具体操作步骤</h3>
+  <ol>
+    <li><span class="path">设置 → 应用和销售渠道 → Shopify 应用商店</span>，按功能搜索（如搜 "reviews"）。</li>
+    <li>安装前先看三样：<strong>免费额度、评价数（&gt;4 星）、最近更新时间</strong>——久未更新的 App 兼容性风险高。</li>
+    <li>以 Judge.me 为例：安装 → 授权 → 后台初始设置里开启"评价请求邮件"（订单 fulfill 后 N 天自动发）→ 可选导入既有评论 CSV → 在主题编辑器确认"评价"区块出现在产品页。</li>
+    <li>每装一个 App 后立刻用 PageSpeed Insights 复测一次移动端速度，<strong>明显掉分就换替代方案</strong>。</li>
+    <li>建立台账：记录每个 App 的名称、月费、用途；每季度清理一次——不用的先在 Shopify 后台卸载，再到服务商后台取消订阅、导出数据。</li>
+  </ol>
+</section>
+
+<section class="card" id="s8">
+  <h2>八、性能与安全层</h2>
+  <ul>
+    <li><strong>平台自带</strong>：CDN、SSL、DDoS 防护、PCI DSS v4 合规——这部分不用自建。</li>
+    <li><strong>自己能控的</strong>：图片压缩（WebP）、首屏 LCP 优化、控制 App 数量、非关键脚本延迟加载。</li>
+    <li><strong>反欺诈</strong>：含 Shopify Payments 的套餐提供欺诈分析建议；<strong>拒付率过高可能导致 Shopify Payments 被停用</strong>，发货前仔细审核被标记为高风险的订单；拒付损失由银行最终裁定，Shopify 不承担。</li>
+    <li><strong>库存</strong>：每个结账步骤完成后购物车库存会重新验证，仅在提交付款信息时保留库存。</li>
+  </ul>
+</section>
+
+<section class="card" id="s9">
+  <h2>九、建站前的准备清单</h2>
+  <ul>
+    <li><strong>邮箱</strong>：推荐 Gmail、Outlook 等海外邮箱，避免国内邮箱（接收 Shopify 通知和注册更稳）。</li>
+    <li><strong>域名</strong>：简短易记的品牌域名，优先 .com。</li>
+    <li><strong>国际支付工具</strong>：双币信用卡或 PayPal，用于支付套餐、主题和 App 费用。</li>
+    <li><strong>PayPal 企业账户</strong>：收款用，需个体户或企业营业执照注册。</li>
+    <li><strong>主体资质与收款账户</strong>：视目标市场决定是否需要海外主体。</li>
+    <li><strong>产品资料</strong>：产品图片、名称、描述、价格、SKU、重量、尺码、颜色、视频等（务必用真实材料）。</li>
+    <li><strong>网页内容</strong>：品牌 Logo，以及 About Us、Contact Us、FAQ、四份政策页的基础文案。</li>
+    <li><strong>付费主题（视需求）</strong>：根据预算和对设计的要求决定。</li>
+  </ul>
+</section>
+
+<section class="card" id="s10">
+  <h2>十、从 0 到 1 的实施顺序</h2>
+  <p>兼职推进约 2–4 周，全职可压缩到 5–7 天，但<strong>顺序不建议调换</strong>——收款和物流没配好就去装修，返工成本最高。</p>
+  <table>
+    <tr><th>阶段</th><th>做什么</th><th>完成标准</th></tr>
+    <tr><td>0. 备料</td><td>域名、海外邮箱、域名邮箱、国际信用卡、主体资质与收款账户</td><td>材料齐全</td></tr>
+    <tr><td>1. 开店</td><td>注册店铺、选套餐、完善店铺信息（地址/货币/时区/邮箱验证）</td><td>后台信息真实完整</td></tr>
+    <tr><td>2. 产品</td><td>上架 5 个以上完整产品，配好系列与变体</td><td>产品页可直接售卖</td></tr>
+    <tr><td>3. 收款</td><td>打通收款通道，测试模式跑通一笔</td><td>测试订单支付成功</td></tr>
+    <tr><td>4. 物流税务</td><td>配置运费规则与目标市场税费</td><td>主要市场可正常结账</td></tr>
+    <tr><td>5. 装修</td><td>选主题、排首页与产品页、搭导航、补政策与关键页面</td><td>移动端浏览体验完整</td></tr>
+    <tr><td>6. 追踪与上线检查</td><td>GA4/Pixel、GSC/GMC、移动端全流程、测试订单、撤销密码页</td><td>实时报告看到事件</td></tr>
+    <tr><td>7. 引流</td><td>按渠道优先级开始拉流量（SEO / 付费广告 / 社媒）</td><td>首批流量与订单</td></tr>
+  </table>
+  <p><strong>测试订单要点</strong>：用 Shopify Payments 测试模式或第三方沙盒，检查价格/规格/折扣/运费/税费计算、订单生成、客户通知邮件；多设备多地址测几单；上线前关闭支付测试模式。最后在 <span class="path">在线商店 → 偏好设置</span> 移除密码保护即正式上线。</p>
+</section>
+
+<section class="card" id="s11">
+  <h2>十一、上线前检查清单</h2>
+  <table>
+    <tr><th>类别</th><th>检查项</th></tr>
+    <tr><td>基础</td><td>店铺名称正确；域名已连接；SSL 正常；店主账号已开启两步验证</td></tr>
+    <tr><td>内容</td><td>首页移动端显示正常；产品价格/图片正确清晰；Collection 分类正常；导航无死链；About / Contact / FAQ 完整</td></tr>
+    <tr><td>合规</td><td>Shipping / Return / Privacy / Terms 已发布</td></tr>
+    <tr><td>交易</td><td>支付方式可用；运费规则正确；税费设置检查过；主要市场可正常结账；测试订单成功；订单通知邮件正常</td></tr>
+    <tr><td>数据</td><td>GA4 / Pixel 事件在实时报告中可见；GSC 已验证并提交 sitemap；首页元数据与社交分享图已设置；无重复跟踪</td></tr>
+  </table>
+</section>
+
+<section class="card" id="s12">
+  <h2>十二、新手常见误区与坑</h2>
+  <ol>
+    <li><strong>顺序错误</strong>：先花两周挑主题调配色，产品和收款一直拖着。主题最容易改，收款和税务最难补救。</li>
+    <li><strong>注册货币选错</strong>：不少新手误选人民币，但目标市场要用美元等外币——生成首笔订单后再改需联系客服。</li>
+    <li><strong>时区与广告账户不一致</strong>：导致活动时间和报告数据对不上。</li>
+    <li><strong>用不实地址</strong>：Shopify 风控审核严苛，可能导致封店。</li>
+    <li><strong>政策模板直接发布</strong>：模板只是框架，必须按实际业务修改，否则广告审查和纠纷处理都会出问题。</li>
+    <li><strong>忘了测试目标市场结账</strong>：没配配送方式的市场，客户填完地址发现无法下单。</li>
+    <li><strong>像素配置重复</strong>：旧代码、渠道 App、自定义像素同时上报，转化数据翻倍失真。</li>
+    <li><strong>频繁改产品 URL</strong>：影响 SEO 排名。</li>
+    <li><strong>App 装太多</strong>：页面速度下滑、账单里躺着忘记取消的订阅。</li>
+    <li><strong>拒付不管理</strong>：拒付率过高会导致 Shopify Payments 被停用。</li>
+  </ol>
+</section>
+
+<section class="card" id="s13">
+  <h2>十三、参考资料</h2>
+  <footer class="src">
+    <ul>
+      <li>Shopify 中国官方博客：<a href="https://www.shopify.com/zh/blog/build-a-website">独立站建站指南：9 个步骤教你如何在 Shopify 上建站</a></li>
+      <li>Shopify 中国官方博客：<a href="https://www.shopify.com/zh/blog/shopify-tutorial">Shopify 教程：如何使用 Shopify 搭建电商独立站</a></li>
+      <li>Shopify 帮助中心：<a href="https://help.shopify.com/zh-CN/manual/intro-to-shopify/initial-setup/new-to-shopify-checklists/general-checklist">开设新的 Shopify 商店的通用核对清单</a></li>
+      <li>Shopify 帮助中心：<a href="https://help.shopify.com/zh-CN/manual/promoting-marketing/pixels/pixel-migration">迁移像素（Customer Events / 自定义像素）</a></li>
+      <li>果木鱼跨境导航：<a href="https://guomuyu.com/shopify-tutorials.html">Shopify 建站教程：从 0 到 1 搭建 Shopify 独立站</a></li>
+      <li>跨境工具箱：<a href="https://kuajing.tools/tutorials/site-building/shopify-store-setup-walkthrough/">Shopify 从零搭建完整外贸独立站操作全流程</a></li>
+      <li>Analytics Mania：<a href="https://www.analyticsmania.com/post/install-google-tag-manager-and-ga4-on-shopify/">Install GTM and GA4 on Shopify (Custom Pixel)</a></li>
+      <li>Optizent：<a href="https://www.optizent.com/blog/how-to-set-up-google-analytics-4-ga4-for-shopify-via-custom-pixel/">How to Set Up GA4 for Shopify via Custom Pixel</a></li>
+    </ul>
+    <p>注：套餐价格、试用政策、支付可用性等具有时效性的信息，以 Shopify 官网与后台实际显示为准。</p>
+  </footer>
+</section>
+
+<section class="card" id="s14">
+  <h2>十四、细节补充：易遗漏项清单</h2>
+  <p>以下是主体流程之外、但上线后迟早会踩到的细节，按主题归类：</p>
+
+  <h3>14.1 隐私合规与 Cookie 同意</h3>
+  <ul>
+    <li>面向欧盟/英国/美国部分州（如加州）的客户需要 <strong>Cookie 同意横幅</strong>（Consent Banner），可用 Shopify 自带的 Customer Privacy 设置或第三方 App（如 Pandectes、Consentmo）实现。</li>
+    <li>同意横幅必须与 <strong>Customer Privacy API</strong> 集成——否则像素在客户拒绝后仍在采集，属合规风险（详见 5.4）。</li>
+    <li>GDPR 还涉及：客户数据删除请求的处理流程、订单数据保留期限；Shopify 后台 <span class="path">设置 → 客户隐私</span> 是配置入口。</li>
+  </ul>
+
+  <h3>14.2 邮件送达（DNS 三件套）</h3>
+  <ul>
+    <li>品牌域名邮箱要在 DNS 中配置 <strong>SPF、DKIM、DMARC</strong> 记录，Gmail/Yahoo 等已强制要求发件人验证，否则订单通知和营销邮件会进垃圾箱。</li>
+    <li>用 Zoho、腾讯企业邮等服务托管时，按服务商提供的记录值逐条添加，配完用 mail-tester 类工具自测一次。</li>
+    <li>后台的通知邮件模板（订单确认、发货通知、弃购挽回）可自定义文案和品牌，上线前顺手过一遍。</li>
+  </ul>
+
+  <h3>14.3 品牌资产与分享元素</h3>
+  <ul>
+    <li><strong>Favicon</strong>：浏览器标签页图标，主题设置的"品牌"处上传。</li>
+    <li><strong>OG 分享图</strong>（社交分享图）：在 <span class="path">在线商店 → 偏好设置</span> 上传，决定链接在 WhatsApp/Facebook/微信中分享时的缩略图。</li>
+    <li><strong>社媒账号占位</strong>：Instagram/TikTok/Facebook 账号用与域名一致的品牌名提前注册，页脚放入口。</li>
+    <li>Logo 用 SVG 或 2x 以上分辨率的 PNG，避免移动端发虚。</li>
+  </ul>
+
+  <h3>14.4 国际市场的 URL 与税务结构</h3>
+  <ul>
+    <li>用 Shopify Markets 做多国时，选定 <strong>URL 策略</strong>：子目录（<code>example.com/de</code>）对 SEO 最友好，Shopify 会自动生成 hreflang 标签；子域名次之，独立 ccTLD 成本最高。</li>
+    <li>欧盟远程销售涉及 <strong>VAT / IOSS</strong>：低价值包裹（≤€150）走 IOSS 可避免客户在海关被二次收税——这是欧洲站体验差异很大的一处。</li>
+    <li>注意各国 <strong>de minimis（免税门槛）政策变化频繁</strong>（尤其美国 2025 年后对小额包裹免税政策的调整），跨境定价前查目标国最新规则。</li>
+    <li>多币种定价注意<strong>心理价位取整</strong>（如 €29.90 而非自动换算的 €28.73）。</li>
+  </ul>
+
+  <h3>14.5 销售配套功能</h3>
+  <ul>
+    <li><strong>折扣码</strong>：上线前建好首单折扣/欢迎折扣，并测试与免邮条件的叠加规则。</li>
+    <li><strong>礼品卡</strong>：需要在 <span class="path">产品 → 礼品卡</span> 启用（结账时自动出现选项）。</li>
+    <li><strong>站内搜索</strong>：Dawn 主题自带，确认搜索结果页可用且不含测试产品。</li>
+    <li><strong>404 页面</strong>：自定义 404 模板放热门分类入口，减少死链流失。</li>
+    <li><strong>本地配送/自提</strong>：做本地市场时在配送设置里可开自提点和本地配送区域。</li>
+    <li><strong>退换货流程</strong>：不只是一份政策页——后台要配置好退货授权（RMA）流程和退款操作习惯，或接 ReturnGO/Loop 类 App。</li>
+  </ul>
+
+  <h3>14.6 产品合规与商标</h3>
+  <ul>
+    <li>产品进入目标市场可能需要<strong>认证</strong>：欧盟 CE、美国 FCC/UL、儿童用品 CPSIA 等——这是上架前的合规问题，不是售后问题。</li>
+    <li>品牌名和 Logo 在主要市场做<strong>商标检索</strong>，避免广告跑起来后被投诉侵权下架。</li>
+    <li>产品描述避免夸大功效（尤其美容、保健品），否则 Meta/Google 广告会被拒登甚至封户。</li>
+  </ul>
+
+  <h3>14.7 数据备份与资产归属</h3>
+  <ul>
+    <li>定期导出<strong>产品和客户 CSV</strong>（后台均支持导出），订单数据留存好——店铺是租的不是自己的，数据要拿在手里。</li>
+    <li>主题代码如有自定义修改，备份一份 theme zip（<span class="path">在线商店 → 模板 → 操作 → 下载模板文件</span>）。</li>
+    <li>不用的 App 除了从 Shopify 卸载，还要去服务商后台<strong>取消订阅并导出其数据</strong>（如评论、邮件列表），部分 App 卸载后数据即删。</li>
+  </ul>
+
+  <h3>14.8 投广告前的账户侧准备（Shopify 之外）</h3>
+  <ul>
+    <li><strong>Meta Business Manager</strong>：企业验证、域名验证（在 BM 中添加域名并验证，防止被他人投放冒用）、商务资产确认， Pixel 与目录（Catalog）关联。</li>
+    <li><strong>Google Ads</strong>：账号与 Merchant Center 关联，转化导入开启；落地页政策（如医疗宣称）提前自查。</li>
+    <li><strong>UTM 规范</strong>：定好统一的 UTM 命名规则，否则后续 GA4 报告里流量来源是一锅粥。</li>
+    <li>广告账户的<strong>时区/币种</strong>与 Shopify 店铺对齐（见 2.2）。</li>
+  </ul>
+
+  <h3>14.9 后台语言与前端语言</h3>
+  <p>Shopify 后台语言可设为中文（<span class="path">设置 → 语言</span>），不影响前端客户看到的语言；前端多语言需通过 Shopify Markets 或翻译 App 单独配置——两者互不干扰，别因为后台是英文就以为前端不能做本地化。</p>
+
+  <div class="tip"><strong>优先级建议：</strong>14.1（同意横幅）和 14.2（邮件送达）在上线前就应完成；14.3（OG 图/favicon）在首次投放前完成；14.4 和 14.6 在扩展对应市场前完成即可，不必一步到位。</div>
+</section>
+
+<section class="card" id="s15">
+  <h2>十五、收尾补充：预算、履约与日常运营界面</h2>
+  <p>最后一轮盘点出的剩余缺口——这些是店铺"开起来之后"每天都在接触的界面和账单，同样属于基建的一部分。</p>
+
+  <h3>15.1 月度费用预算表</h3>
+  <table>
+    <tr><th>项目</th><th>费用（约）</th><th>说明</th></tr>
+    <tr><td>Shopify 套餐</td><td>$29–39/月（Basic 年付）</td><td>试用期后必付；首单产生后不可再改货币</td></tr>
+    <tr><td>域名</td><td>$10–15/年</td><td>续费价通常高于首年</td></tr>
+    <tr><td>主题</td><td>$0 或 $300± 一次性</td><td>免费主题起步足够</td></tr>
+    <tr><td>App 订阅</td><td>$0–100+/月</td><td>浮动最大的一项，按台账季度清理</td></tr>
+    <tr><td>支付手续费</td><td>销售额的 ~3–5%</td><td>网关费 + 可能的平台费，定价时摊进毛利</td></tr>
+    <tr><td>企业邮箱</td><td>$0–6/月/账号</td><td>Zoho 免费档或 Google Workspace</td></tr>
+  </table>
+  <p>起步阶段固定成本可控制在 <strong>$50/月以内</strong>；真正的成本大头是广告和货，与基建无关。</p>
+
+  <h3>15.2 订单履约流程（每天都要用的界面）</h3>
+  <ol>
+    <li><span class="path">订单</span> 页面看新订单，状态从"未履行（Unfulfilled）"开始。</li>
+    <li>点开订单 → "履行商品"→ 填物流商和<strong>追踪号</strong> → 保存，系统自动给客户发"已发货"邮件。</li>
+    <li>按 Fulfillment 状态管理日常：未发货 → 已发货 → 已送达；部分发货（缺货先发一部分）也在此操作。</li>
+    <li>退款/取消：订单内直接操作，Shopify Payments 会自动同步退款；PayPal 需确认手续费退还规则。</li>
+    <li>建议装手机端 Shopify App 开订单推送——发货时效直接影响评价和拒付率。</li>
+  </ol>
+
+  <h3>15.3 员工账号与权限</h3>
+  <ul>
+    <li><span class="path">设置 → 用户</span> 添加员工，按套餐有数量上限（Basic 不可加员工，Grow 5 名）。</li>
+    <li>权限按需勾选：客服只给订单+客户视图权限，不给收款设置和 App 管理——<strong>收款设置页面的访问权限要收紧</strong>。</li>
+    <li>外部人员（运营代运营、摄影师）用 <strong>Collaborator（合作者）账号</strong>，不占用员工名额，且权限由你审批。</li>
+  </ul>
+
+  <h3>15.4 数据指标体系（看什么数、在哪看）</h3>
+  <table>
+    <tr><th>指标</th><th>在哪看</th><th>基准参考</th></tr>
+    <tr><td>转化率 CR</td><td>Shopify 报告 / GA4 电商报告</td><td>行业均值约 1–3%</td></tr>
+    <tr><td>客单价 AOV</td><td>Shopify 报告</td><td>靠捆绑/满减提升</td></tr>
+    <tr><td>弃购率</td><td>GA4（begin_checkout vs purchase）</td><td>普遍 60–70%，重点优化结账页</td></tr>
+    <tr><td>流量来源</td><td>GA4（需 UTM 规范，见 14.8）</td><td>区分自然/付费/社媒</td></tr>
+    <tr><td>订单与销售额</td><td>Shopify 后台首页</td><td>以 Shopify 订单数据为准对账</td></tr>
+  </table>
+  <p>分工：<strong>Shopify 看订单和钱，GA4 看流量和行为</strong>——两边数据因统计口径不同天然对不上，不要互相对账。</p>
+
+  <h3>15.5 多市场 vs 多店铺</h3>
+  <ul>
+    <li><strong>同一品牌卖多国</strong>：用 Shopify Markets 在一个店铺内做（多币种、多语言、子目录 URL），管理成本低，默认选择。</li>
+    <li><strong>不同品牌/不同产品线</strong>：开新店铺——每店独立套餐费独立收，账户、数据、域名完全隔离。</li>
+    <li>不要用一家店铺混卖两个不相关品类：导航混乱、SEO 权重分散、广告账户也难归因。</li>
+  </ul>
+
+  <h3>15.6 客服与售后日常</h3>
+  <ul>
+    <li>客服入口统一到 <strong>Shopify Inbox</strong>（免费）或 Tidio，页脚 Contact 页放同一邮箱——广告期咨询响应超过 24h 会明显拉低转化。</li>
+    <li>FAQ 页承接 80% 的重复问题（发货时效、尺码、退换、物流查询方式），上架后随真实咨询持续增补。</li>
+    <li>争议（Chargeback）响应：收到拒付后在规定期限内提交证据（追踪号签收记录、沟通记录），这是 14.7 之外唯一能"救钱"的售后动作。</li>
+  </ul>
+
+  <div class="tip"><strong>本指南边界说明：</strong>到此为止的内容覆盖了独立站"基建"的全部范围——账户、收款、页面、追踪、SEO、应用、性能、合规、预算与日常界面。再往后的选品、广告投放、内容营销、复购运营属于"运营增长"范畴，不在本篇内展开。</div>
+</section>
+
+</div>
+</body>
+</html>
+
+</div>
+</body>
+</html>
+
+</div>
+</body>
+</html>
